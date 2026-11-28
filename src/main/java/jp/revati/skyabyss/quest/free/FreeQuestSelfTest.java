@@ -645,6 +645,8 @@ public final class FreeQuestSelfTest {
         check(acceptOrStart(server, p, "weekly_heart_again"), "a weekly could not be taken in the next week", failures);
         // NPC が板の代わりに見せる (語り部の「村の頼みごと」) と、同じ決まりで受けられる
         FakePlayer q = player(level, 6, at);
+        // 日替わりの抽選は世界の段で決まり、まっさらな人には段の足りない頼みばかりの日がある (日付で落ちていた。2026-11-29)。p と同じ所まで進めてから見る
+        Lore.unlock(q, "chapter1/sky_ruins", false);
         Board.open(q, at, true);
         check(Board.sessionPos(q) != null && Board.lines(q).stream().anyMatch(l -> l.state() == Board.OPEN), "the npc board shows nothing to take", failures);
         notes.add("board: stable daily draw, quota " + Board.QUOTA + ", herd/kill/turn-in/trial/heart end to end, no double pay, dailies survive dawn, weeklies reset");

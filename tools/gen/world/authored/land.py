@@ -305,6 +305,43 @@ def main():
         P3 = np.pad(H, 3, mode="edge")
         ring = np.minimum.reduce([P3[3:-3, 6:], P3[3:-3, :-6], P3[6:, 3:-3], P3[:-6, 3:-3]])
         H = np.where(~keep & (H <= ring - 2), ring - 1, H)
+    # 道の線の上の 2 段以上を消す (自己テスト continent roads と同じ点の取り方)。高いほうの列を下げる (動かせないときは低いほうを上げる)。建物・水のすぐ隣と町の列は動かさない。
+    #船着き場を建てた書き出しの世界の地面に段が残っていた (鯨 -252,-537 と -64,-692。2026-11-29)
+    fixed = in_town | (dist_built <= 1) | (dist_water <= 1)  # 建物・水のすぐ隣は動かさない
+    for _ in range(6):
+        raised = 0
+        for line in lay["roads"]:
+            prev = None
+            for (ax, az), (bx, bz) in zip(line, line[1:]):
+                n = max(1, int(math.ceil(math.hypot(bx - ax, bz - az))))
+                for k in range(n + 1):
+                    cx_ = int(math.floor(ax + (bx - ax) * k / n)) - X0
+                    cz_ = int(math.floor(az + (bz - az) * k / n)) - Z0
+                    if not (0 <= cx_ < W and 0 <= cz_ < D):
+                        prev = None
+                        continue
+                    if prev is not None and prev != (cz_, cx_):
+                        a_, b_ = prev, (cz_, cx_)
+                        if mine[a_] and mine[b_] and abs(int(H[a_]) - int(H[b_])) >= 2:
+                            lo, hi = (a_, b_) if H[a_] < H[b_] else (b_, a_)
+                            if not fixed[hi]:  # 高いほうを下げる (建物の側へ下る坂にする。上げると隣の段と行き来する)
+                                keep[hi] = False
+                                H[hi] = H[lo] + 1
+                                road_base[hi] = H[hi]
+                                road_half[hi] = False
+                                raised += 1
+                            elif not fixed[lo]:
+                                keep[lo] = False
+                                H[lo] = H[hi] - 1
+                                road_base[lo] = H[lo]
+                                road_half[lo] = False
+                                raised += 1
+                            else:
+                                print('road step left (both columns by a building/water/town):', lo[1] + X0, lo[0] + Z0, int(H[lo]) + OY, '->', hi[1] + X0, hi[0] + Z0, int(H[hi]) + OY)
+                    prev = (cz_, cx_)
+        if not raised:
+            break
+        print(f"road steps raised {raised}")
     # ------------------------------------------------------------ 3. 池 (土地に数か所。町の南東の池を含む)
     feats = []  # (種類, x, z, 半径, 引数)
     pond_wl = np.full((D, W), -10**6, dtype=np.int32)

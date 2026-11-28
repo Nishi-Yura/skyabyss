@@ -386,6 +386,8 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ## 装備まわりの文と絵
 
+- メッシュの穴・向き違いを直す (mesh_audit の open / wind): `bbpass.py prep <id> <work>` → `look5/fixmesh.py <work>/<id>_mesh.json`（面の向きをそろえる・ねじれた四角を直す・開いた輪に真ん中の頂点からの扇でふた）→ Blockbench で place_mesh → `bbpass.py done <id> <work> --edited`（足した面の UV は同じ頂点の元の面から）。並びの崩れた部品は作り直して `--rebuilt <名>`（例 `coil_rebuild.py`）。`bb_import.py` は書き出しのねじれた四角を周を回る並びにして取り込む。
+- 技・敵の攻撃の見た目 D の模型 (`look/d/`) は裏を切らずに描く 2D の板なので、mesh_audit は平らな塊と辺の 4 割以上が開いた板の塊を水密に数えない (`flat_ok`)。箱は今までどおり見る。
 - 防具の模型 (一組 1 つ): Blockbench で群 8 つ (armorHead … armorLeftBoot) の下に箱を置いて書き出し → `tools/models/x32/look5/armor_pass.py prep|done` (色は `armor_palettes.py`、箱の名前の頭 b_/c_/k_/d_/g_ で素材)。下見 `tools/gen/pixel/armor_view_big.py` (`AV_SCALE`/`AV_CY` で引き)、ゲーム `armor_shots.py <組...>` → runShots、一覧 `armor_overview.py <撮影名> <出力>`。
   - 防具の一式を近くから撮る: `runShots -Pscript=tools/shots/armor_set_close.txt`（防具立てに一式、前・斜め前・横・斜め後ろ・後ろ。組の名前は台本の stone_whale を置き換える）。
   - 手で組むときの数値: `tools/models/x32/look5/armor_calc.py end|seg|mem`（節の継ぎ目・2 点を渡す棒・畝の間の板。数値を出すだけ）。八角の輪・円錐の壁は `armor_ring.py`、平面の円弧を棒の節でつなぐのは `armor_arc.py`、右の箱の並び（JSON）を左へ返すのは `armor_mirror.py`（どちらも place_cube に渡す数値を出すだけ）。見せる絵: `tools/gen/pixel/armor_sheet.py <出力> "<見出し>=<撮影の絵のフォルダ>:set|player" ...`。

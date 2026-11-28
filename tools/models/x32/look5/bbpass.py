@@ -100,7 +100,19 @@ else:
             e['faces'][fn]['texture'] = 0   # the project has the one texture made in Blockbench (create_texture); faces point at it
     ALLOW = '--edited' in sys.argv   # Blockbench の中で形を直した (箱の対応はいちばん近い箱で取る。取り込みの形の比べはしない)
     assert ALLOW or worst < 0.05, f'a cube moved by {worst}'
+    # --rebuilt <名>: その部品は組み直した (頂点の対応を取らず、元の UV の範囲 (1 色の帯など) の四隅を面ごとに貼る)
+    REBUILT = sys.argv[sys.argv.index('--rebuilt') + 1].split(',') if '--rebuilt' in sys.argv else []
+    for name in REBUILT:
+        o, e = OM[name], NM[name]
+        us = [u for fc in o['faces'].values() for u in fc['uv'].values()]
+        u0, v0 = min(u[0] for u in us), min(u[1] for u in us); u1, v1 = max(u[0] for u in us), max(u[1] for u in us)
+        for fc in e['faces'].values():
+            corners = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]
+            fc['uv'] = {x: corners[k % 4] for k, x in enumerate(fc['vertices'])}
+            fc['texture'] = 0
     for name, o in OM.items():
+        if name in REBUILT:
+            continue
         e = NM[name]; VO = world(o); VN = world(e); m = {}
         if ALLOW and len(VO) == len(VN):   # Blockbench で頂点を動かした: place_mesh に渡した順 (= 元の並び) で対応を取る
             m = dict(zip(VO, VN))
@@ -110,10 +122,20 @@ else:
             m[ok] = best
         assert len(set(m.values())) == len(m), name
         nf = {frozenset(fc['vertices']): fc for fc in e['faces'].values()}
-        assert len(nf) == len(o['faces']) == len(e['faces']), name
+        # --edited: fixmesh.py で面の向きを直した・ふたを足した (面の並びは Blockbench のまま。足した面の UV は同じ頂点の元の面から写す)
+        assert len(nf) == len(e['faces']) and (len(nf) == len(o['faces']) or (ALLOW and len(nf) > len(o['faces']))), name
+        vuv = {}
         for fc in o['faces'].values():
-            g = nf[frozenset(m[x] for x in fc['vertices'])]
-            g['vertices'] = [m[x] for x in fc['vertices']]; g['uv'] = {m[x]: fc['uv'][x] for x in fc['vertices']}
+            g = nf.pop(frozenset(m[x] for x in fc['vertices']))
+            if not ALLOW:
+                g['vertices'] = [m[x] for x in fc['vertices']]
+            g['uv'] = {m[x]: fc['uv'][x] for x in fc['vertices']}
+            g['texture'] = 0
+            vuv.update(g['uv'])
+        for g in nf.values():
+            known = [vuv[x] for x in g['vertices'] if x in vuv]   # 足した真ん中の頂点は、まわりの UV の平均
+            mid = [sum(u[0] for u in known) / len(known), sum(u[1] for u in known) / len(known)]
+            g['uv'] = {x: vuv.get(x, mid) for x in g['vertices']}
             g['texture'] = 0
     # 絵が同じか
     nt = n['textures'][0]

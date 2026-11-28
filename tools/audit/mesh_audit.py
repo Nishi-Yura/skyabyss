@@ -116,8 +116,9 @@ def weld_ids(V, tol=WELD):
     return np.array([find(i) for i in range(n)])
 
 
-def analyze(V, T):
-    """一つの骨のメッシュの解析。戻り値は dict。"""
+def analyze(V, T, flat_ok=False):
+    """一つの骨のメッシュの解析。戻り値は dict。
+    flat_ok: 平らな塊 (厚み 0 の 2D の板) は閉じた立体として数えない (技・敵の攻撃の見た目 D の模型。裏を切らずに描く板で、片面の板は決まりの形)。"""
     r = dict(tris=len(T), open=0, nonman=0, wind=0, degen=0, inv=0, comps=0, loops=[], open_edges=[])
     if len(T) == 0:
         return r
@@ -127,6 +128,8 @@ def analyze(V, T):
     bad = (tri[:, 0] == tri[:, 1]) | (tri[:, 1] == tri[:, 2]) | (tri[:, 2] == tri[:, 0]) | (area < DEGEN_AREA)
     r["degen"] = int(bad.sum())
     keep = ~bad
+    if flat_ok:
+        keep &= ~flat_tris(V, T, c)
     directed = collections.Counter()
     for a, b, d in tri[keep]:
         directed[(a, b)] += 1
@@ -201,7 +204,10 @@ def analyze(V, T):
         capvol[find(L[0])] += v
     for comp in set(comp_of[keep]):
         m = keep & (comp_of == comp)
-        if vol[m].sum() + capvol.get(find(comp), 0.0) < -1e-6:
+        # 両面の 2D の板 (厚み 0) は体積がほぼ 0 で、誤差で負になる。塊の大きさに比べて小さい負は数えない
+        P = V[T[m].ravel()]
+        tol = max(1e-6, 1e-4 * float(np.prod(np.maximum(np.ptp(P, 0), 1e-3))))
+        if vol[m].sum() + capvol.get(find(comp), 0.0) < -tol:
             r["inv"] += 1
     return r
 
@@ -654,6 +660,38 @@ def audit_geo(filters=()):
 
 # ----------------------------------------------------------------- 実行
 
+def flat_tris(V, T, c):
+    """三角ごとに、その三角が属するつながった塊が 2D の板 (膜) か: 平ら (全部の頂点が一つの面の上)、
+    または辺の 4 割以上が開いている (縁でつながった片面の板の輪・十字)。箱の 1 面が抜けた程度の穴 (開いた辺 2 割ほど) は膜にしない。"""
+    und = collections.Counter()
+    for a, b, d in c[T]:
+        for e in ((a, b), (b, d), (d, a)):
+            und[(min(e), max(e))] += 1
+    par = {}
+
+    def find(x):
+        par.setdefault(x, x)
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    tri = c[T]
+    for a, b, d in tri:
+        par[find(a)] = find(b)
+        par[find(b)] = find(d)
+    comp = np.array([find(t[0]) for t in tri])
+    flat = np.zeros(len(T), bool)
+    for k in set(comp.tolist()):
+        m = comp == k
+        P = V[T[m].ravel()]
+        Q = P - P.mean(0)
+        s = np.linalg.svd(Q, compute_uv=False) if len(Q) >= 3 else np.zeros(3)
+        es = {(min(e), max(e)) for a, b, d in c[T[m]] for e in ((a, b), (b, d), (d, a))}
+        sheet = sum(1 for e in es if und[e] == 1) >= 0.4 * len(es)  # 四角の対角線も辺に数えるので、板の輪でちょうど半分
+        flat[m] = s[-1] <= 1e-4 * max(1.0, s[0]) or sheet
+    return flat
+
+
 def audit_all(filters=(), do_see=True, do_joints=True):
     rows = []
     for p in mesh_files():
@@ -664,7 +702,7 @@ def audit_all(filters=(), do_see=True, do_joints=True):
         bones = load_mesh(p)
         if bones is None:
             continue
-        per = {n: analyze(b.V, b.T) for n, b in bones.items()}
+        per = {n: analyze(b.V, b.T, flat_ok=r.startswith("look/d/")) for n, b in bones.items()}
         see = see_through(bones) if do_see else {}
         pixels = see.pop("__total", 0)
         mesh_base = name
@@ -784,6 +822,10 @@ def selftest():
     expect(a["open"] == 0 and a["inv"] == 0 and a["wind"] == 0, "closed box: no open edges / not inverted")
     V, T = box_mesh((0, 0, 0), (4, 4, 4), flip=True)
     expect(analyze(V, T)["inv"] == 1, "flipped box is detected as inverted")
+    PV = np.array([(0, 0, 0), (4, 0, 0), (4, 4, 0), (0, 4, 0)], float); PT = np.array([(0, 1, 2), (0, 2, 3)])
+    expect(analyze(PV, PT)["open"] == 4 and analyze(PV, PT, flat_ok=True)["open"] == 0, "a one-sided flat panel is open, but allowed with flat_ok (look/d boards)")
+    V, T = box_mesh((0, 0, 0), (4, 4, 4), drop=2)
+    expect(analyze(V, T, flat_ok=True)["open"] == 4, "flat_ok still finds the hole in a solid box")
     V, T = box_mesh((0, 0, 0), (4, 4, 4), drop=2)
     a = analyze(V, T)
     expect(a["open"] == 4 and len(a["loops"]) == 1, "box with one face missing: 4 open edges in one loop")
