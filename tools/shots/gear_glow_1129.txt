@@ -1,0 +1,46 @@
+# 2026-11-29 look a の神器の脈 (2 秒の拍。1 秒ずらして 2 枚) と輝き (foil)
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/gear_glow_1129.txt -PshotsName=gear_glow
+world shots flat
+size 960 540
+timeout 3000
+render 6
+cmd time set noon
+cmd weather clear
+cmd gamemode creative
+camera 0 -60 8 180 0
+waitchunks
+hud on
+wait 350
+cmd skyabyss cinematic stop
+close
+wait 20
+swingpose off
+weapontier common
+mainhand right
+cmd item replace entity @s weapon.mainhand with skyabyss:divine_ash_hammer
+perspective front
+bodyyaw 30
+hud off
+chat clear
+close
+wait 10
+shot divine_ash_hammer_a
+wait 20
+shot divine_ash_hammer_b
+cmd item replace entity @s weapon.mainhand with skyabyss:tower_moon_staff
+perspective front
+bodyyaw 30
+hud off
+chat clear
+close
+wait 10
+shot tower_moon_staff_a
+wait 20
+shot tower_moon_staff_b
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_quarry_hammer
+wait 10
+shot plain
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_quarry_hammer[enchantment_glint_override=true]
+wait 10
+shot foil
+quit

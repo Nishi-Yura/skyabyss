@@ -1,0 +1,51 @@
+# 2026-11-29 look a の強化 +5/+10 の光の縁取り
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/gear_rim_1129.txt -PshotsName=gear_rim
+world shots flat
+size 960 540
+timeout 3000
+render 6
+cmd time set noon
+cmd weather clear
+cmd gamemode creative
+camera 0 -60 8 180 0
+waitchunks
+hud on
+wait 350
+cmd skyabyss cinematic stop
+close
+wait 20
+swingpose off
+weapontier common
+mainhand right
+perspective front
+bodyyaw 30
+hud off
+chat clear
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_quarry_hammer[skyabyss:enhance=0]
+wait 10
+shot wild_quarry_hammer_0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_quarry_hammer[skyabyss:enhance=5]
+wait 10
+shot wild_quarry_hammer_5
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_quarry_hammer[skyabyss:enhance=10]
+wait 10
+shot wild_quarry_hammer_10
+cmd item replace entity @s weapon.mainhand with skyabyss:captain_pike[skyabyss:enhance=0]
+wait 10
+shot captain_pike_0
+cmd item replace entity @s weapon.mainhand with skyabyss:captain_pike[skyabyss:enhance=5]
+wait 10
+shot captain_pike_5
+cmd item replace entity @s weapon.mainhand with skyabyss:captain_pike[skyabyss:enhance=10]
+wait 10
+shot captain_pike_10
+cmd item replace entity @s weapon.mainhand with skyabyss:divine_ash_hammer[skyabyss:enhance=0]
+wait 10
+shot divine_ash_hammer_0
+cmd item replace entity @s weapon.mainhand with skyabyss:divine_ash_hammer[skyabyss:enhance=5]
+wait 10
+shot divine_ash_hammer_5
+cmd item replace entity @s weapon.mainhand with skyabyss:divine_ash_hammer[skyabyss:enhance=10]
+wait 10
+shot divine_ash_hammer_10
+quit

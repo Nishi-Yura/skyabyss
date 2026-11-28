@@ -66,8 +66,10 @@ public final class EmberHeartSelfTest {
     }
 
     private static void force(ServerLevel back, boolean on) {
-        for (int cx = -2; cx <= 1; cx++) {
-            for (int cz = -2; cz <= 0; cz++) {
+        // 心臓の場 (InstanceArenas.HEART_X/Z へ移った) のまわり。原点を読むと、場が読み込まれているかは前の段しだいになる
+        int r = EmberHeartArena.RADIUS + 2;
+        for (int cx = (EmberHeartArena.CX - r) >> 4; cx <= (EmberHeartArena.CX + r) >> 4; cx++) {
+            for (int cz = (EmberHeartArena.CZ - r) >> 4; cz <= (EmberHeartArena.CZ + r) >> 4; cz++) {
                 back.setChunkForced(cx, cz, on);
             }
         }

@@ -34,7 +34,7 @@
 
 ## よく使うコマンド（リポジトリ直下で）
 
-- 自己テスト: `bash tools/dev/selftest_fresh.sh "<steps>"`
+- 自己テスト: `bash tools/dev/selftest_fresh.sh "<steps>"`（世界の種は毎回変わる。地形しだいで落ちる段は 2 回流して見る。終わりの保存で止まったら java を止める）
 - 模型の検査: `python -I tools/models/x32/look5/model_check.py [id ...] | tail -3`
 - 持ち方の検査: `python -I tools/gen/pixel/look_holds.py --check | tail -1`
 - 模型の取り込み: `python -I tools/models/x32/look5/install.py <書き出し.bbmodel> <id>`（弓は `install_bow.py`）

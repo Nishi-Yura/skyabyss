@@ -1,0 +1,174 @@
+# 2026-11-29 mesh_audit で直した武器 7 品を持った姿 (一人称・正面・肩越し)
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/mesh_fix_held_1129.txt -PshotsName=mesh_fix_held
+world shots flat
+size 960 540
+timeout 3000
+render 6
+cmd time set noon
+cmd weather clear
+cmd gamemode creative
+camera 0 -60 8 180 0
+waitchunks
+hud on
+wait 350
+cmd skyabyss cinematic stop
+close
+wait 20
+swingpose off
+weapontier common
+mainhand right
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_quarry_hammer
+perspective first
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_quarry_hammer_first
+perspective front
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_quarry_hammer_front
+perspective back
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_quarry_hammer_back
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_moss_staff
+perspective first
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_moss_staff_first
+perspective front
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_moss_staff_front
+perspective back
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_moss_staff_back
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_scribe_staff
+perspective first
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_scribe_staff_first
+perspective front
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_scribe_staff_front
+perspective back
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_scribe_staff_back
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_lamp_staff
+perspective first
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_lamp_staff_first
+perspective front
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_lamp_staff_front
+perspective back
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_lamp_staff_back
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_ember_bell_staff
+perspective first
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_ember_bell_staff_first
+perspective front
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_ember_bell_staff_front
+perspective back
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_ember_bell_staff_back
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_storm_hammer
+perspective first
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_storm_hammer_first
+perspective front
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_storm_hammer_front
+perspective back
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot abyss_storm_hammer_back
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_ballspark_staff
+perspective first
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_ballspark_staff_first
+perspective front
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_ballspark_staff_front
+perspective back
+bodyyaw 0
+hud off
+chat clear
+close
+wait 10
+shot wild_ballspark_staff_back
+quit
