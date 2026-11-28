@@ -3345,5 +3345,17 @@
   "entity.skyabyss.prop_gx_lone": "Skill shape: gx_lone",
   "entity.skyabyss.prop_gx_ward": "Skill shape: gx_ward",
   "entity.skyabyss.prop_gx_tide": "Skill shape: gx_tide",
-  "entity.skyabyss.prop_gx_curse": "Skill shape: gx_curse"
+  "entity.skyabyss.prop_gx_curse": "Skill shape: gx_curse",
+  "entity.skyabyss.prop_ss_mu_cliff": "Skill shape: ss_mu_cliff",
+  "entity.skyabyss.prop_ss_mu_tail": "Skill shape: ss_mu_tail",
+  "entity.skyabyss.prop_ss_mu_rend_fly": "Skill shape: ss_mu_rend_fly",
+  "entity.skyabyss.prop_ss_mu_comet_fall": "Skill shape: ss_mu_comet_fall",
+  "entity.skyabyss.prop_ss_mu_whirl": "Skill shape: ss_mu_whirl",
+  "entity.skyabyss.prop_ss_mu_surge": "Skill shape: ss_mu_surge",
+  "entity.skyabyss.prop_ss_mu_meteor_fall": "Skill shape: ss_mu_meteor_fall",
+  "entity.skyabyss.prop_ss_mu_meteor": "Skill shape: ss_mu_meteor",
+  "entity.skyabyss.prop_ss_mu_mine": "Skill shape: ss_mu_mine",
+  "entity.skyabyss.prop_ss_mu_mine_burst": "Skill shape: ss_mu_mine_burst",
+  "entity.skyabyss.prop_ss_mu_cloud": "Skill shape: ss_mu_cloud",
+  "entity.skyabyss.prop_ss_mu_frozen": "Skill shape: ss_mu_frozen"
 }

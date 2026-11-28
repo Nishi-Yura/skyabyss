@@ -56,6 +56,23 @@ def face_area(frm, to, face):
     return abs(w * h)
 
 
+def untwist(keys, verts, mid):
+    """四角の面の頂点の並び。Blockbench は四角を自分で並べ直して描くので、書き出しの並びが周を回らない (ねじれた) ことがある
+    (2026-11-29、wild_scribe_staff の羽根)。周がいちばん短い並びにし、塊の真ん中から外を向く回りにそろえる。"""
+    def d(a, b):
+        return sum((verts[a][i] - verts[b][i]) ** 2 for i in range(3)) ** 0.5
+    a, b, c, e = keys
+    q = min(([a, b, c, e], [a, b, e, c], [a, c, b, e]), key=lambda q: sum(d(q[k], q[(k + 1) % 4]) for k in range(4)))
+    if q == list(keys):
+        return keys
+    p = [verts[k] for k in q]
+    u = [p[2][i] - p[0][i] for i in range(3)]
+    w = [p[3][i] - p[1][i] for i in range(3)]
+    n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+    out = [sum(x[i] for x in p) / 4 - mid[i] for i in range(3)]
+    return q if sum(n[i] * out[i] for i in range(3)) >= 0 else q[::-1]
+
+
 def load_texture(tex):
     src = tex["source"]
     data = base64.b64decode(src.split(",", 1)[1])
@@ -102,10 +119,13 @@ def main(path):
             # メッシュ: 面の頂点は外から見て反時計回り (Blockbench の並び)。四角は扇に割る
             rot = el.get("rotation", [0, 0, 0])
             origin = el.get("origin", [0, 0, 0])
+            mid = [sum(v[i] for v in el["vertices"].values()) / max(1, len(el["vertices"])) for i in range(3)]
             for f in el["faces"].values():
                 if f.get("texture") is None or len(f["vertices"]) < 3:
                     continue
                 keys = f["vertices"]
+                if len(keys) == 4:
+                    keys = untwist(keys, el["vertices"], mid)
                 pts = [rot_point([el["vertices"][k][i] + origin[i] for i in range(3)], rot, origin) for k in keys]
                 for g in parents.get(el["uuid"], []):
                     pts = [rot_point(p, g.get("rotation", [0, 0, 0]), g.get("origin", [0, 0, 0])) for p in pts]

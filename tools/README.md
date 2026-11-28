@@ -386,6 +386,8 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ## 装備まわりの文と絵
 
+- メッシュの穴・向き違いを直す (mesh_audit の open / wind): `bbpass.py prep <id> <work>` → `look5/fixmesh.py <work>/<id>_mesh.json`（面の向きをそろえる・ねじれた四角を直す・開いた輪に真ん中の頂点からの扇でふた）→ Blockbench で place_mesh → `bbpass.py done <id> <work> --edited`（足した面の UV は同じ頂点の元の面から）。並びの崩れた部品は作り直して `--rebuilt <名>`（例 `coil_rebuild.py`）。`bb_import.py` は書き出しのねじれた四角を周を回る並びにして取り込む。
+- 技・敵の攻撃の見た目 D の模型 (`look/d/`) は裏を切らずに描く 2D の板なので、mesh_audit は平らな塊と辺の 4 割以上が開いた板の塊を水密に数えない (`flat_ok`)。箱は今までどおり見る。
 - 防具の模型 (一組 1 つ): Blockbench で群 8 つ (armorHead … armorLeftBoot) の下に箱を置いて書き出し → `tools/models/x32/look5/armor_pass.py prep|done` (色は `armor_palettes.py`、箱の名前の頭 b_/c_/k_/d_/g_ で素材)。下見 `tools/gen/pixel/armor_view_big.py` (`AV_SCALE`/`AV_CY` で引き)、ゲーム `armor_shots.py <組...>` → runShots、一覧 `armor_overview.py <撮影名> <出力>`。
   - 防具の一式を近くから撮る: `runShots -Pscript=tools/shots/armor_set_close.txt`（防具立てに一式、前・斜め前・横・斜め後ろ・後ろ。組の名前は台本の stone_whale を置き換える）。
   - 手で組むときの数値: `tools/models/x32/look5/armor_calc.py end|seg|mem`（節の継ぎ目・2 点を渡す棒・畝の間の板。数値を出すだけ）。八角の輪・円錐の壁は `armor_ring.py`、平面の円弧を棒の節でつなぐのは `armor_arc.py`、右の箱の並び（JSON）を左へ返すのは `armor_mirror.py`（どちらも place_cube に渡す数値を出すだけ）。見せる絵: `tools/gen/pixel/armor_sheet.py <出力> "<見出し>=<撮影の絵のフォルダ>:set|player" ...`。
@@ -427,6 +429,8 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 - 撮り方: `python tools/gen/shots/gen_skill_fx_shots.py`（台本 `tools/shots/skill_fx.txt` と `tools/shots/skill_fx_clips.json` を書く）→ `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/skill_fx.txt -PshotsName=skill_fx`。一技を一本の録画（`record <技> <tick> <fps>`）で撮り、`run/shots/skill_fx/shots/skill_fx/<技>/0000.png …` に書く。録画の間は `/tick rate 5` で、論理時刻で 30 枚/秒ずつ撮る（台本の手順は止めない。終わるのを待つのは `recwait`）。撮りは 25 本で十数分。
 - 撮る技は技の木 v3 の発動 30 本と、刻印の変化 8 本（盾殴り・骨振り・回し斬り・霧隠れ・火花散らし・足止めの矢・星屑・巡りの唄。`VARIANTS` の節を開発用の `skill nodeforce @s <節>` で取って元の技を撃つ）。一部だけ撮り直すときは技の名を引数に渡す（`tools/shots/skill_fx_some.txt` を書く）。
 - 撮ったら、ログで全本が「置けた・狙った技を OK で撃てた」かを確かめる（`cast: OK`・`slot <技>`）。並べた絵だけでは、置けずに前の技を撃った本を見落とす。的が要る技（盾の踏み込み・呪いの印・骨振り）は `TARGET_BY_SKILL` で正面に置く。
+- 試作 D の絵と置き場のスクリプト（`*_tiles.py`・`*_place.py`・`my18.py`・`kit35.py`・`mut12.py`・`to_geo.py`、README にはまり所）はリポジトリの外: `%LOCALAPPDATA%/Claude-Data/claude_pzs8sxrjxfjjc/side-session-notes/local_53b817f0-c573-42d2-a73d-4eeb19e4f58d/{deep_d,smith_d}/`。
+- 技の変異の形 `ss_mu_*` 12 個は `rpg/skill/SkillProps.placeMutation` が置く。撮るのは `gen_skill_fx_shots.py --runes n_<節> ...`（節を並べるとそれだけ）。
 - 刻印・変異の残り（木の rune と mutation の節で、名の変わらないもの 61 本）: `python -I tools/gen/shots/gen_skill_fx_shots.py --runes`（`tools/shots/skill_fx_runes.txt`、録画の名は `n_<節>`）。撃てなかったときは開発用の `skill cast` が理由の鍵を `[...]` で出す。
 - 敵の攻撃: `python -I tools/gen/shots/gen_enemy_fx_shots.py [敵 ...]` → `SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/enemy_fx.txt -PshotsName=enemy_fx`（引数を渡すと `enemy_fx_some.txt`）。実際の敵を北 10 マスに出して録画し、ログの `[prop] <形> by <敵>` で出た形を数える。光の柱・羽根・貝の棘は本来の場所で撮る `tools/shots/enemy_fx_places.txt`（雲海の島の座標へ先に移ってから主を呼ぶ。mod の敵に /damage は効かないので、体力は `data merge` で下げる）。
 - 絵にする: `python tools/site/encode_skill_fx_clips.py`（幅 640・ループの動く webp を `site/img/skill_fx/<技>.webp`、当たりの瞬間の止めた絵を `<技>_poster.webp` に書く。目安 500 KB 以下、超えたら画質を下げる。ffmpeg は使わない）。録画の場所を変えるときは引数に渡す。

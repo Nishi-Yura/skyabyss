@@ -39,6 +39,8 @@ public final class AttackProps {
             "ss_deep_echo", "ss_rock_call", "ss_ebb_tide", "ss_curse_mark", "ss_ash_scatter", "ss_bone_trap",
             "ss_snare_shot_fly", "ss_snare_shot", "ss_shield_rush", "ss_lunge", "ss_backstep", "bow_spirit", "bow_spirit_fly",
             "ss_blink",
+            // 技の変異の形 (rpg/skill/SkillProps.placeMutation。元の見た目は元の技の形の写し)
+            "ss_mu_cliff", "ss_mu_tail", "ss_mu_rend_fly", "ss_mu_comet_fall", "ss_mu_whirl", "ss_mu_surge", "ss_mu_meteor_fall", "ss_mu_meteor", "ss_mu_mine", "ss_mu_mine_burst", "ss_mu_cloud", "ss_mu_frozen",
             // 通常攻撃の形 (段ごと 0〜4): 魔法使いの魔弾 (combat/StaffBolts) と呪術師の呪印 (combat/HexMarks)。tools/gen/mobs/attack_props/build_basic_props.py
             "sk_bolt_0", "sk_bolt_1", "sk_bolt_2", "sk_bolt_3", "sk_bolt_4", "sk_hex_0", "sk_hex_1", "sk_hex_2", "sk_hex_3", "sk_hex_4",
             // 粉の属性・技の変化・熟練・神器の大きな能力 (tools/gen/mobs/attack_props/build_skill_kit.py。rpg/skill/SkillProps・item/mythic/MythicAbilities)
@@ -250,7 +252,7 @@ public final class AttackProps {
 
     // 床から突き出る形を、delay tick 後に出す (予告の始まりに呼んで、打つ瞬間に合わせる)
     // 試作 d (技の見た目) の燃え尽きの間 (tick)。形の命はこの分だけ長く、d 以外の見た目ではこの分を描かない
-    private static final Map<String, Integer> AFTERBURN = Map.ofEntries(Map.entry("ss_ember_orb", 22), Map.entry("ss_frost_tide", 36),
+    private static final Map<String, Integer> AFTERBURN = Map.ofEntries(Map.entry("ss_ember_orb", 22), Map.entry("ss_mu_cliff", 10), Map.entry("ss_mu_tail", 12), Map.entry("ss_mu_rend_fly", 10), Map.entry("ss_mu_comet_fall", 10), Map.entry("ss_mu_whirl", 12), Map.entry("ss_mu_surge", 10), Map.entry("ss_mu_meteor_fall", 10), Map.entry("ss_mu_meteor", 12), Map.entry("ss_mu_mine", 10), Map.entry("ss_mu_mine_burst", 10), Map.entry("ss_mu_cloud", 10), Map.entry("ss_mu_frozen", 12), Map.entry("ss_frost_tide", 36),
             Map.entry("ss_thunder_bolt", 14), Map.entry("ss_blink", 16), Map.entry("ss_stardust", 20), Map.entry("ss_titan_cleave", 26),
             Map.entry("ss_rock_call", 28), Map.entry("ss_whale_sweep", 24),
             Map.entry("ss_shield_rush", 22),

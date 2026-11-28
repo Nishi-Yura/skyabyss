@@ -3345,5 +3345,17 @@
   "entity.skyabyss.prop_gx_lone": "技の形: gx_lone",
   "entity.skyabyss.prop_gx_ward": "技の形: gx_ward",
   "entity.skyabyss.prop_gx_tide": "技の形: gx_tide",
-  "entity.skyabyss.prop_gx_curse": "技の形: gx_curse"
+  "entity.skyabyss.prop_gx_curse": "技の形: gx_curse",
+  "entity.skyabyss.prop_ss_mu_cliff": "技の形: ss_mu_cliff",
+  "entity.skyabyss.prop_ss_mu_tail": "技の形: ss_mu_tail",
+  "entity.skyabyss.prop_ss_mu_rend_fly": "技の形: ss_mu_rend_fly",
+  "entity.skyabyss.prop_ss_mu_comet_fall": "技の形: ss_mu_comet_fall",
+  "entity.skyabyss.prop_ss_mu_whirl": "技の形: ss_mu_whirl",
+  "entity.skyabyss.prop_ss_mu_surge": "技の形: ss_mu_surge",
+  "entity.skyabyss.prop_ss_mu_meteor_fall": "技の形: ss_mu_meteor_fall",
+  "entity.skyabyss.prop_ss_mu_meteor": "技の形: ss_mu_meteor",
+  "entity.skyabyss.prop_ss_mu_mine": "技の形: ss_mu_mine",
+  "entity.skyabyss.prop_ss_mu_mine_burst": "技の形: ss_mu_mine_burst",
+  "entity.skyabyss.prop_ss_mu_cloud": "技の形: ss_mu_cloud",
+  "entity.skyabyss.prop_ss_mu_frozen": "技の形: ss_mu_frozen"
 }

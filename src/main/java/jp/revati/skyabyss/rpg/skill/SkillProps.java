@@ -89,8 +89,64 @@ public final class SkillProps {
         }
         int mastery = SkillManager.get(p).masteryLevel(skill);
         Cast c = new Cast(level, p, fx.tree, target, 1f + MASTERY_GROW * mastery);
-        place(c, fx);
+        // 変異が効いているときは中身が別の形で動く (SkillActions.perform と同じ見分け)。元の技の形は置かない
+        Mutation mutation = SkillExtOps.active(p, skill);
+        if (mutation != null) {
+            placeMutation(c, mutation, rank);
+        } else {
+            place(c, fx);
+        }
         decorate(c, element(p), change(p, skill), mastery);
+    }
+
+    // 技の変異の形 (ExtActions.mutated・TreeVariants の雷雲・凍て海。狙いの点は各動きが fxTarget に入れる)
+    static void placeMutation(Cast c, Mutation m, int rank) {
+        switch (m) {
+            // 断崖: 前へ 2 ブロックおきに岩の列が 1 歩ずつ突き上がる
+            case CLEAVE_CLIFF -> {
+                for (int k = 1; k <= 5; k++) {
+                    c.put("mu_cliff", c.front(2.0 * k - 0.5), 1.0f, 10, 2 * k - 2, 0f);
+                }
+            }
+            // 鯨尾の地鳴らし: 内の輪と、0.4 秒後の外の輪
+            case SWEEP_TAIL -> {
+                c.put("mu_tail", c.foot(), (float) SkillRules.SWEEP_RADIUS, 12, 0, 0f);
+                c.put("mu_tail", c.foot(), (float) (SkillRules.SWEEP_RADIUS + 2), 12, 8, 15f);
+            }
+            // 飛ぶ刃: 行きと、0.4 秒後の戻り
+            case REND_BLADE -> {
+                Vec3 to = c.targetOr(12.0);
+                float s = 1.4f * c.grow;
+                Vec3 lift = new Vec3(0, 0.25 * s, 0);
+                Vec3 from = c.chest().add(c.fwd.scale(0.6)).subtract(lift);
+                Vec3 end = to.subtract(lift);
+                AttackProps.fly(c.level, "ss_mu_rend_fly", c.p, from, end, 5, s);
+                SkillEffects.later(c.level, 8, () -> {
+                    if (c.p.isAlive() && c.p.level() == c.level) {
+                        AttackProps.fly(c.level, "ss_mu_rend_fly", c.p, end, c.chest().subtract(lift), 5, s);
+                    }
+                });
+                c.mark(c.ground(to), 5);
+            }
+            // 雷星: 0.6 秒後に大きな星が 1 つ落ちる
+            case RAIN_COMET -> c.fall("mu_comet_fall", c.targetOr(12.0), 12, 2.0f);
+            // 渦潮: 巻き込む点に残る渦
+            case EBB_WHIRL -> c.put("mu_whirl", c.targetOr(2.2), (float) SkillRules.WHIRL_RADIUS, SkillRules.WHIRL_TICKS, 0, 0f);
+            // 潮走り: 駆け抜けた先 (今の足もと) から後ろへ伸びる泡の筋
+            case LUNGE_SURGE -> c.put("mu_surge", c.foot(), 1.0f, 14, 0, 0f);
+            // 熾の墜落: 0.5 秒で落ちる火の塊と、着いた所に残る熾火の床
+            case HAMMER_METEOR -> {
+                Vec3 t = c.targetOr(6.0);
+                c.fall("mu_meteor_fall", t, 10, 1.6f);
+                c.put("mu_meteor", t, (float) (SkillRules.HAMMER_RADIUS + 0.5), SkillRules.EMBER_TICKS, 10, 0f);
+            }
+            // 熾火の罠: 埋めた地雷 (爆ぜたら ExtActions.mine が消して爆ぜる形を置く)
+            case TRAP_MINE -> c.put("mu_mine", c.targetOr(8.0), 1.0f, 6 * SkillRules.SECOND, 0, 0f);
+            // 雷雲: 見ている先の雲 (落ちる雷は TreeVariants.thunderCloud が当たるたびに置く)
+            case THUNDER_CLOUD -> c.put("mu_cloud", c.targetOr(SkillRules.BOLT_RANGE), 1.0f, TreeVariants.CLOUD_TICKS, 0, 0f);
+            // 凍て海: 足もとの氷の床
+            case FROZEN_SEA -> c.put("mu_frozen", c.foot(), (float) (SkillRules.frostRadius(rank) + 1), TreeVariants.SEA_TICKS, 0, 0f);
+        }
     }
 
     // 技に続いて別の技が動いたとき (盾突進の刻印「盾殴り」など)、その技の形も置く。熟練は元の技のもの

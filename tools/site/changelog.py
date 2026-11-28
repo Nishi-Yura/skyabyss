@@ -8,6 +8,20 @@ from sitelib import REPO, T, page, sec
 def changelog():
     # 版ごとの主な変更（試遊の確かめ順と docs/review の記録から）。古い版は要点だけ残す。
     ver = [
+        ("v1.1.6", "2026-11-29", [
+            ("武器と防具の模型をすべて作り直しました。武器はシリーズごとに 1 品ずつ手で組み、レア度が上がるほど派手に、神器は形そのものが常識を外れます。防具 37 組は兜・胴・脚・靴を一から組み直し、組ごとに違う兜の形と背の飾りを持ちます。",
+             "Every weapon and armor model is rebuilt. Weapons are hand-built one series at a time, flashier with rarity, and mythics break ordinary shapes. All 37 armor sets are rebuilt from the helmet down, each with its own helmet silhouette and back decor."),
+            ("技と敵の攻撃の見た目を作り直しました。全ジョブの技・神器の能力・粉の技・伝説の書き換え・型の放ち・刻印・変異、敵の攻撃 26 形と範囲攻撃が、手描きの光の板と暗い固い形で出て、燃え尽きて消えます。敵と自分の攻撃は同じ見た目で、敵の攻撃は床の予告の印で見分けます。変異 10 本はそれぞれ別の形を持ちます。",
+             "Skill and enemy attack visuals are rebuilt: every job skill, mythic ability, powder art, legend rewrite, gauge release, rune and mutation, plus the 26 enemy attack shapes and area attacks, appear as hand-painted light panels with dark solid forms and burn away. Enemy and player attacks share the same look; enemy attacks are told apart by the warning marks on the floor. Each of the 10 mutations has its own shape."),
+            ("画面と HUD を鐘の銅の板の見た目にそろえました。ジョブの選び、スキルツリー、店、帳、パーティー、会話、預かり所、鍛冶を作り直し、HUD の字は等倍で読みやすく、仲間の印は HUD の札を避けます。",
+             "All screens and the HUD now use the bell-bronze plate look. Job choice, the skill tree, shops, ledgers, party, talk, storehouse and forge are rebuilt; HUD text is drawn at full size and party markers stay clear of HUD panels."),
+            ("大陸の土地をすべて前もって手描きの起伏にし、土地ごとのオリジナルの木を植えました。旅の地図はブロックを写した地図になりました。前の世界は開いたときに地上を作り直します（クエスト・持ち物・見つけた場所はそのまま）。",
+             "Every land on the continent is now hand-authored terrain with its own original trees, and the travel map is drawn from the blocks themselves. Older worlds rebuild the overworld when opened (quests, items and found places stay)."),
+            ("ダンジョンの主 12 体と中ボス・塔の主・層の主の形と動きを作り直し、新しい技と溜めの間、登場の場面と名札を足しました。敵の頭の上に状態のアイコン（燃焼・鈍足・弱体など、終わる前に点滅）が出ます。",
+             "The 12 dungeon bosses, mid bosses, tower lord and layer lords have new shapes and moves, new attacks with wind-ups, and an entrance scene with a name plate. Foes show status icons above their heads (burning, slow, weaken and more; they blink before ending)."),
+            ("魔法使いの魔弾と呪術師の新しい通常攻撃「呪印」は、レベル 10 ごとに見た目が変わります。装飾品は品ごとの効き目と I〜V の位になり、手に入るのに使い道のない 14 品を外しました。",
+             "The mage's bolt and the shaman's new basic attack, the hex mark, change look every 10 levels. Trinkets get per-item effects and ranks I to V, and 14 items with no use were removed."),
+        ]),
         ("v1.1.5", "2026-11-10", [
             ("大陸を四つの島に分け、海を渡る道には渡し船と渡し守を置きました。外れの帯（町から遠い所は敵が強く、野盗の見回りと隠し荷）と、骨の谷・干潟・氷河・冷えた熔岩の川の地形、土地ごとのオリジナルの木が入りました。前の世界は開いたときに地上と建物の置き場をすべて作り直します（クエスト・持ち物・見つけた場所はそのまま）。",
              "The continent is split into four islands; every sea crossing has a ferry and a ferryman. A frontier band (stronger foes far from towns, bandit patrols, hidden caches), bone valleys, tidal flats, glaciers and cooled lava rivers, and original trees per land. Older worlds rebuild the overworld and re-plan every building when opened (quests, items and found places stay)."),

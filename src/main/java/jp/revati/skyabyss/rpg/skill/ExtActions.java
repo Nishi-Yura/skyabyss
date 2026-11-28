@@ -396,6 +396,7 @@ final class ExtActions {
             SkillActions.hit(player, out.get(i), atk(player, per), Skill.WIND_REND);
         }
         crescent(level, eye, to);
+        SkillActions.fxTarget = to;
         SkillEffects.later(level, 8, () -> {
             if (!alive(player, level)) {
                 return;
@@ -436,6 +437,7 @@ final class ExtActions {
         ServerLevel level = player.serverLevel();
         Vec3 center = aim(player, SkillRules.RAIN_REACH);
         float amount = (float) (SkillRules.rainDamage(rank) * SkillRules.RAIN_PULSES * 0.85);
+        SkillActions.fxTarget = center;
         SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), center, 3.5, 24, 0.1);
         for (int i = 0; i < 6; i++) {
             int h = i;
@@ -471,6 +473,7 @@ final class ExtActions {
             return "message.skyabyss.skill.no_target";
         }
         Vec3 point = c.add(SkillActions.flatLook(player).scale(2.2));
+        SkillActions.fxTarget = point;
         for (LivingEntity e : foes) {
             pull(e, point, 0.6);
             SkillEffects.slow(e, 0.5 * (SkillActions.isLarge(e) ? 0.5 : 1.0), SkillRules.ebbSlowTicks(rank));
@@ -512,6 +515,7 @@ final class ExtActions {
         Vec3 center = player.position().add(SkillActions.flatLook(player).scale(6.0));
         float amount = atk(player, SkillRules.hammerMultiplier(rank));
         double radius = SkillRules.HAMMER_RADIUS + 0.5;
+        SkillActions.fxTarget = center;
         SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), center, radius, 22, 0.1);
         for (int i = 0; i < 10; i++) {
             int h = i;
@@ -546,6 +550,7 @@ final class ExtActions {
         ServerLevel level = player.serverLevel();
         Vec3 at = aim(player, 8);
         float amount = atk(player, SkillRules.trapMultiplier(rank) * 1.1);
+        SkillActions.fxTarget = at;
         SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at, 1.0, 12, 0.1);
         Runnable[] tick = new Runnable[1];
         int[] age = {0};
@@ -563,6 +568,13 @@ final class ExtActions {
                     }
                 }
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), at.x, at.y + 0.4, at.z, 1, 0, 0, 0, 0);
+                // 埋めた地雷の形 (SkillProps が置いた ss_mu_mine) を消して、爆ぜる形を置く
+                for (jp.revati.skyabyss.combat.prop.AttackProp mine : level.getEntitiesOfClass(jp.revati.skyabyss.combat.prop.AttackProp.class, new net.minecraft.world.phys.AABB(at, at).inflate(2.0),
+                        e -> e.kind().equals("ss_mu_mine"))) {
+                    mine.discard();
+                }
+                jp.revati.skyabyss.combat.prop.AttackProps.rise(level, "ss_mu_mine_burst", player, at, level.random.nextFloat() * 360f, 3.0f,
+                        10 + jp.revati.skyabyss.combat.prop.AttackProps.afterburn("ss_mu_mine_burst"));
                 SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at, 2.5, 24, 0.2);
                 level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.2f);
                 return;
