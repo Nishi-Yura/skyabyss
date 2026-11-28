@@ -239,8 +239,11 @@ def add_tree_runes() -> list[str]:
 
 def main() -> None:
     # 引数に技の名を渡すと、その技だけの台本 (skill_fx_some.txt) を書く (撮り直し用。clips の json は全部のまま)
-    runes = sys.argv[1:] == ["--runes"]
-    only = set(add_tree_runes()) if runes else set(sys.argv[1:])
+    # --runes の後に n_<節> を並べると、その節だけ (変異の撮り直しなど)
+    runes = sys.argv[1:2] == ["--runes"]
+    only = (set(sys.argv[2:]) or set(add_tree_runes())) if runes else set(sys.argv[1:])
+    if runes and sys.argv[2:]:
+        add_tree_runes()
     out: list[str] = []
     out.append("# 技の見た目 (撮影台本)。tools/gen/shots/gen_skill_fx_shots.py が作る。手で直さず、生成器を直す。")
     out.append("# 撮影: bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/skill_fx.txt -PshotsName=skill_fx")

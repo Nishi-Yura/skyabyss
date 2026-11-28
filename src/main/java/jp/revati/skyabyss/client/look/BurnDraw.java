@@ -202,6 +202,16 @@ public final class BurnDraw {
             default -> {
             }
         }
+        if (kind.startsWith("ss_mu_")) {
+            // 技の変異 (試作 d、神器と同じ動き)
+            if (kind.endsWith("_fall")) {
+                return STYLE_MYFALL8;
+            }
+            if (kind.equals("ss_mu_rend_fly")) {
+                return STYLE_MYFLY;
+            }
+            return kind.equals("ss_mu_cloud") ? STYLE_MYFLOAT : STYLE_MYRISE;
+        }
         if (kind.equals("bow_spirit")) {
             return STYLE_MYFLOAT;  // 番の弓霊 (浮かんで息づく)
         }

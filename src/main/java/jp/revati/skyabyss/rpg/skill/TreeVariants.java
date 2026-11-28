@@ -520,6 +520,9 @@ public final class TreeVariants {
                     LivingEntity e = under.get((tt / CLOUD_EVERY) % under.size());
                     JobActions.line(level, new Vec3(e.getX(), center.y + 4, e.getZ()), e.position().add(0, e.getBbHeight() * 0.5, 0), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 0.3);
                     SkillActions.hit(player, e, dmg, Skill.THUNDER_BOLT);
+                    // 雲から落ちた雷の形 (稲妻の技の地の形)
+                    jp.revati.skyabyss.combat.prop.AttackProps.rise(level, "ss_thunder_bolt", player, e.position(), level.random.nextFloat() * 360f, 0.8f,
+                            6 + jp.revati.skyabyss.combat.prop.AttackProps.afterburn("ss_thunder_bolt"));
                     level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.4f, 1.6f);
                 }
             });
