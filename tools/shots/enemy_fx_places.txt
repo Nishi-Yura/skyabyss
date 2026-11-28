@@ -1,0 +1,103 @@
+# 平らな世界では出ない敵の攻撃を、本来の場所で撮る (光の柱・羽根・貝の棘)。
+# SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/enemy_fx_places.txt -PshotsName=enemy_fx_places
+# ログの "[prop] <形> by <敵>" で出た形を確かめる。録画は run/shots/enemy_fx_places/shots/enemy_fx_places/<名>/
+world enemy_fx_places continent
+size 1280 720
+timeout 5400
+render 10
+clouds off
+waitchunks 300
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd effect give @s minecraft:regeneration infinite 255 true
+cmd effect give @s minecraft:night_vision infinite 0 true
+hud off
+perspective back
+fov 70
+
+# ---- 貝の棘: 鐘ヤドカリは体力が 8 割を切ってから輪の棘を出す (mod の敵は /damage が効かないので、体力を data merge で直に下げる)
+cmd kill @e[type=!player,distance=..40]
+cmd summon skyabyss:bell_hermit ~ ~ ~6
+wait 10
+cmd data merge entity @e[type=skyabyss:bell_hermit,limit=1,sort=nearest] {Health:50f}
+cmd data get entity @e[type=skyabyss:bell_hermit,limit=1,sort=nearest] Health
+cmd tick rate 5
+record bell_hermit 600 4
+recwait
+cmd tick rate 20
+cmd kill @e[type=skyabyss:bell_hermit]
+
+# ---- 光の柱 (1): 満月の野の主 (望の灯守)。満ちで溜め、欠けへ移るときに放つ
+cmd gamemode creative
+cmd skyabyss moonworld enter
+waitchunks 200
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode survival
+cmd skyabyss moonworld phase 2
+cmd skyabyss moonworld tide bright
+cmd skyabyss moonworld field_lord
+wait 20
+cmd execute in skyabyss:moon positioned as @e[type=skyabyss:full_keeper,limit=1] run tp @s ~ ~ ~12 facing entity @e[type=skyabyss:full_keeper,limit=1]
+perspective back
+hud off
+waitchunks 100
+wait 40
+cmd skyabyss cinematic stop
+cmd tick rate 5
+record full_keeper 900 4
+wait 500
+cmd skyabyss cinematic stop
+wait 300
+cmd skyabyss cinematic stop
+cmd skyabyss moonworld tide to_dim
+recwait
+cmd tick rate 20
+
+# ---- 光の柱 (2) と羽根: 雲海の灯の目・巡礼者の羽
+cmd gamemode creative
+cmd skyabyss cloudsea enter
+waitchunks 200
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode survival
+cmd execute in skyabyss:cloudsea run tp @s 3 122 -310 180 -10
+waitchunks 100
+wait 40
+cmd skyabyss cloudsea eye
+wait 20
+perspective back
+hud off
+waitchunks 100
+wait 40
+cmd skyabyss cinematic stop
+cmd tick rate 5
+record lamp_eye 500 4
+wait 200
+cmd skyabyss cinematic stop
+recwait
+cmd tick rate 20
+cmd kill @e[type=skyabyss:lamp_eye]
+
+cmd execute in skyabyss:cloudsea run tp @s 3 142 -592 180 -10
+waitchunks 100
+wait 40
+cmd skyabyss cloudsea plume
+wait 20
+perspective back
+hud off
+waitchunks 100
+wait 40
+cmd skyabyss cinematic stop
+cmd tick rate 5
+record pilgrim_plume 600 4
+wait 200
+cmd skyabyss cinematic stop
+recwait
+cmd tick rate 20
+quit

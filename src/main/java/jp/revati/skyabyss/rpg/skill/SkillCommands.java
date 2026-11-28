@@ -126,7 +126,7 @@ public final class SkillCommands {
                                     // 断られた理由が分かるように、今の職・手の武器の職・枠の技を添える
                                     SkillData sd = SkillManager.get(p);
                                     Skill in = sd.slot(slot);
-                                    ctx.getSource().sendSuccess(() -> Component.literal("cast: " + r.name() + " (job " + sd.curJob + ", held " + Job.held(p)
+                                    ctx.getSource().sendSuccess(() -> Component.literal("cast: " + r.name() + (r == SkillManager.CastResult.FAILED ? " [" + SkillManager.lastFailure + "]" : "") + " (job " + sd.curJob + ", held " + Job.held(p)
                                             + ", slot " + (in == null ? "-" : in.id) + ", slots " + String.join(",", sd.slots) + ", bars " + sd.jobBars.keySet()
                                             + ", data#" + System.identityHashCode(sd) + ")"), false);
                                     return r == SkillManager.CastResult.OK ? 1 : 0;

@@ -175,6 +175,8 @@ def block(skill: str, lin: int, bow: bool, total: int, sky: bool) -> list[str]:
     lines.append(f"cmd skyabyss skill learn @s {base} 3")
     if node:
         lines.append(f"cmd skyabyss skill nodeforce @s {node}")
+    if skill in MUTATE:
+        lines.append(f"cmd skyabyss skill mutate @s {base}")
     lines.append(f"cmd skyabyss skill slot @s 1 {base}")
     lines.append("cmd skyabyss skill cooldowns @s")
     # 前の的は奈落へ送って消す (その場で kill すると死の煙が 1 秒ほど残り、落とした腐った肉と一緒に「当たりの白い粒」に見えていた)
@@ -199,9 +201,46 @@ def block(skill: str, lin: int, bow: bool, total: int, sky: bool) -> list[str]:
     return lines
 
 
+# 変異の名 -> 元の技 (rpg/skill/Mutation.java。木の JSON の変異の節は技の名を持たない)
+MUTATION_SKILL = {
+    "cleave_cliff": "titan_cleave", "sweep_tail": "whale_sweep", "rend_blade": "wind_rend", "rain_comet": "sky_rain",
+    "ebb_whirl": "ebb_tide", "lunge_surge": "lunge", "hammer_meteor": "ember_hammer", "trap_mine": "bone_trap",
+    "thunder_cloud": "thunder_bolt", "frozen_sea": "frost_tide",
+}
+# 変異の節 (--runes のとき、nodeforce のあとに skill mutate も打つ)
+MUTATE: set[str] = set()
+
+
+def add_tree_runes() -> list[str]:
+    """--runes: 木の rune・mutation の節のうち VARIANTS に無いものを、n_<節> の名で足す (元の技の撮り方を写す)"""
+    import glob
+    timing = {t[0]: t for t in SKILLS}
+    named = {v[1] for v in VARIANTS.values()}
+    names = []
+    for f in sorted(glob.glob(str(ROOT / "src/main/resources/assets/skyabyss/skill_tree/*.json"))):
+        tree = Path(f).stem
+        for n in json.load(open(f, encoding="utf-8"))["nodes"]:
+            if n.get("kind") not in ("rune", "mutation") or n["id"] in named:
+                continue
+            base = n.get("skill") or MUTATION_SKILL[n["mutation"]]
+            clip = "n_" + n["id"]
+            _, rel, imp, lin, bow = timing[base]
+            SKILLS.append((clip, rel, imp, lin, bow))
+            VARIANTS[clip] = (base, n["id"])
+            JOB_OF[clip] = JOB_OF.get(base, "warrior") if tree in ("deep", "past") else tree
+            for table in (TARGET_BY_SKILL, CASTER_BY_SKILL, TARGET_MOB_BY_SKILL):
+                if base in table:
+                    table[clip] = table[base]
+            if n["kind"] == "mutation":
+                MUTATE.add(clip)
+            names.append(clip)
+    return names
+
+
 def main() -> None:
     # 引数に技の名を渡すと、その技だけの台本 (skill_fx_some.txt) を書く (撮り直し用。clips の json は全部のまま)
-    only = set(sys.argv[1:])
+    runes = sys.argv[1:] == ["--runes"]
+    only = set(add_tree_runes()) if runes else set(sys.argv[1:])
     out: list[str] = []
     out.append("# 技の見た目 (撮影台本)。tools/gen/shots/gen_skill_fx_shots.py が作る。手で直さず、生成器を直す。")
     out.append("# 撮影: bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/skill_fx.txt -PshotsName=skill_fx")
@@ -252,7 +291,7 @@ def main() -> None:
     out.append("cmd skyabyss skill cooldowns @s")
     out.append("quit")
     if only:
-        some = OUT.with_name("skill_fx_some.txt")
+        some = OUT.with_name("skill_fx_runes.txt" if runes else "skill_fx_some.txt")
         with open(some, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(out).replace("-PshotsName=skill_fx", "-PshotsName=skill_fx_some") + "\n")
         print("wrote", some)

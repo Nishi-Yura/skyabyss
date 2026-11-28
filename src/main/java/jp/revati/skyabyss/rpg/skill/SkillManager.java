@@ -152,6 +152,9 @@ public final class SkillManager {
         return SkillData.TakeResult.UNKNOWN;
     }
 
+    // 開発用: 最後に撃てなかった理由 (lang の鍵。開発用の skill cast が出す)
+    public static String lastFailure;
+
     // 開発用: 節を前提・点・素材を問わずに取ったことにする (今の職の木と共有の木から探す)
     public static boolean forceNode(ServerPlayer player, String nodeId) {
         SkillData d = get(player);
@@ -686,6 +689,7 @@ public final class SkillManager {
         // 満ち潮 (呪術師の型の要): マナが半分より多いときの技は待ちが短い (KeystoneEffects)
         gaugeCooldown *= KeystoneEffects.fullTideScale(player);
         String failure = SkillActions.perform(player, skill, rank);
+        lastFailure = failure;
         if (failure != null) {
             Notice.bar(player, ModText.deny(failure));
             player.playNotifySound(Skills.SOUND_FAIL.get(), SoundSource.PLAYERS, 0.6f, 1f);
