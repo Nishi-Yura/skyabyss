@@ -101,16 +101,17 @@ public final class BackGaugeHud {
 
     // 角を落とした板と枠 (1 px)
     public static void frame(GuiGraphics g, int x, int y, int w, int h, int fill, int border) {
-        g.fill(x + 2, y, x + w - 2, y + h, fill);
-        g.fill(x, y + 2, x + w, y + h - 2, fill);
-        g.fill(x + 2, y, x + w - 2, y + 1, border);
-        g.fill(x + 2, y + h - 1, x + w - 2, y + h, border);
-        g.fill(x, y + 2, x + 1, y + h - 2, border);
-        g.fill(x + w - 1, y + 2, x + w, y + h - 2, border);
+        // HUD の札の地 (Plate.hudCard。docs/design/56 の 5)。左の端の筋だけ巨神の色 (border) を残す。fill の色は使わない (どの背も同じ石の地)
+        g.drawManaged(() -> jp.revati.skyabyss.client.ui.Plate.hudCard(g, x, y, x + w, y + h, border, 1f));
     }
 
-    // 文を幅 room に収めて描く (狭い画面で幅が足りなければ、はみ出す分を切る。枠の外へは出さない)
+    // 文を幅 room に収めて描く。札の幅は文に合わせてあるので普通は等倍のまま。狭い画面で入らないときだけ、
+    // 切らずに Marquee で縮めて収める (docs/design/56 の 1「字」の最後の手)
     public static void text(GuiGraphics g, Font font, Component text, int x, int y, int room, int color) {
-        g.drawString(font, Language.getInstance().getVisualOrder(font.substrByWidth(text, room)), x, y, color, true);
+        if (font.width(text) <= room) {
+            g.drawString(font, text, x, y, color, true);
+            return;
+        }
+        jp.revati.skyabyss.client.ui.Marquee.draw(g, font, Language.getInstance().getVisualOrder(text), x, y, room, color, true);
     }
 }

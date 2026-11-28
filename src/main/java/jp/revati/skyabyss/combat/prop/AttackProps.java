@@ -68,6 +68,8 @@ public final class AttackProps {
         ENTITIES.register(bus);
     }
 
+    private static final boolean PROP_LOG = "1".equals(System.getenv("SKYABYSS_PROP_LOG"));
+
     @Nullable
     private static AttackProp make(ServerLevel level, String kind, @Nullable Entity owner) {
         var holder = TYPES.get(kind);
@@ -75,6 +77,11 @@ public final class AttackProps {
             return null;
         }
         AttackProp p = new AttackProp(holder.get(), level, kind);
+        if (PROP_LOG) {
+            // 撮影の確かめ用 (SKYABYSS_PROP_LOG=1)。どの形が誰から出たかをログに残す (tools/gen/shots/gen_enemy_fx_shots.py)
+            jp.revati.skyabyss.SkyAbyss.LOGGER.info("[prop] {} by {}", kind,
+                    owner == null ? "-" : net.minecraft.world.entity.EntityType.getKey(owner.getType()).getPath());
+        }
         if (owner instanceof jp.revati.skyabyss.titan.group.GroupOwned g) {
             p.setGroupId(g.groupId());
         }
@@ -242,12 +249,66 @@ public final class AttackProps {
     }
 
     // 床から突き出る形を、delay tick 後に出す (予告の始まりに呼んで、打つ瞬間に合わせる)
+    // 試作 d (技の見た目) の燃え尽きの間 (tick)。形の命はこの分だけ長く、d 以外の見た目ではこの分を描かない
+    private static final Map<String, Integer> AFTERBURN = Map.ofEntries(Map.entry("ss_ember_orb", 22), Map.entry("ss_frost_tide", 36),
+            Map.entry("ss_thunder_bolt", 14), Map.entry("ss_blink", 16), Map.entry("ss_stardust", 20), Map.entry("ss_titan_cleave", 26),
+            Map.entry("ss_rock_call", 28), Map.entry("ss_whale_sweep", 24),
+            Map.entry("ss_shield_rush", 22),
+            Map.entry("ss_shield_bash", 16),
+            Map.entry("ss_bone_swing", 24),
+            Map.entry("ss_spin_cut", 22),
+            Map.entry("ss_lunge", 20),
+            Map.entry("ss_backstep", 20),
+            Map.entry("ss_mist_veil", 24),
+            Map.entry("ss_twin_fang", 18),
+            Map.entry("ss_wind_rend_fly", 16),
+            Map.entry("ss_cloud_pierce_fly", 18),
+            Map.entry("ss_bone_trap", 22),
+            Map.entry("ss_sky_rain", 24),
+            Map.entry("ss_sky_rain_fall", 14),
+            Map.entry("ss_snare_shot", 24),
+            Map.entry("ss_snare_shot_fly", 10),
+            Map.entry("ss_ward_song", 20),
+            Map.entry("ss_ebb_tide", 16),
+            Map.entry("ss_cycle_song", 20),
+            Map.entry("ss_curse_mark", 20),
+            Map.entry("ss_lamp_charm", 24),
+            Map.entry("ss_temper", 22),
+            Map.entry("ss_ember_hammer", 20),
+            Map.entry("ss_ash_scatter", 24),
+            Map.entry("ss_forge_stomp", 14),
+            Map.entry("ss_spark_burst", 12),
+            Map.entry("ss_deep_pull", 18),
+            Map.entry("ss_deep_echo", 20),
+            Map.entry("ss_deep_maw", 16),
+            Map.entry("ss_echo_strike", 14),
+            Map.entry("ss_grave_bell_fall", 16),
+            Map.entry("ss_final_light", 14),
+            Map.entry("ss_stardust_fall", 10),
+            Map.entry("sk_hex_0", 8), Map.entry("sk_hex_1", 8), Map.entry("sk_hex_2", 8), Map.entry("sk_hex_3", 8), Map.entry("sk_hex_4", 8),
+            Map.entry("sk_el_stone", 8), Map.entry("sk_el_wind", 8), Map.entry("sk_el_tide", 8), Map.entry("sk_el_ash", 8), Map.entry("sk_el_bone", 8), Map.entry("sk_ch_rune", 8), Map.entry("sk_ch_rewrite", 8), Map.entry("sk_ch_mutation", 8), Map.entry("sk_ch_secret", 8), Map.entry("sk_mastery_3", 8), Map.entry("sk_mastery_5", 8),
+            Map.entry("my_sky_hand", 12), Map.entry("my_warden", 12), Map.entry("my_balance", 10), Map.entry("my_big_bell", 14), Map.entry("my_melt", 6), Map.entry("my_pull", 12), Map.entry("my_life_lamp", 8), Map.entry("my_gaze", 6), Map.entry("my_new_moon", 12), Map.entry("my_rewind", 12), Map.entry("my_moth", 10), Map.entry("my_chase_mark", 10), Map.entry("my_promise", 6), Map.entry("my_silence", 12), Map.entry("my_clap", 12),
+            Map.entry("pa_quake", 10), Map.entry("pa_whirl", 10), Map.entry("pa_ebb", 10), Map.entry("pa_brand", 10), Map.entry("pa_brand_burst", 10), Map.entry("pa_curse", 10), Map.entry("lg_whale_rise", 10), Map.entry("lg_whale_wave", 10), Map.entry("lg_whale_fall", 10), Map.entry("lg_tide_rise", 10), Map.entry("lg_tide_wave", 10), Map.entry("lg_storm_rise", 10), Map.entry("lg_storm_wave", 10), Map.entry("lg_ember_rise", 10), Map.entry("lg_ember_wave", 10), Map.entry("lg_moon_rise", 10), Map.entry("lg_moon_wave", 10), Map.entry("lg_moon_fall", 10), Map.entry("lg_light_rise", 10), Map.entry("lg_light_wave", 10), Map.entry("gx_smash", 10), Map.entry("gx_cleaver", 10), Map.entry("gx_forge", 10), Map.entry("gx_temper", 10), Map.entry("gx_ash", 10), Map.entry("gx_thunder", 10), Map.entry("gx_fire", 10), Map.entry("gx_freeze", 10), Map.entry("gx_pierce", 0), Map.entry("gx_trap", 10), Map.entry("gx_shadow", 10), Map.entry("gx_lone", 10), Map.entry("gx_ward", 10), Map.entry("gx_tide", 10), Map.entry("gx_curse", 10),
+            Map.entry("bone_spike", 8), Map.entry("tentacle", 8), Map.entry("crystal_spike", 8), Map.entry("lava_pillar", 8), Map.entry("ice_spike", 8), Map.entry("water_spout", 8), Map.entry("lightning", 8), Map.entry("shell_spike", 8), Map.entry("spore", 8), Map.entry("whirlwind", 8), Map.entry("light_pillar", 8));
+
+    // 神器・粉の技・伝説・型の放ち・通常攻撃と印 (sk_) は呼ぶ側が燃え尽きを足さないので、床から出す所 (rise・riseLater) で命に足す (技 ss_ は SkillProps が足す)
+    // 敵の攻撃の形のうち、試作 d で燃え尽きる形 (床から出る形)
+    private static final java.util.Set<String> ENEMY_D = java.util.Set.of("bone_spike", "tentacle", "crystal_spike", "lava_pillar", "ice_spike", "water_spout", "lightning", "shell_spike", "spore", "whirlwind", "light_pillar");
+
+    static int extraBurn(String kind) {
+        return kind.startsWith("my_") || kind.startsWith("pa_") || kind.startsWith("lg_") || kind.startsWith("gx_") || kind.startsWith("sk_") || ENEMY_D.contains(kind) ? afterburn(kind) : 0;
+    }
+
+    public static int afterburn(String kind) {
+        return AFTERBURN.getOrDefault(kind, 0);
+    }
+
     public static void riseLater(ServerLevel level, String kind, @Nullable Entity owner, Vec3 at, float yaw, float size, int linger, int delay) {
         AttackProp p = make(level, kind, owner);
         if (p == null) {
             return;
         }
-        p.setup(AttackProp.RISE, at, at, Math.max(0, delay), AttackProp.RISE_IN, delay + linger, size, 0f, yaw);
+        p.setup(AttackProp.RISE, at, at, Math.max(0, delay), AttackProp.RISE_IN, delay + linger + extraBurn(kind), size, 0f, yaw);
         spawn(level, p);
     }
 
@@ -277,7 +338,7 @@ public final class AttackProps {
         if (p == null) {
             return;
         }
-        p.setup(AttackProp.RISE, at, at, 0, AttackProp.RISE_IN, linger, size, 0f, yaw);
+        p.setup(AttackProp.RISE, at, at, 0, AttackProp.RISE_IN, linger + extraBurn(kind), size, 0f, yaw);
         spawn(level, p);
     }
 
@@ -288,7 +349,7 @@ public final class AttackProps {
             return;
         }
         int ft = Math.max(2, Math.min(warn, fallTicks));
-        p.setup(AttackProp.FALL, at, at, warn - ft, ft, linger, size, height, level.random.nextFloat() * 360f);
+        p.setup(AttackProp.FALL, at, at, warn - ft, ft, linger + afterburn(kind), size, height, level.random.nextFloat() * 360f);
         spawn(level, p);
     }
 
@@ -301,7 +362,8 @@ public final class AttackProps {
         int ft = Math.max(2, Math.min(warn, flight));
         Vec3 d = to.subtract(from);
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
-        p.setup(AttackProp.TOSS, from, to, warn - ft, ft, linger, size, arc, yaw);
+        // 敵の床から出る形を投げるとき (帯の撃ち出しの晶の棘) も燃え尽きの分を足す。足さないと d 以外の見た目で最後の分が欠ける
+        p.setup(AttackProp.TOSS, from, to, warn - ft, ft, linger + (ENEMY_D.contains(kind) ? afterburn(kind) : 0), size, arc, yaw);
         spawn(level, p);
     }
 
@@ -314,7 +376,7 @@ public final class AttackProps {
         }
         Vec3 d = to.subtract(from);
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
-        p.setup(AttackProp.TOSS, from, to, 0, Math.max(1, flight), 0, size, 0f, yaw);
+        p.setup(AttackProp.TOSS, from, to, 0, Math.max(1, flight), afterburn(kind), size, 0f, yaw);
         spawn(level, p);
         return p;
     }

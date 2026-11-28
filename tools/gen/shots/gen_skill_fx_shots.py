@@ -4,7 +4,7 @@
 使い方 (リポジトリ直下で):  python tools/gen/shots/gen_skill_fx_shots.py
 同時に tools/shots/skill_fx_clips.json を書く (動画の fps と、当たりの位置。tools/site/encode_skill_fx_clips.py が読む)。
 
-台本の作り (25 本の能動の技、一本ずつ、昼の三人称の背中側だけ。一本が一つの動画):
+台本の作り (技の木 v3 の能動の技 30 本、一本ずつ、昼の三人称の背中側だけ。一本が一つの動画):
   - 的は、自分の前 3.8 ブロック・右へ 2.2 ブロック寄せたMod の敵 (野盗。NoAI・燃えない)。撃つ前に同じ名のハスクを消してから置く
     (kill は対象が無いと「No entity was found」で止まるので、execute if で守る)。
   - 三人称は後ろ (THIRD_PERSON_BACK) の視点。カメラは体の後ろ 4 ブロック、的は前 3.8 ブロックなので、
@@ -21,6 +21,7 @@
   - 撮る前に、天候を晴れにして、前の技の的・矢・落ちた肉を消す。
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -37,28 +38,47 @@ SKILLS = [
     ("wind_rend", 1, 5, 14, False),
     ("ward_song", 1, 8, 14, False),
     ("ebb_tide", 1, 6, 14, False),
-    ("cycle_song", 1, 8, 18, False),
     ("temper", 0, 6, 20, False),
     ("ember_hammer", 1, 5, 20, False),
     ("ash_scatter", 0, 8, 20, False),
     ("cloud_pierce", 1, 30, 34, True),
     ("bone_trap", 0, 11, 20, False),
     ("sky_rain", 0, 4, 40, True),
-    # 木 v2 (48) で足した技 (client/skill/fx/FxTree の c.at と合わせる)
-    ("shield_bash", 0, 2, 14, False),
-    ("bone_swing", 3, 6, 22, False),
-    ("spin_cut", 0, 5, 18, False),
+    # 技の木 v3 の 4 つ目の技と魔法使い (2026-11-28。SkillProps の put/fly の遅れと合わせる)
+    ("shield_rush", 0, 2, 12, False),
     ("twin_fang", 0, 4, 14, False),
-    ("spark_burst", 0, 1, 16, False),
-    ("snare_shot", 0, 2, 16, True),
-    ("stardust", 0, 4, 20, False),
+    ("forge_stomp", 0, 3, 14, False),
+    ("bow_spirit", 0, 10, 60, True),
+    ("blink", 0, 2, 14, False),
+    ("thunder_bolt", 0, 2, 12, False),
+    ("ember_orb", 0, 10, 16, False),
+    ("frost_tide", 0, 2, 14, False),
+    ("lamp_charm", 0, 4, 40, False),
+    ("curse_mark", 0, 3, 40, False),
+    # 淵・前世 (どの職でも。戦士で撮る)
     ("deep_pull", 0, 6, 16, False),
     ("deep_echo", 2, 12, 30, False),
     ("deep_maw", 0, 8, 16, False),
     ("echo_strike", 1, 9, 14, False),
     ("grave_bell", 3, 9, 20, False),
     ("final_light", 0, 6, 20, False),
+    # 刻印の変化 (木の rune の節で元の技が別の名の技になる。VARIANTS の節を nodeforce で取って元の技を撃つ)
+    ("shield_bash", 0, 2, 14, False),
+    ("bone_swing", 3, 6, 22, False),
+    ("spin_cut", 0, 5, 18, False),
+    ("mist_veil", 0, 3, 30, False),
+    ("spark_burst", 0, 1, 16, False),
+    ("snare_shot", 0, 2, 40, True),
+    ("stardust", 0, 4, 20, False),
+    ("cycle_song", 1, 8, 24, False),
 ]
+# 変化の名 -> (元の技, 木の節)
+VARIANTS = {
+    "shield_bash": ("shield_rush", "bash_rush"), "bone_swing": ("titan_cleave", "deep_blade"),
+    "spin_cut": ("whale_sweep", "spin_sweep"), "mist_veil": ("lunge", "veil_lunge"),
+    "spark_burst": ("forge_stomp", "spark_stomp"), "snare_shot": ("cloud_pierce", "snare_pierce"),
+    "stardust": ("thunder_bolt", "stardust_bolt"), "cycle_song": ("ward_song", "cycle_ward"),
+}
 
 # 技の職 (職の木。淵・前世の技はどの職でも使えるので戦士で撮る)
 JOB_OF = {
@@ -67,7 +87,9 @@ JOB_OF = {
     "ward_song": "shaman", "ebb_tide": "shaman", "cycle_song": "shaman",
     "temper": "smith", "ember_hammer": "smith", "ash_scatter": "smith", "spark_burst": "smith",
     "cloud_pierce": "archer", "bone_trap": "archer", "sky_rain": "archer", "snare_shot": "archer",
-    "stardust": "mage",
+    "shield_rush": "warrior", "forge_stomp": "smith", "bow_spirit": "archer", "blink": "mage",
+    "thunder_bolt": "mage", "shield_bash": "warrior", "bone_swing": "warrior", "spin_cut": "warrior", "mist_veil": "assassin",
+    "spark_burst": "smith", "snare_shot": "archer", "stardust": "mage", "cycle_song": "shaman", "ember_orb": "mage", "frost_tide": "mage", "lamp_charm": "shaman", "curse_mark": "shaman",
 }
 STARTER = {"warrior": "shrine_sword", "smith": "shrine_hammer", "mage": "shrine_staff", "archer": "shrine_bow", "assassin": "shrine_dagger", "shaman": "shrine_bell_staff"}
 
@@ -90,7 +112,9 @@ TARGET_POS = "-1.0 -60 3.5"
 # 突進は前 25 度の中に的が無いと「的がない」で撃てない (27 度の既定の的では失敗していた)。的を真っすぐ前へ
 # 突進 (lunge) は的を体の真正面に置くと、後ろのカメラから見て体に隠れて消える (撮った絵で無いのを確かめた)。右へずらす
 # 足止めの矢は狙いの角が狭い (15 度) ので、的を正面に置く
-TARGET_BY_SKILL = {"lunge": "-1.6 -60 6.5", "sky_rain": "-0.5 -60 7.5", "snare_shot": "0.2 -60 6.0"}
+# 盾の突進は踏み込みと同じ狙い、呪いの印は視線の先の一体 (的が無いと「的がない」で撃てない)
+TARGET_BY_SKILL = {"lunge": "-1.6 -60 6.5", "shield_rush": "-1.6 -60 6.5", "shield_bash": "-1.6 -60 6.5", "mist_veil": "-1.6 -60 6.5",
+                   "snare_shot": "0.2 -60 6.0", "sky_rain": "-0.5 -60 7.5", "curse_mark": "0.5 -60 6.0", "bone_swing": "0.5 -60 3.2"}
 # 体の向きを技ごとに変える (yaw pitch)。天の驟雨は視線の先 (24 ブロック) の地面に降るので、少し下を向いて前 7 ブロックへ降らせる
 # (目の高さ 1.62 から 13 度下 = 前 7 ブロックの地面。的はその 1 ブロック右で、降る輪の中)
 # 合図も視線の先 (地面・相手の足もと) に立つので、同じく前 7 ブロックの地面へ
@@ -106,7 +130,7 @@ TARGET_MOB_DEFAULT = "skyabyss:bandit"
 def husk_for(skill: str) -> str:
     # 体力を 500 にして、当たりで倒れない (倒れると死の煙が出る)
     return (f"summon {TARGET_MOB_BY_SKILL.get(skill, TARGET_MOB_DEFAULT)} {TARGET_BY_SKILL.get(skill, TARGET_POS)} "
-            "{NoAI:1b,Silent:1b,Health:500f,attributes:[{id:\"minecraft:max_health\",base:500.0d}]}")
+            "{NoAI:1b,Silent:1b,Health:500f,attributes:[{id:\"minecraft:generic.max_health\",base:500.0d}]}")
 
 
 # 三人称は視野を狭めて、体と的を大きく撮る (カメラの距離は既定の 4 ブロックのまま。FOV だけ変える)
@@ -138,14 +162,22 @@ def block(skill: str, lin: int, bow: bool, total: int, sky: bool) -> list[str]:
     lines.append("wait 30")
     # 職は職の間で替える (48)。技の職にして、その職の始めの武器を持つ (弓の技は弓と矢)
     job = JOB_OF.get(skill, "warrior")
+    base, node = VARIANTS.get(skill, (skill, None))
+    if node:
+        # 前の変化の節が残らないように、覚えた技を全部忘れてから
+        lines.append("cmd skyabyss skill forget @s")
     lines.append(f"cmd skyabyss job choose {job}")
     if bow:
         lines.append("cmd item replace entity @s weapon.mainhand with minecraft:bow")
         lines.append("cmd give @s minecraft:arrow 64")
     else:
         lines.append(f"cmd item replace entity @s weapon.mainhand with skyabyss:{STARTER[job]}")
-    lines.append(f"cmd skyabyss skill learn @s {skill} 3")
-    lines.append(f"cmd skyabyss skill slot @s 1 {skill}")
+    lines.append(f"cmd skyabyss skill learn @s {base} 3")
+    if node:
+        lines.append(f"cmd skyabyss skill nodeforce @s {node}")
+    if skill in MUTATE:
+        lines.append(f"cmd skyabyss skill mutate @s {base}")
+    lines.append(f"cmd skyabyss skill slot @s 1 {base}")
     lines.append("cmd skyabyss skill cooldowns @s")
     # 前の的は奈落へ送って消す (その場で kill すると死の煙が 1 秒ほど残り、落とした腐った肉と一緒に「当たりの白い粒」に見えていた)
     lines.append("cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~")
@@ -153,6 +185,8 @@ def block(skill: str, lin: int, bow: bool, total: int, sky: bool) -> list[str]:
     lines.append("cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]")
     lines.append(f"cmd {husk_for(skill)}")
     lines.append("wait 10")
+    # 淵・前世の技は 18 x 1.15 = 21 のマナ (はじめの最大 20 では撃てない。遊びでは精神の能力値で増える)。撮るときは最大を上げる
+    lines.append("cmd attribute @s skyabyss:max_mana base set 200")
     lines.append("cmd skyabyss skill mana @s full")
     # 録画は、撃つ CLIP_PRE tick 前から。撃つのは cmd で、録画の間に進む
     lines.append(f"record {skill} {total} {CLIP_FPS}")
@@ -167,7 +201,46 @@ def block(skill: str, lin: int, bow: bool, total: int, sky: bool) -> list[str]:
     return lines
 
 
+# 変異の名 -> 元の技 (rpg/skill/Mutation.java。木の JSON の変異の節は技の名を持たない)
+MUTATION_SKILL = {
+    "cleave_cliff": "titan_cleave", "sweep_tail": "whale_sweep", "rend_blade": "wind_rend", "rain_comet": "sky_rain",
+    "ebb_whirl": "ebb_tide", "lunge_surge": "lunge", "hammer_meteor": "ember_hammer", "trap_mine": "bone_trap",
+    "thunder_cloud": "thunder_bolt", "frozen_sea": "frost_tide",
+}
+# 変異の節 (--runes のとき、nodeforce のあとに skill mutate も打つ)
+MUTATE: set[str] = set()
+
+
+def add_tree_runes() -> list[str]:
+    """--runes: 木の rune・mutation の節のうち VARIANTS に無いものを、n_<節> の名で足す (元の技の撮り方を写す)"""
+    import glob
+    timing = {t[0]: t for t in SKILLS}
+    named = {v[1] for v in VARIANTS.values()}
+    names = []
+    for f in sorted(glob.glob(str(ROOT / "src/main/resources/assets/skyabyss/skill_tree/*.json"))):
+        tree = Path(f).stem
+        for n in json.load(open(f, encoding="utf-8"))["nodes"]:
+            if n.get("kind") not in ("rune", "mutation") or n["id"] in named:
+                continue
+            base = n.get("skill") or MUTATION_SKILL[n["mutation"]]
+            clip = "n_" + n["id"]
+            _, rel, imp, lin, bow = timing[base]
+            SKILLS.append((clip, rel, imp, lin, bow))
+            VARIANTS[clip] = (base, n["id"])
+            JOB_OF[clip] = JOB_OF.get(base, "warrior") if tree in ("deep", "past") else tree
+            for table in (TARGET_BY_SKILL, CASTER_BY_SKILL, TARGET_MOB_BY_SKILL):
+                if base in table:
+                    table[clip] = table[base]
+            if n["kind"] == "mutation":
+                MUTATE.add(clip)
+            names.append(clip)
+    return names
+
+
 def main() -> None:
+    # 引数に技の名を渡すと、その技だけの台本 (skill_fx_some.txt) を書く (撮り直し用。clips の json は全部のまま)
+    runes = sys.argv[1:] == ["--runes"]
+    only = set(add_tree_runes()) if runes else set(sys.argv[1:])
     out: list[str] = []
     out.append("# 技の見た目 (撮影台本)。tools/gen/shots/gen_skill_fx_shots.py が作る。手で直さず、生成器を直す。")
     out.append("# 撮影: bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/skill_fx.txt -PshotsName=skill_fx")
@@ -197,6 +270,8 @@ def main() -> None:
     out.append("")
     clips: dict[str, dict] = {}
     for skill, rel, imp, lin, bow in SKILLS:
+        if only and skill not in only:
+            continue
         sky = skill == "sky_rain"
         total = clip_ticks(lin, sky)
         # 当たりの絵 (印): 撃った tick からの当たり (imp) の 1 tick 後。録り始めからは CLIP_PRE を足す
@@ -215,6 +290,12 @@ def main() -> None:
     out.append("cmd time set noon")
     out.append("cmd skyabyss skill cooldowns @s")
     out.append("quit")
+    if only:
+        some = OUT.with_name("skill_fx_runes.txt" if runes else "skill_fx_some.txt")
+        with open(some, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(out).replace("-PshotsName=skill_fx", "-PshotsName=skill_fx_some") + "\n")
+        print("wrote", some)
+        return
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out) + "\n")

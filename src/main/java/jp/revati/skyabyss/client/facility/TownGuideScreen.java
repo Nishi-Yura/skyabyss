@@ -1,5 +1,7 @@
 package jp.revati.skyabyss.client.facility;
 
+import jp.revati.skyabyss.client.ui.Paper;
+import jp.revati.skyabyss.client.ui.LedgerStage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,11 +23,15 @@ import net.minecraft.sounds.SoundEvents;
 //   施設の名前・ひとこと・いまの場所からの距離。案内中の施設には「案内中」。行を押すと、その戸までの灯りがともり画面が閉じる。
 //   下に「案内をやめる」(案内中だけ) と「閉じる」。板は黄金比の大きい板 (client/ui/Golden。docs/design/56): 一行目に手引き、その下に一覧 (行 13)、下の段に釦
 public class TownGuideScreen extends Screen {
-    private static final Golden.Layout LAYOUT = Golden.Layout.large(Golden.FOOT);
-    private static final Golden.Box LIST = LAYOUT.body().afterTop(Golden.ROW);
+    // 組み方は帳の類の「黒に書いて、目録は帯に」(client/ui/LedgerStage。docs/design/56 の 2.1): 行き先の一覧は左の黒い紙にじかに (種類の色は意味の色)、
+    // 右の生成りの帯に題・手引き・「案内をやめる」「閉じる」
+    private static final Golden.Box LIST = new Golden.Box(LedgerStage.PAGE_X - 6, LedgerStage.PAGE_Y, LedgerStage.PAGE_W + 6, 184);
+    private static final int BTN_X = LedgerStage.INDEX_X;
+    private static final int STOP_Y = 176;
+    private static final int CLOSE_Y = 194;
     private static final int ROW_H = Golden.ROW;
     private static final int HEAD_H = Golden.ROW;
-    private static final int BTN_W = Golden.S89;
+    private static final int BTN_W = LedgerStage.INDEX_W - 4;
     private static final int BTN_H = Golden.BTN;
     private final jp.revati.skyabyss.client.ui.UiFit fit = new jp.revati.skyabyss.client.ui.UiFit();
 
@@ -69,26 +75,22 @@ public class TownGuideScreen extends Screen {
 
     @Override
     protected void init() {
-        fit.fit(width, height, Golden.L_W, Golden.L_H, 3f);
-        w = Golden.L_W;
-        h = Golden.L_H;
+        fit.fit(width, height, LedgerStage.W, LedgerStage.H, 3f);
+        w = LedgerStage.W;
+        h = LedgerStage.H;
         x0 = 0;
         y0 = 0;
         listX = LIST.x();
         listY = LIST.y();
         listW = LIST.w();
         listH = LIST.h();
-        rows.setViewport(listX + 2, listY + 2, listW - 3, listH - 4);
+        rows.setViewport(listX, listY, listW, listH);
         rows.setContentHeight(contentHeight());
-    }
-
-    private int buttonY() {
-        return LAYOUT.foot().y() + 4;
     }
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        g.fillGradient(0, 0, width, height, 0x800A0E1E, 0xA00A0E1E);
+        Paper.dim(g, width, height);
     }
 
     @Override
@@ -97,20 +99,23 @@ public class TownGuideScreen extends Screen {
         int mx = (int) Math.floor(fit.x(sx));
         int my = (int) Math.floor(fit.y(sy));
         fit.begin(g);
-        Golden.panel(g, LAYOUT.panel());
-        Golden.headLine(g, LAYOUT);
+        LedgerStage.backdrop(g, fit, width, height, LedgerStage.HEAD_NONE, false);
         Font font = this.font;
-        Golden.Box head = LAYOUT.head();
-        FacilityUi.gem(g, head.x() + 4, head.y() + head.h() / 2);
-        g.drawString(font, title, head.x() + 10, Golden.textY(head.y(), head.h()), FacilityUi.TEXT, false);
-        jp.revati.skyabyss.client.ui.FitText.draw(g, font, net.minecraft.network.chat.Component.literal(Component.translatable("gui.skyabyss.town_guide.hint").getString()),
-                LAYOUT.body().x() + Golden.S5, Golden.textY(LAYOUT.body().y(), Golden.ROW), LAYOUT.body().w() - Golden.S13, FacilityUi.DIM, false);
-        Golden.recess(g, LIST);
+        LedgerStage.indexHead(g, font, title);
+        int hy = 32;
+        for (net.minecraft.util.FormattedCharSequence l : font.split(Component.literal(Component.translatable("gui.skyabyss.town_guide.hint").getString()), LedgerStage.INDEX_W - 4)) {
+            if (hy + 9 > STOP_Y - 4) {
+                break;
+            }
+            g.drawString(font, l, LedgerStage.INDEX_X + 2, hy, Paper.INK_SOFT, false);
+            hy += ROW_H;
+        }
         String current = TownGuideClient.currentId();
         Minecraft mc = Minecraft.getInstance();
         rows.begin(g);
         int y = rows.top();
         int right = rows.x() + rows.width() - (rows.scrollable() ? ScrollPanel.GUTTER : 0);
+        TownGuideNetwork.Entry shown = null;
         for (Line l : lines) {
             int lh = l.head ? HEAD_H : ROW_H;
             if (y + lh >= rows.y() && y <= rows.y() + rows.height()) {
@@ -118,19 +123,22 @@ public class TownGuideScreen extends Screen {
                 if (l.head) {
                     // 見出し: 色の札と種類の名前、下に細い線
                     g.fill(rows.x() + 2, y + 4, rows.x() + 8, y + 10, c);
-                    g.renderOutline(rows.x() + 1, y + 3, 8, 8, 0xFF0A0E1E);
+                    g.renderOutline(rows.x() + 1, y + 3, 8, 8, 0xFF0F121A);
                     g.drawString(font, Component.translatable("gui.skyabyss.town_guide.group." + l.group.id), rows.x() + 13, Golden.textY(y, lh), c, false);
                     g.fill(rows.x() + 2, y + lh - 1, right - 2, y + lh, (c & 0x00FFFFFF) | 0x50000000);
                 } else {
                     TownGuideNetwork.Entry e = l.entry;
                     boolean hover = mx >= rows.x() && mx < right && my >= Math.max(y, rows.y()) && my < Math.min(y + lh, rows.y() + rows.height());
                     boolean on = e.id().equals(current);
+                    if (hover || (on && shown == null)) {
+                        shown = e;
+                    }
                     if (hover || on) {
-                        g.fill(rows.x() + 1, y, right - 1, y + lh - 1, on ? 0xFF222C52 : FacilityUi.ROW_HOVER);
+                        g.fill(rows.x() + 1, y, right - 1, y + lh - 1, on ? 0xFF2C2434 : FacilityUi.ROW_HOVER);
                     }
                     // 灯りの印 (小さな菱形の灯)
                     int lx = rows.x() + 6;
-                    g.fill(lx - 1, y + 3, lx + 2, y + 10, 0xFF0A0E1E);
+                    g.fill(lx - 1, y + 3, lx + 2, y + 10, 0xFF0F121A);
                     g.fill(lx, y + 4, lx + 1, y + 9, c);
                     g.fill(lx - 2, y + 5, lx + 3, y + 8, c);
                     g.fill(lx - 3, y + 6, lx + 4, y + 7, (c & 0x00FFFFFF) | 0x80000000);
@@ -150,51 +158,61 @@ public class TownGuideScreen extends Screen {
                     g.drawString(font, far, right - 4 - fw, Golden.textY(y, lh), on ? FacilityUi.TEAL : FacilityUi.DIM, false);
                     int dx = nx + Math.max(78, font.width(name) + 8);
                     int room = right - 10 - fw - dx;
-                    if (room > 30) {
-                        jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.translatable("gui.skyabyss.town_guide.place." + e.id() + ".desc"), dx, Golden.textY(y, lh), room,
-                                FacilityUi.DIM, false);
+                    // ひとことは入るときだけ (縮めた字は使わない。入らない分は流す)
+                    Component desc = Component.translatable("gui.skyabyss.town_guide.place." + e.id() + ".desc");
+                    // 行に入るときだけ等倍で。入らないものは右の欄に (乗せた行・案内中の行)
+                    if (font.width(desc) <= room) {
+                        g.drawString(font, desc, dx, Golden.textY(y, lh), FacilityUi.DIM, false);
                     }
                 }
             }
             y += lh;
         }
         rows.end(g);
-        rows.drawBar(g, 0xFF0A0E1E, FacilityUi.TEAL);
-        // 釦 (下の段)
-        int by = buttonY();
-        Golden.Box foot = LAYOUT.foot();
-        if (current != null) {
-            button(g, foot.x(), by, Component.translatable("gui.skyabyss.town_guide.stop"), mx, my);
+        rows.drawBar(g, 0xFF0F121A, FacilityUi.TEAL);
+        if (shown != null) {
+            // 乗せた行 (なければ案内中の行) のひとことを、右の欄の手引きの下に
+            int dy = hy + 6;
+            jp.revati.skyabyss.client.ui.Plate.rule(g, LedgerStage.INDEX_X - 4, dy - 4, LedgerStage.INDEX_W + 8);
+            g.drawString(font, Component.translatable("gui.skyabyss.town_guide.place." + shown.id()), LedgerStage.INDEX_X + 2, dy + 2, FacilityUi.GOLD, false);
+            dy += 15;
+            for (net.minecraft.util.FormattedCharSequence l : font.split(Component.translatable("gui.skyabyss.town_guide.place." + shown.id() + ".desc"), LedgerStage.INDEX_W - 4)) {
+                if (dy + 9 > STOP_Y - 4) {
+                    break;
+                }
+                g.drawString(font, l, LedgerStage.INDEX_X + 2, dy, Paper.INK_SOFT, false);
+                dy += 11;
+            }
         }
-        button(g, foot.right() - BTN_W, by, Component.translatable("gui.skyabyss.town_guide.close"), mx, my);
+        // 釦 (帯の下)
+        if (current != null) {
+            button(g, BTN_X, STOP_Y, Component.translatable("gui.skyabyss.town_guide.stop"), mx, my);
+        }
+        button(g, BTN_X, CLOSE_Y, Component.translatable("gui.skyabyss.town_guide.close"), mx, my);
         fit.end(g);
     }
 
     private void button(GuiGraphics g, int x, int y, Component label, int mx, int my) {
         boolean hover = mx >= x && mx < x + BTN_W && my >= y && my < y + BTN_H;
-        g.fill(x, y, x + BTN_W, y + BTN_H, hover ? FacilityUi.ROW_HOVER : FacilityUi.ROW);
-        g.renderOutline(x, y, BTN_W, BTN_H, hover ? FacilityUi.TEAL : FacilityUi.LINE);
-        g.drawCenteredString(font, label, x + BTN_W / 2, Golden.textY(y, BTN_H), hover ? FacilityUi.TEXT : FacilityUi.DIM);
+        Paper.button(g, font, x, y, BTN_W, BTN_H, label, false, Paper.state(true, hover));
     }
 
     @Override
     public boolean mouseClicked(double sx, double sy, int button) {
         double mx = fit.x(sx);
         double my = fit.y(sy);
-        Golden.Box foot = LAYOUT.foot();
         if (button == 0) {
             if (rows.mouseClicked(mx, my, button)) {
                 return true;
             }
-            int by = buttonY();
-            if (my >= by && my < by + BTN_H) {
-                if (TownGuideClient.currentId() != null && mx >= foot.x() && mx < foot.x() + BTN_W) {
+            if (mx >= BTN_X && mx < BTN_X + BTN_W) {
+                if (TownGuideClient.currentId() != null && my >= STOP_Y && my < STOP_Y + BTN_H) {
                     TownGuideClient.pick("");
                     click();
                     onClose();
                     return true;
                 }
-                if (mx >= foot.right() - BTN_W && mx < foot.right()) {
+                if (my >= CLOSE_Y && my < CLOSE_Y + BTN_H) {
                     click();
                     onClose();
                     return true;

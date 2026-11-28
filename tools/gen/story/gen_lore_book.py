@@ -1,8 +1,8 @@
-"""伝承の書のテクスチャ (GUI の見開き・しおりなどの部品・知らせの札・アイテム 2 種) を作る。
+"""伝承の書のアイテムの絵 (書と破れた頁) を作る。見開きの案 (a/b/c) は見比べの絵だけで、ゲームの画面は client/ui/BookPlate がコードで描く。
 
 使い方 (リポジトリ直下):
     python tools/gen/story/gen_lore_book.py            3 案 (a/b/c) を docs/review/lore_book_roughs/ に書き、比較画像を作る
-    python tools/gen/story/gen_lore_book.py --install b  b 案をゲームの場所 (textures/gui/lore/, textures/item/) へ写す
+    python tools/gen/story/gen_lore_book.py --install b  b 案のアイテムの絵をゲームの場所 (textures/item/) へ写す
 
 3 案:
   a = 羊皮紙と革: こげ茶の革の表紙に縫い目、温かい羊皮紙、青緑のしおり紐
@@ -10,7 +10,6 @@
   c = 鯨骨の装丁: 象牙色の骨の表紙に真鍮の留め具、羊皮紙、青緑のしおり紐
 
 密度は 32px (GUI の 1 単位 = 2 画素)。見開きは 304x192 単位 = 608x384 画素。
-部品の位置は LoreBookScreen の Sprite と合わせる (変えたら両方直す)。
 乱数は seed 付きの numpy 生成器だけを使う。
 """
 from __future__ import annotations
@@ -21,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 OUT = ROOT / "docs/review/lore_book_roughs"
@@ -586,10 +586,6 @@ def compare(images):
 
 def install(style):
     src = OUT / style
-    gui = TEX / "gui/lore"
-    gui.mkdir(parents=True, exist_ok=True)
-    shutil.copy(src / "book.png", gui / "book.png")
-    shutil.copy(src / "widgets.png", gui / "widgets.png")
     shutil.copy(src / "lore_book.png", TEX / "item/lore_book.png")
     shutil.copy(src / "lore_page.png", TEX / "item/lore_page.png")
     print("installed", style)

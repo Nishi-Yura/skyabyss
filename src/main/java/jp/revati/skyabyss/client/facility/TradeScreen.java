@@ -5,6 +5,7 @@ import java.util.List;
 
 import jp.revati.skyabyss.client.ui.FitText;
 import jp.revati.skyabyss.client.ui.Golden;
+import jp.revati.skyabyss.client.ui.ShopStage;
 import jp.revati.skyabyss.facility.FacilitySetup;
 import jp.revati.skyabyss.facility.trade.TradeNetwork;
 import jp.revati.skyabyss.facility.trade.Trades;
@@ -18,6 +19,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
+import jp.revati.skyabyss.client.ui.Paper;
 
 // 取引所の画面 (docs/design/35 の 6.11)。黄金比の大きい板 (docs/design/56): 見出しの帯に題と手持ちの鐘銭、中身の一行目につまみ 5 つ、
 // その下に一覧 (行 26)、下の段 21 の左に手引き (一行。重ねると全文)、右に釦。
@@ -27,18 +29,19 @@ import net.neoforged.neoforge.network.PacketDistributor;
 //   申請   : 自分の出した申請 (払えるか)。取り下げる
 //   受け取り: 戻った品・届いた品。「受け取る」で持ち物へ
 // 決めるのはサーバー (TradeService → Trades)。押すたびに新しい中身が届いて描き直す。出す・申請は取引所の番の前でだけ (/trade からは見る・受ける・断るだけ)
+// 組み方は店の類の「帳面と台」(client/ui/ShopStage。docs/design/56 の 2.1): 一覧と品を選ぶ所は左の生成りの帳面 (字は墨へ写す)、
+// つまみは帳面の上の辺、手引きは帳面の下の端。値の欄・申請の一覧と釦は右の黒い紙、題は右上、手持ちの鐘銭は山の上の黒い札
 public class TradeScreen extends Screen {
-    private static final Golden.Layout LAYOUT = Golden.Layout.large(Golden.FOOT);
-    private static final Golden.Box HEAD = LAYOUT.head();
-    private static final Golden.Box BODY = LAYOUT.body();
-    private static final Golden.Box FOOT = LAYOUT.foot();
-    // 中身の一行目はつまみ。その下が一覧
-    private static final Golden.Box BAR = BODY.top(Golden.ROW);
-    private static final Golden.Box CONTENT = BODY.afterTop(Golden.ROW);
-    private static final Golden.Box MAJOR_L = CONTENT.major(true);
-    private static final Golden.Box MINOR_R = CONTENT.minor(false);
-    private static final Golden.Box MINOR_L = CONTENT.minor(true);
-    private static final Golden.Box MAJOR_R = CONTENT.major(false);
+    // 区画 (舞台の論理 408x228 の中)。前の板の区画の名前のまま、帳面と右の黒い紙へ向け直した
+    private static final Golden.Box FOOT = new Golden.Box(ShopStage.RIGHT_X - 4, 184, ShopStage.RIGHT_W + 4, 15);
+    // つまみの段 (帳面の上の辺) と帳面の中身
+    private static final Golden.Box BAR = new Golden.Box(ShopStage.TAB_X - 6, ShopStage.TAB_Y, 230, 13);
+    private static final Golden.Box CONTENT = new Golden.Box(ShopStage.LIST_X - 2, ShopStage.LIST_Y, ShopStage.LIST_W + 2, 170);
+    private static final Golden.Box MAJOR_L = CONTENT;
+    private static final Golden.Box MINOR_L = CONTENT;
+    // 右の黒い紙の欄
+    private static final Golden.Box MINOR_R = new Golden.Box(ShopStage.RIGHT_X - 4, 28, ShopStage.RIGHT_W + 4, 154);
+    private static final Golden.Box MAJOR_R = MINOR_R;
     private static final int ROW = Golden.ROW;
     private static final int ROW_H = 2 * Golden.ROW;
     private static final int ROWS = (CONTENT.h() - 4) / ROW_H;
@@ -118,7 +121,7 @@ public class TradeScreen extends Screen {
 
     @Override
     protected void init() {
-        fit.fit(width, height, Golden.L_W, Golden.L_H, 3f);
+        fit.fit(width, height, ShopStage.W, ShopStage.H, 3f);
         coinsBox = null;
         cancelButton = null;
         switch (tab) {
@@ -131,13 +134,13 @@ public class TradeScreen extends Screen {
                 coinsBox.setResponder(s -> coinsText = s);
                 addRenderableWidget(coinsBox);
                 Golden.Box gb = footButton(0, Golden.S89);
-                Button go = Button.builder(Component.translatable(offerFor >= 0 ? "gui.skyabyss.trade.do_offer" : "gui.skyabyss.trade.do_list"),
-                        b -> submit()).bounds(gb.x(), gb.y(), gb.w(), gb.h()).build();
+                Button go = Paper.tag(Component.translatable(offerFor >= 0 ? "gui.skyabyss.trade.do_offer" : "gui.skyabyss.trade.do_list"),
+                        b -> submit()).bounds(gb.x(), gb.y(), gb.w(), gb.h()).primary().build();
                 go.active = view.atKeeper();
                 addRenderableWidget(go);
                 if (offerFor >= 0) {
                     Golden.Box bb = footButton(Golden.S89 + Golden.S5, Golden.S55);
-                    addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.trade.back"), b -> {
+                    addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.trade.back"), b -> {
                         offerFor = -1;
                         picked.clear();
                         tab = 0;
@@ -149,7 +152,7 @@ public class TradeScreen extends Screen {
                 TradeNetwork.MineRow m = mineSelected();
                 if (m != null) {
                     Golden.Box cb = footButton(0, Golden.S89);
-                    cancelButton = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.trade.cancel"), b -> {
+                    cancelButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.trade.cancel"), b -> {
                         if (confirmed("cancel", m.row().id())) {
                             send(TradeNetwork.Action.simple("cancel", m.row().id(), ""));
                         }
@@ -158,7 +161,7 @@ public class TradeScreen extends Screen {
             }
             case 4 -> {
                 Golden.Box cb = footButton(0, Golden.S89);
-                Button claim = Button.builder(Component.translatable("gui.skyabyss.trade.claim"), b -> send(TradeNetwork.Action.simple("claim", 0, "")))
+                Button claim = Paper.tag(Component.translatable("gui.skyabyss.trade.claim"), b -> send(TradeNetwork.Action.simple("claim", 0, "")))
                         .bounds(cb.x(), cb.y(), cb.w(), cb.h()).build();
                 claim.active = !view.mail().isEmpty();
                 addRenderableWidget(claim);
@@ -239,7 +242,7 @@ public class TradeScreen extends Screen {
     // ---------------------------------------------------------------- 描く
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        g.fillGradient(0, 0, width, height, 0x800A0E1E, 0xA00A0E1E);
+        g.fill(0, 0, width, height, 0xA00F121A);
     }
 
     // 板は窓に合わせて一様に大きく描く (描くのと当たりは同じ変換: fit)
@@ -256,21 +259,16 @@ public class TradeScreen extends Screen {
     }
 
     private void renderBoard(GuiGraphics g, int mx, int my, float partialTick) {
-        Golden.panel(g, LAYOUT.panel());
-        Golden.headLine(g, LAYOUT);
+        ShopStage.backdrop(g, fit, width, height);
         hits.clear();
         hitActions.clear();
         hitRight.clear();
         hover = ItemStack.EMPTY;
         hoverText = null;
-        int ty = Golden.textY(HEAD.y(), HEAD.h());
-        g.drawString(font, title, HEAD.x() + Golden.S5, ty, Golden.GOLD, false);
-        // 手持ちの鐘銭 (見出しの帯の右)
-        String coins = coinText(view.coins());
-        int cx = HEAD.right() - Golden.S5 - font.width(coins);
-        g.drawString(font, coins, cx, ty, Golden.GOLD, false);
-        g.renderItem(new ItemStack(FacilitySetup.BELL_COIN.get()), cx - 18, HEAD.y() + 2);
-        // つまみ (中身の一行目)
+        ShopStage.title(g, font, title);
+        // 手持ちの鐘銭 (山の上の黒い札)
+        ShopStage.purse(g, font, new ItemStack(FacilitySetup.BELL_COIN.get()), view.coins());
+        // つまみ (帳面の上の辺)
         int tx = BAR.x();
         for (int i = 0; i < TABS.length; i++) {
             Component label = switch (i) {
@@ -279,7 +277,7 @@ public class TradeScreen extends Screen {
                         : Component.translatable("gui.skyabyss.trade.tab.mail_n", view.mail().size());
                 default -> Component.translatable("gui.skyabyss.trade.tab." + TABS[i]);
             };
-            int tw = Math.max(Golden.S34, font.width(label) + 12);
+            int tw = Math.max(28, font.width(label) + 10);
             Golden.Box b = new Golden.Box(tx, BAR.y(), tw, BAR.h());
             Golden.tab(g, font, b, label, tab == i, b.contains(mx, my));
             int id = i;
@@ -293,15 +291,17 @@ public class TradeScreen extends Screen {
             case 4 -> renderMail(g, mx, my);
             default -> renderMarket(g, mx, my);
         }
-        // 下の段の左: 手引き (一行。入りきらなければ「…」で、重ねると全文)
+        // 帳面の下の端: 手引き (一行。入りきらなければ「…」で、重ねると全文)
         boolean away = !view.atKeeper() && (tab == 0 || tab == 1);
         Component foot = away ? Component.translatable("gui.skyabyss.trade.not_at_keeper")
                 : Component.translatable("gui.skyabyss.trade.hint." + TABS[tab] + (tab == 1 && offerFor >= 0 ? "_offer" : ""));
-        int buttonsW = tab == 1 ? (offerFor >= 0 ? Golden.S89 + Golden.S5 + Golden.S55 : Golden.S89) : tab == 2 && cancelButton != null || tab == 4 ? Golden.S89 : 0;
-        int fw = FOOT.w() - Golden.S5 - (buttonsW > 0 ? buttonsW + Golden.S8 : Golden.S5);
-        int fy = Golden.textY(FOOT.y(), FOOT.h());
-        FitText.draw(g, font, foot, FOOT.x() + Golden.S5, fy, fw, away ? FacilityUi.LACK : Golden.DIM, false);
-        if (font.width(foot) > fw && mx >= FOOT.x() && mx < FOOT.x() + Golden.S5 + fw && my >= FOOT.y() && my < FOOT.bottom()) {
+        int fw = ShopStage.LIST_W - 8;
+        int fx = ShopStage.LIST_X + 4;
+        int fy = ShopStage.HINT_Y;
+        // 板の絵柄: 店と同じ下の段の欄 (2 行まで)
+        ShopStage.hint(g, font, foot, away ? ShopStage.LACK_ON_BLACK : -1);
+        fy = ShopStage.FOOT_Y;
+        if (font.width(foot) > (2 * fw) && mx >= fx && mx < fx + fw && my >= fy - 2 && my < fy + 10) {
             hoverText = foot;
         }
         if (cancelButton != null && mineSelected() != null) {
@@ -366,7 +366,7 @@ public class TradeScreen extends Screen {
                     hover = s.copyWithCount(1);
                 }
                 String t = coinText(s.getCount());
-                g.drawString(font, t, px + 18, y + 4, Golden.GOLD, false);
+                g.drawString(font, t, px + 18, y + 4, Paper.ON_BLACK_PINK, false);
                 px += 18 + font.width(t) + 2;
                 continue;
             }
@@ -374,7 +374,7 @@ public class TradeScreen extends Screen {
             px += step;
         }
         if (list.size() > max) {
-            g.drawString(font, "+", px, y + 4, Golden.DIM, false);
+            g.drawString(font, "+", px, y + 4, Paper.ON_BLACK_DIM, false);
             px += 6;
         }
         return px;
@@ -391,9 +391,8 @@ public class TradeScreen extends Screen {
     // 行の中の小さな釦 (高さ 13)
     private void button(GuiGraphics g, int x, int y, int w, Component label, int bg, int fg, int mx, int my, Runnable run) {
         boolean hv = mx >= x && mx < x + w && my >= y && my < y + BTN;
-        g.fill(x, y, x + w, y + BTN, hv ? 0xFF364064 : bg);
-        Golden.outline(g, x, y, x + w, y + BTN, FacilityUi.LINE);
-        g.drawString(font, label, x + (w - font.width(label)) / 2, Golden.textY(y, BTN), fg, false);
+        // bg = 0 で足りないときは灰の紙 (押すとサーバーが理由を返す)。bg は前の地の色の名残で、0 かどうかだけ見る
+        Paper.button(g, font, x, y, w, BTN, label, false, Paper.state(!(bg == 0 && fg == FacilityUi.LACK), hv));
         hit(x, y, w, BTN, run, null);
     }
 
@@ -412,48 +411,81 @@ public class TradeScreen extends Screen {
     private static final int BUY_W = Golden.S34;
     private static final int BID_W = Golden.S55;
 
+    // 市で選んだ出品 (一覧の番号。押して選ぶ。右の黒い紙に出品者と釦を出す)
+    private int marketFocus;
+
     private void renderMarket(GuiGraphics g, int mx, int my) {
-        Golden.recess(g, CONTENT);
         List<TradeNetwork.Row> rows = view.market();
         clamp(0, rows.size());
-        int lx = CONTENT.x() + Golden.S5;
+        int lx = CONTENT.x() + Golden.S8;
         int right = CONTENT.right() - Golden.S8;
-        int bx = right - BUY_W - Golden.S3 - BID_W;
-        int nx = bx - Golden.S8 - Golden.S55;
         if (rows.isEmpty()) {
-            g.drawCenteredString(font, Component.translatable("gui.skyabyss.trade.market_empty"), CONTENT.cx(), CONTENT.y() + CONTENT.h() / 2 - 4, Golden.DIM);
+            FitText.drawCentered(g, font, Component.translatable("gui.skyabyss.trade.market_empty"), CONTENT.cx(), CONTENT.y() + CONTENT.h() / 2 - 4, CONTENT.w() - 8, Paper.ON_BLACK_DIM, false);
+        }
+        marketFocus = Math.max(0, Math.min(marketFocus, rows.size() - 1));
+        for (int i = 0; i < ROWS && i + scroll[0] < rows.size(); i++) {
+            int ry = rowY(CONTENT, i);
+            // 押して選ぶ (右の釦へ指を動かすあいだに選びが変わらないように)。乗せた行は薄い桃色
+            int pick = i + scroll[0];
+            hit(CONTENT.x(), ry, CONTENT.w(), ROW_H, () -> marketFocus = pick, null);
+            if (pick != marketFocus && mx >= CONTENT.x() && mx < CONTENT.right() && my >= ry && my < ry + ROW_H) {
+                g.fill(CONTENT.x(), ry, CONTENT.right(), ry + ROW_H, 0x30C48A44);
+            }
         }
         for (int i = 0; i < ROWS && i + scroll[0] < rows.size(); i++) {
             TradeNetwork.Row r = rows.get(i + scroll[0]);
             int ry = rowY(CONTENT, i);
-            if ((i + scroll[0]) % 2 == 1) {
-                Golden.stripe(g, new Golden.Box(CONTENT.x() + 1, ry, CONTENT.w() - 2, ROW_H));
+            boolean hot = i + scroll[0] == marketFocus;
+            if (hot) {
+                Paper.cut(g, "trade_hot", new float[] {CONTENT.x(), ry, CONTENT.right(), ry - 1, CONTENT.right() + 1, ry + ROW_H - 1, CONTENT.x() + 1, ry + ROW_H}, Paper.PINK, 0, 0, 0);
+            } else if (i > 0) {
+                for (int d = lx; d < right; d += 3) {
+                    g.fill(d, ry, d + 1, ry + 1, Paper.CREAM_LO);
+                }
             }
             // 買う側から読む: 左 = 渡すもの (出品者のほしいもの)、右 = もらえる品 (出品の品)。2026-10-22 の試遊: 逆に読めた
             int iy = itemY(ry);
             FacilityUi.tag(g, lx - 2, iy - 2, stacksWidth(r.want(), 18, 4) + 4, 20);
             int ex = stacks(g, r.want(), lx, iy, 18, 4, mx, my);
             int ax = Math.max(ex, lx + Golden.S89 - 13);
-            g.drawString(font, "→", ax, iy + 4, Golden.TEAL, false);
-            stacks(g, r.give(), ax + 10, iy, 18, Math.max(1, (nx - Golden.S5 - ax - 10) / 18), mx, my);
-            FitText.draw(g, font, Component.literal(r.seller()), nx, Golden.textY(ry, ROW), Golden.S55, Golden.TEXT, false);
-            g.drawString(font, left(r.left()), nx, Golden.textY(ry + ROW, ROW), Golden.DIM, false);
-            int by = ry + (ROW_H - BTN) / 2;
+            g.drawString(font, "→", ax, iy + 4, hot ? ShopStage.ON_PINK : Paper.ON_BLACK_HI, false);
+            int tagW = r.applied() ? font.width(Component.translatable("gui.skyabyss.trade.applied")) + 6 : 0;
+            stacks(g, r.give(), ax + 10, iy, 18, Math.max(1, (right - tagW - ax - 10) / 18), mx, my);
             if (r.applied()) {
-                g.drawString(font, Component.translatable("gui.skyabyss.trade.applied"), bx, Golden.textY(by, BTN), Golden.GOLD, false);
-            } else {
-                button(g, bx, by, BUY_W, Component.translatable("gui.skyabyss.trade.apply"), 0xFF1A2448, r.canPay() ? Golden.TEXT : FacilityUi.LACK, mx, my,
-                        () -> send(TradeNetwork.Action.simple("apply", r.id(), "")));
-                button(g, bx + BUY_W + Golden.S3, by, BID_W, Component.translatable("gui.skyabyss.trade.counter"), 0xFF22262E, Golden.SOFT, mx, my, () -> {
-                    offerFor = r.id();
-                    picked.clear();
-                    coinsText = "";
-                    tab = 1;
-                    rebuildWidgets();
-                });
+                Component t = Component.translatable("gui.skyabyss.trade.applied");
+                g.drawString(font, t, right - font.width(t), iy + 4, hot ? ShopStage.ON_PINK : Paper.INK_HEAD, false);
             }
         }
         scrollBar(g, CONTENT, rows.size(), scroll[0]);
+        // 右の黒い紙: 乗せた出品の出す人・残り・払えるか、申請と値を出す
+        if (rows.isEmpty()) {
+            return;
+        }
+        TradeNetwork.Row r = rows.get(marketFocus);
+        int x = MINOR_R.x() + 4;
+        int w = MINOR_R.w() - 8;
+        int y = MINOR_R.y() + 2;
+        FitText.draw(g, font, Component.literal(r.seller()), x, y, w, Paper.ON_BLACK_PINK, false);
+        y += 12;
+        g.drawString(font, left(r.left()), x, y, Paper.ON_BLACK_SOFT, false);
+        y += 16;
+        g.drawString(font, Component.translatable(r.canPay() ? "gui.skyabyss.trade.ready" : "gui.skyabyss.trade.short"), x, y,
+                r.canPay() ? Paper.ON_BLACK_HI : FacilityUi.LACK, false);
+        int by = FOOT.y() + (FOOT.h() - BTN) / 2;
+        if (r.applied()) {
+            g.drawString(font, Component.translatable("gui.skyabyss.trade.applied"), x, by + 3, Paper.ON_BLACK_PINK, false);
+        } else {
+            int bw = BUY_W + 16;
+            button(g, x, by, bw, Component.translatable("gui.skyabyss.trade.apply"), 0, r.canPay() ? Golden.TEXT : FacilityUi.LACK, mx, my,
+                    () -> send(TradeNetwork.Action.simple("apply", r.id(), "")));
+            button(g, x + bw + Golden.S3, by, w - bw - Golden.S3, Component.translatable("gui.skyabyss.trade.counter"), 0, Paper.ON_BLACK_SOFT, mx, my, () -> {
+                offerFor = r.id();
+                picked.clear();
+                coinsText = "";
+                tab = 1;
+                rebuildWidgets();
+            });
+        }
     }
 
     private void clamp(int t, int n) {
@@ -465,7 +497,7 @@ public class TradeScreen extends Screen {
             int full = ROWS * ROW_H;
             int barH = Math.max(12, full * ROWS / n);
             int barY = box.y() + 2 + (full - barH) * s / Math.max(1, n - ROWS);
-            g.fill(box.right() - 4, barY, box.right() - 2, barY + barH, Golden.TEAL | 0xFF000000);
+            g.fill(box.right() - 4, barY, box.right() - 2, barY + barH, Paper.PINK);
         }
     }
 
@@ -475,29 +507,27 @@ public class TradeScreen extends Screen {
         if (offerFor >= 0 && target == null) {
             offerFor = -1;
         }
-        Golden.recess(g, MAJOR_L);
-        Golden.recess(g, MINOR_R);
         int lx = MAJOR_L.x() + Golden.S5;
         int lw = MAJOR_L.w() - 2 * Golden.S5;
         int y = MAJOR_L.y() + 2;
         g.drawString(font, Component.translatable(offerFor >= 0 ? "gui.skyabyss.trade.offer_head" : "gui.skyabyss.trade.give_head"), lx, Golden.textY(y, ROW),
-                Golden.PALE, false);
+                Paper.ON_BLACK_HI, false);
         y += ROW + Golden.S3;
         List<ItemStack> inv = Minecraft.getInstance().player == null ? List.of() : Minecraft.getInstance().player.getInventory().items;
         if (target != null) {
             // 申し出は鐘銭の額だけ (持ち物の品は出せない)。左は相手の出品
             for (net.minecraft.util.FormattedCharSequence line : jp.revati.skyabyss.client.ui.JpWrap.split(font, Component.translatable("gui.skyabyss.trade.coins_only"), lw)) {
-                g.drawString(font, line, lx, Golden.textY(y, ROW), Golden.DIM, false);
+                g.drawString(font, line, lx, Golden.textY(y, ROW), Paper.ON_BLACK_DIM, false);
                 y += ROW;
             }
             y += Golden.S5;
-            FitText.draw(g, font, Component.translatable("gui.skyabyss.trade.for", target.seller()), lx, Golden.textY(y, ROW), lw, Golden.SOFT, false);
+            FitText.draw(g, font, Component.translatable("gui.skyabyss.trade.for", target.seller()), lx, Golden.textY(y, ROW), lw, Paper.ON_BLACK_SOFT, false);
             y += ROW + Golden.S3;
-            g.drawString(font, Component.translatable("gui.skyabyss.trade.they_give"), lx, Golden.textY(y, ROW), Golden.DIM, false);
+            g.drawString(font, Component.translatable("gui.skyabyss.trade.they_give"), lx, Golden.textY(y, ROW), Paper.ON_BLACK_DIM, false);
             y += ROW;
             stacks(g, target.give(), lx, y, 18, 8, mx, my);
             y += 18 + Golden.S5;
-            g.drawString(font, Component.translatable("gui.skyabyss.trade.they_want"), lx, Golden.textY(y, ROW), Golden.DIM, false);
+            g.drawString(font, Component.translatable("gui.skyabyss.trade.they_want"), lx, Golden.textY(y, ROW), Paper.ON_BLACK_DIM, false);
             y += ROW;
             stacks(g, target.want(), lx, y, 18, 8, mx, my);
         } else {
@@ -521,7 +551,7 @@ public class TradeScreen extends Screen {
             }
             y += 18 + Golden.S5;
             // 持ち物 (上 3 段 = 9..35、下の段 = ホットバー 0..8)
-            g.drawString(font, Component.translatable("gui.skyabyss.trade.inventory"), lx, Golden.textY(y, ROW), Golden.DIM, false);
+            g.drawString(font, Component.translatable("gui.skyabyss.trade.inventory"), lx, Golden.textY(y, ROW), Paper.ON_BLACK_DIM, false);
             int gy = y + ROW;
             for (int k = 0; k < 36; k++) {
                 int slot = k < 27 ? k + 9 : k - 27;
@@ -537,7 +567,7 @@ public class TradeScreen extends Screen {
                         stack(g, s.copyWithCount(rest), sx, sy, mx, my);
                     } else {
                         stack(g, s, sx, sy, mx, my);
-                        g.fill(sx, sy, sx + 17, sy + 17, 0xA00A0E1E);
+                        g.fill(sx, sy, sx + 17, sy + 17, 0xA00F121A);
                     }
                     if (!ok) {
                         g.fill(sx, sy, sx + 17, sy + 17, 0x90401020);
@@ -547,12 +577,12 @@ public class TradeScreen extends Screen {
                 }
             }
         }
-        // 脇の列: 値 (鐘銭)。欄は init の coinsBox
+        // 右の黒い紙: 値 (鐘銭)。欄は init の coinsBox
         int nx = MINOR_R.x() + Golden.S5;
         int nw = MINOR_R.w() - 2 * Golden.S5;
         int ny = MINOR_R.y() + 2;
         g.drawString(font, Component.translatable(target != null ? "gui.skyabyss.trade.coins_offer" : "gui.skyabyss.trade.want_head"), nx, Golden.textY(ny, ROW),
-                Golden.PALE, false);
+                Paper.ON_BLACK_HI, false);
         ny += ROW + Golden.S3;
         g.renderItem(new ItemStack(FacilitySetup.BELL_COIN.get()), nx, ny);
         ny += 18 + Golden.S8;
@@ -561,7 +591,7 @@ public class TradeScreen extends Screen {
                 if (ny + ROW > MINOR_R.bottom() - 2) {
                     break;
                 }
-                g.drawString(font, line, nx, Golden.textY(ny, ROW), Golden.DIM, false);
+                g.drawString(font, line, nx, Golden.textY(ny, ROW), Paper.ON_BLACK_DIM, false);
                 ny += ROW;
             }
         }
@@ -599,15 +629,13 @@ public class TradeScreen extends Screen {
     // ---------------------------------------------------------------- 自分の出品
     private void renderMine(GuiGraphics g, int mx, int my) {
         // 脇の列 (左): 自分の出品 (出す品 → 値、申請の数)
-        Golden.recess(g, MINOR_L);
-        Golden.recess(g, MAJOR_R);
         List<TradeNetwork.MineRow> rows = view.mine();
         clamp(2, rows.size());
         TradeNetwork.MineRow sel = mineSelected();
         int lx = MINOR_L.x() + Golden.S3;
         int lw = MINOR_L.w() - Golden.S3 - 6;
         if (rows.isEmpty()) {
-            g.drawCenteredString(font, Component.translatable("gui.skyabyss.trade.mine_empty"), MINOR_L.cx(), MINOR_L.y() + MINOR_L.h() / 2 - 4, Golden.DIM);
+            FitText.drawCentered(g, font, Component.translatable("gui.skyabyss.trade.mine_empty"), MINOR_L.cx(), MINOR_L.y() + MINOR_L.h() / 2 - 4, MINOR_L.w() - 8, Paper.ON_BLACK_DIM, false);
         }
         for (int i = 0; i < ROWS && i + scroll[2] < rows.size(); i++) {
             TradeNetwork.MineRow m = rows.get(i + scroll[2]);
@@ -623,12 +651,12 @@ public class TradeScreen extends Screen {
             int nx = lx + lw - font.width(n);
             int iy = itemY(ry);
             int ex = stacks(g, m.row().give(), lx, iy, 17, 3, mx, my);
-            g.drawString(font, "→", ex + Golden.S3, iy + 4, Golden.TEAL, false);
+            g.drawString(font, "→", ex + Golden.S3, iy + 4, Paper.ON_BLACK_HI, false);
             stacks(g, m.row().want(), ex + Golden.S13, iy, 17, 2, mx, my);
             if (!m.apps().isEmpty()) {
                 g.fill(nx - 3, iy + 2, nx + font.width(n) + 2, iy + 14, 0xFF5A4A20);
             }
-            g.drawString(font, n, nx, iy + 4, m.apps().isEmpty() ? Golden.DIM : Golden.GOLD, false);
+            g.drawString(font, n, nx, iy + 4, m.apps().isEmpty() ? Paper.ON_BLACK_DIM : Paper.ON_BLACK_PINK, false);
             int id = m.row().id();
             hit(rb.x(), ry, rb.w(), ROW_H, () -> {
                 if (selected != id) {
@@ -645,24 +673,24 @@ public class TradeScreen extends Screen {
         int ax = MAJOR_R.x() + Golden.S5;
         int aw = MAJOR_R.w() - 2 * Golden.S5;
         FitText.draw(g, font, Component.translatable("gui.skyabyss.trade.apps_head", sel.apps().size(), left(sel.row().left())), ax,
-                Golden.textY(MAJOR_R.y() + 2, ROW), aw, Golden.PALE, false);
+                Golden.textY(MAJOR_R.y() + 2, ROW), aw, Paper.ON_BLACK_HI, false);
         int ay = MAJOR_R.y() + 2 + ROW + Golden.S3;
         int appRows = (MAJOR_R.bottom() - 2 - ay) / ROW_H;
         if (sel.apps().isEmpty()) {
-            g.drawString(font, Component.translatable("gui.skyabyss.trade.no_apps"), ax, Golden.textY(ay, ROW), Golden.DIM, false);
+            g.drawString(font, Component.translatable("gui.skyabyss.trade.no_apps"), ax, Golden.textY(ay, ROW), Paper.ON_BLACK_DIM, false);
         }
         for (int i = 0; i < sel.apps().size() && i < appRows; i++) {
             TradeNetwork.AppRow a = sel.apps().get(i);
             int ry = ay + i * ROW_H;
-            g.fill(ax, ry + 5, ax + 3, ry + 8, a.online() ? FacilityUi.TEAL : 0xFF3A3F48);
-            int col = !a.online() ? Golden.DIM : a.ok() ? Golden.TEXT : FacilityUi.LACK;
+            g.fill(ax, ry + 5, ax + 3, ry + 8, a.online() ? FacilityUi.TEAL : 0xFF2A3044);
+            int col = !a.online() ? Paper.ON_BLACK_DIM : a.ok() ? Golden.TEXT : FacilityUi.LACK;
             String state = Component.translatable(!a.online() ? "gui.skyabyss.trade.away" : a.ok() ? "gui.skyabyss.trade.ready" : "gui.skyabyss.trade.short")
                     .getString();
             int okx = ax + aw - 32;
             FitText.draw(g, font, Component.literal(a.name() + "  " + state), ax + 7, Golden.textY(ry, ROW), okx - Golden.S5 - ax - 7, col, false);
             stacks(g, a.offer(), ax + 7, ry + ROW - 2, 17, 5, mx, my);
-            g.fill(okx, ry + 1, okx + 15, ry + ROW - 1, a.online() ? 0xFF1A2448 : 0xFF1A1E24);
-            g.drawString(font, "✔", okx + 4, Golden.textY(ry, ROW), a.online() ? Golden.TEAL : Golden.DIM, false);
+            g.fill(okx, ry + 1, okx + 15, ry + ROW - 1, a.online() ? 0xFF2A2232 : 0xFF1A1E24);
+            g.drawString(font, "✔", okx + 4, Golden.textY(ry, ROW), a.online() ? Paper.ON_BLACK_HI : Paper.ON_BLACK_DIM, false);
             hit(okx, ry + 1, 15, ROW - 2, () -> send(TradeNetwork.Action.simple("accept", sel.row().id(), a.who().toString())), null);
             int nox = okx + 17;
             g.fill(nox, ry + 1, nox + 15, ry + ROW - 1, 0xFF2A1C22);
@@ -672,47 +700,76 @@ public class TradeScreen extends Screen {
     }
 
     // ---------------------------------------------------------------- 自分の申請
+    // 申請で選んだ行 (押して選ぶ。右の黒い紙に出す人・払えるか・取り下げる)
+    private int appliedFocus;
+
     private void renderApplied(GuiGraphics g, int mx, int my) {
-        Golden.recess(g, CONTENT);
         List<TradeNetwork.Row> rows = view.applied();
         clamp(3, rows.size());
-        int lx = CONTENT.x() + Golden.S5;
+        int lx = CONTENT.x() + Golden.S8;
         int right = CONTENT.right() - Golden.S8;
-        int bx = right - Golden.S55;
-        int nx = bx - Golden.S8 - Golden.S55;
         if (rows.isEmpty()) {
-            g.drawCenteredString(font, Component.translatable("gui.skyabyss.trade.applied_empty"), CONTENT.cx(), CONTENT.y() + CONTENT.h() / 2 - 4, Golden.DIM);
+            FitText.drawCentered(g, font, Component.translatable("gui.skyabyss.trade.applied_empty"), CONTENT.cx(), CONTENT.y() + CONTENT.h() / 2 - 4, CONTENT.w() - 8, Paper.ON_BLACK_DIM, false);
+        }
+        appliedFocus = Math.max(0, Math.min(appliedFocus, rows.size() - 1));
+        for (int i = 0; i < ROWS && i + scroll[3] < rows.size(); i++) {
+            int ry = rowY(CONTENT, i);
+            // 押して選ぶ (右の釦へ指を動かすあいだに選びが変わらないように)。乗せた行は薄い桃色
+            int pick = i + scroll[3];
+            hit(CONTENT.x(), ry, CONTENT.w(), ROW_H, () -> appliedFocus = pick, null);
+            if (pick != appliedFocus && mx >= CONTENT.x() && mx < CONTENT.right() && my >= ry && my < ry + ROW_H) {
+                g.fill(CONTENT.x(), ry, CONTENT.right(), ry + ROW_H, 0x30C48A44);
+            }
         }
         for (int i = 0; i < ROWS && i + scroll[3] < rows.size(); i++) {
             TradeNetwork.Row r = rows.get(i + scroll[3]);
             int ry = rowY(CONTENT, i);
-            if ((i + scroll[3]) % 2 == 1) {
-                Golden.stripe(g, new Golden.Box(CONTENT.x() + 1, ry, CONTENT.w() - 2, ROW_H));
+            boolean hot = i + scroll[3] == appliedFocus;
+            if (hot) {
+                Paper.cut(g, "trade_hot", new float[] {CONTENT.x(), ry, CONTENT.right(), ry - 1, CONTENT.right() + 1, ry + ROW_H - 1, CONTENT.x() + 1, ry + ROW_H}, Paper.PINK, 0, 0, 0);
+            } else if (i > 0) {
+                for (int d = lx; d < right; d += 3) {
+                    g.fill(d, ry, d + 1, ry + 1, Paper.CREAM_LO);
+                }
             }
-            // 自分の申請: 左 = 渡すもの (申し出の額)、右 = もらえる品 (出品の品)
+            // 自分の申請: 左 = 渡すもの (申し出の額)、右 = もらえる品 (出品の品)。右の端に払えるか
             int iy = itemY(ry);
             int ex = stacks(g, r.want(), lx, iy, 18, 4, mx, my);
             int ax = Math.max(ex, lx + Golden.S89 - 13);
-            g.drawString(font, "→", ax, iy + 4, Golden.TEAL, false);
-            stacks(g, r.give(), ax + 10, iy, 18, Math.max(1, (nx - Golden.S5 - ax - 10) / 18), mx, my);
-            FitText.draw(g, font, Component.literal(r.seller()), nx, Golden.textY(ry, ROW), Golden.S55, Golden.TEXT, false);
-            g.drawString(font, Component.translatable(r.canPay() ? "gui.skyabyss.trade.ready" : "gui.skyabyss.trade.short"), nx, Golden.textY(ry + ROW, ROW),
-                    r.canPay() ? Golden.TEAL : FacilityUi.LACK, false);
-            button(g, bx, ry + (ROW_H - BTN) / 2, Golden.S55, Component.translatable("gui.skyabyss.trade.withdraw"), 0xFF2A1C22, FacilityUi.LACK, mx, my,
-                    () -> send(TradeNetwork.Action.simple("withdraw", r.id(), "")));
+            g.drawString(font, "→", ax, iy + 4, hot ? ShopStage.ON_PINK : Paper.ON_BLACK_HI, false);
+            Component st = Component.translatable(r.canPay() ? "gui.skyabyss.trade.ready" : "gui.skyabyss.trade.short");
+            int sw = font.width(st);
+            stacks(g, r.give(), ax + 10, iy, 18, Math.max(1, (right - sw - 6 - ax - 10) / 18), mx, my);
+            g.drawString(font, st, right - sw, iy + 4, hot ? ShopStage.ON_PINK : r.canPay() ? Paper.ON_BLACK_HI : FacilityUi.LACK, false);
         }
         scrollBar(g, CONTENT, rows.size(), scroll[3]);
+        // 右の黒い紙: 乗せた申請の出す人・残り・取り下げる
+        if (rows.isEmpty()) {
+            return;
+        }
+        TradeNetwork.Row r = rows.get(appliedFocus);
+        int x = MINOR_R.x() + 4;
+        int w = MINOR_R.w() - 8;
+        int y = MINOR_R.y() + 2;
+        FitText.draw(g, font, Component.literal(r.seller()), x, y, w, Paper.ON_BLACK_PINK, false);
+        y += 12;
+        g.drawString(font, left(r.left()), x, y, Paper.ON_BLACK_SOFT, false);
+        y += 16;
+        g.drawString(font, Component.translatable(r.canPay() ? "gui.skyabyss.trade.ready" : "gui.skyabyss.trade.short"), x, y,
+                r.canPay() ? Paper.ON_BLACK_HI : FacilityUi.LACK, false);
+        int by = FOOT.y() + (FOOT.h() - BTN) / 2;
+        button(g, x + w - Golden.S89, by, Golden.S89, Component.translatable("gui.skyabyss.trade.withdraw"), 0xFF2A1C22, FacilityUi.LACK, mx, my,
+                () -> send(TradeNetwork.Action.simple("withdraw", r.id(), "")));
     }
 
     // ---------------------------------------------------------------- 受け取り
     private void renderMail(GuiGraphics g, int mx, int my) {
-        Golden.recess(g, CONTENT);
         int cols = (CONTENT.w() - 2 * Golden.S5) / 18;
         int rows = (CONTENT.h() - 2 * Golden.S5) / 18;
         int lx = CONTENT.x() + (CONTENT.w() - cols * 18) / 2;
         int ly = CONTENT.y() + Golden.S5;
         if (view.mail().isEmpty()) {
-            g.drawCenteredString(font, Component.translatable("gui.skyabyss.trade.mail_empty"), CONTENT.cx(), CONTENT.y() + CONTENT.h() / 2 - 4, Golden.DIM);
+            FitText.drawCentered(g, font, Component.translatable("gui.skyabyss.trade.mail_empty"), CONTENT.cx(), CONTENT.y() + CONTENT.h() / 2 - 4, CONTENT.w() - 8, Paper.ON_BLACK_DIM, false);
         }
         for (int i = 0; i < view.mail().size() && i < cols * rows; i++) {
             stack(g, view.mail().get(i), lx + 1 + (i % cols) * 18, ly + 1 + (i / cols) * 18, mx, my);

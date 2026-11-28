@@ -5,6 +5,7 @@ import java.util.List;
 
 import jp.revati.skyabyss.SkyAbyss;
 import jp.revati.skyabyss.client.ui.PanZoomCanvas;
+import jp.revati.skyabyss.client.ui.Paper;
 import jp.revati.skyabyss.client.ui.ScrollPanel;
 import jp.revati.skyabyss.client.ui.UiFit;
 import jp.revati.skyabyss.rpg.Growth;
@@ -48,16 +49,19 @@ import jp.revati.skyabyss.client.ui.Golden;
 // 中身は主の列 (0.618) に木の盤、脇の列 (0.382) に説明、下の段は左に SP・マナ・技の枠・秘伝、右に型の保存・振り直し・試着
 public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
     static final ResourceLocation PANEL = ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "textures/gui/skill/builds_panel.png");
-    // 黄金比の大きい板 (356x220)。下の段は二列 (34)
-    static final Golden.Layout LAYOUT = Golden.Layout.large(Golden.FOOT2);
-    static final int W = Golden.L_W;
-    static final int H = Golden.L_H;
-    static final Golden.Box HEAD = LAYOUT.head();
-    // 主の列 = 木の盤、脇の列 = 説明の欄。下の段も同じ境目で左右に分ける
-    static final Golden.Box BOARD = LAYOUT.body().major(true);
-    static final Golden.Box INFO = LAYOUT.body().minor(false);
-    static final Golden.Box FOOT_L = LAYOUT.footUnder(BOARD);
-    static final Golden.Box FOOT_R = LAYOUT.footUnder(INFO);
+    // 切り絵の舞台 (論理の 408x228。docs/design/56 の「切り絵」)。黒い紙と下の桃色の山は窓の端まで敷く
+    static final int W = 408;
+    static final int H = 228;
+    // 見出し (記録・スキル・旅のつまみ、木のつまみ、職と木の名前、右にページのつまみ)
+    static final Golden.Box HEAD = new Golden.Box(10, 5, 388, 21);
+    // 左に木の盤 (黒い紙の上)、右に傾けた生成りの帯の中の説明の欄 (字の欄は帯に内接するまっすぐな四角)
+    static final Golden.Box BOARD = new Golden.Box(8, 31, 248, 152);
+    static final Golden.Box INFO = new Golden.Box(266, 31, 134, 152);
+    // 名残のページの中身 (盤と説明の欄を合わせた広さ)
+    static final Golden.Box BODY = new Golden.Box(8, 31, 392, 152);
+    // 下の段 (桃色の山の上): 左に SP・マナ・技の枠・秘伝、右に型の保存・振り直し・試着
+    static final Golden.Box FOOT_L = new Golden.Box(8, 187, 248, 34);
+    static final Golden.Box FOOT_R = new Golden.Box(266, 187, 134, 34);
     // 木のつまみ (見出しの帯の中、記録・技・旅のつまみの右。絵 16、間隔 21)
     static final int TREE_TAB = 16;
     static final int TREE_TAB_STEP = Golden.S21;
@@ -88,11 +92,13 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     static final int SLOT_Y = FOOT_L.y() + 6;
     static final int SLOT_STEP = NODE + Golden.S3;
     // 型の保存・振り直し・試着の釦 (下の段の右。二列)
-    static final int BTN_X = FOOT_R.x() + Golden.S5;
-    static final int BTN_ROW1 = FOOT_R.y() + Golden.S3;
+    // 三つの釦の列の幅 (どの行もこの幅にそろえて、欄の真ん中に)
+    static final int BTN_ROW_W = 3 * Golden.S34 + 2 * Golden.S3;
+    static final int BTN_X = FOOT_R.x() + (FOOT_R.w() - BTN_ROW_W) / 2;
+    static final int BTN_ROW1 = FOOT_R.y() + 3;
     static final int BTN_ROW2 = FOOT_R.y() + 18;
-    // ページのつまみ (見出しの帯の右寄せ)
-    static final int SUB_W = Golden.S55;
+    // ページのつまみ (見出しの右寄せ)
+    static final int SUB_W = 44;
     static final int SUB_H = Golden.BTN;
     static final int SUB_X = HEAD.right() - 2 * SUB_W - Golden.S3;
     static final int SUB_Y = HEAD.y() + 4;
@@ -152,6 +158,74 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     // 説明の欄の刻印の行 (描くたびに作り直す): {x, y, w, h, 刻印の番号}
     private final List<int[]> runeRows = new ArrayList<>();
     private int hoverRune;
+    // 動き (docs/design/56 の「切り絵」。JobChoiceScreen と同じ言葉): 開くと節が段ごとに跳ねて並び、節を取ると判が押され、
+    // 親からの糸が桃色に満ちる。取ったかどうかは描くたびの差で見る (鯖の返事でも試着でも同じに動く)。
+    // 開き直し・木の切り替え・型の読み込み・振り直し・試着の出入りでは差を写すだけで動かさない
+    private final long openedAt = net.minecraft.Util.getMillis();
+    private long assembleAt = openedAt;
+    private long selectedAt;
+    private AbilityNode lastSelNode;
+    private AbilityNode lastHoverNode;
+    private long infoSwapAt = openedAt;
+    private String lastInfoKey;
+    private SkillTree takenTree;
+    private java.util.Set<String> takenSeen;
+    private final java.util.Map<String, Long> takenAt = new java.util.HashMap<>();
+    private long quietUntil;
+    private long lastTakeAt = -100000;
+    static final int TAKE_MS = 520;
+    private int lastPoints = -1;
+    private SkillTree lastTree2;
+    private int spentDelta;
+    private long spentAt = -100000;
+    static final int ROW_STAGGER = 22;
+    static final int POP_MS = 180;
+
+    private static float clamp01(float t) {
+        return t < 0 ? 0 : t > 1 ? 1 : t;
+    }
+
+    private static float out(float t) {
+        t = clamp01(t);
+        float u = 1 - t;
+        return 1 - u * u * u;
+    }
+
+    private static float back(float t) {
+        t = clamp01(t);
+        float c = 1.9f;
+        float u = t - 1;
+        return 1 + (c + 1) * u * u * u + c * u * u;
+    }
+
+    // 説明の札 (節を選ぶと右から入る。選ばないときは黒の上に木の表紙)
+    private boolean cardShown;
+    private long cardAt = -100000;
+    private long coverAt = openedAt;
+
+    // 札の下の端 (舞台の座標)。中身が短ければ縮む (前の絵で測った中身の下端から決め、少しずつ寄せる)
+    private float cardBottom = INFO.bottom();
+    private int needBottom = INFO.bottom();
+
+    // 送る本文の窓の高さを行の高さの倍に (下の端で行が半分に切れないように)
+    private static int wholeRows(int h) {
+        return h > LH ? h - h % LH : h;
+    }
+
+    private int infoBodyBottom() {
+        return Math.round(cardBottom) - Golden.S5 - Golden.BTN - Golden.S3;
+    }
+
+    private boolean hasCard() {
+        if (page != 0) {
+            return false;
+        }
+        return v2() != null ? selectedNode != null : selected != null && selected.tree == tree;
+    }
+
+    private void quiet() {
+        quietUntil = net.minecraft.Util.getMillis() + 1500;
+    }
 
     public SkillScreen() {
         super(Component.translatable("gui.skyabyss.skill.title"));
@@ -178,22 +252,19 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         // 盤は大きいので、最初は字と節が小さくなりすぎない大きさで上から見せる (残りは送る・拡げる)
         canvas.setStartMin(0.75f);
         fitCanvas();
-        learn = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.skill.learn"), b -> learnSelected())
-                .bounds(left + INFO_X + Golden.S5, top + LEARN_Y, INFO_W - 2 * Golden.S5, Golden.BTN).build());
+        learn = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + INFO_X + Golden.S5, top + LEARN_Y, INFO_W - 2 * Golden.S5, Golden.BTN, Component.translatable("gui.skyabyss.skill.learn"), b -> learnSelected(), true));
         // 型の保存は、いま持っている職の 2 つ (docs/design/43)
         for (int i = 0; i < SkillRules.LOADOUTS_PER_JOB; i++) {
             int index = i;
-            loadLoadout[i] = addRenderableWidget(Button.builder(Component.literal(String.valueOf(i + 1)), b -> pressLoadout(index))
-                    .bounds(left + BTN_X + i * (Golden.S21 + Golden.S3), top + BTN_ROW1, Golden.S21, Golden.BTN).build());
+            loadLoadout[i] = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + BTN_X + i * (Golden.S21 + Golden.S3), top + BTN_ROW1, Golden.S21, Golden.BTN, Component.literal(String.valueOf(i + 1)), b -> pressLoadout(index), false));
         }
-        saveToggle = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.skill.loadout_save_mode"), b -> {
-            saveMode = !saveMode;
-            click();
-        }).bounds(left + BTN_X + 2 * (Golden.S21 + Golden.S3), top + BTN_ROW1, Golden.S34, Golden.BTN).build());
-        respec = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.skill.respec"), b -> pressRespec())
-                .bounds(left + BTN_X, top + BTN_ROW2, Golden.S55, Golden.BTN).build());
-        tryonBtn = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.skill.tryon"), b -> toggleTryon())
-                .bounds(left + BTN_X + Golden.S55 + Golden.S3, top + BTN_ROW2, Golden.S34, Golden.BTN).build());
+        saveToggle = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + BTN_X + 2 * (Golden.S21 + Golden.S3), top + BTN_ROW1, BTN_ROW_W - 2 * (Golden.S21 + Golden.S3), Golden.BTN,
+                Component.translatable("gui.skyabyss.skill.loadout_save_mode"), b -> {
+                    saveMode = !saveMode;
+                    click();
+                }, false));
+        respec = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + BTN_X, top + BTN_ROW2, Golden.S55, Golden.BTN, Component.translatable("gui.skyabyss.skill.respec"), b -> pressRespec(), false));
+        tryonBtn = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + BTN_X + Golden.S55 + Golden.S3, top + BTN_ROW2, BTN_ROW_W - Golden.S55 - Golden.S3, Golden.BTN, Component.translatable("gui.skyabyss.skill.tryon"), b -> toggleTryon(), false));
         String[] subKeys = {"gui.skyabyss.skill.sub_tree", "gui.skyabyss.skill.sub_build", "gui.skyabyss.skill.sub_ext"};
         // ビルドのページ (構え・連鎖・タグ・鍵石) は 43 (6 職) で削った。つまみは「木」と「変異・紋」の二つ
         int[] pages = {0, 2};
@@ -201,13 +272,11 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int i = pages[k];
             subTabs[i] = addRenderableWidget(new SubTab(left + SUB_X + k * (SUB_W + Golden.S3), top + SUB_Y, i, Component.translatable(subKeys[i])));
         }
-        tryonOk = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.skill.tryon_ok"), b -> tryonConfirm())
-                .bounds(left + BTN_X, top + BTN_ROW2, Golden.S34, Golden.BTN).build());
-        tryonUndo = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.skill.tryon_undo"), b -> tryonUndo())
-                .bounds(left + BTN_X + Golden.S34 + Golden.S3, top + BTN_ROW2, Golden.S34, Golden.BTN).build());
-        tryonCancel = addRenderableWidget(Button.builder(Component.translatable("gui.skyabyss.skill.tryon_cancel"), b -> tryonCancel())
-                .bounds(left + BTN_X + 2 * (Golden.S34 + Golden.S3), top + BTN_ROW2, Golden.S34, Golden.BTN).build());
-        RpgTabs.addHead(this::addRenderableWidget, HEAD, RpgTabs.SKILLS);
+        tryonOk = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + BTN_X, top + BTN_ROW2, Golden.S34, Golden.BTN, Component.translatable("gui.skyabyss.skill.tryon_ok"), b -> tryonConfirm(), true));
+        tryonUndo = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + BTN_X + Golden.S34 + Golden.S3, top + BTN_ROW2, Golden.S34, Golden.BTN, Component.translatable("gui.skyabyss.skill.tryon_undo"), b -> tryonUndo(), false));
+        tryonCancel = addRenderableWidget(new jp.revati.skyabyss.client.ui.Paper.Tag(left + BTN_X + 2 * (Golden.S34 + Golden.S3), top + BTN_ROW2, Golden.S34, Golden.BTN, Component.translatable("gui.skyabyss.skill.tryon_cancel"), b -> tryonCancel(), false));
+        // 記録・スキル・旅のつまみは、この画面の中だけ切り絵の札で (ほかの画面は夜空のまま)
+        RpgTabs.addHead(this::addRenderableWidget, HEAD, RpgTabs.SKILLS, true);
         if (!demoTry.isEmpty() && tryon == null) {
             tryon = real().copyOf();
             for (Skill s : demoTry) {
@@ -244,6 +313,14 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     }
 
     // 撮影用: 技を選んだ状態で開く
+    // 撮影用: マウスを乗せた節 (浮きと桃色の影。撮影ではマウスを動かせないので)
+    private String demoHoverId;
+
+    public SkillScreen demoHover(String id) {
+        demoHoverId = id;
+        return this;
+    }
+
     public SkillScreen select(Skill skill) {
         selected = skill;
         tree = skill.tree;
@@ -373,6 +450,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
         tryon = real().copyOf();
         tryonOrder.clear();
+        quiet();
         click();
     }
 
@@ -382,12 +460,14 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
         tryon = null;
         tryonOrder.clear();
+        quiet();
         click();
     }
 
     private void tryonCancel() {
         tryon = null;
         tryonOrder.clear();
+        quiet();
         click();
     }
 
@@ -415,11 +495,14 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
         if (p != page) {
             page = p;
+            if (p == 2) {
+                ext.opened();
+            }
             click();
         }
     }
 
-    // ページの見出し: 暗い札。いまのページは金の縁、触れていれば明るい縁。字は箱に収まらなければ縮める
+    // ページの見出し (切り絵のつまみ)。字は箱に収まらなければ縮める
     private final class SubTab extends net.minecraft.client.gui.components.AbstractWidget {
         private final int index;
 
@@ -435,11 +518,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
 
         @Override
         protected void renderWidget(GuiGraphics g, int mx, int my, float partial) {
-            boolean on = page == index;
-            int edge = on ? 0xFF000000 | GOLD : isHovered() ? 0xFF6A7A8A : 0xFF3A4452;
-            g.fill(getX(), getY(), getX() + width, getY() + height, edge);
-            g.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, on ? 0xFF222C52 : 0xFF161A22);
-            drawFit(g, getMessage(), getX() + width / 2, getY() + 3, width - 6, on ? GOLD : SOFT);
+            // 切り絵の札 (Paper.tab): いまのページは桃色、ほかは生成り
+            Paper.tab(g, font, getX(), getY(), width, height, getMessage(), page == index, isHovered());
         }
 
         @Override
@@ -479,6 +559,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         boolean save = saveMode;
         saveMode = false;
         PacketDistributor.sendToServer(new SkillLoadoutPayload(SkillData.loadoutIndex(job, i), save));
+        quiet();
         click();
     }
 
@@ -504,6 +585,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             return;
         }
         respecArmed = 0;
+        quiet();
         PacketDistributor.sendToServer(new SkillRespecPayload(cost));
     }
 
@@ -629,6 +711,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 selected = null;
                 selectedNode = null;
                 fitCanvas();
+                assembleAt = net.minecraft.Util.getMillis();
                 click();
                 refresh();
             }
@@ -812,7 +895,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     public boolean mouseScrolled(double screenX, double screenY, double scrollX, double scrollY) {
         double mx = fit.x(screenX);
         double my = fit.y(screenY);
-        if (page == 2 && ext.scroll(mx, my, scrollY, real(), LAYOUT.body())) {
+        if (page == 2 && ext.scroll(mx, my, scrollY, real(), BODY)) {
             return true;
         }
         if (page == 0 && info.mouseScrolled(mx, my, scrollY)) {
@@ -849,36 +932,79 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         int mouseX = (int) Math.floor(fit.x(screenX));
         int mouseY = (int) Math.floor(fit.y(screenY));
         fit.begin(g);
-        Golden.panel(g, LAYOUT.panel());
-        Golden.headLine(g, LAYOUT);
-        if (page == 0) {
-            Golden.recess(g, BOARD);
-            Golden.recess(g, INFO);
-        } else {
-            Golden.recess(g, ExtPage.left(LAYOUT.body()));
-            Golden.recess(g, ExtPage.right(LAYOUT.body()));
+        renderSheet(g);
+        long nowR = net.minecraft.Util.getMillis();
+        boolean wantCard = hasCard();
+        if (wantCard != cardShown) {
+            cardShown = wantCard;
+            cardAt = nowR;
+            if (!wantCard) {
+                coverAt = nowR + 60;
+            }
         }
-        Golden.recess(g, FOOT_L);
-        Golden.recess(g, FOOT_R);
-        // 釦など (Screen の部品) は板の上に、いつもの順
+        // 札: 入るときは 220ms で少し行き過ぎて止まり、出るときは 140ms で右へ抜ける
+        float cardT = cardShown ? SkillStage.back((nowR - cardAt) / 220f) : 1f - SkillStage.out((nowR - cardAt) / 140f);
+        int cardDx = Math.round((1f - cardT) * 110f);
+        int target = Math.max(118, Math.min(INFO.bottom(), needBottom + Golden.S3 + Golden.BTN + Golden.S5));
+        cardBottom = cardT < 0.3f ? target : cardBottom + (target - cardBottom) * 0.35f;
+        if (Math.abs(target - cardBottom) < 0.5f) {
+            cardBottom = target;
+        }
+        int cb = Math.round(cardBottom / 2f) * 2;
+        learn.setY(top + cb - Golden.S5 - Golden.BTN);
+        if (page == 0 && cardT > 0.02f) {
+            jp.revati.skyabyss.client.ui.Plate.tile(g, left + INFO.x() + cardDx, top + INFO.y(), INFO.w(), cb - INFO.y(),
+                    jp.revati.skyabyss.client.ui.Plate.REST, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        }
+        // 釦など (Screen の部品) は板の上に、いつもの順。「取る」は札が止まってから
         for (Renderable r : renderables) {
+            if (r == learn && cardT < 0.85f) {
+                continue;
+            }
             r.render(g, mouseX, mouseY, partialTick);
+        }
+        if (respecArmed > 0 && respec.visible) {
+            // 二度押しの待ち: 釦の下の端に、減っていく桃色の帯
+            float f = Math.max(0f, (respecArmed - partialTick) / 60f);
+            int bw = Math.round((respec.getWidth() - 6) * f);
+            g.fill(respec.getX() + 3, respec.getY() + respec.getHeight() - 3, respec.getX() + 3 + bw, respec.getY() + respec.getHeight() - 1, 0xFF000000 | Paper.PINK_HI);
         }
         SkillData d = data();
         int level = level();
         if (page == 0) {
             renderTreeTabs(g, d);
             hoverNode = v2() != null ? v2NodeAt(mouseX, mouseY) : null;
+            if (hoverNode == null && demoHoverId != null && v2() != null) {
+                hoverNode = v2().node(demoHoverId);
+            }
             renderTree(g, d, level);
+            renderHelp(g, mouseX, mouseY);
             hoverRune = 0;
             if (pendingCaption != null) {
                 boardCaption(g, pendingCaption, pendingCaptionColor);
                 pendingCaption = null;
             }
-            renderInfo(g, d, level, mouseX, mouseY);
+            String infoKey = tree + ":" + (selectedNode != null ? selectedNode.id : selected != null ? selected.id : "");
+            long nowI = net.minecraft.Util.getMillis();
+            if (!infoKey.equals(lastInfoKey)) {
+                if (lastInfoKey != null) {
+                    infoSwapAt = nowI;
+                }
+                lastInfoKey = infoKey;
+            }
+            // 中身が替わると、字が右から 8 だけ滑りこむ (180ms)。札は札ごと動く
+            int slide = Math.round((1f - out((nowI - infoSwapAt) / 180f)) * 8f);
+            if (cardShown) {
+                g.pose().pushPose();
+                g.pose().translate(slide + cardDx, 0, 0);
+                renderInfo(g, d, level, mouseX, mouseY);
+                g.pose().popPose();
+            } else if (cardT <= 0.02f) {
+                renderCover(g, d, level, mouseX, mouseY);
+            }
         } else {
             runeRows.clear();
-            ext.render(g, font, minecraft, d, LAYOUT.body(), mouseX, mouseY);
+            ext.render(g, font, minecraft, d, BODY, mouseX, mouseY);
         }
         renderBottom(g, d, level);
         renderArts(g);
@@ -887,26 +1013,43 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 jp.revati.skyabyss.client.tutorial.SkillLessonClient.frame(g, learn.getX(), learn.getY(), learn.getWidth(), learn.getHeight());
             }
             // 盤の下の端の帯に (等倍)
-            boardStrip(g, Component.translatable("lesson.skyabyss.screen.learn"), GOLD);
+            boardStrip(g, Component.translatable("lesson.skyabyss.screen.learn"), Paper.ON_BLACK_PINK);
         }
         if (tryon != null && page == 0) {
-            boardCaption(g, Component.translatable("gui.skyabyss.skill.tryon_banner", tryonOrder.size()), 0x7FFFA0);
+            boardCaption(g, Component.translatable("gui.skyabyss.skill.tryon_banner", tryonOrder.size()), Paper.ON_BLACK_PINK);
+            // 試着の間は盤を桃色の点線で囲む (本当に取ったのではないと一目で分かるように)。線は少しずつ流れる
+            int bx0 = left + BOARD_VX - 2;
+            int by0 = top + BOARD_VY - 2;
+            int bx1 = left + BOARD_VX + BOARD_VW + 1;
+            int by1 = top + BOARD_VY + BOARD_VH + 1;
+            int ph = (int) ((net.minecraft.Util.getMillis() / 90) % 6);
+            int c = 0xFF000000 | Paper.PINK;
+            for (int i = 0; i < BOARD_VW + 4; i++) {
+                if ((i + ph) % 6 < 3) {
+                    g.fill(bx0 + i, by0, bx0 + i + 1, by0 + 1, c);
+                    g.fill(bx1 - i, by1, bx1 - i + 1, by1 + 1, c);
+                }
+            }
+            for (int i = 0; i < BOARD_VH + 4; i++) {
+                if ((i + ph) % 6 < 3) {
+                    g.fill(bx1, by0 + i, bx1 + 1, by0 + i + 1, c);
+                    g.fill(bx0, by1 - i, bx0 + 1, by1 - i + 1, c);
+                }
+            }
         }
         if (noticeTicks > 0 && noticeText != null) {
-            // 説明の欄の下端に、拒否の色で
+            // 説明の欄の下端に、生成りの地を敷いて濃い赤で
             int alpha = Math.min(255, noticeTicks * 12);
             List<FormattedCharSequence> lines = TextWrap.split(font, noticeText, INFO_W - 2 * Golden.S5);
-            int y = top + INFO_BODY_BOTTOM - lines.size() * LH;
-            g.fill(left + INFO_X + 1, y - Golden.S3, left + INFO_X + INFO_W - 1, top + INFO_BODY_BOTTOM, (Math.min(220, alpha) << 24) | 0x1A1020);
+            int y = top + infoBodyBottom() - lines.size() * LH;
+            g.fill(left + INFO_X + 1, y - Golden.S3, left + INFO_X + INFO_W - 1, top + infoBodyBottom(), (Math.min(255, alpha) << 24) | (Paper.CREAM_LO & 0xFFFFFF));
             for (FormattedCharSequence line : lines) {
-                g.drawString(font, line, left + INFO_X + Golden.S5, Golden.textY(y, LH), (alpha << 24) | DENY, false);
+                g.drawString(font, line, left + INFO_X + Golden.S5, Golden.textY(y, LH), (alpha << 24) | INK_DENY, false);
                 y += LH;
             }
         }
         // 盤の上に来たとき、動かし方を一行 (下の端の帯に、等倍で)
-        if (page == 0 && canvas.contains(mouseX, mouseY) && !(lessonLearn && page == 0)) {
-            boardStrip(g, Component.translatable("gui.skyabyss.skill.board_hint"), SOFT);
-        }
+        // 盤の動かし方は「？ 遊び方」の札の中 (盤の上に字を置くと一番上の節にかかった)
         renderHover(g, d, mouseX, mouseY);
         renderLearnTooltip(g, d, mouseX, mouseY);
         fit.end(g);
@@ -916,17 +1059,16 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
     }
 
-    // 盤の左上の見出し (職と木の名前・試着中)。盤の上に暗い地を敷いて等倍で
+    // 見出しの字 (職と木の名前・試着中)。つまみの右の黒い紙の上に、生成りか桃色で等倍
     private void boardCaption(GuiGraphics g, Component text, int color) {
-        int x = left + BOARD_VX;
-        int y = top + BOARD_VY;
-        int w = Math.min(font.width(text) + 2 * Golden.S5, BOARD_VW);
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 150);
-        g.fill(x, y, x + w, y + LH, 0xFF0A0E1E);
-        jp.revati.skyabyss.client.dev.OverlapAudit.cover(g, x, y, x + w, y + LH);
-        jp.revati.skyabyss.client.ui.FitText.draw(g, font, text, x + Golden.S5, Golden.textY(y, LH), BOARD_VW - 2 * Golden.S5, color, false);
-        g.pose().popPose();
+        List<SkillTree> trees = shownTrees();
+        int tabs = trees.size() < 2 && v2() != null ? 0 : trees.size() * TREE_TAB_STEP;
+        int x = left + HEAD.x() + RpgTabs.headWidth(RpgTabs.SKILLS) + Golden.S8 + tabs;
+        int right = tryon != null ? left + HEAD.right() : left + SUB_X - Golden.S5;
+        if (tryon == null) {
+            color = 0xF2C47C;
+        }
+        jp.revati.skyabyss.client.ui.FitText.draw(g, font, text, x, top + HEAD.y() + 6, Math.max(10, right - x), color, false);
     }
 
     // 盤の下の端の帯 (動かし方・稽古の手引き)
@@ -936,7 +1078,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         g.pose().pushPose();
         g.pose().translate(0, 0, 150);
         // 不透明 (下の節の「+4」「2SP」が透けて字に重ならないように)
-        g.fill(x, y, x + BOARD_VW, y + LH, 0xFF0A0E1E);
+        g.fill(x, y, x + BOARD_VW, y + LH, Paper.BLACK_LO);
         jp.revati.skyabyss.client.dev.OverlapAudit.cover(g, x, y, x + BOARD_VW, y + LH);
         int w = Math.min(font.width(text), BOARD_VW - 2 * Golden.S5);
         jp.revati.skyabyss.client.ui.FitText.draw(g, font, text, x + (BOARD_VW - w) / 2, Golden.textY(y, LH), BOARD_VW - 2 * Golden.S5, color, false);
@@ -954,7 +1096,10 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int x = treeTabX(i);
             int y = treeTabY();
             boolean on = t == tree;
-            Golden.outline(g, x - 2, y - 2, x + TREE_TAB + 2, y + TREE_TAB + 2, on ? 0xFF000000 | GOLD : 0xFF364064);
+            // 切り絵の小さな札 (少し傾けた四角)。いまの木は桃色
+            int body = on ? Paper.PINK : 0xFF1B2030;
+            Paper.draw(g, "skill_treetab_" + (on ? 1 : 0), "", x - 4, y - 4, TREE_TAB + 9, TREE_TAB + 9,
+                    s -> s.layer(Paper.rotRect(12, 12, TREE_TAB + 3, TREE_TAB + 3, 0), body, Paper.BLACK_LO, 1, 1));
             if (!on) {
                 g.setColor(0.7f, 0.7f, 0.76f, 1f);
             }
@@ -978,7 +1123,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         jp.revati.skyabyss.rpg.skill.Job job = jp.revati.skyabyss.rpg.skill.Job.ofTree(tree);
         MutableComponent head = job == null ? Component.translatable(tree.nameKey())
                 : Component.translatable("job.skyabyss.subtitle", Component.translatable(job.nameKey()), Component.translatable(tree.nameKey()));
-        int headColor = GOLD;
+        int headColor = Paper.ON_BLACK;
         if (job != null && minecraft != null && minecraft.player != null && jp.revati.skyabyss.rpg.skill.Job.held(minecraft.player) == job) {
             head.append(Component.literal("  ")).append(Component.translatable("gui.skyabyss.skill.job_held"));
         }
@@ -998,20 +1143,22 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             boolean deep = tree == SkillTree.DEEP;
             int need = deep ? new int[] {1, 3, 4, 5}[tier] : new int[] {1, 5, 12, 20}[tier];
             String lv = deep ? "転" + need : "Lv" + need;
-            g.drawString(font, lv, COL_X[1] + NODE + Golden.S5, TIER_Y[tier] + 7, (deep ? d.rebirth : level) >= need ? SOFT : DIM, false);
+            g.drawString(font, lv, COL_X[1] + NODE + Golden.S5, TIER_Y[tier] + 7, (deep ? d.rebirth : level) >= need ? Paper.ON_BLACK_SOFT : 0x5A5460 & 0xFFFFFF, false);
         }
         // つなぐ線 (先に描く)
         for (Skill s : Skill.inTree(tree)) {
             for (Skill r : s.requires()) {
-                int color = d.knows(r) ? LORE : DIM;
+                // 取った道は桃色の糸、まだの道は点線
+                boolean on = d.knows(r);
+                int color = on ? Paper.PINK : Paper.GREY_LO;
                 int x0 = nodeX(r) + NODE / 2;
                 int y0 = nodeY(r) + NODE;
                 int x1 = nodeX(s) + NODE / 2;
                 int y1 = nodeY(s);
                 int mid = (y0 + y1) / 2 + 3;
-                line(g, x0, y0 + 8, x0, mid, color);
-                line(g, Math.min(x0, x1), mid, Math.max(x0, x1), mid, color);
-                line(g, x1, mid, x1, y1, color);
+                thread(g, x0, y0 + 8, x0, mid, color, 1, !on);
+                thread(g, x0, mid, x1, mid, color, 1, !on);
+                thread(g, x1, mid, x1, y1, color, 1, !on);
             }
         }
         for (Skill s : Skill.inTree(tree)) {
@@ -1020,10 +1167,12 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int rank = d.rank(s);
             boolean reachable = d.requirementsMet(s) && level >= s.minLevel && s.rebirthAt() <= d.rebirth;
             int state = rank >= d.rankLimit(s) ? 3 : rank > 0 ? 2 : reachable ? 1 : 0;
+            // 切り抜きの円 (要は菱)。取った = 桃色、取れる = 生成り、まだ = 暗い色。選んだ節は持ち上げて桃色の菱を留める
+            int ring = state >= 2 ? Paper.PINK : state == 1 ? 0xFF232A3C : Paper.GREY_LO;
             if (s.keystone()) {
-                g.blit(PANEL, x, y, NODE, NODE, state * 48, 376, 44, 44, 1024, 512);
+                paperNode(g, false, x, y, NODE, NODE / 2 + 3, ring, s == selected);
             } else {
-                g.blit(SkillHud.TEXTURE, x, y, NODE, NODE, state * 48, 384, 44, 44, SkillHud.TEX_W, SkillHud.TEX_H);
+                paperNode(g, true, x, y, NODE, NODE / 2 + 1, ring, s == selected);
             }
             if (state == 0) {
                 g.setColor(0.42f, 0.42f, 0.48f, 1f);
@@ -1032,9 +1181,6 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             }
             SkillHud.drawIcon(g, s.iconIndex(), x + 3, y + 3);
             g.setColor(1f, 1f, 1f, 1f);
-            if (s == selected) {
-                g.blit(SkillHud.TEXTURE, x - 1, y - 1, NODE + 2, NODE + 2, 192, 384, 48, 48, SkillHud.TEX_W, SkillHud.TEX_H);
-            }
             // 技の稽古の覚える段: 覚えられる能動の技を光らせる
             if (lessonLearn && s.active && rank == 0 && d.canLearn(s, level) == SkillData.LearnResult.OK) {
                 jp.revati.skyabyss.client.tutorial.SkillLessonClient.frame(g, x, y, NODE, NODE);
@@ -1043,7 +1189,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             if (!s.keystone() || rank == 0) {
                 String r = d.rebirth < s.rebirthAt() ? "転" + s.rebirthAt() : s.keystone() ? "" : rank + "/" + d.rankLimit(s);
                 boolean prov = tryon != null && rank > real().rank(s);
-                int color = prov ? 0x7FFFA0 : rank >= d.rankLimit(s) ? GOLD : rank > 0 ? PALE : d.canLearn(s, level) == SkillData.LearnResult.OK ? TEXT : DIM;
+                int color = prov ? Paper.ON_BLACK_PINK : rank >= d.rankLimit(s) ? Paper.ON_BLACK_PINK : rank > 0 ? Paper.ON_BLACK
+                        : d.canLearn(s, level) == SkillData.LearnResult.OK ? Paper.ON_BLACK : Paper.ON_BLACK_SOFT;
                 g.drawString(font, r, x + NODE / 2 - font.width(r) / 2, y + NODE + 2, color, false);
             }
             // タグの色の点 (左上)
@@ -1053,27 +1200,246 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             }
             // 能動の技には小さな菱形の印 (枠に置ける)。刻印を選んでいれば金
             if (s.active) {
-                int dot = d.rune(s) > 0 ? 0xFFE9C46A : rank > 0 ? 0xFF8FD0FF : 0xFF4A5680;
-                g.fill(x + NODE - 4, y + 1, x + NODE - 1, y + 4, dot);
+                int dot = d.rune(s) > 0 ? Paper.PINK_HI : rank > 0 ? Paper.CREAM : Paper.GREY_LO;
+                activeMark(g, x + NODE - 2, y + 1, dot);
             }
         }
         canvas.end(g);
     }
 
-    // 太さ w のまっすぐな線 (斜めも)
-    private static void thick(GuiGraphics g, int x0, int y0, int x1, int y1, int color, int w) {
+    // ---------------------------------------------------------------- 切り絵の道具 (docs/design/56 の「切り絵」)
+    // 生成りの上の拒否の色 (濃い赤) と、黒い紙の上の拒否の色
+    static final int INK_DENY = 0xA82838;
+    static final int BOARD_DENY = 0xE0506A;
+    // 桃色の山の上の控えめな字
+    static final int HILL_SOFT = 0xF0D2E0;
+    // 板の見出しの段の下の溝 (板の上の端から。つまみの段 HEAD の下)
+    static final int PLATE_HEAD = HEAD.bottom() + 2;
+
+    // 黒い紙と桃色の山は窓の端まで (論理の座標で、窓の四隅まで)。峰と菱は手で置いた
+    private void renderSheet(GuiGraphics g) {
+        // 板の絵柄: 舞台の大きさの板を一枚。見出しの段 (つまみ・職と木の名前) は溝で区切り、
+        // 盤・下の段の左 (SP・技の枠・秘伝)・下の段の右 (型・振り直し・試着) は沈んだ欄。欄の列は盤と説明の列にそろえる
+        jp.revati.skyabyss.client.ui.Plate.openFade(g);
+        jp.revati.skyabyss.client.ui.Plate.panel(g, 0, 0, W, H, PLATE_HEAD, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        if (page == 0) {
+            jp.revati.skyabyss.client.ui.Plate.well(g, BOARD.x(), BOARD.y(), BOARD.w(), BOARD.h());
+        } else {
+            Golden.Box rb = ExtPage.right(BODY);
+            jp.revati.skyabyss.client.ui.Plate.well(g, rb.x() - 4, rb.y(), rb.w() + 4, rb.h());
+        }
+        jp.revati.skyabyss.client.ui.Plate.well(g, FOOT_L.x(), FOOT_L.y(), FOOT_L.w(), FOOT_L.h());
+        jp.revati.skyabyss.client.ui.Plate.well(g, FOOT_R.x(), FOOT_R.y(), FOOT_R.w(), FOOT_R.h());
+    }
+
+    // 節の紙: round なら切り抜きの円 (縁 ring・中は黒)、でなければ菱。r は外の半径。
+    // 選んだ節は持ち上げて (影を大きくずらす) 上の端に桃色の菱を留める (職を選ぶ画面の札と同じ言葉)。
+    // 絵は形・大きさ・色・選びごとに一枚 (送り・拡大では作り直さない)
+    private static void paperNode(GuiGraphics g, boolean round, int x, int y, int sz, int r, int ring, boolean sel) {
+        paperNode(g, round, x, y, sz, r, ring, sel, false);
+    }
+
+    // hot = マウスの下 (選んだ節と同じく浮かせて桃色の影。菱は留めない)
+    private static void paperNode(GuiGraphics g, boolean round, int x, int y, int sz, int r, int ring, boolean sel, boolean hot) {
+        int pad = r + 5;
+        float c = sz / 2f;
+        boolean up = sel || hot;
+        String name = "skill_node_" + (round ? "o" : "d") + sz + "_" + r + "_" + Integer.toHexString(ring) + (sel ? "_s" : hot ? "_h" : "");
+        int ox = Math.round(c) - pad;
+        Paper.draw(g, name, "", x + ox, y + ox, 2 * pad + 1, 2 * pad + 1, s -> {
+            float cc = c - ox;
+            int ci = Math.round(cc);
+            // 影はずらさず、縁のまわりに 1 画素 (枠と中の絵の芯がずれて見えないように)
+            if (round) {
+                s.disc(cc, cc, r + 1, up ? Paper.PINK_LO : Paper.BLACK_LO);
+                s.disc(cc, cc, r, ring);
+                s.disc(cc, cc, r - 2, Paper.BLACK_LO);
+            } else {
+                s.diamond(ci, ci, r + 1, up ? Paper.PINK_LO : Paper.BLACK_LO, 0);
+                s.diamond(ci, ci, r, ring, 0);
+                s.diamond(ci, ci, r - 2, Paper.BLACK_LO, 0);
+            }
+        });
+        if (sel) {
+            int px = x + Math.round(c);
+            int py = y + Math.round(c) - r;
+            Paper.draw(g, "skill_selpin", "", px - 4, py - 5, 9, 9, s -> s.diamond(4, 4, 4, Paper.PINK_HI, 0xFFFFFFFF));
+        }
+    }
+
+    // 使う技の印: 小さな菱 (黒い縁つき)。(cx, cy) が真ん中
+    private static void activeMark(GuiGraphics g, int cx, int cy, int color) {
+        g.fill(cx - 2, cy - 1, cx + 3, cy + 2, Paper.BLACK_LO);
+        g.fill(cx - 1, cy - 2, cx + 2, cy + 3, Paper.BLACK_LO);
+        g.fill(cx - 1, cy, cx + 2, cy + 1, color);
+        g.fill(cx, cy - 1, cx + 1, cy + 2, color);
+    }
+
+    // 糸 (まっすぐ。斜めも)。dotted なら 4 歩ごとに 2 歩だけ描く点線
+    private static void thread(GuiGraphics g, int x0, int y0, int x1, int y1, int color, int w, boolean dotted) {
         int steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
         int h = w / 2;
         for (int i = 0; i <= steps; i++) {
+            if (dotted && i % 4 >= 2) {
+                continue;
+            }
             int x = x0 + Math.round((x1 - x0) * i / (float) Math.max(1, steps));
             int y = y0 + Math.round((y1 - y0) * i / (float) Math.max(1, steps));
             g.fill(x - h, y - h, x - h + w, y - h + w, 0xFF000000 | color);
         }
     }
 
+    // 生成りの紙の上の区切りの線
+    private static void inkRule(GuiGraphics g, int x0, int x1, int y) {
+        g.fill(x0, y, x1, y + 1, 0xFFB8AC98);
+    }
+
+    // 生成りの上に描く字の色: 黒い地のための明るい色 (行に焼いてある色) を、墨・濃い桃色へ写す。
+    // 囲み (ツールチップ) は暗い地なので写さない (同じ行を v2Lines から両方へ出す)
+    static int ink(int rgb) {
+        rgb &= 0xFFFFFF;
+        if (rgb == TEXT || rgb == 0x9FB8FF) {
+            return Paper.INK;
+        }
+        if (rgb == SOFT) {
+            return Paper.INK_SOFT;
+        }
+        if (rgb == DIM) {
+            return 0x6C7084;
+        }
+        if (rgb == GOLD || rgb == 0xF2D78A) {
+            return Paper.INK_HEAD;
+        }
+        if (rgb == PALE || rgb == LORE || rgb == 0x7FFFA0 || rgb == 0xB8F2A8) {
+            return 0x7A2452;
+        }
+        if (rgb == DENY) {
+            return INK_DENY;
+        }
+        int r = rgb >> 16 & 0xFF;
+        int gg = rgb >> 8 & 0xFF;
+        int b = rgb & 0xFF;
+        if (r * 3 + gg * 6 + b < 0x70 * 10) {
+            return rgb;
+        }
+        // 表にない明るい色 (タグ・変える物の色など) は墨に寄せて暗くする
+        int ir = 0x181722 >> 16 & 0xFF;
+        int ig = 0x181722 >> 8 & 0xFF;
+        int ib = 0x181722 & 0xFF;
+        return (r * 45 + ir * 55) / 100 << 16 | (gg * 45 + ig * 55) / 100 << 8 | (b * 45 + ib * 55) / 100;
+    }
 
     private static void line(GuiGraphics g, int x0, int y0, int x1, int y1, int color) {
         g.fill(Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1) + 1, Math.max(y0, y1) + 1, 0xFF000000 | color);
+    }
+
+    // 木の表紙 (節を選んでいないとき)。紙の札は出さず、黒の上に: 小さな題 (職)・大きな木の名・効果の元の判子・説明 (3 行まで)・
+    // 発動スキルの菱・型の力 (乗せると全文)・遊び方 (乗せると全文)。開くと段ごとに少し遅れて左から入る
+    static final int CX = 272;
+    static final int CW = 128;
+
+    private void renderCover(GuiGraphics g, SkillData d, int level, int mx, int my) {
+        long now = net.minecraft.Util.getMillis();
+        long base = Math.max(openedAt, coverAt);
+        float a0 = SkillStage.out((now - base) / 240f);
+        float a1 = SkillStage.out((now - base - 45) / 240f);
+        float a2 = SkillStage.out((now - base - 90) / 240f);
+        float a3 = SkillStage.out((now - base - 135) / 240f);
+        int x = left + CX;
+        int y = top + 34;
+        Job job = v2Job();
+        Component eyebrow = job != null ? Component.translatable(job.nameKey()) : Component.translatable("gui.skyabyss.skill.cover_shared");
+        g.drawString(font, eyebrow, x + Math.round((1f - a0) * -8f), y, SkillStage.fade(Paper.ON_BLACK_PINK, a0), false);
+        // 大きな木の名 (2 倍)
+        Component name = Component.translatable(tree.nameKey());
+        int nx = x + Math.round((1f - a0) * -12f);
+        int nh = SkillStage.big(g, font, name, nx, y + 13, CW, SkillStage.fade(Paper.ON_BLACK_HI, a0));
+        int nw = font.width(name) * (nh > font.lineHeight ? 2 : 1);
+        // 効果の元の判子 (名の右に入れば右、入らなければ下)
+        Component stat = tree.mainStat == null ? null : Component.translatable(tree.mainStat.nameKey());
+        int yy = y + 13 + nh + 6;
+        if (stat != null) {
+            float press = SkillStage.clamp01((now - base - 120) / 260f);
+            int sw = font.width(stat) + 10;
+            if (nw + 8 + sw <= CW) {
+                SkillStage.stamp(g, font, stat, x + nw + 8, y + 13 + nh / 2 - 6, press, true);
+            } else {
+                SkillStage.stamp(g, font, stat, x, yy, press, true);
+                yy += 18;
+            }
+        }
+        // 説明 (5 行まで。途中で切ると意味が欠ける)
+        int dx1 = Math.round((1f - a1) * -10f);
+        List<FormattedCharSequence> desc = TextWrap.split(font, Component.translatable(tree.descKey()), CW);
+        for (int i = 0; i < Math.min(5, desc.size()); i++) {
+            g.drawString(font, desc.get(i), x + dx1, yy + i * 11, SkillStage.fade(Paper.ON_BLACK, a1), false);
+        }
+        yy += Math.min(5, desc.size()) * 11 + 8;
+        // 発動スキルの数 (菱の列)
+        int dx2 = Math.round((1f - a2) * -10f);
+        Component sh = Component.translatable("gui.skyabyss.skill.slots_head");
+        g.drawString(font, sh, x + dx2, yy, SkillStage.fade(Paper.ON_BLACK_SOFT, a2), false);
+        if (a2 > 0.3f) {
+            SkillStage.pips(g, x + dx2 + font.width(sh) + 6, yy, SkillRules.BASE_SLOTS, d.activeCount(), 3, true);
+        }
+        yy += 16;
+        // 型の力: 菱・名前・型の点 / 要る点。乗せると全文
+        AbilityTree t = v2();
+        int dx3 = Math.round((1f - a3) * -10f);
+        if (t != null && t.job != null) {
+            for (String arch : t.archetypes) {
+                var gk = jp.revati.skyabyss.rpg.skill.Gauges.Kind.of(t.job, arch);
+                if (gk == null) {
+                    continue;
+                }
+                int pts = d.archPoints(tree, arch);
+                int need = jp.revati.skyabyss.rpg.skill.Gauges.ARCH_POINTS;
+                boolean on = pts >= need;
+                if (a3 > 0.3f) {
+                    Paper.draw(g, "skcov_g" + (on ? 1 : 0), "", x + dx3, yy + 1, 7, 7, p -> p.diamond(3, 3, 3, on ? Paper.PINK : Paper.EDGE, on ? Paper.PINK_HI : Paper.GREY_LO));
+                }
+                Component gn = Component.translatable(gk.nameKey());
+                g.drawString(font, gn, x + dx3 + 11, yy, SkillStage.fade(on ? Paper.ON_BLACK_PINK : Paper.ON_BLACK, a3), false);
+                // 要る点までの目盛り (一点ごとに小さな升。使った分が桃色)
+                if (a3 > 0.3f) {
+                    int bx = x + CW - need * 5 + 1;
+                    for (int k = 0; k < need; k++) {
+                        g.fill(bx + k * 5, yy + 3, bx + k * 5 + 3, yy + 6, k < pts ? Paper.PINK : Paper.EDGE);
+                    }
+                }
+                if (mx >= x && mx < x + CW && my >= yy - 2 && my < yy + 10) {
+                    List<Component> tl = new ArrayList<>();
+                    tl.add(gn.copy().withColor(Paper.ON_BLACK_PINK));
+                    tl.add(Component.translatable("gui.skyabyss.tree.arch_line", Component.translatable(t.archKey(arch)), pts).withColor(Paper.ON_BLACK_SOFT));
+                    tl.add(Component.translatable(gk.nameKey() + ".desc").withColor(Paper.ON_BLACK));
+                    tip(wrapAll(tl, 200));
+                }
+                yy += 12;
+            }
+        }
+        if (tree == SkillTree.PAST) {
+            g.drawString(font, Component.translatable("gui.skyabyss.ext.past_points", d.pastLeft(), d.pastPool()), x + dx3, yy, SkillStage.fade(Paper.ON_BLACK_PINK, a3), false);
+        }
+    }
+
+    // 遊び方の札 (盤の左上の角。乗せると遊び方と盤の動かし方)
+    private void renderHelp(GuiGraphics g, int mx, int my) {
+        int x = left + BOARD_VX + 4;
+        float a3 = SkillStage.out((net.minecraft.Util.getMillis() - assembleAt - 135) / 240f);
+        Component help = Component.translatable("gui.skyabyss.skill.help_chip");
+        int hy = top + BOARD_VY + 3;
+        boolean helpHot = mx >= x && mx < x + font.width(help) + 9 && my >= hy && my < hy + 12;
+        if (a3 > 0.3f) {
+            // 板の絵柄: 小さな升 (乗せると明るく)
+            int st = helpHot ? jp.revati.skyabyss.client.ui.Plate.HOVER : jp.revati.skyabyss.client.ui.Plate.REST;
+            jp.revati.skyabyss.client.ui.Plate.tile(g, x, hy, font.width(help) + 9, 13, st, jp.revati.skyabyss.client.ui.Plate.GOLD);
+            g.drawString(font, help, x + 5, hy + 2, jp.revati.skyabyss.client.ui.Plate.tileInk(st, jp.revati.skyabyss.client.ui.Plate.GOLD), false);
+        }
+        if (mx >= x && mx < x + font.width(help) + 9 && my >= hy && my < hy + 12) {
+            List<FormattedCharSequence> hl = new ArrayList<>(TextWrap.split(font, Component.translatable("gui.skyabyss.tree.pick_hint").withColor(Paper.ON_BLACK), 220));
+            hl.addAll(TextWrap.split(font, Component.translatable("gui.skyabyss.skill.board_hint").withColor(Paper.ON_BLACK_PINK), 220));
+            tip(hl);
+        }
     }
 
     private void renderInfo(GuiGraphics g, SkillData d, int level, int mx, int my) {
@@ -1092,16 +1458,12 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         int w = INFO_W - 2 * Golden.S5 - 4;
         List<FormattedCharSequence> lines = new ArrayList<>();
         // 名前の行は送らず上に残す。その下の中身を送れる面に入れる
-        List<FormattedCharSequence> nameLines = selected == null || selected.tree != tree ? List.of()
-                : TextWrap.split(font, Component.translatable(selected.nameKey()).withColor(GOLD), w);
-        for (int i = 0; i < nameLines.size(); i++) {
-            g.drawString(font, nameLines.get(i), x, Golden.textY(y + i * LH, LH), GOLD, false);
+        int bodyY = y;
+        if (selected != null && selected.tree == tree) {
+            bodyY = skillHeader(g, d, selected, x, y, w);
+            inkRule(g, x, left + INFO_X + INFO_W - Golden.S5, bodyY - 2);
         }
-        int bodyY = nameLines.isEmpty() ? y : y + nameLines.size() * LH + Golden.S3;
-        if (!nameLines.isEmpty()) {
-            Golden.rule(g, x, left + INFO_X + INFO_W - Golden.S5, bodyY - 2);
-        }
-        info.setViewport(left + INFO_X + 2, bodyY, INFO_W - 4, top + INFO_BODY_BOTTOM - bodyY);
+        info.setViewport(left + INFO_X + 2, bodyY, INFO_W - 4, wholeRows(top + infoBodyBottom() - bodyY));
         Component statLine = tree.mainStat == null ? Component.translatable("gui.skyabyss.skill.main_stat_none")
                 : Component.translatable("gui.skyabyss.skill.main_stat", Component.translatable(tree.mainStat.nameKey()));
         if (selected == null || selected.tree != tree) {
@@ -1115,24 +1477,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         Skill s = selected;
         int rank = d.rank(s);
         int limit = d.rankLimit(s);
-        MutableComponent kind = Component.translatable(s.keystone() ? "gui.skyabyss.skill.kind_keystone"
-                : s.active ? "gui.skyabyss.skill.kind_active" : "gui.skyabyss.skill.kind_passive");
-        if (!s.keystone()) {
-            kind.append(Component.literal("・")).append(Component.translatable("gui.skyabyss.skill.rank", rank, limit));
-        }
-        if (s.active) {
-            kind.append(Component.literal("・")).append(Component.translatable("gui.skyabyss.skill.mastery_short", d.masteryLevel(s)));
-        }
-        lines.addAll(TextWrap.split(font, kind.withColor(SOFT), w));
-        if (s.active) {
-            int r = Math.max(1, rank);
-            // 試着の最中は、仮の段の数字 (待ち・マナは基準の値) を見せる
-            boolean live = tryon == null && rank > 0;
-            int cooldown = live ? SkillManager.cooldownFor(minecraft.player, s) : SkillRules.cooldownTicks(s, r);
-            int mana = live ? SkillManager.manaCostFor(minecraft.player, s) : SkillRules.manaCost(s, r);
-            lines.addAll(TextWrap.split(font, Component.translatable("gui.skyabyss.skill.cost", mana, SkillRules.fmtSeconds(cooldown))
-                    .withColor(0x9FB8FF), w));
-        } else if (rank > 0) {
+        // 種類・段・熟練・マナ・待ちは上の札 (skillHeader) に出す
+        if (!s.active && rank > 0) {
             lines.addAll(TextWrap.split(font, Component.translatable("gui.skyabyss.skill.passive_active").withColor(0x8FD0FF), w));
         }
         // 今の段の効果 (まだ覚えていなければ段 1 の効果)。次の段は「習得」のボタンに重ねると出る
@@ -1189,8 +1535,14 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
         // 木 v2: この節の点・前提・型の点・いま取れるか
         if (v2() != null && selectedNode != null && selectedNode.skill == s) {
-            body.add(FormattedCharSequence.EMPTY);
-            body.addAll(wrapAll(v2Status(d, selectedNode, level, true), w));
+            List<Component> st = v2Status(d, selectedNode, level, true);
+            if (!st.isEmpty()) {
+                st.remove(0);
+            }
+            if (!st.isEmpty()) {
+                body.add(FormattedCharSequence.EMPTY);
+                body.addAll(wrapAll(st, w));
+            }
         }
         // 刻印 (使う技のうち、刻印のあるもの) は本文の下に続く。言い伝えの一行は効果の前に
         // 刻印: 職の木 v2 では節で選ぶので、ここには出さない
@@ -1214,10 +1566,55 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         endInfo(g, bottom);
     }
 
+    // 技の札の上の段: 大きな名 (2 倍。入らなければ 1 倍で折る)、種類の判子・段の菱・熟練の札、使う技ならマナと待ちの札。
+    // 中身の始まる高さを返す
+    private int skillHeader(GuiGraphics g, SkillData d, Skill s, int x, int y, int w) {
+        Component name = Component.translatable(s.nameKey());
+        int yy;
+        if (font.width(name) * 2 <= w) {
+            SkillStage.big(g, font, name, x, y + 1, w, 0xFF000000 | Paper.INK_HEAD);
+            yy = y + 1 + 2 * font.lineHeight + 4;
+        } else {
+            List<FormattedCharSequence> nl = TextWrap.split(font, name, w);
+            for (int i = 0; i < nl.size(); i++) {
+                g.drawString(font, nl.get(i), x, Golden.textY(y + i * LH, LH), 0xFF000000 | Paper.INK_HEAD, false);
+            }
+            yy = y + nl.size() * LH + 2;
+        }
+        int rank = d.rank(s);
+        int limit = d.rankLimit(s);
+        Component kind = Component.translatable(s.keystone() ? "gui.skyabyss.skill.kind_keystone"
+                : s.active ? "gui.skyabyss.skill.kind_active" : "gui.skyabyss.skill.kind_passive");
+        float press = SkillStage.clamp01((net.minecraft.Util.getMillis() - infoSwapAt - 60) / 220f);
+        int cx = x + SkillStage.stamp(g, font, kind, x, yy, Math.max(press, cardShown ? 0.06f : 0f), s.active || s.keystone()) + 4;
+        if (!s.keystone() && limit > 0) {
+            cx += SkillStage.pips(g, cx, yy + 2, limit, rank, 3, false) + 2;
+        }
+        AbilityNode sn = v2() != null && selectedNode != null && selectedNode.skill == s ? selectedNode : null;
+        Component extra = sn != null && !d.hasNode(tree, sn.id) ? Component.translatable("gui.skyabyss.tree.cost", sn.cost)
+                : s.active ? Component.translatable("gui.skyabyss.skill.mastery_short", d.masteryLevel(s)) : null;
+        if (extra != null && cx + font.width(extra) + 8 <= x + w) {
+            SkillStage.chip(g, font, extra, cx, yy, sn != null && !d.hasNode(tree, sn.id));
+        }
+        yy += 16;
+        if (s.active) {
+            int r = Math.max(1, rank);
+            // 試着の最中は、仮の段の数字 (待ち・マナは基準の値) を見せる
+            boolean live = tryon == null && rank > 0;
+            int cooldown = live ? SkillManager.cooldownFor(minecraft.player, s) : SkillRules.cooldownTicks(s, r);
+            int mana = live ? SkillManager.manaCostFor(minecraft.player, s) : SkillRules.manaCost(s, r);
+            int c2 = x;
+            c2 += SkillStage.chip(g, font, Component.translatable("gui.skyabyss.skill.chip_mana", mana), c2, yy, true) + 3;
+            SkillStage.chip(g, font, Component.translatable("gui.skyabyss.skill.chip_cd", SkillRules.fmtSeconds(cooldown)), c2, yy, true);
+            yy += 16;
+        }
+        return yy + 2;
+    }
+
     // 説明の欄の中身を送れる面に描く (行は 13 画素。docs/design/56)。描いた下端を返す
     private int drawInfoLines(GuiGraphics g, List<FormattedCharSequence> lines, int x, int y) {
         for (FormattedCharSequence line : lines) {
-            g.drawString(font, line, x, Golden.textY(y, LH), TEXT, false);
+            g.drawString(font, line, x, Golden.textY(y, LH), Paper.INK, false);
             y += LH;
         }
         return y;
@@ -1233,7 +1630,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     private void endInfo(GuiGraphics g, int bottom) {
         info.end(g);
         info.setContentHeight(bottom - info.top());
-        info.drawBar(g, 0xFF10151D, 0xAA3E5A6B);
+        needBottom = info.y() + (bottom - info.top()) - top;
+        info.drawBar(g, 0x30181C28, 0xFFC48A44);
     }
 
     // 逸品の書き換えの行を出すか (その武器を主の手に持っているか、もう選んでいるとき)
@@ -1263,7 +1661,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         } else if (current == 0) {
             head.append(Component.literal("  ")).append(Component.translatable("gui.skyabyss.skill.runes_pick"));
         }
-        g.drawString(font, head, x, y, available ? PALE : DIM, false);
+        g.drawString(font, head.getVisualOrderText(), x, y, available ? Paper.INK_HEAD : Paper.INK_SOFT, false);
         int ry = y + 11;
         List<Rune> list = s.runes();
         int cells = list.size() + 1;
@@ -1273,12 +1671,12 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int rx = x + i * (cell + 2);
             boolean mine = current == r.index;
             boolean hover = in(mx, my, rx, ry, cell, 12) && available;
-            int bg = mine ? 0xFF222C52 : hover ? 0xFF222B36 : 0xFF161A22;
-            int edge = mine ? 0xFF000000 | GOLD : runeArmed == r.index ? 0xFF000000 | DENY : available ? 0xFF4A5A6A : 0xFF222A48;
+            int bg = mine ? Paper.PINK : hover ? 0xFFFFF6EA : available ? Paper.CREAM_LO : 0xFF0C0E15;
+            int edge = mine ? Paper.PINK_LO : runeArmed == r.index ? 0xFF000000 | INK_DENY : available ? 0xFF8C8078 : 0xFFB8AEA4;
             g.fill(rx, ry, rx + cell, ry + 12, edge);
             g.fill(rx + 1, ry + 1, rx + cell - 1, ry + 11, bg);
             Component name = Component.translatable(r.nameKey());
-            int color = mine ? GOLD : available ? TEXT : DIM;
+            int color = mine || available ? Paper.INK : Paper.INK_SOFT;
             drawFit(g, name, rx + cell / 2, ry + 2, cell - 3, color);
             runeRows.add(new int[] {rx, ry, cell, 12, r.index});
             if (hover) {
@@ -1291,12 +1689,12 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             boolean usable = d.runeUsable(s, Rune.MASTERY);
             boolean mine = current == Rune.MASTERY;
             boolean hover = in(mx, my, rx, ry, cell, 12);
-            int bg = mine ? 0xFF222C52 : hover && usable ? 0xFF222B36 : 0xFF161A22;
-            int edge = mine ? 0xFF000000 | GOLD : runeArmed == Rune.MASTERY ? 0xFF000000 | DENY : usable ? 0xFF6A8F5A : 0xFF222A48;
+            int bg = mine ? Paper.PINK : hover && usable ? 0xFFFFF6EA : usable ? Paper.CREAM_LO : 0xFF0C0E15;
+            int edge = mine ? Paper.PINK_LO : runeArmed == Rune.MASTERY ? 0xFF000000 | INK_DENY : usable ? 0xFF8C8078 : 0xFFB8AEA4;
             g.fill(rx, ry, rx + cell, ry + 12, edge);
             g.fill(rx + 1, ry + 1, rx + cell - 1, ry + 11, bg);
             Component name = Component.translatable("rune.skyabyss.mastery");
-            drawFit(g, name, rx + cell / 2, ry + 2, cell - 3, mine ? GOLD : usable ? 0xB8F2A8 : DIM);
+            drawFit(g, name, rx + cell / 2, ry + 2, cell - 3, mine || usable ? Paper.INK : Paper.INK_SOFT);
             runeRows.add(new int[] {rx, ry, cell, 12, Rune.MASTERY});
             if (hover) {
                 hoverRune = Rune.MASTERY;
@@ -1311,10 +1709,10 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             boolean mine = SkillManager.legendRune(minecraft.player, s) == r;
             boolean usable = r.held(minecraft.player);
             boolean hover = in(mx, my, x, ly, w - 4, 12) && usable;
-            g.fill(x, ly, x + w - 4, ly + 12, mine ? 0xFF000000 | GOLD : runeArmed == 4 ? 0xFF000000 | DENY : usable ? 0xFF9A7A2E : 0xFF222A48);
-            g.fill(x + 1, ly + 1, x + w - 5, ly + 11, mine ? 0xFF222C52 : hover ? 0xFF2E2A20 : 0xFF1C1A16);
+            g.fill(x, ly, x + w - 4, ly + 12, mine ? Paper.PINK_LO : runeArmed == 4 ? 0xFF000000 | INK_DENY : usable ? 0xFF8C8078 : 0xFFB8AEA4);
+            g.fill(x + 1, ly + 1, x + w - 5, ly + 11, mine ? 0xFF4A3A2C : hover ? 0xFF283046 : 0xFF2A3044);
             Component name = Component.translatable("gui.skyabyss.skill.rune_legend", Component.translatable(r.nameKey()));
-            g.drawString(font, name, x + (w - 4 - font.width(name)) / 2, ly + 2, mine ? GOLD : usable ? 0xF2D78A : DIM, false);
+            g.drawString(font, name, x + (w - 4 - font.width(name)) / 2, ly + 2, mine || usable ? Paper.INK : Paper.INK_SOFT, false);
             if (hover) {
                 hoverRune = 4;
             }
@@ -1326,29 +1724,29 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         if (shown == Rune.MASTERY) {
             for (FormattedCharSequence line : TextWrap.split(font, Component.translatable("rune.skyabyss.mastery.effect", SkillRules.MASTERY_RUNE_LEVEL,
                     d.masteryLevel(s)).withColor(shown == current ? TEXT : PALE), w)) {
-                g.drawString(font, line, x, Golden.textY(ty, LH), TEXT, false);
+                g.drawString(font, line, x, Golden.textY(ty, LH), Paper.INK, false);
                 ty += LH;
             }
         }
         if (shownRune != null && !shownRune.legendary()) {
             // 箱に収まらず縮めた名前も、ここで全文が読める
-            g.drawString(font, Component.translatable(shownRune.nameKey()).withColor(GOLD), x, Golden.textY(ty, LH), GOLD, false);
+            g.drawString(font, Component.translatable(shownRune.nameKey()), x, Golden.textY(ty, LH), Paper.INK_HEAD, false);
             ty += LH;
         }
         if (shownRune != null) {
             for (FormattedCharSequence line : TextWrap.split(font, Component.translatable(shownRune.effectKey()).withColor(shown == current ? TEXT : PALE), w)) {
-                g.drawString(font, line, x, Golden.textY(ty, LH), TEXT, false);
+                g.drawString(font, line, x, Golden.textY(ty, LH), Paper.INK, false);
                 ty += LH;
             }
         }
         if (shownRune != null && shownRune.legendary()) {
             for (FormattedCharSequence line : TextWrap.split(font, Component.translatable("gui.skyabyss.skill.legend_need", Component.translatable(shownRune.skillNameKey())).withColor(SOFT), w)) {
-                g.drawString(font, line, x, Golden.textY(ty, LH), SOFT, false);
+                g.drawString(font, line, x, Golden.textY(ty, LH), Paper.INK_SOFT, false);
                 ty += LH;
             }
         }
         if (runeArmed != 0) {
-            g.drawString(font, Component.translatable("gui.skyabyss.skill.rune_again", d.runeSwaps == 0 ? 0 : SkillRules.RUNE_SWAP_COST), x, Golden.textY(ty, LH), DENY, false);
+            g.drawString(font, Component.translatable("gui.skyabyss.skill.rune_again", d.runeSwaps == 0 ? 0 : SkillRules.RUNE_SWAP_COST), x, Golden.textY(ty, LH), INK_DENY, false);
             ty += LH;
         }
         return ty;
@@ -1394,19 +1792,48 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     private void renderBottom(GuiGraphics g, SkillData d, int level) {
         int points = tree == SkillTree.PAST ? d.pastLeft() : d.unspentFor(tree, level);
         int fx = left + FOOT_L.x() + Golden.S5;
-        int fy = top + FOOT_L.y() + 4;
+        int fy = top + FOOT_L.y() + 6;
         int fw = SLOT_X - FOOT_L.x() - 2 * Golden.S5;
-        jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.translatable(tryon != null ? "gui.skyabyss.skill.points_tryon" : "gui.skyabyss.skill.points", points),
-                fx, Golden.textY(fy, LH), fw, tryon != null ? 0x7FFFA0 : points > 0 ? GOLD : SOFT, false);
+        // SP: 小さな札の字と、2 倍の数 (試着中は桃色の「仮」)
+        Component spl = Component.translatable(tryon != null ? "gui.skyabyss.skill.sp_label_tryon" : "gui.skyabyss.skill.sp_label");
+        g.drawString(font, spl, fx, fy + 4, 0xFF000000 | (tryon != null ? Paper.PINK_HI : HILL_SOFT), false);
+        String num = String.valueOf(points);
+        int numX = fx + font.width(spl) + 4;
+        g.pose().pushPose();
+        g.pose().translate(numX, fy - 2, 0);
+        g.pose().scale(2f, 2f, 1f);
+        g.drawString(font, num, 0, 0, 0xFF000000 | (tryon != null ? Paper.PINK_HI : points > 0 ? Paper.ON_BLACK_HI : HILL_SOFT), false);
+        g.pose().popPose();
+        // 点を使うと、字の右に桃色の「-n」が浮かんで消える (600ms)
+        long nowP = net.minecraft.Util.getMillis();
+        if (lastPoints >= 0 && points < lastPoints && lastTree2 == tree && nowP >= quietUntil) {
+            spentDelta = lastPoints - points;
+            spentAt = nowP;
+        }
+        lastPoints = points;
+        lastTree2 = tree;
+        float sp = (nowP - spentAt) / 600f;
+        if (sp < 1f) {
+            int tw = numX - fx + font.width(num) * 2;
+            int a = Math.max(6, Math.round(255 * (1f - sp * sp)));
+            g.drawString(font, "-" + spentDelta, fx + tw + 3, fy - 2 - Math.round(out(sp) * 6f), (a << 24) | (Paper.PINK_HI & 0xFFFFFF), false);
+        }
         double max = SkillManager.maxMana(minecraft.player);
         jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.translatable("gui.skyabyss.skill.mana", Math.round(Math.max(0, d.mana)), Math.round(max)),
-                fx, Golden.textY(fy + LH, LH), fw, Golden.MANA, false);
+                fx, Golden.textY(fy + LH + 2, LH), fw, HILL_SOFT, false);
         for (int i = 0; i < d.slotCount(); i++) {
             int x = left + SLOT_X + i * SLOT_STEP;
             int y = top + SLOT_Y;
             boolean locked = false;
-            g.blit(SkillHud.TEXTURE, x, y, NODE, NODE, 420, 384, 44, 44, SkillHud.TEX_W, SkillHud.TEX_H);
             Skill s = d.slot(i);
+            // 技の枠: 少し傾けた生成りの札 (技を置いた枠は桃色)
+            boolean filled = s != null;
+            // 板の絵柄: 空きは沈んだ升、技を置いた枠は灯った升
+            if (filled) {
+                jp.revati.skyabyss.client.ui.Plate.tile(g, x, y, NODE, NODE, jp.revati.skyabyss.client.ui.Plate.ON, jp.revati.skyabyss.client.ui.Plate.GOLD);
+            } else {
+                jp.revati.skyabyss.client.ui.Plate.well(g, x, y, NODE, NODE);
+            }
             if (locked) {
                 g.setColor(0.45f, 0.45f, 0.52f, 1f);
                 SkillHud.drawIcon(g, 44, x + 3, y + 3);
@@ -1422,7 +1849,11 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             }
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
-            g.drawString(font, k, x + NODE - 2 - font.width(k), y + NODE - 9, s == null ? DIM : SOFT, true);
+            if (s == null) {
+                g.drawString(font, k, x + NODE - 2 - font.width(k), y + NODE - 9, Paper.INK, false);
+            } else {
+                g.drawString(font, k, x + NODE - 2 - font.width(k), y + NODE - 9, Paper.ON_BLACK, true);
+            }
             g.pose().popPose();
         }
     }
@@ -1430,7 +1861,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     // 秘伝の枠 (技の枠の右、型の札の左)。中は付けた秘伝の技の絵と段の点 (I〜III)
     static final int ARTS_BOX = Golden.S13;
     static final int ARTS_X = SLOT_X + 4 * SLOT_STEP + 1;
-    static final int ARTS_Y = FOOT_L.y() + 4;
+    static final int ARTS_Y = FOOT_L.y() + 3;
 
     private void renderArts(GuiGraphics g) {
         var held = jp.revati.skyabyss.rpg.skill.SecretArts.heldFor(minecraft.player);
@@ -1438,9 +1869,13 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int x = left + ARTS_X + (i % 2) * (ARTS_BOX + 2);
             int y = top + ARTS_Y + (i / 2) * (ARTS_BOX + 2);
             boolean on = i < held.size();
-            int c = 0xFF000000 | jp.revati.skyabyss.rpg.skill.SkillChanges.Kind.SECRET.rgb;
-            g.fill(x, y, x + ARTS_BOX, y + ARTS_BOX, on ? c : 0xFF2A2E3A);
-            g.fill(x + 1, y + 1, x + ARTS_BOX - 1, y + ARTS_BOX - 1, 0xFF14161E);
+            // 秘伝の枠: 小さな紙の升 (付けていれば桃色の縁に黒の地、空きは生成り)
+            // 板の絵柄: 空きは沈んだ升、付けた枠は灯った升
+            if (on) {
+                jp.revati.skyabyss.client.ui.Plate.tile(g, x, y, ARTS_BOX, ARTS_BOX, jp.revati.skyabyss.client.ui.Plate.ON, jp.revati.skyabyss.client.ui.Plate.GOLD);
+            } else {
+                jp.revati.skyabyss.client.ui.Plate.well(g, x, y, ARTS_BOX, ARTS_BOX);
+            }
             if (on) {
                 var h = held.get(i);
                 SkillHud.drawIcon(g, h.art().skill.iconIndex(), x + 1, y + 1, ARTS_BOX - 2);
@@ -1452,7 +1887,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             }
         }
         Component label = Component.translatable("gui.skyabyss.skill.arts_label");
-        g.drawString(font, label, left + ARTS_X + ARTS_BOX + 1 - font.width(label) / 2, top + ARTS_Y + ARTS_BOX + 4, SOFT, false);
+        g.drawString(font, label, left + ARTS_X + ARTS_BOX + 1 - font.width(label) / 2, top + ARTS_Y + ARTS_BOX + 3, HILL_SOFT, false);
     }
 
     private boolean artsHovered(double mx, double my) {
@@ -1620,6 +2055,11 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         return v2Y(n) + (NODE - v2Size(n)) / 2;
     }
 
+    // 開くときの節の跳ね (0..1、少し行き過ぎる)。上の段から 22ms ずつ遅れて
+    private float pop(AbilityNode n, long now) {
+        return back((now - assembleAt - n.y * ROW_STAGGER) / (float) POP_MS);
+    }
+
     private AbilityNode v2NodeAt(double mx, double my) {
         AbilityTree t = v2();
         if (t == null || !canvas.contains(mx, my)) {
@@ -1681,7 +2121,30 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
         if (tryon == null) {
             pendingCaption = head;
-            pendingCaptionColor = GOLD;
+            pendingCaptionColor = Paper.ON_BLACK;
+        }
+        long now = net.minecraft.Util.getMillis();
+        java.util.Set<String> cur = d.nodesOf(tree);
+        if (takenSeen == null || takenTree != tree || now < quietUntil) {
+            takenAt.clear();
+        } else {
+            for (String id : cur) {
+                if (!takenSeen.contains(id)) {
+                    takenAt.put(id, now);
+                    lastTakeAt = now;
+                }
+            }
+        }
+        takenSeen = new java.util.HashSet<>(cur);
+        takenTree = tree;
+        takenAt.values().removeIf(t0 -> now - t0 > TAKE_MS);
+        if (hoverNode != lastHoverNode && hoverNode != null) {
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.1f));
+        }
+        lastHoverNode = hoverNode;
+        if (selectedNode != lastSelNode) {
+            selectedAt = now;
+            lastSelNode = selectedNode;
         }
         canvas.begin(g);
         // 型の名前と点: その型の節が並ぶ列の下 (盤の末尾。節の字と重ならない) に 0.75 倍で
@@ -1719,12 +2182,25 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                     }
                     boolean a = d.hasNode(tree, r.id);
                     boolean b = d.hasNode(tree, n.id);
-                    int color = lit ? 0x5FD8FF : a && b ? GOLD : a ? 0xC8D2DC : 0x3A4050;
+                    // 取った道 = 桃色の糸、手前を取った道 (次に取れる) = 生成りの点線、まだ = 暗い点線。
+                    // マウスの下か選んだ節へつながる線は明るい桃色の太い糸
+                    if (Math.min(pop(r, now), pop(n, now)) < 0.85f) {
+                        continue;
+                    }
                     int x0 = v2L(r) + v2Size(r) / 2;
                     int y0 = v2T(r) + v2Size(r) / 2;
                     int x1 = v2L(n) + v2Size(n) / 2;
                     int y1 = v2T(n) + v2Size(n) / 2;
-                    thick(g, x0, y0, x1, y1, color, lit || a ? 2 : 1);
+                    Long t0 = a && b ? takenAt.get(n.id) : null;
+                    if (t0 != null && !lit) {
+                        // 取ったばかり: 前の点線の上を、親から桃色の糸が伸びていく
+                        float f = out((now - t0) / 240f);
+                        thread(g, x0, y0, x1, y1, Paper.CREAM_LO, 1, true);
+                        thread(g, x0, y0, x0 + Math.round((x1 - x0) * f), y0 + Math.round((y1 - y0) * f), Paper.PINK, 2, false);
+                        continue;
+                    }
+                    int color = lit ? Paper.PINK_HI : a && b ? Paper.PINK : a ? Paper.CREAM_LO : Paper.GREY_LO;
+                    thread(g, x0, y0, x1, y1, color, lit || a && b ? 2 : 1, !lit && !(a && b));
                 }
             }
         }
@@ -1738,34 +2214,48 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int state = taken ? 3 : reachable ? 1 : 0;
             // 節の形 (2026-11-09 の声「丸あるのに四角もあって見にくい」): 技の絵 (使う技・常の技・変異) は丸い受け皿、
             // 能力値・段・刻印などの小さな節は平らな四角の板、要の節 (奥義・型の要) は今の大きな枠。縁の色は取った = 金、取れる = 明るい、まだ = 暗い
+            // 切り絵 (docs/design/56 の「切り絵」): 技の絵 (使う技・常の技・変異) は切り抜きの円、要の節は大きな菱、小さな節は菱。
+            // 縁の色は取った = 桃色、取れる = 生成り、まだ = 暗い色。選んだ節は持ち上げて桃色の菱を留める
             boolean round = v2Round(n);
-            int rimC = taken ? 0xFFF2D27A : state == 1 ? 0xFFC8B48A : 0xFF4A4640;
-            if (round) {
-                int cx = x + sz / 2;
-                int cy = y + sz / 2;
-                int r = sz / 2 + 2;
-                if (n == selectedNode) {
-                    disc(g, cx, cy, r + 2, 0xFF5FD8FF);
-                }
-                disc(g, cx, cy, r, rimC);
-                disc(g, cx, cy, r - 2, 0xFF0E1016);
-            } else if (v2Big(n)) {
-                g.blit(PANEL, x, y, sz, sz, state * 48, 376, 44, 44, 1024, 512);
-            } else {
-                g.fill(x - 1, y - 1, x + sz + 1, y + sz + 1, n == selectedNode ? 0xFF5FD8FF : rimC);
-                g.fill(x, y, x + sz, y + sz, taken ? 0xFF2A2618 : 0xFF14161D);
+            float pop = pop(n, now);
+            if (pop < 0.12f) {
+                continue;
             }
+            Long t0 = taken ? takenAt.get(n.id) : null;
+            float k = t0 == null ? 1f : (now - t0) / (float) TAKE_MS;
+            boolean hot = n == hoverNode && n != selectedNode;
+            // 大きさ: 開くときは 0.5 から跳ねて 1、取ると 1.5 から押しつけて 1、選ぶと少し膨らんで戻る
+            float scale = 0.5f + 0.5f * pop;
+            if (t0 != null) {
+                scale *= 1f + 0.5f * (1f - back((now - t0) / 200f));
+            }
+            if (n == selectedNode) {
+                scale *= 1f + 0.16f * (1f - back((now - selectedAt) / 180f));
+            }
+            float cx = x + sz / 2f;
+            float cy = y + sz / 2f;
+            g.pose().pushPose();
+            g.pose().translate(cx, cy - (hot ? 1 : 0), 0);
+            g.pose().scale(scale, scale, 1f);
+            g.pose().translate(-cx, -cy, 0);
+            int ring = taken ? (k < 0.3f ? Paper.PINK_HI : Paper.PINK) : state == 1 ? 0xFF232A3C : Paper.GREY_LO;
+            int r = round ? sz / 2 + 2 : v2Big(n) ? sz / 2 + 4 : sz / 2 + 3;
+            paperNode(g, round, x, y, sz, r, ring, n == selectedNode, hot);
             if (state == 0) {
                 g.setColor(0.42f, 0.42f, 0.48f, 1f);
             } else if (state == 1) {
                 g.setColor(0.72f, 0.72f, 0.78f, 1f);
             }
-            int pad = round ? 0 : v2Big(n) ? Math.max(2, sz * 3 / 22) : 1;
-            SkillHud.drawIcon(g, v2Icon(n), x + pad, y + pad, sz - 2 * pad);
-            g.setColor(1f, 1f, 1f, 1f);
-            if (n == selectedNode && v2Big(n)) {
-                g.blit(SkillHud.TEXTURE, x - 1, y - 1, sz + 2, sz + 2, 192, 384, 48, 48, SkillHud.TEX_W, SkillHud.TEX_H);
+            // 菱の中の絵は、内側の菱に収まる大きさ
+            int icon = round ? sz : Math.min(sz, (int) ((r - 2) * 1.41f));
+            int io = (sz - icon) / 2;
+            if (!round) {
+                // 菱は画素の芯 (round(sz/2) + 0.5) に描かれるので、絵は奇数の大きさにして同じ芯に置く
+                icon -= icon % 2 == 0 ? 1 : 0;
+                io = Math.round(sz / 2f) - (icon - 1) / 2;
             }
+            SkillHud.drawIcon(g, v2Icon(n), x + io, y + io, icon);
+            g.setColor(1f, 1f, 1f, 1f);
             // 技の稽古の覚える段: 取れる使う技を光らせる
             if (lessonLearn && n.kind == AbilityNode.Kind.ACTIVE && tr == SkillData.TakeResult.OK) {
                 jp.revati.skyabyss.client.tutorial.SkillLessonClient.frame(g, x, y, sz, sz);
@@ -1773,24 +2263,28 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             // 節の下の字 (点・+数) は出さない (2026-11-09 の声「アイコンの下にある 1sp や +4 いらない」)。点と数は節の説明に出る
             // 使う技の節には右上に小さな菱形の印 (枠に置ける。丸の外の縁に)
             if (n.kind == AbilityNode.Kind.ACTIVE) {
-                int mx0 = x + sz - 1;
-                int my0 = y - 1;
-                int c = taken ? 0xFF8FD0FF : 0xFF4A5680;
-                g.fill(mx0 - 2, my0 - 1, mx0 + 3, my0 + 2, 0xFF0E1016);
-                g.fill(mx0 - 1, my0 - 2, mx0 + 2, my0 + 3, 0xFF0E1016);
-                g.fill(mx0 - 1, my0, mx0 + 2, my0 + 1, c);
-                g.fill(mx0, my0 - 1, mx0 + 1, my0 + 2, c);
+                activeMark(g, x + sz - 1, y - 1, taken ? Paper.PINK_HI : Paper.GREY);
             }
             // 排他の節には赤紫の点 (左上)
             if (!n.blocks.isEmpty()) {
-                g.fill(x + 1, y + 1, x + 4, y + 4, 0xFF000000 | DENY);
+                g.fill(x + 1, y + 1, x + 4, y + 4, 0xFF000000 | BOARD_DENY);
             }
             // 同じスキルの変化を先に取っていて取れない節は、赤い × (2026-11-02「思ったような選択ルートにならない」: 黙って閉じていた)
             if (!taken && tr == SkillData.TakeResult.EXCLUDED) {
-                int c = 0xFF000000 | DENY;
+                int c = 0xFF000000 | BOARD_DENY;
                 for (int i = 0; i < sz - 4; i++) {
                     g.fill(x + 2 + i, y + 2 + i, x + 4 + i, y + 4 + i, c);
                     g.fill(x + sz - 4 - i, y + 2 + i, x + sz - 2 - i, y + 4 + i, c);
+                }
+            }
+            g.pose().popPose();
+            // 判を押したあと: 桃色の小さな菱が 4 つ、斜めに散る
+            if (t0 != null && k > 0.12f && k < 0.9f) {
+                float dist = sz / 2f + 2 + 12 * out((k - 0.12f) / 0.78f);
+                for (int q = 0; q < 4; q++) {
+                    int sx = Math.round(cx + (q % 2 == 0 ? -dist : dist) * 0.8f);
+                    int sy = Math.round(cy + (q < 2 ? -dist : dist) * 0.8f);
+                    Paper.draw(g, "skill_spark", "", sx - 3, sy - 3, 7, 7, p -> p.diamond(3, 3, 3, Paper.PINK_HI, 0xFFFFFFFF));
                 }
             }
         }
@@ -1813,20 +2307,63 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         List<FormattedCharSequence> lines = new ArrayList<>();
         Component name = n == null ? Component.translatable(tree.nameKey()) : Component.translatable(n.nameKey(t.key));
         List<FormattedCharSequence> nameLines = TextWrap.split(font, name.copy().withColor(GOLD), w);
-        for (int i = 0; i < nameLines.size(); i++) {
-            g.drawString(font, nameLines.get(i), x, Golden.textY(y + i * LH, LH), GOLD, false);
+        int bodyY;
+        if (n != null) {
+            // 節の札: 大きな名・種類の判子・要る SP の札・型の札
+            int yy;
+            if (font.width(name) * 2 <= w) {
+                SkillStage.big(g, font, name, x, y + 1, w, 0xFF000000 | Paper.INK_HEAD);
+                yy = y + 1 + 2 * font.lineHeight + 4;
+            } else {
+                for (int i = 0; i < nameLines.size(); i++) {
+                    g.drawString(font, nameLines.get(i), x, Golden.textY(y + i * LH, LH), Paper.INK_HEAD, false);
+                }
+                yy = y + nameLines.size() * LH + 2;
+            }
+            float press = SkillStage.clamp01((net.minecraft.Util.getMillis() - infoSwapAt - 60) / 220f);
+            int cx = x + SkillStage.stamp(g, font, Component.translatable(n.kind.key()), x, yy, Math.max(press, 0.06f), false) + 4;
+            cx += SkillStage.chip(g, font, Component.translatable("gui.skyabyss.tree.cost", n.cost), cx, yy, true) + 3;
+            if (n.arch != null) {
+                Component ac = Component.translatable(t.archKey(n.arch));
+                if (cx + font.width(ac) + 8 <= x + w) {
+                    SkillStage.chip(g, font, ac, cx, yy, false);
+                }
+            }
+            bodyY = yy + 18;
+        } else if (font.width(name) * 2 <= w) {
+            // 表紙: 木の名前を 2 倍で
+            g.pose().pushPose();
+            g.pose().translate(x, y + 1, 0);
+            g.pose().scale(2f, 2f, 1f);
+            g.drawString(font, name.copy().withColor(GOLD).getVisualOrderText(), 0, 0, Paper.INK_HEAD, false);
+            g.pose().popPose();
+            bodyY = y + 2 * font.lineHeight + Golden.S3 + 2;
+        } else {
+            for (int i = 0; i < nameLines.size(); i++) {
+                g.drawString(font, nameLines.get(i), x, Golden.textY(y + i * LH, LH), Paper.INK_HEAD, false);
+            }
+            bodyY = y + nameLines.size() * LH + Golden.S3;
         }
-        int bodyY = y + nameLines.size() * LH + Golden.S3;
-        Golden.rule(g, x, left + INFO_X + INFO_W - Golden.S5, bodyY - 2);
-        info.setViewport(left + INFO_X + 2, bodyY, INFO_W - 4, top + INFO_BODY_BOTTOM - bodyY);
+        inkRule(g, x, left + INFO_X + INFO_W - Golden.S5, bodyY - 2);
+        if (n == null) {
+            // 発動スキルの数は、字ではなく菱の列で (置ける数のうち、いくつ持っているか)
+            int actives = d.activeCount();
+            Component head = Component.translatable("gui.skyabyss.skill.slots_head");
+            int py = bodyY + 2;
+            g.drawString(font, head.copy().withColor(SOFT).getVisualOrderText(), x, Golden.textY(py, LH), Paper.INK, false);
+            int px = x + font.width(head) + 6;
+            for (int i = 0; i < SkillRules.BASE_SLOTS; i++) {
+                boolean on = i < actives;
+                Paper.draw(g, "skill_pip_" + (on ? 1 : 0), "", px + i * 11, py, 11, 11,
+                        p -> p.diamond(5, 5, 5, on ? Paper.PINK : Paper.CREAM_LO, on ? Paper.PINK_HI : Paper.CREAM_LO));
+            }
+            bodyY += LH + 4;
+        }
+        info.setViewport(left + INFO_X + 2, bodyY, INFO_W - 4, wholeRows(top + infoBodyBottom() - bodyY));
         if (n == null) {
             lines.addAll(TextWrap.split(font, Component.translatable(tree.descKey()).withColor(SOFT), w));
             lines.add(FormattedCharSequence.EMPTY);
-            int actives = d.activeCount();
-            lines.addAll(TextWrap.split(font, Component.translatable("gui.skyabyss.tree.actives", actives, SkillRules.BASE_SLOTS).withColor(actives >= SkillRules.BASE_SLOTS ? GOLD : PALE), w));
-            for (String arch : t.archetypes) {
-                lines.addAll(TextWrap.split(font, Component.translatable("gui.skyabyss.tree.arch_line", Component.translatable(t.archKey(arch)), d.archPoints(tree, arch)).withColor(SOFT), w));
-            }
+            // 型ごとの点は盤の下に出ているので、ここには書かない
             // 型の力 (溜まるもの。rpg/skill/Gauges): その型に 8 点使うと出る
             for (String arch : t.archetypes) {
                 var gk = t.job == null ? null : jp.revati.skyabyss.rpg.skill.Gauges.Kind.of(t.job, arch);
@@ -1855,6 +2392,10 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
         List<Component> body = v2Lines(d, n, level);
         body.remove(0);
+        // 種類・点・型の行は上の札に出したので省く
+        if (!body.isEmpty()) {
+            body.remove(0);
+        }
         lines.addAll(wrapAll(body, w));
         drawInfo(g, lines, x);
     }

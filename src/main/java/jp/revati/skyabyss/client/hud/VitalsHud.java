@@ -2,6 +2,7 @@ package jp.revati.skyabyss.client.hud;
 
 import jp.revati.skyabyss.Config;
 import jp.revati.skyabyss.SkyAbyss;
+import jp.revati.skyabyss.client.ui.Plate;
 import jp.revati.skyabyss.hud.HudLayout.Id;
 import jp.revati.skyabyss.hud.HudLayout.Rect;
 import net.minecraft.client.Minecraft;
@@ -19,7 +20,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
-// バニラの体力・吸収・防具・満腹・空気の表示を、mod の絵柄 (案 A: 暗い石板に青緑の縁) に描き直す (docs/design/18 の 14.6)。
+// バニラの体力・吸収・防具・満腹・空気の表示を、mod の絵柄 (鐘の銅。client/ui/Plate の HUD の部品) に描き直す (docs/design/56 の 5)。
 // ハートの列は体力が増えるほど上へ伸びて他の部品を覆っていたので、いつも一本の細い帯 (数字つき) にする。
 // 置き場は HudLayout のバニラの障害物 (V_HEALTH・V_ARMOR・V_FOOD・V_AIR) と同じ長方形で、段数は 1 に固定 (HudManager.scene)。
 // 設定 styledVitals が false なら何もせずバニラのまま。馬などの乗り物の体力・ジャンプ・経験値はバニラのまま
@@ -108,28 +109,17 @@ public final class VitalsHud {
         }
         float max = Math.max(1f, p.getMaxHealth());
         float hp = Mth.clamp(p.getHealth(), 0f, max);
-        int color = 0xFFD45864;
-        if (p.hasEffect(MobEffects.POISON)) {
-            color = 0xFF8CAA3C;
-        } else if (p.hasEffect(MobEffects.WITHER)) {
-            color = 0xFF4A4452;
-        } else if (p.isFullyFrozen()) {
-            color = 0xFF7FB4D6;
-        }
-        // 傷が浅いうちは落ち着いた赤、残りが四分の一以下なら脈打つ
-        if (hp <= max * 0.25f) {
-            float k = 0.65f + 0.35f * (float) Math.sin(p.tickCount * 0.45f);
-            color = scale(color, k);
-        }
+        // 毒・衰弱・凍えの色 (0 = ふつうの赤)
+        int status = p.hasEffect(MobEffects.POISON) ? 0xFF8CAA3C : p.hasEffect(MobEffects.WITHER) ? 0xFF4A4452 : p.isFullyFrozen() ? 0xFF7FB4D6 : 0;
         // 数は中の値の 10 倍で見せる (jp.revati.skyabyss.Hp。中の 20 = 帯の「200/200」)
         int absorb = (int) Math.ceil(jp.revati.skyabyss.Hp.shown(p.getAbsorptionAmount()));
         String text = (int) Math.ceil(jp.revati.skyabyss.Hp.shown(hp) - 1e-4) + "/" + (int) Math.ceil(jp.revati.skyabyss.Hp.shown(max) - 1e-4);
-        bar(g, mc.font, r, HEART, 0xFFE0606C, hp / max, color, text, 0xFFF4EEE6, p.hurtTime > 0 || p.invulnerableTime > 10);
+        bar(g, mc.font, r, 0, hp / max, status, text, p.hurtTime > 0 || p.invulnerableTime > 10, hp <= max * 0.25f);
         if (absorb > 0) {
             // 吸収: 帯のすぐ上の金の細線 (最大の体力に対する割合)。数は出さない (数字が重なって読めなかった。2026-11-11)
-            int len = Math.max(2, Math.min(r.w(), Math.round(r.w() * Math.min(1f, p.getAbsorptionAmount() / max))));
-            g.fill(r.x(), r.y() - 3, r.x() + len, r.y() - 1, 0xFF05070F);
-            g.fill(r.x() + 1, r.y() - 2, r.x() + len - 1, r.y() - 1, 0xFFE9C46A);
+            int bx = r.x() + CAP - 1;
+            int bw = r.w() - CAP + 1;
+            g.drawManaged(() -> Plate.bar(g, bx, r.y() - 4, bw, 4, Math.min(1f, p.getAbsorptionAmount() / max), 0f, 0xE9C46A, 0, 1f));
         }
     }
 
@@ -157,7 +147,7 @@ public final class VitalsHud {
         double mana = Mth.clamp(Math.max(0, d.mana), 0, max);
         // 足りずに撃てなかった直後は帯が光る (SkillClient.manaFlash)
         boolean flash = jp.revati.skyabyss.rpg.client.skill.SkillClient.manaFlash > 0;
-        bar(g, mc.font, r, DROP, 0xFF7FC8F0, (float) (mana / max), 0xFF3C82D2, (int) Math.floor(mana) + "/" + (int) Math.ceil(max), 0xFFEAF4FC, flash);
+        bar(g, mc.font, r, 1, (float) (mana / max), 0, (int) Math.floor(mana) + "/" + (int) Math.ceil(max), flash, false);
         drawGauge(g, mc, p, r);
     }
 
@@ -183,21 +173,24 @@ public final class VitalsHud {
         }
         int fc = color;
         g.drawManaged(() -> {
-            g.fill(x0 - 1, y0 - 1, x0 + w + 1, y0 + 4, EDGE);
-            g.fill(x0, y0, x0 + w, y0 + 3, TROUGH);
             if (k.pips()) {
-                // 点: 数だけ等しく分けた升
+                // 点: 数だけ等しく分けた升 (溝の中に並べる。空の升は一段明るい石)
+                Plate.bar(g, x0 - 1, y0 - 1, w + 2, 5, 0f, 0f, fc, 0, 1f);
                 int gap = 1;
                 int cell = Math.max(1, (w - gap * (k.max - 1)) / k.max);
                 for (int i = 0; i < k.max; i++) {
                     int cx = x0 + i * (cell + gap);
-                    g.fill(cx, y0, Math.min(x0 + w, cx + cell), y0 + 3, i < value ? fc : 0xFF1C2444);
+                    int cr = Math.min(x0 + w, cx + cell);
+                    if (i < value) {
+                        g.fill(cx, y0, cr, y0 + 3, fc);
+                        g.fill(cx, y0, cr, y0 + 1, Plate.mix(fc, 0xFFFFFFFF, 0.40f));
+                        g.fill(cx, y0 + 2, cr, y0 + 3, Plate.mix(fc, 0xFF000000, 0.38f));
+                    } else {
+                        g.fill(cx, y0, cr, y0 + 3, Plate.pal().slabHi);
+                    }
                 }
             } else {
-                int fill = Math.round(w * value / (float) k.max);
-                if (fill > 0) {
-                    g.fill(x0, y0, x0 + fill, y0 + 3, fc);
-                }
+                Plate.bar(g, x0 - 1, y0 - 1, w + 2, 5, value / (float) k.max, 0f, fc, 0, 1f);
             }
         });
     }
@@ -223,25 +216,71 @@ public final class VitalsHud {
         BandHud.airTab(g, mc.font, r, air / (float) max, color, text);
     }
 
-    // 帯の一本: 暗い石板 + 青緑の縁、左に小さな絵、中に割合の色、右に数字
-    private static void bar(GuiGraphics g, Font font, Rect r, String[] icon, int iconColor, float frac, int color, String text, int textColor, boolean flash) {
-        // 塗りだけ先に一度に送り、字はそのあと上に (fill ごとに描き出さない。出る絵は同じ)
+    // ---- 帯 (鐘の銅。docs/design/56 の 5): 左の端に印の升 (体力 = 心臓・マナ = しずく)、その右に銅の縁の溝と塗り (Plate.bar)
+    // 帯ごと (0 = 体力・1 = マナ) の見えている割合と、減った分を遅れて追う影 (減ると 0.3 秒待ってから縮む)
+    private static final float[] SHOWN = {-1f, -1f};
+    private static final float[] GHOST = {-1f, -1f};
+    private static final long[] HOLD = {0L, 0L};
+    private static final long[] LAST = {0L, 0L};
+
+    private static void step(int k, float frac) {
+        long now = net.minecraft.Util.getMillis();
+        float dt = LAST[k] == 0 ? 1f : Math.min(0.1f, (now - LAST[k]) / 1000f);
+        LAST[k] = now;
+        if (SHOWN[k] < 0) {
+            SHOWN[k] = frac;
+            GHOST[k] = frac;
+        }
+        // 見えている割合は速く寄る (増えるときは少し遅く。回復が伸びて見える)
+        float rate = frac > SHOWN[k] ? 6f : 18f;
+        SHOWN[k] += (frac - SHOWN[k]) * Math.min(1f, rate * dt);
+        if (frac >= GHOST[k]) {
+            GHOST[k] = Math.max(frac, SHOWN[k]);
+            HOLD[k] = now + 300;
+        } else if (now > HOLD[k]) {
+            GHOST[k] = Math.max(frac, GHOST[k] - 0.7f * dt);
+        }
+    }
+
+    static final int HP_RED = 0xFFD8505C;
+    static final int MANA_BLUE = 0xFF4E8AE0;
+    // 帯の上の数の色 (明るい骨色)
+    static final int P_ON = 0xFFFFF6EA;
+    // 印の升の幅 (帯の左の端。溝はこの右から。右の縁は溝の左の縁と一つ)
+    static final int CAP = 11;
+
+    // 帯の一本。塗りは体力 = 赤・マナ = 青 (毒・衰弱・凍えは体力の塗りと印がその色)。減った分は明るい影で残って遅れて縮み、回復は少しずつ伸びる。
+    // 打たれた・マナが足りなかった瞬間は縁と印が白く光り、四分の一以下は塗りと縁が赤く脈打つ。数は右寄せで縁取り
+    private static void bar(GuiGraphics g, Font font, Rect r, int k, float frac, int status, String text, boolean flash, boolean low) {
+        step(k, Mth.clamp(frac, 0f, 1f));
+        float shown = Mth.clamp(SHOWN[k], 0f, 1f);
+        float ghost = Mth.clamp(GHOST[k], 0f, 1f);
+        boolean statusColor = k == 0 && status != 0;
+        int base = k == 0 ? (statusColor ? status : HP_RED) : MANA_BLUE;
+        float pulse = 0.5f + 0.5f * (float) Math.sin(net.minecraft.Util.getMillis() / 130.0);
+        boolean danger = low && !statusColor;
+        int fillC = danger ? scale(base, 0.8f + 0.35f * pulse) : base;
+        Plate.Pal pal = Plate.pal();
+        int rim = flash ? 0xFFF6EA : danger ? Plate.mix(pal.f, HP_RED, 0.25f + 0.75f * pulse) & 0xFFFFFF : 0;
+        int iconC = flash ? P_ON : danger ? scale(base, 0.9f + 0.3f * pulse) : Plate.mix(base, 0xFFFFFFFF, 0.12f);
+        int x = r.x();
+        int y = r.y();
+        int w = r.w();
+        int h = r.h();
         g.drawManaged(() -> {
-            g.fill(r.x(), r.y(), r.right(), r.bottom(), flash ? 0xFFE9E3D4 : 0xFF05070F);
-            g.fill(r.x() + 1, r.y() + 1, r.right() - 1, r.bottom() - 1, SLAB);
-            drawIcon(g, icon, r.x() + 3, r.y() + (r.h() - icon.length) / 2, iconColor);
-            int bx = r.x() + 12;
-            int bw = r.w() - 12 - 1;
-            g.fill(bx, r.y() + 1, bx + bw, r.bottom() - 1, TROUGH);
-            int fill = Mth.clamp(Math.round(bw * Mth.clamp(frac, 0f, 1f)), frac > 0f ? 1 : 0, bw);
-            if (fill > 0) {
-                g.fill(bx, r.y() + 1, bx + fill, r.bottom() - 1, color);
-                // 上辺に明るい一段 (石板に彫った段の感じ)
-                g.fill(bx, r.y() + 1, bx + fill, r.y() + 2, scale(color, 1.25f));
-            }
+            // 印の升: 銅の縁 (上と左) と石の地
+            int hi = rim != 0 ? 0xFF000000 | rim : pal.f;
+            int lo = rim != 0 ? Plate.mix(0xFF000000 | rim, 0xFF000000, 0.35f) : pal.fLo;
+            g.fill(x + 1, y, x + CAP - 1, y + 1, hi);
+            g.fill(x, y + 1, x + 1, y + h - 1, hi);
+            g.fill(x + 1, y + h - 1, x + CAP - 1, y + h, lo);
+            g.fill(x + 2, y + h, x + CAP - 1, y + h + 1, 0x70000000);
+            g.fill(x + 1, y + 1, x + CAP - 1, y + h - 1, pal.slab);
+            g.fill(x + 1, y + 1, x + CAP - 1, y + 2, pal.slabHi);
+            drawIcon(g, k == 0 ? HEART : DROP, x + 2, y + 2, iconC);
+            Plate.bar(g, x + CAP - 1, y, w - CAP + 1, h, shown, ghost, fillC, rim, 1f);
         });
-        // 数は黒の縁取り (どの色の帯の上でも読めるように)
-        BandHud.outlined(g, font, text, r.right() - 3 - font.width(text), r.y() + 1, textColor);
+        BandHud.outlined(g, font, text, x + w - 3 - font.width(text), y + 1, P_ON);
     }
 
     private static int scale(int argb, float k) {

@@ -47,12 +47,6 @@
   "frames": 54,
   "impact_frame": 16
  },
- "cycle_song": {
-  "fps": 30,
-  "ticks": 36,
-  "frames": 54,
-  "impact_frame": 20
- },
  "temper": {
   "fps": 30,
   "ticks": 36,
@@ -89,23 +83,11 @@
   "frames": 132,
   "impact_frame": 14
  },
- "shield_bash": {
+ "shield_rush": {
   "fps": 30,
   "ticks": 36,
   "frames": 54,
   "impact_frame": 10
- },
- "bone_swing": {
-  "fps": 30,
-  "ticks": 36,
-  "frames": 54,
-  "impact_frame": 16
- },
- "spin_cut": {
-  "fps": 30,
-  "ticks": 36,
-  "frames": 54,
-  "impact_frame": 15
  },
  "twin_fang": {
   "fps": 30,
@@ -113,23 +95,53 @@
   "frames": 54,
   "impact_frame": 14
  },
- "spark_burst": {
+ "forge_stomp": {
   "fps": 30,
   "ticks": 36,
   "frames": 54,
-  "impact_frame": 9
+  "impact_frame": 12
  },
- "snare_shot": {
+ "bow_spirit": {
+  "fps": 30,
+  "ticks": 72,
+  "frames": 108,
+  "impact_frame": 22
+ },
+ "blink": {
   "fps": 30,
   "ticks": 36,
   "frames": 54,
   "impact_frame": 10
  },
- "stardust": {
+ "thunder_bolt": {
   "fps": 30,
   "ticks": 36,
   "frames": 54,
+  "impact_frame": 10
+ },
+ "ember_orb": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 22
+ },
+ "frost_tide": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 10
+ },
+ "lamp_charm": {
+  "fps": 30,
+  "ticks": 52,
+  "frames": 78,
   "impact_frame": 14
+ },
+ "curse_mark": {
+  "fps": 30,
+  "ticks": 52,
+  "frames": 78,
+  "impact_frame": 12
  },
  "deep_pull": {
   "fps": 30,
@@ -166,5 +178,53 @@
   "ticks": 36,
   "frames": 54,
   "impact_frame": 16
+ },
+ "shield_bash": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 10
+ },
+ "bone_swing": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 16
+ },
+ "spin_cut": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 15
+ },
+ "mist_veil": {
+  "fps": 30,
+  "ticks": 42,
+  "frames": 63,
+  "impact_frame": 12
+ },
+ "spark_burst": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 9
+ },
+ "snare_shot": {
+  "fps": 30,
+  "ticks": 52,
+  "frames": 78,
+  "impact_frame": 10
+ },
+ "stardust": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 14
+ },
+ "cycle_song": {
+  "fps": 30,
+  "ticks": 36,
+  "frames": 54,
+  "impact_frame": 20
  }
 }

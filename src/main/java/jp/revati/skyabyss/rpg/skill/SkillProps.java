@@ -93,6 +93,15 @@ public final class SkillProps {
         decorate(c, element(p), change(p, skill), mastery);
     }
 
+    // 技に続いて別の技が動いたとき (盾突進の刻印「盾殴り」など)、その技の形も置く。熟練は元の技のもの
+    public static void follow(ServerPlayer p, Skill skill, Skill fx) {
+        if (!(p.level() instanceof ServerLevel level)) {
+            return;
+        }
+        int mastery = SkillManager.get(p).masteryLevel(skill);
+        place(new Cast(level, p, fx.tree, null, 1f + MASTERY_GROW * mastery), fx);
+    }
+
     static void place(Cast c, Skill fx) {
         switch (fx) {
             // ---------------------------------------------------------------- 戦士 (花崗岩)
@@ -102,7 +111,8 @@ public final class SkillProps {
             case SHIELD_RUSH -> c.put("shield_rush", c.foot(), 1.2f, 10, 0, 0f);
             case SHIELD_BASH -> c.put("shield_bash", c.foot(), 1.3f, 10, 1, 0f);
             case BONE_SWING -> c.put("bone_swing", c.foot(), 2.0f, 14, 3, 0f);
-            case SPIN_CUT -> c.put("spin_cut", c.foot(), 2.5f, 10, 2, 0f);
+            // 回し斬りは前へ約 3 ブロック進む。足もとに置くと、出る 2 tick 後には体の後ろ (三人称のカメラの後ろ) に残って見えなかった (2026-11-28)
+            case SPIN_CUT -> c.put("spin_cut", c.front(2.5), 2.5f, 10, 2, 0f);
             // ---------------------------------------------------------------- 暗殺者 (風)
             case LUNGE -> c.put("lunge", c.foot(), 1.3f, 10, 0, 0f);
             case BACKSTEP -> c.put("backstep", c.foot(), 1.0f, 10, 0, 180f);
@@ -121,7 +131,7 @@ public final class SkillProps {
             case EBB_TIDE -> c.put("ebb_tide", c.foot(), 2.4f, 14, 2, 0f);
             case CYCLE_SONG -> c.put("cycle_song", c.foot(), 1.3f, 24, 0, 0f);
             case CURSE_MARK -> c.put("curse_mark", c.targetOr(10.0), 1.0f, 40, 3, 0f);
-            case LAMP_CHARM -> c.put("lamp_charm", c.targetOr(3.0), 1.0f, 100, 0, 0f);
+            case LAMP_CHARM -> c.put("lamp_charm", c.targetOr(3.0), 1.5f, 100, 0, 0f);  // 2026-11-28: 1.0 では細く小さかった (見た目だけ)
             // ---------------------------------------------------------------- 鍛冶師 (赤熱の鉄)
             case TEMPER -> c.put("temper", c.foot(), 1.1f, 24, 0, 0f);
             case EMBER_HAMMER -> c.put("ember_hammer", c.front(2.0), 1.6f, 16, 3, 0f);
@@ -285,7 +295,7 @@ public final class SkillProps {
         // 技の模型を床に置く (at は床へ下ろす)。yawOff = 前から回す角 (度)
         void put(String key, Vec3 at, float size, int linger, int delay, float yawOff) {
             at = ground(at);
-            AttackProps.riseLater(level, "ss_" + key, p, at, yaw() + yawOff, size * grow, linger, delay);
+            AttackProps.riseLater(level, "ss_" + key, p, at, yaw() + yawOff, size * grow, linger + AttackProps.afterburn("ss_" + key), delay);
             mark(at, delay);
         }
 

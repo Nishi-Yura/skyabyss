@@ -3613,26 +3613,6 @@
       ]
     },
     {
-      "id": "skyabyss:bubble_sac",
-      "name": "泡袋",
-      "class": "net.minecraft.world.item.Item",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "泡袋",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "潮殻の背の敵が落とす、泡の詰まった袋。薬師が 4 つを鐘銭 1 で買い取る",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
       "id": "skyabyss:coral_thrall_spawn_egg",
       "name": "珊瑚憑きのスポーンエッグ",
       "class": "net.neoforged.neoforge.common.DeferredSpawnEggItem",
@@ -6745,27 +6725,6 @@
         [
           {
             "t": "余燼の心臓から取れた、消えないおき火。いつか伝説の装備の材料になる",
-            "c": "AAAAAA",
-            "i": true
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:spark_dust",
-      "name": "火の粉の粉",
-      "class": "jp.revati.skyabyss.item.MaterialItem",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "火の粉の粉",
-            "c": "F2B53A"
-          }
-        ],
-        [
-          {
-            "t": "火の粉蛾のはねから落ちた粉。薬師のあつらえの材料になる",
             "c": "AAAAAA",
             "i": true
           }
@@ -51255,106 +51214,6 @@
       ]
     },
     {
-      "id": "skyabyss:lamp_ash",
-      "name": "灯の灰",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "灯の灰",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "灯りを消したあとに残る灰。まだほのかに温かい",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:soot_clump",
-      "name": "煤の団子",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "煤の団子",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "煤が固まって丸くなったもの。小さく、軽い",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:rope_knot",
-      "name": "縄の結び目",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "縄の結び目",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "吹き抜けの縄に残る結び目。どうしてもほどけない",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:echo_shard",
-      "name": "影の欠片",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "影の欠片",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "前の私の影が残した欠片。持つと、三秒前の手の重さが分かる",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:pulse_membrane",
-      "name": "鼓動の膜",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "鼓動の膜",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "鼓動もどきの薄い膜。まだ脈を打っているように見える",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
       "id": "skyabyss:star_lamp",
       "name": "星の灯",
       "class": "jp.revati.skyabyss.story.ch6.valley.StarLampItem",
@@ -51376,26 +51235,6 @@
           {
             "t": "右クリック: 足もとに星の印を置く (30 秒・同時に 2 つまで)",
             "c": "00AAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:star_shard",
-      "name": "星の欠片",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "星の欠片",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "新月の谷に落ちた星のかけら。三つで台地の門が開く。",
-            "c": "AAAAAA"
           }
         ]
       ]
@@ -51634,66 +51473,6 @@
           {
             "t": "月の核の卵",
             "c": "FFFFFF"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:moon_dust",
-      "name": "月の砂",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "月の砂",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "砂這いの甲羅にこびりついていた、青白い細かな砂。",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:crescent_shell",
-      "name": "三日月の殻",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "三日月の殻",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "殻背の兎の背にあった、三日月の形の殻板。縁が銀に光る。",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:shadow_thread",
-      "name": "影の綴じ糸",
-      "class": "jp.revati.skyabyss.story.ch4.Ch4Setup$Described",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "影の綴じ糸",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "影の綴じ手の帯を留めていた、星の光の糸。",
-            "c": "AAAAAA"
           }
         ]
       ]
@@ -54331,26 +54110,6 @@
       ]
     },
     {
-      "id": "skyabyss:hare_quill",
-      "name": "棘針",
-      "class": "net.minecraft.world.item.Item",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "棘針",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "骨の棘から作った針。旅用の矢の材料になる",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
       "id": "skyabyss:rock_shell_thread",
       "name": "岩殻の護り糸",
       "class": "net.minecraft.world.item.Item",
@@ -56028,26 +55787,6 @@
       ]
     },
     {
-      "id": "skyabyss:gold_grain",
-      "name": "金の粒",
-      "class": "jp.revati.skyabyss.item.outfit.ConsumableGear$DescItem",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "金の粒",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "岩から採れる小さな金の粒",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
       "id": "skyabyss:glint_shard",
       "name": "光る石の欠片",
       "class": "jp.revati.skyabyss.item.outfit.ConsumableGear$DescItem",
@@ -56082,26 +55821,6 @@
         [
           {
             "t": "打ち欠いた火打ち石",
-            "c": "AAAAAA"
-          }
-        ]
-      ]
-    },
-    {
-      "id": "skyabyss:clay_lump",
-      "name": "粘土の塊",
-      "class": "jp.revati.skyabyss.item.outfit.ConsumableGear$DescItem",
-      "stack": 64,
-      "tooltip": [
-        [
-          {
-            "t": "粘土の塊",
-            "c": "FFFFFF"
-          }
-        ],
-        [
-          {
-            "t": "丸めた粘土",
             "c": "AAAAAA"
           }
         ]

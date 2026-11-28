@@ -102,6 +102,8 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 | `waitchunks [最大 tick]` | まわりの描画が出そろうまで待つ (既定 600 tick まで) |
 | `wait <tick>` | 待つ |
 | `hud on\|off` | HUD と手を出す/隠す |
+| `huddemo <all\|opening\|back\|boss\|midboss\|cooldown\|lesson\|off>` | HUD の見本を出す (`client/hud/HudDemo`)。midboss は出ているボスバー (`cmd bossbar add …`) を中ボスの帯で、cooldown は技の枠に待ちの覆い、lesson は技の画面で取れる技を光らせる。見本の技は鍵 (`key key.skyabyss.skill_slot_1`) ではサーバーが撃たないので、待ちは cooldown で出す |
+| `overlap <名前>` | 今の画面の字と部品の重なりを調べて、撮影のフォルダの `overlap.txt` に書く (`client/dev/OverlapAudit`)。名前が `hud` で始まるもの (`overlap hud_demo_g4`) は、画面を開いていなければ HUD の一枚を調べる (あとに `wait 3` を置く。例 `tools/shots/hud_v2.txt`) |
 | `clouds on\|off`、`render <チャンク>`、`fov <度>`、`guiscale <n>` | 描き方の設定 |
 | `open <名前>` | mod の画面を開く: `lore` `quests` `growth` `skills` `party` `inventory` `grave`（語り部の墓の一覧の見本）、`travel_map_demo` / `travel_map_voyage_demo`（旅の地図の見本の印。子の海図を重ねた姿）、または引数なしで作れる画面のクラスの完全な名前 |
 | `key <キーの名前>` | そのキーを押したことにする (KeyMapping。OS の入力ではない)。サーバーから中身を受け取る画面に使う。例 `key key.skyabyss_record.open` (控え帳) |
@@ -185,6 +187,8 @@ SKYABYSS_LANG=en_us ./gradlew runShots -Pscript=tools/shots/first_hour.txt   # �
 - 施設の浮く名札 (`opening/site/FacilityLabels`、35 の 2.1): `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/facility_labels.txt -PshotsName=facility_labels` (都の 10 枚と鯨見の町・風待の里の市を、係の人から名札の向きの正面と、壁に沿った横から。係の人は観戦の人のそばには立たないので、はじめは創造で待つ)。置き場の検めは自己テスト `facility labels` (設計図だけで 38 枚)。
 - 乗り物の新しい見た目のラフ (00 の 346〜348): `python -I tools/rough/lowpoly/mounts2/roughs.py [abyss|moon|sky]` → `docs/review/roughs_mounts2/<題>.png` と案ごとの `<題>_<a|b|c>.png`。部品は `tools/gen/mobs/mounts_lp/mlp.py`。選んだ案は `mounts_lp/<id>.py` へ移して作り込み、`build_all.py` で入れる。
 
+- 1 tick ずつの連続撮影: `shot` は 1 枚に 5 tick ほどかかり、`cmd tick rate` を落としても同じ。世界を `cmd tick freeze` で止め、1 枚ごとに `cmd tick step <n>` → `wait 3` → `shot` で撮り、終わりに `cmd tick unfreeze` (gen_skill_rough_shots.py の assassin())。次の `tick step` は残りの歩みを打ち消すので、n が大きいときは `wait n+3` まで待つ。数 tick で飛び切る矢は、放つ前に freeze する (archer())。
+
 ## 生成スクリプトとコミット済みデータの同期 (`tools/audit/check_generators.py`)
 
 `src/main/resources` の `data/` と `assets/*/lang` はコミット済みのデータが正。手直しと食い違った生成スクリプト (章の地上・会話・クエスト・伝承・深淵の層など 47 本) は 2026-10-27 に消した。その中身はデータを直接直す。残った生成スクリプトのずれは次で確かめる。
@@ -221,6 +225,22 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 - 監査: `run/server.properties` の `level-seed` を変え、`run/world` を消してから `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="chapter grounds,build audit" ./gradlew runServer`。地形しだいで指摘が変わるので、2〜3 の種で流す（共有のロックを取る）
 - 撮影: `./gradlew runShots -Pscript=tools/shots/ground_sites_qa.txt -PshotsName=ground_sites_qa`（一〜三章の地上の場所を、目の高さと上から。拠点のまわりの場所＝旅の跡・荷車・日記は、この世界には建たない）
 - 地上の場所の浮き・くぼみ・漏れは、部品ごとに直す前に、建て終わりの仕上げ `SiteJob.settle()` で直せないかを見る
+
+## 前もって組む土地 (`world/continent/ContinentAuthored`、既定で使う)
+
+- 土地全体: `python -I tools/gen/world/authored/gen_land_dump.py whale` → `SKYABYSS_AUTHORED=0 SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_dump_whale.txt -PshotsName=land_whale`（約 45 分）→ `python -I -u tools/gen/world/authored/land.py whale [tx_tz ...]`（約 7 分）→ `authored/whale/<tx>_<tz>.bin` と `index.json`。比べは `gen_land_shots.py whale` の台本 2 本と `gen_land_shots.py whale sheet`。
+- 岩鯨より後の土地は `land.py` の `LANDS` で `style: relief`（書き出しの地面・木・草を列ごと上下させて起伏をつけ、岩山・池・岩の門は `subst` で土地の石に読み替える）。撮る場所は `gen_land_shots.py` が `run/shots/land_<土地>/feats.json` から選ぶ。二つの土地にまたがる区画は、ゲームが列ごとにその地域の土地の列を使う。
+- 確かめ（ゲームなし）: `python -I tools/gen/world/authored/check_land.py <土地> ...`（道の 2 段以上・自己テストの穴の見本の所・巨神の体の下と祠の台）。
+- `land.py` は巨神の体の下と祠の広場（`lairs.py`）・生成器の平らに残す所（都・町・船着き場）・章の跡地から 160 を書き出しの地面のまま守り、縁を 16 でなじませる。守る所を変えると岩山などの置き場が土地全体でずれるので、1 枚だけでなく土地全体を組み直す。ゲームが動いている間に組むときは `SKYABYSS_AUTHORED_OUT=<仮の置き場>` で書いてから写す（動いているゲームがあると processResources が失敗する）。
+- 看板の比べ: `sign_check.py gen` → `SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_signs.txt -PshotsName=land_signs` → `sign_check.py cmp`（元の看板は `run/shots/land_<土地>/dumps` の書き出し。x, z で合わせる）。
+- 組み直したあとに後の絵を撮り直すときは、先に `run/shots/land_<土地>_after/saves/land_<土地>_after` を消す（残っていると前の地形のまま）。
+- 書き出しの世界で外れの集落が建たないときは、木の房 (歪んだ菌の塊) を地面と見ていないか (`SiteJob.solidGround`) を見る。
+- 書き出し `SKYABYSS_AUTHORED=0 SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/whale_authored_dump.txt -PshotsName=whale_authored` → `python -I tools/gen/world/authored/whale_town.py` → `data/skyabyss/continent/authored/whale_town.sbd`（`index.json` に名前）。ゲームは既定で読む。組む前の世界を書き出す・見るときは `SKYABYSS_AUTHORED=0`。上から見る `preview.py <.sbd> <png>`、比べの台本 `gen_whale_shots.py`、比べ絵 `cmp_sheet.py`。
+- 書き出しは観戦者だと見どころが建たない（創造で町に立って待つ）。範囲は `forceload` を 256 チャンク以下ずつ。書き出しの header の `sites` が、建て直さない町・見どころ・祠の記録。
+
+## 旅の地図の絵 (ブロックを写す。`dev/MapDump` → `tools/gen/world/map/render_map.py`)
+
+- 書き出し: `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/map_dump.txt -PshotsName=map_dump`（64 区画、約 20 分。`/skyabyss dev mapdump <名> x0 z0 x1 z1` → `dumps/<名>.smap`）。絵にする: `python -I tools/gen/world/map/render_map.py --tiles`（`textures/gui/map/blocks/` の 8×8 区画と引きの 2 枚。出た海の色を `TravelMapScreen.SEA_COLOR` へ）。ゲームで見る: `tools/shots/map_blocks.txt`（`SKYABYSS_OPENING_SITES=1`）。土地を変えたら書き出しからやり直す。
 
 ## 構造をデータで確かめる (`dev/StructureDump` と `tools/structure/`)
 
@@ -402,7 +422,13 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ### 技の見た目（動く絵）
 
-- 撮り方: `python tools/gen/shots/gen_skill_fx_shots.py`（台本 `tools/shots/skill_fx.txt` と `tools/shots/skill_fx_clips.json` を書く）→ `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/skill_fx.txt -PshotsName=skill_fx`。一技を一本の録画（`record <技> <tick> <fps>`）で撮り、`run/shots/skill_fx/<技>/0000.png …` に書く。録画の間は `/tick rate 5` で、論理時刻で 30 枚/秒ずつ撮る（台本の手順は止めない。終わるのを待つのは `recwait`）。撮りは 25 本で十数分。
+- 試作 D の形を並べて置いて撮る: 技 `tools/shots/kit_all_line.txt`、敵の攻撃の形 `tools/shots/enemy_d_line.txt`（`bash tools/dev/mc_run.sh runShots -Pscript=<台本> -PshotsName=<名>`。`/skyabyss dev prop <種類> rise|fall …` で置く）。敵の本番の動き（落ちる途中・投げる途中を `cmd tick freeze`／`tick step` で止める）`tools/shots/enemy_d_move.txt`、範囲攻撃 `tools/shots/area_d.txt`。
+
+- 撮り方: `python tools/gen/shots/gen_skill_fx_shots.py`（台本 `tools/shots/skill_fx.txt` と `tools/shots/skill_fx_clips.json` を書く）→ `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/skill_fx.txt -PshotsName=skill_fx`。一技を一本の録画（`record <技> <tick> <fps>`）で撮り、`run/shots/skill_fx/shots/skill_fx/<技>/0000.png …` に書く。録画の間は `/tick rate 5` で、論理時刻で 30 枚/秒ずつ撮る（台本の手順は止めない。終わるのを待つのは `recwait`）。撮りは 25 本で十数分。
+- 撮る技は技の木 v3 の発動 30 本と、刻印の変化 8 本（盾殴り・骨振り・回し斬り・霧隠れ・火花散らし・足止めの矢・星屑・巡りの唄。`VARIANTS` の節を開発用の `skill nodeforce @s <節>` で取って元の技を撃つ）。一部だけ撮り直すときは技の名を引数に渡す（`tools/shots/skill_fx_some.txt` を書く）。
+- 撮ったら、ログで全本が「置けた・狙った技を OK で撃てた」かを確かめる（`cast: OK`・`slot <技>`）。並べた絵だけでは、置けずに前の技を撃った本を見落とす。的が要る技（盾の踏み込み・呪いの印・骨振り）は `TARGET_BY_SKILL` で正面に置く。
+- 刻印・変異の残り（木の rune と mutation の節で、名の変わらないもの 61 本）: `python -I tools/gen/shots/gen_skill_fx_shots.py --runes`（`tools/shots/skill_fx_runes.txt`、録画の名は `n_<節>`）。撃てなかったときは開発用の `skill cast` が理由の鍵を `[...]` で出す。
+- 敵の攻撃: `python -I tools/gen/shots/gen_enemy_fx_shots.py [敵 ...]` → `SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/enemy_fx.txt -PshotsName=enemy_fx`（引数を渡すと `enemy_fx_some.txt`）。実際の敵を北 10 マスに出して録画し、ログの `[prop] <形> by <敵>` で出た形を数える。光の柱・羽根・貝の棘は本来の場所で撮る `tools/shots/enemy_fx_places.txt`（雲海の島の座標へ先に移ってから主を呼ぶ。mod の敵に /damage は効かないので、体力は `data merge` で下げる）。
 - 絵にする: `python tools/site/encode_skill_fx_clips.py`（幅 640・ループの動く webp を `site/img/skill_fx/<技>.webp`、当たりの瞬間の止めた絵を `<技>_poster.webp` に書く。目安 500 KB 以下、超えたら画質を下げる。ffmpeg は使わない）。録画の場所を変えるときは引数に渡す。
 
 ## 文字のはみ出しの検査 (`python tools/audit/check_text_fit.py`)
