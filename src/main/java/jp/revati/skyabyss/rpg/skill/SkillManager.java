@@ -152,6 +152,28 @@ public final class SkillManager {
         return SkillData.TakeResult.UNKNOWN;
     }
 
+    // 開発用: 節を前提・点・素材を問わずに取ったことにする (今の職の木と共有の木から探す)
+    public static boolean forceNode(ServerPlayer player, String nodeId) {
+        SkillData d = get(player);
+        Job job = Job.byId(d.curJob);
+        java.util.List<SkillTree> trees = new java.util.ArrayList<>();
+        if (job != null) {
+            trees.add(job.tree);
+        }
+        trees.addAll(jp.revati.skyabyss.rpg.skill.tree.AbilityTrees.SHARED);
+        for (SkillTree t : trees) {
+            if (jp.revati.skyabyss.rpg.skill.tree.AbilityTrees.node(t, nodeId) != null) {
+                d.nodesOf(t).add(nodeId);
+                d.applyNodes();
+                refreshStats(player);
+                sync(player);
+                applyModifiers(player);
+                return true;
+            }
+        }
+        return false;
+    }
+
     // その木の節を取る。職の木は今の職のものだけ。サーバーが検める
     public static SkillData.TakeResult takeNode(ServerPlayer player, String treeId, String nodeId) {
         SkillExtOps.refreshRebirth(player);

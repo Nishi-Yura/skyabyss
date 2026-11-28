@@ -1,0 +1,924 @@
+# 実際の敵の攻撃を録画する (tools/gen/shots/gen_enemy_fx_shots.py が書く)
+world enemy_fx flat
+size 1280 720
+timeout 12000
+render 8
+clouds off
+guiscale 2
+cmd time set noon
+cmd gamerule doWeatherCycle false
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd effect give @s minecraft:regeneration infinite 255 true
+cmd skyabyss cinematic stop
+waitchunks
+chat clear
+wait 200
+hud off
+perspective back
+fov 70
+
+# ---- bone_centipede (bone_spike rock bone_shard)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:bone_centipede 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record bone_centipede 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- shell_octopus (tentacle ink_blob water_spout)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:shell_octopus 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record shell_octopus 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- crystal_lizard (crystal_spike)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:crystal_lizard 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record crystal_lizard 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- lava_wyrm (fireball lava_pillar)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:lava_wyrm 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record lava_wyrm 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- ice_lord (ice_spike icicle)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:ice_lord 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record ice_lord 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- temple_keeper (water_spout coral_spear)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:temple_keeper 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record temple_keeper 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- cave_jelly (lightning)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:cave_jelly 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record cave_jelly 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- ash_lizard (ash_ball)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:ash_lizard 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record ash_lizard 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- bell_hermit (shell_spike)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:bell_hermit 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record bell_hermit 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- tide_crab (pearl)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:tide_crab 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record tide_crab 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- bandit_archer (arrow)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:bandit_archer 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record bandit_archer 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- bone_bowman (arrow_volley)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:bone_bowman 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record bone_bowman 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- thunder_owl (wind_blade)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:thunder_owl 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record thunder_owl 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- moss_dead (spore)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:moss_dead 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record moss_dead 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- stray_wisp (wisp_orb)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:stray_wisp 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record stray_wisp 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- mist_angler (net wisp_orb)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:mist_angler 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record mist_angler 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- ash_whirl (whirlwind)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:ash_whirl 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record ash_whirl 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- full_keeper (light_pillar)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:full_keeper 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record full_keeper 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- moon_scale (weight)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:moon_scale 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record moon_scale 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- forge_giant (rock)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:forge_giant 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record forge_giant 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- bubble_puffer (bubble)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:bubble_puffer 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record bubble_puffer 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- spine_hare (bone_shard)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:spine_hare 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record spine_hare 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- rock_boar (rock)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:rock_boar 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record rock_boar 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- bone_mortar (rock)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:bone_mortar 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record bone_mortar 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+# ---- lamp_eye (light_pillar)
+cmd tick rate 20
+cmd kill @e[type=!player]
+cmd tp @s 0.5 -60 0.5 180 10
+cmd skyabyss cinematic stop
+close
+perspective back
+fov 70
+hud off
+wait 10
+cmd summon skyabyss:lamp_eye 0.5 -60 -9.5
+wait 10
+cmd tick rate 5
+record lamp_eye 400 4
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+recwait
+
+cmd tick rate 20
+cmd kill @e[type=!player]

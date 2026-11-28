@@ -111,7 +111,8 @@ public final class SkillProps {
             case SHIELD_RUSH -> c.put("shield_rush", c.foot(), 1.2f, 10, 0, 0f);
             case SHIELD_BASH -> c.put("shield_bash", c.foot(), 1.3f, 10, 1, 0f);
             case BONE_SWING -> c.put("bone_swing", c.foot(), 2.0f, 14, 3, 0f);
-            case SPIN_CUT -> c.put("spin_cut", c.foot(), 2.5f, 10, 2, 0f);
+            // 回し斬りは前へ約 3 ブロック進む。足もとに置くと、出る 2 tick 後には体の後ろ (三人称のカメラの後ろ) に残って見えなかった (2026-11-28)
+            case SPIN_CUT -> c.put("spin_cut", c.front(2.5), 2.5f, 10, 2, 0f);
             // ---------------------------------------------------------------- 暗殺者 (風)
             case LUNGE -> c.put("lunge", c.foot(), 1.3f, 10, 0, 0f);
             case BACKSTEP -> c.put("backstep", c.foot(), 1.0f, 10, 0, 180f);

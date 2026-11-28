@@ -66,6 +66,14 @@ public final class SkillCommands {
                             }
                             return done(ctx);
                         }))))
+                        // 開発用: 節を前提・点を問わずに取ったことにする (撮影で刻印の変化を見るため。tools/gen/shots/gen_skill_fx_shots.py)
+                        .then(Commands.literal("nodeforce").then(player().then(Commands.argument("node", StringArgumentType.word()).executes(ctx -> {
+                            if (!SkillManager.forceNode(target(ctx), StringArgumentType.getString(ctx, "node"))) {
+                                ctx.getSource().sendFailure(net.minecraft.network.chat.Component.literal("nodeforce: unknown node"));
+                                return 0;
+                            }
+                            return done(ctx);
+                        }))))
                         .then(Commands.literal("points").then(player().then(Commands.argument("bonus", IntegerArgumentType.integer(0, 100)).executes(ctx -> {
                             ServerPlayer p = target(ctx);
                             SkillManager.get(p).bonusPoints = IntegerArgumentType.getInteger(ctx, "bonus");

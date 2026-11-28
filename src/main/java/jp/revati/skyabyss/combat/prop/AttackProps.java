@@ -68,6 +68,8 @@ public final class AttackProps {
         ENTITIES.register(bus);
     }
 
+    private static final boolean PROP_LOG = "1".equals(System.getenv("SKYABYSS_PROP_LOG"));
+
     @Nullable
     private static AttackProp make(ServerLevel level, String kind, @Nullable Entity owner) {
         var holder = TYPES.get(kind);
@@ -75,6 +77,11 @@ public final class AttackProps {
             return null;
         }
         AttackProp p = new AttackProp(holder.get(), level, kind);
+        if (PROP_LOG) {
+            // 撮影の確かめ用 (SKYABYSS_PROP_LOG=1)。どの形が誰から出たかをログに残す (tools/gen/shots/gen_enemy_fx_shots.py)
+            jp.revati.skyabyss.SkyAbyss.LOGGER.info("[prop] {} by {}", kind,
+                    owner == null ? "-" : net.minecraft.world.entity.EntityType.getKey(owner.getType()).getPath());
+        }
         if (owner instanceof jp.revati.skyabyss.titan.group.GroupOwned g) {
             p.setGroupId(g.groupId());
         }

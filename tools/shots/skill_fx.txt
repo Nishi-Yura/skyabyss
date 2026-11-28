@@ -41,8 +41,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record titan_cleave 36 30
 wait 4
@@ -69,8 +70,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record rock_call 36 30
 wait 4
@@ -97,8 +99,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record whale_sweep 36 30
 wait 4
@@ -125,8 +128,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:rock_boar -1.6 -60 6.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:rock_boar -1.6 -60 6.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record lunge 36 30
 wait 4
@@ -153,8 +157,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record backstep 36 30
 wait 4
@@ -181,8 +186,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record wind_rend 36 30
 wait 4
@@ -209,8 +215,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record ward_song 36 30
 wait 4
@@ -237,38 +244,11 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record ebb_tide 36 30
-wait 4
-cmd skyabyss skill cast @s 1
-recwait
-cmd skyabyss skill cooldowns @s
-wait 30
-
-# ---- cycle_song (昼・三人称の背中側。36 tick)
-perspective back
-fov 48
-cmd tp @s 0.5 -60 0.5 0 0
-cmd gamerule doWeatherCycle false
-cmd weather clear
-cmd skyabyss cinematic stop
-huddemo off
-hud off
-wait 30
-cmd skyabyss job choose shaman
-cmd item replace entity @s weapon.mainhand with skyabyss:shrine_bell_staff
-cmd skyabyss skill learn @s cycle_song 3
-cmd skyabyss skill slot @s 1 cycle_song
-cmd skyabyss skill cooldowns @s
-cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
-cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
-cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
-wait 10
-cmd skyabyss skill mana @s full
-record cycle_song 36 30
 wait 4
 cmd skyabyss skill cast @s 1
 recwait
@@ -293,8 +273,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record temper 36 30
 wait 4
@@ -321,8 +302,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record ember_hammer 36 30
 wait 4
@@ -349,8 +331,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record ash_scatter 36 30
 wait 4
@@ -378,8 +361,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record cloud_pierce 46 30
 wait 4
@@ -406,8 +390,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record bone_trap 36 30
 wait 4
@@ -435,8 +420,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -0.5 -60 7.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -0.5 -60 7.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record sky_rain 88 30
 wait 4
@@ -446,7 +432,7 @@ cmd skyabyss skill cooldowns @s
 wait 30
 wait 80
 
-# ---- shield_bash (昼・三人称の背中側。36 tick)
+# ---- shield_rush (昼・三人称の背中側。36 tick)
 perspective back
 fov 48
 cmd tp @s 0.5 -60 0.5 0 0
@@ -458,72 +444,17 @@ hud off
 wait 30
 cmd skyabyss job choose warrior
 cmd item replace entity @s weapon.mainhand with skyabyss:shrine_sword
-cmd skyabyss skill learn @s shield_bash 3
-cmd skyabyss skill slot @s 1 shield_bash
+cmd skyabyss skill learn @s shield_rush 3
+cmd skyabyss skill slot @s 1 shield_rush
 cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.6 -60 6.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
-record shield_bash 36 30
-wait 4
-cmd skyabyss skill cast @s 1
-recwait
-cmd skyabyss skill cooldowns @s
-wait 30
-
-# ---- bone_swing (昼・三人称の背中側。36 tick)
-perspective back
-fov 48
-cmd tp @s 0.5 -60 0.5 0 0
-cmd gamerule doWeatherCycle false
-cmd weather clear
-cmd skyabyss cinematic stop
-huddemo off
-hud off
-wait 30
-cmd skyabyss job choose warrior
-cmd item replace entity @s weapon.mainhand with skyabyss:shrine_sword
-cmd skyabyss skill learn @s bone_swing 3
-cmd skyabyss skill slot @s 1 bone_swing
-cmd skyabyss skill cooldowns @s
-cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
-cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
-cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
-wait 10
-cmd skyabyss skill mana @s full
-record bone_swing 36 30
-wait 4
-cmd skyabyss skill cast @s 1
-recwait
-cmd skyabyss skill cooldowns @s
-wait 30
-
-# ---- spin_cut (昼・三人称の背中側。36 tick)
-perspective back
-fov 48
-cmd tp @s 0.5 -60 0.5 0 0
-cmd gamerule doWeatherCycle false
-cmd weather clear
-cmd skyabyss cinematic stop
-huddemo off
-hud off
-wait 30
-cmd skyabyss job choose warrior
-cmd item replace entity @s weapon.mainhand with skyabyss:shrine_sword
-cmd skyabyss skill learn @s spin_cut 3
-cmd skyabyss skill slot @s 1 spin_cut
-cmd skyabyss skill cooldowns @s
-cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
-cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
-cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
-wait 10
-cmd skyabyss skill mana @s full
-record spin_cut 36 30
+record shield_rush 36 30
 wait 4
 cmd skyabyss skill cast @s 1
 recwait
@@ -548,8 +479,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record twin_fang 36 30
 wait 4
@@ -558,7 +490,7 @@ recwait
 cmd skyabyss skill cooldowns @s
 wait 30
 
-# ---- spark_burst (昼・三人称の背中側。36 tick)
+# ---- forge_stomp (昼・三人称の背中側。36 tick)
 perspective back
 fov 48
 cmd tp @s 0.5 -60 0.5 0 0
@@ -570,23 +502,24 @@ hud off
 wait 30
 cmd skyabyss job choose smith
 cmd item replace entity @s weapon.mainhand with skyabyss:shrine_hammer
-cmd skyabyss skill learn @s spark_burst 3
-cmd skyabyss skill slot @s 1 spark_burst
+cmd skyabyss skill learn @s forge_stomp 3
+cmd skyabyss skill slot @s 1 forge_stomp
 cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
-record spark_burst 36 30
+record forge_stomp 36 30
 wait 4
 cmd skyabyss skill cast @s 1
 recwait
 cmd skyabyss skill cooldowns @s
 wait 30
 
-# ---- snare_shot (昼・三人称の背中側。36 tick)
+# ---- bow_spirit (昼・三人称の背中側。72 tick)
 perspective back
 fov 48
 cmd tp @s 0.5 -60 0.5 0 0
@@ -599,23 +532,24 @@ wait 30
 cmd skyabyss job choose archer
 cmd item replace entity @s weapon.mainhand with minecraft:bow
 cmd give @s minecraft:arrow 64
-cmd skyabyss skill learn @s snare_shot 3
-cmd skyabyss skill slot @s 1 snare_shot
+cmd skyabyss skill learn @s bow_spirit 3
+cmd skyabyss skill slot @s 1 bow_spirit
 cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit 0.2 -60 6.0 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
-record snare_shot 36 30
+record bow_spirit 72 30
 wait 4
 cmd skyabyss skill cast @s 1
 recwait
 cmd skyabyss skill cooldowns @s
 wait 30
 
-# ---- stardust (昼・三人称の背中側。36 tick)
+# ---- blink (昼・三人称の背中側。36 tick)
 perspective back
 fov 48
 cmd tp @s 0.5 -60 0.5 0 0
@@ -627,16 +561,162 @@ hud off
 wait 30
 cmd skyabyss job choose mage
 cmd item replace entity @s weapon.mainhand with skyabyss:shrine_staff
-cmd skyabyss skill learn @s stardust 3
-cmd skyabyss skill slot @s 1 stardust
+cmd skyabyss skill learn @s blink 3
+cmd skyabyss skill slot @s 1 blink
 cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
-record stardust 36 30
+record blink 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- thunder_bolt (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss job choose mage
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_staff
+cmd skyabyss skill learn @s thunder_bolt 3
+cmd skyabyss skill slot @s 1 thunder_bolt
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record thunder_bolt 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- ember_orb (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss job choose mage
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_staff
+cmd skyabyss skill learn @s ember_orb 3
+cmd skyabyss skill slot @s 1 ember_orb
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record ember_orb 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- frost_tide (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss job choose mage
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_staff
+cmd skyabyss skill learn @s frost_tide 3
+cmd skyabyss skill slot @s 1 frost_tide
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record frost_tide 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- lamp_charm (昼・三人称の背中側。52 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss job choose shaman
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_bell_staff
+cmd skyabyss skill learn @s lamp_charm 3
+cmd skyabyss skill slot @s 1 lamp_charm
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record lamp_charm 52 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- curse_mark (昼・三人称の背中側。52 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss job choose shaman
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_bell_staff
+cmd skyabyss skill learn @s curse_mark 3
+cmd skyabyss skill slot @s 1 curse_mark
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit 0.5 -60 6.0 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record curse_mark 52 30
 wait 4
 cmd skyabyss skill cast @s 1
 recwait
@@ -661,8 +741,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record deep_pull 36 30
 wait 4
@@ -689,8 +770,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record deep_echo 42 30
 wait 4
@@ -717,8 +799,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record deep_maw 36 30
 wait 4
@@ -745,8 +828,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record echo_strike 36 30
 wait 4
@@ -773,8 +857,9 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record grave_bell 36 30
 wait 4
@@ -801,10 +886,260 @@ cmd skyabyss skill cooldowns @s
 cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
 cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
 cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
-cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:max_health",base:500.0d}]}
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
 wait 10
+cmd attribute @s skyabyss:max_mana base set 200
 cmd skyabyss skill mana @s full
 record final_light 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- shield_bash (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose warrior
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_sword
+cmd skyabyss skill learn @s shield_rush 3
+cmd skyabyss skill nodeforce @s bash_rush
+cmd skyabyss skill slot @s 1 shield_rush
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.6 -60 6.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record shield_bash 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- bone_swing (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose warrior
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_sword
+cmd skyabyss skill learn @s titan_cleave 3
+cmd skyabyss skill nodeforce @s deep_blade
+cmd skyabyss skill slot @s 1 titan_cleave
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit 0.5 -60 3.2 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record bone_swing 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- spin_cut (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose warrior
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_sword
+cmd skyabyss skill learn @s whale_sweep 3
+cmd skyabyss skill nodeforce @s spin_sweep
+cmd skyabyss skill slot @s 1 whale_sweep
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record spin_cut 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- mist_veil (昼・三人称の背中側。42 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose assassin
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_dagger
+cmd skyabyss skill learn @s lunge 3
+cmd skyabyss skill nodeforce @s veil_lunge
+cmd skyabyss skill slot @s 1 lunge
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.6 -60 6.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record mist_veil 42 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- spark_burst (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose smith
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_hammer
+cmd skyabyss skill learn @s forge_stomp 3
+cmd skyabyss skill nodeforce @s spark_stomp
+cmd skyabyss skill slot @s 1 forge_stomp
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record spark_burst 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- snare_shot (昼・三人称の背中側。52 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose archer
+cmd item replace entity @s weapon.mainhand with minecraft:bow
+cmd give @s minecraft:arrow 64
+cmd skyabyss skill learn @s cloud_pierce 3
+cmd skyabyss skill nodeforce @s snare_pierce
+cmd skyabyss skill slot @s 1 cloud_pierce
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit 0.2 -60 6.0 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record snare_shot 52 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- stardust (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose mage
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_staff
+cmd skyabyss skill learn @s thunder_bolt 3
+cmd skyabyss skill nodeforce @s stardust_bolt
+cmd skyabyss skill slot @s 1 thunder_bolt
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record stardust 36 30
+wait 4
+cmd skyabyss skill cast @s 1
+recwait
+cmd skyabyss skill cooldowns @s
+wait 30
+
+# ---- cycle_song (昼・三人称の背中側。36 tick)
+perspective back
+fov 48
+cmd tp @s 0.5 -60 0.5 0 0
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd skyabyss cinematic stop
+huddemo off
+hud off
+wait 30
+cmd skyabyss skill forget @s
+cmd skyabyss job choose shaman
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_bell_staff
+cmd skyabyss skill learn @s ward_song 3
+cmd skyabyss skill nodeforce @s cycle_ward
+cmd skyabyss skill slot @s 1 ward_song
+cmd skyabyss skill cooldowns @s
+cmd execute as @e[type=skyabyss:bandit] run tp @s ~ -400 ~
+cmd execute as @e[type=skyabyss:rock_boar] run tp @s ~ -400 ~
+cmd execute if entity @e[type=minecraft:item] run kill @e[type=minecraft:item]
+cmd summon skyabyss:bandit -1.0 -60 3.5 {NoAI:1b,Silent:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500.0d}]}
+wait 10
+cmd attribute @s skyabyss:max_mana base set 200
+cmd skyabyss skill mana @s full
+record cycle_song 36 30
 wait 4
 cmd skyabyss skill cast @s 1
 recwait
