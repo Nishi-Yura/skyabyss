@@ -21,7 +21,9 @@ cmd skyabyss cinematic stop
 close
 cmd gamemode survival
 cmd skyabyss moonworld phase 2
-# 主の間の真ん中へ先に移る (主の間に誰もいないと FieldArena が灯守を片付ける。入口は間の外。2026-11-28 にこれで撮れていなかった)
+# 野の仕掛けを門まで解いた扱いにする (解いていないと台に上がった人は guardMesa で門の前へ戻され、主の間が空になって 200 tick で灯守が片付けられる。2026-11-28 はこれで撮れていなかった)
+cmd skyabyss quest stage @s main_moon_field gate
+# 主の間の真ん中へ先に移る (遠くで呼ぶと読み込まれていない所に出る)
 cmd skyabyss moonworld field arena_center
 waitchunks 200
 wait 40
@@ -29,7 +31,7 @@ cmd skyabyss moonworld field_lord
 wait 200
 cmd skyabyss cinematic stop
 cmd execute in skyabyss:moon run data get entity @e[type=skyabyss:full_keeper,limit=1] Pos
-# 主の間の真ん中に立ったまま、灯守の方を向く (灯守の後ろへ回る tp は効かなかった)
+# 主の間の真ん中に立ったまま、灯守の方を向く
 cmd execute as @s at @s facing entity @e[type=skyabyss:full_keeper,limit=1] eyes run tp @s ~ ~ ~ ~ ~
 perspective back
 hud off
