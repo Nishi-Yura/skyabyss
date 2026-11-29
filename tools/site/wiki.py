@@ -295,9 +295,9 @@ def dungeon_table():
 BOSS_MOVES = [
     ("skyabyss:whalebone_captain", "02_stone_whale.md", "### 5.2 中ボス「鯨骨の番兵長」", 0),
     ("skyabyss:tide_beckoner", "08_tide_shell.md", "### 5.2 中ボス「潮招き」", 0),
-    ("skyabyss:tide_heart", "08_tide_shell.md", "### 5.5 予告つきの技（before → after）", 0),
+    ("skyabyss:tide_heart", "08_tide_shell.md", "### 5.5 予告つきの技と安全な床", 0),
     ("skyabyss:raiju", "12_thunder_wing.md", "### 5.2 中ボス「雷獣」", 0),
-    ("skyabyss:thunder_wing_heart", "12_thunder_wing.md", "### 5.5 予告化（Telegraph）の前と後", 0),
+    ("skyabyss:thunder_wing_heart", "12_thunder_wing.md", "### 5.5 予告（Telegraph）", 0),
     ("skyabyss:ash_smith", "13_ember.md", "### 7.2 技（時間は tick）", 0),
     ("skyabyss:ember_heart", "13_ember.md", "### 18.1 技ごとの予告と数", 0),
     ("skyabyss:founder", "53_founder.md", "### 5.2 竿の技（いつでも）", 0),

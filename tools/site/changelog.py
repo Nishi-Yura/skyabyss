@@ -8,6 +8,16 @@ from sitelib import REPO, T, page, sec
 def changelog():
     # 版ごとの主な変更（試遊の確かめ順と docs/review の記録から）。古い版は要点だけ残す。
     ver = [
+        ("v1.1.7", "2026-11-30", [
+            ("野と旅の防具 12 組と古兵・深淵潜りの防具を組み直し、角ばった兜の形を変え、無地だった脚・靴・胴に飾りを足しました。ヒロイック・エピックの武器 6 品にも飾りが付きました。",
+             "Twelve wild and travel armor sets plus the old soldier and delver sets are rebuilt; boxy helmets get new shapes and plain legs, boots and chests get decorations. Six heroic and epic weapons get decorations too."),
+            ("手で組んだ武器は、強化 +5・+10 で光る縁取り、エンチャントのきらめき、神器の 2 秒ごとの光の脈動が出ます。",
+             "Hand-built weapons show a light outline at +5 and +10, the enchantment glint, and the mythic two-second glow pulse."),
+            ("余燼の段階 3 では、心臓の間でふだんの冷えが止まり、残り火は倍率なしで毎秒 4 たまります。三つの心臓は倒れるときに被弾の音を出し、岩鯨の心臓にも倒れる音が付きました。",
+             "In ember stage 3 the normal cooling stops inside the heart chamber and embers build at a flat 4 per second. The three hearts use their hit sound when they fall, and the stone whale heart now has a death sound."),
+            ("残っていた耐久と修理素材をなくし、死んでも装飾品は落ちません。技の枠は 4 つです。同梱していた画面の見た目のパック B と C を外しました。",
+             "Leftover durability and repair materials are gone, and trinkets stay on death. There are four skill slots. The bundled screen-look packs B and C are removed."),
+        ]),
         ("v1.1.6", "2026-11-29", [
             ("武器と防具の模型をすべて作り直しました。武器はシリーズごとに 1 品ずつ手で組み、レア度が上がるほど派手に、神器は形そのものが常識を外れます。防具 37 組は兜・胴・脚・靴を一から組み直し、組ごとに違う兜の形と背の飾りを持ちます。",
              "Every weapon and armor model is rebuilt. Weapons are hand-built one series at a time, flashier with rarity, and mythics break ordinary shapes. All 37 armor sets are rebuilt from the helmet down, each with its own helmet silhouette and back decor."),
