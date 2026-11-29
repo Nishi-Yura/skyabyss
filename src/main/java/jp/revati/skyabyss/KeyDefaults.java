@@ -23,7 +23,7 @@ public final class KeyDefaults {
     public static final int SKILLS = 75; // K
     public static final int WEAPON_INSPECT = 91; // [ 武器の点検 (かざして回す)
     public static final int WHEEL = 342; // 左 Alt 長押しで輪の選び画面 (クエスト・旅袋・技・地図…を選んで開く)
-    public static final int[] SLOTS = {82, 71, 86, 90, 44}; // R G V Z ,
+    public static final int[] SLOTS = {82, 71, 86, 90}; // R G V Z
     public static final int SWAP_SHOULDER = 295; // F6 三人称 (肩越し) の左右を替える
 
     private KeyDefaults() {

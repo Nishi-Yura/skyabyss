@@ -1,17 +1,14 @@
 # 53 裏ボス「初代の空見」
 
-- 範囲: 終章のあとの裏ボス。物語（数え歌のやっつめ）・出会い方・舞台「鐘の内」・戦い（歌の七つの技）・報酬・マルチ・作る順。
-- 状態: **できた**（2026-10-31 に方向を決め、2026-11-01 に 7 章の順をすべて作った。題材・出会い方・報酬はすべて推奨の A）。手応え（数値・技の間）は試遊で決める。
+- 範囲: 終章のあとの裏ボス。物語（数え歌のやっつめ）・出会い方・舞台「鐘の内」・戦い（歌の七つの技）・報酬・マルチ。
+- 状態: できた。手応え（数値・技の間）は試遊で決める。
 - 関連: [01 全体](01_overview.md)（3 世界観・4.4）、[50 終章](50_finale.md)（結末・巡礼の試し）、[35 都の施設](35_capital_facilities.md)（大鐘楼・語り部）、[07 NPC](07_npc_quest.md)（語り部・数え歌）、[47 戦いの難しさ](47_combat_difficulty.md)（ごり押しが効かない決まり）
 
-## 1. 決まったこと（並べた案は選ばなかったものも残す。選んだのは太字）
+## 1. 柱
 
-| 問い | 案 |
-| --- | --- |
-| 題材 | **A 初代の空見（鐘の始祖。人の大きさの一騎打ち）**／B 鎖の先にあるもの（果てない深みの底の巨大な主）／C 蓋の外のもの（壊すの結末の裂け目の向こう） |
-| 出会い方 | **A 三つの結末をすべて見たあと、語り部が数え歌のやっつめを歌う**／B 巡礼者を一度退けたら／C 手がかりだけで探す |
-| 報酬 | **A 称号と見た目（強さは神器のまま）**／B 神器を超える武器／C 神器と並ぶ装飾品 |
-
+- 題材: 初代の空見（鐘の始祖）。人の大きさの一騎打ち。
+- 出会い方: 三つの結末をすべて見たあと、語り部が数え歌のやっつめを歌う。
+- 報酬: 称号と見た目だけ。強さは神器のまま。
 - 見る者（前の自分たち）は裏ボスにしない（01 の 3）。初代の空見は留まる者ではない。
 
 ## 2. 物語
@@ -25,7 +22,7 @@
 
 ## 3. 出会い方
 
-- **見た結末**: 結末を見終えるたびに、人ごとの「見た結末」（`skyabyss_finale_seen`）に足す。前の版から遊んでいる人は、今の結末を一つ見たものとして数える。選び直しは座でいつでもできる（50 の 4.4）ので、三つは自分で見に行ける。「受け入れる」は月の記憶の断片 12 と伝承「見る者」が要る。
+- **見た結末**: 結末を見終えるたびに、人ごとの「見た結末」（`skyabyss_finale_seen`）に足す。今選んでいる結末は、記録になくても見たものとして数える。選び直しは座でいつでもできる（50 の 4.4）ので、三つは自分で見に行ける。「受け入れる」は月の記憶の断片 12 と伝承「見る者」が要る。
 - **語り部**: 三つの結末を見た人に、語り部の選びの「数え歌の、やっつめ」が出る。「ななつめが最後だと思っていた。ばあさまは、やっつめは鐘の中にあると言った」。頼み「やっつめ」（`side_founder`。章は終章、種類は寄り道）が始まる。
 - **入口**: 都の大鐘楼の鐘の間の門（月への門の天然磁石）。頼みの段 enter 以降の人が触れると、行き先の選びに［鐘の内へ］が出る（`/skyabyss_gate bell`）。同じ組（パーティ）で門のそば（半径 8）にいる、入れる人も一緒に入る。
 - 時間・天気・結末で入口を閉じない（決まり「状態で門を閉じない」）。頼みを終えたあとも、いつでも挑み直せる。
@@ -84,7 +81,7 @@
 
 ### 5.5 人数
 
-- 組（最大 6 人）で入れる。受ける傷を `HeartBalance.partyScale(人数)` で割る（体力の上限 1024 を越えないように、体力ではなく受ける傷で合わせる）。
+- 組（最大 6 人）で入れる。`HeartBalance.partyScale(人数)` を最大体力に掛ける（`Hardness` の `party`。47 の 2.0）。
 - 歌の技は全員に効く。狙いは耳（5.1）のまま。
 - 倒れた人: 鐘の間へ戻る（持ち物は失わない。座の戦いと同じ扱い）。誰もいなくなると片付けて、始祖は鐘に戻る。
 
@@ -104,21 +101,8 @@
 | 頼み・会話 | `data/skyabyss/quest/side_founder.json`、`data/skyabyss/dialogue/finale/storyteller_founder.json` |
 | 進み・入口・報酬・開発用 | `story/finale/founder/Founder`（`/skyabyss founder enter\|summon\|phase <1..3>\|verse <1..7>\|win\|seen\|wear\|reset`）、門の選び `FinaleGate` |
 | 舞台 | `story/finale/founder/FounderArena`、地形 `tools/gen/world/build_bell_inside.py` → `data/skyabyss/finale/founder.json`（`FinaleWorld` の版 8） |
-| 始祖 | `story/finale/mob/FounderBoss`（技を使った音は `SkillManager.cast` が `heardSkill` で知らせる）、形は「雲の喪章」C 霧の巡礼（2026-11-08 の選定。`tools/rough/lowpoly/abyss/founder_pilgrim.py --install`。灰白の雲の体、後ろへ反って尖る長い頭巾、黒いレースの面に白く光る描いた目、裾は雲に溶け、肩から黒いレースの細帯。竿と腰の小鐘は前のまま。段の絵 _s1・_s2 も同じスクリプトが作る。降る白い羽根は `client/entity/PaperCutLayer` の FOUNDER）。動きは `tools/gen/finale/gen_cloud_mobs.py founder`（骨は前と同じ） |
+| 始祖 | `story/finale/mob/FounderBoss`（技を使った音は `SkillManager.cast` が `heardSkill` で知らせる）。形は「雲の喪章」の霧の巡礼（`tools/rough/lowpoly/abyss/founder_pilgrim.py --install`。灰白の雲の体、後ろへ反って尖る長い頭巾、黒いレースの面に白く光る描いた目、裾は雲に溶け、肩から黒いレースの細帯。竿と腰の小鐘を持つ。段の絵 _s1・_s2 も同じスクリプトが作る。降る白い羽根は `client/entity/PaperCutLayer` の FOUNDER）。動きは `tools/gen/finale/gen_cloud_mobs.py founder` |
 | 品と見た目 | `story/finale/founder/FounderItems`（肩掛けは人の付け足しのデータ `founder_shawl`、まわりへ同期）、体に描く `client/founder/ShawlLayer`、形と品の絵 `tools/rough/lowpoly/cloud/founder_keepsakes.py` |
 | 称号・記録 | `rebirth/RebirthTitles` の `yattsume`、J の記録の行 `founder`（`record/RecordBuilder`） |
-| 倒れても消えない印 | `util/LifeKeep`（`skyabyss_founder`・`skyabyss_founder_best`。同じ日に、月と終章の記録の取りこぼしも足した） |
+| 倒れても消えない印 | `util/LifeKeep`（`skyabyss_founder`・`skyabyss_founder_best`） |
 | 確かめ | 自己テスト `founder`、撮影 `tools/shots/founder.txt` |
-
-## 8. 作る順（すべて済み）
-
-1. 見た結末の記録と、語り部のやっつめ・頼み `side_founder`
-2. 舞台「鐘の内」（建てる道具と、入口・出口・落ちたとき）
-3. 始祖の形（低ポリ 一品一案。見せてから入れる）と動き
-4. 戦い（拍子・耳・聞き耳・竿の技・歌の七行・段・人数）
-5. 報酬（称号・肩掛け・小鐘・伝承・最速の記録）と結びの語り
-6. 自己テスト `founder`・撮影・確かめ表
-
-## 未決
-
-なし。

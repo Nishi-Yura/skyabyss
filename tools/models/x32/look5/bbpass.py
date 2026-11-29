@@ -114,12 +114,16 @@ else:
         if name in REBUILT:
             continue
         e = NM[name]; VO = world(o); VN = world(e); m = {}
-        if ALLOW and len(VO) == len(VN):   # Blockbench で頂点を動かした: place_mesh に渡した順 (= 元の並び) で対応を取る
-            m = dict(zip(VO, VN))
-        for ok, p in ([] if m else VO.items()):
+        for ok, p in VO.items():   # 頂点を動かしていなければ、位置で対応を取る
             best = min(VN, key=lambda nk: sum((VN[nk][j] - p[j]) ** 2 for j in range(3)))
-            assert sum((VN[best][j] - p[j]) ** 2 for j in range(3)) < 1e-3, (name, ok)
+            if sum((VN[best][j] - p[j]) ** 2 for j in range(3)) >= 1e-3:
+                m = {}
+                break
             m[ok] = best
+        if not m or len(set(m.values())) != len(m):
+            # Blockbench で頂点を動かした: place_mesh に渡した順 (= 元の並び) で対応を取る
+            assert ALLOW and len(VO) == len(VN), (name, 'vertices moved')
+            m = dict(zip(VO, VN))
         assert len(set(m.values())) == len(m), name
         nf = {frozenset(fc['vertices']): fc for fc in e['faces'].values()}
         # --edited: fixmesh.py で面の向きを直した・ふたを足した (面の並びは Blockbench のまま。足した面の UV は同じ頂点の元の面から写す)

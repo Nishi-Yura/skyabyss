@@ -103,12 +103,19 @@ public final class EmberTravel {
     // 到着点 (舌の上)。体がまだ建っていなければ、到着点の真下の灰の原の上
     public static Vec3 arrival(ServerLevel back) {
         BlockPos a = EmberBackLayout.ARRIVAL;
+        int y;
         if (!back.getBlockState(a).isAir()) {
-            return new Vec3(a.getX() + 0.5, a.getY() + 1, a.getZ() + 0.5);
+            y = a.getY() + 1;
+        } else {
+            back.getChunk(a.getX() >> 4, a.getZ() >> 4);
+            y = Math.max(back.getHeight(Heightmap.Types.MOTION_BLOCKING, a.getX(), a.getZ()), EmberBackLayout.PLAIN_TOP + 1);
         }
-        back.getChunk(a.getX() >> 4, a.getZ() >> 4);
-        int y = back.getHeight(Heightmap.Types.MOTION_BLOCKING, a.getX(), a.getZ());
-        return new Vec3(a.getX() + 0.5, Math.max(y, EmberBackLayout.PLAIN_TOP + 1), a.getZ() + 0.5);
+        // 足もとに何か生えていたら (世界の種で変わる)、頭まで空いている所まで上がる
+        for (int up = 0; up < 16 && !(back.getBlockState(new BlockPos(a.getX(), y, a.getZ())).isAir()
+                && back.getBlockState(new BlockPos(a.getX(), y + 1, a.getZ())).isAir()); up++) {
+            y++;
+        }
+        return new Vec3(a.getX() + 0.5, y, a.getZ() + 0.5);
     }
 
     // 地上へ戻す (Titans.bindBack の道)

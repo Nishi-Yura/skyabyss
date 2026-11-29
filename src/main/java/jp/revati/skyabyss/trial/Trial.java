@@ -44,7 +44,7 @@ public final class Trial {
         }
     }
 
-    // 常 70% / 稀 25% / 極 5%。深淵は引くものではなく、転生 3 回以上の人が板で選ぶ段 (極の上。docs/design/31 の B04・29 の 2.5)
+    // 常 70% / 稀 25% / 極 5%。深淵は引くものではなく、転生 3 回以上の人が板で選ぶ段 (極の上。docs/design/31 の B04・29 の 4 章)
     public enum Rarity {
         COMMON, RARE, EXTREME, ABYSS;
 

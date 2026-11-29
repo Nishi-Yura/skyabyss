@@ -44,11 +44,6 @@ public class AbyssBowItem extends BowItem implements ModGear {
     }
 
     @Override
-    public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
-        return repair.is(Items.ECHO_SHARD);
-    }
-
-    @Override
     public int getEnchantmentValue() {
         return 14;
     }

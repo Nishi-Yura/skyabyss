@@ -168,7 +168,7 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
                     pose.translate(0f, 0.25f, 0f);
                 }
             }
-            jp.revati.skyabyss.client.look.GearLookDraw.mesh(cube, null, pose, buffers, light, overlay);
+            jp.revati.skyabyss.client.look.GearLookDraw.gear(cube, pose, buffers, light, overlay, foil, mythic, level);
         } else {
             jp.revati.skyabyss.client.splat.SplatDraw.mesh(mesh, tex[0], null, pose.last().pose(), buffers, light, overlay, WHITE);
         }

@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-// 部屋を建てる道具 (docs/design/32 の 7 章)。RaidRoom.build(ctx) の中で呼ぶ。
+// 部屋を建てる道具 (docs/design/32 の 9 章)。RaidRoom.build(ctx) の中で呼ぶ。
 //
 //   RaidKit.Cell cell = RaidKit.buildCell(ctx, new RaidKit.Spec(14, 14, 9, RaidKit.BONE));
 //

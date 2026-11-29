@@ -1,0 +1,83 @@
+# 11/30 夜に飾りを足した短剣 2 品と、比べる祠の短剣
+# ./gradlew runShots --offline --no-daemon -Pscript=tools/shots/gear_1130b.txt -PshotsName=gear_1130b
+world gear_look flat
+size 1280 720
+timeout 4000
+render 6
+clouds off
+guiscale 2
+cmd time set noon
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd gamemode survival
+cmd gamerule doMobLoot false
+camera 0 -60 0 0 0
+hud off
+cmd skyabyss cinematic stop
+waitchunks
+chat clear
+wait 200
+fov 70
+cmd skyabyss level set @p 30
+swingpose off
+gearlook all a
+cmd tp @s 0.5 -60 0.5 0 0
+cmd kill @e[type=!player]
+hud on
+perspective first
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+hud on
+perspective first
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_mirror_dagger
+close
+wait 30
+chat clear
+shot fp_wild_mirror_dagger
+hud off
+perspective front
+fov 30
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 20
+shot close_wild_mirror_dagger
+cmd tp @s 0.5 -60 0.5 120 0
+wait 20
+shot back_wild_mirror_dagger
+hud on
+perspective first
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_snuffer_dagger
+close
+wait 30
+chat clear
+shot fp_wild_snuffer_dagger
+hud off
+perspective front
+fov 30
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 20
+shot close_wild_snuffer_dagger
+cmd tp @s 0.5 -60 0.5 120 0
+wait 20
+shot back_wild_snuffer_dagger
+hud on
+perspective first
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_dagger
+close
+wait 30
+chat clear
+shot fp_shrine_dagger
+hud off
+perspective front
+fov 30
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 20
+shot close_shrine_dagger
+cmd tp @s 0.5 -60 0.5 120 0
+wait 20
+shot back_shrine_dagger

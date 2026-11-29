@@ -59,7 +59,6 @@
   "gui.skyabyss.rebirth.reset_title": "Reset",
   "gui.skyabyss.rebirth.reset.level": "Back to Lv 1 (XP −%s%%)",
   "gui.skyabyss.rebirth.reset.points": "Skill %1$s / stat %2$s pts",
-  "gui.skyabyss.rebirth.reset.calling": "Calling (choose again)",
   "gui.skyabyss.rebirth.power_title": "Soul power",
   "gui.skyabyss.rebirth.power_none": "None yet",
   "gui.skyabyss.rebirth.fx.damage": "All damage +%s%%",

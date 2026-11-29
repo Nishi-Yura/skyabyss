@@ -17,13 +17,13 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 // 完全な RPG の遊び方の決まり (docs/design/40 の 2 章。2026-10-25 にユーザーが決めた)。
 //   skyabyssAdventure  (既定 true) サバイバルの人はアドベンチャーで遊ぶ (壊さない・置かない)。入る・生き返る・世界を移る時と、2 秒ごとに見る。
 //                      クリエイティブ・観戦者はそのまま
-//   skyabyssNoWear     (既定 true) 人の持つ武器・防具・道具の耐久は減らない (mixin/ItemStackDurabilityMixin)
+// 人の持つ武器・防具・道具の耐久は、いつでもどこでも減らない (mixin/ItemStackDurabilityMixin。決まり「耐久値を減らす必要もない」。切り替えの決まりは無い)。
+// 減らないので耐久の棒も出ない。
 // 倒れても落とさない決まりは keepInventory (migrate) と grave/DeathEvents (切られていても残す)。
-// 前から遊んでいた世界は、初めてこの版で開いたときに一度だけ、倒れたときの型を keep・耐久の減りを 0 にする (Migrated)
+// 前から遊んでいた世界は、初めてこの版で開いたときに一度だけ、倒れたときの型を keep にする (Migrated)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class RpgRules {
     public static GameRules.Key<GameRules.BooleanValue> ADVENTURE;
-    public static GameRules.Key<GameRules.BooleanValue> NO_WEAR;
 
     private RpgRules() {
     }
@@ -32,7 +32,6 @@ public final class RpgRules {
     static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             ADVENTURE = GameRules.register("skyabyssAdventure", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
-            NO_WEAR = GameRules.register("skyabyssNoWear", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
         });
     }
 
@@ -40,9 +39,9 @@ public final class RpgRules {
         return ADVENTURE == null || level.getGameRules().getBoolean(ADVENTURE);
     }
 
-    // 減らさない: 人 (偽の人は除く) の持ち物で、決まりが入っているとき
+    // 減らさない: 人 (偽の人は除く) の持ち物はいつも
     public static boolean noWear(ServerLevel level, LivingEntity entity) {
-        return entity instanceof Player && !(entity instanceof FakePlayer) && (NO_WEAR == null || level.getGameRules().getBoolean(NO_WEAR));
+        return entity instanceof Player && !(entity instanceof FakePlayer);
     }
 
     // サバイバルならアドベンチャーへ

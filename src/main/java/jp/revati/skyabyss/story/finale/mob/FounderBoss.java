@@ -45,7 +45,7 @@ import org.joml.Vector3f;
 //   歌     1 影の帯 / 2 しゃがむ輪 / 3 見上げない閃光 / 4 月の円と遅くなる床 / 5 床の鼓動三つ (跳ぶ) / 6 光の蓋 (内へ) / 7 二人に分かれる (段 3)
 //   段     体力 66%・33% で 2 秒の語り (傷が通らない)。段 3 は歌を二行重ねる (1+4・2+6・3+5)
 //   終わり 体力が尽きても倒れず、膝をついてやっつめを歌い (6 秒)、鐘の音に溶ける (FounderArena.defeated)
-//   人数   受ける傷を HeartBalance.partyScale(鐘の内の人数) で割る
+//   人数   最大体力に HeartBalance.partyScale(鐘の内の人数) を掛ける (Hardness の party)
 //   写し   ななつの写し (echo) は同じ型で、小鐘を鳴らさない。打つと割れて打った人によろめき。本物に 3 回当てるか 12 秒で消える
 public class FounderBoss extends CloudMob {
     public static final String ID = "founder";

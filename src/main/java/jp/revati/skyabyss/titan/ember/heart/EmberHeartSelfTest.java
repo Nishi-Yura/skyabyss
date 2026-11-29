@@ -52,22 +52,52 @@ public final class EmberHeartSelfTest {
 
     public static List<SelfTestRunner.Step> steps() {
         return List.of(
-                SelfTestRunner.Step.once("ember heart (load)", EmberHeartSelfTest::load),
+                SelfTestRunner.Step.until("ember heart (load)", EmberHeartSelfTest::loaded),
                 SelfTestRunner.Step.once("ember heart telegraph", 30, EmberHeartSelfTest::runTelegraph),
                 SelfTestRunner.Step.once("ember heart", 30, EmberHeartSelfTest::runSelfTest));
     }
 
-    // 熾の底のチャンクを読み込んだままにする (人がいないので)
-    static void load(MinecraftServer server) {
+    // 熾の底のチャンクを読み込んだままにする (人がいないので)。新しい世界では読み込みが数十 tick かかり、
+    // その前に心臓を出すと実体が見えないまま (EmberHeartBattle.current が null) になるので、場の全部のチャンクで
+    // 実体が動くようになるまで待つ (上限 LOAD_TICKS。超えたら次の段へ進み、失敗の文に読み込みの様子が出る)
+    private static final int LOAD_TICKS = 600;
+    private static int loadWaited;
+
+    static boolean loaded(MinecraftServer server) {
         ServerLevel back = server.getLevel(EmberIds.BACK);
-        if (back != null) {
+        if (back == null) {
+            return true;
+        }
+        if (loadWaited == 0) {
             force(back, true);
         }
+        loadWaited++;
+        if (arenaTicking(back) || loadWaited >= LOAD_TICKS) {
+            SkyAbyss.LOGGER.info("SELFTEST ember heart (load): chamber chunks entity-ticking={} after {} tick(s)", arenaTicking(back), loadWaited);
+            loadWaited = 0;
+            return true;
+        }
+        return false;
+    }
+
+    // 場のすべてのチャンクで実体が動くか
+    private static boolean arenaTicking(ServerLevel back) {
+        int r = EmberHeartArena.RADIUS + 2;
+        for (int cx = (EmberHeartArena.CX - r) >> 4; cx <= (EmberHeartArena.CX + r) >> 4; cx++) {
+            for (int cz = (EmberHeartArena.CZ - r) >> 4; cz <= (EmberHeartArena.CZ + r) >> 4; cz++) {
+                if (!back.isPositionEntityTicking(new net.minecraft.core.BlockPos(cx << 4, 64, cz << 4))) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private static void force(ServerLevel back, boolean on) {
-        for (int cx = -2; cx <= 1; cx++) {
-            for (int cz = -2; cz <= 0; cz++) {
+        // 心臓の場 (InstanceArenas.HEART_X/Z へ移った) のまわり。原点を読むと、場が読み込まれているかは前の段しだいになる
+        int r = EmberHeartArena.RADIUS + 2;
+        for (int cx = (EmberHeartArena.CX - r) >> 4; cx <= (EmberHeartArena.CX + r) >> 4; cx++) {
+            for (int cz = (EmberHeartArena.CZ - r) >> 4; cz <= (EmberHeartArena.CZ + r) >> 4; cz++) {
                 back.setChunkForced(cx, cz, on);
             }
         }
@@ -543,7 +573,7 @@ public final class EmberHeartSelfTest {
         check(testParty != null ? EmberHeartBattle.startNow(back, testParty.id) : EmberHeartBattle.startNow(back), "battle did not start", f);
         EmberHeart heart = EmberHeartBattle.current(back);
         if (heart == null) {
-            f.add("no heart after starting (difficulty " + back.getDifficulty() + ")");
+            f.add("no heart after starting (difficulty " + back.getDifficulty() + ", chamber chunks entity-ticking " + arenaTicking(back) + ")");
         } else {
             heart.skipIntro();
         }

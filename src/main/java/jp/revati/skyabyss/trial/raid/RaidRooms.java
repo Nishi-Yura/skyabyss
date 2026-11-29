@@ -14,7 +14,7 @@ import jp.revati.skyabyss.trial.Trial;
 import jp.revati.skyabyss.trial.Trial.Slot;
 import jp.revati.skyabyss.trial.TrialCatalog;
 
-// レイドの部屋の登録 (docs/design/32 の 7 章)。巨神ごとに歩 (WALK)・智 (WIT)・闘 (FIGHT) の部屋を一つずつ登録する。
+// レイドの部屋の登録 (docs/design/32 の 9 章)。巨神ごとに歩 (WALK)・智 (WIT)・闘 (FIGHT) の部屋を一つずつ登録する。
 // 三つそろった巨神は「レイドの順路」になり、順路の段 1〜3 は引きではなく、この決まった三つになる (毎回同じ部屋。中の配置・敵・順は ctx.rng() で少し変わる)。
 //   RaidRooms.register(Titans.STONE_WHALE, Trial.Slot.WALK, "WR1", WhaleCarry::new);
 //   id は試練の id (最大 16 文字。巨神の頭文字 + R + 番号が目安: WR1 WR2 WR3 / TR1.. / SR1.. / ER1..)。

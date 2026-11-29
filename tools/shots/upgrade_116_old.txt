@@ -1,0 +1,22 @@
+# 1.1.5 -> 1.1.6 upgrade check, step 1: run in a 1.1.5 worktree (f5acc0d16) to make a world with quest progress and items
+# then copy run/shots/upgrade_116/saves/upgrade_116 into the current run/shots/upgrade_116/saves/ and run upgrade_116_new.txt
+world upgrade_116 continent
+size 1280 720
+timeout 1800
+render 8
+clouds off
+waitchunks 300
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode survival
+cmd skyabyss quest stage @s main_moon_field gate
+cmd give @s skyabyss:wild_quarry_hammer
+cmd give @s minecraft:bread 7
+wait 40
+cmd skyabyss quest list
+cmd skyabyss admin version
+cmd data get entity @s Inventory
+wait 40
+shot old
+quit

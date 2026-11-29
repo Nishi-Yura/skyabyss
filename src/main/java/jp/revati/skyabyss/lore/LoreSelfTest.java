@@ -103,7 +103,7 @@ public final class LoreSelfTest {
         signKeys.add(jp.revati.skyabyss.story.ch1.BonePit.COLD_SIGN);
         // 二章の地上: 沈んだ塩の蔵の奥の刻み (SaltVault.decorate が刻む)
         signKeys.add(jp.revati.skyabyss.story.ch2.SaltVault.WALL_SIGN);
-        // レイドの部屋の入口の間の碑 (RaidLore.placeTablet。部屋ごとに一つ。docs/design/32 の 7 章)
+        // レイドの部屋の入口の間の碑 (RaidLore.placeTablet。部屋ごとに一つ。docs/design/32 の 9 章)
         signKeys.addAll(jp.revati.skyabyss.trial.raid.RaidLore.SIGNS.values());
         // 番兵長の間の奥の柱の、船長の日誌の頁 (番兵長を倒すと WhaleMidRoom.placeLogPage が刻む)
         signKeys.add(jp.revati.skyabyss.trial.raid.mid.WhaleMidRoom.LOG_PAGE);

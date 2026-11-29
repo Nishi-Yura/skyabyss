@@ -7,7 +7,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_bell_staff": {
   "series": "abyss",
@@ -17,7 +17,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_depth_bow": {
   "series": "abyss",
@@ -27,7 +27,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_ember_bell_staff": {
   "series": "abyss",
@@ -37,7 +37,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_ember_bow": {
   "series": "abyss",
@@ -47,7 +47,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_ember_dagger": {
   "series": "abyss",
@@ -57,7 +57,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_ember_staff": {
   "series": "abyss",
@@ -67,7 +67,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_ember_sword": {
   "series": "abyss",
@@ -77,7 +77,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_fluke_bow": {
   "series": "abyss",
@@ -87,7 +87,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "bb"
+  "craft": "look5"
  },
  "abyss_grave_bell_staff": {
   "series": "abyss",
@@ -97,7 +97,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "bb"
+  "craft": "look5"
  },
  "abyss_greatsword": {
   "series": "abyss",
@@ -107,7 +107,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_key_sword": {
   "series": "abyss",
@@ -117,7 +117,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "bb"
+  "craft": "look5"
  },
  "abyss_lamp_staff": {
   "series": "abyss",
@@ -127,7 +127,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_lamp_sword": {
   "series": "abyss",
@@ -137,7 +137,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_moon_staff": {
   "series": "abyss",
@@ -147,7 +147,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "bb"
+  "craft": "look5"
  },
  "abyss_pulse_dagger": {
   "series": "abyss",
@@ -157,7 +157,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_sinking_anchor": {
   "series": "abyss",
@@ -167,7 +167,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_stake_hammer": {
   "series": "abyss",
@@ -177,7 +177,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "bb"
+  "craft": "look5"
  },
  "abyss_storm_bell_staff": {
   "series": "abyss",
@@ -187,7 +187,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_storm_bow": {
   "series": "abyss",
@@ -197,7 +197,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_storm_dagger": {
   "series": "abyss",
@@ -207,7 +207,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_storm_hammer": {
   "series": "abyss",
@@ -217,7 +217,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_storm_staff": {
   "series": "abyss",
@@ -227,7 +227,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_storm_sword": {
   "series": "abyss",
@@ -237,7 +237,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_tide_bow": {
   "series": "abyss",
@@ -247,7 +247,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_tide_dagger": {
   "series": "abyss",
@@ -257,7 +257,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_tide_hammer": {
   "series": "abyss",
@@ -267,7 +267,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_tide_staff": {
   "series": "abyss",
@@ -277,7 +277,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_tide_sword": {
   "series": "abyss",
@@ -287,7 +287,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_toll_bell_staff": {
   "series": "abyss",
@@ -297,7 +297,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_vial_knife": {
   "series": "abyss",
@@ -307,7 +307,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "bb"
+  "craft": "look5"
  },
  "abyss_whale_bell_staff": {
   "series": "abyss",
@@ -317,7 +317,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_whale_bow": {
   "series": "abyss",
@@ -327,7 +327,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_whale_fang": {
   "series": "abyss",
@@ -337,7 +337,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_whale_hammer": {
   "series": "abyss",
@@ -347,7 +347,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "abyss_whale_staff": {
   "series": "abyss",
@@ -357,7 +357,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "captain_pike": {
   "series": "other",
@@ -367,7 +367,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "coral_harpoon": {
   "series": "tide",
@@ -397,7 +397,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_bell_hammer": {
   "series": "divine",
@@ -407,7 +407,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_dawn_staff": {
   "series": "divine",
@@ -417,7 +417,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_eyelid_staff": {
   "series": "divine",
@@ -427,7 +427,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_keeper_bell_staff": {
   "series": "divine",
@@ -437,7 +437,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_mist_bow": {
   "series": "divine",
@@ -447,7 +447,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_moth_dagger": {
   "series": "divine",
@@ -457,7 +457,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_plume_bow": {
   "series": "divine",
@@ -467,7 +467,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_promise_bell_staff": {
   "series": "divine",
@@ -477,7 +477,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_rewind_dagger": {
   "series": "divine",
@@ -487,7 +487,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_sky_sword": {
   "series": "divine",
@@ -497,7 +497,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "divine_warden_blade": {
   "series": "divine",
@@ -507,7 +507,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "ember_ash_knife": {
   "series": "ember",
@@ -627,7 +627,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_full_hammer": {
   "series": "moon",
@@ -637,7 +637,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_halo_bell_staff": {
   "series": "moon",
@@ -647,7 +647,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_light_sword": {
   "series": "moon",
@@ -657,7 +657,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_new_staff": {
   "series": "moon",
@@ -667,7 +667,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_scale_hammer": {
   "series": "moon",
@@ -677,7 +677,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_starfall_bow": {
   "series": "moon",
@@ -687,7 +687,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_starlight_bell_staff": {
   "series": "moon",
@@ -697,7 +697,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_tide_staff": {
   "series": "moon",
@@ -707,7 +707,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_umbra_dagger": {
   "series": "moon",
@@ -717,7 +717,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_waning_blade": {
   "series": "moon",
@@ -727,7 +727,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "moon_waning_bow": {
   "series": "moon",
@@ -737,7 +737,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "raiju_claw": {
   "series": "storm",
@@ -817,7 +817,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "storm_anvil_hammer": {
   "series": "storm",
@@ -917,7 +917,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "thunder_wing_bow": {
   "series": "storm",
@@ -1047,7 +1047,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "tower_clap_bell_staff": {
   "series": "tower",
@@ -1057,7 +1057,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "tower_eye_bow": {
   "series": "tower",
@@ -1067,7 +1067,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "tower_moon_staff": {
   "series": "tower",
@@ -1077,7 +1077,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "tower_pull_hammer": {
   "series": "tower",
@@ -1087,7 +1087,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "tower_sigil_dagger": {
   "series": "tower",
@@ -1097,7 +1097,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "travel_shield": {
   "series": "other",
@@ -1107,7 +1107,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "warden_glaive": {
   "series": "other",
@@ -1117,7 +1117,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "waterway_fang": {
   "series": "whale",
@@ -1187,7 +1187,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "look5"
+  "craft": "polished"
  },
  "whale_rib_longbow": {
   "series": "whale",
@@ -1237,7 +1237,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ash_sickle_claw": {
   "series": "wild_abyss_lower",
@@ -1247,7 +1247,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ashhook_bow": {
   "series": "wild_wastes",
@@ -1257,7 +1257,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ashrite_maul": {
   "series": "wild_wastes",
@@ -1267,7 +1267,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ashsow_bell_staff": {
   "series": "wild_wastes",
@@ -1277,7 +1277,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ballspark_staff": {
   "series": "wild_abyss_lower",
@@ -1287,7 +1287,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_banner_spear": {
   "series": "wild_meadow",
@@ -1297,7 +1297,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_bellows_hammer": {
   "series": "wild_wastes",
@@ -1307,7 +1307,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_blasting_axe": {
   "series": "wild_abyss_upper",
@@ -1317,7 +1317,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_bone_needle_dagger": {
   "series": "wild_abyss_upper",
@@ -1327,7 +1327,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_bonebird_totem": {
   "series": "wild_hills",
@@ -1337,7 +1337,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_bonepipe_staff": {
   "series": "wild_abyss_upper",
@@ -1347,7 +1347,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_bonespike_bow": {
   "series": "wild_hills",
@@ -1357,7 +1357,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_bonestring_bow": {
   "series": "wild_abyss_upper",
@@ -1367,7 +1367,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_calling_bow": {
   "series": "wild_abyss_lower",
@@ -1377,7 +1377,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_calming_censer": {
   "series": "wild_abyss_lower",
@@ -1387,7 +1387,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ceiling_claw": {
   "series": "wild_abyss_upper",
@@ -1397,7 +1397,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_chain_greatsword": {
   "series": "wild_abyss_lower",
@@ -1407,7 +1407,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_cinder_claw": {
   "series": "wild_wastes",
@@ -1417,7 +1417,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_cloudcleaver_greatsword": {
   "series": "wild_cloud",
@@ -1427,7 +1427,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_cloudhymn_bell_staff": {
   "series": "wild_cloud",
@@ -1437,7 +1437,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_cloudreader_staff": {
   "series": "wild_heights",
@@ -1447,7 +1447,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_cloudveil_claw": {
   "series": "wild_cloud",
@@ -1457,7 +1457,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_cog_hammer": {
   "series": "wild_abyss_lower",
@@ -1467,7 +1467,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_compass_staff": {
   "series": "wild_abyss_upper",
@@ -1477,7 +1477,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_conductor_axe": {
   "series": "wild_heights",
@@ -1487,7 +1487,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_crab_hammer": {
   "series": "wild_coast",
@@ -1497,7 +1497,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_crater_longbow": {
   "series": "wild_wastes",
@@ -1507,7 +1507,7 @@
   "role": "gear-archer",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_crow_bow": {
   "series": "wild_meadow",
@@ -1517,7 +1517,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_deep_eye_staff": {
   "series": "wild_abyss_lower",
@@ -1527,7 +1527,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_delver_sword": {
   "series": "wild_abyss_upper",
@@ -1537,7 +1537,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_dune_sword": {
   "series": "wild_coast",
@@ -1547,7 +1547,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_eaglet_longbow": {
   "series": "wild_heights",
@@ -1557,7 +1557,7 @@
   "role": "gear-archer",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_effigy_totem": {
   "series": "wild_abyss_lower",
@@ -1567,7 +1567,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_emberbug_staff": {
   "series": "wild_wastes",
@@ -1577,7 +1577,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_fishhook_knife": {
   "series": "wild_abyss_lower",
@@ -1587,7 +1587,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_flash_bow": {
   "series": "wild_abyss_lower",
@@ -1597,7 +1597,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_fluff_staff": {
   "series": "wild_heights",
@@ -1607,7 +1607,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_fogbell_bell_staff": {
   "series": "wild_coast",
@@ -1617,7 +1617,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_fortress_greatsword": {
   "series": "wild_wastes",
@@ -1627,7 +1627,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_frostfang_dagger": {
   "series": "wild_heights",
@@ -1637,7 +1637,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_fulgurite_sword": {
   "series": "wild_abyss_lower",
@@ -1647,7 +1647,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_gale_glaive": {
   "series": "wild_heights",
@@ -1657,7 +1657,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_guard_sword": {
   "series": "wild_meadow",
@@ -1667,7 +1667,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_gull_bow": {
   "series": "wild_coast",
@@ -1677,7 +1677,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_hanged_longbow": {
   "series": "wild_abyss_upper",
@@ -1687,7 +1687,7 @@
   "role": "gear-archer",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_hermit_knife": {
   "series": "wild_coast",
@@ -1697,7 +1697,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_hourglass_staff": {
   "series": "wild_abyss_lower",
@@ -1707,7 +1707,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_inverted_greatsword": {
   "series": "wild_abyss_upper",
@@ -1717,7 +1717,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_knotted_bell_staff": {
   "series": "wild_abyss_upper",
@@ -1727,7 +1727,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_lampeater_hammer": {
   "series": "wild_abyss_upper",
@@ -1737,7 +1737,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_lantern_bow": {
   "series": "wild_abyss_upper",
@@ -1747,7 +1747,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_lavajaw_greatsword": {
   "series": "wild_wastes",
@@ -1757,7 +1757,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_lighthouse_longbow": {
   "series": "wild_moon",
@@ -1767,7 +1767,7 @@
   "role": "gear-archer",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_loom_bell_staff": {
   "series": "wild_heights",
@@ -1777,7 +1777,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_lullaby_bell_staff": {
   "series": "wild_abyss_upper",
@@ -1787,7 +1787,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_lure_staff": {
   "series": "wild_coast",
@@ -1797,7 +1797,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_meteor_greatsword": {
   "series": "wild_moon",
@@ -1807,7 +1807,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_mimic_heart_staff": {
   "series": "wild_abyss_upper",
@@ -1817,7 +1817,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_mirror_dagger": {
   "series": "wild_moon",
@@ -1827,7 +1827,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_molten_axe": {
   "series": "wild_abyss_lower",
@@ -1837,7 +1837,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_moss_staff": {
   "series": "wild_hills",
@@ -1847,7 +1847,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_mourning_bell_staff": {
   "series": "wild_abyss_upper",
@@ -1857,7 +1857,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_nacre_bow": {
   "series": "wild_coast",
@@ -1867,7 +1867,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_oar_blade": {
   "series": "wild_coast",
@@ -1877,7 +1877,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_peak_totem": {
   "series": "wild_heights",
@@ -1887,7 +1887,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_pick_hammer": {
   "series": "wild_abyss_upper",
@@ -1897,7 +1897,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_prism_staff": {
   "series": "wild_cloud",
@@ -1907,7 +1907,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_quarry_hammer": {
   "series": "wild_meadow",
@@ -1917,7 +1917,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_raincall_bell_staff": {
   "series": "wild_abyss_lower",
@@ -1927,7 +1927,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ramhorn_greatsword": {
   "series": "wild_heights",
@@ -1937,7 +1937,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_rat_knife": {
   "series": "wild_meadow",
@@ -1947,7 +1947,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_rope_halberd": {
   "series": "wild_abyss_upper",
@@ -1957,7 +1957,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_ropecut_knife": {
   "series": "wild_abyss_upper",
@@ -1967,7 +1967,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_saltcrow_bow": {
   "series": "wild_abyss_upper",
@@ -1977,7 +1977,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_saltcrystal_greatsword": {
   "series": "wild_abyss_upper",
@@ -1987,7 +1987,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_saltmill_maul": {
   "series": "wild_abyss_upper",
@@ -1997,7 +1997,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_saltpillar_totem": {
   "series": "wild_abyss_upper",
@@ -2007,7 +2007,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_salttear_staff": {
   "series": "wild_abyss_upper",
@@ -2017,7 +2017,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_scarecrow_bell_staff": {
   "series": "wild_meadow",
@@ -2027,7 +2027,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_scope_longbow": {
   "series": "wild_abyss_lower",
@@ -2037,7 +2037,7 @@
   "role": "gear-archer",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_scribe_staff": {
   "series": "wild_meadow",
@@ -2047,7 +2047,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_shell_bell_staff": {
   "series": "wild_coast",
@@ -2057,7 +2057,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_shell_claw": {
   "series": "wild_hills",
@@ -2067,7 +2067,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_shipwright_maul": {
   "series": "wild_coast",
@@ -2077,7 +2077,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_shore_dagger": {
   "series": "wild_coast",
@@ -2087,7 +2087,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_skylark_bow": {
   "series": "wild_cloud",
@@ -2097,7 +2097,7 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_skysplit_axe": {
   "series": "wild_cloud",
@@ -2107,7 +2107,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_snowsplitter_axe": {
   "series": "wild_heights",
@@ -2117,7 +2117,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_snuffer_dagger": {
   "series": "wild_abyss_upper",
@@ -2127,7 +2127,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_spark_dagger": {
   "series": "wild_abyss_lower",
@@ -2137,7 +2137,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_starbell_totem": {
   "series": "wild_moon",
@@ -2147,7 +2147,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_starchart_staff": {
   "series": "wild_moon",
@@ -2157,7 +2157,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_starforge_hammer": {
   "series": "wild_moon",
@@ -2167,7 +2167,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_stormdrum_totem": {
   "series": "wild_heights",
@@ -2177,7 +2177,7 @@
   "role": "gear-shaman",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_stormwolf_fang": {
   "series": "wild_heights",
@@ -2187,7 +2187,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_tidewatch_staff": {
   "series": "wild_coast",
@@ -2197,7 +2197,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_tusk_axe": {
   "series": "wild_hills",
@@ -2207,7 +2207,7 @@
   "role": "gear-smith",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_twin_spear": {
   "series": "wild_abyss_lower",
@@ -2217,7 +2217,7 @@
   "role": "gear-warrior",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_venom_fang": {
   "series": "wild_wastes",
@@ -2227,7 +2227,7 @@
   "role": "gear-assassin",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_warden_crown_staff": {
   "series": "wild_heights",
@@ -2237,7 +2237,7 @@
   "role": "gear-mage",
   "bow": false,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  },
  "wild_windcutter_bow": {
   "series": "wild_heights",
@@ -2247,6 +2247,6 @@
   "role": "gear-archer",
   "bow": true,
   "status": "done",
-  "craft": "none"
+  "craft": "look5"
  }
 }

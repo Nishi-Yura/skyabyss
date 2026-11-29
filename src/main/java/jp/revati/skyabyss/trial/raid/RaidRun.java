@@ -34,7 +34,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-// レイドの部屋を動かす枠組み (docs/design/32 の 7 章)。順路 (TrialRoute) が段 1〜3 でレイドの部屋を運ぶとき、ここの enter が呼ばれる。
+// レイドの部屋を動かす枠組み (docs/design/32 の 9 章)。順路 (TrialRoute) が段 1〜3 でレイドの部屋を運ぶとき、ここの enter が呼ばれる。
 //  - enter: 区画 (TrialSlot) の遠い島に部屋を建て (RaidRoom.build)、参加者を入口の間の休み場へ運び、準備 (3 秒) のあと戸を開けて start
 //  - 毎 tick: room.tick → 全員が倒れたら全滅: 順路の最初の部屋 (段 1) からやり直し (wipeAll。2026-11-09 の声「レイドは死んだら最初からスタート」)。
 //    部屋の決まりで負けた (ctx.fail。苗が尽きた・時間切れ) ときは、その部屋だけやり直し (全員を起こして入口の間へ戻し、reset → 準備 → start)、

@@ -15,7 +15,7 @@
 消費の大半は「長くなった会話を毎ステップ読み直す分」。だから会話を短く・ステップを少なく保つ。
 
 - 大きい書類を丸ごと読まない。まず `Grep` で見出し（`^#`）や語を探し、`Read` は `offset`/`limit` で必要な所だけ。
-  - 対象: `docs/design/*.md`（全部で 2.4MB、1 本 最大 180KB）、`tools/README.md`（78KB）、`docs/HANDOFF.md`、`docs/history/*`、50KB を超える Java。
+  - 対象: `docs/design/*.md`（全部で 2.2MB、1 本 最大 165KB）、`tools/README.md`（90KB）、`docs/HANDOFF.md`、`docs/history/*`、50KB を超える Java。
 - コマンドの出力は `tail`・`grep`・件数だけに絞る。長い一覧や数値の列を会話に出さない。
 - データは私（AI）を通さず、スクリプトがファイルから直接読む。数値を読んで打ち直す流れを作らない。
 - 独立した確認は 1 回のコマンドにまとめる。同じことを小分けに何度も呼ばない。
@@ -34,7 +34,7 @@
 
 ## よく使うコマンド（リポジトリ直下で）
 
-- 自己テスト: `bash tools/dev/selftest_fresh.sh "<steps>"`
+- 自己テスト: `bash tools/dev/selftest_fresh.sh "<steps>"`（世界の種は毎回変わる。地形しだいで落ちる段は 2 回流して見る。終わりの保存で止まったら java を止める）
 - 模型の検査: `python -I tools/models/x32/look5/model_check.py [id ...] | tail -3`
 - 持ち方の検査: `python -I tools/gen/pixel/look_holds.py --check | tail -1`
 - 模型の取り込み: `python -I tools/models/x32/look5/install.py <書き出し.bbmodel> <id>`（弓は `install_bow.py`）

@@ -116,7 +116,7 @@ public final class TrialDraw {
     public static Draw draw(String titan, int cycle, long worldSeed, UUID group, Memory mem) {
         long seed = seed(worldSeed, group, titan, cycle);
         List<Def> chosen = new ArrayList<>();
-        // 枠ごとに登録したレイドの部屋から種で引く (docs/design/32 の 7 章)。部屋のない巨神は原型の三つ
+        // 枠ごとに登録したレイドの部屋から種で引く (docs/design/32 の 9 章)。部屋のない巨神は原型の三つ
         chosen.addAll(jp.revati.skyabyss.trial.raid.RaidRooms.active(titan) ? TrialCatalog.raidDraw(titan, seed) : TrialCatalog.originals(titan));
         for (Def d : chosen) {
             mem.seen(d.slot()).add(d.id());

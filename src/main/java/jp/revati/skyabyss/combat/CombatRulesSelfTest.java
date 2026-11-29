@@ -20,7 +20,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 // 二人の試遊 (2026-10-22) の決まりの自己テスト。段の名前は "combat rules"。
 //  - 人が当てた敵の無敵の間がほぼ無い (同じ tick の二人の一撃が両方通る。MobHitFrames)。人の無敵はそのまま
-//  - 巨神の背の中では耐久が減らない (地上では減る。mixin/ItemStackDurabilityMixin)
+//  - 耐久: 本物の人の持ち物はどこでも減らない (RpgRules.noWear)。偽の人 (FakePlayer) は地上では減り、巨神の背の中では減らない (mixin/ItemStackDurabilityMixin)
 public final class CombatRulesSelfTest {
     private CombatRulesSelfTest() {
     }
@@ -67,12 +67,15 @@ public final class CombatRulesSelfTest {
                 z.discard();
                 y.discard();
             }
-            // 耐久: 背の中では減らず、地上では減る
+            // 耐久: 本物の人はいつも減らない。偽の人 (a) は地上では減り (減らす仕組みが生きている印)、背の中では減らない
+            if (jp.revati.skyabyss.rpg.rules.RpgRules.noWear(over, a)) {
+                f.add("a fake player counted as a real player for wear");
+            }
             ItemStack sword = new ItemStack(Items.IRON_SWORD);
             sword.hurtAndBreak(5, over, a, item -> {
             });
             if (sword.getDamageValue() != 5) {
-                f.add("durability did not drop on the ground: " + sword.getDamageValue());
+                f.add("durability did not drop for a fake player on the ground: " + sword.getDamageValue());
             }
             ServerLevel back = server.getLevel(jp.revati.skyabyss.titan.TitanTravel.TITAN_BACK);
             if (back == null) {

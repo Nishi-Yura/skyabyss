@@ -23,7 +23,7 @@ public final class AccessorySetup {
     private static final DeferredRegister<net.neoforged.neoforge.attachment.AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, SkyAbyss.MODID);
 
-    // 枠の中身。死んでも落とさない場面 (keepInventory・岩鯨の背) では copyOnDeath で残る。付けた品はほかのプレイヤーにも見える (体に描く AccessoryWornLayer) ので、
+    // 枠の中身。死んでも落とさず、copyOnDeath で残る。付けた品はほかのプレイヤーにも見える (体に描く AccessoryWornLayer) ので、
     // 持ち主と、その周りで追っているプレイヤーみんなへ同期する (中身は付けている品だけで、隠すものはない)
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<AccessoryData>> DATA = ATTACHMENTS.register("accessories",
             () -> AttachmentType.serializable(AccessoryData::new)

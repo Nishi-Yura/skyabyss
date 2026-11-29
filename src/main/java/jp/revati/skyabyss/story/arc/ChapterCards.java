@@ -25,7 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 //   「出した」の記録は ArcData (人ごと、保存、死んでも引き継ぐ)。再ログイン・死亡・再起動でも二度出ない。
 //   文: 見出し = Chapters.label() 「一章　岩鯨」、副題 = Chapters.titleKey() 「空を泳ぐもの」
 //
-//   次の章の題字は、前の章が「すっかり終わってから」出す: 場面・心臓の報酬の画面・天職の選択が済んで、地上にいて、前の章の余韻の札 (「一章　岩鯨　完」) が
+//   次の章の題字は、前の章が「すっかり終わってから」出す: 場面・心臓の報酬の画面が済んで、地上にいて、前の章の余韻の札 (「一章　岩鯨　完」) が
 //   出てから TITLE_DELAY (5 秒) あと (一章は余韻の語りと欠けた歌が終わってから)。余韻の札が出ないままなら FALLBACK_WAIT (2 分) で出す。画面が開いたままの人も BLOCK_MAX (3 分) で待つのをやめる。
 //
 // ---------------------------------------------------------------- 余韻の札 (章の終わり。各章の担当が呼ぶ)
@@ -38,7 +38,7 @@ public final class ChapterCards {
     public static final long TITLE_DELAY = 100;
     // 前の章の余韻の札が出ないままのとき、題字を出すまで待つ上限
     public static final long FALLBACK_WAIT = 2400;
-    // 心臓の報酬・天職の画面が開いたままのとき、待つ上限
+    // 心臓の報酬の画面が開いたままのとき、待つ上限
     public static final long BLOCK_MAX = 3600;
     public static final String AFTERMATH_HEAD_KEY = "chapter.skyabyss.aftermath.head";
 
@@ -53,7 +53,7 @@ public final class ChapterCards {
     // 余韻の札を出した時刻と、章の終わりの語り・歌が終わる時刻 (どちらも今回のログインの間だけ)
     private static final Map<UUID, Long> CLOSED_AT = new HashMap<>();
     private static final Map<UUID, Long> EPILOGUE_END = new HashMap<>();
-    // 報酬・天職の画面で待たされはじめた時刻
+    // 報酬の画面で待たされはじめた時刻
     private static final Map<UUID, Long> BLOCKED_SINCE = new HashMap<>();
 
     private ChapterCards() {
@@ -144,7 +144,7 @@ public final class ChapterCards {
                 data.markTitle(c);
             }
         }
-        // 章が終わりきるまで (場面・報酬・天職・地上) 数えはじめない。開いたときから数える
+        // 章が終わりきるまで (場面・報酬・地上) 数えはじめない。開いたときから数える
         if (!settled(player)) {
             TITLE_SINCE.remove(id);
             return sent;
@@ -201,7 +201,7 @@ public final class ChapterCards {
         EPILOGUE_END.put(player.getUUID(), player.level().getGameTime() + ticks);
     }
 
-    // 章の終わりを出してよいか: 場面・死亡・観戦がなく、地上にいて、心臓の報酬と天職の選択が済んでいる (待ちすぎたら開く)
+    // 章の終わりを出してよいか: 場面・死亡・観戦がなく、地上にいて、心臓の報酬が済んでいる (待ちすぎたら開く)
     public static boolean settled(ServerPlayer player) {
         if (busyForTest != null) {
             return !busyForTest;

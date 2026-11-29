@@ -52,7 +52,7 @@ public final class TrialCatalog {
         BY_ID.put(def.id(), def);
     }
 
-    // レイドの部屋の定義を足す (RaidRooms.register から。docs/design/32 の 7 章)
+    // レイドの部屋の定義を足す (RaidRooms.register から。docs/design/32 の 9 章)
     public static void addRaid(Def def) {
         List<Def> list = BY_TITAN.computeIfAbsent(def.titan(), k -> new ArrayList<>());
         list.removeIf(d -> d.id().equals(def.id()));
@@ -82,7 +82,7 @@ public final class TrialCatalog {
     // 原型の三つ (初回の周に必ずこれ)。並びは 歩・智・闘 (雷翼は 歩・智・智)
     public static List<Def> originals(String titan) {
         List<Def> out = new ArrayList<>();
-        // レイドの巨神は、決まった三つの部屋が原型 (毎周同じ。docs/design/32 の 7 章)
+        // レイドの巨神は、決まった三つの部屋が原型 (毎周同じ。docs/design/32 の 9 章)
         if (jp.revati.skyabyss.trial.raid.RaidRooms.active(titan)) {
             for (Slot s : Slot.values()) {
                 Def d = get(jp.revati.skyabyss.trial.raid.RaidRooms.idOf(titan, s));

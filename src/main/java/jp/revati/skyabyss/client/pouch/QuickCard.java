@@ -39,7 +39,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
-// 一枚札 (docs/design/22 の 10.5): ホットバーの左 (左手の枠のある側) に、旅袋の短押し (Y) で使う道具を 1 枚だけ出す。
+// 一枚札 (docs/design/22 の 10.1): ホットバーの左 (左手の枠のある側) に、旅袋の短押し (Y) で使う道具を 1 枚だけ出す。
 // 場面に合わせて自動で入れ替わる (QuickPick): 巨神の乗り場・巨神のそば = 呼び笛・呼び貝、海の上 = 潮見の貝、嵐 = 風見鶏、そのほか = 前回の道具。
 // 旅袋の画面で右クリックして置いた道具 (pin) と、輪で選んだ道具は、はずすまで自動より優先する。
 // 場面の最中・画面を開いている間・F1・デバッグ画面では出さない。設定 pouchQuickCard で消せる (消すと短押しは前回の道具)

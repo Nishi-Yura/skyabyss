@@ -15,7 +15,7 @@
 | `gen/ui` | UI・アイコン・スキルの素材 |
 | `gen/world` | 巨神 (背・心臓・ハート)・街・地形・旅の地図の素材 |
 | `gen/shots` | 撮影用の台本 (`tools/shots/*.txt`) を書くスクリプト |
-| `gen/misc` | どこにも入らない生成スクリプト |
+| ほかの `gen/<系統>` | 系統ごとの生成スクリプト (`pixel` は模型の下見と検査、`splat` は点の模型など) |
 | `install/` | 生成物を `src/main/resources` に取り込むスクリプト (`install_*.py`) |
 | `sheets/` | `docs/review` の比べシート・レビューページを作るスクリプト (テンプレート html を含む) |
 | `audit/` | 検査 (`check_*.py`、`mesh_audit.py`、`check_text_fit.py` など) |
@@ -25,9 +25,10 @@
 | `shots/` | 撮影の台本 (`*.txt`) だけ。台本を書くスクリプトは `gen/shots/`、撮った絵を並べる台紙のスクリプトは `sheets/` に置く |
 | `abyss/` `capital/` `rough/` `readme/` `structure/` `ui/` `trial_lang/` `sources/` | 既存の作業フォルダ (ラフ・都・構造の検査・入力の素材など) |
 | `site/` | サイト用 (別作業) |
+| `models/` | 武器・防具の模型の正本と道具 (`models/x32/`) |
 
 フォルダの移動にともなう `sys.path` は、各スクリプトの先頭で他グループを足して解決する。
-採用済みの素材を古い版で上書きしてしまう生成スクリプトは置かない (2026-11-03 に消した。古い見た目・古い版は残さず、履歴は git に任せる)。
+採用済みの素材を古い版で上書きしてしまう生成スクリプトは置かない (古い版は git の履歴に任せる)。
 今の素材の元でも、流すと上書きするものは止めてある (`SKYABYSS_ALLOW_REGEN=1` を付けたときだけ動く。下の「止めてあるもの」)。
 
 ## ゲームを立ち上げる担当の決まり (並列で動かすとき)
@@ -53,30 +54,30 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 
 - **水密性の検査 (`python tools/audit/mesh_audit.py`)**: 低ポリのメッシュ (`assets/skyabyss/lowpoly/**`) を骨ごとに、開いた辺・向きの食い違い・逆法線・つぶれた三角形・裏面透け (外からの光線の最初の当たりが裏面)・親子の付け根 (埋まりが足りない・離れる。アニメの最大回転で曲げて見る) を数え、`docs/review/mesh_audit_report.md` に悪い順で書く。キューブの geo の透けとブロックモデルの欠けた面・宙に浮く部品も見る。**ゲートは `python tools/audit/mesh_audit.py --check`** (数秒。開いた辺・向き違い・逆法線・ブロックの欠けが 1 つでもあれば終了コード 1。`--full` で裏面透け (全体の 0.2% 超で失敗)、`--joints` で付け根も失敗にする)。`--selftest` は検査器自身の自己テストと、入っている全メッシュの `--check`。
 - **関節を沈める (`python -I tools/audit/sink_joints.py [メッシュ名 …] [--dry]`)**: 監査で付け根が離れる・浅い子の骨の、支点側 3 割の頂点を支点の方へ少しずつ動かし、休めの姿勢でもアニメの最大の回転でも親に埋まるまで沈める (部品の長さの 45% まで。玉は足さない)。沈めた骨はメッシュの `skyabyss_sunk` に書く。生成器で作り直したら、もう一度流す。浮いて回る飾り (宙の粒・輪・籠の中の目など) は `mesh_audit.FLOATERS` で付け根を見ない。
-- **水密にする (`python tools/lib/mesh_close.py --all`)**: 生成スクリプトは見える面だけを書くので、書き出したメッシュは縁が開いている。`tools/lib/mesh_close.py` が、開いた縁の輪を蓋で塞ぎ (蓋は内側へ少し引っ込めた扇。貼りつく面と同じ平面で z が競らない)、向きの食い違い・逆法線を直し、子の骨の回転軸 (pivot) に袖 (`collar`: 根元の輪の断面のまま細めた筒を親の中へ延ばす。輪がない閉じた部品は親へ向いた端の面を取り `extrude_root` で押し出す) を足す。`install_lowpoly*.py` ・`tools/install/install_armor_lowpoly.py` ・`tools/install/install_whale_road_assets.py` は書き出すときに自動で通す (書き出し直しても水密のまま)。巨神は蓋の頂点の始まり (`cap_vertex_start`) を JSON に残し、読み込み側 (`LowPolyMesh`) が蓋の面を暗く出す。ブロックモデルの外へ向いた欠け面は `python tools/once/fix_block_faces.py` が足す。
+- **水密にする (`python tools/lib/mesh_close.py --all`)**: 生成スクリプトは見える面だけを書くので、書き出したメッシュは縁が開いている。`tools/lib/mesh_close.py` が、開いた縁の輪を蓋で塞ぎ (蓋は内側へ少し引っ込めた扇。貼りつく面と同じ平面で z が競らない)、向きの食い違い・逆法線を直し、子の骨の回転軸 (pivot) に袖 (`collar`: 根元の輪の断面のまま細めた筒を親の中へ延ばす。輪がない閉じた部品は親へ向いた端の面を取り `extrude_root` で押し出す) を足す。`install_lowpoly*.py` ・`tools/install/install_armor_lowpoly.py` ・`tools/install/install_whale_road_assets.py` は書き出すときに自動で通す (書き出し直しても水密のまま)。巨神は蓋の頂点の始まり (`cap_vertex_start`) を JSON に残し、読み込み側 (`LowPolyMesh`) が蓋の面を暗く出す。
 - 点の模型 (スプラット。`docs/design/15_high_poly.md` の「点の模型」): `python -I tools/gen/splat/lava_wyrm.py` → `assets/skyabyss/splat/lava_wyrm.bin` と下見 `docs/review/splat_pilot/lava_wyrm_preview.png`・`lava_wyrm_head.png`。ゲームの絵は `./gradlew runShots -Pscript=tools/shots/splat_pilot.txt` (低ポリと並べる・姿勢・GPU/CPU の重さ。`SKYABYSS_PROF=1` で `client.splat.flush` の時間が出る) と `tools/shots/splat_fight.txt` (戦闘中・被弾・倒れ)
 - ボスの彫り直し (点の模型): `python -I tools/gen/splat/resculpt.py --bosses --preview` → `assets/skyabyss/splat/<名前>.bin` と `docs/review/splat_bosses/<名前>.png`。ゲームの絵は `./gradlew runShots -Pscript=tools/shots/splat_bosses.txt` (17 体の並び、昼と夜)。ボスのメッシュを作り直したら、その名前で流し直す。巨神は `--titans [名前 ...]` (近・中・遠の 3 段)、大きな下見は `python -I tools/gen/splat/view_bin.py <名前>`
 - 関節の見た目の確認 (休め / 動作の最大付近。モブを目の前の決まった位置に出し、体の高さに合わせて構える): `python -I tools/gen/shots/gen_joints_shots.py` → `./gradlew runShots --no-daemon -Pscript=tools/shots/joints.txt` → `python -I tools/sheets/joints_sheet.py` で `docs/review/previews/joints_sheet.png`。付け根が抜ける・浅い骨は `mesh_close.fix_joints` が付け根の頂点を親の中へ沈めて直す (新しい面は足さない)。
 - 直す前 / 直した後の接写の比べ表: `python tools/sheets/watertight_sheet.py` → `docs/review/previews/watertight_sheet.png` (関節をアニメの最大回転まで曲げ、裏面が見える所を紫で塗る)
-- `python tools/lib/fix_geo_face_sides.py --check` : 全 geo の「透けて中が見える穴」を数える。`--apply --fill` で直す (面の左右の名前を GeckoLib に合わせ、元から抜けた面を塞ぐ。二度は直さない)。経緯は `docs/design/15_high_poly.md` の 5 章。書き出し直したら、そのあとにもう一度流す。見た目の比べは `tools/shots/geo_sides.txt`
+- `python tools/lib/fix_geo_face_sides.py --check` : 全 geo の「透けて中が見える穴」を数える。`--apply --fill` で直す (面の左右の名前を GeckoLib に合わせ、元から抜けた面を塞ぐ。二度は直さない)。くわしくは `docs/design/15_high_poly.md` の 5 章。書き出し直したら、そのあとにもう一度流す。見た目の比べは `tools/shots/geo_sides.txt`
 - `python tools/install/install_heart_cinematics.py` : 四つの心臓の登場 (intro) と倒れる (death) のアニメーションを各 `animation.json` に足す。`install_*_heart.py` で書き出し直したら、そのあとにもう一度流す。長さは `HeartBoss` の `INTRO_TICKS` `DEATH_TICKS` と合わせる
 
 - 木の外の技の仕組み (`docs/design/48` の 8 章。熟練・試着・紋の盤・淵・前世): 自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="skills,tree" ./gradlew runServer`
 - 備えの三灯 (`docs/design/11` の 9 章): `tools/shots/readiness.txt` (控え帳の巨神の頁の「備え」の行、乗り込み口の一言、前室の囁き。`/skyabyss dev readiness prompt|whisper <巨神>` を使う)。絵は `docs/review/previews/readiness_sheet.png`。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY=readiness ./gradlew runServer`
-- 二章の地上の敵 (`docs/design/21` の 4.1 の P12。潮だまり貝・砂潜り・宿借り・潮の番人): ラフ 3 案は `python -I tools/rough/lowpoly/ch2/<id>.py` (`tidepool_clam` `sand_burrower` `drift_hermit` `shore_warden`。共通は `ch2/ck2.py` = 一章の `ch1/ck.py` の出力先と色を替えたもの。番人は珊瑚憑きの `coral_thrall2/opt_a` に部品を足す) → `docs/review/ch2_roughs/<id>/{a,b,c}/` とシート `<id>.png`・`<id>_manifest.json`。選んだ案の取り込みは `python -I tools/gen/ch2/gen_ch2_ground_mobs.py` (案は先頭の `CHOICE`。メッシュ・アトラス・番人の銛 `shore_harpoon`・アニメ・`sounds.json` の末尾の塊 (既存の音の出来事の別名)・文 `assets/skyabyss_ch2mob/lang`・スポーンエッグの絵)。撮影は `./gradlew runShots -Pscript=tools/shots/ch2_mobs.txt` (待機・予告・技の姿と 4 体の並び。選んだ絵は `docs/review/ch2_roughs/ingame/`)。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="ch2 mobs" ./gradlew runServer`
-- 三章の地上の敵 (`docs/design/21` の 5.1 の P16。帯電毛玉・峰の雛・雷拾い・焼けた羽守): ラフ 3 案は `python -I tools/rough/lowpoly/ch3/<id>.py` (`static_puff` `peak_fledgling` `lightning_gleaner` `scorched_warden`。共通は `ch3/ck3.py`。羽守は `feather_warden/opt_a` に色と部品を足す) → `docs/review/ch3_roughs/<id>/{a,b,c}/` とシート `<id>.png`。取り込みは `python -I tools/gen/ch3/gen_ch3_ground_mobs.py` (案は `CHOICE`。メッシュ・アトラス・鉤槍 `scorched_glaive`・アニメ・`sounds.json` の末尾の塊・文 `assets/skyabyss_ch3mob/lang`)。撮影は `./gradlew runShots -Pscript=tools/shots/ch3_extra.txt -PshotsName=ch3_extra` (敵の姿と技・品の額・旅装。絵は `docs/review/ch3_extra/`)。自己テストは `SKYABYSS_SELFTEST_ONLY="ch3 mobs"`
-- 使い心地の磨き (rpg_brushup A4 / A8 / A11): `tools/shots/ux_polish.txt` (仲間の札の記号・自分の墓の標の札と矢印・石の「誰が鳴らしたか」の知らせ・控え帳の試練の石の行。見本は `/skyabyss dev ux stele|grave|party|clear` で出す)。絵は `python tools/sheets/ux_polish_sheet.py` で `docs/review/previews/ux_polish_sheet.png`。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="ux polish" ./gradlew runServer` (背中の復活の守り・誰が鳴らしたか・墓の標のパケット)
+- 二章の地上の敵 (`docs/design/21` の 4.1 の P12。潮だまり貝・砂潜り・宿借り・潮の番人): ラフ 3 案は `python -I tools/rough/lowpoly/ch2/<id>.py` (`tidepool_clam` `sand_burrower` `drift_hermit` `shore_warden`。共通は `ch2/ck2.py` = 一章の `ch1/ck.py` の出力先と色を替えたもの。番人は珊瑚憑きの `coral_thrall2/opt_a` に部品を足す) → `docs/review/ch2_roughs/<id>/{a,b,c}/` とシート `<id>.png`・`<id>_manifest.json`。選んだ案の取り込みは `python -I tools/gen/ch2/gen_ch2_ground_mobs.py` (案は先頭の `CHOICE`。メッシュ・アトラス・番人の銛 `shore_harpoon`・アニメ・`sounds.json` の末尾の塊 (既存の音の出来事の別名)・文 `assets/skyabyss_ch2mob/lang`・スポーンエッグの絵)。撮影は `./gradlew runShots -Pscript=tools/shots/ch2_mobs.txt` (待機・予告・技の姿と 4 体の並び)。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="ch2 mobs" ./gradlew runServer`
+- 三章の地上の敵 (`docs/design/21` の 5.1 の P16。帯電毛玉・峰の雛・雷拾い・焼けた羽守): ラフ 3 案は `python -I tools/rough/lowpoly/ch3/<id>.py` (`static_puff` `peak_fledgling` `lightning_gleaner` `scorched_warden`。共通は `ch3/ck3.py`。羽守は `feather_warden/opt_a` に色と部品を足す) → `docs/review/ch3_roughs/<id>/{a,b,c}/` とシート `<id>.png`。取り込みは `python -I tools/gen/ch3/gen_ch3_ground_mobs.py` (案は `CHOICE`。メッシュ・アトラス・鉤槍 `scorched_glaive`・アニメ・`sounds.json` の末尾の塊・文 `assets/skyabyss_ch3mob/lang`)。撮影は `./gradlew runShots -Pscript=tools/shots/ch3_extra.txt -PshotsName=ch3_extra` (敵の姿と技・品の額・旅装)。自己テストは `SKYABYSS_SELFTEST_ONLY="ch3 mobs"`
+- 使い心地の磨き (rpg_brushup A4 / A8 / A11): `tools/shots/ux_polish.txt` (仲間の札の記号・自分の墓の標の札と矢印・石の「誰が鳴らしたか」の知らせ・控え帳の試練の石の行。見本は `/skyabyss dev ux stele|party|clear` で出す)。絵は `python tools/sheets/ux_polish_sheet.py` で `docs/review/previews/ux_polish_sheet.png`。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="ux polish" ./gradlew runServer` (背中の復活の守り・誰が鳴らしたか・墓の標のパケット)
 - 巨神の眠り (心臓を止めたあと。`docs/design/20_cinematics.md` の 3.4) の絵: `tools/shots/titan_end_whale.txt`・`titan_end_ember.txt`・`titan_end_storm.txt` (平らな世界。巨神を眠らせて場面を流し、見せ場を撮る)、`titan_end_tide.txt` (普通の世界の海。座標は `titan_end_scout.txt` が `locate` で探す)、乗り込み口の光 `titan_end_glow.txt`、到着の台と登りの階段 `titan_end_arrival.txt`。絵は `docs/review/previews/titan_end_*.png`。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="titan end" ./gradlew runServer` (server.properties の `max-tick-time=-1` を付けると、重い読み込みでウォッチドッグに止められない)
-- はじまりの都の施設 (`docs/design/35` の 2.1・6.6): 設計図は `python -I tools/capital/town.py` (施設の建物と中身は `tools/capital/facilities.py`、家具の型と町のクエストの家の住み手・施設の上の階は `interiors.py`、古井戸の下の迷路と酒場の地下の隠し通路は `backalley.py`)、検査は `python -I tools/capital/audit.py` (戸の前と内側・係の人 `npc_*`・宿の寝台・クエストの家・梯子・歩いて届くか・建物どうしの間) と `check_states.py`、見た目の違和感 (浮いた塊・支えのない付き物・外の通りで跳ばないと上がれない段・外の段の行き止まり) は `python -I tools/capital/audit_odd.py [-q]`。絵は `tools/shots/capital_rebuild.txt` (上から・四つの大通り・施設の中と係の人。台本は移るたびに `skyabyss facility place` で係の人を立たせる。設計図を変えたら `run/shots/capital_rebuild/saves` を消す)、選んだ絵は `docs/review/town_roughs/rebuild_a/`。作り込み (宿の廊下・クエストの家 11 の一階と二階・施設の上の階・井戸の下・地下の隠し通路・訓練場の門) は `tools/shots/capital_rebuild2.txt` → `docs/review/town_roughs/rebuild_a2/`。古井戸の下は、検査 (`audit.py`) が井戸の底 `well_down` からも歩く (格子はレバーで開く)
-- 雷翼の背の拡大 (`docs/design/26` の 9 章。版 20): `tools/shots/storm_scale.txt` (到着・羽軸の道・広場・門・広間・肩の階段・風の谷・島・書庫・肘・全景 (室内の場所は消えた: 肋の間・回路・炉・巣・冠の間・眼の間。台本の表から外す)。場所の表は `python tools/gen/shots/gen_storm_scale_shots.py` が台本へ書く) → `python tools/sheets/storm_scale_sheet.py` で `docs/review/previews/storm_scale_sheet.png`。鳥の形は `python tools/gen/items/gen_back_shape.py bird` (既定が版 20 の倍率)。建てた形を絵なしで見るには `SKYABYSS_STORM_SPEC="plan,y,x1,x2,z1,z2;secz,z,x1,x2,y1,y2;secx,x,z1,z2,y1,y2" SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="storm back" ./gradlew runServer` (`run/storm_back_dump/`)。嵐だけの建築の監査は `SKYABYSS_AUDIT_ONLY=storm SKYABYSS_SELFTEST_ONLY="build audit"`。歩く道の灯りは `/skyabyss dev routelight storm` (rcon でよい。`run/route_lamps_storm.json` を `data/skyabyss/storm_back/route_lamps.json` へ写す)
+- はじまりの都の施設 (`docs/design/35` の 2.1・6.6): 設計図は `python -I tools/capital/town.py` (施設の建物と中身は `tools/capital/facilities.py`、家具の型と町のクエストの家の住み手・施設の上の階は `interiors.py`、古井戸の下の迷路と酒場の地下の隠し通路は `backalley.py`)、検査は `python -I tools/capital/audit.py` (戸の前と内側・係の人 `npc_*`・宿の寝台・クエストの家・梯子・歩いて届くか・建物どうしの間) と `check_states.py`、見た目の違和感 (浮いた塊・支えのない付き物・外の通りで跳ばないと上がれない段・外の段の行き止まり) は `python -I tools/capital/audit_odd.py [-q]`。絵は `tools/shots/capital_rebuild.txt` (上から・四つの大通り・施設の中と係の人。台本は移るたびに `skyabyss facility place` で係の人を立たせる。設計図を変えたら `run/shots/capital_rebuild/saves` を消す)。作り込み (宿の廊下・クエストの家 11 の一階と二階・施設の上の階・井戸の下・地下の隠し通路・訓練場の門) は `tools/shots/capital_rebuild2.txt`。古井戸の下は、検査 (`audit.py`) が井戸の底 `well_down` からも歩く (格子はレバーで開く)
+- 雷翼の背の拡大 (`docs/design/26` の 9 章。版 20): `tools/shots/storm_scale.txt` (到着・羽軸の道・広場・門・広間・肩の階段・風の谷・島・書庫・肘・全景。場所の表は `python tools/gen/shots/gen_storm_scale_shots.py` が台本へ書く) → `python tools/sheets/storm_scale_sheet.py` で `docs/review/previews/storm_scale_sheet.png`。鳥の形は `python tools/gen/items/gen_back_shape.py bird` (既定が版 20 の倍率)。建てた形を絵なしで見るには `SKYABYSS_STORM_SPEC="plan,y,x1,x2,z1,z2;secz,z,x1,x2,y1,y2;secx,x,z1,z2,y1,y2" SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="storm back" ./gradlew runServer` (`run/storm_back_dump/`)。嵐だけの建築の監査は `SKYABYSS_AUDIT_ONLY=storm SKYABYSS_SELFTEST_ONLY="build audit"`。歩く道の灯りは `/skyabyss dev routelight storm` (rcon でよい。`run/route_lamps_storm.json` を `data/skyabyss/storm_back/route_lamps.json` へ写す)
 - 雷翼の背の任意の翼 (`docs/design/26` の 9.5。版 21): `python tools/gen/shots/gen_storm_scale2_shots.py` が台本 `tools/shots/storm_scale2.txt` を書く (関所・背の広場・二つの塔・外廊・翼の先・庭・広間の天井と壁。場所の表はそちら) → `./gradlew runShots -Pscript=tools/shots/storm_scale2.txt` → `python tools/sheets/storm_scale2_sheet.py` で `docs/review/previews/storm_scale2_sheet.png`。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="storm back,storm scan,build audit,trial hub,lang" SKYABYSS_AUDIT_ONLY=storm ./gradlew runServer` (`StormBackSelfTest.checkExtra`)
-- 岩鯨の背の作り直し (`docs/design/26` の 8.5。版 18): `tools/shots/whale_fix.txt` (鐘楼・西の三つの谷・鼓動の間・封印の回廊・胸びれの先・書庫。東の翼の広間は消えた) → `python -I tools/sheets/whale_fix_sheet.py` で `docs/review/previews/whale_fix_sheet.png`。建てた形を絵なしで見るには、環境変数 `SKYABYSS_WHALE_DUMP=whale_dump.txt` を付けて `SKYABYSS_SELFTEST_ONLY="titan back (build),whale scale"` を流し、`run/whale_dump.txt.spec` (`plan y x1 x2 z1 z2`・`secz`・`secx`・`light y …`・`widths y`) の図を `run/whale_dump.txt` に書かせる。
-- 潮殻の背の拡大 (`docs/design/26` の 9 章。版 20): `python tools/gen/items/gen_back_shape.py turtle` が体 (`TURTLE_H`・`TURTLE_V` で倍率。既定 1.6・1.3) を作り、`tools/shots/tide_scale.txt` (浜・広間・庭・潮見の間・首の廊下・干潟・ひれの道・息の間・冠の回廊) → `python tools/sheets/tide_scale_sheet.py` で `docs/review/previews/tide_scale_sheet.png`。文は `python tools/once/add_tide_scale_lang.py` が ja・en に足す (碑・宝・ひれ・目的の板)。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="tide back,tide fins,breath,pearl keeper" ./gradlew runServer`。歩く道の灯りの測り直しは、島を建てた専用サーバーへ rcon で `skyabyss dev routelight tide` を流し、サーバーのフォルダの `route_lamps_tide.json` を `data/skyabyss/tide_back/route_lamps.json` へ写す。
+- 岩鯨の背の作り直し (`docs/design/26` の 8.5。版 18): `tools/shots/whale_fix.txt` (鐘楼・西の三つの谷・鼓動の間・封印の回廊・胸びれの先・書庫) → `python -I tools/sheets/whale_fix_sheet.py` で `docs/review/previews/whale_fix_sheet.png`。建てた形を絵なしで見るには、環境変数 `SKYABYSS_WHALE_DUMP=whale_dump.txt` を付けて `SKYABYSS_SELFTEST_ONLY="titan back (build),whale scale"` を流し、`run/whale_dump.txt.spec` (`plan y x1 x2 z1 z2`・`secz`・`secx`・`light y …`・`widths y`) の図を `run/whale_dump.txt` に書かせる。
+- 潮殻の背の拡大 (`docs/design/26` の 9 章。版 20): `python tools/gen/items/gen_back_shape.py turtle` が体 (`TURTLE_H`・`TURTLE_V` で倍率。既定 1.6・1.3) を作り、`tools/shots/tide_scale.txt` (浜・広間・庭・潮見の間・首の廊下・干潟・ひれの道・息の間・冠の回廊) → `python tools/sheets/tide_scale_sheet.py` で `docs/review/previews/tide_scale_sheet.png`。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="tide back,tide fins,breath,pearl keeper" ./gradlew runServer`。歩く道の灯りの測り直しは、島を建てた専用サーバーへ rcon で `skyabyss dev routelight tide` を流し、サーバーのフォルダの `route_lamps_tide.json` を `data/skyabyss/tide_back/route_lamps.json` へ写す。
 - 余燼の背の拡大 (`docs/design/26` の 11 章。版 20): 体は `python tools/gen/items/gen_ember_back_body.py --cache --preview` (環境変数 `WH`・`WV`・`ZSHIFT`・`EMBER_OUT`。既定 x1.6・x1.3)。撮影は `tools/shots/ember_scale.txt` (口・尾根の広間・広間・洞・三つの試練・背へ出る洞。世界は `run/shots/ember_scale/saves` を消すと建て直す) → `python -I tools/sheets/ember_scale_sheet.py` で `docs/review/previews/ember_scale_sheet.png`。建てた形を絵なしで見るには、環境変数 `SKYABYSS_EMBER_DUMP=dump.txt` と `run/dump.txt.spec` (行 `plan y x1 x2 z1 z2`・`secx x y1 y2 z1 z2`・`secz z y1 y2 x1 x2`) を用意して `SKYABYSS_SELFTEST_ONLY="ember back (load)"` を流す。歩く道の灯りは、`route_lamps.json` を `[]` にして建て直し、専用サーバーで `python tools/dev/rcon.py --port <rcon> "skyabyss dev routelight ember"` を流し、サーバーの `route_lamps_ember.json` を `data/skyabyss/ember_back/route_lamps.json` へ写す。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="build audit,ember,ash smith,trial,lang" ./gradlew runServer`
 
-- 章の跡地 (`docs/design/33` の 3 章。W2): 撮影は `tools/shots/chapter_grounds.txt` (四つの跡地を整え、`skyabyss dev grounds shrine <章>` で祠も置き場に建てて、上と地面から撮る。形を撮り直すときは `run/shots/chapter_grounds/saves` を消す)。選んだ絵は `docs/review/world_roughs/grounds_w2/`。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="chapter grounds" ./gradlew runServer`
+- 章の跡地 (`docs/design/33` の 3 章。W2): 撮影は `tools/shots/chapter_grounds.txt` (四つの跡地を整え、`skyabyss dev grounds shrine <章>` で祠も置き場に建てて、上と地面から撮る。形を撮り直すときは `run/shots/chapter_grounds/saves` を消す)。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="chapter grounds" ./gradlew runServer`
 - 心臓の予告（赤だけ）と領域をまとめて撮る: `tools/shots/telegraph_red.txt`（`telegraph_heart`・`telegraph_tide_heart`・`telegraph_storm`・`telegraph_ember_heart`・`heart_domains` をつないだもの。絵の名前の頭に元の台本の名前）
-- 旅の地図 (M。`docs/design/33` の 4 章): `python tools/gen/world/gen_travel_map_assets.py` が印・地・海図の盤 (`textures/gui/map/`) を書く。撮影は `tools/shots/travel_map.txt` (3 案 x 縮尺 2 段と子の海図、最後に本物の M) → 絵を `docs/review/map_roughs/` へ。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="travel map" ./gradlew runServer`
+- 旅の地図 (M。`docs/design/33` の 4 章): `python tools/gen/world/gen_travel_map_assets.py` が印・地・海図の盤 (`textures/gui/map/`) を書く。撮影は `tools/shots/travel_map.txt` (3 案 x 縮尺 2 段と子の海図、最後に本物の M)。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="travel map" ./gradlew runServer`
 
 ## 台本で撮るスクショ (`client/dev/ShotRunner`)
 
@@ -88,6 +89,10 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 - `shots.log` の最後の行が `SHOTS OK <枚数> shots` なら成功、`SHOTS FAILED: <理由>` なら失敗。コマンドの返事もここに出る (チャットには出さない)
 - `runClientTest` などほかの起動でも、環境変数 `SKYABYSS_SHOTS=<台本の絶対パス>` を付ければ動く (出力先は `SKYABYSS_SHOTS_OUT` で変えられる)。開発環境でだけ動く
 - 台本の世界は `world` の名前で作る (無ければ平らな世界をクリエイティブ・コマンド可で作る。昼は進まない)。2 回目からは同じ世界を開く。巨神の背は `cmd skyabyss dev arrive <titan_back|tide_back>` で建って (無ければ) 移れる
+- 防具立てを寄って撮るとき、`camera` の y は足の高さで、目はその +1.62。y -60 の防具立てなら兜 -59.4・胴 -60.5・脚 -61.0・靴 -61.4（距離 2〜2.4）。部位ごとの台本の見本は `tools/shots/armor_{helm,chest,legs,boots,set}_delver.txt`
+- 兜を首の軸で ±50° 回したとき胴・腕に当たる箱: `python -X utf8 -I tools/gen/pixel/armor_turn_check.py <正本.bbmodel>`（0° で重なる箱は除く。首の高さ y47 前後の当たりは承認済みの組にもある）。頭を回して腕と脚を振った姿の撮影の見本は `tools/shots/armor_turn_1129.txt`
+- 防具の部位ごとのアップをマイクラなしで: `python -X utf8 -I tools/gen/pixel/armor_view.py <出力.png> --parts <組.bbmodel>... [--labels A,B]`（1 組 1 行、4 部位 × 前・斜め・後ろ、人形は暗く）
+- 防具の部位ごとのアップ: `python -I tools/shots/gen_armor_parts.py <台本> <組>...` → `runShots` で 4 部位 × 前・斜め・後ろ（防具立ては見える。裸の防具立ての絵 `empty__<部位>__<向き>` と差を取ると防具だけを切り抜ける）
 
 台本の書き方 (1 行 1 手順。`#` で始まる行は注釈):
 
@@ -105,7 +110,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 | `huddemo <all\|opening\|back\|boss\|midboss\|cooldown\|lesson\|off>` | HUD の見本を出す (`client/hud/HudDemo`)。midboss は出ているボスバー (`cmd bossbar add …`) を中ボスの帯で、cooldown は技の枠に待ちの覆い、lesson は技の画面で取れる技を光らせる。見本の技は鍵 (`key key.skyabyss.skill_slot_1`) ではサーバーが撃たないので、待ちは cooldown で出す |
 | `overlap <名前>` | 今の画面の字と部品の重なりを調べて、撮影のフォルダの `overlap.txt` に書く (`client/dev/OverlapAudit`)。名前が `hud` で始まるもの (`overlap hud_demo_g4`) は、画面を開いていなければ HUD の一枚を調べる (あとに `wait 3` を置く。例 `tools/shots/hud_v2.txt`) |
 | `clouds on\|off`、`render <チャンク>`、`fov <度>`、`guiscale <n>` | 描き方の設定 |
-| `open <名前>` | mod の画面を開く: `lore` `quests` `growth` `skills` `party` `inventory` `grave`（語り部の墓の一覧の見本）、`travel_map_demo` / `travel_map_voyage_demo`（旅の地図の見本の印。子の海図を重ねた姿）、または引数なしで作れる画面のクラスの完全な名前 |
+| `open <名前>` | mod の画面を開く: `lore` `quests` `growth` `skills` `inventory` `journey` `hunt` `profile` `soul` `tower_desk` など（全部は `ShotRunner` の open の分かれ）、`travel_map_demo` / `travel_map_voyage_demo`（旅の地図の見本の印。子の海図を重ねた姿）、または引数なしで作れる画面のクラスの完全な名前 |
 | `key <キーの名前>` | そのキーを押したことにする (KeyMapping。OS の入力ではない)。サーバーから中身を受け取る画面に使う。例 `key key.skyabyss_record.open` (控え帳) |
 | `close` | 画面を閉じる |
 | `respawn` | 死んだ画面なら起き上がる (前の回で倒れたまま入った人)。生きていれば何もしない |
@@ -127,6 +132,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 | `waitgame <総 tick>` | 総 tick (`time set` に左右されない通算) がその値になるまで待つ。`cmd tick rate 100` でサーバーを 5 倍にした台本の待ちはこれで書く (`wait` はクライアントの tick) |
 | `waitband <最大 tick> <語>` / `waitnotice <最大 tick> <語>` | 帯の文 / 知らせにその語が出るまで待つ。来なければ `[gap]` を記録して先へ進む (失敗にはしない)。`waitnotice` は `watch on` が要る |
 | `waitscreen <最大 tick> <none\|画面のクラス名>` | その画面が開く / 全部閉じるまで待つ。来なければ `[gap]` |
+| `gearlook weapon\|armor\|skill\|all 0\|a\|b\|c` | 武器・防具・技の描き方を替える (`client/look/GearLook`。既定は武器・防具 `a`、技 `d`。`0` = 前の描き方) |
 | `quit` | ゲームを閉じる (書かなくても、最後まで来たら閉じる) |
 
 例: `tools/shots/example_titan_arrival.txt` (岩鯨の背の到着)、`tools/shots/example_tide_back.txt` (潮殻の背の全景)。
@@ -161,6 +167,8 @@ python tools/sheets/accessory_lp_sheet.py [巨神]                       # docs/
 
 ### 武器の低ポリメッシュ (手・地面・額縁。15 の 4.6.2)
 
+武器・防具は、`lowpoly/look/a/` の模型 (`tools/models/x32/` の正本から look5 で作る) があればそれで描く (`client/look/GearLook`)。この節と装飾品の節は、a の模型が無い品の描き方。
+
 ```
 python tools/install/install_lowpoly_weapons.py        # weapons_final/ のメッシュ・アトラス・光る画像を入れ、models/item/<id>.json の base を builtin/entity にする (何度でも)
 python tools/install/install_lowpoly_abyss_weapons.py  # 深淵の専用伝説 4 点 (docs/review/lowpoly_roughs/abyss_weapons/<id>/<案> から。--option abyss_greatsword=b で案を替える。3 案は rough/lowpoly/weapons/abyss/build_abyss.py)
@@ -169,7 +177,7 @@ python tools/gen/shots/gen_weapon_lp_shots.py [id ...]   # 台本 tools/shots/we
 python tools/sheets/weapon_lp_sheet.py [id ...]       # docs/review/previews/weapon_lp_<id>.png (コンタクトシート) ほか
 ```
 
-台本の手順 `weapontier common|rare|legend|off` (メッシュの階級を固定。開発用。品の階級は一つに決まっているので、その段のメッシュが無い品は品の階級で描く)。元のボクセル版の models/item/*.json は `models/item_voxel/` にある (メッシュの無い品だけの受け皿)。`tools/gen/items/gen_ember_items.py` `tools/install/install_storm_gear.py` `tools/install/install_tide_gear.py` `tools/gen/items/gen_weapon_models_v2.py` は models/item/<id>.json をボクセルで書き直すので、動かしたあとに `tools/install/install_lowpoly_weapons.py` と `tools/lib/weapon_display.py` を流す。
+台本の手順 `weapontier common|rare|legend|off` (メッシュの階級を固定。開発用。品の階級は一つに決まっているので、その段のメッシュが無い品は品の階級で描く)。元のボクセル版の models/item/*.json は `models/item_voxel/` にある (メッシュの無い品だけの受け皿)。`tools/gen/items/gen_ember_items.py` `tools/install/install_storm_gear.py` `tools/install/install_tide_gear.py` `tools/gen/items/gen_weapon_models_v2.py` は models/item/<id>.json をボクセルで書き直すので流さない (下の「止めてあるもの」)。
 
 ### マルチの確かめ (専用サーバー + 二人)
 `run/server.properties` に `online-mode=false`・`server-port=25666`・`enable-rcon=true`・`rcon.port=25766`・`rcon.password=test`・新しい `level-name`・`level-seed=4242`、`run/eula.txt` に `eula=true`。`./gradlew runServer` で起動し、台本の頭の `server localhost:25666` で専用サーバーへ入るクライアントを `./gradlew runShots -Pscript=tools/shots/mp_alice.txt -PshotsUser=Alice`、`mp_bob.txt -PshotsUser=Bob` で動かす (Alice が入ってから Bob を起動)。台本の `waitfile <ファイル>` は外 (`signal` か手) がファイルを置くまで待つ。サーバーへの命令は `python tools/dev/rcon.py "<命令>"` (OP の権限。`skyabyss cinematic play <場面> Bob` など)。
@@ -181,17 +189,17 @@ rm -rf run/shots/first_hour/saves/opening_first_hour      # 毎回、新しい�
 SKYABYSS_LANG=en_us ./gradlew runShots -Pscript=tools/shots/first_hour.txt   # 約 25 分。音は自動で 0。台本の待ち (waitband / waitnotice) は英語の文なので英語で
 ```
 
-新しいプレイヤーが、序章 → 帳面 → 煙 → 語り部 → 最初の影 → 破れた頁 → イサナ → 足音の夜 → 歌の夜 → 岩鯨の初見 → 鎖、を進む間の「帯の文・画面・知らせ」を、ゲーム内の時刻つきで `run/shots/first_hour/shots/first_hour/shots.log` の `[watch]` に残す (開発用。本番の計測ではない)。拍子の強制 (`opening <拍子>`) は使わず、影・足音・歌・岩鯨は本物の判断に任せて総 tick を 60 分ぶん流す (`cmd tick rate 100` でサーバーだけ 5 倍)。歩きは `dev opening view|goto` で運び、会話は `dev talk "<役>"` / `dev talk say <continue|leave|番号>` で本物の会話 (DialogueService) を進める (節と選択肢が `[dialogue]` に出る)。結果の読み方と見つけた穴は `docs/review/first_hour_log.md`。
+新しいプレイヤーが、序章 → 帳面 → 煙 → 語り部 → 最初の影 → 破れた頁 → イサナ → 足音の夜 → 歌の夜 → 岩鯨の初見 → 鎖、を進む間の「帯の文・画面・知らせ」を、ゲーム内の時刻つきで `run/shots/first_hour/shots/first_hour/shots.log` の `[watch]` に残す (開発用。本番の計測ではない)。拍子の強制 (`opening <拍子>`) は使わず、影・足音・歌・岩鯨は本物の判断に任せて総 tick を 60 分ぶん流す (`cmd tick rate 100` でサーバーだけ 5 倍)。歩きは `dev opening view|goto` で運び、会話は `dev talk "<役>"` / `dev talk say <continue|leave|番号>` で本物の会話 (DialogueService) を進める (節と選択肢が `[dialogue]` に出る)。
 
 - 巨神が地形にめり込まない・潮殻の乗り場の輪 (`TitanGround`、08 の 2.2〜2.4): `python tools/gen/shots/gen_titan_ground_shots.py` → `SKYABYSS_SHOTS_SEED=4242 ./gradlew runShots -Pscript=tools/shots/titan_ground.txt` → `python tools/sheets/titan_ground_sheet.py` で `docs/review/previews/titan_ground_sheet.png` (前後。開発コマンド `/skyabyss dev titanground <true|false>`・`place tide <x> <z> <yaw>`・`scout`)。自己テストは `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY="titan ground" ./gradlew runServer` (体積の柱ごとにブロックを数える)。台本の世界の種は環境変数 `SKYABYSS_SHOTS_SEED` で変えられる
 - 施設の浮く名札 (`opening/site/FacilityLabels`、35 の 2.1): `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/facility_labels.txt -PshotsName=facility_labels` (都の 10 枚と鯨見の町・風待の里の市を、係の人から名札の向きの正面と、壁に沿った横から。係の人は観戦の人のそばには立たないので、はじめは創造で待つ)。置き場の検めは自己テスト `facility labels` (設計図だけで 38 枚)。
-- 乗り物の新しい見た目のラフ (00 の 346〜348): `python -I tools/rough/lowpoly/mounts2/roughs.py [abyss|moon|sky]` → `docs/review/roughs_mounts2/<題>.png` と案ごとの `<題>_<a|b|c>.png`。部品は `tools/gen/mobs/mounts_lp/mlp.py`。選んだ案は `mounts_lp/<id>.py` へ移して作り込み、`build_all.py` で入れる。
+- 乗り物の新しい見た目のラフ (38 の 2 章): `python -I tools/rough/lowpoly/mounts2/roughs.py [abyss|moon|sky]` → `docs/review/roughs_mounts2/<題>.png` と案ごとの `<題>_<a|b|c>.png`。部品は `tools/gen/mobs/mounts_lp/mlp.py`。選んだ案は `mounts_lp/<id>.py` へ移して作り込み、`build_all.py` で入れる。
 
 - 1 tick ずつの連続撮影: `shot` は 1 枚に 5 tick ほどかかり、`cmd tick rate` を落としても同じ。世界を `cmd tick freeze` で止め、1 枚ごとに `cmd tick step <n>` → `wait 3` → `shot` で撮り、終わりに `cmd tick unfreeze` (gen_skill_rough_shots.py の assassin())。次の `tick step` は残りの歩みを打ち消すので、n が大きいときは `wait n+3` まで待つ。数 tick で飛び切る矢は、放つ前に freeze する (archer())。
 
 ## 生成スクリプトとコミット済みデータの同期 (`tools/audit/check_generators.py`)
 
-`src/main/resources` の `data/` と `assets/*/lang` はコミット済みのデータが正。手直しと食い違った生成スクリプト (章の地上・会話・クエスト・伝承・深淵の層など 47 本) は 2026-10-27 に消した。その中身はデータを直接直す。残った生成スクリプトのずれは次で確かめる。
+`src/main/resources` の `data/` と `assets/*/lang` はコミット済みのデータが正。章の地上・会話・クエスト・伝承・深淵の層などは生成スクリプトを置かないので、データを直接直す。残った生成スクリプトのずれは次で確かめる。
 
 ```
 PYTHONPATH=tools/lib python tools/audit/check_generators.py                 # 一覧を順に走らせ、最後にコミット済みと違うファイルを出す (一時コピーの中で走る。本物は触らない)
@@ -206,7 +214,6 @@ PYTHONPATH=tools/lib python tools/audit/check_generators.py --list          # �
   - `tools/gen/world/gen_titan_volumes.py` — 巨神の立入禁止の体積をメッシュから焼く。メッシュが変わると結果が変わる (`data/skyabyss/titan_volumes/*`)。メッシュを直したときだけ手で走らせる。
   - `tools/gen/ch4/gen_ch4_gear.py`・`tools/gen/abyss/gen_abyss_mobs_a.py` など `docs/review` のラフを読むもの — ラフが無いと走らない (一時コピーに入れていない)。
   - `*_ground_mobs.py`・`gen_weapon_models_v2.py`・`gen_sky_sounds.py` — 採用済みの素材を上書きするので止めてある (`SKYABYSS_ALLOW_REGEN`)。
-- `sys.path` の足し (`for p in ('../lib')` のように文字列の括弧だけだったもの) は、1 字ずつ分かれて効いていなかった。`('../lib',)` に直した (40 本)。
 
 ## ソースの検査 (ゲームを立てずに)
 
@@ -288,9 +295,11 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ## 採用版の生成元 (実行してよい)
 
+キューブの geo (`geo/entity/<名>.geo.json`・`textures/entity/<名>.png`) を書く生成元は、流したあと `python tools/dev/cube_geo.py out` で `tools/sources/geo_cube/` へ出す (ゲームは低ポリのメッシュから作る点の模型で描く。キューブの geo は骨の位置の元)。武器・防具は `tools/models/x32/` の模型が先 (上の「武器の低ポリメッシュ」)。
+
 | 素材 (`src/main/resources/assets/skyabyss/` 以下) | 生成元 | 備考 |
 |---|---|---|
-| `textures/item/*.png` (32x32)、`textures/block/*.png` | `rough/items_blocks_32.py` | 出力先 (`docs/roughs/`) は片付けた。作り直すときは一時フォルダに書き出し、採用した物だけ src へ手でコピーする |
+| `textures/item/*.png` (32x32)、`textures/block/*.png` | `rough/items_blocks_32.py` | 作り直すときは一時フォルダに書き出し、採用した物だけ src へ手でコピーする |
 | 岩鯨: `geo/entity/stone_whale{,_mid,_far}.geo.json`、`textures/entity/stone_whale{,_glowmask}.png`、`animations/entity/stone_whale.animation.json` | `tools/install/install_stone_whale.py` | 実行しても今の素材と同じ物ができる |
 | 潮殻の巨神: `geo/entity/tide_shell{,_mid,_far}.geo.json`、`textures/entity/tide_shell{,_glowmask}.png`、`animations/entity/tide_shell.animation.json`、`sounds/tide/*.ogg` | `tools/install/install_tide_shell.py` (形の元は `rough/tide_shell_titan.py` の案 B。珊瑚の LOD の塊・塔・段々の庭は install 側で足す)、音は `tools/gen/sound/gen_tide_sounds.py` | 同じ物ができる (ogg はバイト列だけ毎回変わる)。確認用の絵は `docs/review/tide_shell_roughs/install/`。アニメの角度は `tools/install/install_tide_shell.py` の `ANIM` に意図した向きで書く (GeckoLib の符号はスクリプトが直す) |
 | 潮殻の背の島 (低ポリ案 B「段になった珊瑚礁の島」をブロックにした亀、08 の 3.2・3.8節): `data/skyabyss/tide_back/turtle.bin` | `tools/gen/mobs/gen_tide_back_turtle.py` (形は `tools/lib/lowpoly_tide_voxel.py` が案 B の近景メッシュから作る格子。材料はアトラスの色にいちばん近いバニラのブロック。置き方・体の中・腹の板は共通の `tools/gen/items/gen_back_shape.py` の turtle。`--preview` で上・横・正面の色の地図)。構造の書き出しとメッシュの並べ描きは `tools/sheets/tide_back_b_views.py` | 同じ物ができる。変えたら配置の版 (`TideBackLayout.LAYOUT_VERSION`) を上げる |
@@ -303,12 +312,12 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 | 天の鍵 `textures/item/sky_key.png`、場面の音 `assets/skyabyss_story/sounds/*.ogg` と `sounds.json` (14 の 4 章) | `tools/gen/story/gen_story_assets.py` (`--option A\|B\|C`、既定 C。比較は `docs/review/sky_key_roughs/compare.png`) | 同じ物ができる (ogg はバイト列だけ毎回変わる) |
 | 潮殻の背の敵の音 `sounds/tide_mobs/*.ogg`、泡 `textures/entity/bubble_shot.png`、素材の絵 `textures/item/{tide_shell_shard,tide_dried_shell,bubble_sac}.png` (仮) | `tools/gen/mobs/gen_tide_mob_assets.py` | 同じ物ができる (ogg はバイト列だけ毎回変わる) |
 | 心臓: `geo/entity/stone_whale_heart_p1..p3.geo.json`、`textures/entity/stone_whale_heart_p*`、`animations/entity/stone_whale_heart.animation.json` | `tools/install/install_heart_v4.py` (形の元は `tools/sources/heart/`。`rough/boss_v4.py` の A 案) | |
-| 射手: `geo/entity/rib_archer.geo.json`、弓の `geo/gear/rib_archer_bow.geo.json` など | 生成の道具 `rough/rib_archer_v4.py` は消した (依存の `mobs_small_v2` が無く、走らなかった)。今の geo が正本 | 直すときは geo とアトラスを直接編集する (履歴は git に残る) |
-| 番兵長: `geo/entity/whalebone_captain.geo.json` / png / glowmask / animation | 生成の道具 `rough/captain_v4.py` は消した (`captain_v2` が無く、走らなかった)。今の geo が正本 | 直すときは geo とアトラスを直接編集する (履歴は git に残る) |
+| 射手: `geo/entity/rib_archer.geo.json`、弓の `geo/gear/rib_archer_bow.geo.json` など | なし (今の geo が正本) | 直すときは geo とアトラスを直接編集する |
+| 番兵長: `geo/entity/whalebone_captain.geo.json` / png / glowmask / animation | なし (今の geo が正本) | 直すときは geo とアトラスを直接編集する |
 | 苔這い (苔芋虫 B 案): geo / png / glowmask / animation | `tools/install/install_moss_crawler_b.py` (形の元は `rough/smooth_mob2.py` の `opt_b`。ラフの出力 `docs/review/smooth_mob_roughs2/moss_crawler/b/` も更新する) | 同じ物ができる |
 | `textures/gui/sky_vignette.png` | `tools/gen/ui/gen_vignette.py` | 同じ物ができる |
 | 成長: `textures/gui/growth/{status,hud}.png`、`sounds/rpg/level_up.ogg` | `tools/gen/items/gen_growth_assets.py` | 同じ物ができる (ogg はバイト列だけ毎回変わるが、音は同じ)。画面の配置を変えたら `GrowthScreen.java` と値をそろえる |
-| 見る者: `geo/entity/watcher.geo.json`、`textures/entity/watcher{,_glowmask,_glint}.png`、`animations/entity/watcher.animation.json` | 生成の道具 `rough/watcher.py` は消した (`mobs_small_v2` が無く、走らなかった)。今の geo が正本 | 直すときは geo とアトラスを直接編集する |
+| 見る者: `geo/entity/watcher.geo.json`、`textures/entity/watcher{,_glowmask,_glint}.png`、`animations/entity/watcher.animation.json` | なし (今の geo が正本) | 直すときは geo とアトラスを直接編集する |
 | `sounds/prologue/*.ogg` (見る者の音) | `tools/gen/sound/gen_watcher_sounds.py` | 同じ物ができる |
 | 技: `textures/gui/skill/{icons,skills}.png`、`textures/particle/{rune_spark,sky_mote}_*.png`、`particles/*.json`、`sounds/rpg/skill/*.ogg` | `tools/gen/ui/gen_skill_assets.py` | 同じ物ができる (ogg はバイト列だけ毎回変わる)。アイコンのラフ 3 案と比較画像は `docs/review/skill_icons_roughs/`、採用は `ADOPTED`。`--roughs` なら docs にだけ書く。画面の配置を変えたら `SkillScreen.java` と値をそろえる |
 | 共鳴の炉の画面: `textures/gui/forge/forge.png` (左右の板・つまみ・印・候補の札、2 倍密度) | `tools/gen/items/gen_forge_assets.py` | 同じ物ができる。画面の配置を変えたら `ResonanceForgeScreen.java` と値をそろえる |
@@ -318,17 +327,17 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 | 会話の肖像 (NPC v2 の人): `textures/gui/npc/face/<肖像名>_<表情>.png` | `python -I tools/gen/mobs/gen_portraits_v2.py --install <名>` (人のメッシュから描く。背景の色の表 `BG` もここ) | 同じ物ができる。人を足したら必ずこれで描く |
 | 1章の空 雲の目: `textures/environment/sky_eye/{sclera,iris,lid,lid_glow,patch}.png` | `rough/sky_eye.py --install` | ラフ 3 案と夜空の比較は `docs/review/sky_eye_roughs/`、採用は `CHOSEN` (今は b 月蝕の瞳)。`--install` なしなら docs にだけ書く。描画の割合を変えたら `CloudEyeRenderer.java` と値をそろえる |
 | `sounds/sky_ch1/*.ogg` (削られた山頂・雲の目の音) | `tools/gen/sound/gen_chapter_sky_sounds.py` | 同じ物ができる (ogg はバイト列だけ毎回変わる) |
-| 巨神での移動: `textures/item/stone_whale_call.png`、`textures/block/titan_waymark_{front,side,base,cap}.png`、`textures/gui/travel/chart.png`、`sounds/titan/travel/*.ogg` | `tools/gen/world/gen_titan_travel_assets.py` | 同じ物ができる (ogg はバイト列だけ毎回変わる)。ラフ 3 案と比較画像は `docs/review/titan_travel_roughs/`、採用は `ADOPTED_CALL` / `ADOPTED_MARK`。`--roughs` なら docs にだけ書く。画面の配置を変えたら `TravelChartScreen.java` と値をそろえる |
-| 章の導きの仮の絵 (鼓動守): `textures/item/heartbeat_ward.png` (32x32。右上にマゼンタの印がある仮の絵。鼓動守の 4 種は同じ絵)、`models/item/heartbeat_ward_<巨神>.json` | `tools/gen/story/gen_guide_placeholders.py` | ユーザーが 2 案から絵を選んだら、このテクスチャを選んだ絵に置き換える (JSON は変えなくてよい)。この生成は置き換えのあとは流さない |
+| 巨神での移動: `textures/item/stone_whale_call.png`、`textures/block/titan_waymark_{front,side,base,cap}.png`、`textures/gui/travel/chart.png`、`sounds/titan/travel/*.ogg` | `tools/gen/world/gen_titan_travel_assets.py` | 同じ物ができる (ogg はバイト列だけ毎回変わる)。ラフ 3 案と比較画像は `docs/review/titan_travel_roughs/`、採用は `ADOPTED_CALL` / `ADOPTED_MARK`。`--roughs` なら docs にだけ書く。画面の配置を変えたら `TravelMapScreen.java` と値をそろえる |
+| 章の導き (鼓動守): `textures/item/heartbeat_ward.png` (32x32。鼓動守の 4 種は同じ絵)、`models/item/heartbeat_ward_<巨神>.json` | `tools/install/install_whale_road_assets.py` (鼓動守 A。元は `docs/review/ch1_roughs/icons/pulse_ward_a_32.png`) | 同じ物ができる。`tools/gen/story/gen_guide_placeholders.py` は仮の絵で上書きするので流さない (`--force` のときだけ書く) |
 | 言伝ての板: `models/block/message_board.json`、`models/item/message_board.json`、`blockstates/message_board.json`、`textures/block/message_board_*.png` (32x32) | `tools/gen/story/gen_message_board.py` | 採用は既定で A。`--option B` などで別案に差し替えられる。ラフ 3 案と比較画像は `docs/review/board_roughs/`。`--roughs-only` なら docs にだけ書く |
 | 序盤の構造物 (野営地・鐘の宿り・積み石・巨大な足跡・巨神の骨・骨の石板): `data/skyabyss/opening/{camp,shelter,cairn,footprint,ribs,slab}.json` (ブロックの配置・印・地形の整え方。ゲームの `opening/site/Blueprint` が読む) | `rough/opening_sites.py --install` (ラフ 3 案と比較画像は `docs/review/opening_site_roughs/`。採用は 野営地 A・宿り A・足跡 A・骨 B。`--option <場所>=<a\|b\|c>` で差し替え。`--install` なしなら docs にだけ書く) | 同じ物ができる (決定的)。配置の検査は `/skyabyss dev opening dump <種類> <番号>` で書き出して `tools/structure/check.py` |
-| 潮殻の装備 (三叉槍・盾・大鋏・銛): `models/item/{tide_shell_trident,coral_shield,coral_shield_blocking,tidecaller_claw,coral_harpoon}.json`、`textures/item/3d/*.png`、アイコン `textures/item/{tide_shell_trident,coral_shield,tidecaller_claw,coral_harpoon,tide_chime_charm,moontide_pearl,tide_shell_core}.png` と護符・真珠・心核の `models/item/*.json` | `tools/install/install_tide_gear.py` (ラフは `rough/tide_gear.py`、3 案と比較画像は `docs/review/tide_gear_roughs/`。採用は全部 A。`--option <品>=<a\|b\|c>` で差し替え、`--from-sources` で `tools/sources/tide_gear/` から入れ直す) | 同じ物ができる。盾の持ち方 (`SHIELD_DISPLAY`) はバニラの盾の値 (03 の 11.6節) |
-| 余燼の装備 (戦斧・大鎚・火掻き): `models/item/{ember_war_axe,smith_hammer,thrall_poker}.json`、`textures/item/3d/*.png`、アイコン `textures/item/{ember_war_axe,smith_hammer,thrall_poker,ember_mantle,kindling_charm,ember_lantern,ember_horn,ember_core,ember_shard,spark_dust,cinder_husk}.png` と、アイコンだけの品の `models/item/*.json` | `tools/gen/items/gen_ember_items.py` (ラフは `rough/ember_gear.py`、3 案と比較画像は `docs/review/ember_gear_roughs/`。採用は全部 A。`--option <品>=<a\|b\|c>` で差し替え、`--from-sources` で `tools/sources/ember_gear/` から入れ直す) | 同じ物ができる。大鎚の持ち方 (`HAMMER_DISPLAY`) は目分量の最初の値 (実機で確認すること) |
-| 4 巨神の立体防具 (岩鯨の甲殻・潮殻の鎧・雷翼の羽衣・余燼の鎧): `geo/armor/<名前>_armor.geo.json`、`textures/armor/<名前>_armor{,_glowmask}.png`、`textures/item/<名前>_{helmet,chestplate,leggings,boots}.png` (32x32、3D の各部位を描いた絵) | `tools/install/install_armor_v2.py` (設計は 16。部品は `rough/armor_v2_parts.py`、4 体の形・素材・飾りは `rough/armor_v2_sets.py`、道具は `rough/armor_kit.py`、アイコンは `rough/armor_v2_icons.py`。重なり 0・光る画素・面の予算を検査して書く。台本 `shots/armor_v2.txt`) | 同じ物ができる (決定的)。バニラ層 `textures/models/armor/*_layer_{1,2}.png` と `models/item/*.json` は触らない |
-| 雷翼の装備 (弓・爪・鉤槍と、アイコンだけの品 7 つ): `models/item/{thunder_wing_bow,thunder_wing_bow_pulling_{0,1,2},raiju_claw,warden_glaive,storm_charm,storm_anklet,storm_eye_feather,thunder_wing_shard,thunder_wing_core,cloudgap_fruit,moth_dust}.json`、`textures/item/3d/*.png`、`textures/item/*.png`、`textures/mob_effect/static_ward.png` | `tools/install/install_storm_gear.py` (ラフは `rough/storm_items.py`、3 案と比較画像は `docs/review/storm_gear_roughs/`。採用は 03 の 12.4節。`--option <品>=<a\|b\|c>`、`--from-sources` で `tools/sources/storm_gear/` から) | 同じ物ができる。弓の持ち方はバニラの `item/bow.json` の値 |
+| 岩鯨の背の島 (低ポリ案 C をブロックにした鯨、02 の 3.1 章): `data/skyabyss/titan_back/whale.bin` | `tools/gen/items/gen_titan_back_whale.py` (形は `tools/lib/lowpoly_whale_voxel.py` が案 C の近景メッシュから作る。`--fit` で部屋と殻の距離、`--preview` で上と横の色の地図)。構造の書き出しとメッシュの並べ描きは `tools/sheets/whale_back_c_views.py` | 同じ物ができる。変えたら配置の版 (`TitanBackLayout.LAYOUT_VERSION`) を上げる |
+| 余燼の背の体 (低ポリ案 C「皮が岩になる火蜥蜴」をブロックにした火蜥蜴、13 の 3.2 章): `data/skyabyss/ember_back/body.bin` | `tools/gen/items/gen_ember_back_body.py` (形は `tools/lib/lowpoly_ember_voxel.py` が案 C の近景メッシュから作る。`--preview` で上・横・前の色の地図、`--cache` で `rough/_ember_back_body_cache.npz`)。メッシュとの並べ描きは `--cache` のあとで `tools/sheets/ember_back_c_views.py` | 同じ物ができる。変えたら配置の版 (`EmberBackLayout.LAYOUT_VERSION`) を上げる |
+
+雷翼の背の鳥: `data/skyabyss/storm_back/bird.bin` は `python tools/gen/items/gen_back_shape.py bird [--preview]`。形・骨は `install_thunder_wing.build_grid()`、材料は低ポリ案 A の近景メッシュ (`tools/lib/lowpoly_thunder_voxel.py` が体積化。`recolor` で近いセルの材料を写す)。変えたら `StormBackLayout.LAYOUT_VERSION` を上げる。ブロックの鳥と案 A のメッシュの並べ描きは `tools/sheets/storm_back_a_views.py` (`SKYABYSS_DUMP=storm_back ./gradlew runServer` で書き出した `.sbd` を渡す)。
 
 `rough/boss_v4.py`、`rough/sentinel_v4.py`、`rough/voxel.py`、`rough/build_gallery.py` は `src/` を読むだけで書かない。
-`rough/` の `boss.py`、`stone_whale*.py`、`weapons.py`、`items_blocks*.py` は、今の入れる道具が部品として読む (自分の出力先の `docs/roughs/` は片付けてある)。
+`rough/` の `boss.py`、`stone_whale*.py`、`weapons.py`、`items_blocks*.py` は、今の入れる道具が部品として読む。
 
 ## 作り直しの元データ (`tools/sources/`)
 
@@ -348,7 +357,7 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 - 生成スクリプトが入力に使う物 (`tools/sources/` へ移す)
 - ユーザーがまだ選んでいない案 (`docs/review/*_roughs/`)。選ばれたら、比較画像 1 枚と選定理由 (書類) だけ残し、ほかは消す
-- 取り込みの道具 (`tools/install`・`tools/gen`) が今読む物 (選んだ案の出力)。見比べの絵・撮影の絵 (`sheet`・`preview`・`ingame`・`before`/`after` など) と、どの道具も読まない場所は消してよい (2026-11-05 に約 100 MB を消した)
+- 取り込みの道具 (`tools/install`・`tools/gen`) が今読む物 (選んだ案の出力)。見比べの絵・撮影の絵 (`sheet`・`preview`・`ingame`・`before`/`after` など) と、どの道具も読まない場所は消してよい
 
 下の `_roughs/` を書くスクリプトは、どれも `docs/review` のラフを入力に読まない (`--install` も、その場で作った案を書き出す)。消したラフはスクリプトを動かせば作り直せるので、`tools/sources/` へ移した物はない。
 
@@ -367,6 +376,10 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 |---|---|---|
 | `tools/gen/sound/gen_sky_sounds.py` (音の部品として多くの生成が読む。単体で流すと) | `sounds/sky/*.ogg` | なし (今の src が正本) |
 | `tools/gen/items/gen_gear_freedom_assets.py` の芯とルーンの絵 (欠片の絵はいつも書く) | あとで描き直して採用した芯・ルーンの絵 | なし (今の src が正本) |
+| `tools/install/install_tide_gear.py`・`tools/install/install_storm_gear.py`・`tools/gen/items/gen_ember_items.py` (潮殻・雷翼・余燼の装備) | `models/item/<品>.json` と `textures/item/<品>.png` | 武器の模型は `tools/models/x32/` (look5)、持ち方は `tools/lib/weapon_display.py`。今のアイコンは後の取り込みで描き直した物 |
+| `tools/install/install_armor_v2.py` (4 巨神の立体防具) | `geo/armor/<名前>_armor.geo.json` と、3D から描き直した防具のアイコン | 防具の模型は `tools/models/x32/` (look5 の `armor_pass.py`) |
+
+装備と立体防具の 2 行 (4 本) には止めの仕掛けが無いので、流さない。
 
 `tools/gen/items/gen_weapon_models_v2.py` も止めてある。武器 3 本の `models/item/{whalebone_greatsword,captain_pike,waterway_fang}.json` と
 パレット `textures/item/3d/*.png` (16x16) の生成元で、`SKYABYSS_ALLOW_REGEN=1` を付ければ今と同じ物ができる。
@@ -374,15 +387,8 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ## 自己テスト
 
-`SKYABYSS_SELFTEST=1 ./gradlew runServer` (入口は `src/main/java/jp/revati/skyabyss/SelfTestRunner.java`。18 系統を 1 tick に 1 段ずつ流し、重い段のあとはサーバーが追いつくのを待つので、`max-tick-time` は既定の 60000 のままでよい。ログの `SELFTEST <名前> PASSED / FAILED` と最後の `SELFTEST PASSED / FAILED` を見る。`SELFTEST runner:` の行に段ごとの時間)。所要時間 (目安): 空の run/ で 146〜169 秒 (うちテスト 120〜143 秒、いちばん重い tick は 1章の空の峰で約 20 秒)、既存のワールド (本体の run/) で 76〜98 秒。
-
-## 進捗と碑の生成
-
-
-| 岩鯨の背の島 (低ポリ案 C をブロックにした鯨、02 の 3.1 章): `data/skyabyss/titan_back/whale.bin` | `tools/gen/items/gen_titan_back_whale.py` (形は `tools/lib/lowpoly_whale_voxel.py` が案 C の近景メッシュから作る。`--fit` で部屋と殻の距離、`--preview` で上と横の色の地図)。構造の書き出しとメッシュの並べ描きは `tools/sheets/whale_back_c_views.py` | 同じ物ができる。変えたら配置の版 (`TitanBackLayout.LAYOUT_VERSION`) を上げる |
-| 余燼の背の体 (低ポリ案 C「皮が岩になる火蜥蜴」をブロックにした火蜥蜴、13 の 3.2 章): `data/skyabyss/ember_back/body.bin` | `tools/gen/items/gen_ember_back_body.py` (形は `tools/lib/lowpoly_ember_voxel.py` が案 C の近景メッシュから作る。`--preview` で上・横・前の色の地図、`--cache` で `rough/_ember_back_body_cache.npz`)。メッシュとの並べ描きは `--cache` のあとで `tools/sheets/ember_back_c_views.py` | 同じ物ができる。変えたら配置の版 (`EmberBackLayout.LAYOUT_VERSION`) を上げる |
-
-雷翼の背の鳥: `data/skyabyss/storm_back/bird.bin` は `python tools/gen/items/gen_back_shape.py bird [--preview]`。形・骨は `install_thunder_wing.build_grid()`、材料は低ポリ案 A の近景メッシュ (`tools/lib/lowpoly_thunder_voxel.py` が体積化。`recolor` で近いセルの材料を写す)。変えたら `StormBackLayout.LAYOUT_VERSION` を上げる。ブロックの鳥と案 A のメッシュの並べ描きは `tools/sheets/storm_back_a_views.py` (`SKYABYSS_DUMP=storm_back ./gradlew runServer` で書き出した `.sbd` を渡す)。
+`bash tools/dev/selftest_fresh.sh ["<段>"]` で新しい大陸のワールドに流す (全段で 1〜2 時間。段の絞り方は下の「開発の速い回し方」)。この書類の `SKYABYSS_SELFTEST=1 … ./gradlew runServer` も、`bash tools/dev/mc_run.sh runServer` (枠を通す) で流す。
+入口は `src/main/java/jp/revati/skyabyss/SelfTestRunner.java`。段を 1 tick に 1 つずつ流し、重い段のあとはサーバーが追いつくのを待つので、`max-tick-time` は既定の 60000 のままでよい。ログの `SELFTEST <名前> PASSED / FAILED` と最後の `SELFTEST PASSED / FAILED` (全部済むと `all steps done`) を見る。`SELFTEST runner:` の行に段ごとの時間。
 
 ## 装備まわりの文と絵
 
@@ -404,7 +410,7 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ## 公式サイト (`site/`)
 
-日本語だけの静的なサイト。見た目は「夜の空」（紺と金。2026-11-03 にユーザーが選んだ）。トップと 7 頁（世界と物語・戦いと職・冒険の場所・装備と成長・仲間と暮らし・はじめる・更新履歴）と wiki。前の版の頁の名前（play・titans・skills など）は、今の頁へ移す小さな頁にしてある。`site/` はそのまま GitHub Pages に載る（`.github/workflows/pages.yml`。main へ入ったときだけ。動かなければ `gh workflow run pages.yml --ref main`）。
+日本語だけの静的なサイト。見た目は「夜の空」（紺と金）。トップと 7 頁（世界と物語・戦いと職・冒険の場所・装備と成長・仲間と暮らし・はじめる・更新履歴）と wiki。前の版の頁の名前（play・titans・skills など）は、今の頁へ移す小さな頁にしてある。`site/` はそのまま GitHub Pages に載る（`.github/workflows/pages.yml`。main へ入ったときだけ。動かなければ `gh workflow run pages.yml --ref main`）。
 
 - 頁を書き出す: `python -I tools/site/build.py`（`pages.py` がトップと 6 頁、`jobs.py` が職の切り替え、`changelog.py` が更新履歴、部品は `sitelib.py`）。新しい版を出したら `changelog.py` の `ver` の頭に足す。
 - ゲームの中の絵: 元は `tools/sources/site/shots/<名>.webp`（幅 1600）→ `python -I tools/site/gen_site_shots.py` が `site/img/shot/<名>.webp`（1600 と 640 の `_s`）と共有用の `site/img/og.jpg`（`hero` から）を作る。撮り方は `tools/shots/site_showcase.txt`（都・大陸・月・雲海・塔）・`site_titans.txt`（四体の巨神をそれぞれの居場所 `data/skyabyss/continent/lairs.json` で）・`site_extra.txt`（土地の町・都の三人称・順路の部屋・深淵）。ほかの絵は各機能の確かめの撮影から選んだ。
@@ -419,7 +425,7 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
   - 探す箱の読み（ひらがな）は、`pykakasi` が入っていれば build のときに付く（無ければ名前だけで探す）。
 - 品の説明の行: lang に `<品の鍵>.desc`（灰色）・`.lore`（斜体）があれば、品のクラスが出していなくても名前の下に出る（`client/ItemDescTooltip`）。ただの Item で登録した素材や食べ物も、lang に書けば説明が出る。
 - 技の動く絵: `site/img/skill_fx/<技>.webp`（職の欄に各職一本）。
-- 頁の印 `site/img/favicon.png` は天の鍵の絵（`textures/item/sky_key.png`）の写し。前のサイトの手描きの帯・場面・板の絵と、それを作る `gen_art.py` は 2026-11-03 に外した（git の履歴にある）。
+- 頁の印 `site/img/favicon.png` は天の鍵の絵（`textures/item/sky_key.png`）の写し。
 - 見る: `.claude/launch.json` の `site`（`python -m http.server 8765 --directory site`）。
 
 ### 技の見た目（動く絵）

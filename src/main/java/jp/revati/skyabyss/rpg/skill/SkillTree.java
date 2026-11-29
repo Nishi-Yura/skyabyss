@@ -41,7 +41,7 @@ public enum SkillTree {
     }
 
 
-    // 天職にできる木 (5 つの系統)
+    // 5 つの系統の木 (印の型を持つ)
     public boolean callable() {
         return this == ROCK || this == WIND || this == TIDE || this == ASH || this == BONE;
     }

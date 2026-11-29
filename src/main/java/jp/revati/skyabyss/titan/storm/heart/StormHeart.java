@@ -1823,7 +1823,7 @@ public class StormHeart extends HeartBoss {
     // 倒れるときの声 (tools/gen/sound/gen_mob_voices.py)。die() が鳴らす死の音とは別に重なる
     @Override
     protected SoundEvent getDeathSound() {
-        return MobSounds.STORM_HEART_VOICE_DEATH.get();
+        return MobSounds.STORM_HEART_HURT.get();
     }
 
     @Override

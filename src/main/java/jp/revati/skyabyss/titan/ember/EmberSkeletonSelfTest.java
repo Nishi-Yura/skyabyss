@@ -145,6 +145,18 @@ public final class EmberSkeletonSelfTest {
         EmberHeat.set(p, 40);
         EmberHeat.reset(p);
         expect(EmberHeat.get(p) == 0f, "reset does not give 0", f);
+        // 心臓の残り火の温もり (EMBERS) は倍率をかけない。火炎耐性 0.5 でも心臓の技 (HEART) だけが半分になる
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 200));
+        expect(EmberHeat.add(p, 10, EmberHeat.Reason.EMBERS) == 10f, "embers warmth is scaled by the gain multiplier", f);
+        expect(EmberHeat.add(p, 10, EmberHeat.Reason.HEART) == 15f, "fire resistance does not halve heart heat", f);
+        p.removeEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE);
+        EmberHeat.reset(p);
+        // 段階 3 の心臓の間: ふだんの冷えを止めたあいだだけ止まる
+        expect(!EmberHeat.passiveCoolHeld(p), "passive cool is held before any hold", f);
+        EmberHeat.holdPassiveCool(p, 30);
+        expect(EmberHeat.passiveCoolHeld(p), "passive cool is not held right after holdPassiveCool", f);
+        EmberHeat.holdPassiveCool(p, 0);
+        expect(!EmberHeat.passiveCoolHeld(p), "passive cool stays held after the hold ended", f);
         FakePlayer ground = new FakePlayer(server.overworld(), new GameProfile(UUID.randomUUID(), "ember_test_ground"));
         expect(!EmberHeat.affects(ground) && EmberHeat.add(ground, 50, EmberHeat.Reason.VENT) == 0f, "heat builds outside the ember back", f);
 

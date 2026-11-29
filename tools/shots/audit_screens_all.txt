@@ -48,10 +48,6 @@ wait 25
 shot ui_skills
 close
 wait 5
-open calling
-wait 25
-shot ui_calling
-close
 wait 5
 open job_choice
 wait 25
@@ -73,10 +69,6 @@ wait 25
 shot ui_notices
 close
 wait 5
-open grave
-wait 25
-shot ui_grave
-close
 wait 5
 open pouchwheel_9
 wait 25

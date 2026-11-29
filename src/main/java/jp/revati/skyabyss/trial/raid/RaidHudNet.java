@@ -12,7 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-// レイドの部屋の目的の帯の中身 (docs/design/32 の 7 章)。サーバー → 部屋にいる人。cellId が空なら帯から消す。
+// レイドの部屋の目的の帯の中身 (docs/design/32 の 9 章)。サーバー → 部屋にいる人。cellId が空なら帯から消す。
 // 部屋の名前 (trial.skyabyss.cell.<cellId>)・目的の文 (objKey + args)・数 cur/max・二つ目の数 (secKey sec/secMax)・残り tick (timer。負なら出さない)・越えた (done)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class RaidHudNet {

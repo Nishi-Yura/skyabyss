@@ -1241,10 +1241,10 @@ public class StoneWhaleHeart extends HeartBoss {
         return MobSounds.STONE_WHALE_HEART_HURT.get();
     }
 
-    // 倒れるときの音 (tools/gen/sound/gen_mob_sounds.py の死の音)
+    // 倒した一撃では被弾の音だけ (倒れる演出の音は deathEffects が流す。stone_whale_heart_death は登録だけで使わない。docs/design/02)
     @Override
     protected SoundEvent getDeathSound() {
-        return MobSounds.STONE_WHALE_HEART_DEATH.get();
+        return MobSounds.STONE_WHALE_HEART_HURT.get();
     }
 
     @Override

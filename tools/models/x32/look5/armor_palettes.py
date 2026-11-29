@@ -51,7 +51,7 @@ PAL = {
     'thunder_wing': dict(sea=('#080c20', '#26386e', '#94aae8'), bone=('#30343e', '#a0a8b8', '#ffffff'),
                          cloth=('#2e3036', '#a8acb6', '#ffffff'), cloth2=('#0e1630', '#3a5aa8', '#a8c4ff'),
                          dark=('#02030a', '#0a0e22', '#1e2846'), glow=('#5a9aff', '#bcdcff', '#ffffff')),
-    'ember': dict(sea=('#0e0a0a', '#3a3230', '#a29490'), bone=('#120e0c', '#4a3e38', '#a08a7e'),
+    'ember': dict(sea=('#16100e', '#4c423e', '#b4a6a0'), bone=('#241c18', '#726259', '#d2c0b4'),
                   cloth=('#1c140e', '#5a4632', '#a89070'), cloth2=('#2a0a06', '#7a2414', '#d06a40'),
                   dark=('#030202', '#0e0a08', '#241a16'), glow=GLOW_EMBER),
     'abyss_diver': dict(sea=('#061212', '#1e3e3e', '#74a8a0'), bone=('#3e260a', '#b8862e', '#fdeaa8'),

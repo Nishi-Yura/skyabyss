@@ -29,14 +29,14 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
 import jp.revati.skyabyss.Config;
 import jp.revati.skyabyss.SkyAbyss;
 
-// バニラの画面の絵柄 (mod に同梱のリソースパック skyabyss_ui_a/b/c。tools/ui/gen_vanilla_skin.py が作る)。
+// バニラの画面の絵柄 (mod に同梱のリソースパック skyabyss_ui_a。tools/ui/gen_vanilla_skin.py が作る。UI は銅の板だけ)。
 // 絵柄のパックが入っていれば assets/skyabyss/ui/skin.json の色で、箱の画面の見出しの文字 (バニラの 0x404040) とツールチップを描く。
-// はじめて起動したときに A (暗い板) を選んだ状態にする (設定 uiSkinInstalled。リソースパックの画面で外せる・B と C に替えられる)
+// はじめて起動したときに A (鐘の銅) を選んだ状態にする (設定 uiSkinInstalled。リソースパックの画面で外せる)
 public final class UiSkin {
     private UiSkin() {
     }
 
-    public static final String[] PACKS = {"skyabyss_ui_a", "skyabyss_ui_b", "skyabyss_ui_c"};
+    public static final String[] PACKS = {"skyabyss_ui_a"};
     private static final ResourceLocation SKIN = ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "ui/skin.json");
 
     private static volatile boolean active;
@@ -94,7 +94,7 @@ public final class UiSkin {
             if (event.getPackType() != PackType.CLIENT_RESOURCES) {
                 return;
             }
-            String[] names = {"天と淵: 画面の絵柄 A 切り絵", "天と淵: 画面の絵柄 B 帳面", "天と淵: 画面の絵柄 C 黒い石と金"};
+            String[] names = {"天と淵: 画面の絵柄 鐘の銅"};
             for (int i = 0; i < PACKS.length; i++) {
                 event.addPackFinders(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "resourcepacks/" + PACKS[i]), PackType.CLIENT_RESOURCES,
                         Component.literal(names[i]), PackSource.BUILT_IN, false, Pack.Position.TOP);
@@ -125,7 +125,7 @@ public final class UiSkin {
 
         private static boolean envDone;
 
-        // 撮影・確かめ用: 環境変数 SKYABYSS_UI_SKIN=a|b|c|none で絵柄を選ぶ (最初の tick で一度)
+        // 撮影・確かめ用: 環境変数 SKYABYSS_UI_SKIN=a|none で絵柄を選ぶ (最初の tick で一度)
         @SubscribeEvent
         static void onTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
             if (envDone) {

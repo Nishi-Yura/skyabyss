@@ -44,7 +44,7 @@ import jp.revati.skyabyss.client.ui.Golden;
 
 // 技の画面 (K キー)。左に木のつまみ (岩守り・風読み・潮歌い・灰の鍛え人・骨の射手・旅人)、真ん中に木 (4 行。線は前提)、
 // 右に選んだ技の説明と「習得」・刻印の選び、下に技の点・マナ・技の枠 (4〜5)・型の保存 (2)・振り直し。
-// 技を選んでから枠を押すと置ける (右クリックで空ける)。天職を選ぶまでは、木の 1 行目だけが開いている (SkillRules.CALLINGS)。
+// 技を選んでから枠を押すと置ける (右クリックで空ける)。
 // 板は黄金比の大きい板 (client/ui/Golden。docs/design/56): 見出しの帯に記録・技・旅のつまみと木のつまみと頁のつまみ、
 // 中身は主の列 (0.618) に木の盤、脇の列 (0.382) に説明、下の段は左に SP・マナ・技の枠・秘伝、右に型の保存・振り直し・試着
 public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
@@ -753,10 +753,6 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 notice(Component.translatable("gui.skyabyss.skill.tryon_locked"));
                 return true;
             }
-            if (slot >= d.slotCount()) {
-                notice(Component.translatable("gui.skyabyss.skill.slot_locked"));
-                return true;
-            }
             if (button == 1) {
                 // 右クリックで空ける
                 if (d.slot(slot) != null) {
@@ -850,10 +846,6 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         if (tryon == null && page == 0 && selected != null && selected.active && data().knows(selected)) {
             for (int i = 0; i < SkillClientSetup.SLOT_KEYS.length; i++) {
                 if (SkillClientSetup.SLOT_KEYS[i].matches(keyCode, scanCode)) {
-                    if (i >= data().slotCount()) {
-                        notice(Component.translatable("gui.skyabyss.skill.slot_locked"));
-                        return true;
-                    }
                     PacketDistributor.sendToServer(new SkillSlotPayload(i, selected.id));
                     minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Skills.SOUND_LEARN.get(), 1.6f, 0.35f));
                     return true;
@@ -1530,8 +1522,6 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                     && s.rebirthAt() <= d.rebirth) {
                 body.addAll(TextWrap.split(font, Component.translatable("gui.skyabyss.skill.need_points").withColor(DENY), w));
             }
-        } else if (limit < s.maxRank) {
-            body.addAll(TextWrap.split(font, Component.translatable("gui.skyabyss.skill.rank_capped", limit).withColor(SOFT), w));
         }
         // 木 v2: この節の点・前提・型の点・いま取れるか
         if (v2() != null && selectedNode != null && selectedNode.skill == s) {

@@ -7,7 +7,7 @@ import jp.revati.skyabyss.titan.group.BackGroupData;
 import jp.revati.skyabyss.trial.Trial.Mods;
 import net.minecraft.world.entity.player.Player;
 
-// 深淵 (docs/design/31 の B04・29 の 2.5・各心臓の設計書の「深淵」の節)。極の上の修飾の段と、深淵の心臓。
+// 深淵 (docs/design/31 の B04・29 の 4 章・各心臓の設計書の「深淵」の節)。極の上の修飾の段と、深淵の心臓。
 // 守ること: 数字の標準だけを上げる / 一人で解ける / 時間や状態で閉じない / 全部予告 (Telegraph) が見える。
 // 選ぶのはグループごと (試練の板のつまみ)。選べるのは物語を最後まで終えた人 (終章の結末を一つ見た人) だけだが、
 // 入ったあとは誰が遊んでもよい (未転生の仲間も一緒に遊べる。報酬は全員に入る)。

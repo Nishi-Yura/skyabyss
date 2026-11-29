@@ -229,7 +229,7 @@ public final class ArcSelfTest {
         check(f, !ChapterCards.tick(p, Chapters.TIDE, false, 20001) && !ChapterCards.tick(p, Chapters.TIDE, false, 20001 + ChapterCards.TITLE_DELAY + 5),
                 "the next chapter's title must wait for the previous chapter's closing card");
         check(f, !d.titleShown(Chapters.TIDE), "...and is not used up while waiting");
-        // 余韻 (完の札) が出たあと TITLE_DELAY 空けて題字が出る。画面 (報酬・天職) が開いている間は数えはじめない
+        // 余韻 (完の札) が出たあと TITLE_DELAY 空けて題字が出る。画面 (報酬) が開いている間は数えはじめない
         d.markAftermath(Chapters.WHALE);
         ChapterCards.setBusyForTest(Boolean.TRUE);
         try {

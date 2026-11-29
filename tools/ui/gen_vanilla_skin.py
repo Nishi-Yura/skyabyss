@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 """バニラの画面 (箱の画面・ボタン・ホットバー・ツールチップ・メニューの背景) を mod の絵柄で描き直したリソースパックを作る。
 
-python -I tools/ui/gen_vanilla_skin.py      → src/main/resources/resourcepacks/skyabyss_ui_<a|b|c>/
-  a = 鐘の銅 (mod の画面と同じ: 深い石の板・銅の縁・暗い升。docs/design/56 の 2.1)  … 既定
-  b = 帳面 (羊皮紙の板、焦げ茶の縁、金の隅。伝承の書と同じ)
-  c = 黒い石と金 (炭の石の板、金の縁、琥珀の隅。炉の画面と同じ)
+python -I tools/ui/gen_vanilla_skin.py      → src/main/resources/resourcepacks/skyabyss_ui_a/
+  a = 鐘の銅 (mod の画面と同じ: 深い石の板・銅の縁・暗い升。docs/design/56 の 2.1)
 バニラの絵はマス目と窓の位置を読むためだけに使う。板・縁・マス目・窓は一から描き、矢印や炎の枠のような小さな印だけ形を mod の色で塗り直す。
 テクスチャは 2 倍の細かさ (256 → 512)。見出しの文字の色は assets/skyabyss/ui/skin.json (client/ui/UiSkin が読む)。
 """
@@ -32,14 +30,6 @@ SKINS = {
               ink=(236, 230, 214), ramp=[(15, 18, 26), (76, 82, 100), (169, 171, 184), (236, 230, 214)], label=0xECE6D6, label_dim=0xA9ABB8,
               button=(42, 48, 68), button_hi=(52, 60, 86), button_edge=(7, 8, 12), button_edge_hi=(242, 196, 124),
               cream=(42, 48, 68), cream_lo=(32, 37, 52), pink=(196, 138, 68), pink_lo=(131, 80, 42), grey_lo=(76, 82, 100), black=(24, 28, 40), black_lo=(15, 18, 26)),
-    'b': dict(name='帳面 (羊皮紙)', panel=(222, 207, 170), panel2=(210, 193, 152), edge=(92, 62, 38), edge2=(64, 42, 26),
-              corner=(196, 152, 64), slot=(186, 168, 128), slot_lo=(150, 130, 94), slot_hi=(236, 224, 196), window=(58, 44, 32), window2=(96, 76, 52),
-              ink=(52, 38, 26), ramp=[(52, 38, 26), (120, 96, 64), (180, 160, 120), (240, 230, 206)], label=0x3A2A1C, label_dim=0x6E5A44,
-              button=(200, 182, 140), button_hi=(226, 206, 156), button_edge=(92, 62, 38), button_edge_hi=(196, 152, 64)),
-    'c': dict(name='黒い石と金', panel=(36, 34, 31), panel2=(30, 28, 26), edge=(184, 146, 58), edge2=(120, 92, 36),
-              corner=(232, 170, 72), slot=(18, 16, 14), slot_lo=(10, 9, 8), slot_hi=(58, 52, 44), window=(12, 11, 10), window2=(70, 46, 20),
-              ink=(236, 222, 190), ramp=[(12, 11, 10), (58, 52, 44), (130, 112, 80), (214, 178, 96)], label=0xECDCB8, label_dim=0xB8A27A,
-              button=(44, 40, 36), button_hi=(70, 56, 34), button_edge=(120, 92, 36), button_edge_hi=(232, 170, 72)),
 }
 
 V_PANEL = (198, 198, 198)

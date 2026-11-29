@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 // 巨神の背の中 (ブロックを置けない所) では、道具・武器・防具の耐久が減らない (2026-10-22 の二人の試遊。docs/design/32 の 2.4)。
 // 減らす呼び出し (ItemStack.hurtAndBreak) の頭で、背の次元なら何もしない。直す (負の値) のはそのまま。
-// 完全な RPG の決まり skyabyssNoWear (rpg/rules/RpgRules) が入っていれば、どこでも人の持ち物は減らない
+// 人の持ち物は、どこでもいつも減らない (rpg/rules/RpgRules.noWear。決まり「耐久値を減らす必要もない」)。減らないので耐久の棒も出ない
 @Mixin(ItemStack.class)
 public abstract class ItemStackDurabilityMixin {
     @Inject(method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V",
