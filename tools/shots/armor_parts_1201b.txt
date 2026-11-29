@@ -1,0 +1,45 @@
+world shots flat
+size 960 720
+timeout 4000
+render 8
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamemode spectator
+cmd fill -20 -61 -20 20 -61 20 minecraft:smooth_basalt destroy
+cmd kill @e[type=!minecraft:player,distance=..64]
+hud off
+armortier auto
+armorlevel 0
+
+camera minecraft:overworld 0 -61.4 1.9 180 6
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],ArmorItems:[{},{},{},{}]}
+waitchunks
+wait 20
+shot empty__boots__front
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[35f,0f],ArmorItems:[{},{},{},{}]}
+wait 20
+shot empty__boots__q34
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[165f,0f],ArmorItems:[{},{},{},{}]}
+wait 20
+shot empty__boots__back
+camera minecraft:overworld 0 -61.4 1.9 180 6
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],ArmorItems:[{id:"skyabyss:wild_ashleather_boots",count:1},{},{},{}]}
+wait 20
+shot wild_ashleather__boots__front
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[35f,0f],ArmorItems:[{id:"skyabyss:wild_ashleather_boots",count:1},{},{},{}]}
+wait 20
+shot wild_ashleather__boots__q34
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[165f,0f],ArmorItems:[{id:"skyabyss:wild_ashleather_boots",count:1},{},{},{}]}
+wait 20
+shot wild_ashleather__boots__back

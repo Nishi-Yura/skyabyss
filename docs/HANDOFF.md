@@ -14,6 +14,7 @@
 - 武器: 台帳の craft を実物に合わせた（look5 218・polished 7）。ヒロイックの 2 品に飾りを足した（三日月の短剣・火消しの短剣、`bbpass.py done --edited`）。手入れ済みの案を作り直すと消えるので、低めと見た 6 品は手を付けず一覧にした。
 - 絵は `docs/review/gear_1130_offline/`（`armor_before_after.png`・`weapons_before_after.png`・部位アップの前後）。組ごとの中身と prep の引数は `docs/history/gear_review_2026-11-30_night.md`。次: マイクラで確かめてから直す。
 - 2026-11-30 深夜（938d37ffe、プッシュ済み）: 低めと見た 6 品（虹の杖・雲隠れの爪・星鈴・心杖・顎鎚・双頭の槍）に、手入れを残したまま飾りを足した（`bbpass.py prep` → Blockbench で place_cube → `done --edited`）。虹の杖は青く光る外側の弧、爪は白い雲の形に直した。ゲーム内で確かめた（台本 `tools/shots/gear_1130c.txt`、絵 `docs/review/gear_1130_offline/weapons6_*.png`）。`bbpass.py done --edited` はメッシュの頂点を先に位置で対応させるようにした。次: ユーザーが 6 品の絵を見て判断。
+- 2026-12-01（**コミットなし**）: 11/30 夜の防具 18 組をゲームで撮った（台本 `tools/shots/armor_parts_1201.txt`、切り抜きの一覧 `docs/review/armor_1201_ingame/<組>.png`）。18 組とも直しは効いていた。斧革の靴の前の斜め 2 本と V の帯が怒った顔に見えたので、斜め 2 本を靴の外側へ移した（fix src `docs/review/armor_look5/wild_ashleather_1201_fix_src.bbmodel`、prep に `'-^b_bsc_[rl]$'`）。要塞の兜の格子は城門の格子として読めるので残した。
 - 11/21〜11/29 の細かい記録は `docs/history/handoff_now_2026-11-21_to_29.md`。
 
 ## 作り方（決まり。理由はメモリ skyabyss-armor-rebuild）
