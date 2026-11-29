@@ -64,10 +64,11 @@ def prep(setname, work, raws):
         for e in bb['elements']:
             if e.get('type', 'cube') != 'cube':
                 continue
-            if any(rx.search(e['name']) for rx in drop):
+            bone = tg.get(e['uuid'])
+            # 「-<群>:<正規表現>」は群も合うときだけ外す（同じ名前の箱が別の部位にあるとき）
+            if any(rx.search(f"{bone}:{e['name']}" if ':' in rx.pattern else e['name']) for rx in drop):
                 dropped.append(e['name'])
                 continue
-            bone = tg.get(e['uuid'])
             assert bone in BONES, (r, e['name'], bone)
             e['_bone'] = bone
             e['name'] = ren.get(e['name'], e['name'])

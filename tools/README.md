@@ -89,6 +89,8 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 - `runClientTest` などほかの起動でも、環境変数 `SKYABYSS_SHOTS=<台本の絶対パス>` を付ければ動く (出力先は `SKYABYSS_SHOTS_OUT` で変えられる)。開発環境でだけ動く
 - 台本の世界は `world` の名前で作る (無ければ平らな世界をクリエイティブ・コマンド可で作る。昼は進まない)。2 回目からは同じ世界を開く。巨神の背は `cmd skyabyss dev arrive <titan_back|tide_back>` で建って (無ければ) 移れる
 - 防具立てを寄って撮るとき、`camera` の y は足の高さで、目はその +1.62。y -60 の防具立てなら兜 -59.4・胴 -60.5・脚 -61.0・靴 -61.4（距離 2〜2.4）。部位ごとの台本の見本は `tools/shots/armor_{helm,chest,legs,boots,set}_delver.txt`
+- 兜を首の軸で ±50° 回したとき胴・腕に当たる箱: `python -X utf8 -I tools/gen/pixel/armor_turn_check.py <正本.bbmodel>`（0° で重なる箱は除く。首の高さ y47 前後の当たりは承認済みの組にもある）。頭を回して腕と脚を振った姿の撮影の見本は `tools/shots/armor_turn_1129.txt`
+- 防具の部位ごとのアップ: `python -I tools/shots/gen_armor_parts.py <台本> <組>...` → `runShots` で 4 部位 × 前・斜め・後ろ（防具立ては見える。裸の防具立ての絵 `empty__<部位>__<向き>` と差を取ると防具だけを切り抜ける）
 
 台本の書き方 (1 行 1 手順。`#` で始まる行は注釈):
 

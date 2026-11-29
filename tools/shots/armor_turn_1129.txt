@@ -1,0 +1,140 @@
+# armor sets 11/29 rebuild: head turned 45 deg, arms and legs mid-walk (front-ish and back-ish).
+# ./gradlew runShots --offline --no-daemon -Pscript=tools/shots/armor_turn_1129.txt -PshotsName=turn_1129
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamemode spectator
+cmd fill -20 -61 -20 20 -61 20 minecraft:smooth_basalt destroy
+cmd kill @e[type=!minecraft:player,distance=..64]
+hud off
+armortier auto
+armorlevel 0
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_oilskin_boots",count:1},{id:"skyabyss:wild_oilskin_leggings",count:1},{id:"skyabyss:wild_oilskin_chestplate",count:1},{id:"skyabyss:wild_oilskin_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_oilskin_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_oilskin_boots",count:1},{id:"skyabyss:wild_oilskin_leggings",count:1},{id:"skyabyss:wild_oilskin_chestplate",count:1},{id:"skyabyss:wild_oilskin_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_oilskin_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_windweave_boots",count:1},{id:"skyabyss:wild_windweave_leggings",count:1},{id:"skyabyss:wild_windweave_chestplate",count:1},{id:"skyabyss:wild_windweave_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_windweave_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_windweave_boots",count:1},{id:"skyabyss:wild_windweave_leggings",count:1},{id:"skyabyss:wild_windweave_chestplate",count:1},{id:"skyabyss:wild_windweave_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_windweave_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_sailcloth_boots",count:1},{id:"skyabyss:wild_sailcloth_leggings",count:1},{id:"skyabyss:wild_sailcloth_chestplate",count:1},{id:"skyabyss:wild_sailcloth_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_sailcloth_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_sailcloth_boots",count:1},{id:"skyabyss:wild_sailcloth_leggings",count:1},{id:"skyabyss:wild_sailcloth_chestplate",count:1},{id:"skyabyss:wild_sailcloth_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_sailcloth_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_belfry_boots",count:1},{id:"skyabyss:wild_belfry_leggings",count:1},{id:"skyabyss:wild_belfry_chestplate",count:1},{id:"skyabyss:wild_belfry_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_belfry_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_belfry_boots",count:1},{id:"skyabyss:wild_belfry_leggings",count:1},{id:"skyabyss:wild_belfry_chestplate",count:1},{id:"skyabyss:wild_belfry_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_belfry_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_lurelight_boots",count:1},{id:"skyabyss:wild_lurelight_leggings",count:1},{id:"skyabyss:wild_lurelight_chestplate",count:1},{id:"skyabyss:wild_lurelight_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_lurelight_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_lurelight_boots",count:1},{id:"skyabyss:wild_lurelight_leggings",count:1},{id:"skyabyss:wild_lurelight_chestplate",count:1},{id:"skyabyss:wild_lurelight_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_lurelight_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_copperwire_boots",count:1},{id:"skyabyss:wild_copperwire_leggings",count:1},{id:"skyabyss:wild_copperwire_chestplate",count:1},{id:"skyabyss:wild_copperwire_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_copperwire_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wild_copperwire_boots",count:1},{id:"skyabyss:wild_copperwire_leggings",count:1},{id:"skyabyss:wild_copperwire_chestplate",count:1},{id:"skyabyss:wild_copperwire_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wild_copperwire_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wayfarer_boots",count:1},{id:"skyabyss:wayfarer_leggings",count:1},{id:"skyabyss:wayfarer_chestplate",count:1},{id:"skyabyss:wayfarer_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wayfarer_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:wayfarer_boots",count:1},{id:"skyabyss:wayfarer_leggings",count:1},{id:"skyabyss:wayfarer_chestplate",count:1},{id:"skyabyss:wayfarer_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot wayfarer_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:ironclad_boots",count:1},{id:"skyabyss:ironclad_leggings",count:1},{id:"skyabyss:ironclad_chestplate",count:1},{id:"skyabyss:ironclad_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot ironclad_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:ironclad_boots",count:1},{id:"skyabyss:ironclad_leggings",count:1},{id:"skyabyss:ironclad_chestplate",count:1},{id:"skyabyss:ironclad_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot ironclad_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:whale_road_boots",count:1},{id:"skyabyss:whale_road_leggings",count:1},{id:"skyabyss:whale_road_chestplate",count:1},{id:"skyabyss:whale_road_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot whale_road_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:whale_road_boots",count:1},{id:"skyabyss:whale_road_leggings",count:1},{id:"skyabyss:whale_road_chestplate",count:1},{id:"skyabyss:whale_road_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot whale_road_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:tide_wader_boots",count:1},{id:"skyabyss:tide_wader_leggings",count:1},{id:"skyabyss:tide_wader_chestplate",count:1},{id:"skyabyss:tide_wader_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot tide_wader_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:tide_wader_boots",count:1},{id:"skyabyss:tide_wader_leggings",count:1},{id:"skyabyss:tide_wader_chestplate",count:1},{id:"skyabyss:tide_wader_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot tide_wader_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:peak_crossing_boots",count:1},{id:"skyabyss:peak_crossing_leggings",count:1},{id:"skyabyss:peak_crossing_chestplate",count:1},{id:"skyabyss:peak_crossing_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot peak_crossing_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:peak_crossing_boots",count:1},{id:"skyabyss:peak_crossing_leggings",count:1},{id:"skyabyss:peak_crossing_chestplate",count:1},{id:"skyabyss:peak_crossing_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot peak_crossing_b
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[25f,0f],Pose:{Head:[10f,-45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:ash_walking_boots",count:1},{id:"skyabyss:ash_walking_leggings",count:1},{id:"skyabyss:ash_walking_chestplate",count:1},{id:"skyabyss:ash_walking_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot ash_walking_f
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[155f,0f],Pose:{Head:[10f,45f,0f],LeftArm:[-35f,0f,0f],RightArm:[35f,0f,0f],LeftLeg:[30f,0f,0f],RightLeg:[-30f,0f,0f]},ArmorItems:[{id:"skyabyss:ash_walking_boots",count:1},{id:"skyabyss:ash_walking_leggings",count:1},{id:"skyabyss:ash_walking_chestplate",count:1},{id:"skyabyss:ash_walking_helmet",count:1}]}
+camera minecraft:overworld 0 -60.6 3.4 180 2
+wait 20
+shot ash_walking_b
+cmd kill @e[type=minecraft:armor_stand]
