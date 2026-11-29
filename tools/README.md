@@ -88,6 +88,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 - `shots.log` の最後の行が `SHOTS OK <枚数> shots` なら成功、`SHOTS FAILED: <理由>` なら失敗。コマンドの返事もここに出る (チャットには出さない)
 - `runClientTest` などほかの起動でも、環境変数 `SKYABYSS_SHOTS=<台本の絶対パス>` を付ければ動く (出力先は `SKYABYSS_SHOTS_OUT` で変えられる)。開発環境でだけ動く
 - 台本の世界は `world` の名前で作る (無ければ平らな世界をクリエイティブ・コマンド可で作る。昼は進まない)。2 回目からは同じ世界を開く。巨神の背は `cmd skyabyss dev arrive <titan_back|tide_back>` で建って (無ければ) 移れる
+- 防具立てを寄って撮るとき、`camera` の y は足の高さで、目はその +1.62。y -60 の防具立てなら兜 -59.4・胴 -60.5・脚 -61.0・靴 -61.4（距離 2〜2.4）。部位ごとの台本の見本は `tools/shots/armor_{helm,chest,legs,boots,set}_delver.txt`
 
 台本の書き方 (1 行 1 手順。`#` で始まる行は注釈):
 
