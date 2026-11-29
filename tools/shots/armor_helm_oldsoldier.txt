@@ -1,0 +1,57 @@
+# wild_oldsoldier helmet close-up on an armor stand, then worn by the player (front/back).
+# ./gradlew runShots --offline --no-daemon -Pscript=tools/shots/armor_helm_oldsoldier.txt -PshotsName=oldsoldier_helm
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamemode spectator
+cmd fill -20 -61 -20 20 -61 20 minecraft:smooth_basalt destroy
+cmd kill @e[type=!minecraft:player,distance=..64]
+hud off
+armortier auto
+armorlevel 0
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[0f,0f],ArmorItems:[{},{},{},{id:"skyabyss:wild_oldsoldier_helmet",count:1}]}
+camera minecraft:overworld 0 -59.4 2.6 180 5
+waitchunks
+wait 25
+shot helm_front
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[35f,0f],ArmorItems:[{},{},{},{id:"skyabyss:wild_oldsoldier_helmet",count:1}]}
+wait 25
+shot helm_q34
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[90f,0f],ArmorItems:[{},{},{},{id:"skyabyss:wild_oldsoldier_helmet",count:1}]}
+wait 25
+shot helm_side
+cmd kill @e[type=minecraft:armor_stand]
+cmd summon armor_stand 0 -60 0 {ShowArms:1b,NoBasePlate:1b,Rotation:[150f,0f],ArmorItems:[{},{},{},{id:"skyabyss:wild_oldsoldier_helmet",count:1}]}
+wait 25
+shot helm_back
+cmd kill @e[type=minecraft:armor_stand]
+cmd gamemode creative
+camera minecraft:overworld 0 -60 0 180 0
+cmd item replace entity @s armor.head with skyabyss:wild_oldsoldier_helmet
+cmd item replace entity @s armor.chest with skyabyss:wild_oldsoldier_chestplate
+cmd item replace entity @s armor.legs with skyabyss:wild_oldsoldier_leggings
+cmd item replace entity @s armor.feet with skyabyss:wild_oldsoldier_boots
+fov 30
+perspective front
+look 180 10
+wait 12
+shot player_front
+look 140 10
+wait 8
+shot player_q34
+perspective back
+look 180 0
+wait 8
+shot player_back
+fov 70
