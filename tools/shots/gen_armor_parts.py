@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """防具の組ごとに、4 部位それぞれを防具立てで前・斜め・後ろからアップで撮る台本を書く（清書の見直し用）。
-  python -I tools/shots/gen_armor_parts.py <台本の出力> <組> [組 ...]
+  python -I tools/shots/gen_armor_parts.py <台本の出力> [--parts=helmet,boots] <組> [組 ...]
   ./gradlew runShots --offline --no-daemon -Pscript=<台本> -PshotsName=<名前>
 """
 import sys
@@ -33,6 +33,9 @@ PART = {
 ANG = [('front', 0), ('q34', 35), ('back', 165)]
 
 out, sets = sys.argv[1], sys.argv[2:]
+if sets and sets[0].startswith('--parts='):  # 例: --parts=helmet,boots
+    keep = sets.pop(0).split('=', 1)[1].split(',')
+    PART = {k: v for k, v in PART.items() if k in keep}
 L = [HEAD]
 first = True
 def stand(rot, items):
@@ -60,4 +63,4 @@ for s in sets:
             L.append('wait 20')
             L.append(f'shot {s}__{part}__{name}')
 open(out, 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
-print(out, len(sets) * 12, 'shots')
+print(out, len(sets) * len(PART) * len(ANG), 'shots')
