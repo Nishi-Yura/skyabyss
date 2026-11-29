@@ -1,11 +1,11 @@
 # 配布の手順（試遊版）
 
-試遊版の jar を作って渡すときの順。どれもリポジトリ直下で流す。設計は [01](design/01_overview.md) の 9 章（M6 仕上げ）。
+配る jar を作って渡すときの順。どれもリポジトリ直下で流す。設計は [01](design/01_overview.md) の 9 章（M6 仕上げ）。
 
 ## 1. 版を上げる
 
-- `gradle.properties` の `mod_version` を上げる（例 0.9.18 → 0.9.19）。
-- 同じ数字に直す所: `README.md`（jar の名前・末尾の「ベータ版（…）」）、`docs/beta_how_to_play.md`（jar の名前・冒頭の「… の試遊では」）、`docs/design/01_overview.md`（9 章の「試遊版は」）、`docs/design/14_beta.md`（1 章）、`docs/HANDOFF.md`（「今の形」の試遊版の行）。
+- `gradle.properties` の `mod_version` を上げる（例 1.1.6 → 1.1.7）。
+- 同じ数字に直す所: `README.md`（jar の名前・末尾の「正式版（…）」）、`docs/beta_how_to_play.md`（1 章の表の jar の名前）、`docs/design/01_overview.md`（9 章の「正式版は」）、`docs/design/14_beta.md`（1 章）、`docs/HANDOFF.md`（「今」の版の行）。
 - サイトの変更履歴 `tools/site/changelog.py` の `ver` に版の塊を足す（日本語と英語の対）。`python tools/site/build.py` で `site/*.html` を作り直す（版の数字は `gradle.properties` から入る）。
 
 ## 2. 確かめる
@@ -20,9 +20,9 @@ compileJava・資源の参照と看板の幅・lang の鍵・メッシュの水�
 bash tools/dev/selftest_fresh.sh
 ```
 
-自己テスト全段を新しい大陸ワールドで流す（約 25 分）。`run/logs/latest.log` の `SELFTEST … FAILED` が 0 で、`all steps done` が出ること。急ぐときは変えた所の段だけ（`bash tools/dev/selftest_fresh.sh "cloudsea,skills"`）。
+自己テスト全段を新しい大陸ワールドで流す（1〜2 時間）。`run/logs/latest.log` の `SELFTEST … FAILED` が 0 で、`all steps done` が出ること。急ぐときは変えた所の段だけ（`bash tools/dev/selftest_fresh.sh "cloudsea,skills"`）。
 
-**本番の形での起動確認**（配る jar を、開発用でない NeoForge で動かす。2026-11-02 に始めた）:
+**本番の形での起動確認**（配る jar を、開発用でない NeoForge で動かす）:
 
 1. リポジトリの外のフォルダ（例 `C:\Users\<名前>\skyabyss_prod`）に、NeoForge のインストーラー（maven.neoforged.net の `neoforge-<neo_version>-installer.jar`）で `--installServer server` と `--installClient client`（先に `client/launcher_profiles.json` に `{"profiles":{}}`）。
 2. 両方の `mods/` に `build/libs/skyabyss-<版>.jar` と GeckoLib の jar（gradle の置き場の `geckolib-neoforge-1.21.1-<版>.jar`）。サーバーは `eula=true`、`server.properties` に `online-mode=false`・`level-type=skyabyss\:continent`・`server-port=25599`。
@@ -30,7 +30,7 @@ bash tools/dev/selftest_fresh.sh
 4. クライアントは `python -X utf8 tools/dev/prod_client.py <client> --script tools/shots/prod_check.txt`（一人遊びで大陸の世界）と `--script tools/shots/prod_check_mp.txt`（サーバーへ入る）。撮影の台本は本番の jar では `-Dskyabyss.prodcheck=true` のときだけ動く（`prod_client.py` が付ける）。絵は `<client>/shots/<台本>/`。
 5. 相性: よく使われる mod（JEI・Sodium・Jade・Shoulder Surfing Reloaded など。Modrinth の NeoForge 1.21.1 版）を足して `tools/shots/prod_check_compat.txt`。Shoulder Surfing が入っているときは、この mod の肩越しは使わない。
 
-人の試遊で見る所は `docs/review/playtest_0.9.4.md`（六章 `playtest_0.9.1.md`、終章 `playtest_finale.md`）。
+人の試遊で見る所は `docs/review/playtest_1104.md`（1.0.0 のあとの直し）。それより前の分は `playtest_0.9.21.md`・`playtest_0.9.4.md`（六章 `playtest_0.9.1.md`、終章 `playtest_finale.md`）。
 
 ## 3. 作る
 
@@ -49,7 +49,7 @@ bash tools/dev/selftest_fresh.sh
 | 導入先 | NeoForge 1.21.1（`gradle.properties` の `neo_version`）、Java 21 |
 | 案内 | [docs/beta_how_to_play.md](beta_how_to_play.md)（遊び方・操作・既知の問題・感想の欄）、公式サイト（`site/` を GitHub Pages に）。サイトの wiki はゲームの書き出しから作り直す（`tools/site/wiki.py`）。言い換えた言葉（旅嚢・アクセサリーなど）が `site/` に残っていないかを `grep -rl` で見てから出す |
 | 世界 | 新しいワールド。世界の種類は「天と淵の大陸」だけ（専用サーバーは `server.properties` に `level-type=skyabyss\:continent`）。難易度はピースフル以外 |
-| ゲームルール | 順番 `skyabyssStoryGate` とレベル上限 `skyabyssStoryLevelCap` は入れたまま渡す（00 の 178） |
+| ゲームルール | 順番 `skyabyssStoryGate` とレベル上限 `skyabyssStoryLevelCap` は入れたまま渡す（01 の 9 章） |
 
 製品版のコマンド（`dev/CommandGate`。開発用のコマンドは開発環境でだけ出る）:
 
@@ -58,7 +58,7 @@ bash tools/dev/selftest_fresh.sh
 
 ## 5. 版を上げるとき（前の版の世界を引き継ぐ）
 
-前の版で遊んでいた世界は、新しい版の jar に替えてもそのまま開ける。版の間で変わったデータは、次の仕組みで移す（2026-11-02 の声「アップデートで、mod の ver が上がって変更しても対応できるようにできるの？」）。
+前の版で遊んでいた世界は、新しい版の jar に替えてもそのまま開ける。版の間で変わったデータは、次の仕組みで移す。
 
 | 変わる物 | 移し方 |
 | --- | --- |
@@ -76,15 +76,12 @@ bash tools/dev/selftest_fresh.sh
 
 ## 6. 記録
 
-- `docs/HANDOFF.md` の先頭に版の節（何を変えたか・確かめたこと・次）。
+- `docs/HANDOFF.md` の「今」に版の行（何を変えたか・確かめたこと・次）。
 - `docs/review/playtest_<版>.md` を足すのは、試遊で見る所が前の版と変わるときだけ。
-- コミットして `m1-sky-pass` を push。
+- コミットして `m1-sky-pass` を push し、`main` への PR を出す（出すかどうかはユーザーが決める）。
 
 ## 7. 正式版（1.0）へ
 
-2026-11-02 に決めた（00 の 362・363）:
-
-- 次の版は 0.9.23 を**候補版**として出す。通しの試遊（終章と、あいだの塔を 1 人と 4 人で）と全段の自己テストのあとで 1.0.0 にする。
-- 公開サイト・README・遊び方の「ベータ版」の表記、遊び方に残る古いコマンドの案内（`/skyabyss titan` ほか）、サイトの更新履歴は、1.0.0 を出すときにまとめて直す（サイトは今 0.9.20）。
-- 2026-11-02 の夜に 1.0.0 にした（声「その後に 1.0.0 いこう」）。候補の 0.9.23 のあと、本番の形での起動確認・相性・英語の見直しをして、通しの試遊の前に上げた。遊んで出たものは 1.0.x で直す。表記・コマンドの案内・更新履歴は上のとおり直し、サイトを作り直した。
+- 1.0.0 から正式版。直しは 1.1.x のように版を上げて出す。
+- 出すのは 1〜6 の順のあと、`m1-sky-pass` から `main` への PR で。サイト（`site/`）は main へ入ったときに載る（[tools/README.md](../tools/README.md) の「公式サイト」）。
 

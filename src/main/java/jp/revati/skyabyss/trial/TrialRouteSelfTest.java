@@ -169,7 +169,7 @@ public final class TrialRouteSelfTest {
             return rest != null && !jp.revati.skyabyss.trial.raid.InstanceArenas.heartArena(titan).contains(p.position())
                     && p.position().distanceTo(Vec3.atBottomCenterOf(rest)) < 2.5;
         }
-        // レイドの部屋の段は、区画に建てた部屋の中 (docs/design/32 の 7 章)
+        // レイドの部屋の段は、区画に建てた部屋の中 (docs/design/32 の 9 章)
         if (!mid && jp.revati.skyabyss.trial.raid.RaidRun.isRaidStep(back, Groups.keyOf(p), step)) {
             var run = jp.revati.skyabyss.trial.raid.RaidRun.of(Groups.keyOf(p));
             return run != null && run.step == step && run.ctx.cell().bounds().contains(p.position());

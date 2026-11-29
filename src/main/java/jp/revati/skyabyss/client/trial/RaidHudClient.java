@@ -6,7 +6,7 @@ import jp.revati.skyabyss.trial.raid.RaidHudNet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
-// レイドの部屋の目的の帯 (docs/design/32 の 7 章)。サーバーが 10 tick ごとに送る中身を受けて、目的の帯 (ObjectiveStrip) の一行にする。
+// レイドの部屋の目的の帯 (docs/design/32 の 9 章)。サーバーが 10 tick ごとに送る中身を受けて、目的の帯 (ObjectiveStrip) の一行にする。
 // 5 秒送られてこなければ消える (部屋を出た・切断)
 public final class RaidHudClient {
     private RaidHudClient() {

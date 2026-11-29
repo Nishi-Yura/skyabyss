@@ -1,6 +1,6 @@
 package jp.revati.skyabyss.trial.raid;
 
-// レイドの部屋 (docs/design/32 の 7 章)。巨神ごとに歩・智・闘の三つ、決まった部屋を RaidRooms.register で登録する。
+// レイドの部屋 (docs/design/32 の 9 章)。巨神ごとに歩・智・闘の三つ、決まった部屋を RaidRooms.register で登録する。
 // 部屋は「区画 (TrialSlot) の遠い島に建てる、閉じた一室」で、巨神の体の中には作らない。
 //
 // ---- 部屋を書く側の約束 (一回の挑戦につきインスタンスが一つ。工場 Supplier<RaidRoom> が毎回新しく作る) ----

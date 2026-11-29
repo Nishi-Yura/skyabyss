@@ -97,7 +97,7 @@ public final class RpgRulesSelfTest {
         ServerLevel level = server.overworld();
         BlockPos c = site(server);
         try {
-            if (RpgRules.ADVENTURE == null || RpgRules.NO_WEAR == null) {
+            if (RpgRules.ADVENTURE == null) {
                 f.add("rpg game rules were not registered");
             }
             // 巨神の背の試練の部屋 (前の 8 枠 x 全段) が、どの背の次元でも世界の縁の内にある (縁の外だと入った瞬間に倒れる。2026-10-27)

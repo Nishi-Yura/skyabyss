@@ -193,7 +193,7 @@ public final class RoutePartySelfTest {
     }
 
     private static boolean near(ServerPlayer p, ServerLevel back, String titan, TrialDraw.Draw draw, int step) {
-        // レイドの部屋の段は、区画に建てた部屋の中へ (二人とも同じ部屋の入口。docs/design/32 の 7 章)
+        // レイドの部屋の段は、区画に建てた部屋の中へ (二人とも同じ部屋の入口。docs/design/32 の 9 章)
         if (jp.revati.skyabyss.trial.raid.RaidRun.isRaidStep(back, Groups.keyOf(p), step)) {
             var run = jp.revati.skyabyss.trial.raid.RaidRun.of(Groups.keyOf(p));
             return run != null && run.step == step && run.ctx.cell().bounds().contains(p.position());

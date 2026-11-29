@@ -5,9 +5,9 @@ import net.minecraft.util.Mth;
 // 技とマナの数値。ゲームの状態に触れない計算だけを置く (自己テストで直接たしかめる)。
 // 表と理由は docs/design/04 の 7 章と 48
 public final class SkillRules {
-    // 枠の数: はじめは 4、2 つ目の天職を迎えると 5 (記録の配列は最大の 5)
+    // 枠の数: 4 (キーは R・G・V・Z)。前の版の 5 枠目は読み込みで切り捨てる (SkillData は配列の長さまでしか読まない)
     public static final int BASE_SLOTS = 4;
-    public static final int SLOTS = 5;
+    public static final int SLOTS = 4;
     // 1 秒 = 20 tick
     public static final int SECOND = 20;
     // ---------------------------------------------------------------- 自由度 (docs/design/31 の A 案 → 48 で木の節へ)

@@ -51,7 +51,7 @@ public final class SkillData implements INBTSerializable<CompoundTag> {
     public final Map<String, Integer> ranks = new LinkedHashMap<>();
     // 刻印の選び (技の id → 刻印の番号 1..)。選んだ技の分だけ点を使う
     public final Map<String, Integer> runes = new LinkedHashMap<>();
-    // 技の置き場 (最大 5 枠。いま使えるのは slotCount() まで)。空は ""
+    // 技の置き場 (4 枠)。空は ""
     public final String[] slots = new String[SkillRules.SLOTS];
     // 型の保存 (4 つ)
     public final Loadout[] loadouts = new Loadout[SkillRules.LOADOUTS];

@@ -38,7 +38,7 @@ import jp.revati.skyabyss.trial.raid.RaidRoom;
 import jp.revati.skyabyss.trial.raid.RaidRooms;
 import jp.revati.skyabyss.trial.raid.RaidRun;
 
-// 岩鯨のレイドの検査 (docs/design/32 の 7 章)。実際の順路を一人で歩かせ、三つの部屋を台本で越える:
+// 岩鯨のレイドの検査 (docs/design/32 の 9 章)。実際の順路を一人で歩かせ、三つの部屋を台本で越える:
 //   部屋が固定 (WR1 → WR2 → WR3)・目的の帯の中身・骨玉の重さと戻り・全滅 (と核の崩れ) で入口に戻って部屋が戻る・各部屋が越えられる
 // SKYABYSS_SELFTEST_ONLY="raid"。実時間で 1 分ほどかかる (部屋の準備の 3 秒・運びの 4 秒が三回)
 public final class WhaleRaidSelfTest {

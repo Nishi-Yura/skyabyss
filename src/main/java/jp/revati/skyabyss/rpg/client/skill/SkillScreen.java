@@ -753,10 +753,6 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 notice(Component.translatable("gui.skyabyss.skill.tryon_locked"));
                 return true;
             }
-            if (slot >= d.slotCount()) {
-                notice(Component.translatable("gui.skyabyss.skill.slot_locked"));
-                return true;
-            }
             if (button == 1) {
                 // 右クリックで空ける
                 if (d.slot(slot) != null) {
@@ -850,10 +846,6 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         if (tryon == null && page == 0 && selected != null && selected.active && data().knows(selected)) {
             for (int i = 0; i < SkillClientSetup.SLOT_KEYS.length; i++) {
                 if (SkillClientSetup.SLOT_KEYS[i].matches(keyCode, scanCode)) {
-                    if (i >= data().slotCount()) {
-                        notice(Component.translatable("gui.skyabyss.skill.slot_locked"));
-                        return true;
-                    }
                     PacketDistributor.sendToServer(new SkillSlotPayload(i, selected.id));
                     minecraft.getSoundManager().play(SimpleSoundInstance.forUI(Skills.SOUND_LEARN.get(), 1.6f, 0.35f));
                     return true;

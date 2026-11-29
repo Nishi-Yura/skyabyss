@@ -44,11 +44,6 @@ public class CoralShieldItem extends ShieldItem implements ModGear {
     }
 
     @Override
-    public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
-        return repair.is(TideGearSetup.shard());
-    }
-
-    @Override
     public GearTier tier() {
         return GearTier.EPIC;
     }

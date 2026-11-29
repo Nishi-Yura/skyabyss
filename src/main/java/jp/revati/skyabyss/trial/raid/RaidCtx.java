@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Mob;
 
-// レイドの部屋に渡す文脈 (docs/design/32 の 7 章。RaidRoom の約束も見る)。一回の挑戦・一つの部屋ごとに一つ。
+// レイドの部屋に渡す文脈 (docs/design/32 の 9 章。RaidRoom の約束も見る)。一回の挑戦・一つの部屋ごとに一つ。
 //  origin   = 部屋の床の中心のブロック (区画の遠い島。立つ高さは origin.y + 1)。local(x, dy, z) で相対の位置
 //  cell()   = RaidKit.buildCell が返した部屋の寸法・休み場・戸 (build のあと)
 //  rng()    = この挑戦だけの乱数 (配置・順・敵の数を少し変える)

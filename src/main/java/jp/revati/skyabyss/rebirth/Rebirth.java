@@ -36,14 +36,14 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-// 転生 (docs/design/31): Lv 50 に着いた人が、鼓動の間の台座で、レベル・技・ステータスの点・天職を戻して「Lv 50+n」になる、物語のあとの遊び。
+// 転生 (docs/design/31): Lv 50 に着いた人が、巨神の祠 (地上) の台座で、レベル・技・ステータスの点を戻して「Lv 50+n」になる、物語のあとの遊び。
 // 物語・章・移動・試練・装備・巨神の進み・魂盤は戻らない (できることは減らない)。
 //
 // ほかの担当 (技・見た目) が呼ぶ入口:
 //   Rebirth.count(player)            転生した回数 (0〜20。クライアントでも読める)
 //   Rebirth.tierColor(n[, millis])   名札などの色 (白 → 青緑 → 金 → プリズム)。tier(n) は段 0〜3
 //   Rebirth.symbol(n)                記号 (✦ → ✧ → ✺)。levelLabel(level, n) は「Lv 50+n」
-//   Rebirth.reset(player)            レベル・技・点・天職だけ戻す (回数は足さない。perform が回数を足す)
+//   Rebirth.reset(player)            レベル・技・点だけ戻す (回数は足さない。perform が回数を足す)
 //   Rebirth.gearLevel(player)        装備・クエストの要求レベルに使うレベル (転生した人は 50)
 public final class Rebirth {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, SkyAbyss.MODID);

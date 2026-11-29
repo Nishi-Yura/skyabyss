@@ -15,7 +15,7 @@
 消費の大半は「長くなった会話を毎ステップ読み直す分」。だから会話を短く・ステップを少なく保つ。
 
 - 大きい書類を丸ごと読まない。まず `Grep` で見出し（`^#`）や語を探し、`Read` は `offset`/`limit` で必要な所だけ。
-  - 対象: `docs/design/*.md`（全部で 2.4MB、1 本 最大 180KB）、`tools/README.md`（78KB）、`docs/HANDOFF.md`、`docs/history/*`、50KB を超える Java。
+  - 対象: `docs/design/*.md`（全部で 2.2MB、1 本 最大 165KB）、`tools/README.md`（90KB）、`docs/HANDOFF.md`、`docs/history/*`、50KB を超える Java。
 - コマンドの出力は `tail`・`grep`・件数だけに絞る。長い一覧や数値の列を会話に出さない。
 - データは私（AI）を通さず、スクリプトがファイルから直接読む。数値を読んで打ち直す流れを作らない。
 - 独立した確認は 1 回のコマンドにまとめる。同じことを小分けに何度も呼ばない。

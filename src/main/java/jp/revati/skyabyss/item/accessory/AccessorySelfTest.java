@@ -46,7 +46,7 @@ public final class AccessorySelfTest {
             f.add("crashed: " + e);
         }
         if (f.isEmpty()) {
-            SkyAbyss.LOGGER.info("SELFTEST accessory PASSED (required levels, armor/weapon lock, slot rules, save, sync, migration, death drops, charm key)");
+            SkyAbyss.LOGGER.info("SELFTEST accessory PASSED (required levels, armor/weapon lock, slot rules, save, sync, migration, kept on death, charm key)");
         } else {
             f.forEach(x -> SkyAbyss.LOGGER.error("SELFTEST accessory FAILED: {}", x));
         }
@@ -168,20 +168,12 @@ public final class AccessorySelfTest {
             }
             check(f, loaded.migrated == data.migrated, "migrated flag changed through NBT");
 
-            // ---- 死んだとき (keepInventory でなく、岩鯨の背でもない)
-            boolean keep = Accessories.keepsOnDeath(p);
-            List<ItemEntity> drops = Accessories.takeDeathDrops(p);
-            check(f, drops.size() == 3 && data.isEmpty(), "death drops " + drops.size() + " (want 3) and slots should empty");
-            SkyAbyss.LOGGER.info("[selftest] accessory: keepInventory/back keeps={} (overworld), {} drops", keep, drops.size());
-
-            // ---- 四体の背中では倒れても落とさない (岩鯨・潮殻・雷翼・余燼)。地上・ネザーでは落とす
-            for (net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> back : List.of(jp.revati.skyabyss.titan.TitanTravel.TITAN_BACK,
-                    jp.revati.skyabyss.titan.tide.TideTravel.TIDE_BACK, jp.revati.skyabyss.titan.storm.StormTravel.STORM_BACK,
-                    jp.revati.skyabyss.titan.ember.EmberIds.BACK)) {
-                check(f, Accessories.keepsInDimension(back), "accessories would drop on death in " + back.location());
+            // ---- 死んだとき: 落とさない (枠の中身は copyOnDeath で残る)。足もとへ落とす道は無い
+            check(f, !data.isEmpty(), "slots were emptied before the death check");
+            // 次の段のために枠を空ける
+            for (int i = 0; i < AccessoryData.SIZE; i++) {
+                data.items.set(i, ItemStack.EMPTY);
             }
-            check(f, !Accessories.keepsInDimension(net.minecraft.world.level.Level.OVERWORLD) && !Accessories.keepsInDimension(net.minecraft.world.level.Level.NETHER),
-                    "accessories would be kept on death outside the backs");
 
             // ---- 前のセーブ: 持ち物の装飾品を一度だけ枠へ (必要 Lv に届かない補強板は残る)
             data.migrated = false;

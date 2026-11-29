@@ -1,0 +1,243 @@
+<title>設計書の判断待ち</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Noto+Sans+JP:wght@400;600&display=swap">
+<style>
+/* 判断の帳面: 左に題、項目ごとに札。銅の板に近い色、暗い時は夜の板 */
+:root{
+  --bg:#f3efe7; --panel:#fffdf8; --fg:#2b2620; --muted:#6f655a; --line:#ddd3c3;
+  --accent:#9a5b2e; --accent-soft:#f0e0d0; --chosen:#2f6b4f; --chosen-soft:#dcefe4;
+  --display:"Zen Antique","Noto Serif JP",serif; --body:"Noto Sans JP",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17181c; --panel:#202228; --fg:#ece6dc; --muted:#a49a8c; --line:#353842;
+  --accent:#d6955f; --accent-soft:#3a2c22; --chosen:#7cc9a0; --chosen-soft:#1f3329; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17181c; --panel:#202228; --fg:#ece6dc; --muted:#a49a8c; --line:#353842;
+  --accent:#d6955f; --accent-soft:#3a2c22; --chosen:#7cc9a0; --chosen-soft:#1f3329; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.count{font-variant-numeric:tabular-nums;font-weight:600}
+.status{color:var(--muted);font-size:.85rem}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.filters button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:3px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+h2{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:30px 0 4px}
+.gdesc{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0;display:grid;gap:8px}
+.item.done{border-color:var(--chosen)}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.no{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8rem;min-width:3.2em}
+.file{font-size:.8rem;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:0 6px}
+.text{margin:0;min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:6px;padding:4px 10px;cursor:pointer}
+.opts button:hover{border-color:var(--accent)}
+.opts button[aria-pressed="true"]{background:var(--chosen-soft);border-color:var(--chosen);color:var(--fg);font-weight:600}
+.opts button .rec{font-size:.72rem;color:var(--accent);margin-left:4px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{font:inherit;font-size:.85rem;width:100%;box-sizing:border-box;min-height:2.2em;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);padding:4px 8px;resize:vertical}
+.saved{font-size:.75rem;color:var(--chosen)}
+@media (prefers-reduced-motion:no-preference){.item{transition:border-color .2s}}
+</style>
+
+<div class="wrap">
+  <h1>設計書の判断待ち</h1>
+  <p class="lead">12/01 の書類の整理で、担当が「迷って残したもの」です。項目ごとに一つ選んでください。「推奨」は私の勧めです。気になる点は下の欄に書けます。選んだ答えはその場で保存され、私が読んでまとめて直します。全部に答えなくても大丈夫です（答えのない項目はそのまま残します）。</p>
+  <div class="bar">
+    <span class="count" id="count">0 / 0</span>
+    <span class="status" id="status">読み込み中…</span>
+    <div class="filters" role="group" aria-label="表示">
+      <button type="button" id="f-all" aria-pressed="true">すべて</button>
+      <button type="button" id="f-open" aria-pressed="false">未回答だけ</button>
+    </div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<script>
+const OPT = {
+  ai:   "確かめて任せる",
+  code: "書類をコードに合わせる",
+  fixc: "コードを決まりに合わせて直す",
+  del:  "書類から消す",
+  keep: "このまま残す",
+  ref:  "参照を直す",
+  later:"あとで考える"
+};
+const GROUPS = [
+  {id:"rule", title:"決まりとコードの食い違い", desc:"決まり（ユーザーの決定）とコードが違う所。どちらに合わせるかで、直すのが書類かコードかが変わります。"},
+  {id:"num", title:"数値の食い違い", desc:"書類の数値がコードや同じ書類のほかの所と合わない所。"},
+  {id:"ref", title:"壊れた参照", desc:"無い節・無い書類を指している所。"},
+  {id:"old", title:"古いかもしれない中身", desc:"今の作り方と合わないように見えるが、道具やコードがまだ残っている所。"},
+  {id:"chk", title:"確かめきれなかったもの", desc:"あるかどうか、正しいかどうかを担当が確かめきれなかった所。"}
+];
+// [番号, 群, ファイル, 内容, 選べる答え, 推奨]
+const ITEMS = [
+ ["R1","rule","02・08・12・13・36・44 ほか","「ドロップなし」の決まりなのに、コードは今も道中の敵や巨神の前の番人に物を落とさせている（TitanLoot・TideMobLoot・StormMobLoot・EmberMobLoot・ModOnlyDrops など）。書類は今コードどおり。",["fixc","code","ai"],"ai"],
+ ["R2","rule","02・03・12・13","「耐久なし」の決まりなのに、装備に耐久（durability）と修理素材（isValidRepairItem）が残っている。地上では耐久が減る自己テストもある。書類は今コードどおり。",["fixc","code","ai"],"ai"],
+ ["R3","rule","03 の 6.6・15.2","死んだとき装飾の枠の品が足もとへ落ちる（Accessories.onDrops）。墓・ドロップなしの決まりと合わない。",["fixc","code","ai"],"ai"],
+ ["R4","rule","beta_how_to_play・01・04・31","コードは技の枠 5（, キー、SkillRules.SLOTS = 5）と「二つ目の天職」の文を持つ。設計書は天職を消して枠 4。",["fixc","code","ai"],"fixc"],
+ ["R5","rule","02 の 5.3","心臓の死の音 stone_whale_heart_death は「登録だけで使わない」と書類にあるが、コードは今も鳴らしている。",["fixc","code","ai"],"ai"],
+ ["R6","rule","15 の 4.6.2","武器の輝き（foil）。書類の一方は「無くした」、もう一方はあると書く。コードはまだ hasFoil を渡している（look a では +5/+10 で輝きを足した）。",["code","fixc","ai"],"code"],
+ ["R7","rule","40 の 2 章","道具屋が章ごとに売る品がバニラの名（鉄の剣・ダイヤ・ブレイズロッドなど）。同じ章に「手に入る品は mod の品だけ」。",["fixc","code","ai"],"ai"],
+ ["R8","rule","40 の 2 章","ContinentDanger が「マインクラフトの敵」を扱っている。決まりはバニラの敵を使わない。",["fixc","code","ai"],"ai"],
+ ["R9","rule","01 の 6 章","「mod の村人は独自エンティティ（バニラの村人は残す）」。バニラの生き物を使わない決まりとの関係が未確認。",["ai","code","del"],"ai"],
+ ["R10","rule","18 の 3.2","同梱リソースパック B = 帳面（羊皮紙）。UI の紙の経路は消したが skyabyss_ui_b はまだある。",["fixc","del","keep"],"ai"],
+ ["R11","rule","18 の 14.6 ほか","HUD の「暗い石板に青緑の縁」。画面は銅の板だけ、の決まりと HUD の色の関係が不明。",["ai","keep"],"keep"],
+ ["R12","rule","04 の 6.2・01 の 6 章","レベルアップの一行が「チャット」に出ると書く所と、「チャットに流さない」と書く所がある。",["ai","code"],"ai"],
+ ["R13","rule","47「自分の技」","技の見た目 D（敵と人の技は同じ見た目）との関係が未確認。",["ai","keep"],"ai"],
+ ["N1","num","12 の 5.3・5.5","雷翼の心臓の技の傷が StormHeart の *_DAMAGE と合わない（招雷 26↔30、風の刃 28↔32 など 8 つ）。",["code","ai","keep"],"code"],
+ ["N2","num","08 の 5.3・5.3.1・02 の 5.5","大波の傷（26・28% と 35・45%）が節ごとに違う。02 と 08 の秒数の表がまったく同じで写しの疑い。",["ai","code"],"ai"],
+ ["N3","num","13 の 8.8b・8.9","深淵の技・追い技の傷「24 = 熱の脈と同じ」。熱の脈は今 32.5。",["ai","code"],"ai"],
+ ["N4","num","13 の 16 章","段階 3 の冷えとふだんの冷え（−6 になった）の重なりの差し引き。",["ai","code"],"ai"],
+ ["N5","num","02・08・12・03","周回の模擬の「図鑑 9・10 品」。図鑑は今 18・19 品。",["ai","del","keep"],"ai"],
+ ["N6","num","35 の 2.1・7","鍛冶場の範囲（§7 は 8..30 × 8..24、town.py は 26・21）。",["code","ai"],"code"],
+ ["N7","num","35 の 1・7","入れない家の数（45 棟と 30 棟）。",["ai","code"],"ai"],
+ ["N8","num","40 の 6 章","発見の札「n / 96」。見どころは 104 か所。",["code","ai"],"code"],
+ ["N9","num","10 の 9.2","自己テストの「5 人目まで可・7 人目は不可」。協力は 6 人まで。",["ai","keep"],"ai"],
+ ["N10","num","22 の 10.1","「使う道具は 6〜8 種」。乗り笛が増えたかもしれない。",["ai","keep"],"ai"],
+ ["N11","num","56 の 5 章","会話の帯の幅を 356 から、コードどおり「窓の幅いっぱい、中身は最大 460」に直した。",["keep","ai"],"keep"],
+ ["N12","num","54 の 6.2.9","プロフィールの札の位置を 56 の持ち物の組み方に合わせた（称号ではなく固定の文）。",["keep","ai"],"keep"],
+ ["N13","num","35 の 6.5","ギルドの週替わりの頼みの品（骨片 96・鉄の延べ棒 48 など）が古い名かもしれない。",["code","ai"],"code"],
+ ["N14","num","11 の 3 章","記録の画面の「上につまみ 5 つ」。表は 4 行（5 つ目は記しの頁かもしれない）。",["code","ai"],"code"],
+ ["F1","ref","03 の 2.1・8.2","「専用の逸品から一つを選ぶ（2.5 節）」。2.5 節は無い。",["ref","ai"],"ref"],
+ ["F2","ref","32","無い書類 21・33 の 3.2・34 の 1.1 を指している。",["ref","del"],"ref"],
+ ["F3","ref","コードの注記","QuickCard.java の「22 の 10.5」（無い節）、レイドのコード約 8 本の「32 の 7 章」（今は 9 章）、Abyss の「29 の 2.5」、Rebirth.java の古い注記。",["ref","keep"],"ref"],
+ ["F4","ref","07","07 がもう無い「11 の 6.4」（救える墓のクエスト）を指している。",["ref","del"],"del"],
+ ["F5","ref","02 の 7.3・9.2","02 の中に無い節（4.2・3.5）を指している。",["ref","ai"],"ref"],
+ ["F6","ref","07 の 8.5","「会話のハブの印（8.2 節）」の行き先が合っていない（4.1 のことか）。",["ref","ai"],"ref"],
+ ["F7","ref","54 の 3 章","表の「3.5 組合の塔の順位」と見出し「3.5 狩人の手帳」が同じ番号。",["ai","keep"],"keep"],
+ ["F8","ref","03・07・15・16・55","「旧節番号の対応」の表。コードの注記が古い番号で指すので残してある。",["keep","ref"],"keep"],
+ ["F9","ref","40（コード）","FounderBoss.java 48 行目の注記が古い「受ける傷で割る」のまま。",["ref","keep"],"ref"],
+ ["O1","old","16 全体","防具の書類 16 が丸ごと古い台本作り（armor_v2・低ポリ）のまま。今の防具は Blockbench で手で組む。",["code","del","keep","later"],"code"],
+ ["O2","old","15 の 1〜8 章・9.5・9.6","箱のモデルの作り方・面の予算・負荷の測り。ゲームは点の模型で描くので古い道（道具と元データは残る）。",["del","keep","ai"],"keep"],
+ ["O3","old","15 の 4.6.1・4.6.2","13 本の武器の表と仕組み（鯨骨の大剣など）。今は x32 の職の武器が中心。",["ai","del","keep"],"ai"],
+ ["O4","old","03 の 9.5 ほか・43 の 7〜8","tools/rough と install_*.py --option の案（A/B/C）の記述。今は look5。",["del","keep","ai"],"ai"],
+ ["O5","old","13 の 6.3・7.5・8.6","余燼の箱の模型の表（箱の数・骨・アニメ）。今は低ポリ。",["ai","del","keep"],"ai"],
+ ["O6","old","50 の 4.5.1・54 の 2.6","防具の元の形のスクリプト（build_divine_armor.py など）と取り込み。",["ai","del","keep"],"ai"],
+ ["O7","old","51 の 6 章","装飾の見た目は低ポリ（AccessoryItemRenderer）。今もそうなので残した。",["keep","ai"],"keep"],
+ ["O8","old","tools/README","採用版の生成元のラフの置き場（*_roughs/）。今は無いがスクリプトの出力先。",["keep","del"],"keep"],
+ ["O9","old","tools/README","鼓動守の仮の絵の行（「2 案から選んだら置き換える」）。",["ai","del","keep"],"ai"],
+ ["O10","old","tools/README","装備の古い生成元を流すと x32 の模型とぶつかるか未確認。",["ai","keep"],"ai"],
+ ["O11","old","36","「データを直接直す（生成スクリプトはない）」と、まだある tools/abyss/layer_<層>.py。",["ai","del","keep"],"ai"],
+ ["O12","old","31 の 10.4","未実装の案（B02・B11・C05 など約 20）。コードに当たりはない。",["del","keep","later"],"keep"],
+ ["O13","old","32 の 7 章","試練の進み・休み場の番号・甲板（WhaleDeck など）。クラスはコードに残る。",["ai","keep"],"keep"],
+ ["O14","old","08 の 7.1・7.3・7.4","「潮の底の門」「縁のくぐり道」「潮門の廊下」。古い背の配置の語に見える。",["ai","del","keep"],"ai"],
+ ["O15","old","19","place:*（OpeningDirector）。注に「大陸の世界では起きない」。",["del","keep","ai"],"ai"],
+ ["O16","old","40 の 3.3・4 章・46 の 4.1","古いセーブの移し（見どころの隅の置き換え・地上の作り直し・前の版の都）。コードにある。",["keep","del"],"keep"],
+ ["O17","old","40 の 3 章 4","奥のダンジョンの「主の形はラフから選ぶ。これから」。",["ai","del"],"ai"],
+ ["O18","old","15 の 9.6","余燼の口「要判断」（メッシュの口が閉じている）。",["ai","del","later"],"ai"],
+ ["O19","old","12 の 2.8","巨神での移動の案（巡航 毎秒 40 など）。00 の 176 で「ベータの後」。",["keep","del"],"keep"],
+ ["O20","old","22 の 16.4","pouch.png のうち今の画面がどこまで使うか。",["ai","keep"],"keep"],
+ ["C1","chk","00 の付録","答えの出た問いの引き当て（約 310 行）。コード 63 か所が「00 の N」で指す。答えが行き先の書類に本当にあるかは 1 行ずつ確かめていない。",["keep","ai","del"],"keep"],
+ ["C2","chk","00 の付録 192・196","「保留」の 2 つ。未決かもしれない（行き先は 15）。",["ai","keep"],"ai"],
+ ["C3","chk","00 の 13・86","ループが無いので答えが要らない問い。",["del","keep"],"del"],
+ ["C4","chk","01 の 7 章","心臓の鼓動・並走する足音の演出が「五章 未着手」のまま。",["ai","keep"],"ai"],
+ ["C5","chk","04 の 10.1・10.2","ステータスの振り直しの検査と、古い表示（Lv 8 ✦9）の表。コードに respecStats と ✦ が残る。",["ai","keep"],"ai"],
+ ["C6","chk","04 の 8.1","/skyabyss level resetstats が実際に何をするか。",["ai","keep"],"ai"],
+ ["C7","chk","05 の 1 章","「止まった鼓動に五章で書き足す」が済んだか。",["ai","keep"],"ai"],
+ ["C8","chk","05 の 8.1","chapter1/guild_roll と prologue/capital_guild_roll が二重か。",["ai","keep"],"ai"],
+ ["C9","chk","09 の 4.3","巨神の碑（作り方・置く・名付け・壊す）。レシピも店も無い。無いなら 00 の 387 も消える。",["ai","del","keep"],"ai"],
+ ["C10","chk","04 の 3.2・6.2・01 の 4.2","試練の踏破の共鳴石・潮鳴り石。ブロックは登録から消えている。経験値が今どこで渡るか。",["ai","del"],"ai"],
+ ["C11","chk","05 の 5 章","選んだ行の羊皮紙の色（PAPER）。LoreBookScreen に見当たらない。",["ai","del"],"ai"],
+ ["C12","chk","02 の 5.4","波の安全な筋を「描く」と「描かない」が同じ節にある（TelegraphRenderer に SAFE の分岐が残る）。",["ai","code"],"ai"],
+ ["C13","chk","08 の 2.5","「休み場に帰り石は置かない」と TideIslandBuilder の注「帰りの石で」が食い違う。",["ai","code"],"ai"],
+ ["C14","chk","02 の 6.3","「岩鯨の補強板」と図鑑の「岩鯨の外殻」の名前の揺れ。",["code","ai"],"code"],
+ ["C15","chk","02・08「巨神の体」","「残り: ユーザーの確認待ち」（ゲーム内の手ざわり）。",["keep","del"],"keep"],
+ ["C16","chk","03 の 1.4・1.4.1","章ごとの数の表に HeroicGear の 17 本が入っていない。",["code","ai"],"code"],
+ ["C17","chk","03 の 2.4・4.6 ほか","周回の模擬の数（元の 3 つ・元の図鑑 10 品）が全職のヒロイックを足す前。",["ai","del","keep"],"ai"],
+ ["C18","chk","03 の 5.3","「02 側の書き換え（未決）」の一行。",["ai","del"],"ai"],
+ ["C19","chk","03 の 10.4・11.3・15.2","「ゲームでの見た目は確かめていない」などの確認待ちの行。",["keep","del"],"keep"],
+ ["C20","chk","43","伝説・ヒロイックの書き換えの表の技の名（瞬き＝今は「転移」など）。",["code","keep"],"code"],
+ ["C21","chk","13 の 12.4","天の鍵の使い道（五章の入口）。16 章には「開く」とある。",["ai","code"],"ai"],
+ ["C22","chk","29 の 4 章","自己テストの注「転生での開閉」。Abyss.open は終章の結末を見る。",["code","ai"],"code"],
+ ["C23","chk","13 の 14.1・19 の 3.1","自己テストの段の名前 ember back・titan back・tide back がコードに見つからない。",["ai","code"],"ai"],
+ ["C24","chk","10 の 10.4","「占有するのは心臓の間だけ」と「心臓の間は同時に戦える」が食い違う（RoomLocks）。",["ai","code"],"ai"],
+ ["C25","chk","18 の 3 章","HINT の「場所」の欄が「188」（00 の番号か座標か不明）。",["ai","del"],"ai"],
+ ["C26","chk","07 の 3.6","二〜四章の職人の立つ所（ArtisanSpawner.register）がもうあるか。",["ai","keep"],"ai"],
+ ["C27","chk","10 の 4.2","六章の月の一日が人ごとかワールドで一つか。",["ai","keep"],"ai"],
+ ["C28","chk","35 の 1・7・42","イサナの居場所（都の野営か、鯨見の町か）。",["ai","code"],"ai"],
+ ["C29","chk","35 の 3.5","四章の柱（元はネザーと醸造）。34 の書類が無く確かめられない。",["ai","keep"],"keep"],
+ ["C30","chk","42 の 1.2","「鉄の装備は鯨見の道具屋で買う」。今の道具屋は鉄を売らない。",["code","ai"],"code"],
+ ["C31","chk","40 の 2 章","「木・花・水・魚・羊は採集でそろう」と「採れるのは麦だけ」。",["ai","code"],"ai"],
+ ["C32","chk","46 の 4.3〜4.7","各区画の冒頭と「できたもの」の重なり（まとめ切っていない）。",["ai","keep"],"ai"],
+ ["C33","chk","56 の 4 章・2.2","表の数値とスキルの木の節の形を、描くコードまで一つずつ確かめていない。",["ai","keep"],"keep"],
+ ["C34","chk","54 の 3.4.1","伝承の章をそろえた報い（まだ無い）を未決に入れた。",["keep","del"],"keep"],
+ ["C35","chk","37","コマンドの表の「権限」「区分」の欄を確かめていない。",["ai","keep"],"ai"],
+ ["C36","chk","beta_how_to_play","「武器・防具は…敵から手に入ります」と「ドロップなし」の決まり（R1 しだい）。",["ai","keep"],"ai"],
+ ["C37","chk","beta_how_to_play 3b","「0.9 までに入ったもの」の一覧。",["keep","del"],"keep"]
+];
+
+const answers = {};
+let db = null, filter = "all";
+const $ = id => document.getElementById(id);
+
+function render(){
+  const list = $("list"); list.textContent = "";
+  let done = 0;
+  for (const g of GROUPS){
+    const items = ITEMS.filter(it => it[1] === g.id);
+    const shown = items.filter(it => filter === "all" || !answers[it[0]]?.choice);
+    if (!shown.length) continue;
+    const h = document.createElement("h2"); h.textContent = g.title + "（" + items.length + "）"; list.append(h);
+    const d = document.createElement("p"); d.className = "gdesc"; d.textContent = g.desc; list.append(d);
+    for (const it of shown) list.append(card(it));
+  }
+  for (const it of ITEMS) if (answers[it[0]]?.choice) done++;
+  $("count").textContent = done + " / " + ITEMS.length + " 件に回答";
+}
+
+function card(it){
+  const [no,,file,text,opts,rec] = it;
+  const a = answers[no] || {};
+  const el = document.createElement("div"); el.className = "item" + (a.choice ? " done" : "");
+  const head = document.createElement("div"); head.className = "head";
+  const n = document.createElement("span"); n.className = "no"; n.textContent = no;
+  const f = document.createElement("span"); f.className = "file"; f.textContent = file;
+  head.append(n, f);
+  const p = document.createElement("p"); p.className = "text"; p.textContent = text;
+  const o = document.createElement("div"); o.className = "opts"; o.setAttribute("role","group"); o.setAttribute("aria-label", no + " の答え");
+  for (const k of opts){
+    const b = document.createElement("button"); b.type = "button";
+    b.setAttribute("aria-pressed", a.choice === k ? "true" : "false");
+    b.append(OPT[k]);
+    if (k === rec){ const r = document.createElement("span"); r.className = "rec"; r.textContent = "推奨"; b.append(r); }
+    b.addEventListener("click", () => save(no, {choice: a.choice === k ? "" : k}));
+    o.append(b);
+  }
+  const t = document.createElement("textarea"); t.id = "note-" + no; t.placeholder = "メモ（任意）"; t.value = a.note || "";
+  let timer; t.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => save(no, {note: t.value}, true), 700); });
+  el.append(head, p, o, t);
+  return el;
+}
+
+async function save(no, patch, quiet){
+  answers[no] = Object.assign({}, answers[no], patch);
+  if (!quiet) render();
+  if (!db){ $("status").textContent = "保存できません（この表示では保存の仕組みが使えません）"; return; }
+  try{
+    await db.doc("answers/" + no).set(Object.assign({no}, answers[no], {at: Date.now()}));
+    $("status").textContent = "保存しました";
+  }catch(e){ $("status").textContent = "保存に失敗しました。もう一度選んでください"; }
+}
+
+$("f-all").addEventListener("click", () => { filter = "all"; $("f-all").setAttribute("aria-pressed","true"); $("f-open").setAttribute("aria-pressed","false"); render(); });
+$("f-open").addEventListener("click", () => { filter = "open"; $("f-open").setAttribute("aria-pressed","true"); $("f-all").setAttribute("aria-pressed","false"); render(); });
+
+render();
+(async () => {
+  try{ db = await window.claude?.use?.("db"); }catch(e){ db = null; }
+  if (!db){ $("status").textContent = "保存の仕組みが使えない表示です（サインインして開いてください）"; return; }
+  const timer = setTimeout(() => { $("status").textContent = "読み込みに時間がかかっています"; }, 10000);
+  db.collection("answers").onSnapshot(snap => {
+    clearTimeout(timer);
+    snap.docs.forEach(d => { const v = d.data(); if (v && v.no) answers[v.no] = {choice: v.choice || "", note: v.note || ""}; });
+    $("status").textContent = "選ぶとすぐ保存されます";
+    if (!document.activeElement || document.activeElement.tagName !== "TEXTAREA") render();
+  }, () => { clearTimeout(timer); $("status").textContent = "読み込めませんでした"; });
+})();
+</script>
