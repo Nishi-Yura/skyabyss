@@ -83,7 +83,7 @@ def load_bb(path):
     for e in bb["elements"]:
         if e.get("type", "cube") != "cube" or e.get("visibility") is False:
             continue
-        bone, chain = chains.get(e["uuid"], (None, []))
+        bone, chain = chains.get(e["uuid"], (e.get("_bone"), []))
         infl = e.get("inflate", 0)
         frm = [e["from"][i] - infl for i in range(3)]
         to = [e["to"][i] + infl for i in range(3)]
@@ -114,7 +114,7 @@ def pose_pt(p, bone, pose):
     return rot_point(p, r, PIV[bone]) if r else p
 
 
-def render(quads, atlas, yaw, size=360, scale=3.9, pose="stand", cy=40):
+def render(quads, atlas, yaw, size=360, scale=3.9, pose="stand", cy=40, dim=False):
     W = H = size
     col = np.zeros((H, W, 3), np.float32)
     col[:] = BG
@@ -187,16 +187,58 @@ def render(quads, atlas, yaw, size=360, scale=3.9, pose="stand", cy=40):
                 tex[0, 0] = (*c, 255)
             th, tw = tex.shape[:2]
             uvs = [(0, 0), (0, th), (tw, th), (tw, 0)]
-            raster(P, uvs, tex, LIGHT[fn] * 0.8, False)
+            raster(P, uvs, tex, LIGHT[fn] * (0.3 if dim else 0.8), False)
     for bone, P, uvc, face, glow in quads:
         P = [pose_pt(p, bone, pose) if bone in PIV else p for p in P]
         raster(P, uvc, atlas, shade_of(P), glow)
     return Image.fromarray(np.clip(col, 0, 255).astype(np.uint8))
 
 
+PARTS = [  # (見出し, 骨, 中心 y, 倍率) … ゲームの gen_armor_parts.py と同じ 4 部位
+    ("兜", ("armorHead",), 62, 7.0),
+    ("胴", ("armorBody", "armorRightArm", "armorLeftArm"), 36, 6.2),
+    ("脚", ("armorRightLeg", "armorLeftLeg"), 16, 10.5),
+    ("靴", ("armorRightBoot", "armorLeftBoot"), 5, 11.0),
+]
+
+
+def parts_sheet(paths, out, labels=None, S=300):
+    """部位ごとのアップ: 1 組 = 4 部位 x (前・斜め・後ろ)。人形は暗く描いて防具だけを目立たせる。"""
+    views = [(0, "前"), (40, "斜め"), (180, "後ろ")]
+    try:
+        font = ImageFont.truetype("C:/Windows/Fonts/meiryo.ttc", 18)
+    except OSError:
+        font = ImageFont.load_default()
+    cols = len(PARTS) * len(views)
+    sheet = Image.new("RGB", (S * cols, (S + 24) * len(paths) + 24), BG)
+    d = ImageDraw.Draw(sheet)
+    for pi, (pn, _, _, _) in enumerate(PARTS):
+        for vi, (_, vn) in enumerate(views):
+            d.text(((pi * len(views) + vi) * S + 6, 2), f"{pn} {vn}", fill=(160, 170, 190), font=font)
+    for r, p in enumerate(paths):
+        quads, atlas = load_bb(p)
+        y = 24 + r * (S + 24)
+        d.text((6, y + 2), labels[r] if labels else Path(p).stem, fill=(230, 230, 230), font=font)
+        for pi, (pn, bones, cy, sc) in enumerate(PARTS):
+            q = [t for t in quads if t[0] in bones]
+            for vi, (yaw, _) in enumerate(views):
+                im = render(q, atlas, yaw, S, scale=sc * S / 300, cy=cy, dim=True)
+                sheet.paste(im, ((pi * len(views) + vi) * S, y + 24))
+    sheet.save(out)
+    print(out)
+
+
 def main():
     args = sys.argv[1:]
     labels, pose = None, "stand"
+    if "--parts" in args:
+        args.remove("--parts")
+        if "--labels" in args:
+            i = args.index("--labels")
+            labels = args[i + 1].split(",")
+            del args[i:i + 2]
+        parts_sheet(args[1:], args[0], labels)
+        return
     if "--labels" in args:
         i = args.index("--labels")
         labels = args[i + 1].split(",")
