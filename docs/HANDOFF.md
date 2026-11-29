@@ -13,6 +13,7 @@
 - 2026-11-30 夜（**コミットなし・マイクラ未確認**）: 防具の残り 25 組と全武器を、マイクラを開かずに見直した。部位アップは `armor_view.py --parts`（README に 1 行）。防具 18 組を直した: 脚・靴の後ろが無地だった組に飾り（moon_walker・abyss_diver・deepwarden・oldsoldier・mistwalker・stargazer・cloudknight・saltplate・tower_scale・tower_halo・divine/wild lampkeeper）、顔に見えた兜と脚（hanged・ashleather・soot・bellkeeper・fortress・ramfleece の描いた目・光る目・歯の格子・膝の点）。箱は小さなスクリプトで座標を出し Blockbench に place_cube で一括で置いた（筆入れなし）。turn・肌は前と同じか良く、mesh_audit 失敗 0。7 組は見ただけ。
 - 武器: 台帳の craft を実物に合わせた（look5 218・polished 7）。ヒロイックの 2 品に飾りを足した（三日月の短剣・火消しの短剣、`bbpass.py done --edited`）。手入れ済みの案を作り直すと消えるので、低めと見た 6 品は手を付けず一覧にした。
 - 絵は `docs/review/gear_1130_offline/`（`armor_before_after.png`・`weapons_before_after.png`・部位アップの前後）。組ごとの中身と prep の引数は `docs/history/gear_review_2026-11-30_night.md`。次: マイクラで確かめてから直す。
+- 2026-11-30 深夜（938d37ffe、プッシュ済み）: 低めと見た 6 品（虹の杖・雲隠れの爪・星鈴・心杖・顎鎚・双頭の槍）に、手入れを残したまま飾りを足した（`bbpass.py prep` → Blockbench で place_cube → `done --edited`）。虹の杖は青く光る外側の弧、爪は白い雲の形に直した。ゲーム内で確かめた（台本 `tools/shots/gear_1130c.txt`、絵 `docs/review/gear_1130_offline/weapons6_*.png`）。`bbpass.py done --edited` はメッシュの頂点を先に位置で対応させるようにした。次: ユーザーが 6 品の絵を見て判断。
 - 11/21〜11/29 の細かい記録は `docs/history/handoff_now_2026-11-21_to_29.md`。
 
 ## 作り方（決まり。理由はメモリ skyabyss-armor-rebuild）
