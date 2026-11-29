@@ -7,8 +7,10 @@
 - 1.1.6 は 11/29 に main へ出した（PR #26）。今は `m1-sky-pass` で防具・武器の見た目を磨いている。次のリリース（1.1.7 の PR）を出すかはユーザーが決める。
 - 防具 37 組・武器は全部 Blockbench で作り直し済み（武器は look5 218・polished 7）。11/30 夜に防具 18 組と武器 6 品に飾りを足し、12/01 にゲームで確かめた（`docs/review/armor_1201_ingame/<組>.png`、`docs/review/gear_1130_offline/weapons6_*.png`）。
 - 12/01 に書類を全部整理し、判断待ち 93 件をユーザーの答え（帳面 https://claude.ai/artifact/HSH33NUQim9TXBs55zPW45 、db `answers`）どおりに反映した。コードも決まりに合わせた（耐久・修理素材の片づけ、装飾を落とさない、技の枠 4、岩鯨の心臓の死の音、バニラの敵、紙の UI のパック B）。担当ごとの記録は side-session-notes の doc_cleanup_*.md。
+- 12/02 の判断 7 件（帳面 https://claude.ai/artifact/VxvGnw2arxeCi2o94CcoSQ 、全部 a）を反映: 余燼の段階 3 は心臓の間でふだんの冷えを止め残り火は倍率なし（+4/秒）、三つの心臓の倒れる音を被弾の音に、天職の名残を消去、同梱パック C を削除、35 に市の三人と塔守、12 の手ごたえの表を自己テストの値に。11/30 にコミット済み。
 - 12/02（コミットなし）: 武器 6 品はユーザーが全部よいと判断。部位がやや無地だった防具 7 組に Blockbench で飾りを足し、ゲームで撮った（fix src `docs/review/armor_look5/<組>_1202_fix_src.bbmodel`、台本 `tools/shots/armor_parts_1202.txt`、前後の絵 `docs/review/armor_1202_ingame/<組>.png`）: 深淵潜りの靴の前・鐘守の脚と靴の後ろ・霧歩きの脚の前・塔の鱗の脚・要塞の脚・吊られ人の脚・羊毛の靴の後ろ。
-- 防具 7 組の飾りはユーザーが「これでよい」と判断（12/02）。次: コミットとリリースの判断はユーザー。
+- 防具 7 組の飾りはユーザーが「これでよい」と判断（12/02）。
+- 11/30: 新しい jar（版の番号は 1.1.6 のまま、342MB）を `C:/Users/nisimoto/skyabyss_prod` の client と server に入れた（起動の確認はまだ）。次: 1.1.7 を出すかはユーザーが決める。
 
 ## 防具の作り方（look5）
 

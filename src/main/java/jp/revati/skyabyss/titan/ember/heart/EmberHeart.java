@@ -88,6 +88,7 @@ public class EmberHeart extends HeartBoss {
     // 残り火の燃え立ち (温まる代わりの小さな傷。1 秒の予告つき)
     public static final float EMBER_BURN_DAMAGE = 8f;
     public static final float EMBER_HEAT_PER_SECOND = 12f;
+    // 残り火の温もりは倍率をかけない (EmberHeat.Reason.EMBERS)。段階 3 の冷えのあいだ、間ではふだんの冷えが止まるので、残り火の中は +4/秒
     // 段階 3 の冷え: 熱が 1 秒に −8。0 で凍え (移動 −30%、攻撃の速さ −20%)、10 を超えると解ける
     public static final float CHILL_PER_SECOND = 8f;
     public static final float CHILL_FREEZE_AT = 0f;
@@ -1221,6 +1222,8 @@ public class EmberHeart extends HeartBoss {
             }
             if (second) {
                 EmberHeat.cool(player, CHILL_PER_SECOND);
+                // 心臓の冷えがふだんの冷えに代わる (残り火の +12 − 冷え 8 = +4/秒 で凍えが解ける)
+                EmberHeat.holdPassiveCool(player, 30);
             }
             float heat = EmberHeat.get(player);
             boolean was = chilled.contains(player.getUUID());
@@ -1612,7 +1615,7 @@ public class EmberHeart extends HeartBoss {
                 for (ServerPlayer player : server.getEntitiesOfClass(ServerPlayer.class,
                         new AABB(e.x() - EMBER_RADIUS, fy - 1, e.z() - EMBER_RADIUS, e.x() + EMBER_RADIUS, fy + 2, e.z() + EMBER_RADIUS), this::canReach)) {
                     if (Math.hypot(player.getX() - e.x(), player.getZ() - e.z()) <= EMBER_RADIUS && player.getY() < fy + 1.5) {
-                        EmberHeat.add(player, EMBER_HEAT_PER_SECOND, EmberHeat.Reason.HEART);
+                        EmberHeat.add(player, EMBER_HEAT_PER_SECOND, EmberHeat.Reason.EMBERS);
                     }
                 }
             }
@@ -1913,7 +1916,7 @@ public class EmberHeart extends HeartBoss {
     // 倒れるときの声 (tools/gen/sound/gen_mob_voices.py)。die() が鳴らす死の音とは別に重なる
     @Override
     protected SoundEvent getDeathSound() {
-        return MobSounds.EMBER_HEART_VOICE_DEATH.get();
+        return MobSounds.EMBER_HEART_HURT.get();
     }
 
     @Override

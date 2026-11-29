@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.util.INBTSerializable;
 
 // 転生で残るもの (Data Attachment skyabyss:rebirth)。魂盤の節 (転生した順の腕の id)、選んだ恩恵 (順)、導きの欠片、ポーチの余白の中身。
 // 転生の回数そのものは GrowthData.rebirths (レベルと同じ所。表示と経験値のため)。
-// 転生しても消えない (レベル・技・天職だけが戻る)。死んでも引き継ぐ。持ち主のクライアントにだけ同期する
+// 転生しても消えない (レベル・技・点だけが戻る)。死んでも引き継ぐ。持ち主のクライアントにだけ同期する
 public final class SoulData implements INBTSerializable<CompoundTag> {
     public static final int VERSION = 1;
     public static final int SPARE_MAX = 3;

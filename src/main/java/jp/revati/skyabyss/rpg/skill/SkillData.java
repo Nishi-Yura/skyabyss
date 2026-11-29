@@ -708,7 +708,7 @@ public final class SkillData implements INBTSerializable<CompoundTag> {
 
     // ---------------------------------------------------------------- 習得の条件
     public enum LearnResult {
-        OK, UNKNOWN, SEALED, MAX_RANK, NO_POINTS, LEVEL, REQUIRES, CALLING, REBIRTH
+        OK, UNKNOWN, SEALED, MAX_RANK, NO_POINTS, LEVEL, REQUIRES, REBIRTH
     }
 
     public LearnResult canLearn(Skill skill, int level) {
@@ -726,7 +726,7 @@ public final class SkillData implements INBTSerializable<CompoundTag> {
             return LearnResult.REBIRTH;
         }
         if (rank(skill) >= rankLimit(skill)) {
-            return rank(skill) >= skill.maxRank ? LearnResult.MAX_RANK : LearnResult.CALLING;
+            return LearnResult.MAX_RANK;
         }
         if (level < skill.minLevel) {
             return LearnResult.LEVEL;
@@ -774,7 +774,7 @@ public final class SkillData implements INBTSerializable<CompoundTag> {
         return runeAvailable(skill) && Rune.valid(skill, index) && (index != Rune.MASTERY || masteryLevel(skill) >= SkillRules.MASTERY_RUNE_LEVEL);
     }
 
-    // 画面の試着 (仮振り) 用の写し。技の段・刻印・キーストーン・天職・熟練・追加の点・開いた木だけ
+    // 画面の試着 (仮振り) 用の写し。技の段・刻印・キーストーン・熟練・追加の点・開いた木だけ
     public SkillData copyOf() {
         SkillData c = new SkillData();
         nodes.forEach((k, v) -> c.nodes.put(k, new LinkedHashSet<>(v)));

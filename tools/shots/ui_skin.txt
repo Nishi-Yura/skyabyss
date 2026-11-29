@@ -1,4 +1,4 @@
-# バニラの画面の絵柄 (tools/ui/gen_vanilla_skin.py の A/C) を撮る。SKYABYSS_UI_SKIN=a|c|none ./gradlew runShots -Pscript=tools/shots/ui_skin.txt -PshotsName=ui_skin_<案>
+# バニラの画面の絵柄 (tools/ui/gen_vanilla_skin.py の A) を撮る。SKYABYSS_UI_SKIN=a|none ./gradlew runShots -Pscript=tools/shots/ui_skin.txt -PshotsName=ui_skin_<案>
 world uiskin flat
 size 1280 720
 timeout 400

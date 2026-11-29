@@ -380,7 +380,6 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
         int skillPts = jp.revati.skyabyss.rpg.skill.SkillManager.get(minecraft.player).spentPoints();
         y = line(g, x, y, w, SOFT, Component.translatable("gui.skyabyss.rebirth.reset.level", Math.round((1 - RebirthRules.xpScale(n + 1)) * 100)));
         y = line(g, x, y, w, SOFT, Component.translatable("gui.skyabyss.rebirth.reset.points", skillPts, gd.spentPoints()));
-        y = line(g, x, y, w, SOFT, Component.translatable("gui.skyabyss.rebirth.reset.calling"));
         y += Golden.S5;
         g.drawString(font, Component.translatable("gui.skyabyss.rebirth.power_title"), x, Golden.textY(y, ROW), GOLD, false);
         y += ROW;

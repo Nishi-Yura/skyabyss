@@ -44,7 +44,8 @@ public final class EmberHeat {
         FIRE_KEY,       // 火の鍵を受け取った (+20)
         LIVE_COAL,      // 熾を持っている (1 秒に +1)
         SMITH,          // 鍛え手の技
-        HEART,          // 心臓の技 (残り火を含む)
+        HEART,          // 心臓の技
+        EMBERS,         // 心臓の残り火の温もり (倍率をかけない。段階 3 の凍えを解くため。13 の 16 章)
         OTHER
     }
 
@@ -60,7 +61,27 @@ public final class EmberHeat {
     // 最後に送った値 (変わったときだけ送る)
     private static final Map<UUID, Float> SENT = new HashMap<>();
 
+    // ふだんの冷えを止めている人と、止める終わりの時刻 (段階 3 の心臓の間。心臓の冷えが代わりに効く)
+    private static final Map<UUID, Long> HOLD_COOL = new HashMap<>();
+
     private EmberHeat() {
+    }
+
+    // ふだんの冷え (PASSIVE_COOL) を ticks のあいだ止める。余燼の心臓が段階 3 のあいだ、間にいる人へ毎秒呼ぶ
+    public static void holdPassiveCool(ServerPlayer player, int ticks) {
+        HOLD_COOL.put(player.getUUID(), player.serverLevel().getGameTime() + ticks);
+    }
+
+    public static boolean passiveCoolHeld(ServerPlayer player) {
+        Long until = HOLD_COOL.get(player.getUUID());
+        if (until == null) {
+            return false;
+        }
+        if (player.serverLevel().getGameTime() >= until) {
+            HOLD_COOL.remove(player.getUUID());
+            return false;
+        }
+        return true;
     }
 
     // ---------------------------------------------------------------- API
@@ -143,6 +164,9 @@ public final class EmberHeat {
 
     // たまり方の倍率。火炎耐性 0.5 と角杯 0.6 は強いほうだけ、鎧 0.7・外套 0.75 は重ねる。下限 0.4
     static float gainMultiplier(ServerPlayer player, Reason reason) {
+        if (reason == Reason.EMBERS) {
+            return 1f;
+        }
         double ex = player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE) ? 0.5 : 1.0;
         for (var m : EXCLUSIVE) {
             ex = Math.min(ex, m.applyAsDouble(player));
@@ -212,7 +236,11 @@ public final class EmberHeat {
             case WATER -> cool(player, WATER_COOL * dt);
             case REST -> {
             }
-            case NONE -> cool(player, PASSIVE_COOL * dt);
+            case NONE -> {
+                if (!passiveCoolHeld(player)) {
+                    cool(player, PASSIVE_COOL * dt);
+                }
+            }
         }
         float h = get(player);
         UUID id = player.getUUID();

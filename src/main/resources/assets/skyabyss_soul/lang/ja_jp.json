@@ -59,7 +59,6 @@
   "gui.skyabyss.rebirth.reset_title": "戻るもの",
   "gui.skyabyss.rebirth.reset.level": "Lv 1 へ（経験値 −%s%%）",
   "gui.skyabyss.rebirth.reset.points": "SP %1$s / 力の点 %2$s",
-  "gui.skyabyss.rebirth.reset.calling": "天職（選び直し）",
   "gui.skyabyss.rebirth.power_title": "魂盤の力",
   "gui.skyabyss.rebirth.power_none": "まだない",
   "gui.skyabyss.rebirth.fx.damage": "与ダメージ +%s%%",

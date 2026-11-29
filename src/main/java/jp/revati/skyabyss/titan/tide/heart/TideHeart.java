@@ -1569,7 +1569,7 @@ public class TideHeart extends HeartBoss {
     // 倒れるときの声 (tools/gen/sound/gen_mob_voices.py)。die() が鳴らす死の音とは別に重なる
     @Override
     protected SoundEvent getDeathSound() {
-        return MobSounds.TIDE_HEART_VOICE_DEATH.get();
+        return MobSounds.TIDE_HEART_HURT.get();
     }
 
     @Override
