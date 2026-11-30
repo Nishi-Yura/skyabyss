@@ -1,0 +1,31 @@
+{
+  "npc": "skyabyss:guest_storm_hutkeeper",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch3m_h1",
+      "if": {
+        "type": "quest",
+        "quest": "ch3/ridge_hut",
+        "is": "active",
+        "stage": "ask"
+      }
+    }
+  ],
+  "nodes": {
+    "ch3m_h1": {
+      "face": "grave",
+      "next": "ch3m_h2"
+    },
+    "ch3m_h2": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}

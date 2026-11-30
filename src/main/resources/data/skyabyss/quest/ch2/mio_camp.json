@@ -1,0 +1,73 @@
+{
+  "category": "main",
+  "chapter": "titan_tide",
+  "order": 26,
+  "giver": "skyabyss:guest_tide_ferryman",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "type": "quest",
+        "quest": "ch2/torn_nets",
+        "is": "done"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "camp",
+      "xp": 30,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@mio_camp",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 50,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:bandit",
+            "skyabyss:bandit_archer",
+            "skyabyss:bandit_chief"
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "read",
+          "type": "lore",
+          "targets": [
+            "roads/brothers_2"
+          ]
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 30,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 20
+      }
+    ]
+  }
+}

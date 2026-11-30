@@ -183,7 +183,8 @@ public final class Ch4GroundSelfTest {
         List<String> stages = ember == null ? List.of() : ember.stages().stream().map(QuestDef.Stage::id).toList();
         check(f, stages.equals(List.of("rumor", "prepare", "see", "board", "heart", "key")), "main_ember should be rumor → prepare → see → board → heart → key (" + stages + ")");
         QuestDef key = QuestManager.quest("main_key");
-        check(f, key != null && key.stages().get(0).objectives().size() == 2, "main_key should ask for both answers (storyteller and Isana)");
+        check(f, key != null && key.stages().get(0).objectives().size() == 2 && "any".equals(key.stages().get(0).mode()),
+                "main_key should take either answer (storyteller or Isana)");
         // 文 (日英)
         List<String> keys = new ArrayList<>(List.of("quest.skyabyss.ch4.fire_draught.brew.potion", "quest.skyabyss.ch4.fire_draught.show.talk",
                 "quest.skyabyss.ch4.forge_ruins.pit.page", "quest.skyabyss.ch4.forge_ruins.tell.talk", "quest.skyabyss.ch4.ash_road.trace.marks",
@@ -257,13 +258,14 @@ public final class Ch4GroundSelfTest {
         check(f, QuestLog.of(p).entry(Ch4Ground.Q_DRAUGHT).done && Lore.state(p).has(Ch4Ground.PAGE_DRAUGHT),
                 "showing the draughts did not finish the draught quest with the ash people's draught page");
         check(f, !PrepQuests.ready(p, 4), "one trail step made chapter 4 ready");
-        // 炉跡: 頁 → 語り部に見せる
+        // 炉跡: 頁 → 職人に見せる
         check(f, "pit".equals(DeadForgePit.stageOf(p, Ch4Ground.Q_FORGE)), "the forge quest should start at the pit");
         Lore.unlock(p, Ch4Ground.PAGE_FORGE, false);
         Quests.poll(p, true);
         check(f, "tell".equals(DeadForgePit.stageOf(p, Ch4Ground.Q_FORGE)), "the forge page did not move the forge quest to tell");
-        Quests.onTalk(p, "skyabyss:storyteller", "ch4g_forge_read2");
-        check(f, QuestLog.of(p).entry(Ch4Ground.Q_FORGE).done, "showing the page did not finish the forge quest");
+        // 頁は坑の口の職人に見せる (都へ戻らない。docs/design/42 の 2 章)
+        Quests.onTalk(p, "skyabyss:artisan", "ch4m_a1");
+        check(f, QuestLog.of(p).entry(Ch4Ground.Q_FORGE).done, "showing the page to the artisan did not finish the forge quest");
         check(f, PrepQuests.ready(p, 4) && Growth.get(p).discoveries.contains("prep_ready:4"), "the two chapter-4 steps did not raise ch4_ready");
         // サブ: 灰の道の標 5、灰ひきずり (窯の跡)
         Quests.start(p, Ch4Ground.Q_ROAD);
@@ -447,18 +449,29 @@ public final class Ch4GroundSelfTest {
             Quests.onTalk(p, "skyabyss:whale_chaser", "ms_c_ember2");
             Quests.poll(p, true);
             check(f, "prepare".equals(stage(p, "main_ember")), "the rumor did not move main_ember to the chapter-4 preparations: " + stage(p, "main_ember"));
+            // 土地のメイン (docs/design/42 の 2 章): 灰炉の村と鉄の野営が先。鉄の野営のあとで火除けの薬、薬がそろうと東への道の途中の灰像の坑道
+            check(f, QuestLog.of(p).entry("ch4/ash_village") != null && QuestLog.of(p).entry("ch4/iron_camp") != null
+                    && QuestLog.of(p).entry(Ch4Ground.Q_DRAUGHT) == null, "after the rumor the village and the iron camp should open before the fire draught");
+            finish(p, "ch4/ash_village");
+            finish(p, "ch4/iron_camp");
+            Quests.poll(p, true);
+            check(f, QuestLog.of(p).entry("ch4/idol_mine") == null, "the idol mine should wait until the draughts are in hand (it lies on the way east)");
             check(f, QuestLog.of(p).entry(Ch4Ground.Q_DRAUGHT) != null && QuestLog.of(p).entry(Ch4Ground.Q_FORGE) == null,
-                    "after the rumor only the fire draught should be open (forge " + QuestLog.of(p).entry(Ch4Ground.Q_FORGE) + ")");
+                    "after the iron camp only the fire draught should be open (forge " + QuestLog.of(p).entry(Ch4Ground.Q_FORGE) + ")");
             check(f, QuestLog.of(p).entry("ch4/fragments") != null && !QuestManager.quest("ch4/fragments").main(), "the key talk should open as a side quest after the rumor");
             p.getInventory().add(firePotion(false));
             p.getInventory().add(firePotion(false));
             Quests.poll(p, true);
+            Quests.poll(p, false);
+            check(f, QuestLog.of(p).entry("ch4/idol_mine") != null, "the idol mine did not open once the draughts were in hand: " + stage(p, Ch4Ground.Q_DRAUGHT));
+            finish(p, "ch4/idol_mine");
             Quests.onTalk(p, "skyabyss:artisan", "ch4g_draught_show");
             Quests.poll(p, true);
             check(f, "pit".equals(stage(p, Ch4Ground.Q_FORGE)), "the forge ruins did not open after the fire draught: " + stage(p, Ch4Ground.Q_FORGE));
             Lore.unlock(p, Ch4Ground.PAGE_FORGE, false);
             Quests.poll(p, true);
-            Quests.onTalk(p, "skyabyss:storyteller", "ch4g_forge_read2");
+            // 炉跡の頁は坑の口の職人に見せる (都へ戻らない)
+            Quests.onTalk(p, "skyabyss:artisan", "ch4m_a1");
             Quests.poll(p, true);
             check(f, PrepQuests.ready(p, 4) && "see".equals(stage(p, "main_ember")), "the chapter-4 trail steps did not finish the preparations: " + stage(p, "main_ember"));
             Lore.unlock(p, "chapter1/ember", false);
@@ -473,6 +486,8 @@ public final class Ch4GroundSelfTest {
             Progression.onTitanStopped(server, List.of(p.getUUID()), Titans.EMBER);
             Quests.poll(p, true);
             check(f, "key".equals(stage(p, "main_ember")), "stilling the ember heart did not move to key: " + stage(p, "main_ember"));
+            check(f, "tell".equals(stage(p, "ch4/ash_return")), "stilling the ember heart did not open ch4/ash_return: " + stage(p, "ch4/ash_return"));
+            finish(p, "ch4/ash_return");
             int have = SkyKey.fragmentsHeld(p);
             if (have < SkyKey.FRAGMENTS) {
                 p.getInventory().add(new ItemStack(ModItems.SKY_KEY_FRAGMENT.get(), SkyKey.FRAGMENTS - have));
@@ -480,13 +495,10 @@ public final class Ch4GroundSelfTest {
             check(f, SkyKey.ready(p) && SkyKey.assemble(p, false), "the key did not form at stage 4 with four fragments");
             Quests.poll(p, true);
             check(f, "done".equals(stage(p, "main_ember")) && "show".equals(stage(p, "main_key")), "the key did not finish main_ember and open main_key");
-            // 天の鍵: 語り部の答え (返せ) だけでは終わらず、イサナの答え (眠らせてよいのか) で終わる
+            // 天の鍵: 都の語り部か鯨見のイサナの、どちらか一人に見せれば済む (土地を出て五章の都へ向かう流れ)
             Quests.onTalk(p, "skyabyss:storyteller", "ms_key4");
             Quests.poll(p, true);
-            check(f, "show".equals(stage(p, "main_key")), "main_key finished without Isana's answer");
-            Quests.onTalk(p, "skyabyss:whale_chaser", "ms_c_key3");
-            Quests.poll(p, true);
-            check(f, "done".equals(stage(p, "main_key")), "Isana's answer did not finish main_key");
+            check(f, "done".equals(stage(p, "main_key")), "the storyteller's answer did not finish main_key");
             for (QuestDef d : QuestManager.all()) {
                 if (d.main() && Chapters.EMBER.id().equals(d.chapter())) {
                     check(f, "done".equals(stage(p, d.id())), "chapter-4 main quest " + d.id() + " is not done at the end: " + stage(p, d.id()));
@@ -709,5 +721,12 @@ public final class Ch4GroundSelfTest {
         unforce(server.overworld());
         report("ch4 ground (sites later)", f, "the forge page after the clear");
         return true;
+    }
+    // 土地のメインを段ごとに進めて終える (中身は tools/gen/story/gen_land_mains.py)
+    private static void finish(net.minecraft.server.level.ServerPlayer p, String id) {
+        for (int i = 0; i < 12 && QuestLog.of(p).entry(id) != null && !QuestLog.of(p).entry(id).done; i++) {
+            Quests.forceStage(p, id);
+        }
+        Quests.poll(p, true);
     }
 }

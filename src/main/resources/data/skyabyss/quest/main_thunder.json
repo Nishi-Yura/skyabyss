@@ -17,6 +17,14 @@
           "type": "talk",
           "target": "skyabyss:storyteller",
           "topic": "ms_thunder2"
+        },
+        {
+          "id": "town",
+          "type": "condition",
+          "if": {
+            "type": "in_town",
+            "town": "storm"
+          }
         }
       ],
       "xp": 70,
@@ -36,7 +44,8 @@
             "titan": "thunder_wing"
           }
         ]
-      }
+      },
+      "mode": "any"
     },
     {
       "id": "prepare",
@@ -163,7 +172,7 @@
     }
   ],
   "reward": {
-    "xp": 720,
+    "xp": 420,
     "affinity": {
       "skyabyss:storyteller": 5,
       "skyabyss:whale_chaser": 5

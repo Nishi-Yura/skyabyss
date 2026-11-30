@@ -33,11 +33,12 @@
           "target": "skyabyss:whale_chaser",
           "topic": "ms_c_key3"
         }
-      ]
+      ],
+      "mode": "any"
     }
   ],
   "reward": {
-    "xp": 1000,
+    "xp": 860,
     "affinity": {
       "skyabyss:storyteller": 5,
       "skyabyss:whale_chaser": 5

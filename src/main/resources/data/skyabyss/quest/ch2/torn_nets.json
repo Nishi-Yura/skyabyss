@@ -1,0 +1,78 @@
+{
+  "category": "main",
+  "chapter": "titan_tide",
+  "order": 22,
+  "giver": "skyabyss:guest_tide_ferryman",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "type": "quest",
+        "quest": "ch2/harbor_light",
+        "is": "done"
+      },
+      {
+        "type": "not",
+        "of": {
+          "type": "quest",
+          "quest": "ch2/ebb_boat",
+          "is": "started"
+        }
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "ask",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_tide_ferryman",
+          "topic": "ch2m_f1"
+        }
+      ]
+    },
+    {
+      "id": "huts",
+      "xp": 30,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@net_huts",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 40,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:reef_scuttler"
+          ],
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 20,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 15
+      }
+    ]
+  }
+}

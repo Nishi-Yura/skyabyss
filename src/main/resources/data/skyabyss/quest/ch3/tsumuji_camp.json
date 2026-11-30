@@ -1,0 +1,85 @@
+{
+  "category": "main",
+  "chapter": "titan_storm",
+  "order": 37,
+  "giver": "skyabyss:guest_storm_elder",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "type": "quest",
+        "quest": "ch3/kite_village",
+        "is": "done"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "camp",
+      "xp": 30,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@tsumuji_camp",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 40,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:bandit",
+            "skyabyss:bandit_archer",
+            "skyabyss:bandit_chief"
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "read",
+          "type": "lore",
+          "targets": [
+            "roads/brothers_3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@strike_tower",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 40,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 20
+      }
+    ]
+  }
+}

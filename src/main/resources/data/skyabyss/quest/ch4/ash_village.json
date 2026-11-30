@@ -1,0 +1,85 @@
+{
+  "category": "main",
+  "chapter": "titan_ember",
+  "order": 41,
+  "giver": "skyabyss:guest_town_guide_ember",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "type": "quest",
+        "quest": "main_ember",
+        "is": "started"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "arrive",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "arrive",
+          "type": "condition",
+          "if": {
+            "type": "in_town",
+            "town": "ember"
+          }
+        }
+      ]
+    },
+    {
+      "id": "survivor",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_ember_survivor",
+          "topic": "ch4m_s1"
+        }
+      ]
+    },
+    {
+      "id": "graves",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@ash_graves",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:cinder_mite",
+            "skyabyss:ash_husk"
+          ],
+          "count": 5
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 20,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 20
+      }
+    ]
+  }
+}

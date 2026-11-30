@@ -1,0 +1,75 @@
+{
+  "category": "main",
+  "chapter": "titan_ember",
+  "order": 44,
+  "giver": "skyabyss:guest_ember_survivor",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "type": "quest",
+        "quest": "ch4/ash_village",
+        "is": "done"
+      },
+      {
+        "type": "any",
+        "of": [
+          {
+            "type": "quest",
+            "quest": "ch4/fire_draught",
+            "is": "active",
+            "stage": "show"
+          },
+          {
+            "type": "quest",
+            "quest": "ch4/fire_draught",
+            "is": "done"
+          }
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "mine",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@idol_mine",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:basalt_scorpion",
+            "skyabyss:ember_spitter"
+          ],
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 20,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 25
+      }
+    ]
+  }
+}

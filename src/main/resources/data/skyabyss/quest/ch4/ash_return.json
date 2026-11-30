@@ -1,0 +1,63 @@
+{
+  "category": "main",
+  "chapter": "titan_ember",
+  "order": 46,
+  "giver": "skyabyss:guest_ember_survivor",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stilled",
+        "titan": "ember"
+      },
+      {
+        "type": "stage",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "type": "not",
+        "of": {
+          "type": "quest",
+          "quest": "main_key",
+          "is": "done"
+        }
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "tell",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_ember_survivor",
+          "topic": "ch4m_r1"
+        }
+      ]
+    },
+    {
+      "id": "forge",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@soot_forge",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 30,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 30
+      }
+    ]
+  }
+}

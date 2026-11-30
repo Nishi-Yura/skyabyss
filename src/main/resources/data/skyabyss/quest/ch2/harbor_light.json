@@ -1,0 +1,104 @@
+{
+  "category": "main",
+  "chapter": "titan_tide",
+  "order": 21,
+  "giver": "skyabyss:guest_town_guide_tide",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "type": "quest",
+        "quest": "main_tide",
+        "is": "started"
+      },
+      {
+        "type": "not",
+        "of": {
+          "type": "quest",
+          "quest": "main_tide",
+          "is": "active",
+          "stage": "rumor"
+        }
+      },
+      {
+        "type": "not",
+        "of": {
+          "type": "quest",
+          "quest": "ch2/salt_road",
+          "is": "started"
+        }
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "arrive",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "arrive",
+          "type": "condition",
+          "if": {
+            "type": "in_town",
+            "town": "tide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "isana",
+      "skip_if": {
+        "type": "flag",
+        "flag": "c2_h_first_told",
+        "npc": "skyabyss:whale_chaser"
+      },
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:whale_chaser",
+          "topic": "c2_h_first1"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "xp": 30,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@ferry_light",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "keeper",
+      "xp": 0,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_tide_lightkeeper",
+          "topic": "ch2m_k1"
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 30,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 10
+      }
+    ]
+  }
+}

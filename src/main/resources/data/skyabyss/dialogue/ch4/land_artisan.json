@@ -1,0 +1,31 @@
+{
+  "npc": "skyabyss:artisan",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch4m_a1",
+      "if": {
+        "type": "quest",
+        "quest": "ch4/forge_ruins",
+        "is": "active",
+        "stage": "tell"
+      }
+    }
+  ],
+  "nodes": {
+    "ch4m_a1": {
+      "face": "neutral",
+      "next": "ch4m_a2"
+    },
+    "ch4m_a2": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}

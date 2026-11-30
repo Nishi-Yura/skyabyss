@@ -1,0 +1,83 @@
+{
+  "category": "main",
+  "chapter": "titan_storm",
+  "order": 32,
+  "giver": "skyabyss:guest_storm_hutkeeper",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "type": "quest",
+        "quest": "ch3/kite_village",
+        "is": "done"
+      },
+      {
+        "type": "not",
+        "of": {
+          "type": "quest",
+          "quest": "ch3/lightning_pillars",
+          "is": "started"
+        }
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "ask",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_storm_hutkeeper",
+          "topic": "ch3m_h1"
+        }
+      ]
+    },
+    {
+      "id": "hut",
+      "xp": 30,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@ridge_hut",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 50,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:static_puff",
+            "skyabyss:storm_jelly"
+          ],
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 50,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 15
+      },
+      {
+        "item": "skyabyss:town_bread",
+        "count": 3
+      }
+    ]
+  }
+}

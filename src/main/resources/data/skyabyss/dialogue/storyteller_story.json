@@ -31,10 +31,32 @@
     },
     {
       "if": {
-        "type": "quest",
-        "quest": "main_key",
-        "is": "active",
-        "stage": "show"
+        "type": "any",
+        "of": [
+          {
+            "type": "quest",
+            "quest": "main_key",
+            "is": "active",
+            "stage": "show"
+          },
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "quest",
+                "quest": "main_key",
+                "is": "done"
+              },
+              {
+                "type": "not",
+                "of": {
+                  "type": "lore",
+                  "entry": "chapter1/fifth_verse"
+                }
+              }
+            ]
+          }
+        ]
       },
       "node": "ms_key"
     },

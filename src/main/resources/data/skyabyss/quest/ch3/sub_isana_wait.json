@@ -1,7 +1,7 @@
 {
-  "category": "sub",
+  "category": "main",
   "chapter": "titan_storm",
-  "order": 46,
+  "order": 36,
   "giver": "skyabyss:whale_chaser",
   "min_stage": 2,
   "unlock": {
@@ -36,7 +36,7 @@
     }
   ],
   "reward": {
-    "xp": 360,
+    "xp": 280,
     "affinity": {
       "skyabyss:whale_chaser": 5
     }

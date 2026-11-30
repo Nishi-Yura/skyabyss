@@ -34,8 +34,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 // 二章の地上。二章の跡地 (都の東の浜) に世界で一つずつ置く。
 //   支度の段 (メインの段。順不同。PrepQuests の章の表)
-//     ch2/salt_road (塩の道。語り部)  塩の道の標 5 (SaltVault が蔵から浜へ並べる) → 沈んだ塩の蔵の奥の刻み (伝承 ch2/salt_vault) + 潮の番人 (蔵のクリア)
-//     ch2/ebb_boat  (船と貝。イサナ)  船を作る (#minecraft:boats) → 沖の難破船 (Wreck) の箱で潮の民の頁 (ch2/wreck_page) + 潮見の貝を持つ
+//     ch2/salt_road (塩の道。灯台守。前に土地のメイン ch2/harbor_light・ch2/torn_nets がある。docs/design/42 の 2 章)  塩の道の標 5 (SaltVault が蔵から浜へ並べる) → 沈んだ塩の蔵の奥の刻み (伝承 ch2/salt_vault) + 潮の番人 (蔵のクリア)
+//     ch2/ebb_boat  (船と貝。渡し守。舟は網干し小屋の頼みで借りる)  船を作る (#minecraft:boats) → 沖の難破船 (Wreck) の箱で潮の民の頁 (ch2/wreck_page) + 潮見の貝を持つ
 //     二本そろうと合図 ch2_ready (進捗 tide_trail)
 //   場所 (ChapterSites.atGround。跡地の中心からの距離)
 //     沈んだ塩の蔵 ch2_salt_vault (90〜150、水辺)    小さなダンジョン (SaltVault)。入口の間・塩樽の間・奥の間。潮の喉は世界の潮で乾く/沈む (ふさがない)

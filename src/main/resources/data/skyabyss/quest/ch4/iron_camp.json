@@ -1,0 +1,105 @@
+{
+  "category": "main",
+  "chapter": "titan_ember",
+  "order": 42,
+  "giver": "skyabyss:guest_ember_watch",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 3,
+        "max": 3
+      },
+      {
+        "type": "quest",
+        "quest": "main_ember",
+        "is": "started"
+      },
+      {
+        "type": "not",
+        "of": {
+          "type": "quest",
+          "quest": "ch4/fire_draught",
+          "is": "started"
+        }
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "ask",
+      "xp": 0,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_ember_watch",
+          "topic": "ch4m_w1"
+        }
+      ]
+    },
+    {
+      "id": "camp",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@kurogane_camp",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:bandit",
+            "skyabyss:bandit_archer",
+            "skyabyss:bandit_chief"
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "read",
+          "type": "lore",
+          "targets": [
+            "roads/brothers_4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "xp": 0,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_ember_watch",
+          "topic": "ch4m_w3"
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 20,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 25
+      }
+    ]
+  }
+}

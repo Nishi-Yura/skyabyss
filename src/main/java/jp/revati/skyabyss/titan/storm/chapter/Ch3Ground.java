@@ -44,7 +44,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 //   避雷の塔の跡 (StormSites.RUIN) は部品を ch3_rod_tower に替え、台 4・銅の戸・避雷の見本の柱を足した (LightningPillars)
 //
 // ---------------------------------------------------------------- 支度の段 (メインの段。順不同。PrepQuests の三章の 3 本)
-//   ch3/lightning_pillars (語り部)  台に避雷針 4 本 (合図 ch3_pillar ×4) → 戸の奥の風の民の書 (伝承 ch3/stayer_returns)
+//   ch3/lightning_pillars (里の長。前に土地のメイン ch3/kite_village・ch3/ridge_hut。docs/design/42 の 2 章)  台に避雷針 4 本 (合図 ch3_pillar ×4) → 戸の奥の風の民の書 (伝承 ch3/stayer_returns)
 //   ch3/scorched_watch    (職人)    焼けた見張り塔を抜ける (伝承 ch3/scorched_watch) → 職人に頁を見せる
 //   ch3/sky_stone         (イサナ)  雷拾いの原から硝子の筋をたどり、風読みの崖のそばの巣で空石 5 (GleanerNest)。市の空石 5 か空石の鱗の胴でもよい
 //   三本そろうと合図 ch3_ready (進捗 storm_trail)。竜骨の間の入口の遅れた影は MirrorLag、イサナの決意と語り部の数え歌は会話の足し書き (dialogue/ch3/*_ground.json)

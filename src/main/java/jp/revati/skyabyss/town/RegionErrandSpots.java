@@ -44,30 +44,45 @@ public final class RegionErrandSpots {
             }
         }
         for (QuestDef def : QuestManager.all()) {
-            if (!def.id().startsWith("town/") || def.giver() == null) {
+            // 町・野営・集落の頼み (town/) と、二〜四章の土地の頼み (ch2〜ch4/。docs/design/42 の 2 章。依頼主が職人・イサナでも、名のある場所と町の人は指す)
+            boolean town = def.id().startsWith("town/");
+            boolean land = def.id().startsWith("ch2/") || def.id().startsWith("ch3/") || def.id().startsWith("ch4/");
+            if (!town && !land) {
                 continue;
             }
-            String giver = def.giver().startsWith(SkyAbyss.MODID + ":guest_") ? def.giver().substring(SkyAbyss.MODID.length() + 7) : null;
+            String giver = def.giver() != null && def.giver().startsWith(SkyAbyss.MODID + ":guest_") ? def.giver().substring(SkyAbyss.MODID.length() + 7) : null;
             RegionFolk.Folk folk = giver == null ? null : RegionFolk.byId(giver);
-            if (folk == null) {
+            if (folk == null && town) {
                 continue;
             }
-            BlockPos home = standOf(over, folk);
+            BlockPos home = folk == null ? null : standOf(over, folk);
             // 頼んだ人の居場所 (場所の決まっていない段の標の行き先。client/quest/ObjectiveStrip)
             if (home != null) {
                 out.put(def.id() + "/giver", home);
             }
+            // 土地の頼みでは、場所へ着いたあとの「払う」「読む」段も、着いた場所を指し続ける
+            BlockPos last = null;
             for (QuestDef.Stage st : def.stages()) {
+                boolean found = false;
                 for (int i = 0; i < st.objectives().size(); i++) {
                     QuestDef.Objective ob = st.objectives().get(i);
-                    if (!ob.type().equals("signal") || ob.targets().isEmpty()) {
+                    if (ob.targets().isEmpty()) {
                         continue;
                     }
-                    BlockPos at = spotOf(over, ob.targets().get(0), home);
+                    String signal = ob.type().equals("signal") ? ob.targets().get(0)
+                            // 土地の町の人に話す段は、その人の立つ所
+                            : land && ob.type().equals("talk") && ob.targets().get(0).startsWith(SkyAbyss.MODID + ":guest_")
+                                    ? "town_hand:" + ob.targets().get(0).substring(SkyAbyss.MODID.length() + 1) : null;
+                    BlockPos at = signal == null ? null : spotOf(over, signal, home);
                     if (at != null) {
                         out.putIfAbsent(def.id() + "/" + st.id(), at);
                         out.put(def.id() + "/" + st.id() + "#" + i, at);
+                        found = true;
+                        last = signal.startsWith("poi:") ? at : null;
                     }
+                }
+                if (land && !found && last != null && st.objectives().stream().allMatch(o -> o.type().equals("kill") || o.type().equals("lore"))) {
+                    out.putIfAbsent(def.id() + "/" + st.id(), last);
                 }
             }
         }

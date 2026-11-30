@@ -1,0 +1,105 @@
+{
+  "category": "main",
+  "chapter": "titan_storm",
+  "order": 31,
+  "giver": "skyabyss:guest_town_guide_storm",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "type": "quest",
+        "quest": "main_thunder",
+        "is": "started"
+      },
+      {
+        "type": "not",
+        "of": {
+          "type": "quest",
+          "quest": "ch3/lightning_pillars",
+          "is": "started"
+        }
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "arrive",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "arrive",
+          "type": "condition",
+          "if": {
+            "type": "in_town",
+            "town": "storm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "elder",
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_storm_elder",
+          "topic": "ch3m_e1"
+        }
+      ]
+    },
+    {
+      "id": "barrow",
+      "xp": 30,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@windcut_barrow",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "isana",
+      "skip_if": {
+        "type": "any",
+        "of": [
+          {
+            "type": "flag",
+            "flag": "c_ch3_asked",
+            "npc": "skyabyss:whale_chaser"
+          },
+          {
+            "type": "quest",
+            "quest": "ch3/sub_isana_wait",
+            "is": "started"
+          }
+        ]
+      },
+      "xp": 20,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:whale_chaser",
+          "topic": "ch3_wait_offer"
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 40,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 10
+      }
+    ]
+  }
+}
