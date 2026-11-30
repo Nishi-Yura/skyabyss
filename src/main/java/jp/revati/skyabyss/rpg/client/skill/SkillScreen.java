@@ -902,8 +902,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     // ---------------------------------------------------------------- 描画
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // 板は render の中で、窓に合わせた変換の中で描く (描くのと当たりを一つの変換にする)
-        super.renderBackground(g, mouseX, mouseY, partialTick);
+        // 板は render の中で、窓に合わせた変換の中で描く (描くのと当たりを一つの変換にする)。後ろは窓の全体を暗くする (鐘の譜面)
+        Paper.dim(g, width, height);
     }
 
     // 囲み (ツールチップ) は変換の外で、画面の座標へ描く (変換の中では窓の端で切れる)
@@ -934,8 +934,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 coverAt = nowR + 60;
             }
         }
-        // 札: 入るときは 220ms で少し行き過ぎて止まり、出るときは 140ms で右へ抜ける
-        float cardT = cardShown ? SkillStage.back((nowR - cardAt) / 220f) : 1f - SkillStage.out((nowR - cardAt) / 140f);
+        // 札は滑らずに出し入れする (docs/design/56 の 2.1「動き」)
+        float cardT = cardShown ? 1f : 0f;
         int cardDx = Math.round((1f - cardT) * 110f);
         int target = Math.max(118, Math.min(INFO.bottom(), needBottom + Golden.S3 + Golden.BTN + Golden.S5));
         cardBottom = cardT < 0.3f ? target : cardBottom + (target - cardBottom) * 0.35f;
@@ -985,7 +985,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 lastInfoKey = infoKey;
             }
             // 中身が替わると、字が右から 8 だけ滑りこむ (180ms)。札は札ごと動く
-            int slide = Math.round((1f - out((nowI - infoSwapAt) / 180f)) * 8f);
+            int slide = 0;
             if (cardShown) {
                 g.pose().pushPose();
                 g.pose().translate(slide + cardDx, 0, 0);
@@ -1014,7 +1014,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int by0 = top + BOARD_VY - 2;
             int bx1 = left + BOARD_VX + BOARD_VW + 1;
             int by1 = top + BOARD_VY + BOARD_VH + 1;
-            int ph = (int) ((net.minecraft.Util.getMillis() / 90) % 6);
+            int ph = 0;
             int c = 0xFF000000 | Paper.PINK;
             for (int i = 0; i < BOARD_VW + 4; i++) {
                 if ((i + ph) % 6 < 3) {
@@ -1213,7 +1213,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         // 板の絵柄: 舞台の大きさの板を一枚。見出しの段 (つまみ・職と木の名前) は溝で区切り、
         // 盤・下の段の左 (SP・技の枠・秘伝)・下の段の右 (型・振り直し・試着) は沈んだ欄。欄の列は盤と説明の列にそろえる
         jp.revati.skyabyss.client.ui.Plate.openFade(g);
-        jp.revati.skyabyss.client.ui.Plate.panel(g, 0, 0, W, H, PLATE_HEAD, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        jp.revati.skyabyss.client.ui.Plate.panel(g, 0, 0, W, H, PLATE_HEAD, jp.revati.skyabyss.client.ui.Plate.Motif.STELE);
         if (page == 0) {
             jp.revati.skyabyss.client.ui.Plate.well(g, BOARD.x(), BOARD.y(), BOARD.w(), BOARD.h());
         } else {
@@ -1333,10 +1333,11 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     private void renderCover(GuiGraphics g, SkillData d, int level, int mx, int my) {
         long now = net.minecraft.Util.getMillis();
         long base = Math.max(openedAt, coverAt);
-        float a0 = SkillStage.out((now - base) / 240f);
-        float a1 = SkillStage.out((now - base - 45) / 240f);
-        float a2 = SkillStage.out((now - base - 90) / 240f);
-        float a3 = SkillStage.out((now - base - 135) / 240f);
+        // 段ごとに遅れて入る動きはやめた (docs/design/56 の 2.1「動き」)
+        float a0 = 1f;
+        float a1 = 1f;
+        float a2 = 1f;
+        float a3 = 1f;
         int x = left + CX;
         int y = top + 34;
         Job job = v2Job();
@@ -1417,7 +1418,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     // 遊び方の札 (盤の左上の角。乗せると遊び方と盤の動かし方)
     private void renderHelp(GuiGraphics g, int mx, int my) {
         int x = left + BOARD_VX + 4;
-        float a3 = SkillStage.out((net.minecraft.Util.getMillis() - assembleAt - 135) / 240f);
+        float a3 = 1f;
         Component help = Component.translatable("gui.skyabyss.skill.help_chip");
         int hy = top + BOARD_VY + 3;
         boolean helpHot = mx >= x && mx < x + font.width(help) + 9 && my >= hy && my < hy + 12;
@@ -1784,16 +1785,12 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         int fx = left + FOOT_L.x() + Golden.S5;
         int fy = top + FOOT_L.y() + 6;
         int fw = SLOT_X - FOOT_L.x() - 2 * Golden.S5;
-        // SP: 小さな札の字と、2 倍の数 (試着中は桃色の「仮」)
+        // SP: 札の字と数 (等倍。試着中は金の「仮」)
         Component spl = Component.translatable(tryon != null ? "gui.skyabyss.skill.sp_label_tryon" : "gui.skyabyss.skill.sp_label");
         g.drawString(font, spl, fx, fy + 4, 0xFF000000 | (tryon != null ? Paper.PINK_HI : HILL_SOFT), false);
         String num = String.valueOf(points);
         int numX = fx + font.width(spl) + 4;
-        g.pose().pushPose();
-        g.pose().translate(numX, fy - 2, 0);
-        g.pose().scale(2f, 2f, 1f);
-        g.drawString(font, num, 0, 0, 0xFF000000 | (tryon != null ? Paper.PINK_HI : points > 0 ? Paper.ON_BLACK_HI : HILL_SOFT), false);
-        g.pose().popPose();
+        g.drawString(font, num, numX, fy + 4, 0xFF000000 | (tryon != null ? Paper.PINK_HI : points > 0 ? Paper.ON_BLACK_HI : HILL_SOFT), false);
         // 点を使うと、字の右に桃色の「-n」が浮かんで消える (600ms)
         long nowP = net.minecraft.Util.getMillis();
         if (lastPoints >= 0 && points < lastPoints && lastTree2 == tree && nowP >= quietUntil) {
@@ -1804,7 +1801,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         lastTree2 = tree;
         float sp = (nowP - spentAt) / 600f;
         if (sp < 1f) {
-            int tw = numX - fx + font.width(num) * 2;
+            int tw = numX - fx + font.width(num);
             int a = Math.max(6, Math.round(255 * (1f - sp * sp)));
             g.drawString(font, "-" + spentDelta, fx + tw + 3, fy - 2 - Math.round(out(sp) * 6f), (a << 24) | (Paper.PINK_HI & 0xFFFFFF), false);
         }
@@ -2320,8 +2317,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 }
             }
             bodyY = yy + 18;
-        } else if (font.width(name) * 2 <= w) {
-            // 表紙: 木の名前を 2 倍で
+        } else if (false) {
+            // 表紙: 木の名前を 2 倍で (字は等倍だけにしたので使わない)
             g.pose().pushPose();
             g.pose().translate(x, y + 1, 0);
             g.pose().scale(2f, 2f, 1f);

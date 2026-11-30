@@ -45,7 +45,6 @@
   "gui.skyabyss.map.layer.foes": "Named foes",
   "gui.skyabyss.map.layer.circuits": "Circuits",
   "gui.skyabyss.map.layer.fishing": "Fishing",
-  "gui.skyabyss.map.layer.roads": "Roads",
   "gui.skyabyss.map.layer.pins": "Pins",
   "gui.skyabyss.map.layer_hide": "Click to hide %s",
   "gui.skyabyss.map.layer_show": "Click to show %s",

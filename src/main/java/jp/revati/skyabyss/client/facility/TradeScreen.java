@@ -437,7 +437,8 @@ public class TradeScreen extends Screen {
             int ry = rowY(CONTENT, i);
             boolean hot = i + scroll[0] == marketFocus;
             if (hot) {
-                Paper.cut(g, "trade_hot", new float[] {CONTENT.x(), ry, CONTENT.right(), ry - 1, CONTENT.right() + 1, ry + ROW_H - 1, CONTENT.x() + 1, ry + ROW_H}, Paper.PINK, 0, 0, 0);
+                // 選んだ行: 地は塗らず左の印 (鐘の譜面)
+                jp.revati.skyabyss.client.ui.Plate.mark(g, CONTENT.x() - 6, ry + ROW_H / 2 - 1);
             } else if (i > 0) {
                 for (int d = lx; d < right; d += 3) {
                     g.fill(d, ry, d + 1, ry + 1, Paper.CREAM_LO);
@@ -726,7 +727,8 @@ public class TradeScreen extends Screen {
             int ry = rowY(CONTENT, i);
             boolean hot = i + scroll[3] == appliedFocus;
             if (hot) {
-                Paper.cut(g, "trade_hot", new float[] {CONTENT.x(), ry, CONTENT.right(), ry - 1, CONTENT.right() + 1, ry + ROW_H - 1, CONTENT.x() + 1, ry + ROW_H}, Paper.PINK, 0, 0, 0);
+                // 選んだ行: 地は塗らず左の印 (鐘の譜面)
+                jp.revati.skyabyss.client.ui.Plate.mark(g, CONTENT.x() - 6, ry + ROW_H / 2 - 1);
             } else if (i > 0) {
                 for (int d = lx; d < right; d += 3) {
                     g.fill(d, ry, d + 1, ry + 1, Paper.CREAM_LO);

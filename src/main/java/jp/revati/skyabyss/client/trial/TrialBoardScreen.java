@@ -113,7 +113,8 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
     private final java.util.Map<String, Long> vowAt = new java.util.HashMap<>();
 
     private float since(long delay, float ms) {
-        return (net.minecraft.Util.getMillis() - openedAt - delay) / ms;
+        // 開くときの入り・段ごとの遅れはやめた。いつも入りきった姿 (docs/design/56 の 2.1「動き」)
+        return 1f;
     }
 
     private void setTab(int t) {
@@ -295,7 +296,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
         fit.begin(g);
         jp.revati.skyabyss.client.ui.Paper.stage(g, fit, width, height, "trial", PEAKS, DIAMONDS);
         jp.revati.skyabyss.client.ui.Plate.headBand(g, 5, TAB_X - 12, 38);
-        jp.revati.skyabyss.client.ui.Plate.well(g, 8, 199, W - 16, 22);
+        jp.revati.skyabyss.client.ui.Plate.dotsH(g, 8, W - 8, 197);
         // 題・巨神と周回・称号 (左上)
         // 題: 小さな題 (巨神の祠・周目) と、2 倍の巨神の名。称号は名の右に判で (無ければ出さない)
         float h0 = jp.revati.skyabyss.rpg.client.skill.SkillStage.out(since(0, 240));
@@ -322,7 +323,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             renderGo(g, font, mouseX, mouseY);
         }
         // 頁の中身は替えると右から 8 だけ滑りこむ (180ms)
-        int slide = Math.round((1f - jp.revati.skyabyss.rpg.client.skill.SkillStage.out((net.minecraft.Util.getMillis() - tabAt) / 180f)) * 8f);
+        int slide = 0;
         g.pose().pushPose();
         g.pose().translate(tab == 0 ? 0 : slide, contentDy(), 0);
         int cmy = mouseY - contentDy();
@@ -406,8 +407,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
                 break;
             }
             boolean hover = i == hoverRow;
-            g.fill(CONTENT.x(), y, CONTENT.right(), y + VOW_ROW - 2, argb(1f, v.on() ? 0x33291C : hover ? 0x283046 : CARD));
-            Paper.edge(g, CONTENT.x(), y, CONTENT.right(), y + VOW_ROW - 2, argb(1f, v.on() ? GOLD : hover ? TEAL : 0x2A3044));
+            jp.revati.skyabyss.client.ui.Plate.dotsH(g, CONTENT.x() + 2, CONTENT.right() - 2, y + VOW_ROW - 2);
             Component name = Component.translatable("vow.skyabyss." + v.id()).copy().append(Component.literal("  +" + v.points()));
             int ty = Golden.textY(y, VOW_ROW - 2);
             // 立てた誓いは桃色の菱。立てた / 降ろした瞬間は菱が大きく浮いて押される
@@ -420,7 +420,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             boolean on = v.on();
             jp.revati.skyabyss.client.ui.Paper.draw(g, "vow_mark_" + (on ? 1 : 0), "", -3, -3, 7, 7, sh -> sh.diamond(3, 3, 3, on ? jp.revati.skyabyss.client.ui.Paper.PINK : jp.revati.skyabyss.client.ui.Paper.EDGE, on ? jp.revati.skyabyss.client.ui.Paper.PINK_HI : jp.revati.skyabyss.client.ui.Paper.GREY_LO));
             g.pose().popPose();
-            g.drawString(font, name, x0 + 11, ty, argb(1f, v.on() ? GOLD : open ? TEXT : DIM), false);
+            g.drawString(font, name, x0 + 11, ty, argb(1f, v.on() || hover ? GOLD : open ? TEXT : DIM), false);
             int dx = x0 + Golden.S89 + Golden.S13;
             jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.translatable("vow.skyabyss." + v.id() + ".desc"), dx, ty,
                     CONTENT.right() - Golden.S5 - dx, argb(1f, SOFT_DESC), false);
@@ -718,16 +718,12 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
         // 歌片: 小さな字と 2 倍の数 (渡るのに要るもの)
         Component sl = Component.translatable("gui.skyabyss.shrine.shards_label");
         String num = String.valueOf(data.shards());
-        int sw = font.width(sl) + 4 + font.width(num) * 2;
+        int sw = font.width(sl) + 4 + font.width(num);
         int room = CRAFT_X - 8 - x;
         jp.revati.skyabyss.client.ui.FitText.draw(g, font, record, x, y, room - sw - 10, argb(1f, TEAL), false);
         int lx = x + room - sw;
         g.drawString(font, sl, lx, y, argb(1f, TEAL), false);
-        g.pose().pushPose();
-        g.pose().translate(lx + font.width(sl) + 4, y - 5, 0);
-        g.pose().scale(2f, 2f, 1f);
-        g.drawString(font, num, 0, 0, argb(1f, data.shards() > 0 ? 0xFFF6EA : DIM), false);
-        g.pose().popPose();
+        g.drawString(font, num, lx + font.width(sl) + 4, y, argb(1f, data.shards() > 0 ? 0xFFF2C47C : DIM), false);
     }
 
     @Override

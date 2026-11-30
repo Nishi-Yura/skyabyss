@@ -57,14 +57,15 @@ public final class PartyStage {
         Paper.stage(g, fit, width, height, "party", PEAKS, DIAMONDS);
         Plate.headBand(g, 5, COL_X - 8, head);
         if (footLeft) {
-            Plate.well(g, 8, PLATE_FOOT_Y, COL_X - 12, PLATE_FOOT_H);
+            Plate.dotsH(g, 8, COL_X - 4, PLATE_FOOT_Y - 2);
         }
-        Plate.well(g, COL_X, PLATE_FOOT_Y, COL_W, PLATE_FOOT_H);
+        Plate.dotsH(g, COL_X, COL_X + COL_W, PLATE_FOOT_Y - 2);
     }
 
     // 右の列の沈んだ欄 (板の側。top から下の段の上まで)
     public static void column(GuiGraphics g, int top) {
-        Plate.well(g, COL_X, top, COL_W, COL_BOTTOM - top);
+        // 鐘の譜面: 列は箱でなく縦の点線で分ける。下の段は下の飾り罫の下にじか (欄を敷かない)
+        Plate.dotsV(g, COL_X - 4, top, COL_BOTTOM);
     }
 
     // 下の段の釦の y (板の側は沈んだ欄の真ん中)
@@ -88,7 +89,8 @@ public final class PartyStage {
             owner = s;
             openedAt = net.minecraft.Util.getMillis();
         }
-        float a = jp.revati.skyabyss.rpg.client.skill.SkillStage.out((net.minecraft.Util.getMillis() - openedAt) / 240f);
+        // 題は滑って入らない (docs/design/56 の 2.1「動き」)
+        float a = 1f;
         int dx = Math.round((1f - a) * -10f);
         Paper.pin(g, HEAD_X - 8, 16, 3, true);
         // 入れば 2 倍

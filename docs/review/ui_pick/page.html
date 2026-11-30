@@ -1,0 +1,126 @@
+<title>選ぶ画面の組み方</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 今の A (ゲーム内) → 新しい 3 案 (絵 2 枚 + 部品の帯 + 選ぶ釦) → 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; text-wrap: balance; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.refs { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 28px; font-size: 14px; color: var(--soft); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .refs { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .pick:active { transform: none; } }
+.shots3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.shots3 img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 760px) { .shots3 { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.tbl { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--cu); font-weight: normal; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>選ぶ画面の組み方</h1>
+    <p class="lead">技の木は <strong>SB 星座</strong> に決まりました。最後の型は<strong>選ぶ画面</strong>（職選び・深い層の門・挑戦の加護・巡りの報い）です。ほかのゲームの選ぶ画面を 15 作から見比べました（Hades・Slay the Spire・Elden Ring・Path of Exile・Clair Obscur・Diablo IV・Into the Breach・原神・Destiny 2・ゼルダ BotW ほか）。それをもとに 5 案を描きました。どの案も左が職選び、右が挑戦の加護（二枚）です。同じ組み方を深い層の門と巡りの報いにも使います。武器の絵は本物の始めの武器です。皮は場所で替わります（見本は岩鯨の背）。</p>
+  </header>
+  <section class="plan" id="plan-pa">
+    <h2><b>PA</b> 人物と札の列 <small>土台: Clair Obscur・Slay the Spire</small></h2>
+    <div class="two"><img src="pa_job.png" alt="PA 職選び"><img src="pa_boon.png" alt="PA 挑戦の加護"></div>
+    <p class="lead">右に人物を大きく、左上に職の名・一行・間合いと難しさ・始めの武器、下に六枚の札（選んだ札は持ち上がる）。加護は二枚の札を立てる。</p>
+    <button class="pick" type="button" data-pick="PA" aria-pressed="false">PA にする</button>
+  </section>
+  <section class="plan" id="plan-pb">
+    <h2><b>PB</b> 並んだ柱 <small>土台: Elden Ring・Path of Exile</small></h2>
+    <div class="two"><img src="pb_job.png" alt="PB 職選び"><img src="pb_boon.png" alt="PB 挑戦の加護"></div>
+    <p class="lead">六本の柱を横に並べ、どれにも武器・名・間合い・難しさ・役目・始めの技。選ばない柱は暗く。横に並べて比べられる。</p>
+    <button class="pick" type="button" data-pick="PB" aria-pressed="false">PB にする</button>
+  </section>
+  <section class="plan" id="plan-pc">
+    <h2><b>PC</b> 声と申し出 <small>土台: Hades</small></h2>
+    <div class="two"><img src="pc_job.png" alt="PC 職選び"><img src="pc_boon.png" alt="PC 挑戦の加護"></div>
+    <p class="lead">左に差し出す者（祠の宿り木）とその言葉、右に申し出の行（武器・名・一行・間合い）。誰がくれるのかが分かり、読みやすい。</p>
+    <button class="pick" type="button" data-pick="PC" aria-pressed="false">PC にする</button>
+  </section>
+  <section class="plan" id="plan-pd">
+    <h2><b>PD</b> 格子と札 <small>土台: Into the Breach</small></h2>
+    <div class="two"><img src="pd_job.png" alt="PD 職選び"><img src="pd_boon.png" alt="PD 挑戦の加護"></div>
+    <p class="lead">一つの箱の中、上に選んだ職の大きな札（人物・説明・始めの武器と技）、下に六つの升。数が増えても崩れない。</p>
+    <button class="pick" type="button" data-pick="PD" aria-pressed="false">PD にする</button>
+  </section>
+  <section class="plan" id="plan-pe">
+    <h2><b>PE</b> 立てた旗 <small>土台: 原神の報い・Slay the Spire</small></h2>
+    <div class="two"><img src="pe_job.png" alt="PE 職選び"><img src="pe_boon.png" alt="PE 挑戦の加護"></div>
+    <p class="lead">縦長の旗の札を横に並べ、選んだ旗が大きく前に出る。手に入れる楽しさ。</p>
+    <button class="pick" type="button" data-pick="PE" aria-pressed="false">PE にする</button>
+  </section>
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ選んでいません。上の「PA にする」などの釦で選べます。</p>
+      <label for="note">混ぜたい所（例: 職選びは PA、加護は PC）・直したい所</label>
+      <textarea id="note" placeholder="自由に書いてください"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_pick";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。上の「PA にする」などの釦で選べます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

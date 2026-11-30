@@ -86,6 +86,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 ```
 
 - ゲームのフォルダは `run/shots/<台本の名前>/`、撮った絵と記録は `run/shots/<台本の名前>/shots/<台本の名前>/` (`*.png` と `shots.log`)。台本ごとにフォルダが分かれるので、同じ worktree で別の台本を同時に動かしても混ざらない。同じ台本を 2 本同時に動かすときは `-PshotsName=<別名>` を付ける
+- `-PshotsName=<名>` を付けると、ゲームのフォルダは `run/shots/<名>/` だが、撮った絵と `shots.log` は `run/shots/<名>/shots/<台本の名前>/` に出る（同じ名で別の台本を流したら、台本の名前のフォルダを見る）
 - `shots.log` の最後の行が `SHOTS OK <枚数> shots` なら成功、`SHOTS FAILED: <理由>` なら失敗。コマンドの返事もここに出る (チャットには出さない)
 - `runClientTest` などほかの起動でも、環境変数 `SKYABYSS_SHOTS=<台本の絶対パス>` を付ければ動く (出力先は `SKYABYSS_SHOTS_OUT` で変えられる)。開発環境でだけ動く
 - 台本の世界は `world` の名前で作る (無ければ平らな世界をクリエイティブ・コマンド可で作る。昼は進まない)。2 回目からは同じ世界を開く。巨神の背は `cmd skyabyss dev arrive <titan_back|tide_back>` で建って (無ければ) 移れる
@@ -247,7 +248,7 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 
 ## 旅の地図の絵 (ブロックを写す。`dev/MapDump` → `tools/gen/world/map/render_map.py`)
 
-- 書き出し: `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/map_dump.txt -PshotsName=map_dump`（64 区画、約 20 分。`/skyabyss dev mapdump <名> x0 z0 x1 z1` → `dumps/<名>.smap`）。絵にする: `python -I tools/gen/world/map/render_map.py --tiles`（`textures/gui/map/blocks/` の 8×8 区画と引きの 2 枚。出た海の色を `TravelMapScreen.SEA_COLOR` へ）。ゲームで見る: `tools/shots/map_blocks.txt`（`SKYABYSS_OPENING_SITES=1`）。土地を変えたら書き出しからやり直す。
+- 書き出し: `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/map_dump.txt -PshotsName=map_dump`（64 区画、約 20 分。`/skyabyss dev mapdump <名> x0 z0 x1 z1` → `dumps/<名>.smap`）。絵にする: `python -I tools/gen/world/map/render_map.py --tiles`（`textures/gui/map/blocks/all_1024.png` の一枚。4 ブロックで 1 点で、地図はどの縮尺でもこれを使う。道の線は重ねない。出た海の色を `TravelMapScreen.SEA_COLOR` へ）。ゲームで見る: `tools/shots/map_blocks.txt`（`SKYABYSS_OPENING_SITES=1`）。土地を変えたら書き出しからやり直す。
 
 ## 構造をデータで確かめる (`dev/StructureDump` と `tools/structure/`)
 
@@ -351,6 +352,10 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 | `sources/heart/phaseN.{geo.json,tex.png,glow.png}` | 心臓 3 段階の採用案 (A) | `tools/install/install_heart_v4.py` |
 
 確認用の絵 (`install_*`、`tools/gen/items/gen_weapon_models_v2.py` が書く) は `docs/review/previews/` に出る。git には入れない。
+
+## UI のラフをマイクラの字で描く (`tools/rough/ui_rough_1130.py`)
+
+字の素材は手で取り出す: `ascii.png` は `~/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_client.jar` の `assets/minecraft/textures/font/`、unifont は `~/.gradle/caches/neoformruntime/assets/indexes/17.json` で `minecraft/font/unifont.zip` と `unifont_jp.zip` の hash を引き、`assets/objects/<頭 2 字>/<hash>` の zip から hex を出す（日本語は jp の字で上書きして一つの `.hex` に）。その二つを置いたフォルダを `--font` に渡す。
 
 ## ラフの片付け
 

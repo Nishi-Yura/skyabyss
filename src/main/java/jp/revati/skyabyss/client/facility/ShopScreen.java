@@ -134,22 +134,28 @@ public class ShopScreen extends Screen {
             String key = m == BUY ? "gui.skyabyss.shop.buy" : m == BACK ? "gui.skyabyss.shop.back" : sellOnly() ? "gui.skyabyss.buyback.tab" : "gui.skyabyss.shop.sell";
             ShopStage.tab(g, font, t, Component.translatable(key), mode == m, mouseX, mouseY);
         }
-        // 一覧
+        // 一覧 (押すと選ぶ。乗せた行は字の色だけ変わる。右の列は乗せた行、無ければ選んだ行)
         int n = rowCount();
+        // 売り切って一覧が縮んだら、選んだ行と送りを中に戻す
+        if (focus >= n || scroll > Math.max(0, n - ROWS)) {
+            clampScroll();
+        }
         int hoverRow = ShopStage.rowAt(mouseX, mouseY);
-        if (hoverRow >= 0 && hoverRow + scroll < n) {
-            focus = hoverRow + scroll;
-        } else {
+        if (hoverRow < 0 || hoverRow + scroll >= n) {
             hoverRow = -1;
         }
+        int shownRow = hoverRow >= 0 ? hoverRow + scroll : focus;
         if (n == 0) {
             ShopStage.empty(g, font, Component.translatable(mode == BACK ? "gui.skyabyss.shop.back_empty" : sellOnly() ? "gui.skyabyss.buyback.empty"
                     : mode == SELL ? "gui.skyabyss.shop.nothing_bought" : "gui.skyabyss.shop.empty"));
         }
         for (int i = 0; i < ROWS && i + scroll < n; i++) {
-            boolean hot = i + scroll == focus;
-            if (hot) {
+            boolean hot = i + scroll == focus || i == hoverRow;
+            if (i + scroll == focus) {
                 ShopStage.hot(g, i);
+            }
+            if (i + 1 < ROWS && i + 1 + scroll < n) {
+                ShopStage.rowRule(g, i);
             }
             int y = ShopStage.rowY(i);
             if (mode == SELL) {
@@ -163,31 +169,37 @@ public class ShopScreen extends Screen {
         ShopStage.scroll(g, scroll, n);
         ShopStage.hint(g, font, Component.translatable(mode == BACK ? "gui.skyabyss.shop.hint_back" : sellOnly() ? "gui.skyabyss.buyback.hint"
                 : mode == SELL ? "gui.skyabyss.shop.hint_sell" : "gui.skyabyss.shop.hint_buy"));
-        // 右: 店の名前・台の品・値段・説明
+        // 右: 店の名前・品・名前・値段・説明
         ShopStage.title(g, font, title);
         ItemStack shown = ItemStack.EMPTY;
+        int cx = ShopStage.RIGHT_X + ShopStage.RIGHT_W / 2;
         if (n > 0) {
             if (mode == SELL) {
-                FacilityNetwork.SellView v = view.sells().get(focus);
+                FacilityNetwork.SellView v = view.sells().get(shownRow);
                 shown = v.item();
-                coinPrice(g, font, v.coins(), ShopStage.RIGHT_X, 126, true, true);
+                coinPrice(g, font, v.coins(), cx - (17 + font.width(Integer.toString(v.coins()))) / 2, ShopStage.PRICE_Y, true, true);
             } else if (mode == BACK) {
-                FacilityNetwork.SellView v = view.sold().get(focus);
+                FacilityNetwork.SellView v = view.sold().get(shownRow);
                 shown = v.item();
-                coinPrice(g, font, v.coins(), ShopStage.RIGHT_X, 126, view.coins() >= v.coins(), true);
+                coinPrice(g, font, v.coins(), cx - (17 + font.width(Integer.toString(v.coins()))) / 2, ShopStage.PRICE_Y, view.coins() >= v.coins(), true);
             } else {
-                FacilityNetwork.GoodView v = view.goods().get(focus);
+                FacilityNetwork.GoodView v = view.goods().get(shownRow);
                 shown = v.locked() ? ItemStack.EMPTY : v.stack();
                 if (!v.locked()) {
-                    price(g, font, v, ShopStage.RIGHT_X, 126, Paper.ON_BLACK_HI, ShopStage.LACK_ON_BLACK);
+                    price(g, font, v, cx - priceW(font, v) / 2, ShopStage.PRICE_Y, Paper.ON_BLACK, ShopStage.LACK_ON_BLACK);
                 }
             }
         }
         boolean overItem = ShopStage.plinth(g, shown, mouseX, mouseY);
         if (!shown.isEmpty()) {
-            ShopStage.describe(g, font, shown, shown.getHoverName(), 146, 190);
+            ShopStage.describe(g, font, shown, shown.getHoverName(), ShopStage.DESC_Y, ShopStage.DESC_BOTTOM);
         }
         ShopStage.purse(g, font, coin(), view.coins());
+        // 鐘の釦: 閉じる・買う (売る・買い戻す)
+        jp.revati.skyabyss.client.ui.Plate.button(g, font, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H, Component.translatable(actKey()), true,
+                Paper.state(canAct(), ShopStage.in(mouseX, mouseY, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H)), jp.revati.skyabyss.client.ui.Plate.GOLD);
+        jp.revati.skyabyss.client.ui.Plate.button(g, font, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H, Component.translatable("gui.skyabyss.shop.close"), false,
+                Paper.state(true, ShopStage.in(mouseX, mouseY, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H)), jp.revati.skyabyss.client.ui.Plate.GOLD);
         fit.end(g);
         // 行か台の品に指を置くと品の詳しい札 (同じ名前の装備が並んでも見分けられるように。行のどこでも)
         if ((overItem || hoverRow >= 0) && !shown.isEmpty()) {
@@ -310,9 +322,21 @@ public class ShopScreen extends Screen {
                 return true;
             }
             int r = ShopStage.rowAt(mx, my);
-            if (r >= 0) {
-                int i = r + scroll;
-                if (i < rowCount()) {
+            if (r >= 0 && r + scroll < rowCount()) {
+                if (focus != r + scroll) {
+                    focus = r + scroll;
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.8f, 0.2f));
+                }
+                return true;
+            }
+            if (ShopStage.in(mx, my, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H)) {
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, 0.4f));
+                onClose();
+                return true;
+            }
+            if (ShopStage.in(mx, my, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H) && canAct()) {
+                int i = focus;
+                {
                     boolean shift = hasShiftDown();
                     if (mode == BACK) {
                         PacketDistributor.sendToServer(new FacilityNetwork.ShopBuyBack(view.shop(), view.sold().get(i).index()));
@@ -331,6 +355,38 @@ public class ShopScreen extends Screen {
             }
         }
         return super.mouseClicked(sx, sy, button);
+    }
+
+    // 決めの釦 (下の段のいちばん右) と閉じる釦
+    private static final int ACT_W = 62;
+    private static final int CLOSE_W = 52;
+
+    private static int actX() {
+        return ShopStage.buttonX(0, ACT_W);
+    }
+
+    private static int closeX() {
+        return ShopStage.buttonX(ACT_W + 8, CLOSE_W);
+    }
+
+    private String actKey() {
+        return mode == BACK ? "gui.skyabyss.shop.back" : mode == SELL ? (sellOnly() ? "gui.skyabyss.buyback.tab" : "gui.skyabyss.shop.sell") : "gui.skyabyss.shop.buy";
+    }
+
+    // 選んだ行を今 買える・売れるか
+    private boolean canAct() {
+        int n = rowCount();
+        if (focus < 0 || focus >= n) {
+            return false;
+        }
+        if (mode == BACK) {
+            return view.coins() >= view.sold().get(focus).coins();
+        }
+        if (mode == SELL) {
+            return true;
+        }
+        FacilityNetwork.GoodView v = view.goods().get(focus);
+        return !v.locked() && v.left() != 0;
     }
 
     private void setTab(int m) {

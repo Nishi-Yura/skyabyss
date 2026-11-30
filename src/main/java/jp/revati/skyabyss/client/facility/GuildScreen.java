@@ -647,9 +647,11 @@ public class GuildScreen extends Screen {
         pattern = all.get(Math.floorMod(i + d, all.size())).id();
     }
 
-    // 小さな釦の地 (板の側は升、切り絵の側は今の塗り)
+    // 小さな釦の地 (鐘の形の釦。字は画面の側で上に書く)
     private static void bg(GuiGraphics g, int x, int y, int w, int h, int state, int paper) {
-        jp.revati.skyabyss.client.ui.Plate.tile(g, x, y, w, h, state, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        boolean primary = state == jp.revati.skyabyss.client.ui.Plate.ON;
+        int st = primary ? jp.revati.skyabyss.client.ui.Plate.REST : state;
+        jp.revati.skyabyss.client.ui.Plate.button(g, net.minecraft.client.Minecraft.getInstance().font, x, y, w, h, null, primary, st, jp.revati.skyabyss.client.ui.Plate.GOLD);
     }
 
     private void arrow(GuiGraphics g, int x, int y, String s, int mx, int my, Runnable run) {

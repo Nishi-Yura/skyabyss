@@ -190,7 +190,8 @@ public final class Golden {
         if (b.x() == 0 && b.y() == 0) {
             Plate.openFade(g);
         }
-        Plate.panel(g, b.x(), b.y(), b.w(), b.h(), 0, Plate.GOLD);
+        // 持ち物・装備の板 (Golden.panel の使い手) は骨の飾り罫
+        Plate.panel(g, b.x(), b.y(), b.w(), b.h(), 0, Plate.Motif.BONE);
     }
 
     // 窓の端まで敷く黒い紙と、下の桃色の山 (論理の座標で窓の四隅を求める)。峰は手で置いた
@@ -244,13 +245,9 @@ public final class Golden {
         });
     }
 
-    // 見出しの帯の下の区切り (濃い桃色の細い線と、左寄りの桃色の菱)
+    // 見出しの帯の下の区切り (銅の飾り罫)
     public static void headLine(GuiGraphics g, Layout l) {
-        int y = l.head().bottom() + 2;
-        g.fill(l.inner().x(), y, l.inner().right(), y + 1, Paper.PINK_LO);
-        int cx = l.inner().x() + Math.round(l.inner().w() * 0.31f);
-        diamond(g, cx, y, 3, Paper.BLACK);
-        diamond(g, cx, y, 2, Paper.PINK);
+        Plate.ornament(g, l.inner().x(), l.inner().right(), l.head().bottom() + 2, Plate.Motif.BELL);
     }
 
     // 板・帯の線・題 (帯の右寄せ。null なら描かない) をまとめて
@@ -270,20 +267,19 @@ public final class Golden {
         }
     }
 
-    // 選んでいる行の地 (濃い桃色の地と左の桃色の印)
+    // 選んでいる行: 地は塗らず、左の小さな印だけ (字の色は画面の側で鐘の金に)
     public static void selected(GuiGraphics g, Box b) {
-        g.fill(b.x(), b.y(), b.right(), b.bottom(), 0x7083502A);
-        g.fill(b.x(), b.y(), b.x() + 2, b.bottom(), Paper.PINK);
+        Plate.mark(g, b.x() + 1, b.y() + b.h() / 2 - 1);
     }
 
-    // 一行おきの地 (数の表を横に読みやすく)
+    // 一行おきの区切り (数の表を横に読みやすく): 地は塗らず、行の下に点線
     public static void stripe(GuiGraphics g, Box b) {
-        g.fill(b.x(), b.y(), b.right(), b.bottom(), 0x10ECE4D6);
+        Plate.dotsH(g, b.x() + 2, b.right() - 2, b.bottom() - 1);
     }
 
-    // 欄の中の区切りの線
+    // 欄の中の区切りの点線
     public static void rule(GuiGraphics g, int x0, int x1, int y) {
-        g.fill(x0, y, x1, y + 1, 0xFF2A3044);
+        Plate.dotsH(g, x0, x1, y);
     }
 
     // つまみ (切り絵の札。Paper.tab: 選んでいれば桃色、ほかは一段沈んだ生成り)

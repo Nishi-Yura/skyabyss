@@ -38,7 +38,8 @@ public final class SkillStage {
 
     // 2 倍の字 (入らなければ 1 倍)。描いた高さを返す
     public static int big(GuiGraphics g, Font font, Component text, int x, int y, int maxW, int color) {
-        int sc = font.width(text) * 2 <= maxW ? 2 : 1;
+        // 字は等倍だけ (docs/design/56 の 2.1。前は入れば 2 倍)
+        int sc = 1;
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(sc, sc, 1f);

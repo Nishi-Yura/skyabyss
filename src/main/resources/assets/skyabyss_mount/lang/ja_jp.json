@@ -1,8 +1,9 @@
 {
   "entity.skyabyss.mount": "乗り物",
+  "gui.skyabyss.mount.choose": "この姿にする",
   "gui.skyabyss.mount.chosen": "いまの見た目",
-  "gui.skyabyss.mount.for_sale": "売り物 (押すと買う)",
-  "gui.skyabyss.mount.hint": "性能は見た目を変えても引き継ぐ。押すと一段上がる。",
+  "gui.skyabyss.mount.for_sale": "売り物",
+  "gui.skyabyss.mount.hint": "性能は見た目を変えても引き継ぐ。段の釦で一段上がる。",
   "gui.skyabyss.mount.locked": "心臓を%s体止めると並ぶ",
   "gui.skyabyss.mount.looks": "見た目",
   "gui.skyabyss.mount.max": "最大",

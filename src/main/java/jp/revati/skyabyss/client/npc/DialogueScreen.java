@@ -223,7 +223,8 @@ public class DialogueScreen extends Screen {
         if (openedAtD == 0) {
             openedAtD = nowD;
         }
-        float rise = (1f - jp.revati.skyabyss.rpg.client.skill.SkillStage.out((nowD - openedAtD) / 220f)) * 30f;
+        // 下から浮き上がる入りはやめた (docs/design/56 の 2.1「動き」)
+        float rise = 0f;
         g.pose().pushPose();
         g.pose().translate(0, rise, 0);
         int x = panelX;
@@ -257,7 +258,7 @@ public class DialogueScreen extends Screen {
         int sw = Math.max(cw + 4, Math.min(cw + 40, font.width(name) + 18));
         int sy = fy + face + 23;
         // 名前の短冊は、開いて少しあとに大きく浮いてから押される
-        float press = jp.revati.skyabyss.rpg.client.skill.SkillStage.back((nowD - openedAtD - 120) / 240f);
+        float press = 1f;
         float ps = 1f + (1f - press) * 0.4f;
         // 板の側: 名前は札の内側の灯った升 (札の幅にそろえ、はみ出さない)
         int nx = Math.round(ccx - cw / 2f) + 3;
@@ -308,7 +309,7 @@ public class DialogueScreen extends Screen {
                 int[] d = jp.revati.skyabyss.client.ui.Paper.slip(g, p[0], p[1], OPT_W, h, on ? jp.revati.skyabyss.client.ui.Paper.PINK : jp.revati.skyabyss.client.ui.Paper.CREAM,
                         on ? jp.revati.skyabyss.client.ui.Paper.CREAM : jp.revati.skyabyss.client.ui.Paper.PINK, st);
                 NpcNetwork.OptionView o = opts.get(i);
-                int color = on ? 0xFFFFF6EA : switch (o.kind()) {
+                int color = on ? 0xFF000000 | jp.revati.skyabyss.client.ui.Plate.pal().head : switch (o.kind()) {
                     case "quest" -> 0xFF000000 | jp.revati.skyabyss.client.ui.Paper.INK_HEAD;
                     case "leave" -> 0xFF000000 | jp.revati.skyabyss.client.ui.Paper.INK_SOFT;
                     default -> 0xFF000000 | jp.revati.skyabyss.client.ui.Paper.INK;

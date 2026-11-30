@@ -74,8 +74,9 @@ public final class LedgerStage {
         }
     }
 
+    // 開くときの入り (題が滑って入る) はやめた。いつも入りきった姿 (docs/design/56 の 2.1「動き」)
     private static float open(long delay) {
-        return jp.revati.skyabyss.rpg.client.skill.SkillStage.out((net.minecraft.Util.getMillis() - openedAt - delay) / 240f);
+        return 1f;
     }
 
     // K の頁の題 (つまみの右。x = つまみの右の端)。入れば 2 倍
@@ -100,13 +101,14 @@ public final class LedgerStage {
     public static void backdrop(GuiGraphics g, UiFit fit, int width, int height, int head, boolean foot) {
         // 板の絵柄: 板を一枚。左の頁は見出しの段を溝で区切り、中身は板にじか。目録は右の縁の内側いっぱいの沈んだ欄
         Plate.openFade(g);
-        Plate.panel(g, 0, 0, W, H, 0, Plate.GOLD);
+        Plate.panel(g, 0, 0, W, H, 0, Plate.Motif.STELE);
         if (head > 0) {
             Plate.headBand(g, 5, WELL_X - 8, head);
         }
-        Plate.well(g, WELL_X, 5, WELL_W, H - 10);
+        // 鐘の譜面: 列は箱でなく縦の点線で分ける。下の段は下の飾り罫の下にじか (欄を敷かない)
+        Plate.dotsV(g, WELL_X - 3, 10, H - 10);
         if (foot) {
-            Plate.well(g, PLATE_LEFT_X, PLATE_FOOT_Y, PLATE_LEFT_W, PLATE_FOOT_H);
+            Plate.dotsH(g, PLATE_LEFT_X, PLATE_LEFT_X + PLATE_LEFT_W, PLATE_FOOT_Y - 2);
         }
     }
 
@@ -130,13 +132,12 @@ public final class LedgerStage {
             flagTarget = y;
             flagAt = now;
         }
-        flagY = flagFrom + (flagTarget - flagFrom) * jp.revati.skyabyss.rpg.client.skill.SkillStage.out((now - flagAt) / 160f);
+        flagY = flagFrom + (flagTarget - flagFrom) * jp.revati.skyabyss.rpg.client.skill.SkillStage.clamp01((now - flagAt) / 60f);
         int dy = Math.round(flagY) - y;
         g.pose().pushPose();
         g.pose().translate(0, dy, 0);
-        // 選んだ行: 欄の内側いっぱいの灯った升 (左の端に金の印)
-        Plate.tile(g, WELL_X + 2, y - 1, WELL_W - 4, h + 2, Plate.ON, Plate.GOLD);
-        g.fill(WELL_X + 4, y + 2, WELL_X + 6, y + h - 2, 0xFFF2C47C);
+        // 選んだ行: 地は塗らず、左の小さな印 (字の色は画面の側で)
+        Plate.mark(g, WELL_X + 2, y + h / 2 - 1);
         g.pose().popPose();
     }
 
@@ -144,15 +145,10 @@ public final class LedgerStage {
     public static void hover(GuiGraphics g, int y, int h) {
         track();
         long now = net.minecraft.Util.getMillis();
-        if (y != lastHoverY && now - lastHoverFrame < 200) {
-            net.minecraft.client.Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                    net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.1f));
-        }
         lastHoverY = y;
         lastHoverFrame = now;
-        // 板の側: 欄の内側を少し明るく、左の端に金の筋
-        g.fill(WELL_X + 2, y, WELL_X + WELL_W - 2, y + h, 0x18F2C47C);
-        g.fill(WELL_X + 2, y, WELL_X + 4, y + h, 0xFFC48A44);
+        // 乗せた行: 地は塗らず、左の小さな印 (60ms で移る)
+        Plate.mark(g, WELL_X + 2, Plate.markY("ledger", y + h / 2 - 1));
     }
 
     // 見出しの行 (目録の中の区切り: 字と、右へ伸びる線)

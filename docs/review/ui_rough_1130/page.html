@@ -1,0 +1,164 @@
+<title>UI 作り直し 3 案</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 案ごとに 絵 2 枚 + 部品の帯 + 選ぶ釦。最後に 動きの表と 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0; --red: #f0607a;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tbl { overflow-x: auto; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--cu); font-weight: normal; font-family: var(--head); }
+td:first-child { width: 50%; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.map img { width: 100%; display: block; border: 1px solid var(--line); image-rendering: pixelated; }
+@media (max-width: 640px) { .shots, .map { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>UI 作り直し 3 案</h1>
+    <p class="lead">11/30 の声を受けて、骨組みから別物の 3 案を作りました。3 案とも同じ店と地図を描いています。違うのは<strong>骨組み</strong>と<strong>釦の形</strong>です。共通の決まりは 3 つあります。<strong>厚みと押した沈みを持つのは釦だけ</strong>。つまみ・選んだ行・升は平ら（升は沈む）。字は等倍で、色は一画面に 3 つまで。絵はゲームの字（マイクラの字）で描いたラフで、ゲーム内の撮影ではありません。</p>
+  </header>
+
+  <section class="plan" id="plan-A">
+    <h2><b>A</b> 鐘の譜面 <small>土台: Hollow Knight・Blasphemous</small></h2>
+    <div class="shots"><img src="A_shop.png" alt="A 案の店の画面"><img src="A_map.png" alt="A 案の地図の画面"></div>
+    <div class="parts"><img src="A_parts.png" alt="A 案の部品"><span class="cap">左から: 主の釦・押した主の釦・釦・押せない釦・つまみ・選んだ行・品・数</span></div>
+    <ul class="points">
+      <li>板を敷かない。暗くした世界の上に、上と下の銅の飾り罫（端は渦、真ん中に小さな鐘）だけ</li>
+      <li>一覧と説明は点線で分けるだけ。箱の中に箱が無い</li>
+      <li>釦だけが<strong>鐘の形</strong>（丸い肩・広がる裾・吊る輪）。押せる物はこの形しかない</li>
+      <li>弱み: 字の下に世界が少し透けるので、明るい場所では暗さを足す必要がある</li>
+    </ul>
+    <button class="pick" type="button" data-pick="A" aria-pressed="false">A にする</button>
+  </section>
+
+  <section class="plan" id="plan-B">
+    <h2><b>B</b> 骨の頁 <small>土台: Moonlighter・あつまれ どうぶつの森・Stardew Valley</small></h2>
+    <div class="shots"><img src="B_shop.png" alt="B 案の店の画面"><img src="B_map.png" alt="B 案の地図の画面"></div>
+    <div class="parts"><img src="B_parts.png" alt="B 案の部品"><span class="cap">左から: 主の釦・押した主の釦・釦・押せない釦（点線の縁だけ）・つまみ・選んだ行・品・数</span></div>
+    <ul class="points">
+      <li>巨神の骨の色（#ECE6D6）の板を 2 枚、離して置く（一覧の板と説明の板）。あいだから世界が見える</li>
+      <li>明るい地に暗い字で、3 案の中でいちばん読みやすい</li>
+      <li>釦だけが<strong>碑文の青緑の札</strong>。青緑で厚みのある物は釦しかない</li>
+      <li>弱み: 前に「紙の色は世界観に合わない」と言われた生成りに近い。骨の色で寄せているが、確かめたい</li>
+    </ul>
+    <button class="pick" type="button" data-pick="B" aria-pressed="false">B にする</button>
+  </section>
+
+  <section class="plan" id="plan-C">
+    <h2><b>C</b> 帯と旗 <small>土台: ゼルダ ティアキン・Slay the Spire・Into the Breach</small></h2>
+    <div class="shots"><img src="C_shop.png" alt="C 案の店の画面"><img src="C_map.png" alt="C 案の地図の画面"></div>
+    <div class="parts"><img src="C_parts.png" alt="C 案の部品"><span class="cap">左から: 戻る釦・主の釦・押した主の釦・押せない釦・つまみ・選んだ品・品・数</span></div>
+    <ul class="points">
+      <li>真ん中の箱をやめ、画面を上の帯・中身・下の帯に分ける。箱は説明の札一枚だけ</li>
+      <li>品は沈んだ升の格子。選んだ升は金の枠だけ（浮かない）</li>
+      <li>釦は<strong>下の帯の端の矢の旗</strong>。戻るは左下で左向き、決めるは右下で右向き。どの画面でも同じ場所</li>
+      <li>地図は帯のあいだいっぱいに広がる</li>
+      <li>弱み: 画面の端まで使うので、小さな確かめの窓だけは別の組み方が要る</li>
+    </ul>
+    <button class="pick" type="button" data-pick="C" aria-pressed="false">C にする</button>
+  </section>
+
+  <section class="plan">
+    <h2>明るい場所での見え方 <small>後ろが砂漠の昼のとき（左から A・B・C）</small></h2>
+    <div class="shots" style="grid-template-columns:1fr 1fr 1fr"><img src="A_shop_bright.png" alt="A 案 明るい背景"><img src="B_shop_bright.png" alt="B 案 明るい背景"><img src="C_shop_bright.png" alt="C 案 明るい背景"></div>
+    <p class="lead">まだ弱いところ: 参考で効いていた「世界の物そのものを額にする」（Hades の鏡、Moonlighter の本）を、3 案とも使い切れていません。A と C は今の夜の石と銅の色を引き継いでいます。選んだ案の清書で、鐘・骨・碑文などの物の形を額に入れるつもりです。</p>
+  </section>
+
+  <section class="plan">
+    <h2>動きの決まり <small>3 案に共通</small></h2>
+    <div class="tbl"><table>
+      <thead><tr><th>動く（意味があるとき）</th><th>動かさない（今あるのをやめる）</th></tr></thead>
+      <tbody>
+        <tr><td>開く: 板が 100ms で一度だけ濃くなる</td><td>題が左から滑って入る</td></tr>
+        <tr><td>釦を押す: 1 画素沈む + 音</td><td>行や升が一つずつ遅れて入る</td></tr>
+        <tr><td>釦に乗せる: 色がすぐ変わる</td><td>品の浮き沈み・待っているあいだの揺れ</td></tr>
+        <tr><td>選んだ行の印が移る（60ms）</td><td>縁を光が回る・釦を光が渡る</td></tr>
+        <tr><td>決めの二度押し: 減る帯</td><td>札に乗せると浮く</td></tr>
+        <tr><td>手に入れた・覚えたなど一度きりの時: 一度だけ跳ねる</td><td>見出しの線を光が渡る</td></tr>
+        <tr><td>地図の拡大縮小: なめらか</td><td>開いているあいだずっと動く飾り</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="plan">
+    <h2>地図 <small>直した（ゲーム内で撮影）</small></h2>
+    <p class="lead">どの縮尺でも 4 ブロックで 1 画素の絵を使うようにしました。引いたときに重ねていた道の線と、「地図に出す」の「道」の切り替えを消しました。道はブロックの絵のほうで見えます。</p>
+    <div class="map"><img src="map_far.png" alt="地図 半径 800"><img src="map_town.png" alt="地図 半径 100"></div>
+    <p class="cap">止まった絵でしか確かめていません。引いたまま地図を動かしたときに細かい点がちらつかないかは、ゲームで見てください。</p>
+  </section>
+
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ選んでいません。上の「A にする」などの釦で選べます。</p>
+      <label for="note">直したい所・混ぜたい所（例: 「C の骨組みで、釦は A の鐘」）</label>
+      <textarea id="note" placeholder="自由に書いてください"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_1130";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。上の「A にする」などの釦で選べます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

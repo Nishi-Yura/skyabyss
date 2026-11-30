@@ -475,7 +475,8 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
                 int r = 13 + Math.min(k, 6) * 4;
                 int nx = cx + (int) Math.round(dx * r);
                 int ny = cy + (int) Math.round(dy * r);
-                int pulse = 0x60 + (int) (0x90 * (0.5 + 0.5 * Math.sin(ms / 250.0)));
+                // 明滅させない (開いているあいだずっと動く飾りはやめた)
+                int pulse = 0xC0;
                 g.renderOutline(nx - 2, ny - 2, 5, 5, (pulse << 24) | 0xFFE9A8);
             }
             if (count > 6) {

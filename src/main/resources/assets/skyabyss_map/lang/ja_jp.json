@@ -45,7 +45,6 @@
   "gui.skyabyss.map.layer.foes": "名のある敵",
   "gui.skyabyss.map.layer.circuits": "巡り路・旗",
   "gui.skyabyss.map.layer.fishing": "釣り場",
-  "gui.skyabyss.map.layer.roads": "道",
   "gui.skyabyss.map.layer.pins": "ピン",
   "gui.skyabyss.map.layer_hide": "クリックで「%s」を隠す",
   "gui.skyabyss.map.layer_show": "クリックで「%s」を出す",

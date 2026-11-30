@@ -188,14 +188,14 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         return (clock() - from - delay) / (float) span;
     }
 
-    // 開いてからの進み
+    // 開いてからの進み。開くときの段ごとの入り・光の走りはやめたので、いつも入りきった姿 (docs/design/56 の 2.1「動き」)
     private float open(long delay, int span) {
-        return since(openedAt, delay, span);
+        return delay == 0 && span == 1 ? since(openedAt, 0, 1) : 1f;
     }
 
-    // 職を替えてからの進み (開いたときは開いた時刻から)
+    // 職を替えてからの進み。替えたときの段ごとの入りもやめた (いつも入りきった姿)
     private float swap(long delay, int span) {
-        return since(Math.max(pickedAt, openedAt + 150), delay, span);
+        return 1f;
     }
 
     // 決めてからの進み (まだなら 0)
@@ -216,12 +216,8 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         lastFrame = now;
         Job[] jobs = Job.values();
         for (int i = 0; i < jobs.length; i++) {
-            float target = jobs[i] == picked ? 1f : i == hover ? 0.3f : 0f;
-            // まだ選んでいないあいだは、札が左から順に小さく波打って誘う (2.4 秒ごと)
-            if (picked == null && i != hover && open(0, 1) > 1200) {
-                float ph = ((now - openedAt) / 1000f * 1.2f - i * 0.12f) % 2.4f;
-                target = ph > 0f && ph < 0.4f ? (float) Math.sin(ph / 0.4f * Math.PI) * 0.22f : 0f;
-            }
+            // 選んだ札だけ持ち上がる (乗せても浮かない。待っているあいだの波打ちもやめた)
+            float target = jobs[i] == picked ? 1f : 0f;
             float k = 260f;
             float d = 20f;
             liftV[i] += ((target - lift[i]) * k - liftV[i] * d) * dt;
@@ -430,7 +426,7 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         }
         // 星のまたたき (四つの星が、ずれた拍で十字に光る)
         for (int k = 0; k < TWINKLE.length; k++) {
-            float tw = (float) Math.sin(clock() / 520.0 + k * 1.9);
+            float tw = 0f;
             if (tw > 0.72f) {
                 int sx = SC_X + TWINKLE[k][0];
                 int sy = SC_Y + TWINKLE[k][1];
@@ -485,11 +481,6 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
                     g.fill(x, PY + HEAD - 2, x + 1, PY + HEAD - (i < 12 ? 0 : 1), c);
                 }
             }
-        }
-        // 決めたとき: 縁を光が一周する
-        float run = leave(0, 480);
-        if (run > 0f && run < 1f) {
-            Plate.runLight(g, PX, PY, PW, PH, bleed ? 1 : 2, run, 54, ac.hi() & 0xFFFFFF);
         }
         if (picked == null) {
             renderPlateLead(g, p);
@@ -588,9 +579,6 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
             int bw = Math.round((SC_W - 8) * clamp01(left));
             int by = PCTA_Y + PCTA_H - 5 + (state == Plate.PRESS ? 1 : 0);
             g.fill(SC_X + 4, by, SC_X + 4 + bw, by + 1, 0xFF000000 | rgb);
-        } else if (enabled && !decided && in >= 1f) {
-            long cyc = (clock() - openedAt) % 3400L;
-            Plate.shine(g, SC_X, PCTA_Y, SC_W, PCTA_H, cyc / 560f);
         }
         g.pose().popPose();
     }
@@ -631,15 +619,11 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         float a2 = out(swap(60, 170));
         float a3 = out(swap(90, 170));
         int acHi = ac.hi() & 0xFFFFFF;
-        // 職の名 (2 倍) と木の札
+        // 職の名 (等倍、鐘の金) と木の札
         Component name = Component.translatable(picked.nameKey());
-        g.pose().pushPose();
-        g.pose().translate(IX + snap((1f - a0) * -5f), 41, 0);
-        g.pose().scale(2f, 2f, 1f);
-        g.drawString(font, name, 0, 0, fade(0xFFF6EA, a0), false);
-        g.pose().popPose();
+        g.drawString(font, name, IX, 45, fade(0xF2C47C, a0), false);
         tex(g, a0 * exitMul);
-        Plate.chip(g, font, IX + font.width(name) * 2 + 7, 45, Component.translatable(picked.tree.nameKey()), ac.lo(), acHi);
+        Plate.chip(g, font, IX + font.width(name) + 7, 44, Component.translatable(picked.tree.nameKey()), ac.lo(), acHi);
         tex(g, 1f);
         // 役目の一行 (職の色)
         g.drawString(font, Component.translatable(picked.nameKey() + ".role"), IX + Math.round(snap((1f - a1) * -5f)), 63, fade(acHi, a1), false);

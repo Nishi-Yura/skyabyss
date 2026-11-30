@@ -1,8 +1,9 @@
 {
   "entity.skyabyss.mount": "Mount",
+  "gui.skyabyss.mount.choose": "Use this look",
   "gui.skyabyss.mount.chosen": "In use",
-  "gui.skyabyss.mount.for_sale": "For sale (click to buy)",
-  "gui.skyabyss.mount.hint": "Stats carry over to any look. Click to raise one tier.",
+  "gui.skyabyss.mount.for_sale": "For sale",
+  "gui.skyabyss.mount.hint": "Stats carry over to any look. Use the tier buttons to raise one tier.",
   "gui.skyabyss.mount.locked": "Unlocks after %s hearts",
   "gui.skyabyss.mount.looks": "Looks",
   "gui.skyabyss.mount.max": "MAX",

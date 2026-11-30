@@ -47,7 +47,8 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
     private long postedAt = -100000;
 
     private float since(long from, long delay, float ms) {
-        return (net.minecraft.Util.getMillis() - from - delay) / ms;
+        // 開くときの入り・札を一枚ずつ配る動きはやめた (docs/design/56 の 2.1「動き」)
+        return 1f;
     }
 
     private int hotCard(int mx, int my, int count) {

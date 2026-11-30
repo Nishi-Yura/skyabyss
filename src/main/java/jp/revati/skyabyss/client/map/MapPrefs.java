@@ -22,8 +22,8 @@ import net.minecraft.client.Minecraft;
 // 置き場はゲームのフォルダの config/skyabyss-map.properties
 public final class MapPrefs {
     public enum Layer {
-        // 町・野営地・碑 / 見どころ・章の場所 / 祠と巨神 / 名のある強敵 / 巡り路と組合の旗 / 釣り場 / 道 / ピン
-        TOWNS, SIGHTS, SHRINES, FOES, CIRCUITS, FISHING, ROADS, PINS;
+        // 町・野営地・碑 / 見どころ・章の場所 / 祠と巨神 / 名のある強敵 / 巡り路と組合の旗 / 釣り場 / ピン
+        TOWNS, SIGHTS, SHRINES, FOES, CIRCUITS, FISHING, PINS;
 
         public String key() {
             return "gui.skyabyss.map.layer." + name().toLowerCase(java.util.Locale.ROOT);
@@ -126,7 +126,13 @@ public final class MapPrefs {
             return;
         }
         try {
-            hidden = Integer.parseInt(props.getProperty("hidden", "0"));
+            if (props.containsKey("layers_hidden")) {
+                hidden = Integer.parseInt(props.getProperty("layers_hidden"));
+            } else {
+                // 道の組があった頃の印 (道 = 7 番目、ピン = 8 番目) を読み替える
+                int old = Integer.parseInt(props.getProperty("hidden", "0"));
+                hidden = (old & 0x3F) | (old >> 7 & 1) << 6;
+            }
         } catch (NumberFormatException e) {
             hidden = 0;
         }
@@ -151,7 +157,7 @@ public final class MapPrefs {
 
     private static void save() {
         Properties props = new Properties();
-        props.setProperty("hidden", Integer.toString(hidden));
+        props.setProperty("layers_hidden", Integer.toString(hidden));
         for (var e : PINS.entrySet()) {
             StringBuilder sb = new StringBuilder();
             for (Pin p : e.getValue()) {

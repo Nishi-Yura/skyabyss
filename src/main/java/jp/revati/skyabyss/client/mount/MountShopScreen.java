@@ -26,11 +26,16 @@ import jp.revati.skyabyss.client.ui.ShopStage;
 // 組み方は店の類の「帳面と台」(client/ui/ShopStage。docs/design/56 の 2.1): 左の帳面に見た目の一覧 (名前 …… 値段。乗せた行・今の見た目は桃色)、
 // 右の黒い紙に今の見た目 (一覧に触れるとその見た目) を台に立てて、名前・説明・性能の段 (押すと一段上げる)・笛・名付け。手持ちは山の上
 public class MountShopScreen extends Screen {
-    private static final int STAT_H = 14;
+    private static final int STAT_H = 13;
     private static final int RX = ShopStage.RIGHT_X;
     private static final int RW = ShopStage.RIGHT_W;
-    private static final int STAT_Y = 145;
-    private static final int WHISTLE_Y = STAT_Y + 3 * STAT_H + 2;
+    private static final int STAT_Y = 144;
+    private static final int WHISTLE_Y = STAT_Y + 3 * STAT_H + 1;
+    // 下の段の鐘の釦: 決め (買う・この姿にする) と閉じる
+    private static final int ACT_W = 74;
+    private static final int CLOSE_W = 52;
+    // 押して選んだ見た目 (-1 = いまの見た目)
+    private int picked = -1;
     private static final int NAME_W = 52;
     private static final int TIER_STEP = 5;
     private static final int LABEL_W = 50;
@@ -98,12 +103,16 @@ public class MountShopScreen extends Screen {
         int rows = visibleRows();
         int hoverRow = ShopStage.rowAt(mouseX, mouseY);
         MountLook hoverLook = hoverRow >= 0 && scroll + hoverRow < MountLook.values().length ? MountLook.values()[scroll + hoverRow] : null;
-        int hotIndex = hoverLook != null ? hoverLook.ordinal() : view.chosen();
+        int sel = pickedIndex();
+        int hotIndex = hoverLook != null ? hoverLook.ordinal() : sel;
         for (int i = 0; i < rows && scroll + i < MountLook.values().length; i++) {
             MountLook look = MountLook.values()[scroll + i];
-            boolean hot = look.ordinal() == hotIndex;
-            if (hot) {
+            boolean hot = look.ordinal() == hotIndex || look.ordinal() == sel;
+            if (look.ordinal() == sel) {
                 ShopStage.hot(g, i);
+            }
+            if (i + 1 < rows && scroll + i + 1 < MountLook.values().length) {
+                ShopStage.rowRule(g, i);
             }
             lookRow(g, font, look, ShopStage.rowY(i), hot);
         }
@@ -114,7 +123,7 @@ public class MountShopScreen extends Screen {
         Component bond = Component.translatable("gui.skyabyss.mount.bond", Component.translatable("gui.skyabyss.mount.bond." + view.bond()),
                 String.format("%.1f", view.ridden() / 1000.0));
         TextClip.line(g, font, bond, RX, 25, RW, 0xFF000000 | Paper.ON_BLACK_SOFT, false);
-        MountLook shown = hoverLook != null ? hoverLook : MountLook.byOrdinal(view.chosen());
+        MountLook shown = hoverLook != null ? hoverLook : MountLook.byOrdinal(sel);
         // 台 (姿そのものは変換の外で描く: 切り抜きが変換を通らないため)
         ShopStage.plinth(g, net.minecraft.world.item.ItemStack.EMPTY, mouseX, mouseY);
         fit.end(g);
@@ -146,6 +155,12 @@ public class MountShopScreen extends Screen {
             Paper.button(g, font, nx, WHISTLE_Y, NAME_W, Golden.BTN, Component.translatable("gui.skyabyss.mount.name_button"), false, Paper.state(true, hn));
         }
         ShopStage.purse(g, font, new ItemStack(FacilitySetup.BELL_COIN.get()), view.coins());
+        // 鐘の釦: 選んだ見た目を買う / この姿にする、閉じる
+        MountLook pl = MountLook.byOrdinal(sel);
+        jp.revati.skyabyss.client.ui.Plate.button(g, font, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H, Component.translatable(actKey(pl)), true,
+                Paper.state(canAct(pl), ShopStage.in(mouseX, mouseY, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H)), jp.revati.skyabyss.client.ui.Plate.GOLD);
+        jp.revati.skyabyss.client.ui.Plate.button(g, font, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H, Component.translatable("gui.skyabyss.shop.close"), false,
+                Paper.state(true, ShopStage.in(mouseX, mouseY, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H)), jp.revati.skyabyss.client.ui.Plate.GOLD);
         g.pose().popPose();
         fit.end(g);
     }
@@ -160,7 +175,7 @@ public class MountShopScreen extends Screen {
         int right = ShopStage.LIST_X + ShopStage.LIST_W - 4 - (sale ? 17 + font.width(price) : 0);
         int w = right - x - 6;
         Component name = Component.literal(Component.translatable(look.nameKey()).getString());
-        TextClip.line(g, font, name, x, y + 2, w, hot ? 0xFFFFF6EA : 0xFF000000 | (locked ? Paper.INK_SOFT : Paper.INK), false);
+        TextClip.line(g, font, name, x, y + 2, w, hot ? 0xFF000000 | ShopStage.ON_PINK : 0xFF000000 | (locked ? Paper.INK_SOFT : Paper.INK), false);
         Component sub;
         if (chosen) {
             sub = Component.translatable("gui.skyabyss.mount.chosen");
@@ -173,7 +188,7 @@ public class MountShopScreen extends Screen {
         }
         // 乗れる人数の最大 (見た目ごと)
         sub = Component.translatable("gui.skyabyss.mount.seats_max", sub, look.maxSeats);
-        TextClip.line(g, font, sub, x, y + 13, w, hot ? 0xFFFFF6EA : 0xFF000000 | (chosen || owned ? Paper.INK_HEAD : Paper.INK_SOFT), false);
+        TextClip.line(g, font, sub, x, y + 13, w, 0xFF000000 | (chosen || owned ? Paper.INK_HEAD : Paper.INK_SOFT), false);
         if (sale) {
             ShopStage.leader(g, x + Math.min(font.width(name), w) + 4, right - 2, y + 8, hot);
             g.renderItem(new ItemStack(FacilitySetup.BELL_COIN.get()), right, y + 3);
@@ -204,7 +219,10 @@ public class MountShopScreen extends Screen {
         }
         int price = MountStats.price(MountStats.ROW_KIND[kind], tier + 1);
         boolean hover = statHit(kind, mx, my);
-        int[] d = Paper.slip(g, bx, y + 1, UP_W, 13, hover ? Paper.CREAM_HI : Paper.CREAM, 0, hover ? Paper.HOVER : Paper.REST);
+        // 上げる釦 (鐘の形)。銭の絵と値段は釦の上に
+        int st = Paper.state(true, hover);
+        jp.revati.skyabyss.client.ui.Plate.button(g, font, bx, y + 1, UP_W, 13, null, false, st, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        int[] d = {0, st == Paper.PRESS ? 1 : 0};
         g.pose().pushPose();
         g.pose().translate(bx + 3 + d[0], y + 2 + d[1], 0);
         g.pose().scale(0.75f, 0.75f, 1f);
@@ -257,14 +275,20 @@ public class MountShopScreen extends Screen {
             int r = ShopStage.rowAt(mx, my);
             int index = scroll + r;
             if (r >= 0 && r < visibleRows() && index < MountLook.values().length) {
-                MountLook look = MountLook.values()[index];
-                if (view.owns(look)) {
-                    if (view.chosen() != look.ordinal()) {
-                        send(MountNetwork.CHOOSE_LOOK, look.ordinal());
-                    }
-                } else if (view.chapter() >= look.chapter) {
-                    send(MountNetwork.BUY_LOOK, look.ordinal());
+                // 行は押すと選ぶだけ。買う・この姿にするは下の鐘の釦 (docs/design/56 の 2.1)
+                if (picked != index) {
+                    picked = index;
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.8f, 0.2f));
                 }
+                return true;
+            }
+            if (ShopStage.in(mx, my, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H)) {
+                onClose();
+                return true;
+            }
+            MountLook pl = MountLook.byOrdinal(pickedIndex());
+            if (ShopStage.in(mx, my, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H) && canAct(pl)) {
+                send(view.owns(pl) ? MountNetwork.CHOOSE_LOOK : MountNetwork.BUY_LOOK, pl.ordinal());
                 return true;
             }
             for (int k = 0; k < MountStats.KEYS.length; k++) {
@@ -285,6 +309,33 @@ public class MountShopScreen extends Screen {
             }
         }
         return super.mouseClicked(sx, sy, button);
+    }
+
+    private int pickedIndex() {
+        return picked >= 0 && picked < MountLook.values().length ? picked : view.chosen();
+    }
+
+    private static int actX() {
+        return ShopStage.buttonX(0, ACT_W);
+    }
+
+    private static int closeX() {
+        return ShopStage.buttonX(ACT_W + 8, CLOSE_W);
+    }
+
+    // 決めの釦の字: 持っていれば「この姿にする」(いまの姿なら「いまの見た目」)、なければ「買う」
+    private String actKey(MountLook look) {
+        if (view.owns(look)) {
+            return view.chosen() == look.ordinal() ? "gui.skyabyss.mount.chosen" : "gui.skyabyss.mount.choose";
+        }
+        return "gui.skyabyss.shop.buy";
+    }
+
+    private boolean canAct(MountLook look) {
+        if (view.owns(look)) {
+            return view.chosen() != look.ordinal();
+        }
+        return view.chapter() >= look.chapter && view.coins() >= look.price;
     }
 
     private void send(int action, int arg) {

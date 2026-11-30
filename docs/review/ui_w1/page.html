@@ -1,0 +1,143 @@
+<title>W1 の清書</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 今の A (ゲーム内) → 新しい 3 案 (絵 2 枚 + 部品の帯 + 選ぶ釦) → 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; text-wrap: balance; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.refs { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 28px; font-size: 14px; color: var(--soft); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .refs { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .pick:active { transform: none; } }
+.shots3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.shots3 img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 760px) { .shots3 { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.tbl { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--cu); font-weight: normal; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>W1 の清書</h1>
+    <p class="lead">W1（下の帯）を清書しました。調べたものを見直し、特に Arcadia RPG の原寸の絵（店主の名前と台詞を世界の上に、下の真ん中に小さな箱）を元にしています。<strong>会話と店は同じ箱</strong>で、会話から「品を見る」を選ぶと箱の中身だけが店に替わります。店主と町は見えたままです。品は本物の鍛冶場の中身（値段は銭と素材、足りない素材は紅、2 章からの品は「？」）。背景はゲームで撮った町の画面で、昼・明るい浜・夜で読みやすさを見ています。</p>
+  </header>
+
+  <section class="plan">
+    <h2>会話 → 店 <small>左上: 会話、右上: 店、左下: 明るい浜、右下: 夜</small></h2>
+    <div class="two"><img src="w1_talk.png" alt="会話"><img src="w1_shop.png" alt="店"><img src="w1_shop_bright.png" alt="店 明るい浜"><img src="w1_shop_night.png" alt="店 夜"></div>
+    <ul class="points">
+      <li>箱は窓の下端に固定（幅 300、高さ 88）。夜の石の地に銅の縁、上の二隅だけ場所の印（町は樫の留め木と鋲）</li>
+      <li>店主の名前は上の真ん中に大きな金の字、その下に「」の台詞。手持ちは右上の小さな札</li>
+      <li>店: 上の段に選んだ品（名前・一行・値段）、金の線の下に品の升を横一列（◀ ▶ で送る）、下の段に「出る」「買う」</li>
+      <li>つまみ（買う・売る・買い戻す）は箱の上の縁に字だけ。選んだ升は金の縁、選んだ選択肢は左の印と金の字</li>
+    </ul>
+  </section>
+
+  <section class="plan">
+    <h2>どの画面に W1 を使うか <small>43 画面を型に分けた</small></h2>
+    <div class="tbl"><table>
+      <thead><tr><th>型</th><th>画面</th><th>組み方</th></tr></thead>
+      <tbody>
+        <tr><td>人の前・物の前</td><td>会話・店・乗り物屋・取引所・ギルドの窓口・塔の受付・町の案内・封切り師・言伝ての板・野営地・祠の板・転生の祭壇</td><td><strong>W1</strong></td></tr>
+        <tr><td>どこでも開く読み物</td><td>頼みの帳・技の木・成長・旅の記録・記録・控え帳・狩人の手帳・プロフィール・知らせ・パーティー</td><td><strong>未決（下で選ぶ）</strong></td></tr>
+        <tr><td>枠のある画面</td><td>持ち物・旅袋・預かり所・共鳴の炉</td><td>真ん中にバニラと同じ枠の箱。縁と色は W1 と同じ</td></tr>
+        <tr><td>地図</td><td>旅の地図</td><td>地図を窓いっぱい + W1 の下の箱</td></tr>
+        <tr><td>選ぶ</td><td>職選び・深い層の門・加護・巡りの報い</td><td>世界の前に札を並べ、決めは W1 の下の箱</td></tr>
+        <tr><td>輪・場面・本</td><td>技の輪・旅袋の輪・場面・物語の巻物・伝承の書</td><td>今のまま</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="plan" id="plan-b1">
+    <h2><b>B1</b> 読み物は「下の箱を高く」 <small>W1 をそのまま伸ばす</small></h2>
+    <div class="two"><img src="w1_quest.png" alt="B1 頼みの帳"></div>
+    <p class="lead">帯を画面の 3 分の 2 まで伸ばし、左に一覧、右に本文。世界は上に少し見える。弱み: 顔や景色の多くが隠れる。</p>
+    <button class="pick" type="button" data-pick="B1" aria-pressed="false">B1 にする</button>
+  </section>
+  <section class="plan" id="plan-b2">
+    <h2><b>B2</b> 読み物は「横の札」 <small>W2</small></h2>
+    <div class="two"><img src="w2_quest.png" alt="B2 頼みの帳"></div>
+    <p class="lead">右に背の高い札。文の長い頼みも縦に収まり、世界は左に見える。</p>
+    <button class="pick" type="button" data-pick="B2" aria-pressed="false">B2 にする</button>
+  </section>
+  <section class="plan" id="plan-b3">
+    <h2><b>B3</b> 読み物は「小さな箱」 <small>W3</small></h2>
+    <div class="two"><img src="w3_quest.png" alt="B3 頼みの帳"></div>
+    <p class="lead">真ん中の箱。いちばん本家寄りだが、長い文は窮屈。</p>
+    <button class="pick" type="button" data-pick="B3" aria-pressed="false">B3 にする</button>
+  </section>
+  <p class="cap">読み物の 3 枚は前のラフのままです（選ばれた組み方を W1 と同じ水準で清書します）。</p>
+
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ選んでいません。上の「B1 にする」などの釦で選べます。</p>
+      <label for="note">ほかに決めてほしいこと: ① 上の題（店主の名前）を 2 倍の字にしてよいか ② 主の釦は鐘の銅でよいか ③ 今の A の実装を、W1 に入る前にコミットしてよいか。直したい所もここへ</label>
+      <textarea id="note" placeholder="例: ① よい ② よい ③ コミットして"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_w1";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。上の「B1 にする」などの釦で選べます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

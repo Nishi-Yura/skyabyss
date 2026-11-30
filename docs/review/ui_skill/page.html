@@ -1,0 +1,126 @@
+<title>技の木の組み方</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 今の A (ゲーム内) → 新しい 3 案 (絵 2 枚 + 部品の帯 + 選ぶ釦) → 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; text-wrap: balance; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.refs { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 28px; font-size: 14px; color: var(--soft); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .refs { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .pick:active { transform: none; } }
+.shots3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.shots3 img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 760px) { .shots3 { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.tbl { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--cu); font-weight: normal; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>技の木の組み方</h1>
+    <p class="lead">地図は <strong>MC 地図と一覧</strong>（地図の絵は今の 4 ブロック = 1 画素のまま）に決まりました。次の型は<strong>技の木</strong>です。ほかのゲームの技の木を 15 作から見比べました（ゴースト・オブ・ツシマ・Horizon FW・Diablo IV・Clair Obscur・ゴッド・オブ・ウォー・ジェダイ・Child of Light・原神・NieR・サイバーパンク・アサシン クリード・Blasphemous・モンハン ほか）。それをもとに 5 案を描きました。技の絵は本物です。技の名前・数・枝の分け方は絵のための例です（見本は魔法使いの星読み）。</p>
+  </header>
+  <section class="plan" id="plan-sa">
+    <h2><b>SA</b> 縦の枝 <small>土台: ゴースト・オブ・ツシマ・ゴッド・オブ・ウォー</small></h2>
+    <div class="two"><img src="sa.png" alt="SA"></div>
+    <p class="lead">雷・火・潮の枝を縦の列に並べ、題と覚えた数。右に選んだ技の札と「覚える」。下に SP・マナ・技の枠・秘伝、型と振り直し。今の画面にいちばん近いが、枝が一目で分かれる。</p>
+    <button class="pick" type="button" data-pick="SA" aria-pressed="false">SA にする</button>
+  </section>
+  <section class="plan" id="plan-sb">
+    <h2><b>SB</b> 星座 <small>土台: 原神・ジェダイ</small></h2>
+    <div class="two"><img src="sb.png" alt="SB"></div>
+    <p class="lead">夜空に、真ん中の星から三方へ伸びる星座として技を置く。星読みの職に合う形で、職ごとに星座の形を替えられる。</p>
+    <button class="pick" type="button" data-pick="SB" aria-pressed="false">SB にする</button>
+  </section>
+  <section class="plan" id="plan-sc">
+    <h2><b>SC</b> 人物と菱形 <small>土台: Clair Obscur・サイバーパンク</small></h2>
+    <div class="two"><img src="sc.png" alt="SC"></div>
+    <p class="lead">左に菱形の札の格子（枝ごとに互い違いの列）、右に人物の姿と能力の数、下に選んだ技の札（長押しで覚える）。人物が育っている感じ。</p>
+    <button class="pick" type="button" data-pick="SC" aria-pressed="false">SC にする</button>
+  </section>
+  <section class="plan" id="plan-sd">
+    <h2><b>SD</b> 一覧と札 <small>土台: NieR・モンハン</small></h2>
+    <div class="two"><img src="sd.png" alt="SD"></div>
+    <p class="lead">枝をつまみにし、技を行で並べて段の目盛と「Lv 6 で開く」。右に大きな技の札。読みやすさ優先で、技が増えても崩れない。</p>
+    <button class="pick" type="button" data-pick="SD" aria-pressed="false">SD にする</button>
+  </section>
+  <section class="plan" id="plan-se">
+    <h2><b>SE</b> 根から伸びる木 <small>土台: Diablo IV・Horizon</small></h2>
+    <div class="two"><img src="se.png" alt="SE"></div>
+    <p class="lead">下の根から上へ伸びる 3 本の枝。横の罫と Lv の目盛で、どの Lv で何が開くかが見える。</p>
+    <button class="pick" type="button" data-pick="SE" aria-pressed="false">SE にする</button>
+  </section>
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ選んでいません。上の「SA にする」などの釦で選べます。</p>
+      <label for="note">混ぜたい所・直したい所（例: 形は SB、技の並びは SD）</label>
+      <textarea id="note" placeholder="自由に書いてください"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_skill";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。上の「SA にする」などの釦で選べます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

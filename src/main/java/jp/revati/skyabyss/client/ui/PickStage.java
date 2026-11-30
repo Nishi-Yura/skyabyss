@@ -40,7 +40,8 @@ public final class PickStage {
 
     // 右の列の沈んだ欄 (板の側だけ)
     public static void column(GuiGraphics g) {
-        Plate.well(g, COL_X, COL_Y, COL_W, COL_BOTTOM - COL_Y);
+        // 鐘の譜面: 列は箱でなく縦の点線で分ける。下の段は下の飾り罫の下にじか (欄を敷かない)
+        Plate.dotsV(g, COL_X - 4, COL_Y, COL_BOTTOM);
     }
 
     // 右の列の字の始まり
@@ -50,7 +51,7 @@ public final class PickStage {
 
     // 右の下の段の沈んだ欄 (板の側だけ。決めの釦を置く)
     public static void footRight(GuiGraphics g) {
-        Plate.well(g, COL_X, PLATE_FOOT_Y, COL_W, PLATE_FOOT_H);
+        Plate.dotsH(g, COL_X, COL_X + COL_W, PLATE_FOOT_Y - 2);
     }
 
     // 下の段の釦の y (板の側は沈んだ欄の真ん中)
@@ -77,8 +78,9 @@ public final class PickStage {
         }
     }
 
+    // 開くときの入り・札を一枚ずつ配る動きはやめた。いつも入りきった姿 (docs/design/56 の 2.1「動き」)
     private static float since(long delay, float ms) {
-        return (net.minecraft.Util.getMillis() - openedAt - delay) / ms;
+        return 1f;
     }
 
     // 題 (左上。入れば 2 倍) と添えの一行
@@ -115,10 +117,7 @@ public final class PickStage {
     // 乗せた札が替わったら小さな音
     public static void hover(int hot) {
         track();
-        if (hot != lastHot && hot >= 0) {
-            net.minecraft.client.Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                    net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
-        }
+        // 乗せる札が替わっても音は鳴らさない (音は押したときだけ。docs/design/56 の 2.1「動き」)
         lastHot = hot;
     }
 
@@ -126,7 +125,8 @@ public final class PickStage {
     public static int[] center(int i, int n, boolean lift) {
         int step = n <= 2 ? 128 : 82;
         int x0 = n <= 2 ? 76 : 60;
-        int cy = 121 - (lift ? 4 : 0);
+        // 乗せても浮かない (選んだ札は縁が銅)
+        int cy = 121;
         return new int[] {x0 + i * step, cy};
     }
 
@@ -162,7 +162,7 @@ public final class PickStage {
     // 下の山の上の手引き
     public static void hint(GuiGraphics g, Font font, Component text) {
         // 板の側: 左の下の段の沈んだ欄に、縮めずに 2 行まで折り返す
-        Plate.well(g, 8, PLATE_FOOT_Y, COL_X - 12, PLATE_FOOT_H);
+        Plate.dotsH(g, 8, COL_X - 4, PLATE_FOOT_Y - 2);
         int c = 0xFF000000 | Plate.pal().inkSoft;
         java.util.List<net.minecraft.util.FormattedCharSequence> lines = Marquee.joinRest(font.split(text, COL_X - 26), 2);
         int y = lines.size() == 1 ? PLATE_FOOT_Y + (PLATE_FOOT_H - 8) / 2 : PLATE_FOOT_Y + 2;

@@ -203,7 +203,7 @@ TILE_DIR = MOD / "assets/skyabyss/textures/gui/map/blocks"
 
 
 def main():
-    """--out <絵.png>: 一枚に描く (試し)。--tiles: 全土を区画の絵にして mod へ入れる (TravelMapScreen.drawBlocks が読む)。"""
+    """--out <絵.png>: 一枚に描く (試し)。--tiles: 全土を 4 ブロックで 1 点の絵にして mod へ入れる (TravelMapScreen.drawBlocks が読む)。"""
     args = sys.argv[1:]
     files = [a for a in args if a.endswith(".smap")]
     if "--tiles" in args and not files:
@@ -217,16 +217,10 @@ def main():
         return
     assert origin == (ORIGIN, ORIGIN) and img.size == (TILE * TILES, TILE * TILES), (origin, img.size)
     TILE_DIR.mkdir(parents=True, exist_ok=True)
-    total = 0
-    for j in range(TILES):
-        for i in range(TILES):
-            p = TILE_DIR / f"{i}_{j}.png"
-            img.crop((i * TILE, j * TILE, (i + 1) * TILE, (j + 1) * TILE)).save(p, optimize=True)
-            total += p.stat().st_size
-    for n in (1024, 256):
-        p = TILE_DIR / f"all_{n}.png"
-        img.resize((n, n), Image.BOX).save(p, optimize=True)
-        total += p.stat().st_size
+    # 4 ブロックで 1 点の一枚だけ (地図はどの縮尺でもこれを使う)
+    p = TILE_DIR / "all_1024.png"
+    img.resize((1024, 1024), Image.BOX).save(p, optimize=True)
+    total = p.stat().st_size
     # 絵の外の海の色 (四隅の平均。TravelMapScreen.SEA_COLOR)
     a = np.asarray(img, dtype=float)
     corner = np.concatenate([a[:64, :64].reshape(-1, 3), a[-64:, -64:].reshape(-1, 3)]).mean(axis=0).astype(int)
