@@ -96,7 +96,7 @@ public final class MapMarks {
             out.add(new Mark(Kind.LOOTCAMP, "lootcamp:" + c.id(), "", c.id(), c.x(), c.z(), false, 0xF2C14E));
         }
         // 見つけた釣り場
-        for (jp.revati.skyabyss.fishing.FishingSpots.Spot s : jp.revati.skyabyss.fishing.FishingSpots.all()) {
+        for (jp.revati.skyabyss.fishing.FishingSpots.Spot s : jp.revati.skyabyss.fishing.FishingSpots.ready()) {
             if (jp.revati.skyabyss.fishing.FishingSpots.found(player, s)) {
                 out.add(new Mark(Kind.FISHING, s.id(), "", String.valueOf(s.land()), s.x(), s.z(), false, 0x5FC8F0));
             }

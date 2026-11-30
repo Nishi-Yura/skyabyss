@@ -239,22 +239,72 @@ public final class ContinentAuthored {
         synchronized (CACHE) {
             Tile t = CACHE.get(k);
             if (t == null) {
-                List<Tile> parts = new ArrayList<>();
-                List<Integer> regions = new ArrayList<>();
-                for (Land land : owners) {
-                    Tile p = readTile(land.name, tx, tz);
-                    if (p != null) {
-                        parts.add(p);
-                        regions.add(LAND_REGION.getOrDefault(land.name, -1));
-                    }
-                }
-                if (parts.isEmpty()) {
+                t = load(tx, tz, owners);
+                if (t == null) {
                     return null;
                 }
-                t = parts.size() == 1 ? parts.get(0) : merge(parts, regions);
                 CACHE.put(k, t);
             }
             return t;
+        }
+    }
+
+    // 区画を読む (覚えの箱を通さない)。どの土地にも無ければ null
+    @Nullable
+    private static Tile load(int tx, int tz, List<Land> owners) {
+        List<Tile> parts = new ArrayList<>();
+        List<Integer> regions = new ArrayList<>();
+        for (Land land : owners) {
+            Tile p = readTile(land.name, tx, tz);
+            if (p != null) {
+                parts.add(p);
+                regions.add(LAND_REGION.getOrDefault(land.name, -1));
+            }
+        }
+        if (parts.isEmpty()) {
+            return null;
+        }
+        return parts.size() == 1 ? parts.get(0) : merge(parts, regions);
+    }
+
+    // 大陸を広く見る一回きりの調べ (釣り場さがしなど) 用の ground()。区画を一つにつき一度だけ読み、列の高さを表にして
+    // 区画の本体は捨てる (表は 1 区画 128 KB)。共有の覚えの箱 (12 区画) を通さないので、地形を作る側の箱を追い出さず、
+    // 鍵を取り合わない。別のスレッドから使ってよい (一つの GroundScan は一つのスレッドで)。返す値は ground() と同じ
+    public static final class GroundScan {
+        private static final short NONE = Short.MIN_VALUE;
+        private final Map<Long, short[]> heights = new HashMap<>();
+
+        public int ground(int x, int z) {
+            if (lands().isEmpty()) {
+                return Integer.MIN_VALUE;
+            }
+            int tx = Math.floorDiv(x, TILE);
+            int tz = Math.floorDiv(z, TILE);
+            long k = key(tx, tz);
+            List<Land> owners = TILE_LAND.get(k);
+            if (owners == null) {
+                return Integer.MIN_VALUE;
+            }
+            short[] h = heights.get(k);
+            if (h == null) {
+                h = new short[TILE * TILE];
+                java.util.Arrays.fill(h, NONE);
+                Tile t = load(tx, tz, owners);
+                if (t != null) {
+                    for (int dz = 0; dz < TILE; dz++) {
+                        for (int dx = 0; dx < TILE; dx++) {
+                            int wx = tx * TILE + dx;
+                            int wz = tz * TILE + dz;
+                            if (t.col(wx, wz) >= 0) {
+                                h[dz * TILE + dx] = (short) t.ground(wx, wz);
+                            }
+                        }
+                    }
+                }
+                heights.put(k, h);
+            }
+            short v = h[Math.floorMod(z, TILE) * TILE + Math.floorMod(x, TILE)];
+            return v == NONE ? Integer.MIN_VALUE : v;
         }
     }
 

@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import jp.revati.skyabyss.SkyAbyss;
 import jp.revati.skyabyss.notice.Notice;
+import jp.revati.skyabyss.world.continent.ContinentAuthored;
 import jp.revati.skyabyss.world.continent.ContinentChunkGenerator;
 import jp.revati.skyabyss.world.continent.ContinentMap;
 import jp.revati.skyabyss.world.continent.ContinentPois;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.entity.SignBlockEntity;
 import net.minecraft.world.level.block.entity.SignText;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 // 釣り場 (docs/design/54 の 6.2.4.1。2026-11-05 の封の箱の頁 2-2)。土地ごとに二つ (都のまわり・岩鯨・潮殻・雷翼・余燼)。
@@ -42,25 +44,80 @@ public final class FishingSpots {
     }
 
     private static volatile List<Spot> spots;
+    private static Thread job;
 
     private FishingSpots() {
     }
 
-    public static List<Spot> all() {
+    // 置き場さがしは大陸を広く見るので数秒かかる。tick の中でやるとサーバーが止まるので、サーバーが立ったら裏のスレッドで
+    @SubscribeEvent
+    static void onServerStarted(ServerStartedEvent event) {
+        startBuild();
+    }
+
+    static synchronized void startBuild() {
+        if (spots != null || job != null) {
+            return;
+        }
+        Thread t = new Thread(() -> {
+            try {
+                long t0 = System.nanoTime();
+                spots = List.copyOf(build());
+                SkyAbyss.LOGGER.info("[fishing] {} spots in {} ms", spots.size(), (System.nanoTime() - t0) / 1_000_000);
+            } catch (Throwable ex) {
+                SkyAbyss.LOGGER.error("[fishing] spot search failed", ex);
+            }
+        }, "skyabyss-fishing-spots");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        job = t;
+        t.start();
+    }
+
+    // 出来ていれば釣り場。まだなら空 (待たない。tick・釣りの判定・地図の印から)
+    public static List<Spot> ready() {
         List<Spot> s = spots;
         if (s == null) {
-            synchronized (FishingSpots.class) {
-                if (spots == null) {
-                    spots = List.copyOf(build());
-                }
-                s = spots;
-            }
+            startBuild();
+            return List.of();
         }
         return s;
     }
 
+    // 出来るまで待って全部 (自己テスト用。tick の中から呼ばない)
+    public static List<Spot> all() {
+        List<Spot> s = spots;
+        if (s != null) {
+            return s;
+        }
+        startBuild();
+        Thread t;
+        synchronized (FishingSpots.class) {
+            t = job;
+        }
+        if (t != null) {
+            try {
+                t.join();
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        s = spots;
+        return s != null ? s : List.of();
+    }
+
     static boolean water(ContinentMap map, int x, int z) {
         return map.inside(x, z) && map.surface(x, z) < ContinentChunkGenerator.SEA_LEVEL;
+    }
+
+    // map.surface と同じ値。組んだ土地の区画を一つにつき一度だけ読む (GroundScan)
+    static boolean water(ContinentMap map, ContinentAuthored.GroundScan scan, int x, int z) {
+        if (!map.inside(x, z)) {
+            return false;
+        }
+        int ag = scan.ground(x, z);
+        int y = ag != Integer.MIN_VALUE ? ag : map.generatedSurface(x, z);
+        return y < ContinentChunkGenerator.SEA_LEVEL;
     }
 
     static int landOf(ContinentMap map, int x, int z) {
@@ -69,20 +126,20 @@ public final class FishingSpots {
 
     // 見どころ (x, z) から一番近い岸 (陸で、隣が水)。なければ null
     @Nullable
-    static int[] shore(ContinentMap map, int x, int z) {
+    static int[] shore(ContinentMap map, ContinentAuthored.GroundScan scan, int x, int z) {
         for (int r = 8; r <= 28; r += 2) {
             for (int a = 0; a < 16; a++) {
                 double ang = a * Math.PI / 8;
                 int wx = x + (int) Math.round(Math.cos(ang) * r);
                 int wz = z + (int) Math.round(Math.sin(ang) * r);
-                if (!water(map, wx, wz)) {
+                if (!water(map, scan, wx, wz)) {
                     continue;
                 }
                 // 水から見どころの方へ戻って、最初の陸
                 for (int b = 1; b <= 6; b++) {
                     int lx = x + (int) Math.round(Math.cos(ang) * (r - b));
                     int lz = z + (int) Math.round(Math.sin(ang) * (r - b));
-                    if (!water(map, lx, lz)) {
+                    if (!water(map, scan, lx, lz)) {
                         return new int[] {lx, lz};
                     }
                 }
@@ -93,6 +150,7 @@ public final class FishingSpots {
 
     static List<Spot> build() {
         ContinentMap map = ContinentMap.get();
+        ContinentAuthored.GroundScan scan = new ContinentAuthored.GroundScan();
         List<Spot> out = new ArrayList<>();
         List<ContinentPois.Poi> pois = ContinentPois.all();
         for (int land : LANDS) {
@@ -101,7 +159,7 @@ public final class FishingSpots {
                 if (mine.size() >= PER_LAND || poi.kind().equals("gone") || poi.kind().startsWith("dungeon_") || landOf(map, poi.x(), poi.z()) != land) {
                     continue;
                 }
-                int[] s = shore(map, poi.x(), poi.z());
+                int[] s = shore(map, scan, poi.x(), poi.z());
                 if (s != null && far(mine, s)) {
                     mine.add(new Spot("fish_" + land + "_" + mine.size(), land, s[0], s[1], poi.titleKey()));
                 }
@@ -109,10 +167,10 @@ public final class FishingSpots {
             // 見どころで足りなければ、土地の中の岸を粗くさがす
             for (int gx = -2200; gx <= 2200 && mine.size() < PER_LAND; gx += 48) {
                 for (int gz = -2200; gz <= 2200 && mine.size() < PER_LAND; gz += 48) {
-                    if (water(map, gx, gz) || landOf(map, gx, gz) != land || !map.inside(gx, gz)) {
+                    if (water(map, scan, gx, gz) || landOf(map, gx, gz) != land || !map.inside(gx, gz)) {
                         continue;
                     }
-                    int[] s = shore(map, gx, gz);
+                    int[] s = shore(map, scan, gx, gz);
                     if (s != null && far(mine, s)) {
                         mine.add(new Spot("fish_" + land + "_" + mine.size(), land, s[0], s[1], null));
                     }
@@ -134,7 +192,7 @@ public final class FishingSpots {
 
     // 浮きの所が釣り場のそばか
     public static boolean near(int x, int z) {
-        for (Spot s : all()) {
+        for (Spot s : ready()) {
             if (Math.hypot(s.x() - x, s.z() - z) <= REACH) {
                 return true;
             }
@@ -152,7 +210,7 @@ public final class FishingSpots {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 21 || p.level().dimension() != Level.OVERWORLD) {
             return;
         }
-        for (Spot s : all()) {
+        for (Spot s : ready()) {
             if (Math.hypot(s.x() - p.getX(), s.z() - p.getZ()) <= REACH && !found(p, s)) {
                 find(p, s);
             }
