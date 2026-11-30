@@ -594,11 +594,6 @@ public final class ShotRunner {
                 }
                 return false;
             }
-            case "splat" -> {
-                // splat cpu|gpu : 点の模型 (client/splat) の描き方 (比べと計測用)
-                jp.revati.skyabyss.client.splat.SplatGpu.enabled = !line.arg(0).equalsIgnoreCase("cpu");
-                return true;
-            }
             case "skycircle" -> {
                 // skycircle <x> <z> <半径> | off : 空の影の形を、決まった円 (縁は 10 ブロックでぼやける) にする。skypass で影を置いたあとに使う
                 jp.revati.skyabyss.client.sky.SkyPassRenderer.testCircle = line.arg(0).equalsIgnoreCase("off") ? null

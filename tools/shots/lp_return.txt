@@ -1,0 +1,30 @@
+# 敵・NPC をロウポリへ戻した確認
+world lpreturn flat
+size 1280 720
+timeout 900
+render 10
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+close
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode spectator
+cmd fill -60 -61 -40 60 -61 40 minecraft:smooth_stone destroy
+fov 60
+hud off
+chat clear
+cmd summon skyabyss:forge_giant -9 -60 -8 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b}
+cmd summon skyabyss:shell_octopus -3 -60 -8 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b}
+cmd summon skyabyss:bone_sentinel 3 -60 -8 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b}
+cmd summon skyabyss:storyteller 9 -60 -8 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b}
+wait 40
+cmd skyabyss cinematic stop
+close
+wait 60
+camera minecraft:overworld -3 -57 10 180 8
+wait 30
+shot row

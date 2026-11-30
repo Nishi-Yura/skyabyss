@@ -70,8 +70,7 @@ public abstract class LowPolyArmorRenderer<T extends Item & GeoItem> extends Geo
             super.renderCubesOfBone(poseStack, bone, buffer, packedLight, packedOverlay, colour);
             return;
         }
-        // 光の層 (AutoGlowingGeoLayer) の描き直しでは描かない (点の模型は光る点を自分で描く)
-        if (bone.isHidden() || reRendering) {
+        if (bone.isHidden()) {
             return;
         }
         // 試作 (client/look/GearLook): 立方体の模型があればそれを描く
@@ -88,9 +87,9 @@ public abstract class LowPolyArmorRenderer<T extends Item & GeoItem> extends Geo
             return;
         }
         LowPolyMesh mesh = LowPolyMeshes.get(LowPolyArmor.meshName(set, currentSlot, currentStack));
-        if (mesh != null && mesh.bones.containsKey(bone.getName())) {
-            jp.revati.skyabyss.client.splat.SplatDraw.mesh(mesh, LowPolyArmor.atlas(set, currentSlot, currentStack), bone.getName(), poseStack.last().pose(), splatSource,
-                    packedLight, packedOverlay, colour);
+        LowPolyMesh.Bone meshBone = mesh == null ? null : mesh.bones.get(bone.getName());
+        if (meshBone != null) {
+            LowPoly.drawBone(poseStack, buffer, meshBone, packedLight, packedOverlay, colour, SHADE_FLATTEN);
         }
     }
 
