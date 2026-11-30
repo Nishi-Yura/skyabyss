@@ -52,7 +52,6 @@ public final class ObjectiveStrip {
         QuestDef first = null;
         QuestDef firstTrail = null;
         QuestDef tracked = null;
-        QuestDef trackedTrail = null;
         for (QuestDef def : QuestClient.all()) {
             QuestLog.Entry e = log.entry(def.id());
             if (!def.main() || e == null || e.done || e.stage >= def.stages().size()) {
@@ -66,19 +65,19 @@ public final class ObjectiveStrip {
             if (isTracked) {
                 tracked = def;
             }
-            if (trail) {
-                if (firstTrail == null) {
-                    firstTrail = def;
-                }
-                if (isTracked) {
-                    trackedTrail = def;
-                }
+            if (trail && firstTrail == null) {
+                firstTrail = def;
             }
         }
-        if (firstTrail != null) {
-            return trackedTrail != null ? trackedTrail : firstTrail;
+        // 人が選んだ (追跡中の) メインがいちばん先。選んでいないときだけ、章の支度の段を先に出す
+        // (2026-11-30 の声「メインクエスト一つしか選んでないのに、複数個ピンが立つ」: 支度の段が帯を取り、選んだ方が別のピンになっていた)
+        if (tracked != null) {
+            return tracked;
         }
-        return tracked != null ? tracked : first;
+        if (firstTrail != null) {
+            return firstTrail;
+        }
+        return first;
     }
 
     // 開発用: いま画面に出ている帯の文 (出ていなければ空)。台本の開発用ログ (client/dev/ShotRunner の watch) が読む
@@ -300,6 +299,11 @@ public final class ObjectiveStrip {
         QuestDef def = QuestClient.quest(log.tracked());
         QuestLog.Entry entry = log.entry(log.tracked());
         if (def == null || entry == null || entry.done || entry.stage >= def.stages().size()) {
+            return Resolved.NONE;
+        }
+        // メインのピンは帯の目的 (resolve) の一本だけ。島の道・町めぐりの目的が帯にあるあいだ、追跡中のメインの行き先 (都の語り部など) に
+        // 二本目のピンを立てない (2026-11-30 の声「最初の島で謎のピンが立つ」)。二本目は、人が選んだサブのときだけ
+        if (def.main()) {
             return Resolved.NONE;
         }
         return resolveQuest(def, entry);
