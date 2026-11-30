@@ -94,7 +94,7 @@ public final class UiSkin {
             if (event.getPackType() != PackType.CLIENT_RESOURCES) {
                 return;
             }
-            String[] names = {"天と淵: 画面の絵柄 鐘の銅"};
+            String[] names = {"天と淵: 画面の絵柄 都の皮"};
             for (int i = 0; i < PACKS.length; i++) {
                 event.addPackFinders(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "resourcepacks/" + PACKS[i]), PackType.CLIENT_RESOURCES,
                         Component.literal(names[i]), PackSource.BUILT_IN, false, Pack.Position.TOP);

@@ -2,7 +2,7 @@
 """バニラの画面 (箱の画面・ボタン・ホットバー・ツールチップ・メニューの背景) を mod の絵柄で描き直したリソースパックを作る。
 
 python -I tools/ui/gen_vanilla_skin.py      → src/main/resources/resourcepacks/skyabyss_ui_a/
-  a = 鐘の銅 (mod の画面と同じ: 深い石の板・銅の縁・暗い升。docs/design/56 の 2.1)
+  a = 都の皮 (場所の皮 PlaceSkin.CAPITAL: 漆の濃い板・金の縁・暗い升。docs/design/56 の 2.1)
 バニラの絵はマス目と窓の位置を読むためだけに使う。板・縁・マス目・窓は一から描き、矢印や炎の枠のような小さな印だけ形を mod の色で塗り直す。
 テクスチャは 2 倍の細かさ (256 → 512)。見出しの文字の色は assets/skyabyss/ui/skin.json (client/ui/UiSkin が読む)。
 """
@@ -23,13 +23,13 @@ JAR = os.path.expanduser('~/.gradle/caches/neoformruntime/artifacts/minecraft_1.
 S = 2  # 細かさ
 
 SKINS = {
-    # 色は client/ui/Paper と同じ (BLACK・BLACK_LO・PINK・PINK_LO・GREY・GREY_LO・CREAM)
-    # 2026-11-24: 板の絵柄 A 鐘の銅に合わせた (client/ui/Plate の石と銅)。鍵の名前は切り絵のときのまま (pink = 銅、cream = 釦の石、black = 板の石)
-    'a': dict(name='鐘の銅 (mod の画面と同じ)', paper=True, panel=(24, 28, 40), panel2=(24, 28, 40), edge=(131, 80, 42), edge2=(7, 8, 12),
-              corner=(196, 138, 68), slot=(16, 19, 28), slot_lo=(8, 9, 14), slot_hi=(42, 48, 68), window=(16, 19, 28), window2=(16, 19, 28),
-              ink=(236, 230, 214), ramp=[(15, 18, 26), (76, 82, 100), (169, 171, 184), (236, 230, 214)], label=0xECE6D6, label_dim=0xA9ABB8,
-              button=(42, 48, 68), button_hi=(52, 60, 86), button_edge=(7, 8, 12), button_edge_hi=(242, 196, 124),
-              cream=(42, 48, 68), cream_lo=(32, 37, 52), pink=(196, 138, 68), pink_lo=(131, 80, 42), grey_lo=(76, 82, 100), black=(24, 28, 40), black_lo=(15, 18, 26)),
+    # 色は場所の皮の都 (client/ui/PlaceSkin.CAPITAL: 漆を塗った濃い板と金の角)。リソースパックは場所ごとに替えられないので、一つの皮に決め打つ
+    # 鍵の名前は切り絵のときのまま (pink = 金、cream = 釦の札、black = 板)。釦は mixin/GlassButtonMixin が PlaceSkin.CAPITAL.button で描く
+    'a': dict(name='都の皮 (場所の皮と同じ)', paper=True, panel=(42, 26, 22), panel2=(42, 26, 22), edge=(138, 100, 48), edge2=(12, 8, 6),
+              corner=(232, 184, 104), slot=(22, 14, 11), slot_lo=(10, 6, 5), slot_hi=(72, 50, 38), window=(22, 14, 11), window2=(22, 14, 11),
+              ink=(242, 232, 212), ramp=[(14, 9, 7), (92, 66, 44), (184, 166, 138), (242, 232, 212)], label=0xF2E8D4, label_dim=0xB8A68A,
+              button=(58, 38, 32), button_hi=(74, 50, 40), button_edge=(12, 8, 6), button_edge_hi=(255, 208, 128),
+              cream=(58, 38, 32), cream_lo=(46, 30, 25), pink=(232, 184, 104), pink_lo=(138, 100, 48), grey_lo=(110, 78, 44), black=(42, 26, 22), black_lo=(26, 16, 13)),
 }
 
 V_PANEL = (198, 198, 198)

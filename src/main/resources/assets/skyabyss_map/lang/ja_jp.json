@@ -50,5 +50,11 @@
   "gui.skyabyss.map.layer_show": "クリックで「%s」を出す",
   "map.skyabyss.mark.pin": "ピン",
   "map.skyabyss.mark.pin_remove": "ホイール押し・Shift＋クリックで外す",
-  "map.skyabyss.mark.pin_mate": "%s のピン"
+  "map.skyabyss.mark.pin_mate": "%s のピン",
+  "gui.skyabyss.map.found": "見つけた %s%%",
+  "gui.skyabyss.map.picked": "選んだ印",
+  "gui.skyabyss.map.pick_hint": "地図の印に指を置く",
+  "gui.skyabyss.map.offshore": "海の上",
+  "gui.skyabyss.map.hint_pin": "Shift + 左: ピン",
+  "gui.skyabyss.map.hint_zoom": "ホイール: 寄せる・引く"
 }

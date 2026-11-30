@@ -134,7 +134,12 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 | `waitband <最大 tick> <語>` / `waitnotice <最大 tick> <語>` | 帯の文 / 知らせにその語が出るまで待つ。来なければ `[gap]` を記録して先へ進む (失敗にはしない)。`waitnotice` は `watch on` が要る |
 | `waitscreen <最大 tick> <none\|画面のクラス名>` | その画面が開く / 全部閉じるまで待つ。来なければ `[gap]` |
 | `gearlook weapon\|armor\|skill\|all 0\|a\|b\|c` | 武器・防具・技の描き方を替える (`client/look/GearLook`。既定は武器・防具 `a`、技 `d`。`0` = 前の描き方) |
+| `shopskin <場所>` | 開いている店・会話・頼みの帳・持ち物・旅袋・封印の箱の画面の場所の皮を替え、あとで開く画面 (`PlaceSkin.here()` を使う地図・技・選ぶ画面) もその皮にする (`client/ui/PlaceSkin` のキー。例 `abyss`・`whale_back`。`-` で立つ場所に戻す) |
+|  | 撮った UI の絵を並べる: `python -I tools/sheets/ui_grid_sheet.py <撮った絵のフォルダ> <書き出す png> <列> <名前 ...>` |
+| `uitab <番号>` | 開いている画面のつまみを開く (頼みの帳: 0 メイン・1 サブ・2 済み・3 日と週) |
 | `quit` | ゲームを閉じる (書かなくても、最後まで来たら閉じる) |
+
+UI の型ごとの組み方 (会話 → 店・頼みの帳・持ち物・地図・技・職選び) を町の本物の店主の前で撮る: `SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_o3_talk.txt -PshotsName=land_mains`。
 
 例: `tools/shots/example_titan_arrival.txt` (岩鯨の背の到着)、`tools/shots/example_tide_back.txt` (潮殻の背の全景)。
 

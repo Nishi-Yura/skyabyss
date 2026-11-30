@@ -49,11 +49,20 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
     // 交換の欄は 4 行ずつの頁 (専用の逸品は巨神ごとに 7〜8 品。2026-11-21 に「3 つまで」の決まりを外した)
     private static final int EXCHANGE_ROWS = 4;
 
-    private static final int TEXT = 0xFFECE4D6;
-    private static final int DIM = 0xFF6C7084;
-    private static final int OK = 0xFFFFF6EA;
-    private static final int LACK = 0xFFD9779A;
-    private static final int GOLD = 0xFFF2C47C;
+    // 字の色 (場所の皮の地の文・添え・差し色 + 意味の紅。描くたびに皮から取る: skinColors)
+    private static int TEXT = 0xFFF2E8D4;
+    private static int DIM = 0xFFB8A68A;
+    private static int OK = 0xFFF2E8D4;
+    private static final int LACK = 0xFFD03A4A;
+    private static int GOLD = 0xFFE8B868;
+
+    private static void skinColors() {
+        jp.revati.skyabyss.client.ui.PlaceSkin sk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+        TEXT = 0xFF000000 | sk.ink;
+        DIM = 0xFF000000 | sk.soft;
+        OK = 0xFF000000 | sk.ink;
+        GOLD = 0xFF000000 | sk.acc;
+    }
     // 右の黒い紙: 装備の名前と特性、素材・装備の枠、持ち物
     private static final int INFO_X = jp.revati.skyabyss.client.ui.ShopStage.RIGHT_X;
     private static final int INFO_Y = 64;
@@ -72,6 +81,13 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
     private static final int P_LEFT_W = INV_SX - 3 - 3 - P_LEFT_X;
     private static final int P_FOOT_Y = 199;
     private static final int P_FOOT_H = 22;
+    // 場所の皮の二つの箱 (左の箱の上の縁 = つまみの下の端)
+    private static final int BOX_Y = 18;
+    private static final int BOX_H = 208;
+    private static final int BOX_L_X = 0;
+    private static final int BOX_L_W = 229;
+    private static final int BOX_R_X = 231;
+    private static final int BOX_R_W = 177;
 
     private static int partY() {
         return P_FOOT_Y + 2;
@@ -163,10 +179,10 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
             }
         }
         int sx = leftPos + SIDE_X;
-        enhanceButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.enhance"),
+        enhanceButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.enhance"),
                 b -> press(ForgeRules.canMerge(menu.gear()) ? ResonanceForgeMenu.BUTTON_MERGE : ResonanceForgeMenu.BUTTON_ENHANCE))
                 .bounds(sx + 10, topPos + 60, 60, 16).primary().build());
-        dismantleButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.dismantle"), b -> {
+        dismantleButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.dismantle"), b -> {
             if (!dismantleArmed) {
                 dismantleArmed = true;
             } else {
@@ -174,15 +190,15 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
                 press(ResonanceForgeMenu.BUTTON_DISMANTLE);
             }
         }).bounds(sx + 10, topPos + 138, 60, 16).build());
-        trialButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.trial"), b -> press(ResonanceForgeMenu.BUTTON_TRIAL))
+        trialButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.trial"), b -> press(ResonanceForgeMenu.BUTTON_TRIAL))
                 .bounds(sx + 96, topPos + 38, 46, 14).build());
-        confirmButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.pick"), b -> {
+        confirmButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.pick"), b -> {
             if (selected >= 0) {
                 press(ResonanceForgeMenu.BUTTON_PICK + selected);
                 selected = -1;
             }
         }).bounds(sx + 10, topPos + 147, 62, 15).primary().build());
-        keepButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.keep"), b -> {
+        keepButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.keep"), b -> {
             if (!keepArmed) {
                 keepArmed = true;
             } else {
@@ -193,7 +209,7 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
         }).bounds(sx + 76, topPos + 147, 66, 15).build());
         for (int i = 0; i < exchangeButtons.length; i++) {
             int index = i;
-            exchangeButtons[i] = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.exchange_pick"), b -> {
+            exchangeButtons[i] = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.exchange_pick"), b -> {
                 if (exchangeArmed != index) {
                     exchangeArmed = index;
                 } else {
@@ -202,14 +218,14 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
                 }
             }).bounds(sx + 98, topPos + EXCHANGE_Y + i * EXCHANGE_STEP, 44, 16).build());
         }
-        titanButton = addRenderableWidget(Paper.tag(Component.empty(), b -> {
+        titanButton = addRenderableWidget(Paper.skinTag(Component.empty(), b -> {
             titan = (titan + 1) % Math.max(1, TitanGearSets.exchangeable().size());
             lastTitan = titan;
             exchangeArmed = -1;
             exchangePage = 0;
             updateButtons();
         }).bounds(sx + 10, topPos + 140, 96, 16).build());
-        exchangePageButton = addRenderableWidget(Paper.tag(Component.empty(), b -> {
+        exchangePageButton = addRenderableWidget(Paper.skinTag(Component.empty(), b -> {
             exchangePage = (exchangePage + 1) % exchangePages();
             exchangeArmed = -1;
             updateButtons();
@@ -217,10 +233,10 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
         String[] subKeys = {"gui.skyabyss.forge.sub_reforge", "gui.skyabyss.forge.sub_extract", "gui.skyabyss.forge.sub_imprint"};
         for (int i = 0; i < subButtons.length; i++) {
             Sub target = Sub.values()[i];
-            subButtons[i] = addRenderableWidget(Paper.tag(Component.translatable(subKeys[i]), b -> setSub(target))
+            subButtons[i] = addRenderableWidget(Paper.skinTag(Component.translatable(subKeys[i]), b -> setSub(target))
                     .bounds(sx + 8 + i * 46, topPos + SUB_Y, 44, 14).build());
         }
-        extractDestroyButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.extract_destroy"), b -> {
+        extractDestroyButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.extract_destroy"), b -> {
             if (!extractDestroyArmed) {
                 extractDestroyArmed = true;
                 extractKeepArmed = false;
@@ -229,7 +245,7 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
                 press(ResonanceForgeMenu.BUTTON_EXTRACT_DESTROY);
             }
         }).bounds(sx + 10, topPos + 122, 60, 16).build());
-        extractKeepButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.extract_keep"), b -> {
+        extractKeepButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.extract_keep"), b -> {
             if (!extractKeepArmed) {
                 extractKeepArmed = true;
                 extractDestroyArmed = false;
@@ -238,15 +254,15 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
                 press(ResonanceForgeMenu.BUTTON_EXTRACT_KEEP);
             }
         }).bounds(sx + 76, topPos + 122, 66, 16).build());
-        imprintButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.imprint"), b -> press(ResonanceForgeMenu.BUTTON_IMPRINT))
+        imprintButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.imprint"), b -> press(ResonanceForgeMenu.BUTTON_IMPRINT))
                 .bounds(sx + 10, topPos + 138, 132, 16).build());
-        insertButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.insert"), b -> press(ResonanceForgeMenu.BUTTON_INSERT))
+        insertButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.insert"), b -> press(ResonanceForgeMenu.BUTTON_INSERT))
                 .bounds(sx + 10, topPos + POWDER_BUTTON_Y, 64, 16).build());
-        combineButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.forge.combine"), b -> press(ResonanceForgeMenu.BUTTON_COMBINE))
+        combineButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.forge.combine"), b -> press(ResonanceForgeMenu.BUTTON_COMBINE))
                 .bounds(sx + 78, topPos + POWDER_BUTTON_Y, 64, 16).build());
         for (int i = 0; i < removeButtons.length; i++) {
             int index = i;
-            removeButtons[i] = addRenderableWidget(Paper.tag(Component.literal("×"), b -> press(ResonanceForgeMenu.BUTTON_REMOVE + index))
+            removeButtons[i] = addRenderableWidget(Paper.skinTag(Component.literal("×"), b -> press(ResonanceForgeMenu.BUTTON_REMOVE + index))
                     .bounds(sx + 130, topPos + SOCKET_ROW_Y - 2 + i * SOCKET_ROW_STEP, 12, 12)
                     .tooltip(Tooltip.create(Component.translatable("gui.skyabyss.forge.remove_hint"))).build());
         }
@@ -459,7 +475,8 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         // 薄く暗くしてから舞台 (AbstractContainerScreen は renderBackground の中で renderBg を呼ぶ)
-        Paper.dim(g, width, height);
+        skinColors();
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
         renderBg(g, partialTick, mouseX, mouseY);
     }
 
@@ -502,20 +519,22 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
         }
         // 板の絵柄 (docs/design/56 の 2.1「作業台」): 見出しの段はつまみの高さ (中身は y 22 から)。左のつまみの中身は板にじか、
         // 右下に持ち物の欄、下の段に細工の欄 (持っているときだけ)。装備の枠は灯った升の台、材料の枠は升に載せる
-        jp.revati.skyabyss.client.ui.ShopStage.panelOnly(g, P_HEAD);
-        jp.revati.skyabyss.client.ui.Plate.well(g, INV_SX - 3, INV_SY - 3, 9 * 18 + 6, 3 * 18 + 4 + 18 + 6);
+        // 場所の皮: 左 (つまみの中身・細工の欄) と右 (材料・装備・持ち物) の二つの皮の箱。つまみは左の箱の上の縁から出る耳
+        jp.revati.skyabyss.client.ui.PlaceSkin sk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+        sk.box(g, BOX_L_X, BOX_Y, BOX_L_W, BOX_H, 11);
+        sk.box(g, BOX_R_X, BOX_Y, BOX_R_W, BOX_H, 13);
+        jp.revati.skyabyss.client.inventory.GlassChestScreen.well(g, sk, INV_SX - 3, INV_SY - 3, 9 * 18 + 6, 3 * 18 + 4 + 18 + 6);
         if (!shownParts().isEmpty()) {
-            jp.revati.skyabyss.client.ui.Plate.well(g, P_LEFT_X, P_FOOT_Y, P_LEFT_W, P_FOOT_H);
+            jp.revati.skyabyss.client.inventory.GlassChestScreen.well(g, sk, P_LEFT_X, P_FOOT_Y, BOX_L_X + BOX_L_W - 5 - P_LEFT_X, P_FOOT_H);
         }
-        jp.revati.skyabyss.client.ui.Plate.tile(g, GEAR_SX - 4, GEAR_SY - 4, 26, 26, jp.revati.skyabyss.client.ui.Plate.ON, jp.revati.skyabyss.client.ui.Plate.GOLD);
-        jp.revati.skyabyss.client.ui.Plate.tile(g, MAT_SX - 2, MAT_SY - 2, 22, 22, jp.revati.skyabyss.client.ui.Plate.REST, jp.revati.skyabyss.client.ui.Plate.GOLD);
-        // 題は見出しの段の右に (段が低いので上に寄せる)
-        jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, title, jp.revati.skyabyss.client.ui.ShopStage.RIGHT_X, 2,
-                jp.revati.skyabyss.client.ui.ShopStage.RIGHT_W, 0xFF000000 | jp.revati.skyabyss.client.ui.Plate.pal().inkHead);
+        sk.card(g, GEAR_SX - 4, GEAR_SY - 4, 26, 26, true, false, 41);
+        sk.card(g, MAT_SX - 2, MAT_SY - 2, 22, 22, false, false, 43);
+        // 題は右の箱の上 (世界の上にじかに書く字、差し色)
+        jp.revati.skyabyss.client.ui.PlaceSkin.outlined(g, font, title, jp.revati.skyabyss.client.ui.ShopStage.RIGHT_X, 6, sk.acc);
         fit.end(g);
         for (net.minecraft.world.inventory.Slot slot : menu.slots) {
             if (slot.isActive()) {
-                jp.revati.skyabyss.client.ui.Golden.slot(g, x + slot.x - 1, y + slot.y - 1, 18);
+                jp.revati.skyabyss.client.inventory.GearPanel.slot(g, sk, x + slot.x - 1, y + slot.y - 1);
             }
         }
         for (Tab t : Tab.values()) {
@@ -525,8 +544,7 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
             int tx = x + SIDE_X + TAB_X[t.ordinal()];
             int ty = y + 4;
             boolean hover = mouseX >= tx && mouseX < tx + TAB_W && mouseY >= ty && mouseY < ty + TAB_H;
-            jp.revati.skyabyss.client.ui.Golden.tab(g, font, new jp.revati.skyabyss.client.ui.Golden.Box(tx, ty, TAB_W, TAB_H),
-                    Component.translatable(TAB_KEYS[t.ordinal()]), t == shownTab(), hover);
+            jp.revati.skyabyss.client.ui.BookPlate.tab(g, font, tx, ty, TAB_W, TAB_H, Component.translatable(TAB_KEYS[t.ordinal()]), t == shownTab(), hover, false);
         }
 
         if (shownTab() == Tab.REFORGE && sub == Sub.REFORGE && AffixRules.eligible(menu.gear())) {
@@ -538,9 +556,11 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
                 int state = i == selected ? 2 : hover ? 1 : 0;
                 // 候補の札: 欄の地。選んだ札は金の縁、重ねた札は淡い縁、まだ試していない枠は縁だけ暗く
                 // 帳面の上: 選んだ札は桃色の紙、乗せた札は明るい生成り、まだ試していない枠は薄く
-                g.fill(cx, cy, cx + CARD_W, cy + CARD_H - 1, state == 2 ? 0xFF4A3A2C : state == 1 ? 0xFF283046 : 0xFF2A3044);
+                // 皮の札 (選んだ札は縁が差し色)。まだ試していない枠は彫った欄
                 if (state != 2 && i >= count) {
-                    g.fill(cx + 1, cy + 1, cx + CARD_W - 1, cy + CARD_H - 2, 0xFF202534);
+                    jp.revati.skyabyss.client.inventory.GlassChestScreen.well(g, sk, cx, cy, CARD_W, CARD_H - 1);
+                } else {
+                    sk.card(g, cx, cy, CARD_W, CARD_H - 1, state == 2, state == 1, 51 + i);
                 }
             }
         }
@@ -549,7 +569,7 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, TEXT, false);
-        g.drawString(font, Component.translatable("gui.skyabyss.forge.material"), MAT_SX, MAT_SY - 11, Paper.ON_BLACK_SOFT, false);
+        g.drawString(font, Component.translatable("gui.skyabyss.forge.material"), MAT_SX, MAT_SY - 11, DIM, false);
         gearInfo(g);
         // つまみの中身は帳面の上 (字は墨へ写す)
         switch (shownTab()) {
@@ -689,7 +709,7 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
     private void gearInfo(GuiGraphics g) {
         ItemStack gear = menu.gear();
         if (gear.isEmpty()) {
-            drawWrapped(g, Component.translatable("gui.skyabyss.forge.empty"), INFO_X, INFO_Y, 136, 3, Paper.ON_BLACK_SOFT);
+            drawWrapped(g, Component.translatable("gui.skyabyss.forge.empty"), INFO_X, INFO_Y, 136, 3, DIM);
             return;
         }
         drawWrapped(g, gear.getHoverName(), INFO_X, INFO_Y, 136, 1, OK);
@@ -791,7 +811,7 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
             return;
         }
         // 帳面の下の端に一列 (生成りの窪みの枠)。押すと材料の枠へ
-        g.drawString(font, Component.translatable("skyabyss_pouch.category.parts"), leftPos + 14, topPos + partY() + 5, Paper.INK_SOFT, false);
+        g.drawString(font, Component.translatable("skyabyss_pouch.category.parts"), leftPos + 14, topPos + partY() + 5, DIM, false);
         jp.revati.skyabyss.pouch.PouchData d = jp.revati.skyabyss.pouch.Pouch.data(minecraft.player);
         int hover = partAt(mouseX, mouseY);
         for (int k = 0; k < parts.size() && k < PART_MAX; k++) {
@@ -800,9 +820,9 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
             ItemStack s = d.part(parts.get(k));
             // 板の絵柄: 枠は沈んだ升、乗せた枠は明るい升
             if (parts.get(k) == hover) {
-                jp.revati.skyabyss.client.ui.Plate.tile(g, px - 1, py - 1, 18, 18, jp.revati.skyabyss.client.ui.Plate.HOVER, jp.revati.skyabyss.client.ui.Plate.GOLD);
+                jp.revati.skyabyss.client.ui.PlaceSkin.forScreen().card(g, px - 1, py - 1, 18, 18, false, true, 61);
             } else {
-                jp.revati.skyabyss.client.ui.Golden.slot(g, px - 1, py - 1, 18);
+                jp.revati.skyabyss.client.inventory.GearPanel.slot(g, jp.revati.skyabyss.client.ui.PlaceSkin.forScreen(), px - 1, py - 1);
             }
             g.renderItem(s, px, py);
             g.renderItemDecorations(font, s, px, py);

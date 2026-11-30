@@ -317,7 +317,188 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
     @Override
     public void render(GuiGraphics g, int screenX, int screenY, float partialTick) {
         layout();
-        renderPlate(g, screenX, screenY, partialTick);
+        renderPick(g, screenX, screenY, partialTick);
+    }
+
+    // ================= PA「人物と札の列」(docs/review/ui_pick/PICK.md の「決まり」。Clair Obscur・Slay the Spire) =================
+    // 後ろは世界のまま (少しだけ沈める)。左上に題・職の名・役目の一行・間合いと難しさ・始めの武器と技 (縁取りの字で世界の上にじか)、
+    // 右に自分の姿を大きく、下に六枚の札 (始めの武器と名。選んだ札は持ち上がる)、右下に決めの釦を一つ。皮は場所で替わる (PlaceSkin.here)
+    private final jp.revati.skyabyss.client.ui.PlaceSkin skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
+    private static final int WHITE = 0xF4F0E6, GREY = 0xB8B4AA;
+
+    private void say(GuiGraphics g, Component c, int x, int y, int rgb) {
+        jp.revati.skyabyss.client.ui.PlaceSkin.outlined(g, font, c, x, y, rgb);
+    }
+
+    private void renderPick(GuiGraphics g, int screenX, int screenY, float partialTick) {
+        g.fill(0, 0, width, height, 0x50080A10);
+        Minecraft mc = Minecraft.getInstance();
+        int mouseX = (int) Math.floor(fit.x(screenX));
+        int mouseY = (int) Math.floor(fit.y(screenY));
+        int hover = decidedAt > 0 ? -1 : cardAt(mouseX, mouseY);
+        if (hover != lastHover && hover >= 0) {
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
+        }
+        lastHover = hover;
+        stepLift(hover);
+        // 自分の姿 (右に大きく。字と札の後ろ)
+        if (mc.player != null) {
+            int[] r = fit.screenRect(SC_X - 30, SC_Y, SC_W + 30, SC_H);
+            int size = Math.round(64 * fit.scale());
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, r[0], r[1], r[0] + r[2], r[1] + r[3], size, 0.0625f, screenX, screenY, mc.player);
+        }
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        fit.begin(g);
+        // 題と、右上の添え (替えられること / 使った点)
+        say(g, title, IX, 12, GREY);
+        if (switching) {
+            if (picked != null) {
+                int spent = mc.player == null ? 0 : jp.revati.skyabyss.rpg.skill.SkillManager.get(mc.player).nodeSpent(picked);
+                Component foot = Component.translatable("gui.skyabyss.job_room.points_short", spent);
+                say(g, foot, W - 70 - font.width(foot), 12, GREY);
+            }
+        } else {
+            Component foot = Component.translatable("gui.skyabyss.job_choice.switch_short");
+            say(g, foot, W - 12 - font.width(foot), 12, GREY);
+        }
+        if (picked == null) {
+            int y = 34;
+            for (net.minecraft.util.FormattedCharSequence line : TextWrap.split(font, Component.translatable(switching ? "gui.skyabyss.job_room.lead" : "gui.skyabyss.job_choice.lead"), 240)) {
+                jp.revati.skyabyss.client.ui.PlaceSkin.outlined(g, font, Component.literal(seqText(line)), IX, y, WHITE);
+                y += 12;
+            }
+            say(g, Component.translatable("gui.skyabyss.job_choice.pick_short"), IX, y + 6, GREY);
+        } else {
+            renderPickInfo(g, mouseX, mouseY);
+        }
+        renderPickCards(g, hover);
+        renderPickCta(g, mouseX, mouseY, partialTick);
+        for (net.minecraft.client.gui.components.Renderable r : renderables) {
+            r.render(g, mouseX, mouseY, partialTick);
+        }
+        fit.end(g);
+        g.pose().popPose();
+    }
+
+    private static String seqText(net.minecraft.util.FormattedCharSequence seq) {
+        StringBuilder sb = new StringBuilder();
+        seq.accept((i, style, cp) -> {
+            sb.appendCodePoint(cp);
+            return true;
+        });
+        return sb.toString();
+    }
+
+    // 左上: 職の名 (職の色)・木の名・役目・間合いと難しさ・始めの武器・使える技
+    private void renderPickInfo(GuiGraphics g, int mouseX, int mouseY) {
+        int[] style = STYLE[Math.min(picked.ordinal(), STYLE.length - 1)];
+        int acHi = Plate.job(picked.ordinal()).hi() & 0xFFFFFF;
+        Component name = Component.translatable(picked.nameKey());
+        say(g, name, IX, 30, acHi);
+        say(g, Component.literal("（" + Component.translatable(picked.tree.nameKey()).getString() + "）"), IX + font.width(name) + 4, 30, GREY);
+        int y = 46;
+        for (net.minecraft.util.FormattedCharSequence line : TextWrap.split(font, Component.translatable(picked.nameKey() + ".role"), 250)) {
+            say(g, Component.literal(seqText(line)), IX, y, WHITE);
+            y += 11;
+        }
+        y += 4;
+        String[] marks = {"near", "mid", "far"};
+        Component rl = Component.translatable("gui.skyabyss.job_choice.range");
+        say(g, rl, IX, y, GREY);
+        say(g, Component.translatable("gui.skyabyss.job_choice.range." + marks[style[0]]), IX + 52, y, WHITE);
+        y += 12;
+        say(g, Component.translatable("gui.skyabyss.job_choice.rate.difficulty"), IX, y, GREY);
+        for (int k = 0; k < 5; k++) {
+            int x = IX + 52 + k * 9;
+            g.fill(x - 1, y, x + 7, y + 8, 0xFF0C0A08);
+            g.fill(x, y + 1, x + 6, y + 7, 0xFF000000 | (k < style[1] ? acHi : 0x3A3A44));
+        }
+        y += 16;
+        // 始めの武器 (2 倍) と名
+        net.minecraft.world.item.ItemStack w = JobChoice.starter(picked);
+        g.pose().pushPose();
+        g.pose().translate(IX, y, 0);
+        g.pose().scale(2f, 2f, 1f);
+        g.renderItem(w, 0, 0);
+        g.pose().popPose();
+        say(g, Component.translatable("gui.skyabyss.job_choice.starter"), IX + 38, y + 6, GREY);
+        say(g, Component.literal(w.getHoverName().getString()), IX + 38, y + 18, WHITE);
+        y += 40;
+        // 使える技 (絵だけ。最初に覚える技は差し色の縁。乗せると名)
+        List<Skill> actives = new ArrayList<>();
+        for (Skill s : Skill.inTree(picked.tree)) {
+            if (s.active && !s.keystone()) {
+                actives.add(s);
+            }
+        }
+        actives.sort(java.util.Comparator.comparingInt((Skill s) -> s.tier).thenComparingInt(s -> s.column));
+        Skill first = JobChoice.firstSkill(picked);
+        Skill tip = null;
+        for (int k = 0; k < actives.size() && k < 12; k++) {
+            Skill s = actives.get(k);
+            int x = IX + k * 20;
+            boolean hot = mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 18;
+            g.fill(x - 1, y - 1, x + 19, y + 19, 0xFF000000 | (s == first ? skin.choiceAcc : 0x0C0A08));
+            SkillHud.drawIcon(g, s.iconIndex(), x, y, 18);
+            if (hot) {
+                tip = s;
+            }
+        }
+        if (tip != null) {
+            say(g, Component.translatable(tip.nameKey()), IX, y + 22, WHITE);
+        } else if (first != null) {
+            say(g, Component.translatable("gui.skyabyss.job_choice.first_named", Component.translatable(first.nameKey())), IX, y + 22, GREY);
+        }
+    }
+
+    // 下の札の列: 始めの武器 (2 倍) と名。選んだ札は持ち上がり、縁が差し色。いまの職には金の菱
+    private void renderPickCards(GuiGraphics g, int hover) {
+        Job cur = switching ? current() : null;
+        Job[] jobs = Job.values();
+        for (int i = 0; i < jobs.length; i++) {
+            Job j = jobs[i];
+            boolean on = j == picked;
+            int x = IX + i * JT_STEP;
+            int y = JT_Y - Math.round(Mth.clamp(lift[i], 0f, 1.15f) * 8f);
+            skin.card(g, x, y, JT_W, JT_H, on, i == hover, 80 + i);
+            int jc = Plate.job(i).hi() & 0xFFFFFF;
+            g.fill(x + 4, y + 3, x + JT_W - 4, y + 5, 0xFF000000 | jc);
+            g.pose().pushPose();
+            g.pose().translate(x + (JT_W - 32) / 2f, y + 7, 0);
+            g.pose().scale(2f, 2f, 1f);
+            g.renderItem(JobChoice.starter(j), 0, 0);
+            g.pose().popPose();
+            Component name = Component.translatable(j.nameKey());
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 250);
+            jp.revati.skyabyss.client.ui.FitText.drawCentered(g, font, name, x + JT_W / 2, y + JT_H - 11, JT_W - 4, 0xFF000000 | (on ? skin.acc : skin.ink), false);
+            if (j == cur) {
+                Plate.gem(g, x + JT_W - 6, y + 8, 2, 0xFFF2C47C);
+            }
+            g.pose().popPose();
+        }
+    }
+
+    // 決めの釦 (一つ)。一度目で「もう一度押して決める」になり、残り時間の帯が減る
+    private void renderPickCta(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        boolean enabled = ctaEnabled();
+        boolean over = overCta(mouseX, mouseY);
+        boolean decided = decidedAt > 0;
+        String key = decided ? "gui.skyabyss.job_choice.decided"
+                : switching && picked != null && picked == current() ? "gui.skyabyss.job_room.same"
+                : armed ? (switching ? "gui.skyabyss.job_room.confirm" : "gui.skyabyss.job_choice.confirm")
+                : switching ? "gui.skyabyss.job_room.switch_btn" : "gui.skyabyss.job_choice.start";
+        int dy = ctaDown && over ? 1 : 0;
+        skin.card(g, SC_X, PCTA_Y + dy, SC_W, PCTA_H, enabled && (armed || over), over && enabled, 90);
+        Component label = Component.translatable(key);
+        int c = !enabled ? skin.soft : armed || over ? skin.acc : skin.ink;
+        jp.revati.skyabyss.client.ui.FitText.drawCentered(g, font, label, SC_X + SC_W / 2, PCTA_Y + dy + 6, SC_W - 8, 0xFF000000 | c, false);
+        if (armed) {
+            float left = (armedTicks - partialTick) / ARM_TICKS;
+            int bw = Math.round((SC_W - 8) * clamp01(left));
+            g.fill(SC_X + 4, PCTA_Y + PCTA_H - 4, SC_X + 4 + bw, PCTA_Y + PCTA_H - 3, 0xFF000000 | skin.acc);
+        }
     }
 
     // ================= 画素の板の絵柄 (部品は client/ui/Plate) =================
@@ -330,17 +511,17 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
     private static final int PW = 380;
     private static final int PH = 204;
     private static final int HEAD = 22;
-    private static final int IX = 22;
-    private static final int JT_Y = 160;
-    private static final int JT_W = 38;
-    private static final int JT_H = 48;
-    private static final int JT_STEP = 40;
-    private static final int SC_X = 266;
-    private static final int SC_Y = 37;
-    private static final int SC_W = 120;
-    private static final int SC_H = 147;
-    private static final int PCTA_Y = 188;
-    private static final int PCTA_H = 21;
+    private static final int IX = 16;
+    private static final int JT_Y = 166;
+    private static final int JT_W = 44;
+    private static final int JT_H = 50;
+    private static final int JT_STEP = 48;
+    private static final int SC_X = 300;
+    private static final int SC_Y = 16;
+    private static final int SC_W = 98;
+    private static final int SC_H = 146;
+    private static final int PCTA_Y = 194;
+    private static final int PCTA_H = 20;
     // またたく星 (見せ絵の中の場所。Plate.showcase の星の並びから)
     private static final int[][] TWINKLE = {{62, 9}, {104, 12}, {96, 38}, {112, 55}};
     // 板の全体の濃さ (開く・閉じる)
@@ -376,348 +557,6 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         return (Math.max(6, Math.round(255 * clamp01(a))) << 24) | (rgb & 0xFFFFFF);
     }
 
-    private void renderPlate(GuiGraphics g, int screenX, int screenY, float partialTick) {
-        renderBackground(g, screenX, screenY, partialTick);
-        Minecraft mc = Minecraft.getInstance();
-        int mouseX = (int) Math.floor(fit.x(screenX));
-        int mouseY = (int) Math.floor(fit.y(screenY));
-        int hover = decidedAt > 0 ? -1 : cardAt(mouseX, mouseY);
-        if (hover != lastHover && hover >= 0) {
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
-        }
-        lastHover = hover;
-        stepLift(hover);
-        exitMul = 1f - out(leave(0, 180));
-        Plate.Pal p = Plate.pal();
-        Plate.Accent ac = Plate.job(picked == null ? -1 : picked.ordinal());
-        float gone = out(leave(LEAVE_MS - 240, 220));
-        base = out(open(0, 160)) * (1f - gone);
-        float rise = snap((1f - out(open(0, 220))) * 6f - gone * 4f);
-        Plate.backdrop(g, width, height, base);
-        boolean bleed = false;
-
-        fit.begin(g);
-        g.pose().pushPose();
-        g.pose().translate(0, rise, 0);
-        tex(g, 1f);
-        Plate.panel(g, PX, PY, PW, PH, HEAD, ac);
-        renderPlateHead(g, p, ac);
-        if (!bleed) {
-            Plate.well(g, SC_X - 1, SC_Y - 1, SC_W + 2, SC_H + 2);
-        }
-        // 見せ絵: 窓が上下に開く。職を替えると左から拭って替わる
-        float shut = out(open(120, 260));
-        int[] sr = fit.screenRect(SC_X, SC_Y, SC_W, SC_H);
-        int ry = Math.round(rise * fit.scale());
-        int half = Math.round(sr[3] * shut / 2f);
-        int midY = sr[1] + ry + sr[3] / 2;
-        clip(g, sr[0], midY - half, sr[0] + sr[2], midY + half);
-        float wipe = out(swap(0, 220));
-        if (prevPicked != picked && wipe < 1f && pickedAt > openedAt) {
-            Plate.showcase(g, SC_X, SC_Y, SC_W, SC_H, Plate.job(prevPicked == null ? -1 : prevPicked.ordinal()), bleed);
-            int front = Math.round(sr[2] * wipe);
-            clip(g, sr[0], sr[1] + ry, sr[0] + front, sr[1] + ry + sr[3]);
-            Plate.showcase(g, SC_X, SC_Y, SC_W, SC_H, ac, bleed);
-            g.disableScissor();
-            int fx = SC_X + Math.round(SC_W * wipe);
-            g.fill(fx, SC_Y, fx + 1, SC_Y + SC_H, ac.hi());
-        } else {
-            Plate.showcase(g, SC_X, SC_Y, SC_W, SC_H, ac, bleed);
-        }
-        // 星のまたたき (四つの星が、ずれた拍で十字に光る)
-        for (int k = 0; k < TWINKLE.length; k++) {
-            float tw = 0f;
-            if (tw > 0.72f) {
-                int sx = SC_X + TWINKLE[k][0];
-                int sy = SC_Y + TWINKLE[k][1];
-                int c = (Math.round(200 * (tw - 0.72f) / 0.28f) << 24) | 0xFFFFFF;
-                g.fill(sx - 1, sy, sx + 2, sy + 1, c);
-                g.fill(sx, sy - 1, sx + 1, sy + 2, c);
-            }
-        }
-        // 始めの武器を大きく (姿の後ろ)。職を替えると右から入る
-        if (picked != null && swap(40, 300) > 0f && base > 0.5f) {
-            float e = out(swap(40, 300));
-            Plate.fadeEnd(g);
-            g.pose().pushPose();
-            g.pose().translate(SC_X + 84 + snap((1f - e) * 18f), SC_Y + 50, -140);
-            // 32 画素の絵を 4 倍 (絵の 1 画素 = 字の 2 画素)。月の絵・升の絵と画素の刻みがそろう
-            g.pose().scale(4f, 4f, 1f);
-            g.renderItem(JobChoice.starter(picked), -8, -8);
-            g.pose().popPose();
-            tex(g, 1f);
-        }
-        g.disableScissor();
-        Plate.fadeEnd(g);
-        g.pose().popPose();
-        fit.end(g);
-        // 自分の姿 (窓の中。窓の座標で描く)
-        if (mc.player != null && shut > 0.35f && base > 0.5f) {
-            clip(g, sr[0], midY - half, sr[0] + sr[2], midY + half);
-            int[] r = fit.screenRect(SC_X + 26, SC_Y + 22, SC_W - 36, SC_H - 30);
-            int size = Math.round(50 * fit.scale());
-            InventoryScreen.renderEntityInInventoryFollowsMouse(g, r[0], r[1] + ry, r[0] + r[2], r[1] + r[3] + ry, size, 0.0625f, screenX, screenY, mc.player);
-            g.disableScissor();
-        }
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 200);
-        fit.begin(g);
-        g.pose().translate(0, rise, 0);
-        tex(g, 1f);
-        renderJobTiles(g, hover, p);
-        renderPlateCta(g, mouseX, mouseY, partialTick, ac);
-        tex(g, 1f);
-        for (net.minecraft.client.gui.components.Renderable r : renderables) {
-            r.render(g, mouseX, mouseY, partialTick);
-        }
-        // 開いたとき: 見出しの下の線を光が渡る
-        float sweep = open(160, 460);
-        if (sweep > 0f && sweep < 1f) {
-            int lx = PX + 5 + Math.round(out(sweep) * (PW - 10));
-            for (int i = 0; i < 34; i++) {
-                int x = lx - i;
-                if (x >= PX + 5 && x < PX + PW - 5) {
-                    int c = (Math.round(255 * (1f - i / 34f)) << 24) | (i < 6 ? 0xFFFFFF : 0xFFF2D0);
-                    g.fill(x, PY + HEAD - 2, x + 1, PY + HEAD - (i < 12 ? 0 : 1), c);
-                }
-            }
-        }
-        if (picked == null) {
-            renderPlateLead(g, p);
-        } else {
-            renderPlateInfo(g, mouseX, mouseY, p, ac);
-        }
-        Plate.fadeEnd(g);
-        fit.end(g);
-        g.pose().popPose();
-    }
-
-    // 見出し: 鐘の印・題・番号、右に替えられること (島) か使った点 (職の間)
-    private void renderPlateHead(GuiGraphics g, Plate.Pal p, Plate.Accent ac) {
-        int y = PY + 8;
-        int headRgb = p.inkHead;
-        Plate.bell(g, IX, y - 1, 0xFF000000 | headRgb);
-        g.drawString(font, title, IX + 13, y, ink(headRgb, 1f), false);
-        if (picked != null) {
-            Component no = Component.literal(String.format("%02d / %02d", picked.ordinal() + 1, Job.values().length));
-            g.drawString(font, no, IX + 13 + font.width(title) + 8, y, ink(p.dim, 1f), false);
-        }
-        if (switching) {
-            if (picked != null) {
-                Minecraft mc = Minecraft.getInstance();
-                int spent = mc.player == null ? 0 : jp.revati.skyabyss.rpg.skill.SkillManager.get(mc.player).nodeSpent(picked);
-                Component foot = Component.translatable("gui.skyabyss.job_room.points_short", spent);
-                g.drawString(font, foot, PX + PW - 7 - 44 - 6 - font.width(foot), y, ink(p.inkSoft, 1f), false);
-            }
-        } else {
-            Component foot = Component.translatable("gui.skyabyss.job_choice.switch_short");
-            g.drawString(font, foot, PX + PW - 9 - font.width(foot), y, ink(p.dim, 1f), false);
-        }
-    }
-
-    // 六つの職の升: 始めの武器 (2 倍) と名。選んだ升は職の色に灯って 2 画素浮く。いまの職には金の菱
-    private void renderJobTiles(GuiGraphics g, int hover, Plate.Pal p) {
-        Job cur = switching ? current() : null;
-        Job[] jobs = Job.values();
-        for (int i = 0; i < jobs.length; i++) {
-            Job j = jobs[i];
-            boolean on = j == picked;
-            float in = out(open(140 + i * 30L, 200));
-            float away = decidedAt > 0 && !on ? out(leave(Math.abs(i - (picked == null ? 0 : picked.ordinal())) * 25L, 160)) : 0f;
-            float a = in * (1f - away);
-            if (a <= 0.01f) {
-                continue;
-            }
-            // 選ぶ前は、升が左から順に灯って誘う (stepLift の波)
-            int state = on ? Plate.ON : i == hover || (picked == null && lift[i] > 0.08f) ? Plate.HOVER : Plate.REST;
-            Plate.Accent jc = Plate.job(i);
-            int x = IX + i * JT_STEP;
-            float dy = snap((1f - in) * 5f + away * 3f) - Math.round(Mth.clamp(lift[i], 0f, 1.15f) * 2f);
-            g.pose().pushPose();
-            g.pose().translate(0, dy, 0);
-            tex(g, a);
-            Plate.tile(g, x, JT_Y, JT_W, JT_H, state, jc);
-            if (a > 0.5f && base > 0.5f) {
-                Plate.fadeEnd(g);
-                g.pose().pushPose();
-                g.pose().translate(x + 3, JT_Y + 2, 0);
-                g.pose().scale(2f, 2f, 1f);
-                g.renderItem(JobChoice.starter(j), 0, 0);
-                g.pose().popPose();
-                tex(g, a);
-            }
-            Component name = Component.translatable(j.nameKey());
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 250);
-            g.drawString(font, name, x + (JT_W - font.width(name) + 1) / 2, JT_Y + 35, ink(Plate.tileInk(state, jc), a), false);
-            if (j == cur) {
-                Plate.gem(g, x + JT_W - 5, JT_Y + 5, 2, 0xFFF2C47C);
-            }
-            g.pose().popPose();
-            g.pose().popPose();
-        }
-        tex(g, 1f);
-    }
-
-    // 決めの釦: 乗せると明るく、押すと沈む。一度目で「もう一度押して決める」になり、残り時間の帯が減る。待っているあいだは光が渡る
-    private void renderPlateCta(GuiGraphics g, int mouseX, int mouseY, float partialTick, Plate.Accent ac) {
-        boolean enabled = ctaEnabled();
-        boolean over = overCta(mouseX, mouseY);
-        boolean decided = decidedAt > 0;
-        int state = decided ? Plate.PRESS : !enabled ? Plate.FLAT : ctaDown && over ? Plate.PRESS : over || armed ? Plate.HOVER : Plate.REST;
-        float in = out(open(300, 200));
-        String key = decided ? "gui.skyabyss.job_choice.decided"
-                : switching && picked != null && picked == current() ? "gui.skyabyss.job_room.same"
-                : armed ? (switching ? "gui.skyabyss.job_room.confirm" : "gui.skyabyss.job_choice.confirm")
-                : switching ? "gui.skyabyss.job_room.switch_btn" : "gui.skyabyss.job_choice.start";
-        g.pose().pushPose();
-        g.pose().translate(0, snap((1f - in) * 4f), 0);
-        tex(g, in);
-        int rgb = Plate.button(g, font, SC_X, PCTA_Y, SC_W, PCTA_H, Component.translatable(key), true, state, ac);
-        if (armed) {
-            float left = (armedTicks - partialTick) / ARM_TICKS;
-            int bw = Math.round((SC_W - 8) * clamp01(left));
-            int by = PCTA_Y + PCTA_H - 5 + (state == Plate.PRESS ? 1 : 0);
-            g.fill(SC_X + 4, by, SC_X + 4 + bw, by + 1, 0xFF000000 | rgb);
-        }
-        g.pose().popPose();
-    }
-
-    // 職を選ぶ前: 導きの文と、升を指す手がかり
-    private void renderPlateLead(GuiGraphics g, Plate.Pal p) {
-        float a = out(open(120, 200));
-        int dx = Math.round(snap((1f - a) * -5f));
-        Component lead = Component.translatable(switching ? "gui.skyabyss.job_room.lead" : "gui.skyabyss.job_choice.lead");
-        int y = 44;
-        for (net.minecraft.util.FormattedCharSequence line : TextWrap.split(font, lead, 226)) {
-            g.drawString(font, line, IX + dx, y, fade(p.text, a), false);
-            y += 12;
-        }
-        g.drawString(font, Component.translatable("gui.skyabyss.job_choice.pick_short"), IX + dx, y + 6, fade(p.dim, a), false);
-        // 六つの職を一行ずつ (職の色の印・名・役目)。升に乗せると、その行が明るくなる
-        Job[] jobs = Job.values();
-        int top = y + 24;
-        int step = Math.min(13, (156 - top) / jobs.length);
-        for (int i = 0; i < jobs.length && step >= 10; i++) {
-            float ai = out(open(180 + i * 30L, 200));
-            Plate.Accent jc = Plate.job(i);
-            boolean hot = i == lastHover;
-            int ry = top + i * step;
-            int rx = IX + Math.round(snap((1f - ai) * -5f));
-            tex(g, ai * exitMul);
-            Plate.seg(g, rx, ry, 3, 8, true, jc.mid());
-            tex(g, 1f);
-            g.drawString(font, Component.translatable(jobs[i].nameKey()), rx + 8, ry, fade(hot ? 0xFFF6EA : jc.hi() & 0xFFFFFF, ai), false);
-            g.drawString(font, Component.translatable(jobs[i].nameKey() + ".role"), rx + 50, ry, fade(hot ? p.text : p.soft, ai), false);
-        }
-    }
-
-    private void renderPlateInfo(GuiGraphics g, int mouseX, int mouseY, Plate.Pal p, Plate.Accent ac) {
-        int[] style = STYLE[Math.min(picked.ordinal(), STYLE.length - 1)];
-        float a0 = out(swap(0, 170));
-        float a1 = out(swap(30, 170));
-        float a2 = out(swap(60, 170));
-        float a3 = out(swap(90, 170));
-        int acHi = ac.hi() & 0xFFFFFF;
-        // 職の名 (等倍、鐘の金) と木の札
-        Component name = Component.translatable(picked.nameKey());
-        g.drawString(font, name, IX, 45, fade(0xF2C47C, a0), false);
-        tex(g, a0 * exitMul);
-        Plate.chip(g, font, IX + font.width(name) + 7, 44, Component.translatable(picked.tree.nameKey()), ac.lo(), acHi);
-        tex(g, 1f);
-        // 役目の一行 (職の色)
-        g.drawString(font, Component.translatable(picked.nameKey() + ".role"), IX + Math.round(snap((1f - a1) * -5f)), 63, fade(acHi, a1), false);
-        // 間合い (近・中・遠のうち一つが灯る) と難しさ (五つの升)
-        int y = 80;
-        int dx2 = Math.round(snap((1f - a2) * -5f));
-        Component rl = Component.translatable("gui.skyabyss.job_choice.range");
-        g.drawString(font, rl, IX + dx2, y, fade(p.soft, a2), false);
-        int tx = IX + dx2 + font.width(rl) + 6;
-        String[] marks = {"near", "mid", "far"};
-        tex(g, a2 * exitMul);
-        for (int k = 0; k < 3; k++) {
-            Plate.seg(g, tx + k * 18, y + 1, 16, 6, k == style[0], ac.mid());
-        }
-        tex(g, 1f);
-        g.drawString(font, Component.translatable("gui.skyabyss.job_choice.range." + marks[style[0]]), tx + 58, y, fade(acHi, a2), false);
-        int dfx = IX + dx2 + 138;
-        Component dl = Component.translatable("gui.skyabyss.job_choice.rate.difficulty");
-        g.drawString(font, dl, dfx, y, fade(p.soft, a2), false);
-        tex(g, a2 * exitMul);
-        for (int k = 0; k < 5; k++) {
-            Plate.seg(g, dfx + font.width(dl) + 6 + k * 9, y + 1, 7, 6, k < style[1], 0xFFF2C47C);
-        }
-        Plate.rule(g, IX, 95, 238);
-        tex(g, 1f);
-        // 使える技 (全部。最初に覚える技には金の菱。乗せると詳しく)
-        List<Skill> actives = new ArrayList<>();
-        for (Skill s : Skill.inTree(picked.tree)) {
-            if (s.active && !s.keystone()) {
-                actives.add(s);
-            }
-        }
-        actives.sort(java.util.Comparator.comparingInt((Skill s) -> s.tier).thenComparingInt(s -> s.column));
-        Skill first = JobChoice.firstSkill(picked);
-        Skill tip = null;
-        int tipX = 0;
-        if (!actives.isEmpty()) {
-            int dx3 = Math.round(snap((1f - a3) * -5f));
-            Component head = Component.translatable("gui.skyabyss.job_choice.skills_head");
-            g.drawString(font, head, IX + dx3, 101, fade(p.head, a3), false);
-            if (first != null) {
-                g.drawString(font, Component.translatable("gui.skyabyss.job_choice.first_hint"), IX + dx3 + font.width(head) + 8, 101, fade(p.dim, a3), false);
-            }
-            // 升は絵と同じ画素の大きさ (32 の絵を 32 で)。8 つ以上なら 16 で
-            boolean big = actives.size() * 34 <= 238;
-            int ts = big ? 34 : 18;
-            int step = big ? 34 : 20;
-            for (int k = 0; k < actives.size(); k++) {
-                Skill s = actives.get(k);
-                float pop = out(swap(90 + k * 25L, 170));
-                int x = IX + k * step;
-                boolean hot = k == demoHover || (mouseX >= x && mouseX < x + ts && mouseY >= 113 && mouseY < 113 + ts);
-                int yy = 113 + Math.round(snap((1f - pop) * 4f)) - (hot ? 1 : 0);
-                if (pop * exitMul <= 0.01f) {
-                    continue;
-                }
-                tex(g, pop * exitMul);
-                Plate.tile(g, x, yy, ts, ts, hot ? Plate.HOVER : Plate.REST, ac);
-                com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-                SkillHud.drawIcon(g, s.iconIndex(), x + 1, yy + 1, ts - 2);
-                if (s == first) {
-                    Plate.gem(g, x + ts - 4, yy + 4, 2, 0xFFF2C47C);
-                }
-                if (hot) {
-                    tip = s;
-                    tipX = x;
-                }
-            }
-            tex(g, 1f);
-        }
-        if (tip != null) {
-            List<net.minecraft.util.FormattedCharSequence> lines = new ArrayList<>();
-            MutableComponent head = Component.translatable(tip.nameKey()).withColor(p.head);
-            if (tip == first) {
-                head.append(Component.translatable("gui.skyabyss.job_choice.first_tag").withColor(p.soft));
-            }
-            lines.add(head.getVisualOrderText());
-            if (I18n.exists(tip.typeKey())) {
-                lines.add(Component.translatable(tip.typeKey()).withColor(p.soft).getVisualOrderText());
-            }
-            int cd = jp.revati.skyabyss.rpg.skill.SkillRules.cooldownTicks(tip, 1);
-            String sec = String.format(java.util.Locale.ROOT, cd % 20 == 0 ? "%.0f" : "%.1f", cd / 20f);
-            lines.add(Component.translatable("gui.skyabyss.job_choice.cost", jp.revati.skyabyss.rpg.skill.SkillRules.manaCost(tip, 1), sec)
-                    .withColor(p.value).getVisualOrderText());
-            lines.addAll(TextWrap.split(font, Component.translatable(tip.effectKey(), jp.revati.skyabyss.rpg.skill.SkillRules.describeArgs(tip, 1))
-                    .withColor(p.text), 190));
-            Plate.fadeEnd(g);
-            if (demoHover >= 0) {
-                g.renderTooltip(font, lines, tipX + 20, 140);
-            } else {
-                g.renderTooltip(font, lines, mouseX, mouseY);
-            }
-        }
-    }
 
     @Override
     public int[] textBounds() {

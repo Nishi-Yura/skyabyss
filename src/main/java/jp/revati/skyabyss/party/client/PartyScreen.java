@@ -59,9 +59,9 @@ public final class PartyScreen extends Screen implements jp.revati.skyabyss.clie
         String self = minecraft.player.getUUID().toString();
         // 招待が届いている (右上の桃色の紙)
         if (!s.inviteFrom().isEmpty()) {
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.accept"), b -> send(PartyNetwork.Action.ACCEPT, ""))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.accept"), b -> send(PartyNetwork.Action.ACCEPT, ""))
                     .bounds(300, 26, 46, Golden.BTN).build());
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.decline"), b -> send(PartyNetwork.Action.DECLINE, ""))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.decline"), b -> send(PartyNetwork.Action.DECLINE, ""))
                     .bounds(352, 26, 46, Golden.BTN).build());
         }
         // 仲間の札の下に ★ (長を任せる) と × (外す)
@@ -72,20 +72,20 @@ public final class PartyScreen extends Screen implements jp.revati.skyabyss.clie
             if (leader && !m.id().equals(self)) {
                 int[] c = PartyStage.cardAt(i, n);
                 int by = c[1] + PartyStage.CARD_H / 2 + 4;
-                addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.promote"), b -> send(PartyNetwork.Action.PROMOTE, m.name()))
+                addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.promote"), b -> send(PartyNetwork.Action.PROMOTE, m.name()))
                         .bounds(c[0] - (n >= 5 ? 20 : 25), by, n >= 5 ? 19 : 24, Golden.BTN).tooltip(net.minecraft.client.gui.components.Tooltip.create(
                                 Component.translatable("gui.skyabyss.party.promote_tip"))).build());
-                addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.kick"), b -> send(PartyNetwork.Action.KICK, m.name()))
+                addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.kick"), b -> send(PartyNetwork.Action.KICK, m.name()))
                         .bounds(c[0] + 1, by, n >= 5 ? 19 : 24, Golden.BTN).tooltip(net.minecraft.client.gui.components.Tooltip.create(
                                 Component.translatable("gui.skyabyss.party.kick_tip"))).build());
             }
         }
         if (!s.members().isEmpty()) {
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.leave"), b -> send(PartyNetwork.Action.LEAVE, ""))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.leave"), b -> send(PartyNetwork.Action.LEAVE, ""))
                     .bounds(20, PartyStage.footBtn(PartyStage.FOOT_Y), 60, Golden.BTN).build());
         }
         // パーティー募集の画面
-        addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.finder.open"), b -> {
+        addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.finder.open"), b -> {
             minecraft.setScreen(new PartyFinderScreen(this));
             send(PartyNetwork.Action.FINDER_LIST, "");
         }).bounds(320, PartyStage.footBtn(PartyStage.FOOT_Y - 2), 70, Golden.BTN).primary().tooltip(net.minecraft.client.gui.components.Tooltip.create(
@@ -94,7 +94,7 @@ public final class PartyScreen extends Screen implements jp.revati.skyabyss.clie
         inviteButtons.clear();
         if (leader && s.members().size() < jp.revati.skyabyss.party.Parties.MAX_MEMBERS) {
             for (String name : candidates(s)) {
-                inviteButtons.add(addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.invite"),
+                inviteButtons.add(addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.invite"),
                         b -> send(PartyNetwork.Action.INVITE, name)).bounds(CAND_X + CAND_W - 44 - ScrollPanel.GUTTER, CAND_Y, 44, Golden.BTN).build()));
             }
         }
@@ -124,7 +124,7 @@ public final class PartyScreen extends Screen implements jp.revati.skyabyss.clie
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override

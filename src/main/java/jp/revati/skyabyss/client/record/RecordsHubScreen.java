@@ -111,7 +111,7 @@ public class RecordsHubScreen extends Screen implements jp.revati.skyabyss.clien
             tabButtons.add(b);
         }
         // 転生の頁: 順位表に載せる・載せない (見出しの帯の左)
-        hideButton = addRenderableWidget(Paper.tag(hideLabel(), x -> {
+        hideButton = addRenderableWidget(Paper.skinTag(hideLabel(), x -> {
             hidden = !hidden;
             PacketDistributor.sendToServer(new jp.revati.skyabyss.rebirth.RebirthNet.HiddenPayload(hidden));
             x.setMessage(hideLabel());
@@ -127,7 +127,7 @@ public class RecordsHubScreen extends Screen implements jp.revati.skyabyss.clien
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override

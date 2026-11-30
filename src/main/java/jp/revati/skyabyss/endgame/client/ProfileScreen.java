@@ -141,14 +141,14 @@ public class ProfileScreen extends Screen {
             int y = LIST_Y;
             int bw = BODY_R - BODY_X;
             for (Toggle t : TOGGLES) {
-                addRenderableWidget(Paper.tag(label(t), btn -> {
+                addRenderableWidget(Paper.skinTag(label(t), btn -> {
                     t.value.set(!RebirthConfig.on(t.value));
                     RebirthConfig.CLIENT_SPEC.save();
                     btn.setMessage(label(t));
                 }).bounds(BODY_X, y, bw, Golden.BTN).build());
                 y += Golden.BTN + 3;
             }
-            addRenderableWidget(Paper.tag(boardLabel(hidden()), btn -> {
+            addRenderableWidget(Paper.skinTag(boardLabel(hidden()), btn -> {
                 boolean now = !hidden();
                 PacketDistributor.sendToServer(new RebirthNet.HiddenPayload(now));
                 btn.setMessage(boardLabel(now));
@@ -189,7 +189,7 @@ public class ProfileScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override
@@ -486,7 +486,7 @@ public class ProfileScreen extends Screen {
 
         @Override
         protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            Paper.tab(g, font, getX(), getY(), SUB_W, SUB_H, getMessage(), sub == which, isHoveredOrFocused());
+            jp.revati.skyabyss.client.rebirth.SoulScreen.skinTab(g, font, getX(), getY(), SUB_W, SUB_H, getMessage(), sub == which, isHoveredOrFocused());
         }
 
         @Override

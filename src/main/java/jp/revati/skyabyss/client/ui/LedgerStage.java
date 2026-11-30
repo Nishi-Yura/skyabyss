@@ -79,43 +79,51 @@ public final class LedgerStage {
         return 1f;
     }
 
-    // K の頁の題 (つまみの右。x = つまみの右の端)。入れば 2 倍
-    public static void kTitle(GuiGraphics g, Font font, Component title, int x) {
-        track();
-        float a = open(0);
-        Paper.pin(g, x + 4, 15, 3, true);
-        int dx = Math.round((1f - a) * -10f);
-        if (font.width(title) * 2 <= 262 - x - 12) {
-            jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, title, x + 12 + dx, 8, 262 - x - 12, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_HI, a));
-        } else {
-            FitText.draw(g, font, title, x + 12 + dx, 11, 262 - x - 12, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_PINK, a), false);
-        }
+    // 場所の皮 (画面ごとに PlaceSkin.here() を一度。docs/design/56 の 2.2)
+    public static PlaceSkin skin() {
+        return PlaceSkin.forScreen();
     }
 
-    // 黒い紙・山・目録の帯 (fit.begin のあと)
+    // K の頁の題 (つまみの右。x = つまみの右の端)。字は等倍
+    public static void kTitle(GuiGraphics g, Font font, Component title, int x) {
+        track();
+        PlaceSkin sk = skin();
+        sk.gem(g, x + 4, 15, 2, sk.acc);
+        FitText.draw(g, font, title, x + 12, 11, 262 - x - 12, 0xFF000000 | sk.acc, false);
+    }
+
+    // 皮の箱を二つ (左の頁・右の目録) (fit.begin のあと)
     public static void backdrop(GuiGraphics g, UiFit fit, int width, int height) {
         backdrop(g, fit, width, height, HEAD_PAGE, false);
     }
 
-    // head = 左の頁の見出しの段 (HEAD_PAGE・HEAD_K・HEAD_NONE)、foot = 下の段の欄を敷くか (板の側だけ)
+    // 左の頁と右の目録の箱 (箱のあいだと外は世界が見える)
+    public static final int BOX_L_X = 2;
+    public static final int BOX_L_W = 266;
+    public static final int BOX_R_X = 270;
+    public static final int BOX_R_W = 136;
+    public static final int BOX_Y = 2;
+    public static final int BOX_H = 224;
+
+    // head = 左の頁の見出しの段 (HEAD_PAGE・HEAD_K・HEAD_NONE)、foot = 下の段を溝で区切るか
     public static void backdrop(GuiGraphics g, UiFit fit, int width, int height, int head, boolean foot) {
-        // 板の絵柄: 板を一枚。左の頁は見出しの段を溝で区切り、中身は板にじか。目録は右の縁の内側いっぱいの沈んだ欄
-        Plate.openFade(g);
-        Plate.panel(g, 0, 0, W, H, 0, Plate.Motif.STELE);
+        // 場所の皮: 左の頁と右の目録は皮の箱。見出しの段と下の段は面に彫った溝で区切る
+        PlaceSkin sk = skin();
+        sk.box(g, BOX_L_X, BOX_Y, BOX_L_W, BOX_H, 11);
+        sk.box(g, BOX_R_X, BOX_Y, BOX_R_W, BOX_H, 13);
         if (head > 0) {
-            Plate.headBand(g, 5, WELL_X - 8, head);
+            sk.groove(g, BOX_L_X + 5, head, BOX_L_W - 10);
         }
-        // 鐘の譜面: 列は箱でなく縦の点線で分ける。下の段は下の飾り罫の下にじか (欄を敷かない)
-        Plate.dotsV(g, WELL_X - 3, 10, H - 10);
         if (foot) {
-            Plate.dotsH(g, PLATE_LEFT_X, PLATE_LEFT_X + PLATE_LEFT_W, PLATE_FOOT_Y - 2);
+            sk.groove(g, BOX_L_X + 5, PLATE_FOOT_Y - 2, BOX_L_W - 10);
         }
     }
 
-    // 目録の見出し (帯の上の端)
+    // 目録の見出し (箱の上の端)
     public static void indexHead(GuiGraphics g, Font font, Component title) {
-        FitText.draw(g, font, Component.literal(title.getString()), INDEX_X + 2, INDEX_HEAD_Y, INDEX_W - 2, Paper.INK_HEAD, false);
-        Plate.rule(g, INDEX_X - 4, 25, INDEX_W + 8);
+        PlaceSkin sk = skin();
+        FitText.draw(g, font, Component.literal(title.getString()), INDEX_X + 2, INDEX_HEAD_Y, INDEX_W - 2, 0xFF000000 | sk.acc, false);
+        sk.groove(g, INDEX_X - 4, 25, INDEX_W + 8);
     }
 
     // 選んだ行の付箋 (帯から左へはみ出す)。y は行の上、h は行の高さ。行を替えると前の行から 160ms で滑って移る
@@ -136,8 +144,8 @@ public final class LedgerStage {
         int dy = Math.round(flagY) - y;
         g.pose().pushPose();
         g.pose().translate(0, dy, 0);
-        // 選んだ行: 地は塗らず、左の小さな印 (字の色は画面の側で)
-        Plate.mark(g, WELL_X + 2, y + h / 2 - 1);
+        // 選んだ行: 地は塗らず、左の小さな差し色の三角 (字の色は画面の側で)
+        skin().choiceMark(g, WELL_X + 2, y + h / 2 - 3);
         g.pose().popPose();
     }
 
@@ -147,8 +155,10 @@ public final class LedgerStage {
         long now = net.minecraft.Util.getMillis();
         lastHoverY = y;
         lastHoverFrame = now;
-        // 乗せた行: 地は塗らず、左の小さな印 (60ms で移る)
-        Plate.mark(g, WELL_X + 2, Plate.markY("ledger", y + h / 2 - 1));
+        // 乗せた行: 地をうすく灯し、左の小さな三角 (60ms で移る)
+        PlaceSkin sk = skin();
+        g.fill(INDEX_X - 4, y, INDEX_X + INDEX_W + 4, y + h, 0x24000000 | sk.acc);
+        sk.choiceMark(g, WELL_X + 2, Plate.markY("ledger", y + h / 2 - 1) - 2);
     }
 
     // 見出しの行 (目録の中の区切り: 字と、右へ伸びる線)
@@ -157,33 +167,25 @@ public final class LedgerStage {
         int tw = Math.min(font.width(c), INDEX_X + INDEX_W - x - 6);
         FitText.draw(g, font, c, x, y + (h - 7) / 2, tw, color, false);
         if (x + tw + 4 < INDEX_X + INDEX_W) {
-            Plate.rule(g, x + tw + 4, y + h / 2, INDEX_X + INDEX_W - x - tw - 4);
-        } else if (x + tw + 4 < INDEX_X + INDEX_W) {
-            g.fill(x + tw + 4, y + h / 2, INDEX_X + INDEX_W, y + h / 2 + 1, Paper.CREAM_LO);
+            skin().groove(g, x + tw + 4, y + h / 2, INDEX_X + INDEX_W - x - tw - 4);
         }
     }
 
-    // 読む頁の題 (桃色の菱・題・添え)
+    // 読む頁の題 (差し色の菱・題・添え)。字は等倍
     public static void pageTitle(GuiGraphics g, Font font, Component title, Component sub) {
         track();
-        float a = open(0);
-        int dx = Math.round((1f - a) * -10f);
-        Paper.pin(g, PAGE_X + 2, PAGE_Y + 5, 3, true);
-        // 添えが無ければ題は 2 倍 (入れば)。添えがあるときは 1 倍の題と添え (題の線までに収まらない)
-        if (sub == null && font.width(title) * 2 <= PAGE_W - 10) {
-            jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, title, PAGE_X + 10 + dx, PAGE_Y - 1, PAGE_W - 10, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_HI, a));
-        } else {
-            FitText.draw(g, font, title, PAGE_X + 10 + dx, PAGE_Y + 1, PAGE_W - 10, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_PINK, a), false);
-        }
+        PlaceSkin sk = skin();
+        sk.gem(g, PAGE_X + 2, PAGE_Y + 5, 2, sk.acc);
+        FitText.draw(g, font, title, PAGE_X + 10, PAGE_Y + 1, PAGE_W - 10, 0xFF000000 | sk.acc, false);
         if (sub != null) {
-            FitText.draw(g, font, sub, PAGE_X + 10 + dx, PAGE_Y + 13, PAGE_W - 10, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_SOFT, a), false);
+            FitText.draw(g, font, sub, PAGE_X + 10, PAGE_Y + 13, PAGE_W - 10, 0xFF000000 | sk.soft, false);
         }
     }
 
-    // 下の段の手引き (山の上の字)
+    // 下の段の手引き (左の頁の下の段)
     public static void footHint(GuiGraphics g, Font font, Component text, int x, int w) {
-        // 板の側: 下の段の沈んだ欄の中に、縮めずに 2 行まで折り返す
-        int c = 0xFF000000 | Plate.pal().inkSoft;
+        // 下の段の中に、縮めずに 2 行まで折り返す
+        int c = 0xFF000000 | skin().soft;
         java.util.List<net.minecraft.util.FormattedCharSequence> lines = Marquee.joinRest(font.split(text, w), 2);
         int y = lines.size() == 1 ? PLATE_FOOT_Y + (PLATE_FOOT_H - 8) / 2 : PLATE_FOOT_Y + 2;
         for (net.minecraft.util.FormattedCharSequence l : lines) {

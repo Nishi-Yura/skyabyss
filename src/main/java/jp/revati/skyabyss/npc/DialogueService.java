@@ -276,7 +276,8 @@ public final class DialogueService {
             views.add(new NpcNetwork.OptionView(shown.get(k), op.textKey(), kinds.get(k)));
         }
         SESSIONS.put(player.getUUID(), new Session(npc.getId(), dialogue.role(), node.id(), List.copyOf(shown), List.copyOf(kinds)));
-        send(player, new NpcNetwork.Show(npc.getId(), dialogue.role(), node.id(), node.face(), node.textKey(), views, node.next() != null));
+        send(player, new NpcNetwork.Show(npc.getId(), dialogue.role(), node.id(), node.face(), node.textKey(), views, node.next() != null,
+                jp.revati.skyabyss.facility.ShopPlace.of(player, npc)));
     }
 
 

@@ -82,6 +82,10 @@ public class TravelMapScreen extends Screen {
     private TravelNetwork.Chart chart;
     @Nullable
     private MapMarks.Sheet sheet;
+    // MC の左右の札 (幅・上・高さ) と場所の皮
+    static final int SIDE_L = 108, SIDE_R = 118;
+    private int sideY, sideH;
+    private final jp.revati.skyabyss.client.ui.PlaceSkin skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
     private boolean demo;
     // いま描いている縮尺 (なめらかに target へ寄る) と、寄せる先。anchor = 寄るときに動かない画面の点
     private double view;
@@ -245,10 +249,21 @@ public class TravelMapScreen extends Screen {
         int inW = fw - 24;
         int inH = fh - 26 - 28;
         btnY = fy + fh - 4 - BTN_H;
+        // MC「地図と一覧」(docs/review/ui_map/MAP.md): 左に印の種類と数の札、右に土地のまとめと選んだ印の札。地図は真ん中
+        sideY = inY;
+        sideH = inH;
+        if (!onMoon()) {
+            inX += SIDE_L + 8;
+            inW -= SIDE_L + 8;
+            if (chart == null) {
+                inW -= SIDE_R + 8;
+            }
+        }
         if (chart != null) {
             listX = fx + fw - 12 - LIST_W + 4;
             listY = inY + 16;
-            listRows = Math.max(2, (inY + inH - listY) / ROW_H);
+            // 皮の箱の下の縁 (と下送りの矢) に掛からないよう 10 画素あける
+            listRows = Math.max(2, (inY + inH - 10 - listY) / ROW_H);
             inW -= LIST_W + 10;
         }
         cx = inX + inW / 2;
@@ -399,10 +414,11 @@ public class TravelMapScreen extends Screen {
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         // 景色を少し暗くする (INK は地図そのものが景色の上に乗るので、ここで濃く)
         // 鐘の譜面: 窓の全体を同じ濃さで暗くする (地図の外に箱の縁を作らない)
+        // MC (場所の皮): 世界をそのまま見せる (暗くしない。地図と左右の札だけを置く)
         if (style() == Config.MapStyle.INK) {
             g.fill(0, 0, width, height, 0xC00F121A);
-        } else {
-            Plate.backdrop(g, width, height, 1f);
+        } else if (style() == Config.MapStyle.PARCHMENT) {
+            g.fill(0, 0, width, height, 0x60080A10);
         }
     }
 
@@ -425,6 +441,7 @@ public class TravelMapScreen extends Screen {
             drawButtons(g, p, mouseX, mouseY);
         }
         Hit hover = nearest(hits, mouseX, mouseY);
+        drawSummary(g, mouseX, mouseY, hover);
         if (layerAt(mouseX, mouseY) != null || inLayerPanel(mouseX, mouseY)) {
             MapPrefs.Layer l = layerAt(mouseX, mouseY);
             if (l != null) {
@@ -432,9 +449,9 @@ public class TravelMapScreen extends Screen {
                         Component.translatable(l.key())), mouseX, mouseY);
             }
         } else if (!(chart != null && mouseX >= listX - 4)) {
-            if (hover != null) {
+            if (hover != null && (chart != null || onMoon())) {
                 g.renderTooltip(font, hover.lines(), mouseX, mouseY);
-            } else if (inMap(mouseX, mouseY)) {
+            } else if (hover == null && inMap(mouseX, mouseY)) {
                 List<Component> place = placeAt(mouseX, mouseY);
                 if (!place.isEmpty()) {
                     g.renderComponentTooltip(font, place, mouseX, mouseY);
@@ -480,10 +497,9 @@ public class TravelMapScreen extends Screen {
     private void drawSheet(GuiGraphics g, Palette p) {
         Config.MapStyle st = style();
         if (st == Config.MapStyle.SLATE) {
-            // 鐘の譜面 (docs/design/56 の 2.1): 暗い地と上下の碑の飾り罫。行き先の一覧とは縦の点線で分ける
-            rules(g);
+            // MC: 飾り罫は引かない (左右の札と地図だけ)。空の海図の行き先の一覧は右の皮の箱に入れる
             if (chart != null) {
-                Plate.dotsV(g, listX - 8, ry0, ry1);
+                skin.box(g, listX - 8, sideY, fx + fw - 12 - (listX - 8), sideH, 23);
             }
             return;
         }
@@ -508,9 +524,6 @@ public class TravelMapScreen extends Screen {
                 g.setColor(1f, 1f, 1f, 0.55f);
                 tile(g, 2, 0, 0, width, height);
                 g.setColor(1f, 1f, 1f, 1f);
-                for (int[] c : new int[][]{{8, 8}, {width - 9, 8}, {8, height - 9}, {width - 9, height - 9}}) {
-                    Plate.gem(g, c[0], c[1], 3, Plate.pal().f);
-                }
                 if (chart != null) {
                     g.fill(listX - 4, fy + 14, listX - 4 + LIST_W, fy + fh - 14, 0x90080B10);
                     g.fill(listX - 5, fy + 14, listX - 4, fy + fh - 14, 0x80C48A44);
@@ -708,36 +721,57 @@ public class TravelMapScreen extends Screen {
         boolean shadow = style() == Config.MapStyle.INK;
         Component t = chart != null ? chartTitle() : title;
         boolean parch = style() == Config.MapStyle.PARCHMENT;
-        jp.revati.skyabyss.client.ui.FitText.drawCentered(g, font, t, fx + fw / 2, fy + 7, fw - 40, parch ? p.pale() : 0xFF000000 | Plate.pal().head, shadow);
+        // 世界の上にじかに置く字は皮の縁取りの字 (PlaceSkin.outlined)。羊皮紙と墨の夜図は前の字のまま
+        worldText(g, t, fx + fw / 2 - font.width(t) / 2, fy + 7, parch ? p.pale() : skin.acc, shadow);
         if (chart != null) {
             Component sub = chart.leader() ? Component.translatable("gui.skyabyss.travel.choose")
                     : Component.translatable("gui.skyabyss.travel.leader_chooses", chart.leaderName());
-            jp.revati.skyabyss.client.ui.FitText.draw(g, font, sub, listX, ry0 + 2, LIST_W - 8, 0xFF000000 | Plate.pal().soft, shadow);
+            jp.revati.skyabyss.client.ui.FitText.draw(g, font, sub, listX, sideY + 8, ROW_W - 16, 0xFF000000 | skin.soft, false);
         }
         zoomButton(g, minusX(), false, mouseX, mouseY);
         zoomButton(g, plusX(), true, mouseX, mouseY);
         if (chart == null) {
-            Plate.button(g, font, closeX(), btnY, CLOSE_W, BTN_H, Component.translatable("gui.skyabyss.shop.close"), true,
-                    jp.revati.skyabyss.client.ui.Paper.state(true, inside(mouseX, mouseY, closeX(), btnY, CLOSE_W, BTN_H)), Plate.GOLD);
+            skinButton(g, closeX(), CLOSE_W, Component.translatable("gui.skyabyss.shop.close"), true, mouseX, mouseY);
         }
         Component sc = Component.translatable("gui.skyabyss.map.scale", String.format("%,d", (int) Math.round(view / 10.0) * 10));
         int ty = btnY + 4;
-        g.drawString(font, sc, fx + 14, ty, parch ? p.pale() : 0xFF000000 | Plate.pal().text, shadow);
+        worldText(g, sc, fx + 14, ty, parch ? p.pale() : skin.ink, shadow);
         Component foot = sheet == null ? Component.translatable("gui.skyabyss.map.waiting")
                 : !onGround() ? Component.translatable("gui.skyabyss.map.elsewhere") : Component.translatable("gui.skyabyss.map.hint");
         int hx = fx + 14 + font.width(sc) + 14;
         int right = minusX() - 10;
         // 手引きは等倍で入るときだけ (縮めない)
         if (font.width(foot) <= right - hx) {
-            g.drawString(font, foot, hx, ty, parch ? p.dim() : 0xFF000000 | Plate.pal().soft, shadow);
+            worldText(g, foot, hx, ty, parch ? p.dim() : skin.soft, shadow);
         }
     }
 
-    // 寄せ・引きの鐘の釦 (押せないときは平ら)
+    // 世界の上の字: MC は皮の縁取りの字、羊皮紙・墨の夜図は前のまま
+    private void worldText(GuiGraphics g, Component c, int x, int y, int color, boolean shadow) {
+        if (style() == Config.MapStyle.SLATE) {
+            jp.revati.skyabyss.client.ui.PlaceSkin.outlined(g, font, c, x, y, color & 0xFFFFFF);
+        } else {
+            g.drawString(font, c, x, y, 0xFF000000 | color, shadow);
+        }
+    }
+
+    // 寄せ・引きの皮の釦 (押せないときは添えの色)
     private void zoomButton(GuiGraphics g, int x, boolean plus, int mouseX, int mouseY) {
         boolean can = plus ? target > MIN_RANGE + 1e-6 : target < MAX_RANGE - 1e-6;
-        int state = jp.revati.skyabyss.client.ui.Paper.state(can, inside(mouseX, mouseY, x, btnY, ZB, BTN_H));
-        Plate.button(g, font, x, btnY, ZB, BTN_H, Component.literal(plus ? "+" : "-"), false, state, Plate.GOLD);
+        skinButton(g, x, ZB, Component.literal(plus ? "+" : "-"), can, mouseX, mouseY);
+    }
+
+    // 下の段の皮の釦 (選ぶ画面の決めの釦と同じ PlaceSkin.button。押している間は 1 画素沈む)
+    private int downX = Integer.MIN_VALUE;
+
+    private void skinButton(GuiGraphics g, int x, int w, Component label, boolean active, int mouseX, int mouseY) {
+        skin.button(g, font, x, btnY, w, BTN_H, label, active, inside(mouseX, mouseY, x, btnY, w, BTN_H), downX == x, 61);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        downX = Integer.MIN_VALUE;
+        return super.mouseReleased(mx, my, button);
     }
 
     private Component chartTitle() {
@@ -1044,33 +1078,36 @@ public class TravelMapScreen extends Screen {
             boolean sel = d.id().equals(selected);
             // 選んだ行は左の印と字の色、乗せた行は字の色だけ (地は塗らない)。行のあいだは点線
             if (sel) {
-                Plate.mark(g, x - 6, Plate.markY("travel", y + ROW_H / 2 - 1));
+                skin.choiceMark(g, x - 1, y + ROW_H / 2 - 3);
             }
             if (i + 1 < listRows && scroll + i + 1 < dests.size()) {
-                Plate.dotsH(g, x + 4, x + ROW_W, y + ROW_H - 1);
+                for (int dx = x + 4; dx < x + ROW_W; dx += 2) {
+                    g.fill(dx, y + ROW_H - 1, dx + 1, y + ROW_H, 0xFF000000 | skin.soft);
+                }
             }
-            int color = !d.valid() ? SLATE.lost() : reachable(d) ? SLATE.text() : SLATE.dim();
+            int lost = 0xFF000000 | mixSkin(skin.soft, skin.face, 0.45f);
+            int color = !d.valid() ? lost : 0xFF000000 | (reachable(d) ? skin.ink : skin.soft);
             if (d.kind() == 2 && d.valid() && reachable(d)) {
                 color = 0xFF000000 | TravelDest.titanColor(d.name());
             }
             if ((sel || hover) && d.valid() && reachable(d)) {
-                color = 0xFF000000 | Plate.pal().head;
+                color = 0xFF000000 | skin.acc;
             }
             jp.revati.skyabyss.client.ui.FitText.draw(g, font, net.minecraft.network.chat.Component.literal(TravelDest.destName(d).getString()), x + 5, y + 3, ROW_W - 18, color, false);
-            g.drawString(font, destDetail(d), x + 5, y + 12, d.valid() ? SLATE.dim() : SLATE.lost(), false);
+            g.drawString(font, destDetail(d), x + 5, y + 12, d.valid() ? 0xFF000000 | skin.soft : lost, false);
             if (d.kind() == 1 && d.valid() && chart.leader() && hover) {
                 chartBlit(g, x + ROW_W - 11, y + 3, 464, 432, 16, 16);
             }
         }
         if (scroll > 0) {
-            jp.revati.skyabyss.client.ui.BookPlate.arrow(g, listX + ROW_W - 9, listY - 9, true, 0xFF000000 | Plate.pal().head);
+            jp.revati.skyabyss.client.ui.BookPlate.arrow(g, listX + ROW_W - 9, listY - 9, true, 0xFF000000 | skin.acc);
         }
         if (scroll + listRows < dests.size()) {
-            jp.revati.skyabyss.client.ui.BookPlate.arrow(g, listX + ROW_W - 9, listY + listRows * ROW_H, false, 0xFF000000 | Plate.pal().head);
+            jp.revati.skyabyss.client.ui.BookPlate.arrow(g, listX + ROW_W - 9, listY + listRows * ROW_H, false, 0xFF000000 | skin.acc);
         }
         if (dests.size() <= 1) {
-            g.drawString(font, Component.translatable("gui.skyabyss.travel.no_waymarks"), listX + 4, listY + ROW_H + 4, SLATE.dim(), false);
-            g.drawString(font, Component.translatable("gui.skyabyss.travel.no_waymarks2"), listX + 4, listY + ROW_H + 14, SLATE.dim(), false);
+            g.drawString(font, Component.translatable("gui.skyabyss.travel.no_waymarks"), listX + 4, listY + ROW_H + 4, 0xFF000000 | skin.soft, false);
+            g.drawString(font, Component.translatable("gui.skyabyss.travel.no_waymarks2"), listX + 4, listY + ROW_H + 14, 0xFF000000 | skin.soft, false);
         }
     }
 
@@ -1098,7 +1135,7 @@ public class TravelMapScreen extends Screen {
     }
 
     private void button(GuiGraphics g, int x, Component label, boolean active, boolean primary, int mouseX, int mouseY) {
-        Plate.button(g, font, x, btnY, BTN_W, BTN_H, label, primary, jp.revati.skyabyss.client.ui.Paper.state(active, inside(mouseX, mouseY, x, btnY, BTN_W, BTN_H)), Plate.GOLD);
+        skinButton(g, x, BTN_W, label, active, mouseX, mouseY);
     }
 
     // ---------------------------------------------------------------- 操作
@@ -1145,6 +1182,15 @@ public class TravelMapScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         int mouseX = (int) mx;
         int mouseY = (int) my;
+        // 下の段の釦は押している間 1 画素沈む (どの釦かは左の端で覚える)
+        if (button == 0 && mouseY >= btnY && mouseY < btnY + BTN_H) {
+            for (int bx : chart == null ? new int[] {minusX(), plusX(), closeX()} : new int[] {minusX(), plusX(), departX(), leaveX()}) {
+                int bw = bx == closeX() && chart == null ? CLOSE_W : bx == minusX() || bx == plusX() ? ZB : BTN_W;
+                if (mouseX >= bx && mouseX < bx + bw) {
+                    downX = bx;
+                }
+            }
+        }
         if (button == 0 && inside(mouseX, mouseY, minusX(), btnY, ZB, BTN_H)) {
             click(0.9f);
             zoomBy(-1, cx, cy);
@@ -1244,15 +1290,15 @@ public class TravelMapScreen extends Screen {
 
     // ---------------------------------------------------------------- 載せる物の組 (左下) とピン
     static final int PIN_COLOR = 0xFFE8564A;
-    private static final int LAYER_ROW = 12;
-    private static final int LAYER_W = 84;
+    private static final int LAYER_ROW = 14;
+    private static final int LAYER_W = SIDE_L - 12;
 
     private int layerX() {
-        return rx0 + 4;
+        return fx + 12 + 6;
     }
 
     private int layerY() {
-        return ry1 - 4 - MapPrefs.Layer.values().length * LAYER_ROW - 13;
+        return sideY + 6;
     }
 
     private boolean inLayerPanel(int mx, int my) {
@@ -1273,32 +1319,25 @@ public class TravelMapScreen extends Screen {
         return null;
     }
 
-    // 左下の札: 組ごとに、入り切りの印・絵・名前。切った組は暗く
+    // 左の札 (MC): 組ごとに、目の印 (出す / 出さない)・絵・名前・数 (見つけた数 / 知っている数)。切った組は暗く
     private void drawLayers(GuiGraphics g, Palette p, int mouseX, int mouseY, List<Hit> hits) {
         if (radius <= 0 || onMoon()) {
             return;
         }
         int x = layerX();
         int y = layerY();
-        int h = 13 + MapPrefs.Layer.values().length * LAYER_ROW + 2;
-        Plate.hudCard(g, x, y, x + LAYER_W, y + h, 0, 1f);
-        g.drawString(font, Component.translatable("gui.skyabyss.map.layers"), x + 4, y + 3, Plate.hudHead(1f), false);
+        skin.box(g, fx + 12, sideY, SIDE_L, sideH, 13);
+        g.drawString(font, Component.translatable("gui.skyabyss.map.layers"), x + 2, y + 3, 0xFF000000 | skin.soft, false);
         for (MapPrefs.Layer l : MapPrefs.Layer.values()) {
-            int ry = y + 13 + l.ordinal() * LAYER_ROW;
+            int ry = y + 16 + l.ordinal() * LAYER_ROW;
             boolean on = MapPrefs.shows(l);
-            boolean hover = inside(mouseX, mouseY, x + 2, ry, LAYER_W - 4, LAYER_ROW);
-
-            // 入り切りの小さな四角
-            int bx = x + 4;
-            int by = ry + 3;
-            g.fill(bx, by, bx + 6, by + 6, Plate.pal().outline);
-            g.fill(bx + 1, by + 1, bx + 5, by + 5, on ? Plate.pal().f : Plate.pal().well);
-            if (on) {
-                g.fill(bx + 1, by + 1, bx + 5, by + 2, Plate.pal().fHi);
+            boolean hover = inside(mouseX, mouseY, x, ry, LAYER_W, LAYER_ROW);
+            if (hover) {
+                jp.revati.skyabyss.client.ui.PlaceSkin.rounded(g, x - 1, ry - 1, LAYER_W + 2, LAYER_ROW, 2, mixSkin(skin.face, skin.ink, 0.1f));
             }
             // 組の絵 (小さく)
-            int ix = x + 17;
-            int iy = ry + LAYER_ROW / 2;
+            int ix = x + 6;
+            int iy = ry + LAYER_ROW / 2 - 1;
             g.pose().pushPose();
             g.pose().translate(ix, iy, 0);
             g.pose().scale(0.6f, 0.6f, 1f);
@@ -1308,8 +1347,129 @@ public class TravelMapScreen extends Screen {
                 sprite(g, layerSprite(l), 0, 0, 0, on ? 1f : 0.4f);
             }
             g.pose().popPose();
-            g.drawString(font, Component.translatable(l.key()), x + 25, ry + 2, hover ? Plate.hudHead(1f) : on ? Plate.hudText(1f) : Plate.hudSoft(1f), false);
+            int c = !on ? skin.soft : hover ? skin.acc : skin.ink;
+            g.drawString(font, Component.translatable(l.key()), x + 14, ry + 2, 0xFF000000 | c, false);
+            // 目の印と数 (右寄せ)
+            String n = layerCount(l);
+            g.drawString(font, n, x + LAYER_W - 2 - font.width(n), ry + 2, 0xFF000000 | (on ? skin.ink : skin.soft), false);
+            eye(g, x + LAYER_W - 12 - font.width(n), ry + 4, on);
         }
+        // 下の操作の案内
+        int hy = sideY + sideH - 30;
+        for (String k : new String[] {"gui.skyabyss.map.hint_pin", "gui.skyabyss.map.hint_zoom"}) {
+            jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.translatable(k), x + 2, hy, LAYER_W - 2, 0xFF000000 | skin.soft, false);
+            hy += 11;
+        }
+    }
+
+    // 目の印 (出す = 開いた目、出さない = 閉じた線)
+    private void eye(GuiGraphics g, int x, int y, boolean open) {
+        int c = 0xFF000000 | (open ? skin.acc : skin.soft);
+        if (open) {
+            g.fill(x + 1, y, x + 6, y + 1, c);
+            g.fill(x, y + 1, x + 7, y + 3, c);
+            g.fill(x + 1, y + 3, x + 6, y + 4, c);
+            g.fill(x + 3, y + 1, x + 4, y + 3, 0xFF000000 | skin.face);
+        } else {
+            g.fill(x, y + 2, x + 7, y + 3, c);
+        }
+    }
+
+    // 組の数: 見つけた印 / 知っている印 (噂だけの印を含む)。ピンは置いた数
+    private String layerCount(MapPrefs.Layer l) {
+        if (l == MapPrefs.Layer.PINS) {
+            return MapPrefs.pins().size() + "/" + MapPrefs.MAX_PINS;
+        }
+        int found = 0, all = 0;
+        if (sheet != null) {
+            for (MapMarks.Mark m : sheet.marks()) {
+                if (MapPrefs.layerOf(m) == l) {
+                    all++;
+                    if (!m.rumor()) {
+                        found++;
+                    }
+                }
+            }
+        }
+        return found == all ? Integer.toString(all) : found + "/" + all;
+    }
+
+    // 右の札 (MC): 今いる土地の名前・見つけた割合・種類ごとの数、その下に選んだ印 (指した印の名と方角・距離)
+    private void drawSummary(GuiGraphics g, int mouseX, int mouseY, @Nullable Hit hover) {
+        if (chart != null || onMoon()) {
+            return;
+        }
+        int bx = fx + fw - 12 - SIDE_R;
+        skin.box(g, bx, sideY, SIDE_R, sideH, 17);
+        int x = bx + 9, w = SIDE_R - 18, y = sideY + 9;
+        Minecraft mc = Minecraft.getInstance();
+        int px = mc.player == null ? 0 : mc.player.getBlockX(), pz = mc.player == null ? 0 : mc.player.getBlockZ();
+        jp.revati.skyabyss.world.continent.ContinentMap map = jp.revati.skyabyss.world.continent.ContinentMap.get();
+        List<Component> name = map.inside(px, pz) ? jp.revati.skyabyss.world.continent.ContinentAreas.mapName(px, pz) : List.of();
+        Component land = name.isEmpty() ? Component.translatable("gui.skyabyss.map.offshore") : name.get(0);
+        jp.revati.skyabyss.client.ui.FitText.draw(g, font, land, x, y, w, 0xFF000000 | skin.acc, false);
+        y += 13;
+        int region = map.inside(px, pz) ? map.region(px, pz) : -1;
+        int[] found = new int[MapPrefs.Layer.values().length];
+        int[] all = new int[found.length];
+        int f = 0, a = 0;
+        if (sheet != null) {
+            for (MapMarks.Mark m : sheet.marks()) {
+                if (region >= 0 && (!map.inside(m.x(), m.z()) || map.region(m.x(), m.z()) != region)) {
+                    continue;
+                }
+                int li = MapPrefs.layerOf(m).ordinal();
+                all[li]++;
+                a++;
+                if (!m.rumor()) {
+                    found[li]++;
+                    f++;
+                }
+            }
+        }
+        int pct = a == 0 ? 0 : Math.round(f * 100f / a);
+        String ps = Component.translatable("gui.skyabyss.map.found", pct).getString();
+        g.drawString(font, ps, x, y, 0xFF000000 | skin.ink, false);
+        y += 11;
+        g.fill(x, y, x + w, y + 4, 0xFF000000 | skin.edge);
+        g.fill(x + 1, y + 1, x + 1 + Math.round((w - 2) * pct / 100f), y + 3, 0xFF000000 | skin.acc);
+        y += 10;
+        for (MapPrefs.Layer l : MapPrefs.Layer.values()) {
+            if (l == MapPrefs.Layer.PINS || all[l.ordinal()] == 0) {
+                continue;
+            }
+            g.drawString(font, Component.translatable(l.key()), x, y, 0xFF000000 | skin.soft, false);
+            String n = found[l.ordinal()] + "/" + all[l.ordinal()];
+            g.drawString(font, n, x + w - font.width(n), y, 0xFF000000 | skin.ink, false);
+            y += 11;
+        }
+        // 選んだ印
+        y = Math.max(y + 6, sideY + sideH / 2 + 10);
+        for (int i = 0; i < w; i += 2) {
+            g.fill(x + i, y - 5, x + i + 1, y - 4, 0xFF000000 | skin.soft);
+        }
+        g.drawString(font, Component.translatable("gui.skyabyss.map.picked"), x, y, 0xFF000000 | skin.soft, false);
+        y += 12;
+        if (hover == null) {
+            jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.translatable("gui.skyabyss.map.pick_hint"), x, y, w, 0xFF000000 | skin.soft, false);
+            return;
+        }
+        boolean first = true;
+        for (net.minecraft.util.FormattedCharSequence line : hover.lines()) {
+            if (y > sideY + sideH - 14) {
+                break;
+            }
+            g.drawString(font, line, x, y, 0xFF000000 | (first ? skin.acc : skin.ink), false);
+            first = false;
+            y += 11;
+        }
+    }
+
+    private static int mixSkin(int a, int b, float t) {
+        int r = Math.round(((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
+        int gg = Math.round(((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
+        int bl = Math.round((a & 255) * (1 - t) + (b & 255) * t);
+        return 0xFF000000 | (r << 16) | (gg << 8) | bl;
     }
 
     private static int layerSprite(MapPrefs.Layer l) {

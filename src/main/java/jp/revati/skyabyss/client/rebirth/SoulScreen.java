@@ -106,8 +106,8 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
         for (int i = 0; i < 3; i++) {
             boons.add(addRenderableWidget(new BoonButton(BOON_X, BOON_Y + i * (BOON_H + Golden.S5), i)));
         }
-        go = addRenderableWidget(Paper.tag(Component.empty(), b -> press()).bounds(BOON_X, GO_Y, BOON_W, Golden.BTN).primary().build());
-        shardButton = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.rebirth.shard_btn"), b -> claimShard())
+        go = addRenderableWidget(Paper.skinTag(Component.empty(), b -> press()).bounds(BOON_X, GO_Y, BOON_W, Golden.BTN).primary().build());
+        shardButton = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.rebirth.shard_btn"), b -> claimShard())
                 .bounds(RIGHT.x() + 4, LedgerStage.footBtn(LedgerStage.FOOT_Y + 4), Golden.S55, Golden.BTN).build());
         RpgTabs.addHead(this::addRenderableWidget, LedgerStage.K_HEAD, RpgTabs.REBIRTH, true);
         refresh();
@@ -217,7 +217,7 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override
@@ -301,7 +301,7 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
         String[] keys = {"gui.skyabyss.rebirth.page.board", "gui.skyabyss.rebirth.page.terms"};
         for (int i = 0; i < 2; i++) {
             boolean hover = mouseX >= pageX(i) && mouseX < pageX(i) + PAGE_W && mouseY >= ty && mouseY < ty + Golden.BTN;
-            Paper.tab(g, font, pageX(i), ty, PAGE_W, Golden.BTN, Component.translatable(keys[i]), page == i, hover);
+            skinTab(g, font, pageX(i), ty, PAGE_W, Golden.BTN, Component.translatable(keys[i]), page == i, hover);
         }
         GrowthData gd = growth();
         SoulData rd = Rebirth.data(minecraft.player);
@@ -578,12 +578,12 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
             boolean hot = isHoveredOrFocused();
             int x0 = getX();
             int y0 = getY();
-            Paper.cut(g, "soul_boon" + index, new float[] {x0, y0 + (index % 2), x0 + width, y0 + 1 - (index % 2), x0 + width + 1, y0 + height, x0 + 1, y0 + height - 1},
-                    sel ? Paper.PINK : hot ? Paper.CREAM_HI : Paper.CREAM, sel ? Paper.BLACK_LO : Paper.PINK_LO, 2, 2);
+            jp.revati.skyabyss.client.ui.PlaceSkin sk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+            sk.card(g, x0, y0, width, height, sel, hot, 90 + index);
             jp.revati.skyabyss.client.ui.FitText.draw(g, font, net.minecraft.network.chat.Component.literal(Component.translatable(boon.nameKey()).getString()), x0 + 4,
-                    Golden.textY(y0, ROW), width - 6, sel ? LedgerStage.ON_PINK : Paper.INK_HEAD, false);
+                    Golden.textY(y0, ROW), width - 6, 0xFF000000 | sk.acc, false);
             jp.revati.skyabyss.client.ui.FitText.draw(g, font, net.minecraft.network.chat.Component.literal(Component.translatable(boon.descKey()).getString()), x0 + 4,
-                    Golden.textY(y0 + ROW, ROW), width - 6, sel ? LedgerStage.ON_PINK : Paper.INK_SOFT, false);
+                    Golden.textY(y0 + ROW, ROW), width - 6, 0xFF000000 | (sel ? sk.ink : sk.soft), false);
         }
 
         @Override
@@ -595,5 +595,12 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
     @Override
     public int[] textBounds() {
         return fit.screenRect(0, 0, W, H);
+    }
+
+    // 皮のつまみ (転生・プロフィールの頁の切り替え): 皮の札、選んだつまみは縁が選びの色で字が差し色
+    public static void skinTab(GuiGraphics g, net.minecraft.client.gui.Font font, int x, int y, int w, int h, Component label, boolean on, boolean hover) {
+        jp.revati.skyabyss.client.ui.PlaceSkin sk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+        sk.card(g, x, y, w, h, on, hover && !on, 5);
+        jp.revati.skyabyss.client.ui.FitText.drawCentered(g, font, label, x + w / 2, y + (h - 8) / 2 + 1, w - 4, 0xFF000000 | (on || hover ? sk.acc : sk.ink), false);
     }
 }

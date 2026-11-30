@@ -1,0 +1,107 @@
+# 場所の皮 A「濃い木と黒い鉄」(2026-12-02 にユーザーが選んだ) の確かめ: 店と 6 つの明るかった皮、持ち物・旅袋・封印の箱、頼みの帳、地図、技、職選び
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_skin_a.txt -PshotsName=land_mains
+world land_mains continent
+size 1920 1080
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+cmd skyabyss facility coins 5000
+hud on
+cmd spreadplayers -120 -760 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 100
+chat clear
+
+# 道具屋の店 (鯨見の町) と、ほかの 5 つの明るかった皮
+cmd execute at @e[type=skyabyss:attendant,limit=1,sort=nearest,nbt={Role:"tool_merchant"}] run tp @p ~ ~ ~2.8 180 12
+wait 10
+cmd skyabyss dev talk "skyabyss:attendant_tool_merchant"
+wait 30
+cmd skyabyss dev talk say 2
+wait 60
+shot talk_whale
+cmd skyabyss dev talk say continue
+wait 30
+cmd skyabyss dev talk say 0
+wait 20
+hover 120 70
+wait 2
+shot shop_whale_town
+shopskin capital
+wait 2
+shot shop_capital
+shopskin tide_port
+wait 2
+shot shop_tide_port
+shopskin storm_village
+wait 2
+shot shop_storm_village
+shopskin moon
+wait 2
+shot shop_moon
+shopskin cloud_sea
+wait 2
+shot shop_cloud_sea
+shopskin -
+close
+wait 4
+
+# 持ち物 ID → 旅袋 → 封印の箱 (つまみを押す)
+cmd tp @s ~ ~ ~ ~ 20
+open inventory
+wait 10
+hover 400 10
+wait 2
+shot id_inv
+click 219 37
+wait 20
+hover 400 10
+wait 2
+shot id_pouch
+click 263 37
+wait 20
+hover 400 10
+wait 2
+shot id_boxes
+shopskin capital
+wait 2
+shot id_boxes_capital
+shopskin -
+close
+wait 4
+
+# 頼みの帳 QC・地図 MC・技の木 SB・職選び PA (鯨見の町の皮)
+open quests
+wait 10
+shot qc_main
+close
+wait 4
+open travel_map
+wait 30
+hover 240 135
+wait 4
+shot mc_map
+close
+wait 4
+open skills
+wait 20
+shot sb_tree
+close
+wait 4
+open job_choice
+wait 20
+click 140 210
+wait 20
+shot pa_mage
+close
+wait 4
+quit

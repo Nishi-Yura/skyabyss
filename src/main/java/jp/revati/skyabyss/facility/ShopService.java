@@ -323,6 +323,12 @@ public final class ShopService {
         if (player instanceof FakePlayer || player.connection == null) {
             return;
         }
+        // 店の中身には、店主と場所の皮を添える (client/facility/ShopScreen が名前の札と皮に使う)
+        if (payload instanceof FacilityNetwork.ShopView v) {
+            Session s = SESSIONS.get(player.getUUID());
+            Entity npc = s == null || s.npcId() < 0 ? null : player.level().getEntity(s.npcId());
+            payload = v.withPlace(ShopPlace.of(player, npc), npc == null ? -1 : npc.getId());
+        }
         PacketDistributor.sendToPlayer(player, payload);
     }
 

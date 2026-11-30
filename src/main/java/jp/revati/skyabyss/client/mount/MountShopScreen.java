@@ -1,7 +1,10 @@
 package jp.revati.skyabyss.client.mount;
 
-import jp.revati.skyabyss.client.ui.Golden;
-import jp.revati.skyabyss.client.ui.TextClip;
+import java.util.ArrayList;
+import java.util.List;
+import jp.revati.skyabyss.client.ui.FitText;
+import jp.revati.skyabyss.client.ui.O3Stage;
+import jp.revati.skyabyss.client.ui.PlaceSkin;
 import jp.revati.skyabyss.facility.FacilitySetup;
 import jp.revati.skyabyss.mount.MountEntity;
 import jp.revati.skyabyss.mount.MountLook;
@@ -13,43 +16,34 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
-import jp.revati.skyabyss.client.ui.Paper;
-import jp.revati.skyabyss.client.ui.ShopStage;
 
-// 厩舎の画面 (docs/design/38 の 5 章)。左に見た目の一覧 (押すと買う・選ぶ)、右に今の見た目の姿 (一覧に触れるとその見た目)、
-// 速さ・跳びの段 (押すと一段上げる)、笛をもらう釦。決めるのはサーバー (MountService)。押すたびに新しい持ち物が届いて描き直す。
-// 組み方は店の類の「帳面と台」(client/ui/ShopStage。docs/design/56 の 2.1): 左の帳面に見た目の一覧 (名前 …… 値段。乗せた行・今の見た目は桃色)、
-// 右の黒い紙に今の見た目 (一覧に触れるとその見た目) を台に立てて、名前・説明・性能の段 (押すと一段上げる)・笛・名付け。手持ちは山の上
-public class MountShopScreen extends Screen {
-    private static final int STAT_H = 13;
-    private static final int RX = ShopStage.RIGHT_X;
-    private static final int RW = ShopStage.RIGHT_W;
-    private static final int STAT_Y = 144;
-    private static final int WHISTLE_Y = STAT_Y + 3 * STAT_H + 1;
-    // 下の段の鐘の釦: 決め (買う・この姿にする) と閉じる
-    private static final int ACT_W = 74;
-    private static final int CLOSE_W = 52;
-    // 押して選んだ見た目 (-1 = いまの見た目)
-    private int picked = -1;
-    private static final int NAME_W = 52;
-    private static final int TIER_STEP = 5;
-    private static final int LABEL_W = 50;
-    private static final int UP_W = RW - LABEL_W - MountStats.MAX_TIERS * TIER_STEP - 4;
+// 厩舎の画面 (docs/design/38 の 5 章)。決めるのはサーバー (MountService)。押すたびに新しい持ち物が届いて描き直す。
+// 組み方は O3「吹き出しと品の札」(client/ui/O3Stage。docs/design/56 の 2.1)。世界は隠さない:
+//   右上の台の上の縁につまみ (見た目 / 性能)。見た目 = 見た目の札 (小さな姿、下に値段か「いまの」「持っている」。まだ並ばない見た目は「？」)、
+//   8 を超えたら台の下の ◀ ▶ で頁を送る。性能 = 速さ・跳び・人数の札 (段の菱と、次の段の値段か「最大」)。台の右下に手持ち、台の上の右に絆と乗った距離。
+//   台の左に、選んだ (乗せた) 見た目の姿を大きく。左下の吹き出しは選んだ札について話す (名前・説明・人数 / 段と値段、手引き)。
+//   吹き出しの右に選択肢: 見た目 = 買う・この姿にする / やめておく、性能 = 一段上げる・乗り笛をもらう・名付ける (絆 II から) / やめておく
+public class MountShopScreen extends Screen implements O3Stage.Marked {
+    private static final int LOOKS = 0, STATS = 1;
 
     private MountNetwork.View view;
     private final jp.revati.skyabyss.client.ui.UiFit fit = new jp.revati.skyabyss.client.ui.UiFit();
-    // 見た目の一覧の先頭の行 (見た目が 10 になり、枠に入りきらないのでホイールで送る)
-    private int scroll;
+    private int mode = LOOKS;
+    private int page;
+    // 選んだ札 (見た目の ordinal / 性能の行)
+    private int focusLook;
+    private int focusStat;
+    private int talkPage;
     private MountEntity preview;
 
     public MountShopScreen(MountNetwork.View view) {
         super(Component.translatable("gui.skyabyss.mount.title"));
         this.view = view;
+        this.focusLook = Math.max(0, Math.min(MountLook.values().length - 1, view.chosen()));
+        this.page = focusLook / O3Stage.PER_PAGE;
     }
 
     public void update(MountNetwork.View v) {
@@ -58,17 +52,7 @@ public class MountShopScreen extends Screen {
 
     @Override
     protected void init() {
-        fit.fit(width, height, ShopStage.W, ShopStage.H, 3f);
-        // 今の見た目が見える所から
-        scroll = Math.max(0, Math.min(maxScroll(), view.chosen() - visibleRows() + 1));
-    }
-
-    private int visibleRows() {
-        return Math.min(MountLook.values().length, ShopStage.ROWS);
-    }
-
-    private int maxScroll() {
-        return Math.max(0, MountLook.values().length - visibleRows());
+        fit.fit(width, height, O3Stage.W, O3Stage.H, 3f);
     }
 
     @Override
@@ -83,247 +67,33 @@ public class MountShopScreen extends Screen {
         }
     }
 
+    // 世界をそのまま見せる (ぼかしも暗くもしない)
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
     }
 
-    @Override
-    public void render(GuiGraphics g, int screenX, int screenY, float partialTick) {
-        fit.fit(width, height, ShopStage.W, ShopStage.H, 3f);
-        renderBackground(g, screenX, screenY, partialTick);
-        int mouseX = (int) Math.floor(fit.x(screenX));
-        int mouseY = (int) Math.floor(fit.y(screenY));
-        Font font = Minecraft.getInstance().font;
-        fit.begin(g);
-        ShopStage.backdrop(g, fit, width, height);
-        // 帳面の上の辺: 一覧の見出し (つまみの位置に札を一枚)
-        Paper.tab(g, font, ShopStage.tabX(0), ShopStage.TAB_Y, 74, 13, Component.translatable("gui.skyabyss.mount.looks"), true, false);
-        // 見た目の一覧
-        int rows = visibleRows();
-        int hoverRow = ShopStage.rowAt(mouseX, mouseY);
-        MountLook hoverLook = hoverRow >= 0 && scroll + hoverRow < MountLook.values().length ? MountLook.values()[scroll + hoverRow] : null;
-        int sel = pickedIndex();
-        int hotIndex = hoverLook != null ? hoverLook.ordinal() : sel;
-        for (int i = 0; i < rows && scroll + i < MountLook.values().length; i++) {
-            MountLook look = MountLook.values()[scroll + i];
-            boolean hot = look.ordinal() == hotIndex || look.ordinal() == sel;
-            if (look.ordinal() == sel) {
-                ShopStage.hot(g, i);
-            }
-            if (i + 1 < rows && scroll + i + 1 < MountLook.values().length) {
-                ShopStage.rowRule(g, i);
-            }
-            lookRow(g, font, look, ShopStage.rowY(i), hot);
-        }
-        ShopStage.scroll(g, scroll, MountLook.values().length);
-        ShopStage.hint(g, font, Component.translatable("gui.skyabyss.mount.hint"));
-        // 右: 名前と絆
-        ShopStage.title(g, font, title);
-        Component bond = Component.translatable("gui.skyabyss.mount.bond", Component.translatable("gui.skyabyss.mount.bond." + view.bond()),
-                String.format("%.1f", view.ridden() / 1000.0));
-        TextClip.line(g, font, bond, RX, 25, RW, 0xFF000000 | Paper.ON_BLACK_SOFT, false);
-        MountLook shown = hoverLook != null ? hoverLook : MountLook.byOrdinal(sel);
-        // 台 (姿そのものは変換の外で描く: 切り抜きが変換を通らないため)
-        ShopStage.plinth(g, net.minecraft.world.item.ItemStack.EMPTY, mouseX, mouseY);
-        fit.end(g);
-        int[] pr = fit.screenRect(272, 34, 116, 66);
-        renderPreview(g, shown, pr[0], pr[1], pr[2], pr[3], screenX, screenY);
-        fit.begin(g);
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 200);
-        TextClip.line(g, font, Component.translatable(shown.nameKey()), RX, 113, RW, 0xFFFFF6EA, false);
-        // 説明は二行まで折り返す (字は等倍。三行目からは流す)
-        java.util.List<net.minecraft.util.FormattedCharSequence> desc = jp.revati.skyabyss.client.ui.Marquee.joinRest(
-                jp.revati.skyabyss.client.ui.JpWrap.split(font, Component.translatable(shown.nameKey() + ".desc"), RW), 2);
-        for (int l = 0; l < desc.size(); l++) {
-            jp.revati.skyabyss.client.ui.Marquee.draw(g, font, desc.get(l), RX, 124 + l * 10, RW, 0xFF000000 | Paper.ON_BLACK_SOFT, false);
-        }
-        // 性能の段 (速さ・跳び・乗れる人数。体力は段がない)
-        for (int k = 0; k < MountStats.KEYS.length; k++) {
-            statRow(g, font, k, RX, STAT_Y + k * STAT_H, mouseX, mouseY);
-        }
-        // 笛と名付け (絆 II から)
-        boolean canName = view.bond() >= 2;
-        int ww = canName ? RW - NAME_W - 4 : RW;
-        boolean hw = mouseX >= RX && mouseX < RX + ww && mouseY >= WHISTLE_Y && mouseY < WHISTLE_Y + Golden.BTN;
-        Paper.button(g, font, RX, WHISTLE_Y, ww, Golden.BTN, Component.translatable(view.whistle() ? "gui.skyabyss.mount.whistle_have" : "gui.skyabyss.mount.whistle_get"),
-                !view.whistle(), Paper.state(!view.whistle(), hw));
-        if (canName) {
-            int nx = RX + RW - NAME_W;
-            boolean hn = mouseX >= nx && mouseX < nx + NAME_W && mouseY >= WHISTLE_Y && mouseY < WHISTLE_Y + Golden.BTN;
-            Paper.button(g, font, nx, WHISTLE_Y, NAME_W, Golden.BTN, Component.translatable("gui.skyabyss.mount.name_button"), false, Paper.state(true, hn));
-        }
-        ShopStage.purse(g, font, new ItemStack(FacilitySetup.BELL_COIN.get()), view.coins());
-        // 鐘の釦: 選んだ見た目を買う / この姿にする、閉じる
-        MountLook pl = MountLook.byOrdinal(sel);
-        jp.revati.skyabyss.client.ui.Plate.button(g, font, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H, Component.translatable(actKey(pl)), true,
-                Paper.state(canAct(pl), ShopStage.in(mouseX, mouseY, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H)), jp.revati.skyabyss.client.ui.Plate.GOLD);
-        jp.revati.skyabyss.client.ui.Plate.button(g, font, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H, Component.translatable("gui.skyabyss.shop.close"), false,
-                Paper.state(true, ShopStage.in(mouseX, mouseY, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H)), jp.revati.skyabyss.client.ui.Plate.GOLD);
-        g.pose().popPose();
-        fit.end(g);
+    private int count() {
+        return mode == LOOKS ? MountLook.values().length : MountStats.KEYS.length;
     }
 
-    private void lookRow(GuiGraphics g, Font font, MountLook look, int y, boolean hot) {
-        boolean owned = view.owns(look);
-        boolean locked = !owned && view.chapter() < look.chapter;
-        boolean chosen = owned && view.chosen() == look.ordinal();
-        String price = Integer.toString(look.price);
-        boolean sale = !owned && !locked;
-        int x = ShopStage.LIST_X + 4;
-        int right = ShopStage.LIST_X + ShopStage.LIST_W - 4 - (sale ? 17 + font.width(price) : 0);
-        int w = right - x - 6;
-        Component name = Component.literal(Component.translatable(look.nameKey()).getString());
-        TextClip.line(g, font, name, x, y + 2, w, hot ? 0xFF000000 | ShopStage.ON_PINK : 0xFF000000 | (locked ? Paper.INK_SOFT : Paper.INK), false);
-        Component sub;
-        if (chosen) {
-            sub = Component.translatable("gui.skyabyss.mount.chosen");
-        } else if (owned) {
-            sub = Component.translatable("gui.skyabyss.mount.owned");
-        } else if (locked) {
-            sub = Component.translatable(look.lockedKey("gui.skyabyss.mount.locked"), look.chapter - 1);
-        } else {
-            sub = Component.translatable("gui.skyabyss.mount.for_sale");
-        }
-        // 乗れる人数の最大 (見た目ごと)
-        sub = Component.translatable("gui.skyabyss.mount.seats_max", sub, look.maxSeats);
-        TextClip.line(g, font, sub, x, y + 13, w, 0xFF000000 | (chosen || owned ? Paper.INK_HEAD : Paper.INK_SOFT), false);
-        if (sale) {
-            ShopStage.leader(g, x + Math.min(font.width(name), w) + 4, right - 2, y + 8, hot);
-            g.renderItem(new ItemStack(FacilitySetup.BELL_COIN.get()), right, y + 3);
-            boolean enough = view.coins() >= look.price;
-            g.drawString(font, price, right + 17, y + 8, hot ? (enough ? ShopStage.ON_PINK : 0xF0607A) : enough ? Paper.INK : ShopStage.LACK, false);
-        }
+    private int focus() {
+        return mode == LOOKS ? focusLook : focusStat;
     }
 
-    // 段の一行 (高さ 16): 名前・段の菱・上げる札 (銭と値段)
-    private void statRow(GuiGraphics g, Font font, int kind, int x, int y, int mx, int my) {
-        int tier = view.tier(kind);
-        boolean maxed = tier >= MountStats.tiers(MountStats.ROW_KIND[kind]);
-        Component label = Component.translatable("mount.skyabyss.stat." + MountStats.KEYS[kind]);
-        if (MountStats.ROW_KIND[kind] == MountStats.SEATS) {
-            // 人数の行: 今の見た目で何人乗れるか (荷車でない見た目は 2 人まで。2026-11-08 の声「2人しか乗れないのに、強化6人まで見えてたら見にくい」)
-            jp.revati.skyabyss.mount.MountLook chosen = jp.revati.skyabyss.mount.MountLook.values()[Math.max(0, Math.min(jp.revati.skyabyss.mount.MountLook.values().length - 1, view.chosen()))];
-            label = Component.translatable("mount.skyabyss.stat.seats_now", MountStats.seats(tier, chosen));
-        }
-        TextClip.line(g, font, label, x, y + 4, LABEL_W - 2, 0xFF000000 | Golden.TEXT, false);
-        int px = x + LABEL_W;
-        for (int i = 0; i < MountStats.tiers(MountStats.ROW_KIND[kind]); i++) {
-            Paper.pin(g, px + i * TIER_STEP + 2, y + 8, 2, i < tier);
-        }
-        int bx = x + RW - UP_W;
-        if (maxed) {
-            TextClip.line(g, font, Component.translatable("gui.skyabyss.mount.max"), bx + 2, y + 4, UP_W - 2, 0xFF000000 | Paper.ON_BLACK_PINK, false);
-            return;
-        }
-        int price = MountStats.price(MountStats.ROW_KIND[kind], tier + 1);
-        boolean hover = statHit(kind, mx, my);
-        // 上げる釦 (鐘の形)。銭の絵と値段は釦の上に
-        int st = Paper.state(true, hover);
-        jp.revati.skyabyss.client.ui.Plate.button(g, font, bx, y + 1, UP_W, 13, null, false, st, jp.revati.skyabyss.client.ui.Plate.GOLD);
-        int[] d = {0, st == Paper.PRESS ? 1 : 0};
-        g.pose().pushPose();
-        g.pose().translate(bx + 3 + d[0], y + 2 + d[1], 0);
-        g.pose().scale(0.75f, 0.75f, 1f);
-        g.renderItem(new ItemStack(FacilitySetup.BELL_COIN.get()), 0, 0);
-        g.pose().popPose();
-        TextClip.line(g, font, Component.literal(Integer.toString(price)), bx + 16 + d[0], y + 4 + d[1], UP_W - 18, view.coins() >= price ? 0xFF000000 | Paper.INK : 0xFF000000 | ShopStage.LACK, false);
+    private List<Component> tabs() {
+        return List.of(Component.translatable("gui.skyabyss.mount.looks"), Component.translatable("gui.skyabyss.mount.stats"));
     }
 
-    private boolean statHit(int kind, double mx, double my) {
-        int y = STAT_Y + kind * STAT_H;
-        int bx = RX + RW - UP_W;
-        return mx >= bx && mx < bx + UP_W && my >= y && my < y + STAT_H;
+    private static ItemStack coin() {
+        return new ItemStack(FacilitySetup.BELL_COIN.get());
     }
 
-    private void renderPreview(GuiGraphics g, MountLook look, int x, int y, int pw, int ph, int mx, int my) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) {
-            return;
-        }
-        if (preview == null || preview.level() != mc.level) {
-            preview = new MountEntity(MountSetup.MOUNT.get(), mc.level);
-        }
-        preview.setLook(look);
-        preview.tickCount = (int) (mc.level.getGameTime());
-        preview.yBodyRot = 200f;
-        preview.setYRot(200f);
-        preview.yHeadRot = 200f;
-        preview.yBodyRotO = 200f;
-        preview.yRotO = 200f;
-        preview.yHeadRotO = 200f;
-        InventoryScreen.renderEntityInInventoryFollowsMouse(g, x, y + 8, x + pw, y + ph, Math.round(ph / 3f), 0.0625f, mx, my, preview);
+    // ---------------------------------------------------------------- 見た目と段
+    private boolean locked(MountLook look) {
+        return !view.owns(look) && view.chapter() < look.chapter;
     }
 
-    @Override
-    public boolean mouseScrolled(double sx, double sy, double dx, double dy) {
-        double mx = fit.x(sx);
-        double my = fit.y(sy);
-        if (mx < ShopStage.LIST_X + ShopStage.LIST_W && dy != 0) {
-            scroll = Math.max(0, Math.min(maxScroll(), scroll - (int) Math.signum(dy)));
-            return true;
-        }
-        return super.mouseScrolled(sx, sy, dx, dy);
-    }
-
-    @Override
-    public boolean mouseClicked(double sx, double sy, int button) {
-        double mx = fit.x(sx);
-        double my = fit.y(sy);
-        if (button == 0) {
-            int r = ShopStage.rowAt(mx, my);
-            int index = scroll + r;
-            if (r >= 0 && r < visibleRows() && index < MountLook.values().length) {
-                // 行は押すと選ぶだけ。買う・この姿にするは下の鐘の釦 (docs/design/56 の 2.1)
-                if (picked != index) {
-                    picked = index;
-                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.8f, 0.2f));
-                }
-                return true;
-            }
-            if (ShopStage.in(mx, my, closeX(), ShopStage.BTN_Y, CLOSE_W, ShopStage.BTN_H)) {
-                onClose();
-                return true;
-            }
-            MountLook pl = MountLook.byOrdinal(pickedIndex());
-            if (ShopStage.in(mx, my, actX(), ShopStage.BTN_Y, ACT_W, ShopStage.BTN_H) && canAct(pl)) {
-                send(view.owns(pl) ? MountNetwork.CHOOSE_LOOK : MountNetwork.BUY_LOOK, pl.ordinal());
-                return true;
-            }
-            for (int k = 0; k < MountStats.KEYS.length; k++) {
-                if (statHit(k, mx, my) && view.tier(k) < MountStats.tiers(MountStats.ROW_KIND[k])) {
-                    send(MountNetwork.BUY_TIER, k);
-                    return true;
-                }
-            }
-            int nx = RX + RW - NAME_W;
-            if (view.bond() >= 2 && mx >= nx && mx < RX + RW && my >= WHISTLE_Y && my < WHISTLE_Y + Golden.BTN) {
-                Minecraft.getInstance().setScreen(new MountNameScreen(this, view.name()));
-                return true;
-            }
-            int ww = view.bond() >= 2 ? RW - NAME_W - 4 : RW;
-            if (mx >= RX && mx < RX + ww && my >= WHISTLE_Y && my < WHISTLE_Y + Golden.BTN && !view.whistle()) {
-                send(MountNetwork.WHISTLE, 0);
-                return true;
-            }
-        }
-        return super.mouseClicked(sx, sy, button);
-    }
-
-    private int pickedIndex() {
-        return picked >= 0 && picked < MountLook.values().length ? picked : view.chosen();
-    }
-
-    private static int actX() {
-        return ShopStage.buttonX(0, ACT_W);
-    }
-
-    private static int closeX() {
-        return ShopStage.buttonX(ACT_W + 8, CLOSE_W);
-    }
-
-    // 決めの釦の字: 持っていれば「この姿にする」(いまの姿なら「いまの見た目」)、なければ「買う」
+    // 決めの選択肢の字: 持っていれば「この姿にする」(いまの姿なら「いまの見た目」)、なければ「買う」
     private String actKey(MountLook look) {
         if (view.owns(look)) {
             return view.chosen() == look.ordinal() ? "gui.skyabyss.mount.chosen" : "gui.skyabyss.mount.choose";
@@ -338,8 +108,350 @@ public class MountShopScreen extends Screen {
         return view.chapter() >= look.chapter && view.coins() >= look.price;
     }
 
+    private boolean maxed(int kind) {
+        return view.tier(kind) >= MountStats.tiers(MountStats.ROW_KIND[kind]);
+    }
+
+    private int upPrice(int kind) {
+        return MountStats.price(MountStats.ROW_KIND[kind], view.tier(kind) + 1);
+    }
+
+    private Component statLabel(int kind) {
+        if (MountStats.ROW_KIND[kind] == MountStats.SEATS) {
+            // 人数: 今の見た目で何人乗れるか (荷車でない見た目は 2 人まで)
+            MountLook chosen = MountLook.byOrdinal(Math.max(0, Math.min(MountLook.values().length - 1, view.chosen())));
+            return Component.translatable("mount.skyabyss.stat.seats_now", MountStats.seats(view.tier(kind), chosen));
+        }
+        return Component.translatable("mount.skyabyss.stat." + MountStats.KEYS[kind]);
+    }
+
+    private Component lookState(MountLook look) {
+        boolean owned = view.owns(look);
+        if (owned && view.chosen() == look.ordinal()) {
+            return Component.translatable("gui.skyabyss.mount.chosen");
+        }
+        if (owned) {
+            return Component.translatable("gui.skyabyss.mount.owned");
+        }
+        if (locked(look)) {
+            return Component.translatable(look.lockedKey("gui.skyabyss.mount.locked"), look.chapter - 1);
+        }
+        return Component.translatable("gui.skyabyss.mount.for_sale");
+    }
+
+    // ---------------------------------------------------------------- 選択肢
+    private List<Component> choices() {
+        Component leave = Component.translatable("gui.skyabyss.shop.leave");
+        if (mode == LOOKS) {
+            return List.of(Component.translatable(actKey(MountLook.byOrdinal(focusLook))), leave);
+        }
+        List<Component> cs = new ArrayList<>();
+        cs.add(Component.translatable("gui.skyabyss.mount.up"));
+        cs.add(Component.translatable(view.whistle() ? "gui.skyabyss.mount.whistle_have" : "gui.skyabyss.mount.whistle_get"));
+        if (view.bond() >= 2) {
+            cs.add(Component.translatable("gui.skyabyss.mount.name_button"));
+        }
+        cs.add(leave);
+        return cs;
+    }
+
+    private boolean[] choiceOk() {
+        List<Component> cs = choices();
+        boolean[] ok = new boolean[cs.size()];
+        ok[cs.size() - 1] = true;
+        if (mode == LOOKS) {
+            ok[0] = canAct(MountLook.byOrdinal(focusLook));
+        } else {
+            ok[0] = !maxed(focusStat) && view.coins() >= upPrice(focusStat);
+            ok[1] = !view.whistle();
+            if (cs.size() > 3) {
+                ok[2] = true;
+            }
+        }
+        return ok;
+    }
+
+    // 吹き出しの中
+    private List<O3Stage.Line> talk(Font font) {
+        PlaceSkin sk = O3Stage.skin();
+        List<O3Stage.Line> out = new ArrayList<>();
+        if (mode == LOOKS) {
+            MountLook look = MountLook.byOrdinal(focusLook);
+            out.addAll(O3Stage.wrap(font, Component.literal(Component.translatable(look.nameKey()).getString() + " ── " + lookState(look).getString()), sk.ink));
+            out.addAll(O3Stage.wrap(font, Component.translatable(look.nameKey() + ".desc"), sk.ink));
+            out.addAll(O3Stage.wrap(font, Component.translatable("gui.skyabyss.mount.seats_max", Component.translatable(view.owns(look) ? "gui.skyabyss.mount.owned_short" : "gui.skyabyss.mount.for_sale"), look.maxSeats), sk.soft));
+        } else {
+            int tier = view.tier(focusStat);
+            int max = MountStats.tiers(MountStats.ROW_KIND[focusStat]);
+            out.addAll(O3Stage.wrap(font, Component.literal(statLabel(focusStat).getString() + " ── " + tier + " / " + max), sk.ink));
+            if (maxed(focusStat)) {
+                out.addAll(O3Stage.wrap(font, Component.translatable("gui.skyabyss.mount.max"), sk.acc));
+            } else {
+                out.addAll(O3Stage.wrap(font, Component.translatable("gui.skyabyss.mount.up_price", upPrice(focusStat)),
+                        view.coins() >= upPrice(focusStat) ? sk.ink : O3Stage.RED));
+            }
+        }
+        out.addAll(O3Stage.wrap(font, Component.translatable("gui.skyabyss.mount.hint"), sk.soft));
+        return out;
+    }
+
+    // ---------------------------------------------------------------- 描く
+    @Override
+    public void render(GuiGraphics g, int screenX, int screenY, float partialTick) {
+        fit.fit(width, height, O3Stage.W, O3Stage.H, 3f);
+        int mouseX = (int) Math.floor(fit.x(screenX));
+        int mouseY = (int) Math.floor(fit.y(screenY));
+        Font font = Minecraft.getInstance().font;
+        PlaceSkin sk = O3Stage.skin();
+        fit.begin(g);
+        O3Stage.table(g);
+        List<Component> tabs = tabs();
+        int hoverTab = O3Stage.tabAt(mouseX, mouseY, font, tabs);
+        O3Stage.tabs(g, font, tabs, mode, hoverTab == mode ? -1 : hoverTab);
+        // 台の上の右: 絆と乗った距離
+        Component bond = Component.translatable("gui.skyabyss.mount.bond", Component.translatable("gui.skyabyss.mount.bond." + view.bond()),
+                String.format("%.1f", view.ridden() / 1000.0));
+        int tabEnd = O3Stage.TABLE_X + 8 + PlaceSkin.tabWidth(font, tabs.get(0)) + PlaceSkin.tabWidth(font, tabs.get(1)) + 10;
+        int room = O3Stage.TABLE_X + O3Stage.TABLE_W - tabEnd;
+        Component bc = O3Stage.clip(font, bond, room);
+        O3Stage.say(g, font, bc, O3Stage.TABLE_X + O3Stage.TABLE_W - font.width(bc), O3Stage.TABLE_Y - 11, room, sk.soft);
+        int hoverCard = O3Stage.cardAt(mouseX, mouseY, page, count());
+        for (int k = 0; k < O3Stage.PER_PAGE; k++) {
+            int i = page * O3Stage.PER_PAGE + k;
+            if (i >= count()) {
+                break;
+            }
+            O3Stage.card(g, O3Stage.cardX(k), O3Stage.cardY(k), i == focus(), i == hoverCard, 30 + i);
+        }
+        fit.end(g);
+        // 姿 (切り抜きが変換を通らないので変換の外で): 見た目の札の小さな姿と、台の左の大きな姿
+        if (mode == LOOKS) {
+            for (int k = 0; k < O3Stage.PER_PAGE; k++) {
+                int i = page * O3Stage.PER_PAGE + k;
+                if (i >= count()) {
+                    break;
+                }
+                MountLook look = MountLook.byOrdinal(i);
+                if (!locked(look)) {
+                    int[] r = fit.screenRect(O3Stage.cardX(k) + 3, O3Stage.cardY(k) + 3, O3Stage.CARD_W - 6, 32);
+                    renderLook(g, look, r[0], r[1], r[2], r[3], 200f, screenX, screenY, false);
+                }
+            }
+        }
+        MountLook shown = mode == LOOKS && hoverCard >= 0 ? MountLook.byOrdinal(hoverCard)
+                : mode == LOOKS ? MountLook.byOrdinal(focusLook) : MountLook.byOrdinal(Math.max(0, Math.min(MountLook.values().length - 1, view.chosen())));
+        if (!locked(shown)) {
+            int[] r = fit.screenRect(40, 30, 140, 110);
+            renderLook(g, shown, r[0], r[1], r[2], r[3], 210f, screenX, screenY, true);
+        }
+        fit.begin(g);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        for (int k = 0; k < O3Stage.PER_PAGE; k++) {
+            int i = page * O3Stage.PER_PAGE + k;
+            if (i >= count()) {
+                break;
+            }
+            if (mode == LOOKS) {
+                lookCard(g, font, MountLook.byOrdinal(i), O3Stage.cardX(k), O3Stage.cardY(k));
+            } else {
+                statCard(g, font, i, O3Stage.cardX(k), O3Stage.cardY(k));
+            }
+        }
+        // 頁送りと手持ち
+        O3Stage.pager(g, font, page, O3Stage.pages(count()), O3Stage.pagerAt(mouseX, mouseY, O3Stage.pages(count())));
+        O3Stage.purse(g, font, coin(), String.format("%,d", view.coins()));
+        // 吹き出しと選択肢
+        O3Stage.bubble(g, font, title, talk(font), talkPage);
+        List<Component> cs = choices();
+        O3Stage.choices(g, font, cs, choiceOk(), O3Stage.choiceAt(mouseX, mouseY, font, cs));
+        g.pose().popPose();
+        fit.end(g);
+    }
+
+    // 見た目の札の字: まだ並ばない見た目は「？」と何章から、ほかは値段か「いまの」「持っている」
+    private void lookCard(GuiGraphics g, Font font, MountLook look, int x, int y) {
+        PlaceSkin sk = O3Stage.skin();
+        int cx = x + O3Stage.CARD_W / 2;
+        if (locked(look)) {
+            O3Stage.center(g, font, "？", cx, y + 15, sk.soft);
+            FitText.drawCentered(g, font, Component.translatable(look.lockedKey("gui.skyabyss.mount.locked"), look.chapter - 1), cx, y + 38,
+                    O3Stage.CARD_W - 6, 0xFF000000 | sk.soft, false);
+            return;
+        }
+        if (view.owns(look)) {
+            boolean chosen = view.chosen() == look.ordinal();
+            FitText.drawCentered(g, font, Component.translatable(chosen ? "gui.skyabyss.mount.chosen_short" : "gui.skyabyss.mount.owned_short"), cx, y + 38,
+                    O3Stage.CARD_W - 6, 0xFF000000 | (chosen ? sk.acc : sk.soft), false);
+            return;
+        }
+        O3Stage.small(g, coin(), x + 5, y + 37);
+        String p = Integer.toString(look.price);
+        g.drawString(font, p, x + O3Stage.CARD_W - 5 - font.width(p), y + 38, 0xFF000000 | (view.coins() >= look.price ? sk.ink : O3Stage.RED), false);
+    }
+
+    // 性能の札: 名前、段の菱 (2 段に折る)、次の段の値段か「最大」
+    private void statCard(GuiGraphics g, Font font, int kind, int x, int y) {
+        PlaceSkin sk = O3Stage.skin();
+        FitText.drawCentered(g, font, statLabel(kind), x + O3Stage.CARD_W / 2, y + 5, O3Stage.CARD_W - 6, 0xFF000000 | sk.ink, false);
+        int tiers = MountStats.tiers(MountStats.ROW_KIND[kind]);
+        int tier = view.tier(kind);
+        for (int t = 0; t < tiers; t++) {
+            int row = t / 4;
+            int col = t % 4;
+            sk.gem(g, x + 9 + col * 7, y + 21 + row * 7, 2, t < tier ? sk.acc : jp.revati.skyabyss.client.inventory.GearPanel.mixRgb(sk.card, sk.edge, 0.4f));
+        }
+        if (maxed(kind)) {
+            FitText.drawCentered(g, font, Component.translatable("gui.skyabyss.mount.max"), x + O3Stage.CARD_W / 2, y + 38, O3Stage.CARD_W - 6, 0xFF000000 | sk.acc, false);
+            return;
+        }
+        int price = upPrice(kind);
+        O3Stage.small(g, coin(), x + 5, y + 37);
+        String p = Integer.toString(price);
+        g.drawString(font, p, x + O3Stage.CARD_W - 5 - font.width(p), y + 38, 0xFF000000 | (view.coins() >= price ? sk.ink : O3Stage.RED), false);
+    }
+
+    private void renderLook(GuiGraphics g, MountLook look, int x, int y, int pw, int ph, float yaw, int mx, int my, boolean follow) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return;
+        }
+        if (preview == null || preview.level() != mc.level) {
+            preview = new MountEntity(MountSetup.MOUNT.get(), mc.level);
+        }
+        preview.setLook(look);
+        preview.tickCount = (int) (mc.level.getGameTime());
+        preview.yBodyRot = yaw;
+        preview.setYRot(yaw);
+        preview.yHeadRot = yaw;
+        preview.yBodyRotO = yaw;
+        preview.yRotO = yaw;
+        preview.yHeadRotO = yaw;
+        int scale = Math.max(4, Math.round(ph / 3f));
+        if (follow) {
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, x, y + 8, x + pw, y + ph, scale, 0.0625f, mx, my, preview);
+        } else {
+            // 小さな姿は動かさない (札が多いので、指の向きで首を振らない)
+            InventoryScreen.renderEntityInInventoryFollowsMouse(g, x, y, x + pw, y + ph, scale, 0.0625f, x + pw / 2f, y + ph / 2f, preview);
+        }
+    }
+
+    // ---------------------------------------------------------------- 押す
+    @Override
+    public boolean mouseClicked(double sx, double sy, int button) {
+        double mx = fit.x(sx);
+        double my = fit.y(sy);
+        if (button != 0) {
+            return super.mouseClicked(sx, sy, button);
+        }
+        Font font = Minecraft.getInstance().font;
+        int t = O3Stage.tabAt(mx, my, font, tabs());
+        if (t >= 0) {
+            if (t != mode) {
+                mode = t;
+                page = mode == LOOKS ? focusLook / O3Stage.PER_PAGE : 0;
+                talkPage = 0;
+                O3Stage.pageSound();
+            }
+            return true;
+        }
+        int c = O3Stage.cardAt(mx, my, page, count());
+        if (c >= 0) {
+            select(c);
+            return true;
+        }
+        int p = O3Stage.pagerAt(mx, my, O3Stage.pages(count()));
+        if (p != 0) {
+            turn(p);
+            return true;
+        }
+        int ch = O3Stage.choiceAt(mx, my, font, choices());
+        if (ch >= 0) {
+            choose(ch);
+            return true;
+        }
+        if (O3Stage.inBubble(mx, my)) {
+            int pages = O3Stage.talkPages(talk(font));
+            if (pages > 1) {
+                talkPage = (talkPage + 1) % pages;
+                O3Stage.click(1.6f, 0.2f);
+            }
+            return true;
+        }
+        return super.mouseClicked(sx, sy, button);
+    }
+
+    private void select(int i) {
+        if (i != focus()) {
+            if (mode == LOOKS) {
+                focusLook = i;
+            } else {
+                focusStat = i;
+            }
+            talkPage = 0;
+            O3Stage.click(1.8f, 0.2f);
+        }
+    }
+
+    private void turn(int d) {
+        int np = Math.max(0, Math.min(O3Stage.pages(count()) - 1, page + d));
+        if (np != page) {
+            page = np;
+            select(Math.min(count() - 1, page * O3Stage.PER_PAGE));
+            O3Stage.pageSound();
+        }
+    }
+
+    // 選択肢を決める (最後の一つは「やめておく」)
+    private void choose(int i) {
+        List<Component> cs = choices();
+        if (i < 0 || i >= cs.size() || !choiceOk()[i]) {
+            return;
+        }
+        if (i == cs.size() - 1) {
+            O3Stage.click(1.0f, 0.4f);
+            onClose();
+            return;
+        }
+        if (mode == LOOKS) {
+            MountLook look = MountLook.byOrdinal(focusLook);
+            send(view.owns(look) ? MountNetwork.CHOOSE_LOOK : MountNetwork.BUY_LOOK, look.ordinal());
+        } else if (i == 0) {
+            send(MountNetwork.BUY_TIER, focusStat);
+        } else if (i == 1) {
+            send(MountNetwork.WHISTLE, 0);
+        } else {
+            Minecraft.getInstance().setScreen(new MountNameScreen(this, view.name()));
+        }
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        // 1〜4 = 選択肢 (上から)、← → = 札を選ぶ
+        if (key >= org.lwjgl.glfw.GLFW.GLFW_KEY_1 && key <= org.lwjgl.glfw.GLFW.GLFW_KEY_4) {
+            choose(key - org.lwjgl.glfw.GLFW.GLFW_KEY_1);
+            return true;
+        }
+        if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT || key == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT) {
+            int nf = Math.max(0, Math.min(count() - 1, focus() + (key == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT ? -1 : 1)));
+            select(nf);
+            page = focus() / O3Stage.PER_PAGE;
+            return true;
+        }
+        return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double dx, double dy) {
+        if (dy != 0 && O3Stage.pages(count()) > 1) {
+            turn(dy < 0 ? 1 : -1);
+            return true;
+        }
+        return super.mouseScrolled(mx, my, dx, dy);
+    }
+
     private void send(int action, int arg) {
         PacketDistributor.sendToServer(new MountNetwork.Act(action, arg));
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
+        O3Stage.click(1.2f, 0.4f);
     }
 }

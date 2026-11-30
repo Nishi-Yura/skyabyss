@@ -20,13 +20,20 @@ import net.minecraft.util.FormattedCharSequence;
 
 // 伝承の書の画面。見開きの古い帳面で、上に章のしおり、左の頁に項目の一覧、右の頁に本文。
 // まだ記されていない項目は題を「？？？」、本文をにじんだ墨の帯で伏せ、手がかりを一行だけ添える。
-// 絵は鐘の銅の板 (client/ui/BookPlate。docs/design/56 の 2.1): 石と銅の表紙に生成りの頁、しおりは升
+// 絵は場所の皮 (client/ui/BookPlate・PlaceSkin。docs/design/56 の 2.1): 皮の箱の表紙、のどは彫った溝、しおりは箱の上の耳
 public class LoreBookScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
-    // 墨の色
-    static final int INK = BookPlate.INK;
-    static final int FADED = BookPlate.FADED;
-    static final int TEAL = BookPlate.RUST;
-    static final int TITLE = BookPlate.TITLE;
+    // 字の色 (場所の皮の地の文・添え・差し色。開くときと描くたびに皮から取る: skinColors)
+    static int INK = 0xFFF2E8D4;
+    static int FADED = 0xFFB8A68A;
+    static int TEAL = 0xFFE8B868;
+    static int TITLE = 0xFFE8B868;
+
+    static void skinColors() {
+        INK = BookPlate.ink();
+        FADED = BookPlate.soft();
+        TEAL = BookPlate.acc();
+        TITLE = BookPlate.acc();
+    }
 
     // 見開きの大きさと、頁の内側 (書の左上からの位置)
     private static final int BW = 304;
@@ -80,6 +87,7 @@ public class LoreBookScreen extends Screen implements jp.revati.skyabyss.client.
 
     @Override
     protected void init() {
+        skinColors();
         // 書は論理の (0, 24) に置き、窓に合わせた変換 (fit) で大きく描く。上の段 (しおり) の分を上に残す
         left = 0;
         top = 24;
@@ -266,6 +274,7 @@ public class LoreBookScreen extends Screen implements jp.revati.skyabyss.client.
     @Override
     public void render(GuiGraphics g, int screenX, int screenY, float partialTick) {
         // 書は窓に合わせて一様に大きく描く (描くのと当たりは同じ変換: fit)。釦などの部品は書の上に
+        skinColors();
         renderBackground(g, screenX, screenY, partialTick);
         int mouseX = (int) Math.floor(fit.x(screenX));
         int mouseY = (int) Math.floor(fit.y(screenY));
@@ -291,8 +300,8 @@ public class LoreBookScreen extends Screen implements jp.revati.skyabyss.client.
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // ぼかしは掛けず、暗くするだけ (書の字を読みやすく)
-        renderTransparentBackground(g);
+        // ぼかしは掛けず、世界を少し沈めるだけ (docs/design/56 の 2.1)
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     // 表紙・見開きの頁・のど・見出しの線・しおり紐
@@ -397,7 +406,7 @@ public class LoreBookScreen extends Screen implements jp.revati.skyabyss.client.
                 drawInkBar(g, x, y + 4, line.color());
             } else {
                 if (line.bar()) {
-                    g.fill(x + 1, y - 1, x + 2, y + line.height() - 1, 0x8083502A);
+                    g.fill(x + 1, y - 1, x + 2, y + line.height() - 1, 0x80000000 | (TEAL & 0xFFFFFF));
                 }
                 int color = line.color();
                 if (line.link() != null && mouseX >= x && mouseX < x + RIGHT_W && mouseY >= y && mouseY < y + line.height()) {
@@ -421,8 +430,8 @@ public class LoreBookScreen extends Screen implements jp.revati.skyabyss.client.
             int shown = Math.max(1, lines.size() - max);
             int thumb = Math.max(8, track * shown / Math.max(1, lines.size()));
             int ty = top + BODY_Y + (track - thumb) * bodyScroll / max;
-            g.fill(x + RIGHT_W + 4, top + BODY_Y, x + RIGHT_W + 6, top + BODY_BOTTOM, 0x40000000);
-            g.fill(x + RIGHT_W + 4, ty, x + RIGHT_W + 6, ty + thumb, 0x90 << 24 | 0x83502A);
+            g.fill(x + RIGHT_W + 4, top + BODY_Y, x + RIGHT_W + 6, top + BODY_BOTTOM, BookPlate.line());
+            g.fill(x + RIGHT_W + 4, ty, x + RIGHT_W + 6, ty + thumb, TEAL);
         }
     }
 

@@ -1,0 +1,72 @@
+# 祠の板 (TrialBoardScreen) を場所の皮で (docs/design/56 の 2.2): 五つの頁と、祠の外で開いた板、深淵の皮
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_shrine_skin.txt -PshotsName=land_mains
+world land_mains continent
+size 1920 1080
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+hud on
+cmd spreadplayers -120 -760 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 100
+chat clear
+cmd execute at @e[type=skyabyss:attendant,limit=1,sort=nearest,nbt={Role:"tool_merchant"}] run tp @p ~ ~ ~2.8 180 12
+wait 10
+
+open shrine_demo
+wait 40
+shot sh_now
+close
+wait 4
+open shrine_demo_hover
+wait 40
+shot sh_now_hover
+close
+wait 4
+open shrine_demo_codex
+wait 40
+shot sh_codex
+close
+wait 4
+open shrine_demo_vow
+wait 40
+shot sh_vow
+close
+wait 4
+open shrine_demo_rewards
+wait 40
+shot sh_rewards
+close
+wait 4
+open shrine_demo_how
+wait 40
+shot sh_how
+close
+wait 4
+open trial_board_demo
+wait 40
+shot sh_board
+close
+wait 4
+shopskin abyss
+open shrine_demo
+wait 40
+shot sh_now_abyss
+close
+wait 4
+open shrine_demo_rewards
+wait 40
+shot sh_rewards_abyss
+shopskin -
+close
+wait 4
+quit

@@ -929,6 +929,40 @@ public final class ShotRunner {
                 }
                 return true;
             }
+            case "shopskin" -> {
+                // shopskin <場所> : 開いている店・会話の画面の皮を替える (撮影用。client/ui/PlaceSkin のキー)。
+                // あとで開く画面 (PlaceSkin.here() を使う地図・技・選ぶ画面) もこの皮にする。- = 立つ場所に戻す
+                jp.revati.skyabyss.client.ui.PlaceSkin.shotOverride = line.arg(0).equals("-") ? null : jp.revati.skyabyss.client.ui.PlaceSkin.of(line.arg(0));
+                if (line.arg(0).equals("-")) {
+                    return true;
+                }
+                if (mc.screen instanceof jp.revati.skyabyss.client.facility.ShopScreen shop) {
+                    shop.showSkin(line.arg(0));
+                }
+                if (mc.screen instanceof jp.revati.skyabyss.client.npc.DialogueScreen talk) {
+                    talk.showSkin(line.arg(0));
+                }
+                if (mc.screen instanceof jp.revati.skyabyss.client.quest.QuestLogScreen log) {
+                    log.showSkin(line.arg(0));
+                }
+                if (mc.screen instanceof jp.revati.skyabyss.client.inventory.SkyInventoryScreen inv) {
+                    inv.showSkin(line.arg(0));
+                }
+                if (mc.screen instanceof jp.revati.skyabyss.client.pouch.PouchScreen pouch) {
+                    pouch.showSkin(line.arg(0));
+                }
+                if (mc.screen instanceof jp.revati.skyabyss.client.box.BoxPouchScreen boxes) {
+                    boxes.showSkin(line.arg(0));
+                }
+                return true;
+            }
+            case "uitab" -> {
+                // uitab <番号> : 開いている画面のつまみを開く (撮影用。頼みの帳 = 0 メイン 1 サブ 2 済み 3 日と週)
+                if (mc.screen instanceof jp.revati.skyabyss.client.quest.QuestLogScreen log) {
+                    log.showTab(Integer.parseInt(line.arg(0)));
+                }
+                return true;
+            }
             case "mapstyle" -> {
                 // mapstyle slate|parchment|ink : 旅の地図の見た目 (設定 mapStyle) を替える。開いている地図にもすぐ効く
                 jp.revati.skyabyss.Config.MapStyle st = jp.revati.skyabyss.Config.MapStyle.valueOf(line.arg(0).toUpperCase(Locale.ROOT));
@@ -1254,6 +1288,8 @@ public final class ShotRunner {
             case "tower_desk_join" -> jp.revati.skyabyss.tower.client.TowerDeskScreen::sampleJoin;
             case "tower_desk_many" -> jp.revati.skyabyss.tower.client.TowerDeskScreen::sampleMany;
             // 言伝ての板を、今の人の行で (状態は見本のためにばらす)
+            // 厩舎の画面を見本の中身で (ふだんはサーバーが送る)
+            case "mount_demo" -> () -> new jp.revati.skyabyss.client.mount.MountShopScreen(new jp.revati.skyabyss.mount.MountNetwork.View(5000, 3, 0b1011, 1, 2, 1, 0, true, 2, 12_000, ""));
             case "board_demo" -> () -> {
                 net.minecraft.server.level.ServerPlayer sp = mc.getSingleplayerServer().getPlayerList().getPlayer(mc.player.getUUID());
                 java.util.List<jp.revati.skyabyss.quest.free.Board.Line> lines = new java.util.ArrayList<>();

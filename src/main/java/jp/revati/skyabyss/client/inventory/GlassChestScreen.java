@@ -2,7 +2,6 @@ package jp.revati.skyabyss.client.inventory;
 
 import jp.revati.skyabyss.SkyAbyss;
 import jp.revati.skyabyss.client.facility.StashTabs;
-import jp.revati.skyabyss.client.ui.Golden;
 import jp.revati.skyabyss.client.ui.ShopStage;
 import jp.revati.skyabyss.client.ui.UiFit;
 import net.minecraft.client.Minecraft;
@@ -106,7 +105,7 @@ public class GlassChestScreen extends AbstractContainerScreen<ChestMenu> impleme
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         // 薄く暗くしてから舞台 (AbstractContainerScreen は renderBackground の中で renderBg を呼ぶ)
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
         renderBg(g, partialTick, mouseX, mouseY);
     }
 
@@ -123,22 +122,26 @@ public class GlassChestScreen extends AbstractContainerScreen<ChestMenu> impleme
         renderPlate(g, mouseX, mouseY);
     }
 
-    // 板の絵柄: 見出しの段に (預かり所なら頁のつまみと) 箱の名前・入っている数、袋の名前。下に二つの沈んだ欄と枠
+    // 場所の皮 (docs/design/56 の 2.1): 皮の箱の見出しの段に (預かり所なら頁のつまみと) 箱の名前・入っている数、袋の名前。
+    // 見出しの段の下は彫った溝、下に二つの彫った欄と枠
     private void renderPlate(GuiGraphics g, int mouseX, int mouseY) {
-        jp.revati.skyabyss.client.ui.Plate.Pal p = jp.revati.skyabyss.client.ui.Plate.pal();
-        jp.revati.skyabyss.client.ui.Plate.openFade(g);
+        jp.revati.skyabyss.client.ui.PlaceSkin sk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
         int py = pPanelY();
-        jp.revati.skyabyss.client.ui.Plate.panel(g, 0, py, Paper.STAGE_W, pPanelH(), P_HEAD, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        sk.box(g, 0, py, Paper.STAGE_W, pPanelH(), 29);
+        sk.groove(g, 5, py + P_HEAD, Paper.STAGE_W - 10);
         int wy = pWellY();
-        jp.revati.skyabyss.client.ui.Plate.well(g, P_LX, wy, P_WELL_W, pLeftH());
-        jp.revati.skyabyss.client.ui.Plate.well(g, P_RX, wy, P_WELL_W, pRightH());
+        well(g, sk, P_LX, wy, P_WELL_W, pLeftH());
+        well(g, sk, P_RX, wy, P_WELL_W, pRightH());
         int box = menu.getRowCount() * 9;
         int pages = StashTabs.pages(this);
         int tx = P_LX;
         for (int i = 0; i < pages; i++) {
             int x = pTabX(i);
             boolean hover = ShopStage.in(mouseX - leftPos, mouseY - topPos, x, pTabY(), P_TAB_W, 13);
-            Paper.tab(g, font, x, pTabY(), P_TAB_W, 13, Component.literal(String.valueOf(i + 1)), i + 1 == StashTabs.page(), hover);
+            boolean on = i + 1 == StashTabs.page();
+            sk.card(g, x, pTabY(), P_TAB_W, 13, on, hover, 31 + i);
+            Component n = Component.literal(String.valueOf(i + 1));
+            g.drawString(font, n, x + (P_TAB_W - font.width(n)) / 2, pTabY() + 3, 0xFF000000 | (on ? sk.acc : hover ? sk.ink : sk.soft), false);
             tx = x + P_TAB_W + 6;
         }
         int ty = py + 9;
@@ -152,17 +155,27 @@ public class GlassChestScreen extends AbstractContainerScreen<ChestMenu> impleme
         String count = used + " / " + box;
         int room = P_LX + P_WELL_W - tx - font.width(count) - 8;
         int tw = Math.min(font.width(title), Math.max(10, room));
-        jp.revati.skyabyss.client.ui.FitText.draw(g, font, title, tx, ty, tw, 0xFF000000 | p.inkHead, false);
-        g.drawString(font, count, tx + tw + 8, ty, 0xFF000000 | p.inkSoft, false);
-        g.drawString(font, Component.translatable("gui.skyabyss.gear.bag"), P_RX, ty, 0xFF000000 | p.inkHead, false);
+        jp.revati.skyabyss.client.ui.FitText.draw(g, font, title, tx, ty, tw, 0xFF000000 | sk.acc, false);
+        g.drawString(font, count, tx + tw + 8, ty, 0xFF000000 | sk.soft, false);
+        g.drawString(font, Component.translatable("gui.skyabyss.gear.bag"), P_RX, ty, 0xFF000000 | sk.acc, false);
         fit.end(g);
         g.pose().pushPose();
         g.pose().translate(leftPos, topPos, 0);
         for (int i = 0; i < menu.slots.size(); i++) {
             Slot s = menu.slots.get(i);
-            Golden.slot(g, s.x - 1, s.y - 1, 18);
+            GearPanel.slot(g, sk, s.x - 1, s.y - 1);
         }
         g.pose().popPose();
+    }
+
+    // 面に彫った欄 (枠の線だけ: 左上が暗く右下が明るい。面は塗らず、升が見えるように)
+    public static void well(GuiGraphics g, jp.revati.skyabyss.client.ui.PlaceSkin sk, int x, int y, int w, int h) {
+        int dark = 0xFF000000 | GearPanel.mixRgb(sk.face, sk.edge, 0.55f);
+        int light = 0xFF000000 | GearPanel.mixRgb(sk.face, 0xFFFFFF, 0.1f);
+        g.fill(x, y, x + w, y + 1, dark);
+        g.fill(x, y, x + 1, y + h, dark);
+        g.fill(x + 1, y + h - 1, x + w, y + h, light);
+        g.fill(x + w - 1, y + 1, x + w, y + h, light);
     }
 
     @Override

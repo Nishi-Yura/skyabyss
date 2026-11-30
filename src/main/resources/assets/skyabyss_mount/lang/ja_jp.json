@@ -81,5 +81,10 @@
   "message.skyabyss.mount.name_locked": "名前を付けられるのは、絆 II（乗った距離 20 km）になってから",
   "message.skyabyss.mount.named": "乗り物の名前を「%s」にした",
   "message.skyabyss.mount.name_cleared": "乗り物の名前を外した",
-  "mount.skyabyss.stat.seats_now": "人数%s"
+  "mount.skyabyss.stat.seats_now": "人数%s",
+  "gui.skyabyss.mount.stats": "性能",
+  "gui.skyabyss.mount.up": "一段上げる",
+  "gui.skyabyss.mount.up_price": "次の段は %s 鐘銭",
+  "gui.skyabyss.mount.owned_short": "持っている",
+  "gui.skyabyss.mount.chosen_short": "いまの"
 }

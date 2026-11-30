@@ -110,7 +110,7 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
         page = Math.min(page, pages() - 1);
         // 自分の募集 (右の帯の下): 目的 (押すたびに次へ) と、募集する / やめる
         int sx = PartyStage.STRIP_X;
-        addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.goal." + goal), b -> {
+        addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.goal." + goal), b -> {
             int i = PartyFinder.GOALS.indexOf(goal);
             goal = PartyFinder.GOALS.get((i + 1) % PartyFinder.GOALS.size());
             if (!last.myGoal().isEmpty()) {
@@ -120,10 +120,10 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
         }).bounds(sx, 150, PartyStage.STRIP_W - 6, Golden.BTN).tooltip(net.minecraft.client.gui.components.Tooltip.create(
                 Component.translatable("gui.skyabyss.party.finder.goal_tip"))).build()).active = f.canPost();
         if (f.myGoal().isEmpty()) {
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.finder.post"), b -> send(PartyNetwork.Action.FINDER_POST, goal))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.finder.post"), b -> send(PartyNetwork.Action.FINDER_POST, goal))
                     .bounds(sx + PartyStage.STRIP_W - 66, 168, 60, Golden.BTN).primary().build()).active = f.canPost();
         } else {
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.finder.close"), b -> send(PartyNetwork.Action.FINDER_CLOSE, ""))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.finder.close"), b -> send(PartyNetwork.Action.FINDER_CLOSE, ""))
                     .bounds(sx + PartyStage.STRIP_W - 66, 168, 60, Golden.BTN).build());
         }
         // 札の下の「加わる」
@@ -132,19 +132,19 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
         for (int i = 0; i < rows.size(); i++) {
             PartyFinder.Row r = rows.get(i);
             int[] c = PartyStage.cardAt(i, Math.max(2, rows.size()));
-            Button b = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.party.finder.join"), x -> send(PartyNetwork.Action.FINDER_JOIN, r.leaderName()))
+            Button b = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.party.finder.join"), x -> send(PartyNetwork.Action.FINDER_JOIN, r.leaderName()))
                     .bounds(c[0] - BTN_W / 2, c[1] + PartyStage.CARD_H / 2 + 4, BTN_W, Golden.BTN).build());
             b.active = !r.mine() && !f.inParty() && r.members() < jp.revati.skyabyss.party.Parties.MAX_MEMBERS;
             joinButtons.add(b);
         }
         // めくる (下の山の上)
         if (pages() > 1) {
-            addRenderableWidget(Paper.tag(Component.literal("‹"), b -> {
+            addRenderableWidget(Paper.skinTag(Component.literal("‹"), b -> {
                 page = (page + pages() - 1) % pages();
                 dealAt = net.minecraft.Util.getMillis();
                 rebuildWidgets();
             }).bounds(300, PartyStage.footBtn(PartyStage.FOOT_Y), 22, Golden.BTN).build());
-            addRenderableWidget(Paper.tag(Component.literal("›"), b -> {
+            addRenderableWidget(Paper.skinTag(Component.literal("›"), b -> {
                 page = (page + 1) % pages();
                 dealAt = net.minecraft.Util.getMillis();
                 rebuildWidgets();
@@ -161,7 +161,7 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     // 名前から顔の id (いま繋がっていればその人の、いなければ名前から決まる顔)
@@ -181,7 +181,7 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
         PartyNetwork.Finder f = last;
         // 題: 2 倍の「パーティー募集」と、募集の数の判子
         float h0 = jp.revati.skyabyss.rpg.client.skill.SkillStage.out(since(openedAt, 0, 240));
-        Paper.pin(g, PartyStage.HEAD_X - 8, 16, 3, true);
+        PartyStage.skin().gem(g, PartyStage.HEAD_X - 8, 15, 2, PartyStage.skin().acc);
         int tx = PartyStage.HEAD_X + Math.round((1f - h0) * -12f);
         jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, title, tx, 10, PartyStage.HEAD_W, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_HI, h0));
         Component count = Component.translatable("gui.skyabyss.party.finder.count", f.rows().size());

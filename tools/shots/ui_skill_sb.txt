@@ -1,0 +1,87 @@
+# 技の画面 SB「星座」(docs/review/ui_skill/SKILL.md): 盤の外 (右の札・下の段・つまみ・釦) を場所の皮に、星座の盤は開いたとき全体が見える倍率
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_skill_sb.txt -PshotsName=land_mains
+world land_mains continent
+size 1920 1080
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+hud on
+cmd spreadplayers -120 -760 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 100
+chat clear
+cmd execute at @e[type=skyabyss:attendant,limit=1,sort=nearest,nbt={Role:"tool_merchant"}] run tp @p ~ ~ ~2.8 180 12
+wait 10
+
+open skills
+wait 30
+hover 400 10
+wait 4
+shot sb_cover
+hover 120 100
+wait 4
+shot sb_hover
+close
+wait 4
+open skills_tryon
+wait 30
+shot sb_card
+close
+wait 4
+open skills_deep
+wait 30
+shot sb_deep
+close
+wait 4
+open skills_ext
+wait 30
+shot sb_ext
+close
+wait 4
+cmd skyabyss level set @p 50
+cmd skyabyss job choose warrior
+cmd skyabyss skill aspect @p warrior_r1 11
+cmd skyabyss skill aspect @p warrior_e2 4
+cmd skyabyss skill aspect @p warrior_r_stone_whale1 2
+cmd skyabyss skill aspect @p warrior_e_tide_shell3 1
+cmd skyabyss skill aspect @p warrior_m_ember1 7
+cmd skyabyss skill aspect @p warrior_m_stone_whale2 1
+wait 20
+open skills_ext
+wait 30
+shot sb_ext_items
+click 211 91
+wait 10
+click 251 118
+wait 10
+click 412 187
+wait 20
+hover 400 10
+wait 4
+shot sb_ext_worn
+close
+wait 4
+shopskin abyss
+open skills_ext
+wait 30
+shot sb_ext_abyss
+shopskin -
+close
+wait 4
+shopskin abyss
+open skills
+wait 30
+shot sb_abyss
+shopskin -
+close
+wait 4
+quit

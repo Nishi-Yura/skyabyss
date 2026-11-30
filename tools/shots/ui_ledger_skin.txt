@@ -1,0 +1,117 @@
+# 帳の型 (LedgerStage) と集まりの型 (PartyStage) の画面を場所の皮で (docs/design/56 の 2.2)
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_ledger_skin.txt -PshotsName=land_mains
+world land_mains continent
+size 1920 1080
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+hud on
+cmd spreadplayers -120 -760 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 100
+chat clear
+cmd execute at @e[type=skyabyss:attendant,limit=1,sort=nearest,nbt={Role:"tool_merchant"}] run tp @p ~ ~ ~2.8 180 12
+wait 10
+
+open growth
+wait 40
+shot lg_growth
+close
+wait 4
+open journey
+wait 40
+shot lg_journey
+close
+wait 4
+open hunt_demo
+wait 40
+shot lg_hunt_demo
+close
+wait 4
+open soul
+wait 40
+shot lg_soul
+close
+wait 4
+open profile
+wait 40
+shot lg_profile
+close
+wait 4
+open rebirth
+wait 40
+shot lg_rebirth
+close
+wait 4
+open records_demo
+wait 40
+shot lg_records_demo
+close
+wait 4
+open records_hub_demo
+wait 40
+shot lg_records_hub_demo
+close
+wait 4
+open town_guide_demo
+wait 40
+shot lg_town_guide_demo
+close
+wait 4
+open noticelog
+wait 40
+shot lg_noticelog
+close
+wait 4
+open guild_demo_0
+wait 40
+shot lg_guild_demo_0
+close
+wait 4
+open guild_demo_list
+wait 40
+shot lg_guild_demo_list
+close
+wait 4
+open party_demo
+wait 40
+shot lg_party_demo
+close
+wait 4
+open party_finder_demo
+wait 40
+shot lg_party_finder_demo
+close
+wait 4
+open tower_desk
+wait 40
+shot lg_tower_desk
+close
+wait 4
+shopskin abyss
+open growth
+wait 40
+shot lg_growth_abyss
+close
+wait 4
+open records_demo
+wait 40
+shot lg_records_demo_abyss
+close
+wait 4
+open party_demo
+wait 40
+shot lg_party_demo_abyss
+close
+wait 4
+shopskin -
+quit

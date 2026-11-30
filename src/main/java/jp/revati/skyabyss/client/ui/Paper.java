@@ -358,14 +358,26 @@ public final class Paper {
 
         public Tag build() {
             Tag t = new Tag(x, y, w, h, text, onPress, primary);
+            t.skinned = skinned;
             t.setTooltip(tooltip);
             return t;
         }
+
+        private boolean skinned;
     }
 
-    // 切り絵の札の釦 (Button の代わりに使う)。主の釦は桃色、ほかは生成り。押せないときは灰
+    // 場所の皮の釦 (帳・集まりの型の画面。Paper.tag と同じ書き方)
+    public static TagBuilder skinTag(Component text, net.minecraft.client.gui.components.Button.OnPress onPress) {
+        TagBuilder b = new TagBuilder(text, onPress);
+        b.skinned = true;
+        return b;
+    }
+
+    // 切り絵の札の釦 (Button の代わりに使う)。主の釦は桃色、ほかは生成り。押せないときは灰。
+    // skinned なら場所の皮の札 (乗せると縁が選びの色、主の釦と乗せた釦は字が差し色、押すと 1 画素沈む、押せないときは窪みに添えの字)
     public static class Tag extends net.minecraft.client.gui.components.Button {
         private final boolean primary;
+        boolean skinned;
 
         public Tag(int x, int y, int w, int h, Component text, OnPress onPress, boolean primary) {
             super(x, y, w, h, text, onPress, DEFAULT_NARRATION);
@@ -374,7 +386,23 @@ public final class Paper {
 
         @Override
         protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            button(g, Minecraft.getInstance().font, getX(), getY(), width, height, getMessage(), primary, state(active, isHoveredOrFocused(), isHovered()));
+            if (!skinned) {
+                button(g, Minecraft.getInstance().font, getX(), getY(), width, height, getMessage(), primary, state(active, isHoveredOrFocused(), isHovered()));
+                return;
+            }
+            PlaceSkin sk = PlaceSkin.forScreen();
+            boolean over = active && isHoveredOrFocused();
+            int dy = over && isHovered() && Minecraft.getInstance().mouseHandler.isLeftPressed() ? 1 : 0;
+            int x = getX();
+            int y = getY() + dy;
+            if (!active) {
+                g.fill(x, y, x + width, y + height, 0xFF000000 | PlaceSkin.mix(sk.face, sk.edge, 0.55f));
+                g.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xFF000000 | PlaceSkin.mix(sk.face, sk.edge, 0.3f));
+            } else {
+                sk.card(g, x, y, width, height, over, false,81 + (x * 7 + getY()) % 13);
+            }
+            int c = !active ? sk.soft : over || primary ? sk.acc : sk.ink;
+            FitText.drawCentered(g, Minecraft.getInstance().font, getMessage(), x + width / 2, y + (height - 8) / 2 + 1, width - 6, 0xFF000000 | c, false);
         }
     }
 }

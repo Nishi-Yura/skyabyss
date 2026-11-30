@@ -1,0 +1,71 @@
+# 選ぶ画面 PA「人物と札の列」(docs/review/ui_pick/PICK.md) へ移した画面の確かめ: 加護・深い層の門・巡りの野営・巡りの報い・封切り師 (鯨見の町の皮)
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_pick_pa.txt -PshotsName=land_mains
+world land_mains continent
+size 1920 1080
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+hud on
+cmd spreadplayers -120 -760 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 100
+chat clear
+cmd execute at @e[type=skyabyss:attendant,limit=1,sort=nearest,nbt={Role:"tool_merchant"}] run tp @p ~ ~ ~2.8 180 12
+wait 10
+
+open route_boon_demo
+wait 40
+hover 112 141
+wait 4
+shot boon
+close
+wait 4
+open deep_choice
+wait 10
+hover 240 141
+wait 4
+shot deep
+close
+wait 4
+open circuit_camp_demo
+wait 10
+hover 140 75
+wait 4
+shot camp
+close
+wait 4
+open reward_demo
+wait 200
+shot reward
+close
+wait 4
+open box_demo_list
+wait 10
+shot box_list
+close
+wait 4
+open box_demo_spin
+wait 20
+shot box_spin
+close
+wait 4
+open box_demo_card
+wait 10
+shot box_card
+close
+wait 4
+open box_demo_summary
+wait 10
+shot box_summary
+close
+wait 4
+quit

@@ -18,7 +18,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import jp.revati.skyabyss.client.ui.Paper;
 
 // 祠の画面 (試練の板。docs/design/29 の 2.7・4.2)。祠の祭司に話しかけると開く。暗い石板に画素の枠。四つの頁:
 //   いまの三つ : 引いた三つの試練。枠 (歩・智・闘) の絵・名前・類・段・修飾の札。稀は金の縁、極は赤紫の縁。極のうち一つは「？」(入ってから分かる)
@@ -60,7 +59,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
     private static final int ABYSS_X = W - 12 - ABYSS_W;
     // つまみ (右の端に縦)
     private static final int TAB_X = 350;
-    private static final int TAB_W = 48;
+    private static final int TAB_W = 50;
     private static final int TAB_STEP = 18;
     private static final int TABS = 5;
     private static final int TAB_Y = 12;
@@ -71,9 +70,6 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
     // いまの三つの札
     private static final int CARD_W = 100;
     private static final int CARD_H = 152;
-    private static final float[] CARD_TILT = {-5, 0, 4};
-    private static final float[][] PEAKS = {{-20, 0}, {18, -12}, {60, -4}, {104, -20}, {150, -8}, {200, -16}, {246, -2}, {290, -22}, {336, -8}, {376, -18}, {428, -6}};
-    private static final int[][] DIAMONDS = {{398, 140, 3, 1}, {352, 20, 2, 0}};
 
     private static int tabY(int t) {
         return TAB_Y + t * TAB_STEP;
@@ -240,6 +236,39 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
         return (Mth.clamp((int) (alpha * 255f), 0, 255) << 24) | (rgb & 0xFFFFFF);
     }
 
+    // 場所の皮 (立つ場所で。撮影は shopskin で決め打ち)
+    private final jp.revati.skyabyss.client.ui.PlaceSkin skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
+    // 中身の箱 (CONTENT を包む。右の端はつまみの手前) と下の段の箱
+    private static final int BOX_X = 6;
+    private static final int BOX_Y = 32;
+    private static final int BOX_W = 343;
+    private static final int BOX_H = 166;
+    private static final int FOOT_BOX_Y = 200;
+    private static final int FOOT_BOX_H = 22;
+
+    private static int mix(int a, int b, float t) {
+        return jp.revati.skyabyss.client.inventory.GearPanel.mixRgb(a, b, t);
+    }
+
+    private static void diamond(GuiGraphics g, int cx, int cy, int r, int rgb) {
+        for (int dy = -r; dy <= r; dy++) {
+            int half = r - Math.abs(dy);
+            g.fill(cx - half, cy + dy, cx + half + 1, cy + dy + 1, 0xFF000000 | rgb);
+        }
+    }
+
+    // 皮の釦 (つまみ・仲間と渡る・歌片を作る・深淵): 皮の札に字。on = 選んだ / 入れた (縁が選びの色、字が差し色)。open でなければ沈めて添えの字
+    private void skinButton(GuiGraphics g, Font font, int x, int y, int w, int h, Component label, boolean on, boolean hover, boolean open, int seed) {
+        if (!open) {
+            g.fill(x, y, x + w, y + h, 0xFF000000 | mix(skin.face, skin.edge, 0.55f));
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF000000 | mix(skin.face, skin.edge, 0.3f));
+        } else {
+            skin.card(g, x, y, w, h, on, hover, seed);
+        }
+        int c = !open ? skin.soft : on || hover ? skin.acc : skin.ink;
+        jp.revati.skyabyss.client.ui.FitText.drawCentered(g, font, label, x + w / 2, y + (h - 8) / 2 + 1, w - 4, 0xFF000000 | c, false);
+    }
+
     // 絵の番号 (icons.png。8 列 × 3 行、32 px)
     private static final int I_WALK = 0, I_WIT = 1, I_FIGHT_SLOT = 2, I_LAYOUT = 3, I_NUMBER = 4, I_ENEMY = 5, I_HAZARD = 6, I_GOAL = 7;
     private static final int I_KIND = 8, I_QUIET = 15, I_EXTREME = 16, I_UNKNOWN = 17;
@@ -288,36 +317,40 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
     @Override
     public void render(GuiGraphics g, int screenX, int screenY, float partialTick) {
         Font font = Minecraft.getInstance().font;
-        jp.revati.skyabyss.client.ui.Paper.dim(g, width, height);
+        // 世界は見せたまま少しだけ沈める (選ぶ画面 PA と同じ幕)
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
         // 舞台は窓に合わせて一様に大きく描く (描くのと当たりは同じ変換。画素ちょうど)
         fit.fit(width, height, W, H, 3f, 0.5f);
         int mouseX = (int) Math.floor(fit.x(screenX));
         int mouseY = (int) Math.floor(fit.y(screenY));
         fit.begin(g);
-        jp.revati.skyabyss.client.ui.Paper.stage(g, fit, width, height, "trial", PEAKS, DIAMONDS);
-        jp.revati.skyabyss.client.ui.Plate.headBand(g, 5, TAB_X - 12, 38);
-        jp.revati.skyabyss.client.ui.Plate.dotsH(g, 8, W - 8, 197);
-        // 題・巨神と周回・称号 (左上)
-        // 題: 小さな題 (巨神の祠・周目) と、2 倍の巨神の名。称号は名の右に判で (無ければ出さない)
+        // 場所の皮 (docs/design/56 の 2.2): 図鑑・誓い・報い・心得の中身と下の段は皮の箱。いまの三つは世界の上に皮の札
+        if (tab != 0) {
+            skin.box(g, BOX_X, BOX_Y, BOX_W, BOX_H, 31);
+        }
+        skin.box(g, BOX_X, FOOT_BOX_Y, W - 2 * BOX_X, FOOT_BOX_H, 37);
+        // 題・巨神と周回・称号 (左上。世界の上にじかに縁取りの字)
+        // 題: 小さな題 (巨神の祠・周目) と巨神の名。称号は名の右に名前の札で (無ければ出さない)
         float h0 = jp.revati.skyabyss.rpg.client.skill.SkillStage.out(since(0, 240));
-        jp.revati.skyabyss.client.ui.Paper.pin(g, 14, 12, 3, true);
+        diamond(g, 14, 12, 4, skin.edge);
+        diamond(g, 14, 12, 3, skin.acc);
         Component head = Component.translatable("gui.skyabyss.trial.title").copy().append("  ").append(Component.translatable("gui.skyabyss.trial.cycle", data.cycle()));
-        g.drawString(font, head, 22 + Math.round((1f - h0) * -8f), 8, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(GOLD, h0), false);
+        jp.revati.skyabyss.client.ui.PlaceSkin.outlined(g, font, head, 22 + Math.round((1f - h0) * -8f), 8, skin.acc);
         Component titan = Component.translatable(TrialCatalog.titanKey(data.titan()));
         int nx = 22 + Math.round((1f - h0) * -12f);
-        jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, titan, nx, 18, 200, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(0xFFF6EA, h0));
-        int sx = nx + font.width(titan) * 2 + 8;
+        jp.revati.skyabyss.client.ui.PlaceSkin.outlined(g, font, titan, nx, 19, skin.ink);
+        int sx = nx + font.width(titan) + 8;
         for (int i = 0; i < data.titles().size() && sx < 330; i++) {
             Component t = Component.translatable("trial.skyabyss.title." + data.titles().get(i));
-            sx += jp.revati.skyabyss.rpg.client.skill.SkillStage.stamp(g, font, t, sx, 20, jp.revati.skyabyss.rpg.client.skill.SkillStage.clamp01(since(140 + i * 60L, 260)), i == 0) + 4;
+            sx += skin.nameTag(g, font, sx, 16, t) + 4;
         }
-        // 頁 (右の端の縦の短冊。選んだ頁は左へ飛び出す)
+        // 頁 (右の端の縦の札。選んだ頁は左へ飛び出して、縁が選びの色)
         String[] tabs = {"gui.skyabyss.trial.tab.now", "gui.skyabyss.trial.tab.codex", "gui.skyabyss.trial.tab.vow", "gui.skyabyss.trial.tab.rewards", "gui.skyabyss.trial.tab.how"};
         for (int t = 0; t < TABS; t++) {
             boolean hover = mouseX >= TAB_X && mouseX < TAB_X + TAB_W && mouseY >= tabY(t) && mouseY < tabY(t) + ROW;
             // 開くと右から 35ms ずつ遅れて入る
             int in = Math.round((1f - jp.revati.skyabyss.rpg.client.skill.SkillStage.out(since(60 + t * 35L, 220))) * 40f);
-            jp.revati.skyabyss.client.ui.Paper.tab(g, font, TAB_X - (tab == t ? 6 : 0) + in, tabY(t), TAB_W, ROW, Component.translatable(tabs[t]), tab == t, hover);
+            skinButton(g, font, TAB_X - (tab == t ? 6 : 0) + in, tabY(t), TAB_W, ROW, Component.translatable(tabs[t]), tab == t, hover, true, 50 + t);
         }
         if (data.atShrine()) {
             renderGo(g, font, mouseX, mouseY);
@@ -346,12 +379,11 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
     private void renderGo(GuiGraphics g, Font font, int mx, int my) {
         boolean hover = mx >= GO_X && mx < GO_X + GO_W && my >= GO_Y && my < GO_Y + ROW;
         boolean armed = goArmed > 0;
-        jp.revati.skyabyss.client.ui.Paper.button(g, font, GO_X, GO_Y, GO_W, ROW, Component.translatable(armed ? "gui.skyabyss.shrine.go_confirm" : "gui.skyabyss.shrine.go"), true,
-                jp.revati.skyabyss.client.ui.Paper.state(true, hover));
+        skinButton(g, font, GO_X, GO_Y, GO_W, ROW, Component.translatable(armed ? "gui.skyabyss.shrine.go_confirm" : "gui.skyabyss.shrine.go"), true, hover, true, 57);
         if (armed) {
-            // 二度押しの待ち: 釦の下の端に、減っていく生成りの帯
+            // 二度押しの待ち: 釦の下の端に、減っていく差し色の帯
             float f = Math.min(1f, Math.max(0f, (goArmed - Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)) / GO_TICKS));
-            g.fill(GO_X + 3, GO_Y + ROW - 3, GO_X + 3 + Math.round((GO_W - 6) * f), GO_Y + ROW - 1, 0xFF000000 | 0xFFF6EA);
+            g.fill(GO_X + 3, GO_Y + ROW - 3, GO_X + 3 + Math.round((GO_W - 6) * f), GO_Y + ROW - 2, 0xFF000000 | skin.acc);
         }
         if (hover && !armed) {
             g.renderTooltip(font, font.split(Component.translatable("gui.skyabyss.shrine.go_tip"), 200), mx, my);
@@ -384,7 +416,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
                         jp.revati.skyabyss.titan.vow.Vows.MAX_VOWS, data.vowBest())
                 : Component.translatable(data.vowClosed());
         jp.revati.skyabyss.client.ui.FitText.draw(g, font, head, x0, Golden.textY(CONTENT.y(), ROW), CONTENT.w() - Golden.S13,
-                argb(1f, data.vowClosed().isEmpty() ? GOLD : Golden.DENY), false);
+                argb(1f, data.vowClosed().isEmpty() ? skin.acc : Golden.DENY), false);
         boolean open = data.vowClosed().isEmpty();
         int hoverRow = open ? vowRowAt(mx, my) : -1;
         long nowV = net.minecraft.Util.getMillis();
@@ -407,7 +439,9 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
                 break;
             }
             boolean hover = i == hoverRow;
-            jp.revati.skyabyss.client.ui.Plate.dotsH(g, CONTENT.x() + 2, CONTENT.right() - 2, y + VOW_ROW - 2);
+            for (int lx = CONTENT.x() + 2; lx < CONTENT.right() - 4; lx += 4) {
+                g.fill(lx, y + VOW_ROW - 2, lx + 2, y + VOW_ROW - 1, 0xFF000000 | mix(skin.face, skin.edge, 0.45f));
+            }
             Component name = Component.translatable("vow.skyabyss." + v.id()).copy().append(Component.literal("  +" + v.points()));
             int ty = Golden.textY(y, VOW_ROW - 2);
             // 立てた誓いは桃色の菱。立てた / 降ろした瞬間は菱が大きく浮いて押される
@@ -418,12 +452,13 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             g.pose().translate(x0 + 3, ty + 4, 0);
             g.pose().scale(sc, sc, 1f);
             boolean on = v.on();
-            jp.revati.skyabyss.client.ui.Paper.draw(g, "vow_mark_" + (on ? 1 : 0), "", -3, -3, 7, 7, sh -> sh.diamond(3, 3, 3, on ? jp.revati.skyabyss.client.ui.Paper.PINK : jp.revati.skyabyss.client.ui.Paper.EDGE, on ? jp.revati.skyabyss.client.ui.Paper.PINK_HI : jp.revati.skyabyss.client.ui.Paper.GREY_LO));
+            diamond(g, 0, 0, 4, skin.edge);
+            diamond(g, 0, 0, 3, on ? skin.acc : mix(skin.face, skin.edge, 0.4f));
             g.pose().popPose();
-            g.drawString(font, name, x0 + 11, ty, argb(1f, v.on() || hover ? GOLD : open ? TEXT : DIM), false);
+            g.drawString(font, name, x0 + 11, ty, argb(1f, v.on() || hover ? skin.acc : open ? skin.ink : skin.soft), false);
             int dx = x0 + Golden.S89 + Golden.S13;
             jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.translatable("vow.skyabyss." + v.id() + ".desc"), dx, ty,
-                    CONTENT.right() - Golden.S5 - dx, argb(1f, SOFT_DESC), false);
+                    CONTENT.right() - Golden.S5 - dx, argb(1f, skin.soft), false);
         }
         // 指した誓いの説明を全部 (行では「…」で切れる)。選べるときは押し方も
         int at = vowRowAt(mx, my);
@@ -450,12 +485,12 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
         int y = CONTENT.y() + 2;
         Component head = Component.translatable("gui.skyabyss.aspect.pool_head",
                 job == null ? Component.literal("-") : Component.translatable(job.nameKey()));
-        g.drawString(font, head, x0, y, argb(1f, GOLD), false);
+        g.drawString(font, head, x0, y, argb(1f, skin.acc), false);
         Component pity = Component.translatable("gui.skyabyss.aspect.pool_pity", Math.max(1, jp.revati.skyabyss.rpg.aspect.Aspects.PITY - d.aspectPity + 1));
-        g.drawString(font, pity, x0 + w - font.width(pity), y, argb(1f, TEAL), false);
+        g.drawString(font, pity, x0 + w - font.width(pity), y, argb(1f, skin.ink), false);
         y += 11;
         for (FormattedCharSequence line : font.split(Component.translatable("gui.skyabyss.aspect.pool_rates"), w)) {
-            g.drawString(font, line, x0, y, argb(1f, DIM), false);
+            g.drawString(font, line, x0, y, argb(1f, skin.soft), false);
             y += 10;
         }
         y += 3;
@@ -481,7 +516,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             if (y + 10 + tile > CONTENT.bottom()) {
                 break;
             }
-            g.drawString(font, jp.revati.skyabyss.rpg.client.skill.SkillScreenAccess.groupName(grp), tx0, y, argb(1f, TEXT), false);
+            g.drawString(font, jp.revati.skyabyss.rpg.client.skill.SkillScreenAccess.groupName(grp), tx0, y, argb(1f, skin.ink), false);
             y += 11;
             for (int i = 0; i < list.size(); i++) {
                 jp.revati.skyabyss.rpg.aspect.Aspect a = list.get(i);
@@ -490,16 +525,10 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
                 int lv = jp.revati.skyabyss.rpg.aspect.Aspects.level(d, a);
                 boolean hover = mx >= cx && mx < cx + tile && my >= cy && my < cy + tile;
                 if (lv <= 0) {
-                    // まだ持っていない品: 沈んだ黒い升と小さな菱 (「？」は並ぶとうるさい。名残のページと同じ)
-                    g.fill(cx + 1, cy + 1, cx + tile - 1, cy + tile - 1, hover ? jp.revati.skyabyss.client.ui.Paper.EDGE : jp.revati.skyabyss.client.ui.Paper.BLACK_LO);
-                    int r = hover ? 2 : 1;
-                    int col = hover ? jp.revati.skyabyss.client.ui.Paper.GREY : jp.revati.skyabyss.client.ui.Paper.GREY_LO;
-                    for (int k = -r; k <= r; k++) {
-                        int hw = r - Math.abs(k);
-                        g.fill(cx + tile / 2 - hw, cy + tile / 2 + k, cx + tile / 2 + hw + 1, cy + tile / 2 + k + 1, col);
-                    }
+                    // まだ持っていない品: 面に彫った窪みと小さな菱 (「？」は並ぶとうるさい。名残のページと同じ)
+                    jp.revati.skyabyss.rpg.client.skill.SkillScreenAccess.aspectWell(g, skin, cx, cy, tile, hover);
                 } else {
-                    jp.revati.skyabyss.rpg.client.skill.SkillScreenAccess.aspectTile(g, font, cx, cy, tile, a, lv, hover, i);
+                    jp.revati.skyabyss.rpg.client.skill.SkillScreenAccess.aspectTile(g, skin, cx, cy, tile, a, lv, hover, i);
                 }
                 if (hover) {
                     tip = jp.revati.skyabyss.rpg.client.skill.SkillScreenAccess.aspectTip(d, a);
@@ -527,14 +556,15 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             if (y + 9 > CONTENT.bottom()) {
                 return;
             }
-            jp.revati.skyabyss.client.ui.Paper.pin(g, x0 + 3, y + 4, 2, true);
-            g.drawString(font, Component.translatable(part[0]), x0 + 10, y, argb(1f, GOLD), false);
+            diamond(g, x0 + 3, y + 4, 3, skin.edge);
+            diamond(g, x0 + 3, y + 4, 2, skin.acc);
+            g.drawString(font, Component.translatable(part[0]), x0 + 10, y, argb(1f, skin.acc), false);
             y += 11;
             for (FormattedCharSequence line : font.split(Component.translatable(part[1]), w - 10)) {
                 if (y + 9 > CONTENT.bottom()) {
                     return;
                 }
-                g.drawString(font, line, x0 + 10, y, argb(1f, TEXT), false);
+                g.drawString(font, line, x0 + 10, y, argb(1f, skin.ink), false);
                 y += 10;
             }
             y += Golden.S5;
@@ -544,21 +574,20 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
     // 歌片を作るボタン (祠の東の縁の共鳴の炉)
     private void renderCraft(GuiGraphics g, Font font, int x, int y, int mx, int my) {
         boolean hover = mx >= x && mx < x + CRAFT_W && my >= y && my < y + ROW;
-        jp.revati.skyabyss.client.ui.Paper.button(g, font, x, y, CRAFT_W, ROW, Component.translatable("gui.skyabyss.shrine.craft"), false,
-                jp.revati.skyabyss.client.ui.Paper.state(true, hover));
+        skinButton(g, font, x, y, CRAFT_W, ROW, Component.translatable("gui.skyabyss.shrine.craft"), false, hover, true, 58);
         if (hover) {
             g.renderTooltip(font, Component.translatable("gui.skyabyss.shrine.craft_tip", jp.revati.skyabyss.trial.TrialBoard.SHARD_MATERIALS,
                     jp.revati.skyabyss.trial.TrialBoard.SHARD_RESONANCE), mx, my);
         }
     }
 
-    // 深淵のつまみ: 閉じている (転生 3 回未満) は灰の平らな紙、選んでいないは生成り、選んでいるは桃色
+    // 深淵のつまみ: 閉じている (転生 3 回未満) は面に彫った窪み、選んでいないは皮の札、選んでいるは縁が選びの色
     private void renderAbyssToggle(GuiGraphics g, Font font, int x, int y, int mx, int my) {
         boolean open = data.abyssOpen();
         boolean on = data.abyssOn();
         boolean hover = open && mx >= x && mx < x + ABYSS_W && my >= y && my < y + ROW;
         String key = !open ? "gui.skyabyss.trial.abyss.locked" : on ? "gui.skyabyss.trial.abyss.on" : "gui.skyabyss.trial.abyss.off";
-        jp.revati.skyabyss.client.ui.Paper.button(g, font, x, y, ABYSS_W, ROW, Component.translatable(key), on, jp.revati.skyabyss.client.ui.Paper.state(open, hover));
+        skinButton(g, font, x, y, ABYSS_W, ROW, Component.translatable(key), on, hover, open, 59);
         if (hover) {
             g.renderTooltip(font, Component.translatable("gui.skyabyss.trial.abyss.tip"), mx, my);
         }
@@ -592,16 +621,24 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             g.pose().pushPose();
             g.pose().translate(c[0], c[1] + (1f - deal) * 60f, 0);
             g.pose().translate(-c[0], -c[1], 0);
-            jp.revati.skyabyss.client.ui.Paper.cut(g, "trial_card" + i, jp.revati.skyabyss.client.ui.Paper.rotRect(c[0], c[1], CARD_W, CARD_H, CARD_TILT[i]),
-                    lift ? jp.revati.skyabyss.client.ui.Paper.PINK : jp.revati.skyabyss.client.ui.Paper.CREAM,
-                    lift ? jp.revati.skyabyss.client.ui.Paper.BLACK_LO : jp.revati.skyabyss.client.ui.Paper.PINK_LO, 2, 4);
+            // 皮の札 (乗せた札は縁が選びの色で持ち上がり、下に外の線の影)
+            int cl = c[0] - CARD_W / 2;
+            int ct = c[1] - CARD_H / 2;
+            if (lift) {
+                jp.revati.skyabyss.client.ui.PlaceSkin.rounded(g, cl, ct + 4, CARD_W, CARD_H, 3, 0xFF000000 | skin.edge);
+            }
+            skin.card(g, cl, ct, CARD_W, CARD_H, lift, false, 71 + i);
+            // 稀さは右上の菱 (稀 = 添えの色・極 = 差し色・深淵 = 大きな選びの色)
             if (card.rarity() >= 1) {
-                jp.revati.skyabyss.client.ui.Paper.pin(g, c[0] + CARD_W / 2 - 8, c[1] - CARD_H / 2 + 4, card.rarity() >= 3 ? 5 : 3, card.rarity() >= 2 && !lift);
+                int r = card.rarity() >= 3 ? 5 : 3;
+                int rc = card.rarity() >= 3 ? skin.choiceAcc : card.rarity() >= 2 ? skin.acc : skin.soft;
+                diamond(g, c[0] + CARD_W / 2 - 8, ct + 5, r + 1, skin.edge);
+                diamond(g, c[0] + CARD_W / 2 - 8, ct + 5, r, rc);
             }
             i++;
-            int ink = lift ? 0xFFF6EA : jp.revati.skyabyss.client.ui.Paper.INK;
-            int head = lift ? 0xFFF6EA : jp.revati.skyabyss.client.ui.Paper.INK_HEAD;
-            int soft = lift ? 0xFFF6EA : jp.revati.skyabyss.client.ui.Paper.INK_SOFT;
+            int ink = skin.ink;
+            int head = skin.acc;
+            int soft = skin.soft;
             int tx = c[0] - CARD_W / 2 + 8;
             int tw = CARD_W - 16;
             int y = c[1] - CARD_H / 2 + 6;
@@ -637,11 +674,13 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
                     break;
                 }
                 boolean rare = chip.rarity() >= 1;
-                int body = lift ? jp.revati.skyabyss.client.ui.Paper.CREAM : rare ? jp.revati.skyabyss.client.ui.Paper.PINK : jp.revati.skyabyss.client.ui.Paper.CREAM_LO;
-                jp.revati.skyabyss.client.ui.Paper.cut(g, "trial_chip" + (i - 1) + "_" + k++, new float[] {tx, cy, tx + tw, cy - 1, tx + tw - 1, cy + 14, tx + 1, cy + 14}, body, 0, 0, 0);
+                // 修飾の札: 札の面に彫った細い升 (稀以上は縁が差し色)
+                k++;
+                jp.revati.skyabyss.client.ui.PlaceSkin.rounded(g, tx, cy, tw, 14, 2, 0xFF000000 | (rare ? skin.acc : mix(skin.card, skin.edge, 0.6f)));
+                jp.revati.skyabyss.client.ui.PlaceSkin.rounded(g, tx + 1, cy + 1, tw - 2, 12, 1, 0xFF000000 | mix(skin.card, skin.edge, rare ? 0.25f : 0.35f));
                 icon(g, chipIcon(chip), tx + 2, cy + 1, 12, 1f);
                 jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.literal(chipText(chip).getString()), tx + 16, cy + 3, tw - 18,
-                        argb(1f, rare && !lift ? 0xFFF6EA : jp.revati.skyabyss.client.ui.Paper.INK), false);
+                        argb(1f, rare ? skin.acc : skin.ink), false);
                 cy += 14 + 2;
             }
             // 状態 (下の端): 左に図鑑の印、右に今回済み
@@ -677,23 +716,23 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
                 continue;
             }
             if (row % 2 == 0) {
-                Golden.stripe(g, new Golden.Box(CONTENT.x() + 1, y, CONTENT.w() - 2, ROW));
+                g.fill(CONTENT.x() + 1, y, BOX_X + BOX_W - 5, y + ROW, 0x30000000 | (skin.edge & 0xFFFFFF));
             }
             int ty = Golden.textY(y, ROW);
             icon(g, slotIcon(def.slot()), x0, y, 12, r.seen() ? 1f : 0.35f);
             Component name = r.seen() ? Component.translatable(def.nameKey()) : Component.translatable("trial.skyabyss.unknown");
-            jp.revati.skyabyss.client.ui.FitText.draw(g, font, name, x0 + 16, ty, 120, argb(1f, r.seen() ? GOLD : DIM), false);
+            jp.revati.skyabyss.client.ui.FitText.draw(g, font, name, x0 + 16, ty, 120, argb(1f, r.seen() ? skin.acc : skin.soft), false);
             if (r.seen()) {
                 icon(g, I_KIND + def.kind().ordinal(), x0 + 140, y, 12, 1f);
-                g.drawString(font, stars(def.tier()), x0 + 156, ty, argb(1f, GOLD), false);
+                g.drawString(font, stars(def.tier()), x0 + 156, ty, argb(1f, skin.acc), false);
                 Component n = Component.translatable("gui.skyabyss.trial.codex.cleared", r.cleared());
-                g.drawString(font, n, x0 + 196, ty, argb(1f, r.cleared() > 0 ? GOOD : DIM), false);
+                g.drawString(font, n, x0 + 196, ty, argb(1f, r.cleared() > 0 ? GOOD : skin.soft), false);
                 if (r.modsTotal() > 0) {
                     int bx = x0 + 252;
                     int bw = Golden.S34 + Golden.S8;
-                    g.fill(bx, y + 5, bx + bw, y + 8, 0xFF0F121A);
-                    g.fill(bx, y + 5, bx + Math.min(bw, bw * r.modsSeen() / r.modsTotal()), y + 8, argb(1f, TEAL));
-                    g.drawString(font, r.modsSeen() + "/" + r.modsTotal(), bx + bw + 3, ty, argb(1f, DIM), false);
+                    g.fill(bx, y + 5, bx + bw, y + 8, 0xFF000000 | mix(skin.face, skin.edge, 0.6f));
+                    g.fill(bx, y + 5, bx + Math.min(bw, bw * r.modsSeen() / r.modsTotal()), y + 8, argb(1f, skin.acc));
+                    g.drawString(font, r.modsSeen() + "/" + r.modsTotal(), bx + bw + 3, ty, argb(1f, skin.soft), false);
                 }
                 if (r.goals() > 0) {
                     icon(g, I_GOAL, CONTENT.right() - Golden.S5 - 12, y, 12, 1f);
@@ -703,7 +742,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             row++;
         }
         if (row == 0) {
-            g.drawString(font, Component.translatable("gui.skyabyss.trial.codex.empty"), x0, Golden.textY(y, ROW), argb(1f, DIM), false);
+            g.drawString(font, Component.translatable("gui.skyabyss.trial.codex.empty"), x0, Golden.textY(y, ROW), argb(1f, skin.soft), false);
         }
     }
 
@@ -720,10 +759,10 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
         String num = String.valueOf(data.shards());
         int sw = font.width(sl) + 4 + font.width(num);
         int room = CRAFT_X - 8 - x;
-        jp.revati.skyabyss.client.ui.FitText.draw(g, font, record, x, y, room - sw - 10, argb(1f, TEAL), false);
+        jp.revati.skyabyss.client.ui.FitText.draw(g, font, record, x, y, room - sw - 10, argb(1f, skin.ink), false);
         int lx = x + room - sw;
-        g.drawString(font, sl, lx, y, argb(1f, TEAL), false);
-        g.drawString(font, num, lx + font.width(sl) + 4, y, argb(1f, data.shards() > 0 ? 0xFFF2C47C : DIM), false);
+        g.drawString(font, sl, lx, y, argb(1f, skin.ink), false);
+        g.drawString(font, num, lx + font.width(sl) + 4, y, argb(1f, data.shards() > 0 ? skin.acc : skin.soft), false);
     }
 
     @Override

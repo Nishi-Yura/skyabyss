@@ -3340,5 +3340,7 @@
   "entity.skyabyss.prop_ss_mu_mine": "Skill shape: ss_mu_mine",
   "entity.skyabyss.prop_ss_mu_mine_burst": "Skill shape: ss_mu_mine_burst",
   "entity.skyabyss.prop_ss_mu_cloud": "Skill shape: ss_mu_cloud",
-  "entity.skyabyss.prop_ss_mu_frozen": "Skill shape: ss_mu_frozen"
+  "entity.skyabyss.prop_ss_mu_frozen": "Skill shape: ss_mu_frozen",
+  "gui.skyabyss.job_choice.starter": "Starting weapon",
+  "gui.skyabyss.job_choice.first_named": "First skill: %s"
 }

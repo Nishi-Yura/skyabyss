@@ -45,7 +45,7 @@ public final class NpcNetwork {
     }
 
     // サーバー → 参加者: この節を映す
-    public record Show(int npcId, String role, String node, String face, String textKey, List<OptionView> options, boolean hasNext)
+    public record Show(int npcId, String role, String node, String face, String textKey, List<OptionView> options, boolean hasNext, String place)
             implements CustomPacketPayload {
         public static final Type<Show> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "dialogue_show"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Show> STREAM_CODEC = StreamCodec.of(
@@ -62,6 +62,7 @@ public final class NpcNetwork {
                         buf.writeUtf(o.kind());
                     }
                     buf.writeBoolean(p.hasNext);
+                    buf.writeUtf(p.place);
                 },
                 buf -> {
                     int npcId = buf.readVarInt();
@@ -74,7 +75,8 @@ public final class NpcNetwork {
                     for (int i = 0; i < n; i++) {
                         options.add(new OptionView(buf.readVarInt(), buf.readUtf(), buf.readUtf()));
                     }
-                    return new Show(npcId, role, node, face, text, options, buf.readBoolean());
+                    boolean hasNext = buf.readBoolean();
+                    return new Show(npcId, role, node, face, text, options, hasNext, buf.readUtf());
                 });
 
         @Override

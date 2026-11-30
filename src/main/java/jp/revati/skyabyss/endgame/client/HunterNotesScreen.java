@@ -114,7 +114,7 @@ public class HunterNotesScreen extends Screen implements jp.revati.skyabyss.clie
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override
@@ -231,7 +231,7 @@ public class HunterNotesScreen extends Screen implements jp.revati.skyabyss.clie
             jp.revati.skyabyss.client.ui.FitText.draw(g, font, nm, LIST_X + 8, ty, LIST_W - 12 - numW, on ? LedgerStage.ON_PINK : !known(e) ? 0x6C7084 : Paper.INK, false);
             g.drawString(font, num, LIST_X + LIST_W - numW, ty, on ? LedgerStage.ON_PINK : familiar ? Paper.INK_HEAD : Paper.INK_SOFT, false);
             if (familiar && !on) {
-                Paper.pin(g, LIST_X + 3, y + 6, 2, true);
+                LedgerStage.skin().gem(g, LIST_X + 3, y + 6, 1, LedgerStage.skin().acc);
             }
         }
         // 送りの糸 (帯の右の辺)

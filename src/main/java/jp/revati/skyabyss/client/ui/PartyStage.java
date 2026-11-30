@@ -36,8 +36,6 @@ public final class PartyStage {
     public static final int FOOT_Y = 206;
     public static final int ON_PINK = 0xFFF6EA;
 
-    private static final float[][] PEAKS = {{-20, 0}, {18, -12}, {60, -4}, {104, -20}, {150, -8}, {200, -16}, {246, -2}, {290, -22}, {336, -8}, {376, -18}, {428, -6}};
-    private static final int[][] DIAMONDS = {{238, 22, 3, 1}, {12, 120, 2, 0}, {258, 146, 2, 1}};
     public static void backdrop(GuiGraphics g, UiFit fit, int width, int height) {
         backdrop(g, fit, width, height, HEAD_TITLE, true);
     }
@@ -53,19 +51,27 @@ public final class PartyStage {
     private static final int COL_BOTTOM = 195;
 
     // head = 左の見出しの段、footLeft = 左の下の段に欄を敷くか (右の下の段はいつも)
+    // 場所の皮 (docs/design/56 の 2.2): 左の頁と右の列は皮の箱 (帳の型と同じ位置)。見出しの段と下の段は面に彫った溝
     public static void backdrop(GuiGraphics g, UiFit fit, int width, int height, int head, boolean footLeft) {
-        Paper.stage(g, fit, width, height, "party", PEAKS, DIAMONDS);
-        Plate.headBand(g, 5, COL_X - 8, head);
+        PlaceSkin sk = skin();
+        sk.box(g, LedgerStage.BOX_L_X, LedgerStage.BOX_Y, LedgerStage.BOX_L_W, LedgerStage.BOX_H, 17);
+        sk.box(g, LedgerStage.BOX_R_X, LedgerStage.BOX_Y, LedgerStage.BOX_R_W, LedgerStage.BOX_H, 19);
+        sk.groove(g, LedgerStage.BOX_L_X + 5, head, LedgerStage.BOX_L_W - 10);
         if (footLeft) {
-            Plate.dotsH(g, 8, COL_X - 4, PLATE_FOOT_Y - 2);
+            sk.groove(g, LedgerStage.BOX_L_X + 5, PLATE_FOOT_Y - 2, LedgerStage.BOX_L_W - 10);
         }
-        Plate.dotsH(g, COL_X, COL_X + COL_W, PLATE_FOOT_Y - 2);
+        sk.groove(g, LedgerStage.BOX_R_X + 5, PLATE_FOOT_Y - 2, LedgerStage.BOX_R_W - 10);
     }
 
-    // 右の列の沈んだ欄 (板の側。top から下の段の上まで)
+    public static PlaceSkin skin() {
+        return PlaceSkin.forScreen();
+    }
+
+    // 右の列 (箱は backdrop で敷いてある。top の上に溝を一本)
     public static void column(GuiGraphics g, int top) {
-        // 鐘の譜面: 列は箱でなく縦の点線で分ける。下の段は下の飾り罫の下にじか (欄を敷かない)
-        Plate.dotsV(g, COL_X - 4, top, COL_BOTTOM);
+        if (top > 12) {
+            skin().groove(g, LedgerStage.BOX_R_X + 5, top - 3, LedgerStage.BOX_R_W - 10);
+        }
     }
 
     // 下の段の釦の y (板の側は沈んだ欄の真ん中)
@@ -80,7 +86,7 @@ public final class PartyStage {
 
     // 題の幅 (2 倍で描いたときはその幅)
     public static int titleWidth(Font font, Component title) {
-        return font.width(title) * 2 <= HEAD_W ? font.width(title) * 2 : font.width(title);
+        return Math.min(HEAD_W, font.width(title));
     }
 
     public static void title(GuiGraphics g, Font font, Component title) {
@@ -90,28 +96,23 @@ public final class PartyStage {
             openedAt = net.minecraft.Util.getMillis();
         }
         // 題は滑って入らない (docs/design/56 の 2.1「動き」)
-        float a = 1f;
-        int dx = Math.round((1f - a) * -10f);
-        Paper.pin(g, HEAD_X - 8, 16, 3, true);
-        // 入れば 2 倍
-        if (font.width(title) * 2 <= HEAD_W) {
-            jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, title, HEAD_X + dx, 9, HEAD_W, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_HI, a));
-        } else {
-            FitText.draw(g, font, title, HEAD_X + dx, 12, HEAD_W, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_PINK, a), false);
-        }
+        PlaceSkin sk = skin();
+        sk.gem(g, HEAD_X - 8, 15, 2, sk.acc);
+        // 字は等倍
+        FitText.draw(g, font, title, HEAD_X, 11, HEAD_W, 0xFF000000 | sk.acc, false);
     }
 
-    // 右の帯 (見出しつき)
+    // 右の列 (見出しつき)
     public static void strip(GuiGraphics g, Font font, Component head) {
         column(g, 55);
         if (head != null) {
-            FitText.draw(g, font, Component.literal(head.getString()), STRIP_X, STRIP_Y, STRIP_W, Paper.INK_HEAD, false);
+            FitText.draw(g, font, Component.literal(head.getString()), STRIP_X, STRIP_Y, STRIP_W, 0xFF000000 | skin().acc, false);
         }
     }
 
-    // 右上から差し込む桃色の紙 (招待・知らせ)。字の左上 {x, y} を返す
+    // 右上の知らせの札 (招待・知らせ。縁が選びの色の皮の札)。字の左上 {x, y} を返す
     public static int[] note(GuiGraphics g) {
-        Plate.tile(g, 250, 7, 151, 38, Plate.ON, Plate.GOLD);
+        skin().card(g, 250, 7, 151, 38, true, false, 23);
         return new int[] {258, 12};
     }
 
@@ -136,8 +137,8 @@ public final class PartyStage {
     public static void card(GuiGraphics g, int i, int n, boolean pink) {
         int[] c = cardAt(i, n);
         lastW = cardW(n);
-        // 板の絵柄: 札はまっすぐな升 (長・自分は灯る)
-        Plate.tile(g, c[0] - lastW / 2, c[1] - CARD_H / 2, lastW, CARD_H, pink ? Plate.ON : Plate.REST, Plate.GOLD);
+        // 皮の札 (長・自分は縁が選びの色)
+        skin().card(g, c[0] - lastW / 2, c[1] - CARD_H / 2, lastW, CARD_H, pink, false, 29 + i);
     }
 
     // 札の上の顔 (32 角)
@@ -147,18 +148,20 @@ public final class PartyStage {
 
     // 札の字 (名前・二行目・三行目)
     public static void cardText(GuiGraphics g, Font font, int cx, int cy, Component name, Component second, Component third, boolean pink) {
-        FitText.drawCentered(g, font, Component.literal(name.getString()), cx, cy, lastW - 6, Paper.INK, false);
+        PlaceSkin sk = skin();
+        FitText.drawCentered(g, font, Component.literal(name.getString()), cx, cy, lastW - 6, 0xFF000000 | sk.ink, false);
         if (second != null) {
-            FitText.drawCentered(g, font, second, cx, cy + 12, lastW - 6, pink ? ON_PINK : Paper.INK_HEAD, false);
+            FitText.drawCentered(g, font, second, cx, cy + 12, lastW - 6, 0xFF000000 | sk.acc, false);
         }
         if (third != null) {
-            FitText.drawCentered(g, font, third, cx, cy + 24, lastW - 6, pink ? ON_PINK : Paper.INK_SOFT, false);
+            FitText.drawCentered(g, font, third, cx, cy + 24, lastW - 6, 0xFF000000 | sk.soft, false);
         }
     }
 
-    // 長の印 (札の上の端の菱)
+    // 長の印 (札の上の端の差し色の菱)
     public static void leaderPin(GuiGraphics g, int cx, int cy) {
-        Paper.pin(g, cx, cy - CARD_H / 2 - 2, 4, false);
+        PlaceSkin sk = skin();
+        sk.gem(g, cx, cy - CARD_H / 2 - 1, 3, sk.acc);
     }
 
     public static PlayerSkin skin(String id) {

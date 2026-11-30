@@ -137,40 +137,40 @@ public class GuildScreen extends Screen {
             tag.setValue(oldTag);
             addRenderableWidget(tag);
             Golden.Box b = footButton(FOOT_R, Golden.S89);
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.guild.create"), x -> send("create", "", name.getValue(), tag.getValue(), false))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.guild.create"), x -> send("create", "", name.getValue(), tag.getValue(), false))
                     .bounds(b.x(), b.y(), b.w(), b.h()).primary().build());
             return;
         }
         Golden.Box fb = footButton(FOOT_R, Golden.S89);
         if (view.leader()) {
-            bottom = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.guild.disband"), b -> {
+            bottom = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.guild.disband"), b -> {
                 if (confirmed("disband", "")) {
                     send("disband", "", "", "", false);
                 }
             }).bounds(fb.x(), fb.y(), fb.w(), fb.h()).build());
         } else {
-            bottom = addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.guild.leave"), b -> send("leave", "", "", "", false))
+            bottom = addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.guild.leave"), b -> send("leave", "", "", "", false))
                     .bounds(fb.x(), fb.y(), fb.w(), fb.h()).build());
         }
         if (tab == 0 && view.leader()) {
-            addRenderableWidget(Paper.tag(Component.translatable(view.open() ? "gui.skyabyss.guild.open_on" : "gui.skyabyss.guild.open_off"),
+            addRenderableWidget(Paper.skinTag(Component.translatable(view.open() ? "gui.skyabyss.guild.open_on" : "gui.skyabyss.guild.open_off"),
                     b -> send("open", "", "", "", !view.open())).bounds(NX, MINOR.y() + Golden.S5, NW, BTN).build());
         }
         if (tab == 1 && !view.req().kill() && !view.req().done()) {
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.guild.deliver"), b -> send("deliver", "", "", "", false))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.guild.deliver"), b -> send("deliver", "", "", "", false))
                     .bounds(NX, MINOR.bottom() - Golden.S5 - BTN, NW, BTN).build());
         }
         if (tab == 2) {
             int y = MINOR.y() + 2 + ROW + Golden.S3;
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.guild.storage"), b -> send("storage", "", "", "", false))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.guild.storage"), b -> send("storage", "", "", "", false))
                     .bounds(NX, y, NW, BTN).build());
             y += BTN + Golden.S5;
-            Button take = Paper.tag(Component.translatable("gui.skyabyss.guild.take_rank." + view.takeRank()),
+            Button take = Paper.skinTag(Component.translatable("gui.skyabyss.guild.take_rank." + view.takeRank()),
                     b -> send("take", "", "", "", false, (view.takeRank() + 1) % 3, accent)).bounds(NX, y, NW, BTN).build();
             take.active = view.leader();
             addRenderableWidget(take);
             y += BTN + Golden.S5;
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.guild.banner", view.banner()), b -> send("banner", "", "", "", false))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.guild.banner", view.banner()), b -> send("banner", "", "", "", false))
                     .bounds(NX, y, NW, BTN).build());
             if (view.leader()) {
                 if (emblemTag == null && myRow() != null) {
@@ -186,7 +186,7 @@ public class GuildScreen extends Screen {
                 emblemTag.setMaxLength(GuildData.TAG_MAX);
                 emblemTag.setValue(old);
                 addRenderableWidget(emblemTag);
-                addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.guild.emblem"),
+                addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.guild.emblem"),
                         b -> send("emblem", pattern, plate, emblemTag.getValue(), false)).bounds(NX + Golden.S34 + Golden.S5, ey, NW - Golden.S34 - Golden.S5, BTN).build());
             }
         }
@@ -271,7 +271,7 @@ public class GuildScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     // 板は窓に合わせて一様に大きく描く (描くのと当たりは同じ変換: fit)
@@ -587,7 +587,9 @@ public class GuildScreen extends Screen {
         String pl = view.leader() ? plate : view.plate();
         int top = MAJOR.y() + Golden.S5;
         Golden.Box well = new Golden.Box(MX, top, Golden.S55, Golden.S55);
-        jp.revati.skyabyss.client.ui.Plate.well(g, well.x(), well.y(), well.w(), well.h());
+        jp.revati.skyabyss.client.ui.PlaceSkin wsk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+        g.fill(well.x(), well.y(), well.right(), well.bottom(), 0xFF000000 | jp.revati.skyabyss.client.inventory.GearPanel.mixRgb(wsk.face, wsk.edge, 0.55f));
+        g.fill(well.x() + 1, well.y() + 1, well.right() - 1, well.bottom() - 1, 0xFF000000 | jp.revati.skyabyss.client.inventory.GearPanel.mixRgb(wsk.face, wsk.edge, 0.3f));
         bannerItem(g, well.x() + 3, well.y() + 3, 3.0f, pat, c, a);
         GuildEmblems.Emblem em = GuildEmblems.emblem(pat);
         int px = well.right() + Golden.S8;
@@ -651,7 +653,7 @@ public class GuildScreen extends Screen {
     private static void bg(GuiGraphics g, int x, int y, int w, int h, int state, int paper) {
         boolean primary = state == jp.revati.skyabyss.client.ui.Plate.ON;
         int st = primary ? jp.revati.skyabyss.client.ui.Plate.REST : state;
-        jp.revati.skyabyss.client.ui.Plate.button(g, net.minecraft.client.Minecraft.getInstance().font, x, y, w, h, null, primary, st, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        jp.revati.skyabyss.client.ui.PlaceSkin.forScreen().card(g, x, y, w, h, primary || st == jp.revati.skyabyss.client.ui.Plate.HOVER, false, 3 + (x + y) % 11);
     }
 
     private void arrow(GuiGraphics g, int x, int y, String s, int mx, int my, Runnable run) {

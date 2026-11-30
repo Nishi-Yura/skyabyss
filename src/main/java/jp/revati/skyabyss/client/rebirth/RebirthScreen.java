@@ -66,7 +66,7 @@ public final class RebirthScreen extends Screen implements jp.revati.skyabyss.cl
         toggles.clear();
         int y = BTN_Y;
         for (Toggle t : TOGGLES) {
-            Button b = addRenderableWidget(Paper.tag(label(t), btn -> {
+            Button b = addRenderableWidget(Paper.skinTag(label(t), btn -> {
                 t.value.set(!RebirthConfig.on(t.value));
                 RebirthConfig.CLIENT_SPEC.save();
                 btn.setMessage(label(t));
@@ -74,7 +74,7 @@ public final class RebirthScreen extends Screen implements jp.revati.skyabyss.cl
             toggles.add(b);
             y += Golden.BTN + 2;
         }
-        addRenderableWidget(Paper.tag(boardLabel(), btn -> {
+        addRenderableWidget(Paper.skinTag(boardLabel(), btn -> {
             boolean now = !hidden();
             PacketDistributor.sendToServer(new RebirthNet.HiddenPayload(now));
             // 返事 (同期) を待たず見た目だけ先に替える
@@ -106,7 +106,7 @@ public final class RebirthScreen extends Screen implements jp.revati.skyabyss.cl
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override

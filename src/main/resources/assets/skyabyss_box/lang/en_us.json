@@ -34,6 +34,7 @@
   "skyabyss_box.screen.cutting": "Breaking the seal...",
   "skyabyss_box.screen.none": "You have no sealed boxes. Foes and lords drop them now and then; on a titan's back you find that titan's box.",
   "skyabyss_box.screen.skip": "Esc to skip",
+  "skyabyss_box.screen.kinds": "%s kinds of boxes",
   "skyabyss_box.screen.summary": "Opened (%s)",
   "skyabyss_box.pouch.titan": "Titan boxes",
   "skyabyss_box.pouch.rarity": "Rarity boxes",

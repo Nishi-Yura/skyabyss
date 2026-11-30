@@ -183,6 +183,13 @@ public final class PanZoomCanvas {
     }
 
     // 盤が枠より大きいときは枠の外へ出さない。小さいときは真ん中
+    // 盤の中の点 (cx, cy) を窓の真ん中へ (星座の技の木: 真ん中の星から見せる)
+    public void centerOn(double cx, double cy) {
+        panX = w / 2.0 - cx * zoom;
+        panY = h / 2.0 - cy * zoom;
+        clampPan();
+    }
+
     private void clampPan() {
         double sw = cw * zoom;
         double sh = ch * zoom;

@@ -50,5 +50,11 @@
   "gui.skyabyss.map.layer_show": "Click to show %s",
   "map.skyabyss.mark.pin": "Pin",
   "map.skyabyss.mark.pin_remove": "Middle-click or Shift+click to remove",
-  "map.skyabyss.mark.pin_mate": "%s's pin"
+  "map.skyabyss.mark.pin_mate": "%s's pin",
+  "gui.skyabyss.map.found": "Found %s%%",
+  "gui.skyabyss.map.picked": "Picked mark",
+  "gui.skyabyss.map.pick_hint": "Point at a mark on the map",
+  "gui.skyabyss.map.offshore": "At sea",
+  "gui.skyabyss.map.hint_pin": "Shift + left: pin",
+  "gui.skyabyss.map.hint_zoom": "Wheel: zoom"
 }

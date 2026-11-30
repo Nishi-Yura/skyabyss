@@ -64,6 +64,37 @@ public final class GearPanel {
         Golden.panel(g, core(coreH));
     }
 
+    // 持ち物 ID の三つの箱 (場所の皮。旅袋・封印の箱も同じ)。pose は画面の左上へ動かしてから呼ぶ
+    public static void panels(GuiGraphics g, int coreH, jp.revati.skyabyss.client.ui.PlaceSkin skin) {
+        Golden.Box l = left(coreH), r = right(coreH);
+        skin.box(g, l.x(), l.y(), l.w(), l.h(), 13);
+        skin.box(g, r.x(), r.y(), r.w(), r.h(), 17);
+        skin.box(g, CORE_X, CORE_Y, CORE_W, coreH, 19);
+    }
+
+    // 品の枠 (18 角。x, y は枠の左上) を皮の面に彫った窪みとして
+    public static void slot(GuiGraphics g, jp.revati.skyabyss.client.ui.PlaceSkin skin, int x, int y) {
+        g.fill(x, y, x + 18, y + 18, 0xFF000000 | mixRgb(skin.face, skin.edge, 0.45f));
+        g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF000000 | mixRgb(skin.face, skin.edge, 0.22f));
+        g.fill(x + 1, y + 1, x + 17, y + 2, 0xFF000000 | mixRgb(skin.face, skin.edge, 0.35f));
+    }
+
+    // 枠の縁 (x, y は枠の左上、18 角)
+    public static void slotEdge(GuiGraphics g, int x, int y, int rgb) {
+        int c = 0xFF000000 | rgb;
+        g.fill(x, y, x + 18, y + 1, c);
+        g.fill(x, y + 17, x + 18, y + 18, c);
+        g.fill(x, y, x + 1, y + 18, c);
+        g.fill(x + 17, y, x + 18, y + 18, c);
+    }
+
+    public static int mixRgb(int a, int b, float t) {
+        int r = Math.round(((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
+        int gg = Math.round(((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
+        int bl = Math.round((a & 255) * (1 - t) + (b & 255) * t);
+        return (r << 16) | (gg << 8) | bl;
+    }
+
     // ---------------------------------------------------------------- 左の板: わたし (持ち物の画面)
     public static void drawSelf(GuiGraphics g, Font font, Player p, int coreH) {
         Golden.Box b = left(coreH);
@@ -186,12 +217,19 @@ public final class GearPanel {
     }
 
     public static void addTabs(Consumer<AbstractButton> add, IntSupplier left, IntSupplier top, int selected) {
+        addTabs(add, left, top, selected, null);
+    }
+
+    // skin を渡すと、つまみを場所の皮の耳 (PlaceSkin.tab) で描く (持ち物 ID の箱の上の縁)
+    public static void addTabs(Consumer<AbstractButton> add, IntSupplier left, IntSupplier top, int selected,
+            @org.jetbrains.annotations.Nullable java.util.function.Supplier<jp.revati.skyabyss.client.ui.PlaceSkin> skin) {
         restoreCursor();
         Font font = Minecraft.getInstance().font;
         int x = CORE_X + 6;
         for (int i = 0; i < TABS; i++) {
             int w = font.width(tabName(i)) + 16;
             Tab tab = new Tab(left, top, x, w, i, i == selected);
+            tab.skin = skin;
             tab.place();
             add.accept(tab);
             x += w + 2;
@@ -204,6 +242,7 @@ public final class GearPanel {
         private final int dx;
         private final int which;
         private final boolean selected;
+        java.util.function.Supplier<jp.revati.skyabyss.client.ui.PlaceSkin> skin;
 
         Tab(IntSupplier left, IntSupplier top, int dx, int w, int which, boolean selected) {
             super(0, 0, w, TAB_H, tabName(which));
@@ -234,6 +273,10 @@ public final class GearPanel {
             int y0 = getY();
             int x1 = x0 + getWidth();
             Font font = Minecraft.getInstance().font;
+            if (skin != null) {
+                skin.get().tab(g, font, x0, top.getAsInt() + CORE_Y, getMessage(), selected, isHoveredOrFocused());
+                return;
+            }
             // 切り絵のつまみ (Paper.tab)。選んでいれば桃色
             Paper.tab(g, font, x0, top.getAsInt() + 1, getWidth(), TAB_H - 2, getMessage(), selected, isHoveredOrFocused());
         }

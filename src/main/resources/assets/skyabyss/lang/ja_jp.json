@@ -3340,5 +3340,7 @@
   "entity.skyabyss.prop_ss_mu_mine": "技の形: ss_mu_mine",
   "entity.skyabyss.prop_ss_mu_mine_burst": "技の形: ss_mu_mine_burst",
   "entity.skyabyss.prop_ss_mu_cloud": "技の形: ss_mu_cloud",
-  "entity.skyabyss.prop_ss_mu_frozen": "技の形: ss_mu_frozen"
+  "entity.skyabyss.prop_ss_mu_frozen": "技の形: ss_mu_frozen",
+  "gui.skyabyss.job_choice.starter": "始めの武器",
+  "gui.skyabyss.job_choice.first_named": "最初に覚える技: %s"
 }

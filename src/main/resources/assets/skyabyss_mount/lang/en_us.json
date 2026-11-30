@@ -81,5 +81,10 @@
   "message.skyabyss.mount.name_locked": "You can name your mount from bond II (20 km ridden)",
   "message.skyabyss.mount.named": "Named your mount \"%s\"",
   "message.skyabyss.mount.name_cleared": "Removed your mount's name",
-  "mount.skyabyss.stat.seats_now": "Seats %s"
+  "mount.skyabyss.stat.seats_now": "Seats %s",
+  "gui.skyabyss.mount.stats": "Stats",
+  "gui.skyabyss.mount.up": "Raise one tier",
+  "gui.skyabyss.mount.up_price": "Next tier: %s bell coins",
+  "gui.skyabyss.mount.owned_short": "Owned",
+  "gui.skyabyss.mount.chosen_short": "In use"
 }
