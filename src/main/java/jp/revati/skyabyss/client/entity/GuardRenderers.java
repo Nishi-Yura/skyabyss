@@ -46,11 +46,8 @@ public final class GuardRenderers {
             return r;
         });
         // 肋の射手・苔這い・水路の顎・番兵長・心臓も同じ。LowPoly.enabled = false で元のキューブの geo / GearLayer に戻る
-        event.registerEntityRenderer(ModEntities.RIB_ARCHER.get(), ctx -> {
-            LowPolyGeoRenderer<jp.revati.skyabyss.entity.RibArcher> r = new LowPolyGeoRenderer<>(ctx, "rib_archer", 1.0f);
-            r.addRenderLayer(GearLayer.lowPolyAnimated(r, "socket_off", "rib_archer_bow", mob -> mob.isDrawingBow() ? "draw" : "idle"));
-            return r;
-        });
+        // 骨棘の射手の肋骨の弓は箱の模型の受け口の骨に入っている (12/02。前のメッシュの弓 rib_archer_bow は使わない)
+        event.registerEntityRenderer(ModEntities.RIB_ARCHER.get(), ctx -> new LowPolyGeoRenderer<jp.revati.skyabyss.entity.RibArcher>(ctx, "rib_archer", 1.0f));
         event.registerEntityRenderer(ModEntities.MOSS_CRAWLER.get(), GuardRenderers::mossCrawler);
         event.registerEntityRenderer(ModEntities.WHALEBONE_CAPTAIN.get(), ctx -> {
             LowPolyGeoRenderer<jp.revati.skyabyss.entity.WhaleboneCaptain> r = new LowPolyGeoRenderer<>(ctx, "whalebone_captain", 1.0f);

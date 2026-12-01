@@ -3,9 +3,16 @@ bandit_archer
 bandit_chief
 bone_bowman
 bone_footman
+bone_gull
+bone_hauler
 bone_standard
 crystal_lizard
 feral_dog
 grain_rat
+moss_crawler
+moss_dead
 npc_artisan
+rib_archer
+rock_shell_beetle
+spine_hare
 stray_wisp
