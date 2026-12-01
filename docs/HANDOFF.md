@@ -4,6 +4,7 @@
 
 ## 今
 
+- 12/01: 敵・NPC の模型を全部作り直す話が始まった。調査と進め方は `docs/review/mob_rebuild_plan.md`（参照は Blockbench の箱 + 手描きピクセル、今は三角形メッシュ）。Blockbench（箱 + 手描き）で作ることに決まった。残りはユーザーの答え待ち（未コミット 8634 本の扱い、試作 2 体の選択）。
 - 1.1.6 は 11/29 に main へ出した（PR #26）。今は `m1-sky-pass` で防具・武器の見た目を磨いている。次のリリース（1.1.7 の PR）を出すかはユーザーが決める。
 - 防具 37 組・武器は全部 Blockbench で作り直し済み（武器は look5 218・polished 7）。11/30 夜に防具 18 組と武器 6 品に飾りを足し、12/01 にゲームで確かめた（`docs/review/armor_1201_ingame/<組>.png`、`docs/review/gear_1130_offline/weapons6_*.png`）。
 - 12/01 に書類を全部整理し、判断待ち 93 件をユーザーの答え（帳面 https://claude.ai/artifact/HSH33NUQim9TXBs55zPW45 、db `answers`）どおりに反映した。コードも決まりに合わせた（耐久・修理素材の片づけ、装飾を落とさない、技の枠 4、岩鯨の心臓の死の音、バニラの敵、紙の UI のパック B）。担当ごとの記録は side-session-notes の doc_cleanup_*.md。
