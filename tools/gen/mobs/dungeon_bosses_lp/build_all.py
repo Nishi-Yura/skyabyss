@@ -29,6 +29,11 @@ def build_one(mid, install=True):
     tris = sum(len(f.verts) - 2 for f in m.F)
     info = dict(tris=tris, atlas=size, bones=len(m.bones), glow=int(glow.sum()))
     print(mid, info, f"{time.time() - t0:.1f}s", flush=True)
+    # 箱の模型に作り直した主 (tools/models/mob/box_models.txt) へはメッシュを入れ直さない
+    box = (HERE.parents[3] / "tools/models/mob/box_models.txt")
+    if install and box.exists() and mid in box.read_text(encoding="utf-8").split():
+        print(mid, "is a box model now (tools/models/mob); not installed", flush=True)
+        install = False
     if install:
         blp.install(m, mid, size, atlas, glow, m.gaits, getattr(mod, "BOUNDS", (8, 6)))
     blp.sheet(m, atlas, glow, m.gaits, mid, info, getattr(mod, "POSES", ()))

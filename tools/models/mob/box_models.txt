@@ -1,0 +1,2 @@
+crystal_lizard
+npc_artisan

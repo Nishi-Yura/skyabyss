@@ -4,6 +4,7 @@
 
 ## 今
 
+- 12/02（コミットなし）: 敵・NPC の箱の模型の試作。旅の職人は C 砥石の荷人（`tools/models/mob/npc_artisan_final.py`、章ごとの絵 4 枚）で OK。背晶の大蜥蜴は 5 周作り直して `crystal_lizard_v5.py`（頭は `crystal_lizard_head.head2`、目の丘に描いた目）で目まで OK。取り込みは `mob_install.py`、撮影 `tools/shots/mob_box_lizard.txt`・`mob_box_anim.txt`（`/skyabyss dev anim` で技の途中を撮る）。参照と決まりは `docs/review/mob_rebuild_plan.md` の 1 章（決まり 1〜13）、絵は `docs/review/mob_rebuild/`。骨はそのまま。アニメも作り直して OK（`crystal_lizard_anim.py`・`npc_artisan_anim.py`、案 `docs/review/mob_rebuild/anim_plan_crystal_lizard.md`、前のは `tools/sources/anim_retired/`）。職人の腕は X の - で前。次: 残りの敵・NPC を同じ手順で 1 体ずつ（計画書の 3 章の順番）。
 - 12/01: 敵・NPC の模型を全部作り直す話が始まった。調査と進め方は `docs/review/mob_rebuild_plan.md`（参照は Blockbench の箱 + 手描きピクセル、今は三角形メッシュ）。Blockbench（箱 + 手描き）で作ることに決まった。残りはユーザーの答え待ち（未コミット 8634 本の扱い、試作 2 体の選択）。
 - 1.1.6 は 11/29 に main へ出した（PR #26）。今は `m1-sky-pass` で防具・武器の見た目を磨いている。次のリリース（1.1.7 の PR）を出すかはユーザーが決める。
 - 防具 37 組・武器は全部 Blockbench で作り直し済み（武器は look5 218・polished 7）。11/30 夜に防具 18 組と武器 6 品に飾りを足し、12/01 にゲームで確かめた（`docs/review/armor_1201_ingame/<組>.png`、`docs/review/gear_1130_offline/weapons6_*.png`）。

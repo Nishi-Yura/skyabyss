@@ -42,6 +42,10 @@
 - 専用サーバーを並べて立てるときは、worktree ごとに `run/server.properties` の `server-port` (と `rcon.port`) を別の番号にする (同じ番号だと起動時にポートを取れない)
 - 終わったら java を残さない。台本は最後に自分でゲームを閉じる (止まっても `timeout` 秒で閉じる)
 
+## 敵・NPC の箱の模型 (`tools/models/mob/`、12/01〜)
+
+- 設計 `<名前>_rough.py`（箱を geo の座標で 1 つずつ。骨は今の geo のまま）→ `mobkit.py` が UV・下塗り・置いた画素・発光マスクを書く → Blockbench で create_project(bedrock)・from_geo_json・create_texture（絵の絶対パス）で見て直す → `export_model`（codec bedrock）→ `python -I tools/models/mob/mob_install.py <書き出し.geo.json> <絵.png> <名前> [--textures a,b|名前:絵,...] [--glow <マスク>]`（書き出しの geo は `tools/sources/mob_box/<名前>.geo.json` に残す）。清書は `<名前>_final.py`（蜥蜴は 3 周目の `crystal_lizard_v3.py`）。模様は乱数で埋めず、`Box(art=…)`（面に 1 字 = 1 画素の絵）・`box.tiles`（小さな模様を面の幅に繰り返す）で描く。棘・結晶の房は素材 `pat: clear` の厚さ 0 の板に `art`。撮影 `tools/shots/mob_box_lizard.txt`（明るい床の昼と夜）。メッシュの json は `tools/sources/lowpoly_retired/` へ移り、箱で描かれる。済んだ名前は `box_models.txt`（古いメッシュの取り込み道具はそれを飛ばす）。撮影 `tools/shots/mob_box_trial.txt`。
+
 ## 低ポリメッシュのモデルを入れる (`tools/install/install_lowpoly.py`)
 
 ```
