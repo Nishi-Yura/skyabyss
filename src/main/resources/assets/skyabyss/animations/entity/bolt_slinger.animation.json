@@ -30,7 +30,7 @@
     },
     "animation.bolt_slinger.walk": {
       "loop": true,
-      "animation_length": 0.6666666666666666,
+      "animation_length": 0.6667,
       "bones": {
         "leg_l": {
           "rotation": [

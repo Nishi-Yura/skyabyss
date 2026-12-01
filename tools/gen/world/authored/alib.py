@@ -128,6 +128,77 @@ class Vol:
 TILE = 256
 
 
+def encode_tile(head: bytes, cols: list, total: int) -> bytes:
+    """SKYTILE2 (バイト単位で並べて gzip を効きやすくした形)。パレットが 256 を超えるときは SKYTILE1 (数も番号も 2 バイト)。
+    cols[i] は [(数, パレット), ...] か None。total は 1 列ごとの (1 + 2 * 組の数) の合計 (読む側の配列の大きさ)"""
+    npal = len(json.loads(head.decode("utf-8"))["palette"])
+    if npal > 256:
+        parts = [b"SKYTILE1", struct.pack(">i", len(head)), head, struct.pack(">i", total)]
+        for c in cols:
+            if c is None:
+                parts.append(struct.pack(">H", 0xFFFF))
+            else:
+                parts.append(struct.pack(">H", len(c)))
+                parts.append(np.array(c, dtype=">u2").tobytes() if c else b"")
+        return b"".join(parts)
+    b = bytearray(b"SKYTILE2" + struct.pack(">i", len(head)) + head + struct.pack(">i", total))
+    for c in cols:
+        if c is None:
+            b.append(0xFF)
+            continue
+        if len(c) < 0xFE:
+            b.append(len(c))
+        else:
+            b += bytes([0xFE]) + struct.pack(">H", len(c))
+        for n, i in c:
+            if n < 0xFF:
+                b.append(n)
+            else:
+                b += bytes([0xFF]) + struct.pack(">H", n)
+            b.append(i)
+    return bytes(b)
+
+
+def decode_tile(raw: bytes):
+    """encode_tile の逆 → (head の dict, cols)。SKYTILE1 / SKYTILE2 の両方を読む"""
+    magic = raw[:8]
+    assert magic in (b"SKYTILE1", b"SKYTILE2"), magic
+    (n,) = struct.unpack(">i", raw[8:12])
+    head = json.loads(raw[12:12 + n].decode("utf-8"))
+    p = 12 + n + 4
+    cols = []
+    for _ in range(TILE * TILE):
+        if magic == b"SKYTILE1":
+            (c,) = struct.unpack(">H", raw[p:p + 2])
+            p += 2
+            if c == 0xFFFF:
+                cols.append(None)
+                continue
+            arr = np.frombuffer(raw, dtype=">u2", count=c * 2, offset=p)
+            p += c * 4
+            cols.append(list(zip(arr[0::2].tolist(), arr[1::2].tolist())))
+            continue
+        c = raw[p]
+        p += 1
+        if c == 0xFF:
+            cols.append(None)
+            continue
+        if c == 0xFE:
+            (c,) = struct.unpack(">H", raw[p:p + 2])
+            p += 2
+        col = []
+        for _ in range(c):
+            ln = raw[p]
+            p += 1
+            if ln == 0xFF:
+                (ln,) = struct.unpack(">H", raw[p:p + 2])
+                p += 2
+            col.append((ln, raw[p]))
+            p += 1
+        cols.append(col)
+    return head, cols
+
+
 def write_tile(land: str, tx: int, tz: int, ids: np.ndarray, states: list, oy: int, mask: np.ndarray | None = None) -> int:
     """区画 1 枚を書く。ids[y, z, x] は 256×256 の列 (y は oy から)。mask[z, x] が False の列は組まない (生成器のまま)。
     列は「oy より下は石、oy から (数, パレット) の並び、上は空気」。返り値: ファイルの大きさ"""
@@ -161,17 +232,11 @@ def write_tile(land: str, tx: int, tz: int, ids: np.ndarray, states: list, oy: i
             cols.append(pairs)
             total += 1 + len(pairs)
     head = json.dumps({"tile": [tx, tz], "y0": oy, "palette": pal}, ensure_ascii=False).encode("utf-8")
-    parts = [b"SKYTILE1", struct.pack(">i", len(head)), head, struct.pack(">i", total)]
-    for c in cols:
-        if c is None:
-            parts.append(struct.pack(">H", 0xFFFF))
-        else:
-            parts.append(struct.pack(">H", len(c) // 2))
-            parts.append(c.astype(">u2").tobytes())
+    pcols = [None if c is None else list(zip(c[0::2].tolist(), c[1::2].tolist())) for c in cols]
     out = OUT_DIR / land
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{tx}_{tz}.bin"
-    path.write_bytes(gzip.compress(b"".join(parts), 6))
+    path.write_bytes(gzip.compress(encode_tile(head, pcols, total), 9, mtime=0))
     return path.stat().st_size
 
 
@@ -215,21 +280,7 @@ def read_tile(land: str, tx: int, tz: int):
     k = (land, tx, tz)
     if k in _TILE_CACHE:
         return _TILE_CACHE[k]
-    raw = gzip.decompress((OUT_DIR / land / f"{tx}_{tz}.bin").read_bytes())
-    assert raw[:8] == b"SKYTILE1"
-    (n,) = struct.unpack(">i", raw[8:12])
-    head = json.loads(raw[12:12 + n].decode("utf-8"))
-    p = 12 + n + 4
-    cols = []
-    for _ in range(TILE * TILE):
-        (c,) = struct.unpack(">H", raw[p:p + 2])
-        p += 2
-        if c == 0xFFFF:
-            cols.append(None)
-            continue
-        arr = np.frombuffer(raw, dtype=">u2", count=c * 2, offset=p)
-        p += c * 4
-        cols.append(list(zip(arr[0::2].tolist(), arr[1::2].tolist())))
+    head, cols = decode_tile(gzip.decompress((OUT_DIR / land / f"{tx}_{tz}.bin").read_bytes()))
     _TILE_CACHE[k] = (head["y0"], head["palette"], cols)
     return _TILE_CACHE[k]
 

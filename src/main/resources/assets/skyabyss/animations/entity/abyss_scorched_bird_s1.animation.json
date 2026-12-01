@@ -3,7 +3,7 @@
  "animations": {
   "animation.scorched_bird.idle": {
    "loop": true,
-   "animation_length": 6.6000000000000005,
+   "animation_length": 6.6,
    "bones": {
     "wing_l": {
      "rotation": [
@@ -63,7 +63,7 @@
   },
   "animation.scorched_bird.walk": {
    "loop": true,
-   "animation_length": 6.6000000000000005,
+   "animation_length": 6.6,
    "bones": {
     "wing_l": {
      "rotation": [

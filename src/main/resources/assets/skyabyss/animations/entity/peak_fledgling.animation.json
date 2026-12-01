@@ -78,7 +78,7 @@
     },
     "animation.peak_fledgling.fly": {
       "loop": true,
-      "animation_length": 0.3333333333333333,
+      "animation_length": 0.3333,
       "bones": {
         "wing_l": {
           "rotation": [

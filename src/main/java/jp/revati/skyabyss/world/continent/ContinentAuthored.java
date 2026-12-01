@@ -518,7 +518,9 @@ public final class ContinentAuthored {
             DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(new GZIPInputStream(raw, 1 << 16), 1 << 16));
             byte[] magic = new byte[8];
             in.readFully(magic);
-            if (!"SKYTILE1".equals(new String(magic, StandardCharsets.US_ASCII))) {
+            String magicText = new String(magic, StandardCharsets.US_ASCII);
+            boolean bytes = "SKYTILE2".equals(magicText); // 2: 数と番号を 1 バイトずつ並べた形 (tools/gen/world/authored/alib.py の encode_tile)
+            if (!bytes && !"SKYTILE1".equals(magicText)) {
                 throw new IOException("bad header in " + path);
             }
             byte[] json = new byte[in.readInt()];
@@ -541,15 +543,36 @@ public final class ContinentAuthored {
             int[] off = new int[TILE * TILE];
             int pos = 0;
             for (int c = 0; c < TILE * TILE; c++) {
-                int n = in.readUnsignedShort();
+                int n;
+                if (bytes) {
+                    n = in.readUnsignedByte();
+                    if (n == 0xFE) {
+                        n = in.readUnsignedShort();
+                    } else if (n == 0xFF) {
+                        n = NONE;
+                    }
+                } else {
+                    n = in.readUnsignedShort();
+                }
                 if (n == NONE) {
                     off[c] = -1;
                     continue;
                 }
                 off[c] = pos;
                 runs[pos++] = (short) n;
-                for (int i = 0; i < n * 2; i++) {
-                    runs[pos++] = (short) in.readUnsignedShort();
+                if (bytes) {
+                    for (int i = 0; i < n; i++) {
+                        int len = in.readUnsignedByte();
+                        if (len == 0xFF) {
+                            len = in.readUnsignedShort();
+                        }
+                        runs[pos++] = (short) len;
+                        runs[pos++] = (short) in.readUnsignedByte();
+                    }
+                } else {
+                    for (int i = 0; i < n * 2; i++) {
+                        runs[pos++] = (short) in.readUnsignedShort();
+                    }
                 }
             }
             return new Tile(tx * TILE, tz * TILE, y0, palette, off, runs);
