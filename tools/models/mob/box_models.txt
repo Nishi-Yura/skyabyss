@@ -1,5 +1,11 @@
 bandit
 bandit_archer
 bandit_chief
+bone_bowman
+bone_footman
+bone_standard
 crystal_lizard
+feral_dog
+grain_rat
 npc_artisan
+stray_wisp
