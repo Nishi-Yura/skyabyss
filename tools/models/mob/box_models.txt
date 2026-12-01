@@ -1,2 +1,5 @@
+bandit
+bandit_archer
+bandit_chief
 crystal_lizard
 npc_artisan
