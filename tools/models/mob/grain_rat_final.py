@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """穂かじり鼠（grain_rat）の箱の模型（12/02、全自動の 1 案で清書）。
+Blockbench（MCP）での手直し（12/02）: 耳を外へ 10° 開く・尾の先を 25° 上へ巻く・麦の穂を口から 15° 垂らす・頬と鼻先にひげを筆で 8 画素。正本は tools/sources/mob_box/grain_rat.geo.json と grain_rat_hand.bbmodel（絵は bb_texture.py で取り出す）。この設計ファイルから作り直すと手直しが消えるので、作り直すときは Blockbench で同じ直しを入れる。
   python -I tools/models/mob/grain_rat_final.py <出力フォルダ>
 草原の群れの小物。麦の穂をかじる大きな野鼠（doc 44）。前は -Z、左は +X、1 単位 = 1 画素。骨は今の geo のまま。
 形: 丸い大きな尻・低い前・ふくらんだ頬・尖った鼻先・丸い大きな耳・段で垂れる長い尾。口に麦の穂をくわえる（この敵の印）。

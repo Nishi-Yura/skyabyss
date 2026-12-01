@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """野犬（feral_dog）の箱の模型（12/02、全自動の 1 案で清書）。
+Blockbench（MCP）での手直し（12/02）: 立つ左の耳を前へ傾ける・裂けた右の耳の先を 30° 垂らす・尾の先を横へ 15° 曲げる・四つの足の前に爪を筆で 8 画素。正本は tools/sources/mob_box/feral_dog.geo.json と feral_dog_hand.bbmodel（絵は bb_texture.py で取り出す）。この設計ファイルから作り直すと手直しが消えるので、作り直すときは Blockbench で同じ直しを入れる。
   python -I tools/models/mob/feral_dog_final.py <出力フォルダ>
 草原の森の群れ。痩せた野良の犬（doc 44）。前は -Z、左は +X、1 単位 = 1 画素。骨は今の geo のまま。
 形: 深い胸と細くくびれた胴（あばらが浮く）・逆立った首の毛・長い鼻づら・立つ左の耳と裂けて垂れた右の耳・

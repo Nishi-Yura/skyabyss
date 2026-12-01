@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """骸の歩兵（bone_footman）の箱の模型（12/02、全自動の 1 案で清書）。
+Blockbench（MCP）での手直し（12/02）: 兜を 6° 斜めにかぶらせる・下あごを 12° 開く・盾の板に割れ目を筆で 7 画素。正本は tools/sources/mob_box/bone_footman.geo.json と bone_footman_hand.bbmodel（絵は bb_texture.py で取り出す）。この設計ファイルから作り直すと手直しが消えるので、作り直すときは Blockbench で同じ直しを入れる。
   python -I tools/models/mob/bone_footman_final.py <出力フォルダ>
 錆びた鎧の昔の兵。盾を構えて前から受け、横から弱い（doc 44）。共通の骨の体は bone_kit.py。
 形: 鼻当てのある丸い錆びた兜・錆びた鎖帷子（下は破れてあばらが見える）・左肩だけの肩当て・藍の前垂れ（金の鐘の印、裾が破れる）・

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """骸の旗手（bone_standard）の箱の模型（12/02、全自動の 1 案で清書）。
+Blockbench（MCP）での手直し（12/02）: 下あごを 10° 開く・紅の房を横へ振る・旗の布と横木を風で傾ける・旗に焦げを筆で 10 画素。正本は tools/sources/mob_box/bone_standard.geo.json と bone_standard_hand.bbmodel（絵は bb_texture.py で取り出す）。この設計ファイルから作り直すと手直しが消えるので、作り直すときは Blockbench で同じ直しを入れる。
   python -I tools/models/mob/bone_standard_final.py <出力フォルダ>
 亡者の野営の頭。破れた軍旗を背負う（doc 44）。骨の座標は 1.15 倍（geo の骨のまま）。共通の骨の体は bone_kit.py。
 歩兵・弓兵と形を分ける: 背の高い軍旗（藍に金の鐘、裾が裂けて焦げ穴、竿の先に金の鐘の飾り）/

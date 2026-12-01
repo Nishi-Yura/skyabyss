@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """迷い灯（stray_wisp）の箱の模型（12/02、全自動の 1 案で清書）。
+Blockbench（MCP）での手直し（12/02）: 屋根を 7° 傾ける・折れた柱の上を外へ曲げる・吊り環をひねる・屋根と柱に苔を筆で 10 画素。正本は tools/sources/mob_box/stray_wisp.geo.json と stray_wisp_hand.bbmodel（絵は bb_texture.py で取り出す）。この設計ファイルから作り直すと手直しが消えるので、作り直すときは Blockbench で同じ直しを入れる。
   python -I tools/models/mob/stray_wisp_final.py <出力フォルダ>
 草原の夜に浮く青い灯（doc 44）。前は -Z、1 単位 = 1 画素。骨は今の geo のまま（core / cage / tail / mote_a / mote_b）。
 炎の縁は十字に組んだ厚さ 0 の板（ぎざぎざの舌）。

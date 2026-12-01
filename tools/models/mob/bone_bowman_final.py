@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """骸の弓兵（bone_bowman）の箱の模型（12/02、全自動の 1 案で清書）。
+Blockbench（MCP）での手直し（12/02）: 崩れた兜をさらに 8° ずらす・下あごを 10° 開く・肩布を傾け、矢筒の旗の布切れをひねる・矢の羽を筆で。正本は tools/sources/mob_box/bone_bowman.geo.json と bone_bowman_hand.bbmodel（絵は bb_texture.py で取り出す）。この設計ファイルから作り直すと手直しが消えるので、作り直すときは Blockbench で同じ直しを入れる。
   python -I tools/models/mob/bone_bowman_final.py <出力フォルダ>
 崩れた兜の弓兵。矢に古い旗の布（doc 44）。共通の骨の体は bone_kit.py。歩兵と形を分ける:
 兜は左半分が崩れ落ちて頭骨がのぞき、右の頬当てだけが垂れる / 鎧はなく、肩から藍の破れた肩布 /
