@@ -1,0 +1,160 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: lord_rib lord_salt lord_storm ice_lord
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:lord_rib 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 5.66 -58.25 6.74 140 12
+waitchunks
+wait 80
+chat clear
+shot lord_rib_day_front
+camera minecraft:overworld -8.95 -59.18 -0.00 -90 6
+wait 20
+shot lord_rib_day_side
+camera minecraft:overworld 8.95 -59.18 -0.00 90 6
+wait 20
+shot lord_rib_day_side2
+camera minecraft:overworld 5.66 -58.25 -6.74 40 12
+wait 20
+shot lord_rib_day_back
+camera minecraft:overworld 1.98 -58.06 3.73 150 8
+wait 20
+shot lord_rib_day_head
+camera minecraft:overworld -8.95 -59.18 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 8
+shot lord_rib_attack_08
+wait 6
+shot lord_rib_attack_14
+wait 30
+cmd time set 18000
+camera minecraft:overworld 5.66 -58.25 6.74 140 12
+wait 40
+shot lord_rib_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:lord_salt 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 6.92 -57.83 8.24 140 12
+waitchunks
+wait 80
+chat clear
+shot lord_salt_day_front
+camera minecraft:overworld -10.94 -58.97 -0.00 -90 6
+wait 20
+shot lord_salt_day_side
+camera minecraft:overworld 10.94 -58.97 -0.00 90 6
+wait 20
+shot lord_salt_day_side2
+camera minecraft:overworld 6.92 -57.83 -8.24 40 12
+wait 20
+shot lord_salt_day_back
+camera minecraft:overworld 2.48 -58.42 5.09 150 8
+wait 20
+shot lord_salt_day_head
+camera minecraft:overworld -10.94 -58.97 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 8
+shot lord_salt_attack_08
+wait 6
+shot lord_salt_attack_14
+wait 30
+cmd skyabyss dev anim @e[tag=anim] closed
+wait 6
+shot lord_salt_closed_06
+wait 30
+cmd time set 18000
+camera minecraft:overworld 6.92 -57.83 8.24 140 12
+wait 40
+shot lord_salt_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:lord_storm 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 5.66 -58.45 6.74 140 12
+waitchunks
+wait 80
+chat clear
+shot lord_storm_day_front
+camera minecraft:overworld -8.95 -59.38 -0.00 -90 6
+wait 20
+shot lord_storm_day_side
+camera minecraft:overworld 8.95 -59.38 -0.00 90 6
+wait 20
+shot lord_storm_day_side2
+camera minecraft:overworld 5.66 -58.45 -6.74 40 12
+wait 20
+shot lord_storm_day_back
+camera minecraft:overworld 1.98 -59.26 4.23 150 8
+wait 20
+shot lord_storm_day_head
+camera minecraft:overworld -8.95 -59.38 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 8
+shot lord_storm_attack_08
+wait 6
+shot lord_storm_attack_14
+wait 30
+cmd skyabyss dev anim @e[tag=anim] lure
+wait 8
+shot lord_storm_lure_08
+wait 30
+cmd time set 18000
+camera minecraft:overworld 5.66 -58.45 6.74 140 12
+wait 40
+shot lord_storm_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:ice_lord 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 4.40 -59.16 5.25 140 12
+waitchunks
+wait 80
+chat clear
+shot ice_lord_day_front
+camera minecraft:overworld -6.96 -59.89 -0.00 -90 6
+wait 20
+shot ice_lord_day_side
+camera minecraft:overworld 6.96 -59.89 -0.00 90 6
+wait 20
+shot ice_lord_day_side2
+camera minecraft:overworld 4.40 -59.16 -5.25 40 12
+wait 20
+shot ice_lord_day_back
+camera minecraft:overworld 1.49 -59.50 3.67 150 8
+wait 20
+shot ice_lord_day_head
+camera minecraft:overworld -6.96 -59.89 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] swipe
+wait 8
+shot ice_lord_swipe_08
+wait 6
+shot ice_lord_swipe_14
+wait 30
+cmd skyabyss dev anim @e[tag=anim] maul
+wait 10
+shot ice_lord_maul_10
+wait 8
+shot ice_lord_maul_18
+wait 30
+cmd time set 18000
+camera minecraft:overworld 4.40 -59.16 5.25 140 12
+wait 40
+shot ice_lord_night_front
+quit

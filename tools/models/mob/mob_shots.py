@@ -98,6 +98,22 @@ SPEC = {
     'scorched_warden': (1.0, 5.0, (0, 1.9, 0.3), 2.8, [('attack', [8, 14]), ('leap', [10, 18])]),
     'reef_scuttler': (0.25, 2.4, (0, 0.3, 0.3), 1.6, [('attack', [6, 12])]),
     'forge_giant': (3.0, 16.0, (0, 6.0, 0.6), 7.0, [('hammer', [12, 22]), ('stomp', [12, 22])]),
+    'rift_armor': (1.0, 5.0, (0, 1.75, 0.3), 2.4, [('swing', [8, 14])]),
+    'rift_serpent': (1.5, 7.0, (0, 2.6, 0.3), 3.5, [('spit', [8, 14])]),
+    'rift_wing': (0.5, 3.5, (0, 0.5, 0.4), 2.0, [('dive', [8, 14])]),
+    'shade_strider': (2.0, 8.0, (0, 3.3, 0.3), 4.0, [('stomp', [8, 14]), ('fold', [8])]),
+    'elder_sentinel': (1.2, 7.0, (0, 2.2, 0.5), 3.0, [('attack', [8, 14]), ('stomp', [8, 14])]),
+    'elder_sentry': (1.0, 6.0, (0, 1.9, 0.4), 2.8, [('attack', [8, 14]), ('charge', [8, 14])]),
+    'elder_thrall': (1.0, 6.0, (0, 1.8, 0.4), 2.8, [('attack', [8, 14]), ('crack', [8, 14])]),
+    'fort_warlord': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('sweep', [8, 14]), ('leap', [10, 18])]),
+    'founder': (1.2, 7.0, (0, 2.3, 0.5), 3.0, [('thrust', [8, 14]), ('sweep', [8, 14])]),
+    'full_keeper': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('charge', [8, 14]), ('sweep', [8, 14])]),
+    'heart_warden': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('claw', [8, 14]), ('lunge', [8, 14])]),
+    'last_bellkeeper': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('slam', [8, 14]), ('wave', [8, 14])]),
+    'lord_rib': (1.5, 9.0, (0, 3.0, 0.3), 4.0, [('attack', [8, 14])]),
+    'lord_salt': (1.5, 11.0, (0, 2.5, 0.8), 5.0, [('attack', [8, 14]), ('closed', [6])]),
+    'lord_storm': (1.3, 9.0, (0, 1.8, 0.8), 4.0, [('attack', [8, 14]), ('lure', [8])]),
+    'ice_lord': (2.2, 16.0, (0, 3.2, 2.0), 6.0, [('swipe', [8, 14]), ('maul', [10, 18])]),
     'lord_ash': (2.0, 14.0, (0, 3.0, 1.0), 6.0, [('attack', [8, 14])]),
     'lava_wyrm': (3.0, 16.0, (0, 6.5, 0.8), 7.0, [('bite', [8, 14]), ('lash', [10, 18])]),
     'ember_keeper': (0.8, 4.0, (0, 1.5, 0.3), 2.4, [('telegraph', [8, 16]), ('heat', [10, 18])]),
@@ -111,9 +127,13 @@ SPEC = {
     'ash_trail': (0.35, 3.4, (0, 0.3, 0.4), 1.8, [('attack', [5, 10, 16]), ('reveal', [8])]),
     'backfire': (1.3, 4.6, (0, 1.4, 0), 2.6, [('throw', [6, 12, 18])]),
     'soot_child': (0.55, 3.4, (0, 0.6, 0.3), 2.2, [('attack', [3, 6, 9])]),
+    'heartbeat_mimic': (0.6, 3.6, (0, 0.8, 0.4), 2.0, [('lure', [6, 12]), ('bite', [6, 12])]),
+    'core_shard': (1.6, 7.0, (0, 2.4, 0), 4.0, []),
+    'fallen_plume': (1.3, 5.0, (0, 2.3, 0.2), 3.0, [('volley', [8, 16])]),
+    'plume_warden': (2.0, 8.0, (0, 3.3, 0.5), 4.0, [('charge', [8, 16])]),
 }
 # 淵・雲の描き手の敵は y 20 より下で消えるので、y 100 の台で撮る
-HIGH = {'lamp_eater', 'light_swarm', 'ceiling_walker', 'moon_scale', 'moon_core', 'mirror_bearer', 'bell_mourner', 'lamp_moth', 'lamp_eye', 'ash_striker', 'backfire', 'ash_trail', 'soot_child'}
+HIGH = {'lamp_eater', 'light_swarm', 'ceiling_walker', 'moon_scale', 'moon_core', 'mirror_bearer', 'bell_mourner', 'lamp_moth', 'lamp_eye', 'ash_striker', 'backfire', 'ash_trail', 'soot_child', 'heartbeat_mimic', 'core_shard', 'fallen_plume', 'plume_warden', 'rift_armor', 'rift_serpent', 'rift_wing', 'shade_strider', 'founder', 'last_bellkeeper', 'heart_warden'}
 
 HEAD = """world shots flat
 size 1280 720
