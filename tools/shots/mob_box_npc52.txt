@@ -1,0 +1,123 @@
+# 箱の NPC 52 体を並べて撮る（町の人は town_guest、係は attendant）
+world shots flat
+size 1920 720
+timeout 1500
+render 8
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode spectator
+cmd fill -24 -61 -10 24 -61 14 minecraft:polished_andesite destroy
+hud off
+
+cmd kill @e[type=!minecraft:player,distance=..64]
+wait 10
+cmd summon skyabyss:town_guest -9.6 -60 0.5 {Guest:"camp_pilgrim",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -7.2 -60 0.5 {Guest:"child",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -4.8 -60 0.5 {Guest:"ember_survivor",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -2.4 -60 0.5 {Guest:"ember_watch",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 0.0 -60 0.5 {Guest:"emberfort_smith",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 2.4 -60 0.5 {Guest:"emberfort_survivor",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 4.8 -60 0.5 {Guest:"fisher",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 7.2 -60 0.5 {Guest:"frostfort_fletcher",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 9.6 -60 0.5 {Guest:"frostfort_hunter",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 0 -57.8 20.3 180 8
+waitchunks
+wait 50
+shot b1_front
+camera minecraft:overworld 0 -57.8 -19.3 0 8
+wait 10
+shot b1_back
+cmd kill @e[type=!minecraft:player,distance=..64]
+wait 10
+cmd summon skyabyss:town_guest -9.6 -60 0.5 {Guest:"herbalist",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -7.2 -60 0.5 {Guest:"inner_ferryman",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -4.8 -60 0.5 {Guest:"island_ferryman",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -2.4 -60 0.5 {Guest:"isle_ferryman",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 0.0 -60 0.5 {Guest:"lightvillage_apprentice",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 2.4 -60 0.5 {Guest:"lightvillage_comber",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 4.8 -60 0.5 {Guest:"moon_past1",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 7.2 -60 0.5 {Guest:"moon_past2",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 9.6 -60 0.5 {Guest:"moon_past3",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 0 -57.8 20.3 180 8
+waitchunks
+wait 50
+shot b2_front
+camera minecraft:overworld 0 -57.8 -19.3 0 8
+wait 10
+shot b2_back
+cmd kill @e[type=!minecraft:player,distance=..64]
+wait 10
+cmd summon skyabyss:town_guest -9.6 -60 0.5 {Guest:"moon_past4",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -7.2 -60 0.5 {Guest:"mother",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -4.8 -60 0.5 {Guest:"sailor",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -2.4 -60 0.5 {Guest:"smokewatch_reader",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 0.0 -60 0.5 {Guest:"smokewatch_twin",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 2.4 -60 0.5 {Guest:"storm_elder",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 4.8 -60 0.5 {Guest:"storm_hutkeeper",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 7.2 -60 0.5 {Guest:"tide_ferryman",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 9.6 -60 0.5 {Guest:"tide_lightkeeper",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 0 -57.8 20.3 180 8
+waitchunks
+wait 50
+shot b3_front
+camera minecraft:overworld 0 -57.8 -19.3 0 8
+wait 10
+shot b3_back
+cmd kill @e[type=!minecraft:player,distance=..64]
+wait 10
+cmd summon skyabyss:town_guest -9.6 -60 0.5 {Guest:"tidefort_netmender",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -7.2 -60 0.5 {Guest:"tidefort_watch",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -4.8 -60 0.5 {Guest:"town_guide",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest -2.4 -60 0.5 {Guest:"weaver",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 0.0 -60 0.5 {Guest:"whale_bonecarver",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 2.4 -60 0.5 {Guest:"whale_lookout",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 4.8 -60 0.5 {Guest:"windmill_keeper",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:town_guest 7.2 -60 0.5 {Guest:"windmill_mossguard",NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 9.6 -60 0.5 {NoAI:1b,Role:"guide",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 0 -57.8 20.3 180 8
+waitchunks
+wait 50
+shot b4_front
+camera minecraft:overworld 0 -57.8 -19.3 0 8
+wait 10
+shot b4_back
+cmd kill @e[type=!minecraft:player,distance=..64]
+wait 10
+cmd summon skyabyss:attendant -9.6 -60 0.5 {NoAI:1b,Role:"guild_clerk",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant -7.2 -60 0.5 {NoAI:1b,Role:"innkeeper",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant -4.8 -60 0.5 {NoAI:1b,Role:"material_trader",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant -2.4 -60 0.5 {NoAI:1b,Role:"outfitter",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 0.0 -60 0.5 {NoAI:1b,Role:"perch_keeper",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 2.4 -60 0.5 {NoAI:1b,Role:"shrine_priest",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 4.8 -60 0.5 {NoAI:1b,Role:"smith",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 7.2 -60 0.5 {NoAI:1b,Role:"storage_keeper",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 9.6 -60 0.5 {NoAI:1b,Role:"survivor_ash",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 0 -57.8 20.3 180 8
+waitchunks
+wait 50
+shot b5_front
+camera minecraft:overworld 0 -57.8 -19.3 0 8
+wait 10
+shot b5_back
+cmd kill @e[type=!minecraft:player,distance=..64]
+wait 10
+cmd summon skyabyss:attendant -7.2 -60 0.5 {NoAI:1b,Role:"survivor_bone",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant -4.8 -60 0.5 {NoAI:1b,Role:"survivor_salt",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant -2.4 -60 0.5 {NoAI:1b,Role:"survivor_storm",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 0.0 -60 0.5 {NoAI:1b,Role:"tool_merchant",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 2.4 -60 0.5 {NoAI:1b,Role:"tower_keeper",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 4.8 -60 0.5 {NoAI:1b,Role:"trade_keeper",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 7.2 -60 0.5 {NoAI:1b,Role:"training_master",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 0 -57.8 16.2 180 8
+waitchunks
+wait 50
+shot b6_front
+camera minecraft:overworld 0 -57.8 -15.2 0 8
+wait 10
+shot b6_back
