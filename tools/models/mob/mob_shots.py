@@ -110,6 +110,24 @@ SPEC = {
     'full_keeper': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('charge', [8, 14]), ('sweep', [8, 14])]),
     'heart_warden': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('claw', [8, 14]), ('lunge', [8, 14])]),
     'last_bellkeeper': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('slam', [8, 14]), ('wave', [8, 14])]),
+    'pilgrim_eye': (1.0, 6.0, (0, 2.0, 0.5), 3.0, [('stare', [8, 14]), ('rain', [8, 14])]),
+    'pilgrim_hand': (1.0, 6.0, (0, 2.0, 0.5), 3.0, [('slam', [8, 14]), ('scrape', [8, 14])]),
+    'pilgrim_moon': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('pull', [8, 14]), ('sweep', [8, 14])]),
+    'pilgrim_plume': (1.0, 7.0, (0, 2.2, 0.5), 3.0, [('beat', [8, 14]), ('rain', [8, 14])]),
+    'raiju': (1.2, 9.0, (0, 2.2, 1.2), 4.0, [('claw', [8, 14]), ('pounce_leap', [8, 14])]),
+    'rewinder': (1.0, 6.0, (0, 2.0, 0.5), 3.0, [('slam', [8, 14]), ('sweep', [8, 14])]),
+    'rope_hanger': (0.8, 4.0, (0, 1.5, 0.3), 2.4, [('pull', [8, 14])]),
+    'shadow_embracer': (1.2, 8.0, (0, 2.5, 0.6), 3.5, [('grab', [8, 14]), ('throw', [8, 14])]),
+    'nameless_shape': (0.8, 5.0, (0, 1.5, 0.3), 2.4, [('shoot', [8, 14])]),
+    'past_shadow': (1.0, 6.0, (0, 1.8, 0.4), 2.8, [('mirror', [8, 14])]),
+    'shadow_stitcher': (1.0, 6.0, (0, 1.8, 0.4), 2.8, [('reach', [8, 14]), ('attack', [8, 14])]),
+    'temple_keeper': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('thrust', [8, 14]), ('whirl', [8, 14])]),
+    'thunder_owl': (1.5, 8.0, (0, 2.5, 0.8), 3.5, [('dive', [8, 14]), ('strike', [8, 14])]),
+    'tower_eye': (1.0, 6.0, (0, 2.0, 0.5), 3.0, [('stare', [8, 14]), ('rain', [8, 14])]),
+    'tower_master': (2.0, 14.0, (0, 5.0, 1.0), 6.0, [('rake', [8, 14]), ('clap', [8, 14])]),
+    'tower_moon': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('pull', [8, 14]), ('sweep', [8, 14])]),
+    'waning_blade': (1.2, 7.0, (0, 2.3, 0.5), 3.0, [('slash', [8, 14]), ('thrust', [8, 14])]),
+    'whalebone_captain': (1.5, 9.0, (0, 3.0, 0.6), 4.0, [('sweep', [8, 14]), ('slam', [8, 14])]),
     'lord_rib': (1.5, 9.0, (0, 3.0, 0.3), 4.0, [('attack', [8, 14])]),
     'lord_salt': (1.5, 11.0, (0, 2.5, 0.8), 5.0, [('attack', [8, 14]), ('closed', [6])]),
     'lord_storm': (1.3, 9.0, (0, 1.8, 0.8), 4.0, [('attack', [8, 14]), ('lure', [8])]),
@@ -133,7 +151,7 @@ SPEC = {
     'plume_warden': (2.0, 8.0, (0, 3.3, 0.5), 4.0, [('charge', [8, 16])]),
 }
 # 淵・雲の描き手の敵は y 20 より下で消えるので、y 100 の台で撮る
-HIGH = {'lamp_eater', 'light_swarm', 'ceiling_walker', 'moon_scale', 'moon_core', 'mirror_bearer', 'bell_mourner', 'lamp_moth', 'lamp_eye', 'ash_striker', 'backfire', 'ash_trail', 'soot_child', 'heartbeat_mimic', 'core_shard', 'fallen_plume', 'plume_warden', 'rift_armor', 'rift_serpent', 'rift_wing', 'shade_strider', 'founder', 'last_bellkeeper', 'heart_warden'}
+HIGH = {'lamp_eater', 'light_swarm', 'ceiling_walker', 'moon_scale', 'moon_core', 'mirror_bearer', 'bell_mourner', 'lamp_moth', 'lamp_eye', 'ash_striker', 'backfire', 'ash_trail', 'soot_child', 'heartbeat_mimic', 'core_shard', 'fallen_plume', 'plume_warden', 'rift_armor', 'rift_serpent', 'rift_wing', 'shade_strider', 'founder', 'last_bellkeeper', 'heart_warden', 'pilgrim_eye', 'pilgrim_hand', 'pilgrim_moon', 'pilgrim_plume', 'rewinder', 'tower_eye', 'tower_master', 'tower_moon'}
 
 HEAD = """world shots flat
 size 1280 720
