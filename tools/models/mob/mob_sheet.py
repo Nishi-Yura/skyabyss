@@ -41,7 +41,15 @@ for f in files:
         lab = LABEL[key]
     else:
         anim, _, t = key.rpartition('_')
-        lab = f'{anim} の途中（{int(t)} tick）'
+        side = {'front': '前', 'side': '横'}
+        if t.isdigit():
+            lab = f'{anim} の途中（{int(t)} tick）'
+        elif anim.startswith('form'):
+            lab = f'形 {anim[4:]}（{side.get(t, t)}）'   # mob_shots.py の forms: の絵
+        elif anim == 'statue':
+            lab = f'像（{side.get(t, t)}）'
+        else:
+            lab = key
     tiles.append((lab, im))
 LH, TH = 24, 36 if a.title else 0
 th = tiles[0][1].height + LH

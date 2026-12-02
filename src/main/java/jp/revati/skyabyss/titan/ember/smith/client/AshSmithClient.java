@@ -6,7 +6,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import jp.revati.skyabyss.SkyAbyss;
-import jp.revati.skyabyss.client.entity.GearLayer;
 import jp.revati.skyabyss.client.lowpoly.LowPoly;
 import jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer;
 import jp.revati.skyabyss.titan.ember.smith.AshSmith;
@@ -115,10 +114,6 @@ public final class AshSmithClient {
             // 低ポリ (client/lowpoly)。LowPoly.enabled = false で元のキューブの geo / GearLayer に戻る
             super(context, "ash_smith", 1.0f);
             addRenderLayer(new GlowLayer(this));
-            addRenderLayer(new GearLayer<>(this, "socket_main", "smith_hammer", s -> "idle").activeWhen(() -> !LowPoly.enabled));
-            addRenderLayer(new GearLayer<>(this, "socket_off", "smith_tongs", s -> "idle").activeWhen(() -> !LowPoly.enabled));
-            addRenderLayer(GearLayer.lowPoly(this, "socket_main", "smith_hammer"));
-            addRenderLayer(GearLayer.lowPoly(this, "socket_off", "smith_tongs"));
             this.shadowRadius = 1.4f;
         }
 

@@ -1,0 +1,5 @@
+# 手順 1 のラフの進み（area_* は範囲攻撃の模型なので外した）。済 = 終わった組、走 = 動いている組
+済 敵の組すべて・NPC npc01-18（一覧 phase1_all_1〜4.png・phase1_npc_1〜2.png）
+走 なし（手順 1 は済み。次は手順 2 の Blockbench 清書）
+（other01 = bell_hare bell_hermit bell_mourner）
+

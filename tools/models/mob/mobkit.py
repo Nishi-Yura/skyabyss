@@ -268,3 +268,187 @@ def build(boxes, mats, bones_geo, out_geo, out_png, ppu, ident, glow_png=None, t
         elif Path(glow_png).exists():
             Path(glow_png).unlink()
     return width, H, len(boxes)
+
+
+def seg(name, bone, a, b, h, w, mat, **kw):
+    """a から b へ伸びる角材（geo の座標）。断面は高さ h・幅 w。Blockbench と同じ回し方（x 反転・ZYX）で向きを合わせる（12/02）。
+    脚・腕・角・尾の節など、斜めの部品はこれで端から端へ置く（回す角度を手で探さない）。"""
+    dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    ln = math.sqrt(dx * dx + dy * dy + dz * dz)
+    ux, uy, uz = -dx / ln, dy / ln, dz / ln
+    rb = math.degrees(math.asin(max(-1, min(1, -uz))))
+    rc = math.degrees(math.atan2(uy, ux))
+    ax = -a[0]
+    frm = [-(ax + ln), a[1] - h / 2, a[2] - w / 2]
+    to = [-ax, a[1] + h / 2, a[2] + w / 2]
+    return Box(name, bone, frm, to, mat, rot=[0, -rb, rc], pivot=list(a), **kw)
+
+
+def dbl(lines, k=2):
+    """1 字 = 1 単位で描いた art を ppu k 用に k 倍へ広げる（12/02。art は引き伸ばされないので ppu 2 ではこれを通す）"""
+    return [''.join(c * k for c in ln) for ln in lines for _ in range(k)]
+
+
+
+# ---- 12/02 手順 2: 組ごとの小道具（ash_kit・ember07_kit・ferry_kit・npc*_kit など）から共通にした部分 ----
+# 上の関数（mirror・seg・build など）は変えない（承認済みの模型の出力を保つ）。新しい設計はこちらを使う。
+
+FACES = ('north', 'south', 'east', 'west', 'up', 'down')
+FI = {f: i for i, f in enumerate(FACES)}
+
+
+def ramp(c0, c1, n=8):
+    """2 色（'#rrggbb'）のあいだの n 段"""
+    a, b = hexrgb(c0), hexrgb(c1)
+    return ['#%02x%02x%02x' % tuple(int(a[k] + (b[k] - a[k]) * i / (n - 1)) for k in range(3)) for i in range(n)]
+
+
+def mat(c0, c1, pat='plain', noise=0.4, **kw):
+    """素材の辞書（ramp は c0→c1 の 8 段）"""
+    m = {'ramp': ramp(c0, c1), 'pat': pat, 'noise': noise}
+    m.update(kw)
+    return m
+
+
+def geo_pt(p, rot, pivot):
+    """geo の座標の点 p を、箱の rot・pivot（geo の書き方）で回した先。geo_preview と同じ式"""
+    from geo_preview import rot_about, bb_rot, bb_piv
+    q = rot_about([-p[0], p[1], p[2]], bb_rot(rot), bb_piv(pivot))
+    return [-q[0], q[1], q[2]]
+
+
+def rod_up(name, bone, a, b, w, d, mat, ext0=0.0, ext1=0.0, **kw):
+    """a から b へ伸びる角材。箱の長さを Y に取り、X と Y だけで回す（断面は転がらない）。
+    断面は幅 w（X）・奥行き d（Z）。立った棒・腕・脚・杖向き。ext0/ext1 で両端を延ばして継ぎ目に沈める。"""
+    dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    ln = math.sqrt(dx * dx + dy * dy + dz * dz)
+    ux, uy, uz = dx / ln, dy / ln, dz / ln
+    s = math.sqrt(max(0.0, 1 - uy * uy))
+    if uz < 0:
+        s = -s
+    th = math.atan2(s, uy)
+    ph = math.atan2(-ux / s, uz / s) if abs(s) > 1e-6 else 0.0
+    rx, ry = -math.degrees(th), -math.degrees(ph)
+    return Box(name, bone, [a[0] - w / 2, a[1] - ext0, a[2] - d / 2], [a[0] + w / 2, a[1] + ln + ext1, a[2] + d / 2],
+               mat, rot=[round(rx, 2), round(ry, 2), 0], pivot=list(a), **kw)
+
+
+def rod_fwd(name, bone, a, b, h, w, mat, ext0=0.0, ext1=0.0, **kw):
+    """a から b へ伸びる角材。箱の長さを Z に取り、X（上下の傾き）と Y（左右の向き）だけで回す（断面は転がらない）。
+    断面は高さ h（Y）・幅 w（X）。寝た棒・首・尾・とぐろ・火ばさみ向き。seg は Z を含む向きで断面が転がるので、こちらを使う。"""
+    dx, dy, dz = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    ln = math.sqrt(dx * dx + dy * dy + dz * dz)
+    rx = math.degrees(math.asin(max(-1, min(1, dy / ln))))
+    ry = math.degrees(math.atan2(dx, dz))
+    return Box(name, bone, [a[0] - w / 2, a[1] - h / 2, a[2] - ext0], [a[0] + w / 2, a[1] + h / 2, a[2] + ln + ext1],
+               mat, rot=[rx, ry, 0], pivot=list(a), **kw)
+
+
+def forearm(name, bone, elbow, hand, w, mat, over=0.8, **kw):
+    """肘（骨の支点）から手（受け口の支点）への前腕。肘の側を over だけ延ばして袖に沈める"""
+    v = [elbow[i] - hand[i] for i in range(3)]
+    ln = math.sqrt(sum(c * c for c in v))
+    a = [elbow[i] + v[i] / ln * over for i in range(3)]
+    return rod_up(name, bone, a, hand, w, w, mat, **kw)
+
+
+def side_bone(bone):
+    """左右の骨の名前を返す（legL↔legR、prop_l↔prop_r）。左右のない骨はそのまま"""
+    if len(bone) > 1 and bone[-1] in 'LR' and bone[-2].islower():
+        return bone[:-1] + {'L': 'R', 'R': 'L'}[bone[-1]]
+    if bone.endswith(('_l', '_r')):
+        return bone[:-1] + {'l': 'r', 'r': 'l'}[bone[-1]]
+    return bone
+
+
+def mirror_lr(b, name=None, bone=None):
+    """mirror に、east/west の絵の前後の反転を足した左右の写し（mirror は前後が逆になる。decal は mirror のまま）。
+    名前は _l→_r（無ければ _m を足す）、骨は side_bone"""
+    if name is None:
+        name = b.name[:-2] + '_r' if b.name.endswith('_l') else b.name + '_m'
+    m = mirror(b, name, bone or side_bone(b.bone))
+    for f in ('east', 'west'):
+        if f in m.art:
+            lines, pal, gl = m.art[f]
+            m.art[f] = ([ln[::-1] for ln in lines], pal, gl)
+    return m
+
+
+def pair(*boxes):
+    """箱とその左右の写しを並べたリスト"""
+    out = []
+    for b in boxes:
+        out += [b, mirror_lr(b)]
+    return out
+
+
+def grid(w, h, fn):
+    """fn(x, y) -> 1 字 の w×h の絵"""
+    return [''.join(fn(x, y) for x in range(w)) for y in range(h)]
+
+
+def draw(b, face, fn, pal, glow='', ppu=1):
+    """fn(x, y, w, h) -> 1 字（'.' は下地のまま）で面いっぱいの絵を作り b.art へ入れる。b を返す"""
+    w, h = face_wh(b, ppu)[FI[face]]
+    b.art[face] = (grid(w, h, lambda x, y: fn(x, y, w, h)), pal, glow)
+    return b
+
+
+def fit(b, face, lines, pal, glow='', ppu=1, flip=False):
+    """絵を面の画素の大きさへ近い画素で引き伸ばして b.art[face] に入れる（flip で左右を返す）。b を返す"""
+    w, h = face_wh(b, ppu)[FI[face]]
+    src = [ln[::-1] for ln in lines] if flip else lines
+    b.art[face] = ([''.join(src[int(y * len(src) / h)][int(x * len(src[0]) / w)] for x in range(w))
+                    for y in range(h)], pal, glow)
+    return b
+
+
+def both(b, face, lines, pal, glow='', ppu=1):
+    """向かい合う面（east/west・north/south）の両方へ fit。もう一方は左右を返す"""
+    opp = {'east': 'west', 'west': 'east', 'north': 'south', 'south': 'north'}[face]
+    fit(b, face, lines, pal, glow, ppu)
+    return fit(b, opp, lines, pal, glow, ppu, flip=True)
+
+
+def check_art(boxes, mats, ppu):
+    """art の行数・列数が面の大きさに合うか確かめる（build は合わない絵を黙って切る）。透ける板（pat clear）は除く"""
+    bad = []
+    for b in boxes:
+        if mats[b.mat].get('pat') == 'clear':
+            continue
+        for f, (lines, _, _) in b.art.items():
+            w, h = face_wh(b, ppu)[FI[f]]
+            if len(lines) != h or any(len(ln) != w for ln in lines):
+                bad.append(f'{b.name}.{f}: 絵 {len(lines[0]) if lines else 0}x{len(lines)} / 面 {w}x{h}')
+    assert not bad, '絵の大きさが面と合わない:\n' + '\n'.join(bad)
+
+
+def unplane(boxes, eps=0.05):
+    """回していない箱どうしで同じ向きの面が同じ平面に重なるとゲームでちらつく。小さい方の箱のその面を eps だけ外へ出す"""
+    flat = [b for b in boxes if not b.rot]
+    vol = lambda b: b.size()[0] * b.size()[1] * b.size()[2]
+    for _ in range(4):
+        moved = False
+        for i, a in enumerate(flat):
+            for c in flat[i + 1:]:
+                for ax in range(3):
+                    if not all(min(a.to[k], c.to[k]) - max(a.frm[k], c.frm[k]) > 1e-6 for k in range(3) if k != ax):
+                        continue
+                    s = c if vol(c) <= vol(a) else a
+                    if abs(a.frm[ax] - c.frm[ax]) < 1e-6:
+                        s.frm[ax] -= eps
+                        moved = True
+                    if abs(a.to[ax] - c.to[ax]) < 1e-6:
+                        s.to[ax] += eps
+                        moved = True
+        if not moved:
+            break
+    return boxes
+
+
+def darken(mats, pal, k, keep=''):
+    """段の姿（形 2 歪み・3 崩れ。doc 36 §4.2）の模様を暗くする。k は 0.82・0.66 など。光る素材・透ける板と keep の字は変えない"""
+    dk = lambda h: '#%02x%02x%02x' % tuple(int(int(h[i:i + 2], 16) * k) for i in (1, 3, 5))
+    m2 = {n: (dict(m, ramp=[dk(c) for c in m['ramp']]) if not m.get('glow') and m.get('pat') != 'clear' else m) for n, m in mats.items()}
+    p2 = {c: (h if c in keep else dk(h)) for c, h in pal.items()}
+    return m2, p2

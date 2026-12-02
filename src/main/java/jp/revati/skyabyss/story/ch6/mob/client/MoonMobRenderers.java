@@ -69,6 +69,12 @@ public final class MoonMobRenderers {
             this.name = name;
         }
 
+        // 段ごとの形 (LowPolyGeoRenderer.stageGeo。2026-12-02)
+        @Override
+        public ResourceLocation getModelResource(T mob) {
+            return LowPolyGeoRenderer.stageGeo(name, STAGE_SUFFIX[Math.max(0, Math.min(2, mob.stage() - 1))], super.getModelResource(mob));
+        }
+
         @Override
         public ResourceLocation getTextureResource(T mob) {
             ResourceLocation low = ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID,

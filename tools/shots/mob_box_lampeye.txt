@@ -1,0 +1,31 @@
+world cloudsea_lampeye
+size 1280 720
+timeout 3000
+render 10
+cmd gamemode spectator
+camera 0 -55 0 180 0
+waitchunks
+hud off
+wait 300
+cmd skyabyss cinematic stop
+close
+wait 20
+cmd skyabyss cloudsea enter
+wait 200
+cmd tp @s 3 125 -315
+waitchunks 200
+wait 60
+cmd summon skyabyss:net_caster 1.5 121 -318 {NoAI:1b,Rotation:[200f,0f],PersistenceRequired:1b}
+wait 60
+cmd summon skyabyss:lamp_eye 3 122 -326 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+camera 3 123 -312 180 4
+wait 30
+shot lamp_eye_front
+camera 12 123 -326 90 4
+wait 20
+shot lamp_eye_side
+camera 3 124 -319 175 2
+wait 20
+shot lamp_eye_close
+quit

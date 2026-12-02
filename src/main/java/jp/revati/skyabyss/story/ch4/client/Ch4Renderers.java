@@ -28,7 +28,7 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 
 // 四章の地上の敵の描画 (素材は tools/gen/ch4/gen_ch4_ground_mobs.py) と、目的の帯の行き先 (SiteTargets.bind)。
 //   熾り蟲・灰ひきずり: 低ポリ (GeckoLib の骨とアニメ + 骨ごとのメッシュ)。灰ひきずりは丸まっている間、脚を隠す (燠虫と同じ)
-//   灰被りの屑・古い灰被り: 骨は灰被りのもの (geo/entity/ash_thrall_lowpoly)、メッシュとアトラスは自分のもの (lowpoly/<id>)。
+//   灰被りの屑・古い灰被り: 灰被りの骨。geo は自分のもの (geo/entity/<id>_lowpoly。屑は箱の模型で火掻き棒も箱、古い灰被りは骨の写し + メッシュ lowpoly/<id>)。
 //     殻のある姿と燃え上がった姿で、アトラス (<id> / <id>_flared) と見せる骨 (crust_* / flare_*) を替える (灰被りと同じ)。
 //     アニメは屑 = 灰被りのもの、古い灰被り = 自分のもの (灰被り + 亀裂・熱の波)。大きさは描画の倍率 (屑 0.85、古い灰被り 1.15)
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
@@ -45,7 +45,7 @@ public final class Ch4Renderers {
         // 熾り蟲は小さいので 1.5 倍で描く (群れで床を這うのが暗がりでも見えるように)
         event.registerEntityRenderer(Ch4Setup.CINDER_MITE.get(), ctx -> new Mob<>(ctx, new LowPolyGeoRenderer.Model<>("cinder_mite"), "cinder_mite", 1.5f, 0.3f));
         event.registerEntityRenderer(Ch4Setup.ASH_DRAGGER.get(), DraggerRenderer::new);
-        event.registerEntityRenderer(Ch4Setup.ASH_HUSK.get(), ctx -> new ThrallVariant<>(ctx, "ash_husk", "ash_thrall", "ash_husk_poker", 0.85f, 0.4f));
+        event.registerEntityRenderer(Ch4Setup.ASH_HUSK.get(), ctx -> new ThrallVariant<>(ctx, "ash_husk", "ash_thrall", null, 0.85f, 0.4f));
         event.registerEntityRenderer(Ch4Setup.ELDER_THRALL.get(), ctx -> new ThrallVariant<>(ctx, "elder_thrall", "elder_thrall", "elder_rake", 1.15f, 0.6f));
     }
 
@@ -114,7 +114,7 @@ public final class Ch4Renderers {
     static final List<String> FLARE = List.of("flare_body", "flare_head");
 
     static final class VariantModel<T extends AshThrall> extends LowPolyGeoRenderer.Model<T> {
-        private final ResourceLocation lowGeo = id("geo/entity/ash_thrall_lowpoly.geo.json");
+        private final ResourceLocation lowGeo;
         private final ResourceLocation debugGeo = id("geo/entity/ash_thrall_lowpoly_debug.geo.json");
         private final ResourceLocation anim;
         private final ResourceLocation flaredLow;
@@ -124,6 +124,8 @@ public final class Ch4Renderers {
         VariantModel(String name, String animName) {
             super(name);
             this.anim = id("animations/entity/" + animName + ".animation.json");
+            // 名前ごとの geo (12/02〜: ash_husk は箱の模型、elder_thrall は灰被りの骨の写し。ash_thrall_lowpoly は灰被りの箱になった)
+            this.lowGeo = id("geo/entity/" + name + "_lowpoly.geo.json");
             this.flaredLow = id("textures/lowpoly/" + name + "_flared.png");
             this.flared = id("textures/entity/" + name + "_flared.png");
             this.cubeGeo = id("geo/entity/" + name + ".geo.json");
@@ -156,7 +158,10 @@ public final class Ch4Renderers {
         ThrallVariant(EntityRendererProvider.Context ctx, String name, String animName, String gear, float scale, float shadow) {
             super(ctx, new VariantModel<>(name, animName), name, scale, shadow);
             addRenderLayer(new GearLayer<>(this, "socket_main", "ash_poker", mob -> "idle").activeWhen(() -> !LowPoly.enabled));
-            addRenderLayer(GearLayer.lowPoly(this, "socket_main", gear));
+            // 持ち物が箱で模型に組み込まれた体 (ash_husk) は gear = null で、メッシュの持ち物を描かない
+            if (gear != null) {
+                addRenderLayer(GearLayer.lowPoly(this, "socket_main", gear));
+            }
         }
 
         @Override

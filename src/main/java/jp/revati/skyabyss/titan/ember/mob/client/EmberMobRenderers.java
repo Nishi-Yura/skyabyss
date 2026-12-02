@@ -27,7 +27,7 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 
 // 余燼の背の敵の描画 (素材は tools/install/install_ember_mobs.py)。GeckoLib のモデルと、熾・割れ目・目を暗闇で光らせる層。
 // 灰被り: 殻のある姿と燃え上がった姿で、テクスチャ (ash_thrall / ash_thrall_flared) と見せる骨 (crust_* / flare_*) を替える。
-//         火掻き棒は別のモデル (geo/gear/ash_poker) を受け口 socket_main に付ける。
+//         火掻き棒は低ポリでは箱で模型の socket_main に組み込み済み (12/02)。キューブのときだけ別のモデル (geo/gear/ash_poker)。
 // 燠虫: 丸まっている間は脚・触角・尾肢・節の間の膜を隠す (玉の内側にしまう)。
 // 死ぬときはバニラの「横に倒れる」回転をせず、モデルの死のアニメーションで倒れる
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
@@ -93,7 +93,6 @@ public final class EmberMobRenderers {
         ThrallRenderer(EntityRendererProvider.Context ctx) {
             super(ctx, new ThrallModel(), EmberIds.ASH_THRALL, 0.45f);
             addRenderLayer(new GearLayer<>(this, "socket_main", "ash_poker", mob -> "idle").activeWhen(() -> !LowPoly.enabled));
-            addRenderLayer(GearLayer.lowPoly(this, "socket_main", "ash_poker"));
         }
 
         @Override

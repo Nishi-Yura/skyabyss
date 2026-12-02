@@ -92,8 +92,13 @@ def main():
     ap.add_argument("--gear", action="append", default=[],
                     help="MESH.json:ATLAS.png:NAME:SOCKET - a separate socket mesh with its own atlas (vertices relative to the socket pivot)")
     a = ap.parse_args()
+    # 箱の模型に作り直した敵（tools/models/mob/box_models.txt）はメッシュで上書きしない
+    boxlist = os.path.join(ROOT, "tools", "models", "mob", "box_models.txt")
+    if os.path.exists(boxlist) and (a.geo_name or a.name) in set(l.strip() for l in open(boxlist, encoding="utf-8")):
+        print("skip %s (box model)" % a.name)
+        return
 
-    rough = os.path.join(ROOT, "docs", "review", "lowpoly_roughs")
+    rough =os.path.join(ROOT, "docs", "review", "lowpoly_roughs")
     mesh_path = a.mesh or os.path.join(rough, a.name + "_lowpoly_mesh.json")
     atlas_path = a.atlas or os.path.join(rough, a.name + "_lowpoly_atlas.png")
     mesh = json.load(open(mesh_path, encoding="utf-8"))

@@ -24,7 +24,96 @@ SPEC = {
     'bone_hauler': (0.6, 3.6, (0, 0.6, 0.6), 2.4, [('startle', [3, 6])]),
     'moss_dead': (1.1, 4.6, (0, 1.9, 0), 2.6, [('slam', [10, 18, 22, 30]), ('spores', [14, 24, 27])]),
     'spine_hare': (0.5, 3.3, (0, 0.6, 0.45), 2.3, [('shoot', [8, 15, 19, 25])]),
+    'sand_burrower': (0.25, 2.6, (0, 0.25, 0.5), 1.6, [('bite', [8, 15, 18, 21]), ('leap', [3, 6])], 'Buried:0b,'),
+    'bubble_puffer': (0.5, 3.6, (0, 0.5, 0.4), 2.6, [('attack', [4, 8, 12]), ('inflate', [4, 7])]),
+    'cave_jelly': (1.5, 4.4, (0, 2.0, 0), 2.8, [('pulse', [5, 11, 17])]),
+    'drowned_sailor': (1.1, 4.0, (0, 1.85, -0.1), 2.0, [('throw', [6, 12, 18])]),
+    'jelly_priestess': (3.4, 11.0, (0, 3.0, -0.2), 4.5, [('lash', [8, 14, 20]), ('pulse', [10, 20])]),
+    'coral_thrall': (1.1, 4.0, (0, 1.8, 0.3), 2.0, [('attack', [5, 9, 14])]),
+    'mist_angler': (1.3, 4.6, (0, 1.9, -0.2), 2.4, [('net', [6, 14, 22]), ('sway', [8, 16])]),
+    'mist_bird': (0.7, 3.6, (0, 0.7, -0.4), 1.8, []),
+    'net_caster': (1.1, 4.0, (0, 1.8, -0.2), 2.0, [('cast', [6, 14, 22]), ('strike', [4, 9])]),
+    'pearl_otter': (0.35, 2.8, (0, 0.4, -0.5), 1.6, [('run', [5, 10])]),
+    'shell_hare': (0.45, 2.8, (0, 0.5, -0.4), 1.6, [('slam', [6, 12, 20])]),
+    'shell_octopus': (3.0, 15.0, (0, 2.2, 2.4), 6.0, [('slam', [8, 16, 24]), ('sweep', [8, 16, 24])]),
+    'shore_warden': (1.7, 5.6, (0, 2.5, 0.3), 2.4, [('thrust', [5, 10, 16]), ('ring', [8, 16])]),
+    'tide_crab': (1.0, 6.0, (0, 1.4, 0.9), 2.6, [('slam', [8, 16, 24]), ('spray', [8, 16])]),
+    'bone_mortar': (1.0, 6.4, (-0.3, 1.3, 0.8), 3.0, [('aim', [3, 8]), ('fire', [3, 6, 10])]),
+    'bone_roller': (0.4, 3.6, (0, 0.4, 0.6), 2.4, [('roll', [8, 20, 34])]),
+    'bone_sentinel': (1.1, 4.4, (0, 1.65, 0.3), 2.2, [('attack', [4, 8, 11]), ('block', [4, 9])]),
+    'pit_digger': (1.1, 5.4, (0, 1.75, 0.4), 2.8, [('swing', [6, 14, 20])]),
+    'horn_beetle': (0.6, 5.6, (0, 0.8, 1.2), 3.2, [('bolt', [8, 18, 26])]),
+    'drift_hermit': (0.35, 2.6, (0, 0.3, 0.35), 1.5, [('spit', [6, 12]), ('hide', [12])]),
+    'crystal_eye': (1.15, 3.8, (0, 1.15, 0.3), 2.0, [('gaze', [8, 20, 28])]),
+    'moss_roller': (0.35, 3.0, (0, 0.4, 0.5), 1.8, [('roll', [4, 9])]),
+    'cliff_creeper': (0.6, 3.6, (0, 0.5, 0.5), 2.2, [('throw', [5, 10, 14]), ('attack', [4, 8])]),
+    'dust_crawler': (0.25, 3.6, (0, 0.25, 0.7), 2.2, [('attack', [3, 6]), ('leap', [4, 9])]),
+    'push_stone': (0.9, 3.6, (0, 0.9, 0), 2.2, [('charge', [6, 14]), ('push', [3, 6])]),
+    'tide_beckoner': (2.6, 20.0, (0, 3.4, 2.4), 6.0, [('slam_raise', [6, 12, 20]), ('beckon', [8, 16])]),
+    'young_tide_shell': (1.4, 22.0, (0, 1.6, 5.4), 6.0, []),
+    'whale_chaser': (1.1, 6.0, (0, 1.75, 0.2), 2.4, []),
+    'skiff': (0.4, 3.4, (0, 0.6, -0.8), 1.8, []),
+    'tidepool_clam': (0.3, 3.0, (0, 0.35, 0.45), 1.8, [('open', [5, 10, 16]), ('pinch', [2, 4, 10])]),
+    'bolt_slinger': (0.9, 4.4, (0, 1.6, 0.35), 2.2, [('throw', [6, 12, 18])]),
+    'bolt_weasel': (0.3, 3.0, (0, 0.35, 0.6), 1.8, [('run', [10, 20])]),
+    'crag_tortoise': (0.6, 4.6, (0, 0.45, 0.85), 2.4, [('ram', [5, 12]), ('guard', [8])]),
+    'static_moth': (0.5, 2.8, (0, 0.5, 0.4), 1.6, [('attack', [4, 8])]),
+    'static_puff': (0.55, 3.2, (0, 0.6, 0.35), 1.8, [('charge', [30, 70]), ('discharge', [4])]),
+    'storm_jelly': (2.2, 6.2, (0, 2.9, 0), 3.0, [('charge', [8, 18]), ('burst', [5])]),
+    'feather_warden': (1.4, 7.6, (0, 2.1, 0.4), 3.0, [('attack', [5, 10]), ('dive', [4])]),
+    'thunder_supplicant': (1.4, 7.2, (0, 2.1, 0.3), 3.0, [('cast', [8, 16]), ('attack', [5])]),
+    'lightning_gleaner': (0.9, 4.0, (0, 1.45, 0.35), 2.0, [('peck', [8, 14])]),
+    'peak_fledgling': (0.4, 3.0, (0, 0.6, 0.3), 1.8, [('stagger', [8])]),
+    'circuit_stake': (1.3, 6.0, (0, 2.5, 0.1), 3.0, [('pulse', [6, 12])]),
+    'thunder_wolf': (0.9, 4.6, (0, 1.1, 0.8), 2.4, [('bite', [6, 12, 16]), ('howl', [12])]),
+    'ash_dragger': (0.3, 2.6, (0, 0.3, 0.55), 1.6, [('curl', [3, 6]), ('rolling', [4])]),
+    'cinder_mite': (0.2, 1.8, (0, 0.2, 0.25), 1.2, [('attack', [2, 4, 6])]),
+    'cinder_roller': (0.45, 4.2, (0, 0.4, -0.9), 2.4, [('curl', [3, 6]), ('dizzy', [10])]),
+    'ember_jackal': (0.8, 4.0, (0, 1.0, 0.6), 2.2, [('bite', [6, 12, 16]), ('howl', [12])]),
+    'ember_mole': (0.4, 3.0, (0, 0.4, 0.5), 1.8, [('dig', [6, 12]), ('emerge', [6])]),
+    'ember_moth': (0.6, 3.0, (0, 0.6, -0.3), 1.8, [('attack', [3, 6])]),
+    'ash_whirl': (1.0, 4.4, (0, 1.5, 0.5), 2.4, [('spin', [8, 16]), ('burst', [6, 12])]),
+    'basalt_scorpion': (0.6, 4.2, (0, 0.6, 0.9), 2.4, [('strike', [8, 16, 22]), ('guard', [6])]),
+    'bellows_imp': (0.9, 3.8, (0, 1.3, 0.3), 2.0, [('breath', [10, 24]), ('poke', [6, 12, 18])]),
+    'ember_spitter': (0.45, 3.0, (0, 0.6, 0.6), 1.8, [('spit', [8, 16, 22]), ('puff', [6])]),
+    'lava_slug': (0.5, 3.8, (0, 0.6, 1.0), 2.0, [('bite', [6, 12, 18])]),
+    'ash_thrall': (1.3, 5.0, (0, 2.1, 0.3), 2.6, [('attack', [6, 12, 18]), ('shell_break', [6, 14])]),
+    'ash_husk': (1.1, 4.4, (0, 1.8, 0.3), 2.4, [('attack', [6, 12, 18])]),
+    'ash_striker': (1.4, 7.0, (0, 1.8, 0), 3.2, [('slam', [10, 18, 26])]),
+    'ash_smith': (2.2, 10.0, (0, 4.0, 0.5), 4.5, [('slam', [14, 24, 34])]),
+    'ox_smith': (1.4, 6.0, (0, 2.6, 0.3), 3.0, [('slam', [10, 20]), ('bash', [8, 14])]),
+    'bell_hare': (0.3, 2.2, (0, 0.4, 0.4), 1.6, [('run', [6, 12])]),
+    'bell_hermit': (0.7, 5.0, (0, 0.9, 0.8), 2.6, [('pinch', [8, 14]), ('spin', [10, 18])]),
+    'bell_mourner': (1.0, 4.2, (0, 1.7, 0.2), 2.4, [('ring', [8, 16]), ('strike', [8, 14])]),
+    'moon_leaper': (0.7, 4.0, (0, 0.8, 0.5), 2.2, [('leap', [6, 12]), ('attack', [6, 12])]),
+    'lamp_moth': (0.5, 3.0, (0, 0.6, 0.3), 1.8, [('flare', [8, 16])]),
+    'lamp_eye': (3.5, 9.0, (0, 3.6, 0.5), 4.0, [('stare', [8, 16]), ('rain', [10, 18])]),
+    'lamp_eater': (0.6, 3.5, (0, 0.8, 0.5), 2.0, [('snuff', [8, 16])]),
+    'light_swarm': (1.4, 4.0, (0, 1.4, 0.2), 2.5, [('dash', [6, 12]), ('scatter', [8, 16])]),
+    'ceiling_walker': (1.0, 4.5, (0, 1.4, 0.3), 2.4, [('freeze', [8, 16]), ('drop', [6, 12])]),
+    'moon_scale': (2.0, 12.0, (0, 3.0, 0.5), 5.0, [('slam', [10, 18]), ('sweep', [10, 18])]),
+    'moon_core': (2.5, 8.0, (0, 3.0, 0.5), 4.0, [('sweep', [8, 16]), ('rewind', [10, 18])]),
+    'mirror_bearer': (0.9, 4.5, (0, 0.6, -0.6), 2.4, [('beam', [8, 16]), ('attack', [8, 14])]),
+    'storm_ram': (0.9, 6.5, (0, 1.2, 1.0), 3.0, [('charge', [8, 16]), ('butt', [8, 14])]),
+    'scorched_warden': (1.0, 5.0, (0, 1.9, 0.3), 2.8, [('attack', [8, 14]), ('leap', [10, 18])]),
+    'reef_scuttler': (0.25, 2.4, (0, 0.3, 0.3), 1.6, [('attack', [6, 12])]),
+    'forge_giant': (3.0, 16.0, (0, 6.0, 0.6), 7.0, [('hammer', [12, 22]), ('stomp', [12, 22])]),
+    'lord_ash': (2.0, 14.0, (0, 3.0, 1.0), 6.0, [('attack', [8, 14])]),
+    'lava_wyrm': (3.0, 16.0, (0, 6.5, 0.8), 7.0, [('bite', [8, 14]), ('lash', [10, 18])]),
+    'ember_keeper': (0.8, 4.0, (0, 1.5, 0.3), 2.4, [('telegraph', [8, 16]), ('heat', [10, 18])]),
+    'rock_boar': (0.8, 6.0, (0, 1.0, 1.2), 3.0, [('charge', [8, 16]), ('gore', [8, 14])]),
+    'bone_lancer': (1.3, 7.0, (0, 2.2, 0.8), 3.4, [('charge', [8, 16]), ('sweep', [10, 18])]),
+    'bone_centipede': (0.8, 12.0, (0, 1.2, 2.5), 5.0, [('bite', [6, 12]), ('sweep', [10, 18])]),
+    'geode_golem': (1.6, 8.0, (0, 2.6, 0.4), 3.6, [('punch', [8, 14]), ('pound', [12, 20])]),
+    'pit_foreman': (1.2, 6.5, (0, 2.2, 0.3), 3.2, [('slam', [10, 20]), ('sweep', [8, 16])]),
+    'ash_lizard': (0.9, 8.0, (0, 1.0, 2.0), 4.0, [('bite', [6, 12]), ('sweep', [10, 18])]),
+    'lava_toad': (0.9, 6.0, (0, 1.2, 0.8), 3.0, [('tongue', [8, 14]), ('erupt', [10, 20])]),
+    'ash_trail': (0.35, 3.4, (0, 0.3, 0.4), 1.8, [('attack', [5, 10, 16]), ('reveal', [8])]),
+    'backfire': (1.3, 4.6, (0, 1.4, 0), 2.6, [('throw', [6, 12, 18])]),
+    'soot_child': (0.55, 3.4, (0, 0.6, 0.3), 2.2, [('attack', [3, 6, 9])]),
 }
+# 淵・雲の描き手の敵は y 20 より下で消えるので、y 100 の台で撮る
+HIGH = {'lamp_eater', 'light_swarm', 'ceiling_walker', 'moon_scale', 'moon_core', 'mirror_bearer', 'bell_mourner', 'lamp_moth', 'lamp_eye', 'ash_striker', 'backfire', 'ash_trail', 'soot_child'}
 
 HEAD = """world shots flat
 size 1280 720
@@ -54,10 +143,12 @@ def cam(tx, ty, tz, yaw, pitch, d):
 
 
 def mob(n):
-    hc, d, (hx, hy, hz), hd, anims = SPEC[n]
-    F = -60.0
-    o = [f'cmd kill @e[type=!minecraft:player,distance=..60]',
-         f'cmd summon skyabyss:{n} 0 -60 0 {{NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}}',
+    hc, d, (hx, hy, hz), hd, anims = SPEC[n][:5]
+    nbt = SPEC[n][5] if len(SPEC[n]) > 5 else ''  # 足す NBT（砂潜りは Buried:0b で地上に出す）
+    F = 100.0 if n in HIGH else -60.0
+    o = ([f'cmd fill -6 {int(F) - 1} -6 6 {int(F) - 1} 6 minecraft:calcite'] if n in HIGH else []) + [
+         f'cmd kill @e[type=!minecraft:player,distance=..60]',
+         f'cmd summon skyabyss:{n} 0 {F:.0f} 0 {{NoAI:1b,{nbt}Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}}',
          'cmd time set 6000', cam(0, F + hc, 0, 140, 12, d), 'waitchunks', 'wait 80', 'chat clear', f'shot {n}_day_front',
          cam(0, F + hc, 0, -90, 6, d), 'wait 20', f'shot {n}_day_side',
          cam(0, F + hc, 0, 90, 6, d), 'wait 20', f'shot {n}_day_side2',
@@ -75,11 +166,35 @@ def mob(n):
     return o
 
 
+def flared(n, F=-60.0):
+    """燃え上がった姿（灰被りの仲間。NBT Flared:1b と BurnLeft — 無いと 1 tick で燃え尽きる）。絵は <名前>_flared_<向き>"""
+    hc, d = SPEC[n][0], SPEC[n][1]
+    return ['cmd kill @e[type=!minecraft:player,distance=..60]', 'cmd time set 6000',
+            f'cmd summon skyabyss:{n} 0 {F:.0f} 0 {{NoAI:1b,Flared:1b,BurnLeft:1200,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}}',
+            cam(0, F + hc, 0, 140, 12, d), 'wait 20', f'shot {n}_flared_front',
+            cam(0, F + hc, 0, 40, 12, d), 'wait 10', f'shot {n}_flared_back',
+            'cmd time set 18000', cam(0, F + hc, 0, 140, 12, d), 'wait 20', f'shot {n}_flared_night']
+
+
+def forms(n, F=100.0):
+    """段の形 1・2・3 を並べて撮る（雲・月・深淵 B の敵。summon の NBT abyss_stage で形を決める。雲の敵は y 20 より下で消えるので y 100 の台で）。
+    絵の名前は <名前>_form<k>_front / _side"""
+    hc, d = SPEC[n][0], SPEC[n][1]
+    o = [f'cmd fill -6 {int(F) - 1} -6 6 {int(F) - 1} 6 minecraft:calcite', 'cmd time set 6000']
+    for k in (1, 2, 3):
+        o += ['cmd kill @e[type=!minecraft:player,distance=..40]',
+              f'cmd summon skyabyss:{n} 0 {F:.0f} 0 {{NoAI:1b,abyss_stage:{k},Rotation:[0f,0f],PersistenceRequired:1b}}',
+              cam(0, F + hc, 0, 140, 12, d), 'waitchunks', 'wait 40', f'shot {n}_form{k}_front',
+              cam(0, F + hc, 0, -90, 6, d), 'wait 20', f'shot {n}_form{k}_side']
+    return o
+
+
 if __name__ == '__main__':
+    # 名前の頭に forms: を付けると段の形 1〜3 を撮る（例: forms:mist_bird）。flare: は燃え上がった姿（灰被りの仲間）
     out, names = sys.argv[1], sys.argv[2:]
     body = [f'# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: {" ".join(names)}', HEAD.rstrip()]
     for n in names:
-        body += mob(n)
+        body += forms(n[6:]) if n.startswith('forms:') else (flared(n[6:]) if n.startswith('flare:') else mob(n))
     body.append('quit')
     Path(out).write_text('\n'.join(body) + '\n', encoding='utf-8')
     print(out, len(body))

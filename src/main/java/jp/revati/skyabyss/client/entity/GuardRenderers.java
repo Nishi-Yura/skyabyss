@@ -39,12 +39,8 @@ public final class GuardRenderers {
 
     @SubscribeEvent
     static void register(EntityRenderersEvent.RegisterRenderers event) {
-        // 骨の番兵は低ポリのメッシュ (client/lowpoly)。LowPoly.enabled = false で元のキューブの geo と GearLayer に戻る
-        event.registerEntityRenderer(ModEntities.BONE_SENTINEL.get(), ctx -> {
-            LowPolyGeoRenderer<jp.revati.skyabyss.entity.BoneSentinel> r = new LowPolyGeoRenderer<>(ctx, "bone_sentinel", 1.0f);
-            r.addRenderLayer(GearLayer.lowPoly(r, "socket_off", "bone_sentinel_shield"));
-            return r;
-        });
+        // 骨の番兵の肩甲骨の盾は箱の模型の受け口の骨 socket_off に入っている (12/02。前のメッシュの盾 bone_sentinel_shield は使わない)
+        event.registerEntityRenderer(ModEntities.BONE_SENTINEL.get(), ctx -> new LowPolyGeoRenderer<jp.revati.skyabyss.entity.BoneSentinel>(ctx, "bone_sentinel", 1.0f));
         // 肋の射手・苔這い・水路の顎・番兵長・心臓も同じ。LowPoly.enabled = false で元のキューブの geo / GearLayer に戻る
         // 骨棘の射手の肋骨の弓は箱の模型の受け口の骨に入っている (12/02。前のメッシュの弓 rib_archer_bow は使わない)
         event.registerEntityRenderer(ModEntities.RIB_ARCHER.get(), ctx -> new LowPolyGeoRenderer<jp.revati.skyabyss.entity.RibArcher>(ctx, "rib_archer", 1.0f));
@@ -63,11 +59,8 @@ public final class GuardRenderers {
         event.registerEntityRenderer(ModEntities.TIDEPOOL_CLAM.get(), ctx -> noTilt(ctx, "tidepool_clam"));
         event.registerEntityRenderer(ModEntities.SAND_BURROWER.get(), ctx -> noTilt(ctx, "sand_burrower"));
         event.registerEntityRenderer(ModEntities.DRIFT_HERMIT.get(), ctx -> noTilt(ctx, "drift_hermit"));
-        event.registerEntityRenderer(ModEntities.SHORE_WARDEN.get(), ctx -> {
-            GeoEntityRenderer<jp.revati.skyabyss.entity.ShoreWarden> r = noTilt(ctx, "shore_warden");
-            r.addRenderLayer(GearLayer.lowPoly(r, "socket_main", "shore_harpoon"));
-            return r;
-        });
+        // 銛は箱の模型の socket_main の骨に組み込み済み（12/02。前の別メッシュは tools/sources/lowpoly_retired/shore_harpoon/）
+        event.registerEntityRenderer(ModEntities.SHORE_WARDEN.get(), ctx -> noTilt(ctx, "shore_warden"));
         // 大陸の新しい敵 (docs/design/44)
         event.registerEntityRenderer(ModEntities.BANDIT.get(), ctx -> noTilt(ctx, "bandit"));
         event.registerEntityRenderer(ModEntities.BANDIT_ARCHER.get(), ctx -> noTilt(ctx, "bandit_archer"));

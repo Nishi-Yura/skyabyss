@@ -31,6 +31,8 @@ rot, S, loop, once, kf, bone, wjson, ev = M.rot, M.S, M.loop, M.once, M.kf, M.bo
 hurt_bones, death_bones, strip_empty_bones = M.hurt_bones, M.death_bones, M.strip_empty_bones
 
 A = os.path.join(ROOT, "src", "main", "resources", "assets", "skyabyss")
+_BOXLIST = os.path.join(ROOT, "tools", "models", "mob", "box_models.txt")
+BOX_MODELS = set(l.strip() for l in open(_BOXLIST, encoding="utf-8")) if os.path.exists(_BOXLIST) else set()
 AF = os.path.join(ROOT, "src", "main", "resources", "assets", "skyabyss_finale")
 ROUGH = os.path.join(ROOT, "docs", "review", "cloud_roughs")
 
@@ -713,6 +715,8 @@ def stage_atlases(mob, atlas, glow, tex):
 def install(only=()):
     for mob, opt in CHOICE.items():
         if only and mob not in only:
+            continue
+        if mob in BOX_MODELS:  # 箱の模型に作り直した敵（tools/models/mob/box_models.txt）は絵も段の絵も入れ直さない
             continue
         stem = "%s_%s" % (mob, opt)
         d = os.path.join(ROUGH, mob, opt)

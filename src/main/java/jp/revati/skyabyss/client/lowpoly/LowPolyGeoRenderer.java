@@ -197,6 +197,19 @@ public class LowPolyGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEnt
         return super.getRenderType(animatable, texture, bufferSource, partialTick);
     }
 
+    // 段の姿の形 (geo/entity/<name><suffix>_lowpoly.geo.json。suffix は _s1・_s2)。読み込まれていればそれ、無ければ fallback。
+    // 段を色違いだけにしないため (2026-12-02)。骨の名前は同じなのでアニメは共通。雲・月・深淵 B の描き手が使う
+    private static final Map<String, ResourceLocation> STAGE_GEO = new java.util.concurrent.ConcurrentHashMap<>();
+
+    public static ResourceLocation stageGeo(String name, String suffix, ResourceLocation fallback) {
+        if (suffix.isEmpty() || !LowPoly.enabled || LowPoly.debug) {
+            return fallback;
+        }
+        ResourceLocation rl = STAGE_GEO.computeIfAbsent(name + suffix,
+                k -> ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "geo/entity/" + k + "_lowpoly.geo.json"));
+        return software.bernie.geckolib.cache.GeckoLibCache.getBakedModels().containsKey(rl) ? rl : fallback;
+    }
+
     // 低ポリのときは geo/entity/<name>_lowpoly(.debug).geo.json と textures/lowpoly/<name>.png、そうでなければ元の素材
     public static class Model<T extends GeoAnimatable> extends DefaultedEntityGeoModel<T> {
         private final ResourceLocation lowGeo;

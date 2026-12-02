@@ -1,0 +1,230 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: ash_dragger cinder_mite cinder_roller ember_jackal ember_mole ember_moth
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:ash_dragger 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 1.63 -60.78 1.95 140 12
+waitchunks
+wait 80
+chat clear
+shot ash_dragger_day_front
+camera minecraft:overworld -2.59 -61.05 -0.00 -90 6
+wait 20
+shot ash_dragger_day_side
+camera minecraft:overworld 2.59 -61.05 -0.00 90 6
+wait 20
+shot ash_dragger_day_side2
+camera minecraft:overworld 1.63 -60.78 -1.95 40 12
+wait 20
+shot ash_dragger_day_back
+camera minecraft:overworld 0.79 -61.10 1.92 150 8
+wait 20
+shot ash_dragger_day_head
+camera minecraft:overworld -2.59 -61.05 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] curl
+wait 3
+shot ash_dragger_curl_03
+wait 3
+shot ash_dragger_curl_06
+wait 30
+cmd skyabyss dev anim @e[tag=anim] rolling
+wait 4
+shot ash_dragger_rolling_04
+wait 30
+cmd time set 18000
+camera minecraft:overworld 1.63 -60.78 1.95 140 12
+wait 40
+shot ash_dragger_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:cinder_mite 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 1.13 -61.05 1.35 140 12
+waitchunks
+wait 80
+chat clear
+shot cinder_mite_day_front
+camera minecraft:overworld -1.79 -61.23 -0.00 -90 6
+wait 20
+shot cinder_mite_day_side
+camera minecraft:overworld 1.79 -61.23 -0.00 90 6
+wait 20
+shot cinder_mite_day_side2
+camera minecraft:overworld 1.13 -61.05 -1.35 40 12
+wait 20
+shot cinder_mite_day_back
+camera minecraft:overworld 0.59 -61.25 1.28 150 8
+wait 20
+shot cinder_mite_day_head
+camera minecraft:overworld -1.79 -61.23 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 2
+shot cinder_mite_attack_02
+wait 2
+shot cinder_mite_attack_04
+wait 2
+shot cinder_mite_attack_06
+wait 30
+cmd time set 18000
+camera minecraft:overworld 1.13 -61.05 1.35 140 12
+wait 40
+shot cinder_mite_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:cinder_roller 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.64 -60.30 3.15 140 12
+waitchunks
+wait 80
+chat clear
+shot cinder_roller_day_front
+camera minecraft:overworld -4.18 -60.73 -0.00 -90 6
+wait 20
+shot cinder_roller_day_side
+camera minecraft:overworld 4.18 -60.73 -0.00 90 6
+wait 20
+shot cinder_roller_day_side2
+camera minecraft:overworld 2.64 -60.30 -3.15 40 12
+wait 20
+shot cinder_roller_day_back
+camera minecraft:overworld 1.19 -60.89 1.16 150 8
+wait 20
+shot cinder_roller_day_head
+camera minecraft:overworld -4.18 -60.73 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] curl
+wait 3
+shot cinder_roller_curl_03
+wait 3
+shot cinder_roller_curl_06
+wait 30
+cmd skyabyss dev anim @e[tag=anim] dizzy
+wait 10
+shot cinder_roller_dizzy_10
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.64 -60.30 3.15 140 12
+wait 40
+shot cinder_roller_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:ember_jackal 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.51 -59.99 3.00 140 12
+waitchunks
+wait 80
+chat clear
+shot ember_jackal_day_front
+camera minecraft:overworld -3.98 -60.40 -0.00 -90 6
+wait 20
+shot ember_jackal_day_side
+camera minecraft:overworld 3.98 -60.40 -0.00 90 6
+wait 20
+shot ember_jackal_day_side2
+camera minecraft:overworld 2.51 -59.99 -3.00 40 12
+wait 20
+shot ember_jackal_day_back
+camera minecraft:overworld 1.09 -60.31 2.49 150 8
+wait 20
+shot ember_jackal_day_head
+camera minecraft:overworld -3.98 -60.40 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] bite
+wait 6
+shot ember_jackal_bite_06
+wait 6
+shot ember_jackal_bite_12
+wait 4
+shot ember_jackal_bite_16
+wait 30
+cmd skyabyss dev anim @e[tag=anim] howl
+wait 12
+shot ember_jackal_howl_12
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.51 -59.99 3.00 140 12
+wait 40
+shot ember_jackal_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:ember_mole 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 1.89 -60.60 2.25 140 12
+waitchunks
+wait 80
+chat clear
+shot ember_mole_day_front
+camera minecraft:overworld -2.98 -60.91 -0.00 -90 6
+wait 20
+shot ember_mole_day_side
+camera minecraft:overworld 2.98 -60.91 -0.00 90 6
+wait 20
+shot ember_mole_day_side2
+camera minecraft:overworld 1.89 -60.60 -2.25 40 12
+wait 20
+shot ember_mole_day_back
+camera minecraft:overworld 0.89 -60.97 2.04 150 8
+wait 20
+shot ember_mole_day_head
+camera minecraft:overworld -2.98 -60.91 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] dig
+wait 6
+shot ember_mole_dig_06
+wait 6
+shot ember_mole_dig_12
+wait 30
+cmd skyabyss dev anim @e[tag=anim] emerge
+wait 6
+shot ember_mole_emerge_06
+wait 30
+cmd time set 18000
+camera minecraft:overworld 1.89 -60.60 2.25 140 12
+wait 40
+shot ember_mole_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:ember_moth 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 1.89 -60.40 2.25 140 12
+waitchunks
+wait 80
+chat clear
+shot ember_moth_day_front
+camera minecraft:overworld -2.98 -60.71 -0.00 -90 6
+wait 20
+shot ember_moth_day_side
+camera minecraft:overworld 2.98 -60.71 -0.00 90 6
+wait 20
+shot ember_moth_day_side2
+camera minecraft:overworld 1.89 -60.40 -2.25 40 12
+wait 20
+shot ember_moth_day_back
+camera minecraft:overworld 0.89 -60.77 1.24 150 8
+wait 20
+shot ember_moth_day_head
+camera minecraft:overworld -2.98 -60.71 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 3
+shot ember_moth_attack_03
+wait 3
+shot ember_moth_attack_06
+wait 30
+cmd time set 18000
+camera minecraft:overworld 1.89 -60.40 2.25 140 12
+wait 40
+shot ember_moth_night_front
+quit

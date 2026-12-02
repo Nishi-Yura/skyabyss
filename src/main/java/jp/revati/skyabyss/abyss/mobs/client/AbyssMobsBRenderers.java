@@ -73,7 +73,9 @@ public final class AbyssMobsBRenderers {
         @Override
         public ResourceLocation getModelResource(T mob) {
             int look = BossRender.look(mob);
-            return look != 0 ? BossRender.geo(look) : super.getModelResource(mob);
+            // 段ごとの形 (LowPolyGeoRenderer.stageGeo。2026-12-02)
+            return look != 0 ? BossRender.geo(look)
+                    : LowPolyGeoRenderer.stageGeo(name, STAGE_SUFFIX[Math.max(0, Math.min(2, mob.stage() - 1))], super.getModelResource(mob));
         }
 
         @Override

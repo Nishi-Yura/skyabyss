@@ -1,13 +1,11 @@
 package jp.revati.skyabyss.titan.tide.mob.client;
 
-import java.util.function.Predicate;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 import jp.revati.skyabyss.SkyAbyss;
-import jp.revati.skyabyss.client.entity.GearLayer;
 import jp.revati.skyabyss.client.lowpoly.LowPoly;
 import jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer;
 import jp.revati.skyabyss.titan.tide.mob.BubblePuffer;
@@ -28,16 +26,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
-import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 // 潮殻の背の敵の描画。GeckoLib のモデル (geo/entity/<名前>) と、目・海硝子を暗闇で光らせる層。
 // 珊瑚憑き: 像のときはテクスチャを白い像のもの (_statue) にし、像だけの珊瑚 (骨 statue_coral) を見せる。
-//           珊瑚の銛は別のモデル (geo/gear/coral_spear) を受け口 socket_main に付ける (像のときは白い銛)。
+//           珊瑚の銛は箱の模型の socket_main の骨に組み込み済み (像のときは白い絵で白い銛)。
 // 死ぬときはバニラの「横に倒れる」回転をせず、モデルの死のアニメーションで倒れる
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
 public final class TideMobRenderers {
@@ -114,12 +109,8 @@ public final class TideMobRenderers {
         ThrallRenderer(EntityRendererProvider.Context ctx) {
             super(ctx, new ThrallModel(), t -> "coral_thrall", 1.0f);
             this.shadowRadius = 0.4f;
-            addRenderLayer(new Either<>(this, CoralThrall::isStatue,
-                    new GearLayer<>(this, "socket_main", "coral_spear_statue", mob -> "idle").activeWhen(() -> !LowPoly.enabled),
-                    new GearLayer<>(this, "socket_main", "coral_spear", mob -> "idle").activeWhen(() -> !LowPoly.enabled)));
-            addRenderLayer(new Either<CoralThrall>(this, CoralThrall::isStatue,
-                    GearLayer.lowPoly(this, "socket_main", "coral_spear_statue"),
-                    GearLayer.lowPoly(this, "socket_main", "coral_spear")));
+            // 銛は箱の模型の socket_main の骨に組み込み済み（12/02）。像のときは同じ UV の白い絵で白い銛になる。
+            // 別メッシュ lowpoly/coral_spear.json は技の小道具 (AttackProps) が使うので残す
         }
 
         @Override
@@ -133,27 +124,6 @@ public final class TideMobRenderers {
             // 像だけの珊瑚 (モデルは全個体で共有なので、描くたびに決める)
             model.getBone("statue_coral").ifPresent(b -> b.setHidden(!thrall.isStatue()));
             super.preRender(poseStack, thrall, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
-        }
-    }
-
-    // 条件で、二つの層のどちらかを描く (像の銛と、ふつうの銛)
-    static final class Either<T extends TideMob> extends GeoRenderLayer<T> {
-        private final Predicate<T> test;
-        private final GeoRenderLayer<T> yes;
-        private final GeoRenderLayer<T> no;
-
-        Either(GeoRenderer<T> renderer, Predicate<T> test, GeoRenderLayer<T> yes, GeoRenderLayer<T> no) {
-            super(renderer);
-            this.test = test;
-            this.yes = yes;
-            this.no = no;
-        }
-
-        @Override
-        public void renderForBone(PoseStack poseStack, T animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource,
-                                  VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-            (test.test(animatable) ? yes : no).renderForBone(poseStack, animatable, bone, renderType, bufferSource, buffer, partialTick,
-                    packedLight, packedOverlay);
         }
     }
 

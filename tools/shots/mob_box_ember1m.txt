@@ -1,0 +1,63 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: cinder_mite
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:cinder_mite 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+wait 10
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+cmd time set 6000
+camera minecraft:overworld 1.13 -61.05 1.35 140 12
+waitchunks
+wait 80
+chat clear
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_day_front
+camera minecraft:overworld -1.79 -61.23 -0.00 -90 6
+wait 20
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_day_side
+camera minecraft:overworld 1.79 -61.23 -0.00 90 6
+wait 20
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_day_side2
+camera minecraft:overworld 1.13 -61.05 -1.35 40 12
+wait 20
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_day_back
+camera minecraft:overworld 0.59 -61.25 1.28 150 8
+wait 20
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_day_head
+camera minecraft:overworld -1.79 -61.23 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 2
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_attack_02
+wait 2
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_attack_04
+wait 2
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_attack_06
+wait 30
+cmd time set 18000
+camera minecraft:overworld 1.13 -61.05 1.35 140 12
+wait 40
+cmd kill @e[type=skyabyss:cinder_mite,tag=!anim]
+shot cinder_mite_night_front
+quit
