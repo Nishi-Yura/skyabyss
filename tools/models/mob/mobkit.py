@@ -179,7 +179,7 @@ def paint_face(img, glow, x0, y0, w, h, mat, face, seed, rim):
                 glow.putpixel((x0 + x, y0 + y), (255, 255, 255, 255))
 
 
-def build(boxes, mats, bones_geo, out_geo, out_png, ppu, ident, glow_png=None, tex_w=None):
+def build(boxes, mats, bones_geo, out_geo, out_png, ppu, ident, glow_png=None, tex_w=None, tex_h=None):
     """boxes を今の骨の geo へ入れて書く。bones_geo = 今の *_lowpoly.geo.json（骨の名前・支点・親）"""
     src = json.loads(Path(bones_geo).read_text(encoding='utf-8'))
     bones = src['minecraft:geometry'][0]['bones']
@@ -199,7 +199,7 @@ def build(boxes, mats, bones_geo, out_geo, out_png, ppu, ident, glow_png=None, t
             break
         width *= 2
     H = 16
-    while H < hgt:
+    while H < max(hgt, tex_h or 0):
         H *= 2
     img = Image.new('RGBA', (width, H), (0, 0, 0, 0))
     glow = Image.new('RGBA', (width, H), (0, 0, 0, 0))
