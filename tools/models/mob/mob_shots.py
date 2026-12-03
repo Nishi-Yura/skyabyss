@@ -32,6 +32,7 @@ SPEC = {
     'coral_thrall': (1.1, 4.0, (0, 1.8, 0.3), 2.0, [('attack', [5, 9, 14])]),
     'mist_angler': (1.3, 4.6, (0, 1.9, -0.2), 2.4, [('net', [6, 14, 22]), ('sway', [8, 16])]),
     'mist_bird': (0.7, 3.6, (0, 0.7, -0.4), 1.8, []),
+    'bone_flute': (0.6, 2.6, (0, 0.7, 0), 1.8, []),
     'net_caster': (1.1, 4.0, (0, 1.8, -0.2), 2.0, [('cast', [6, 14, 22]), ('strike', [4, 9])]),
     'pearl_otter': (0.35, 2.8, (0, 0.4, -0.5), 1.6, [('run', [5, 10])]),
     'shell_hare': (0.45, 2.8, (0, 0.5, -0.4), 1.6, [('slam', [6, 12, 20])]),
@@ -224,7 +225,7 @@ def forms(n, F=100.0):
     o = [f'cmd fill -6 {int(F) - 1} -6 6 {int(F) - 1} 6 minecraft:calcite', 'cmd time set 6000']
     for k in (1, 2, 3):
         o += ['cmd kill @e[type=!minecraft:player,distance=..40]',
-              f'cmd summon skyabyss:{n} 0 {F:.0f} 0 {{NoAI:1b,abyss_stage:{k},Rotation:[0f,0f],PersistenceRequired:1b}}',
+              f'cmd summon skyabyss:{n} 0 {F:.0f} 0 {{NoAI:1b,abyss_stage:{k},abyss_y:{F:.0f}d,Rotation:[0f,0f],PersistenceRequired:1b}}',
               cam(0, F + hc, 0, 140, 12, d), 'waitchunks', 'wait 40', f'shot {n}_form{k}_front',
               cam(0, F + hc, 0, -90, 6, d), 'wait 20', f'shot {n}_form{k}_side']
     return o

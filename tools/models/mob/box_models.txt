@@ -1,3 +1,6 @@
+abyss_bone_flute_s1
+abyss_bone_flute_s2
+abyss_bone_flute_s3
 ash_dragger
 ash_husk
 ash_lizard
