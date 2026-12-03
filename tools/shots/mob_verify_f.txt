@@ -1,0 +1,124 @@
+# last_bellkeeper (雲の海の島 1 の闘技場) と heart_warden (淵の心臓の間・光の術の灯り) を撮る（12/03 箱化の確かめ）
+world mob_verify_f
+size 1280 720
+timeout 3600
+render 12
+cmd gamemode spectator
+camera 0 -55 0 180 0
+waitchunks
+hud off
+wait 300
+cmd skyabyss cinematic stop
+close
+wait 20
+cmd skyabyss cloudsea enter
+wait 200
+cmd tp @s 0 90 -120
+waitchunks 200
+wait 100
+cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd skyabyss cloudsea lord
+wait 40
+cmd data merge entity @e[type=skyabyss:last_bellkeeper,limit=1] {NoAI:1b}
+camera 0.50 105.54 -176.64 180 10
+wait 30
+shot lb_front
+camera 9.45 104.92 -185.50 90 6
+wait 15
+shot lb_side
+camera 0.50 105.54 -194.36 0 10
+wait 15
+shot lb_back
+camera -8.45 104.92 -185.50 -90 6
+wait 15
+shot lb_side2
+camera 4.96 105.23 -177.78 150 8
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] slam
+wait 8
+shot lb_slam1
+wait 8
+shot lb_slam2
+wait 40
+camera 4.96 105.23 -177.78 150 8
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] wave
+wait 8
+shot lb_wave1
+wait 8
+shot lb_wave2
+wait 40
+camera 4.96 105.23 -177.78 150 8
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] silence
+wait 8
+shot lb_silence1
+wait 8
+shot lb_silence2
+wait 40
+camera 4.96 105.23 -177.78 150 8
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] call
+wait 8
+shot lb_call1
+wait 8
+shot lb_call2
+wait 40
+cmd time set 18000
+camera 0.50 105.54 -176.64 180 10
+wait 30
+shot lb_night
+cmd time set 6000
+cmd skyabyss abyss enter
+wait 40
+cmd skyabyss abyss build
+wait 900
+cmd skyabyss abyss warden wake
+wait 40
+cmd data merge entity @e[type=skyabyss:heart_warden,limit=1] {NoAI:1b}
+cmd execute as @e[type=skyabyss:heart_warden,limit=1] at @s run tp @a ^ ^1.5 ^6 facing entity @s eyes
+wait 30
+shot hw_dark
+cmd skyabyss abyss dev lamp
+wait 30
+shot hw_lit_front
+cmd execute as @e[type=skyabyss:heart_warden,limit=1] at @s run tp @a ^6 ^1.5 ^ facing entity @s eyes
+wait 15
+shot hw_lit_side
+cmd execute as @e[type=skyabyss:heart_warden,limit=1] at @s run tp @a ^ ^1.5 ^-6 facing entity @s eyes
+wait 15
+shot hw_lit_back
+cmd execute as @e[type=skyabyss:heart_warden,limit=1] at @s run tp @a ^4 ^1.5 ^4.5 facing entity @s eyes
+wait 15
+cmd skyabyss dev anim @e[type=skyabyss:heart_warden,limit=1] claw
+wait 8
+shot hw_claw1
+wait 8
+shot hw_claw2
+wait 40
+cmd skyabyss dev anim @e[type=skyabyss:heart_warden,limit=1] lunge
+wait 8
+shot hw_lunge1
+wait 8
+shot hw_lunge2
+wait 40
+cmd skyabyss dev anim @e[type=skyabyss:heart_warden,limit=1] sweep
+wait 8
+shot hw_sweep1
+wait 8
+shot hw_sweep2
+wait 40
+cmd skyabyss dev anim @e[type=skyabyss:heart_warden,limit=1] slam
+wait 8
+shot hw_slam1
+wait 8
+shot hw_slam2
+wait 40
+cmd skyabyss dev anim @e[type=skyabyss:heart_warden,limit=1] spikes
+wait 8
+shot hw_spikes1
+wait 8
+shot hw_spikes2
+wait 40
+cmd skyabyss abyss dev dark
+cmd effect give @e[type=skyabyss:heart_warden] minecraft:glowing 100000 0 true
+wait 15
+shot hw_outline
+quit

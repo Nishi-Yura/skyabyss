@@ -25,11 +25,22 @@ MATS = {
 }
 
 
+TIPS = []
+
+
 def crystal(name, bone, base, tip, w, mat='cl'):
+    # 夜に晶が暗いので、肩・背・冠の晶の先に光る小さな晶を足す（12/03。晶の中に根もとを埋め、先を 0.7 だけ伸ばす）
+    if mat == 'cl' and name.startswith(('sh_cry', 'back_cry', 'crown_cry')):
+        d = [tip[i] - base[i] for i in range(3)]
+        ln = sum(v * v for v in d) ** 0.5
+        a = [base[i] + d[i] * 0.55 for i in range(3)]
+        e = [tip[i] + d[i] / ln * 0.7 for i in range(3)]
+        TIPS.append(seg(name + '_tip', bone, a, e, max(1.2, w * 0.5), max(1.2, w * 0.5), 'gl'))
     return seg(name, bone, base, tip, w, w, mat)
 
 
 def king():
+    TIPS.clear()
     b = []
     # ===== 胸: 白い法衣・灰青の襟と帯・胸の光る晶
     b += [
@@ -95,7 +106,7 @@ def king():
             Box(f'shin_{nm}', leg, [x - 1.5, 1.4, -1.5], [x + 1.5, 9.6, 1.7], 'sl'),
             Box(f'foot_{nm}', leg, [x - 2.0, 0.0, -3.6], [x + 2.0, 2.0, 2.4], 'gy'),
         ]
-    return b
+    return b + TIPS
 
 
 if __name__ == '__main__':

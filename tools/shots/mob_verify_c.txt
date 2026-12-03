@@ -1,0 +1,310 @@
+# mounts walk/run/night
+# 淵の王 5 体の新しい頭 (2026-11-11, tools/rough/lowpoly/king_heads/heads.py) のゲーム内の確かめ
+world mob_box_mounts flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 9.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_bone 0 - 40 9
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd tp @s 0 -60 0 0 0
+wait 10
+cmd skyabyss facility mount demo
+wait 40
+cmd data merge entity @e[type=skyabyss:mount] {NoAI:1b}
+wait 10
+camera 20.00 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_horn_beast
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera 16.60 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_ash_deer
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera 13.20 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_great_lizard
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera 9.80 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_whale_calf
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera 6.40 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_shell_tortoise
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera 3.00 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_storm_chick
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera -0.40 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_ember_fox
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera -3.80 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_abyss_gecko
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera -7.20 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_star_lynx
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera -9.40 -57.4 2.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_sky_ray
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+camera -12.80 -57.4 2.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.08
+wait 1
+shot mt_walk_carriage
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.4
+wait 10
+camera 20.00 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_horn_beast
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera 16.60 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_ash_deer
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera 13.20 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_great_lizard
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera 9.80 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_whale_calf
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera 6.40 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_shell_tortoise
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera 3.00 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_storm_chick
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera -0.40 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_ember_fox
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera -3.80 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_abyss_gecko
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera -7.20 -57.4 4.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_star_lynx
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera -9.40 -57.4 2.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_sky_ray
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+camera -12.80 -57.4 2.00 31 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.3
+wait 1
+shot mt_run_carriage
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~-0.8999999999999999
+cmd time set 18000
+wait 20
+camera 20.00 -57.4 4.00 31 6
+wait 3
+shot mt_night_horn_beast
+camera 16.60 -57.4 4.00 31 6
+wait 3
+shot mt_night_ash_deer
+camera 13.20 -57.4 4.00 31 6
+wait 3
+shot mt_night_great_lizard
+camera 9.80 -57.4 4.00 31 6
+wait 3
+shot mt_night_whale_calf
+camera 6.40 -57.4 4.00 31 6
+wait 3
+shot mt_night_shell_tortoise
+camera 3.00 -57.4 4.00 31 6
+wait 3
+shot mt_night_storm_chick
+camera -0.40 -57.4 4.00 31 6
+wait 3
+shot mt_night_ember_fox
+camera -3.80 -57.4 4.00 31 6
+wait 3
+shot mt_night_abyss_gecko
+camera -7.20 -57.4 4.00 31 6
+wait 3
+shot mt_night_star_lynx
+camera -9.40 -57.4 2.00 31 6
+wait 3
+shot mt_night_sky_ray
+camera -12.80 -57.4 2.00 31 6
+wait 3
+shot mt_night_carriage
+quit
