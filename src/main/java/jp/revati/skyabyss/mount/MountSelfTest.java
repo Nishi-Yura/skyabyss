@@ -113,8 +113,9 @@ public final class MountSelfTest {
         String a = "/assets/skyabyss/";
         for (MountLook look : MountLook.values()) {
             check(f, resource(a + "textures/lowpoly/" + look.model() + ".png"), "lowpoly texture " + look.id);
-            check(f, resource(a + "geo/entity/" + look.model() + "_lowpoly.geo.json") && resource(a + "lowpoly/" + look.model() + ".json")
-                    && resource(a + "textures/lowpoly/" + look.model() + ".png"), "low-poly mesh " + look.id);
+            // 12/03 箱の模型になったので、網の lowpoly/<id>.json は無い (geo と絵だけ)
+            check(f, resource(a + "geo/entity/" + look.model() + "_lowpoly.geo.json")
+                    && resource(a + "textures/lowpoly/" + look.model() + ".png"), "box model " + look.id);
             check(f, resource(a + "animations/entity/" + look.model() + ".animation.json"), "animation " + look.id);
             check(f, look.seat > 0.8 && look.seat < 2.6 && look.legPitch <= 0 && look.legSpread >= 0, "seat and rider legs " + look.id);
         }

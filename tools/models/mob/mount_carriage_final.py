@@ -99,9 +99,10 @@ def carriage(P):
     b.append(Box('canopy', 'cart', [-12.6, 38.6, 17.0], [12.6, 40.6, 36.4], 'cl'))
     b.append(Box('canopy_l', 'cart', [11.0, 28.0, 17.4], [12.6, 38.8, 36.0], 'cl'))
     b.append(Box('canopy_r', 'cart', [-12.6, 28.0, 17.4], [-11.0, 38.8, 36.0], 'cl'))
-    # 荷（箱と樽）
-    b += [Box('crate1', 'cart', [-9.0, 17.0, 26.0], [-1.0, 24.0, 36.0], 'wl'), Box('crate1_b', 'cart', [-9.2, 20.0, 26.0], [-0.8, 21.0, 36.0], 'ir'),
-          Box('sack', 'cart', [2.0, 17.0, 28.0], [9.0, 22.0, 36.0], 'cl')]
+    # 後ろの腰掛け 3 つ（選定 A の「御者台と後ろの三つの腰掛け」。座る所は MountEntity.CARRIAGE_SEATS）
+    b += [x for z in (18.4, 26.4, 34.0) for x in (Box(f'bench{int(z)}', 'cart', [-9.0, 19.0, z], [9.0, 21.0, z + 3.0], 'rd'),
+                                                  Box(f'bench{int(z)}_leg_l', 'cart', [6.0, 17.0, z + 0.5], [8.0, 19.0, z + 2.5], 'wl'),
+                                                  Box(f'bench{int(z)}_leg_r', 'cart', [-8.0, 17.0, z + 0.5], [-6.0, 19.0, z + 2.5], 'wl'))]
     # ランタン
     b += [Box('lamp_post', 'cart', [11.6, 30.0, 7.0], [12.8, 36.0, 8.2], 'ir'), Box('lamp', 'cart', [10.8, 35.0, 6.2], [13.6, 39.0, 9.0], 'gl')]
     b += wheel('wf_l', 'wheel_fl', (16.6, 8.0, 6.0), 8.0) + wheel('wf_r', 'wheel_fr', (-16.6, 8.0, 6.0), 8.0)

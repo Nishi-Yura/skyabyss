@@ -1,0 +1,198 @@
+# g
+world mob_verify_g flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 9.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_bone 0 - 40 9
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd tp @s 0 -60 0 0 0
+wait 10
+cmd skyabyss facility mount demo
+wait 40
+cmd data merge entity @e[type=skyabyss:mount] {NoAI:1b}
+cmd execute as @e[type=skyabyss:mount] at @s run summon minecraft:husk ~ ~ ~ {NoAI:1b,Silent:1b,PersistenceRequired:1b,Tags:["rider"]}
+wait 2
+cmd execute as @e[tag=rider] at @s run ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 10
+camera 20.00 -57.4 4.00 31 6
+wait 6
+shot rd_horn_beast
+camera 16.60 -57.4 4.00 31 6
+wait 6
+shot rd_ash_deer
+camera 13.20 -57.4 4.00 31 6
+wait 6
+shot rd_great_lizard
+camera 9.80 -57.4 4.00 31 6
+wait 6
+shot rd_whale_calf
+camera 6.40 -57.4 4.00 31 6
+wait 6
+shot rd_shell_tortoise
+camera 3.00 -57.4 4.00 31 6
+wait 6
+shot rd_storm_chick
+camera -0.40 -57.4 4.00 31 6
+wait 6
+shot rd_ember_fox
+camera -3.80 -57.4 4.00 31 6
+wait 6
+shot rd_abyss_gecko
+camera -7.20 -57.4 4.00 31 6
+wait 6
+shot rd_star_lynx
+camera -9.40 -57.4 2.00 31 6
+wait 6
+shot rd_sky_ray
+camera -12.80 -57.4 2.00 31 6
+wait 6
+shot rd_carriage
+camera 22.17 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_horn_beast
+camera 18.77 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_ash_deer
+camera 15.37 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_great_lizard
+camera 11.97 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_whale_calf
+camera 8.57 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_shell_tortoise
+camera 5.17 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_storm_chick
+camera 1.77 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_ember_fox
+camera -1.63 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_abyss_gecko
+camera -5.03 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_star_lynx
+camera -7.23 -57.09 5.94 91.0 4
+wait 6
+shot rd_side_sky_ray
+camera -10.63 -57.09 5.94 91.0 4
+wait 6
+shot rd_side_carriage
+cmd kill @e[tag=rider]
+camera -12.80 -57.4 2.00 31 6
+wait 6
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+shot wh_0
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+shot wh_1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+shot wh_2
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+shot wh_3
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+shot wh_4
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+cmd execute as @e[type=skyabyss:mount] at @s run tp @s ~ ~ ~0.12
+wait 1
+shot wh_5
+cmd skyabyss cloudsea enter
+wait 200
+cmd tp @s 0 90 -120
+waitchunks 200
+wait 100
+cmd time set 6000
+cmd gamemode creative
+cmd tp @s 0.5 104 -178
+wait 60
+cmd skyabyss cloudsea lord
+wait 60
+cmd data merge entity @e[type=skyabyss:last_bellkeeper,limit=1] {NoAI:1b}
+camera 4.50 104.00 -178.57 150 0
+wait 5
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] wave
+wait 8
+shot lb_wave1
+wait 8
+shot lb_wave2
+wait 40
+camera 4.50 104.00 -178.57 150 0
+wait 5
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] silence
+wait 8
+shot lb_silence1
+wait 8
+shot lb_silence2
+wait 40
+camera 4.50 104.00 -178.57 150 0
+wait 5
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] call
+wait 8
+shot lb_call1
+wait 8
+shot lb_call2
+wait 40
+camera 4.50 104.00 -178.57 150 0
+wait 5
+cmd skyabyss dev anim @e[type=skyabyss:last_bellkeeper] slam
+wait 8
+shot lb_slam1
+wait 8
+shot lb_slam2
+wait 40
+cmd time set 18000
+camera 0.50 104.00 -177.50 180 0
+wait 30
+shot lb_night
+cmd time set 6000
+cmd gamemode spectator
+cmd skyabyss abyss enter
+wait 40
+cmd skyabyss abyss build
+wait 900
+cmd skyabyss abyss warden wake
+wait 40
+cmd data merge entity @e[type=skyabyss:heart_warden,limit=1] {NoAI:1b}
+cmd skyabyss abyss dev dark
+cmd effect give @e[type=skyabyss:heart_warden] minecraft:glowing 100000 0 true
+cmd execute as @e[type=skyabyss:heart_warden,limit=1] at @s run tp @a ^ ^1.5 ^6 facing entity @s eyes
+wait 60
+shot hw_outline
+cmd effect give @s minecraft:night_vision 100000 0 true
+wait 20
+shot hw_outline_nv
+quit

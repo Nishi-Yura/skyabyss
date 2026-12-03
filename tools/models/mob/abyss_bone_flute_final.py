@@ -74,8 +74,11 @@ def flute(stage=0):
         b = [x for x in b if x.name not in ('cran', 'cran_top', 'brow_l', 'horn_l', 'horn_tip_l')]
         b += [Box('cran_low', 'head', [-4, 7, -1], [4, 10, 4.4], 'bn', decals={'up': [(x, y, 'gl', 3) for x, y in ((1, 2), (2, 2), (3, 3), (4, 3), (5, 4))]}),
               Box('brow_l', 'head', [-4.6, 10.4, -4.2], [-1, 11.2, -2.6], 'bn', rot=[0, 0, 14], pivot=[-3, 10.4, -3.4]),
-              Box('shard_top', 'head', [-3, 15, -2], [2, 16.6, 3], 'cl', rot=[10, 0, 18], pivot=[0, 14, 0],
-                  decals={'down': [(x, 2, 'gl', 3) for x in (1, 2, 3)]}),
+              # 頭蓋の上のかけら: 平らな板 1 枚だと帽子に見えたので（12/03）、厚みのある 2 つに割り、別々に傾けて間を空ける
+              Box('shard_top', 'head', [-3.6, 14.4, -1.8], [-0.2, 16.8, 3.0], 'bn', rot=[8, 0, 30], pivot=[-1.9, 14.4, 0.6],
+                  decals={'down': [(x, 2, 'gl', 3) for x in (1, 2)]}),
+              Box('shard_top2', 'head', [0.8, 13.8, -0.6], [3.4, 15.8, 3.4], 'bn', rot=[-14, 0, -26], pivot=[2.1, 13.8, 1.4],
+                  decals={'down': [(1, x, 'gl', 3) for x in (1, 2)]}),
               Box('shard_side', 'head', [4.8, 10, 0], [6.6, 14, 3.6], 'bn', rot=[0, 0, -20], pivot=[4, 10, 1.8]),
               Box('shard_back', 'head', [-2.5, 11, 5.6], [1.5, 13.4, 7.4], 'bn', rot=[20, 0, 0], pivot=[0, 11, 4.4])]
     by = {x.name: x for x in b}
