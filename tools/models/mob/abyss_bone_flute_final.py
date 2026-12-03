@@ -45,7 +45,7 @@ def flute(stage=0):
     b = [
         # 頭蓋
         Box('cran', 'head', [-4, 7, -3], [4, 13, 4.4], 'bn'),
-        Box('cran_top', 'head', [-3, 13, -2], [3, 14, 3], 'bn'),
+        Box('cran_top', 'head', [-1, 12.6, -2.4], [1, 14, 3.4], 'bn'),
         Box('brow_l', 'head', [-4.6, 10.4, -4.2], [0, 11.2, -2.6], 'bn'),
         Box('face', 'head', [-3, 6, -4], [3, 10, -2], 'bn', decals={'north': eyes(stage)}),
         Box('cheek_l', 'head', [-4.6, 7, -2], [-3, 9.6, 1], 'bn'),
