@@ -1,0 +1,49 @@
+# 灰の王 v2（STYLE.md 案 B）のゲーム内の確かめ 2026-12-03
+world mob_box_king_ash flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 9.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_ash 0 - 40 9
+camera 0.5 -56.5 7.5 180 -8
+wait 60
+shot front
+camera 6.0 -56.0 5.5 135 -6
+wait 10
+shot side
+camera 0.5 -55.0 -9.5 0 -8
+wait 10
+shot back
+camera 0.5 -55.0 3.5 180 -4
+wait 10
+shot head
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_ash 2 - 40 9
+camera 0.5 -56.5 7.5 180 -8
+wait 60
+shot c2_front
+camera 0.5 -55.0 -9.5 0 -8
+wait 10
+shot c2_back
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_ash 0 - 40 9
+camera 3.5 -55.0 -8.5 20 -10
+wait 60
+shot back_diag

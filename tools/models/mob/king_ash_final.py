@@ -16,12 +16,12 @@ from mobkit import Box, mirror, build, seg  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 GEO = ROOT / 'src/main/resources/assets/skyabyss/geo/entity/king_ash_c{c}_lowpoly.geo.json'
 
-MATS = {
-    'sk': {'ramp': ['#0d0b0a', '#141110', '#1b1716', '#231e1c', '#2c2624', '#362f2c', '#413936', '#4d4440'], 'pat': 'cloth', 'noise': 0.35},
-    'ir': {'ramp': ['#0b0c10', '#111318', '#181b21', '#20242b', '#292e36', '#333942', '#3e454f', '#4a525d'], 'pat': 'plain', 'noise': 0.3},
-    'rs': {'ramp': ['#3a1d12', '#4b2616', '#5e311b', '#733d22', '#8a4b29', '#a05c30', '#b86f38', '#d0853f'], 'pat': 'plain', 'noise': 0.3},
-    'hl': {'ramp': ['#040303', '#070505', '#0a0807', '#0e0b0a', '#13100e', '#191513', '#201b19', '#292220'], 'pat': 'plain', 'noise': 0.1},
-    'gl': {'ramp': ['#a83c10', '#c8501a', '#e06a24', '#f2862e', '#fda040', '#ffba62', '#ffd48a', '#ffecb8'], 'pat': 'plain', 'noise': 0.1, 'glow': True},
+MATS = {  # STYLE.md: 24 色以内・影は色相をずらす（煤=紫寄り、鉄=青寄り、錆=赤寄り）
+    'sk': {'ramp': ['#120e14', '#1d1819', '#2d2422', '#413632'], 'pat': 'cloth', 'noise': 0.25},
+    'ir': {'ramp': ['#0c0d16', '#161a26', '#252c3a', '#38414f'], 'pat': 'plain', 'noise': 0.2},
+    'rs': {'ramp': ['#3a1418', '#5e2a1a', '#8a4b29', '#b86f38'], 'pat': 'plain', 'noise': 0.2},
+    'hl': {'ramp': ['#060408', '#0d0a0d'], 'pat': 'plain', 'noise': 0.05},
+    'gl': {'ramp': ['#c8501a', '#f2862e', '#ffd48a'], 'pat': 'plain', 'noise': 0.05, 'glow': True},
 }
 
 
@@ -34,11 +34,8 @@ def king(rag_pts):
         Box('plate_cross', 'chest', [-0.8, 30.4, -4.7], [0.8, 38.0, -4.3], 'rs'),
         Box('band_a', 'chest', [-6.8, 38.4, -4.6], [6.8, 40.0, 4.2], 'ir'),
         Box('band_b', 'chest', [-6.8, 29.0, -4.6], [6.8, 30.6, 4.2], 'ir'),
-        Box('ember_heart', 'chest', [-1.6, 33.4, -4.9], [1.6, 36.2, -4.5], 'gl'),
+        Box('ember_heart', 'chest', [-2.4, 32.6, -5.0], [2.4, 37.0, -4.5], 'gl'),
     ]
-    for i, yy in enumerate((31.0, 34.6, 38.6)):
-        b.append(Box(f'rivet{i}', 'chest', [-5.2, yy, -4.8], [-4.2, yy + 0.9, -4.4], 'rs'))
-        b.append(Box(f'rivetR{i}', 'chest', [4.2, yy, -4.8], [5.2, yy + 0.9, -4.4], 'rs'))
     # 肩の鉄の庇
     for s, nm in ((-1, 'l'), (1, 'r')):
         b += [Box(f'pauld_{nm}', 'chest', [s * 6.4 - 3.4, 39.6, -4.0], [s * 6.4 + 3.4, 42.0, 4.2], 'ir'),
@@ -55,29 +52,26 @@ def king(rag_pts):
         Box('visor', 'head', [-4.4, 48.2, -5.6], [4.4, 49.0, -5.0], 'rs'),
         Box('vent_l', 'head', [-6.2, 45.2, -2.4], [-5.6, 48.0, 2.4], 'gl'),
         Box('vent_r', 'head', [5.6, 45.2, -2.4], [6.2, 48.0, 2.4], 'gl'),
-        Box('vent_hood_l', 'head', [-6.8, 48.0, -3.0], [-5.2, 49.0, 3.0], 'ir'),
-        Box('vent_hood_r', 'head', [5.2, 48.0, -3.0], [6.8, 49.0, 3.0], 'ir'),
     ]
-    for i in range(4):  # 焚き口の格子
-        x = -2.4 + i * 1.6
+    for i in range(2):  # 焚き口の格子
+        x = -1.6 + i * 2.4
         b.append(Box(f'grate{i}', 'head', [x, 43.8, -5.6], [x + 0.5, 47.4, -5.4], 'ir'))
     for i, (x, h, w) in enumerate(((-3.4, 9.0, 3.0), (0.0, 12.0, 3.6), (3.4, 8.0, 2.8))):
         b += [
-            Box(f'chim{i}', 'crown', [x - w / 2, 50.6, -w / 2], [x + w / 2, 50.6 + h, w / 2], 'ir'),
-            Box(f'chim_rim{i}', 'crown', [x - w / 2 - 0.5, 50.6 + h, -w / 2 - 0.5], [x + w / 2 + 0.5, 51.6 + h, w / 2 + 0.5], 'rs'),
-            Box(f'chim_fire{i}', 'crown', [x - w / 2 + 0.5, 51.0 + h, -w / 2 + 0.5], [x + w / 2 - 0.5, 51.8 + h, w / 2 - 0.5], 'gl'),
-            Box(f'chim_soot{i}', 'crown', [x - w / 2 - 0.5, 46.0 + h * 0.6, w / 2], [x + w / 2 + 0.5, 50.0 + h, w / 2 + 0.6], 'sk'),
+            Box(f'chim{i}', 'crown', [x - w / 2, 55.6, -w / 2], [x + w / 2, 55.6 + h, w / 2], 'ir'),
+            Box(f'chim_rim{i}', 'crown', [x - w / 2 - 0.5, 55.6 + h, -w / 2 - 0.5], [x + w / 2 + 0.5, 56.6 + h, w / 2 + 0.5], 'rs'),
+            Box(f'chim_fire{i}', 'crown', [x - w / 2 + 0.5, 56.0 + h, -w / 2 + 0.5], [x + w / 2 - 0.5, 56.8 + h, w / 2 - 0.5], 'gl'),
         ]
     # ===== 腕: 煤の袖と鉄の籠手・火箸の指
     for s, nm, arm, fore in ((-1, 'l', 'arm_l', 'fore_l'), (1, 'r', 'arm_r', 'fore_r')):
         b += [
             Box(f'sleeve_up_{nm}', arm, [s * 6.6 - 2.6, 29.8, -3.0], [s * 6.6 + 2.6, 39.8, 3.2], 'sk'),
             Box(f'cuff_{nm}', arm, [s * 6.6 - 3.0, 29.4, -3.4], [s * 6.6 + 3.0, 30.8, 3.6], 'rs'),
-            Box(f'sleeve_lo_{nm}', fore, [s * 7.8 - 2.2, 20.4, -2.6], [s * 7.8 + 2.2, 29.6, 3.2], 'sk'),
-            Box(f'gaunt_{nm}', fore, [s * 7.8 - 2.6, 17.0, -3.0], [s * 7.8 + 2.6, 21.2, 3.4], 'ir'),
+            Box(f'sleeve_lo_{nm}', fore, [s * 7.8 - 2.2, 17.4, -2.6], [s * 7.8 + 2.2, 26.6, 3.2], 'sk'),
+            Box(f'gaunt_{nm}', fore, [s * 7.8 - 2.6, 13.6, -3.0], [s * 7.8 + 2.6, 17.8, 3.4], 'ir'),
         ]
         for i, dz in enumerate((-1.4, 1.4)):
-            b.append(seg(f'tong_{nm}{i}', fore, (s * 7.8, 17.4, dz), (s * 7.8 + (0.8 if i else -0.8) * s, 10.4, dz * 0.4 - 1.2), 1.1, 1.1, 'ir'))
+            b.append(seg(f'tong_{nm}{i}', fore, (s * 7.8, 14.0, dz), (s * 7.8 + (0.8 if i else -0.8) * s, 7.0, dz * 0.4 - 1.2), 1.1, 1.1, 'ir'))
     # ===== 腰と裾
     b += [
         Box('pelvis', 'body', [-5.8, 17.4, -3.4], [5.8, 27.6, 3.8], 'sk'),
