@@ -108,6 +108,11 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
     private final RawAnimation emerge;
     private final RawAnimation hurt;
     private final RawAnimation death;
+    // 状況の動き (12/04〜): 気づき (逃げ出す瞬間) と待機の仕草。台本を作り直した種だけが流す
+    static final java.util.Set<Kind> ACTS = java.util.EnumSet.of(Kind.HARE, Kind.WEASEL, Kind.MOLE, Kind.OTTER, Kind.ROLLER);
+    private final RawAnimation notice;
+    private final RawAnimation fidget;
+    private int lastFidget;
     @Nullable
     UUID owner;
     int calmTicks;
@@ -133,6 +138,8 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
         emerge = RawAnimation.begin().thenPlay(a + "emerge");
         hurt = RawAnimation.begin().thenPlay(a + "hurt");
         death = RawAnimation.begin().thenPlayAndHold(a + "death");
+        notice = RawAnimation.begin().thenPlay(a + "notice");
+        fidget = RawAnimation.begin().thenPlay(a + "fidget");
         setPathfindingMalus(PathType.WATER, kind == Kind.OTTER ? 0f : 8f);
         xpReward = 0;
     }
@@ -179,6 +186,9 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
             retarget = 0;
             digTicks = DIG_EVERY / 2;
             playSound(SoundEvents.RABBIT_JUMP, 0.8f, 1.4f);
+            if (ACTS.contains(kind)) {
+                triggerAnim("action", "notice");
+            }
         }
     }
 
@@ -199,6 +209,10 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
                 startle();
             } else if (calmTicks > CALM_MAX) {
                 leave(level, false);
+            } else if (ACTS.contains(kind) && tickCount - lastFidget > 160 && random.nextInt(60) == 0
+                    && getDeltaMovement().horizontalDistanceSqr() < 0.0006) {
+                lastFidget = tickCount;
+                triggerAnim("action", "fidget");
             }
             return;
         }
@@ -430,6 +444,9 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
             return s.setAndContinue(v > 0.0006 ? walk : idle);
         }));
         controllers.add(new AnimationController<>(this, "hurt", 0, s -> PlayState.STOP).triggerableAnim("hurt", hurt));
+        controllers.add(new AnimationController<>(this, "action", 2, s -> PlayState.STOP)
+                .triggerableAnim("notice", notice).triggerableAnim("fidget", fidget)
+                .triggerableAnim("run", run).triggerableAnim("hurt", hurt).triggerableAnim("death", death)); // run・hurt・death は撮影用 (dev anim)
     }
 
     @Override

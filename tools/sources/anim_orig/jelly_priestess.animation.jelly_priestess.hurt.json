@@ -1,0 +1,62 @@
+{
+ "loop": false,
+ "animation_length": 0.3,
+ "bones": {
+  "bell": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1000": {
+     "vector": [
+      -8,
+      0,
+      6
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  },
+  "priest": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1000": {
+     "vector": [
+      -12,
+      0,
+      0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  }
+ }
+}

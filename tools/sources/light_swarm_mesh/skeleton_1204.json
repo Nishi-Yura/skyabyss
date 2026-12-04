@@ -1,0 +1,51 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "root",
+    "pivot": [
+     0,
+     21,
+     0
+    ]
+   },
+   {
+    "name": "ring_f",
+    "parent": "core",
+    "pivot": [
+     0,
+     21,
+     -2
+    ]
+   },
+   {
+    "name": "ring_m",
+    "parent": "core",
+    "pivot": [
+     0,
+     21,
+     2
+    ]
+   },
+   {
+    "name": "ring_t",
+    "parent": "core",
+    "pivot": [
+     0,
+     21,
+     7
+    ]
+   }
+  ]
+ }
+}

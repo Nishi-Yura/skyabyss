@@ -33,7 +33,7 @@ public class RockBoar extends RegionBoss {
     private int lastQuake = -200;
 
     public RockBoar(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "rock_boar", MobSounds.ROCK_BOAR_AMBIENT, MobSounds.ROCK_BOAR_HURT, MobSounds.ROCK_BOAR_DEATH, "charge", "quake", "gore", "hurt", "death");
+        super(type, level, "rock_boar", MobSounds.ROCK_BOAR_AMBIENT, MobSounds.ROCK_BOAR_HURT, MobSounds.ROCK_BOAR_DEATH, "charge", "quake", "gore", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

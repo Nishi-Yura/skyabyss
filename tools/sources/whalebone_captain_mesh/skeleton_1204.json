@@ -1,0 +1,213 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     17,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     33,
+     0
+    ]
+   },
+   {
+    "name": "armR",
+    "parent": "body",
+    "pivot": [
+     -14.5,
+     24.5,
+     0
+    ]
+   },
+   {
+    "name": "forearmR",
+    "parent": "armR",
+    "pivot": [
+     -14.5,
+     17.5,
+     0
+    ]
+   },
+   {
+    "name": "handR",
+    "parent": "forearmR",
+    "pivot": [
+     -14.5,
+     10.5,
+     0
+    ]
+   },
+   {
+    "name": "socket_main",
+    "parent": "handR",
+    "pivot": [
+     -14.5,
+     8.5,
+     -0.25
+    ]
+   },
+   {
+    "name": "sw_fringe_armR",
+    "parent": "armR",
+    "pivot": [
+     -9.9827,
+     29.5666,
+     -1.247
+    ]
+   },
+   {
+    "name": "armL",
+    "parent": "body",
+    "pivot": [
+     14.5,
+     24.5,
+     0
+    ]
+   },
+   {
+    "name": "forearmL",
+    "parent": "armL",
+    "pivot": [
+     14.5,
+     17.5,
+     0
+    ]
+   },
+   {
+    "name": "handL",
+    "parent": "forearmL",
+    "pivot": [
+     14.5,
+     10.5,
+     0
+    ]
+   },
+   {
+    "name": "socket_off",
+    "parent": "handL",
+    "pivot": [
+     14.5,
+     8.5,
+     -0.25
+    ]
+   },
+   {
+    "name": "sw_fringe_armL",
+    "parent": "armL",
+    "pivot": [
+     20.622,
+     28.735,
+     0.2713
+    ]
+   },
+   {
+    "name": "spine0",
+    "parent": "body",
+    "pivot": [
+     0,
+     18,
+     7
+    ]
+   },
+   {
+    "name": "spine1",
+    "parent": "body",
+    "pivot": [
+     0,
+     20,
+     7
+    ]
+   },
+   {
+    "name": "spine2",
+    "parent": "body",
+    "pivot": [
+     0,
+     22,
+     7
+    ]
+   },
+   {
+    "name": "spine3",
+    "parent": "body",
+    "pivot": [
+     0,
+     24,
+     7
+    ]
+   },
+   {
+    "name": "spine4",
+    "parent": "body",
+    "pivot": [
+     0,
+     26,
+     7
+    ]
+   },
+   {
+    "name": "spine5",
+    "parent": "body",
+    "pivot": [
+     0,
+     28,
+     7
+    ]
+   },
+   {
+    "name": "spine6",
+    "parent": "body",
+    "pivot": [
+     0,
+     30,
+     7
+    ]
+   },
+   {
+    "name": "spine7",
+    "parent": "body",
+    "pivot": [
+     0,
+     32,
+     7
+    ]
+   },
+   {
+    "name": "sw_cape",
+    "parent": "body",
+    "pivot": [
+     -9.8914,
+     34,
+     7.55
+    ]
+   },
+   {
+    "name": "legR",
+    "parent": null,
+    "pivot": [
+     -4.5,
+     12,
+     0
+    ]
+   },
+   {
+    "name": "legL",
+    "parent": null,
+    "pivot": [
+     4.5,
+     12,
+     0
+    ]
+   }
+  ]
+ }
+}

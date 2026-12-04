@@ -23,7 +23,7 @@ public class CaveJelly extends DungeonFloater {
 
     public CaveJelly(EntityType<? extends Monster> type, Level level) {
         super(type, level, "cave_jelly", () -> SoundEvents.SQUID_AMBIENT, () -> SoundEvents.SQUID_HURT, () -> SoundEvents.SQUID_DEATH,
-                0.6, 0.05, 0.0, START_RANGE - 0.8, "pulse", "hurt", "death");
+                0.6, 0.05, 0.0, START_RANGE - 0.8, "pulse", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

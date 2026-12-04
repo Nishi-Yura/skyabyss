@@ -46,7 +46,7 @@ public class SpineHare extends GroundFoe {
     public static final double MAX_RANGE = 13;
 
     public SpineHare(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "spine_hare", "shoot", "hurt", "death");
+        super(type, level, "spine_hare", "shoot", "hurt", "death", "notice", "fidget");
         this.xpReward = 2;
     }
 

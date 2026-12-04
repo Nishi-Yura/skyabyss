@@ -43,5 +43,13 @@ public final class GuardAnimDev {
                                     }
                                     return n;
                                 }))))));
+        // 撮影用: 打った所に消えない灯りを置く (心臓の番人は灯りの中でしか描かれない)
+        event.getDispatcher().register(Commands.literal(SkyAbyss.MODID).requires(s -> s.hasPermission(2))
+                .then(Commands.literal("dev").then(Commands.literal("light").executes(ctx -> {
+                    jp.revati.skyabyss.abyss.arts.AbyssLight.add(ctx.getSource().getLevel(),
+                            net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition()), 12.0, Long.MAX_VALUE,
+                            new java.util.UUID(0L, 0L));
+                    return 1;
+                }))));
     }
 }

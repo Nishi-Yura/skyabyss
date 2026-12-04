@@ -1,0 +1,38 @@
+{
+ "animation_length": 0.22,
+ "bones": {
+  "chest": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "0.06": [
+     0,
+     0,
+     10
+    ],
+    "0.22": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sw_orbring0": {
+   "rotation": [
+    0,
+    "query.anim_time * 40",
+    0
+   ]
+  },
+  "sw_orbring1": {
+   "rotation": [
+    0,
+    "query.anim_time * -55",
+    0
+   ]
+  }
+ }
+}

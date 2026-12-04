@@ -30,7 +30,7 @@ public class AshLizard extends RegionBoss {
     private int lastSweep = -120;
 
     public AshLizard(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "ash_lizard", MobSounds.ASH_LIZARD_AMBIENT, MobSounds.ASH_LIZARD_HURT, MobSounds.ASH_LIZARD_DEATH, "breath", "sweep", "bite", "hurt", "death");
+        super(type, level, "ash_lizard", MobSounds.ASH_LIZARD_AMBIENT, MobSounds.ASH_LIZARD_HURT, MobSounds.ASH_LIZARD_DEATH, "breath", "sweep", "bite", "hurt", "death", "notice", "fidget");
         body.reserveIds(this::setId);
     }
 

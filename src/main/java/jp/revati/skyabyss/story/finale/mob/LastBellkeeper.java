@@ -121,6 +121,9 @@ public class LastBellkeeper extends CloudMob {
         }
         // 真ん中から動かない
         BlockPos home = BellIsle.mark("lord_spawn");
+        if (getTags().contains("anim")) {
+            return; // 撮影の台本で呼んだもの (主の間へ戻さない)
+        }
         if (Math.abs(getX() - (home.getX() + 0.5)) > 0.3 || Math.abs(getZ() - (home.getZ() + 0.5)) > 0.3) {
             setPos(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);
             setDeltaMovement(Vec3.ZERO);

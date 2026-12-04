@@ -29,7 +29,7 @@ public class TideCrab extends RegionBoss {
     private int lastSpray = -100;
 
     public TideCrab(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "tide_crab", MobSounds.TIDE_CRAB_AMBIENT, MobSounds.TIDE_CRAB_HURT, MobSounds.TIDE_CRAB_DEATH, "slam", "spray", "hurt", "death");
+        super(type, level, "tide_crab", MobSounds.TIDE_CRAB_AMBIENT, MobSounds.TIDE_CRAB_HURT, MobSounds.TIDE_CRAB_DEATH, "slam", "spray", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

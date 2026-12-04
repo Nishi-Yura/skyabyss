@@ -55,7 +55,7 @@ public class LowPolyGearLayer<T extends Entity & GeoAnimatable> extends GeoRende
     @Override
     public void renderForBone(PoseStack poseStack, T animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource,
                               VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-        if (!LowPoly.enabled || !bone.getName().equals(socketBone)) {
+        if (!LowPoly.enabled || !bone.getName().equals(socketBone) || bone.isHidden()) {
             return;
         }
         LowPolyMesh mesh = LowPolyMeshes.get(meshName);

@@ -90,7 +90,7 @@ public class CinderRoller extends EmberMob {
     }
 
     public CinderRoller(EntityType<? extends Monster> type, Level level) {
-        super(type, level, EmberIds.CINDER_ROLLER, "uncurl", "rightself");
+        super(type, level, EmberIds.CINDER_ROLLER, "uncurl", "rightself", "notice", "fidget");
         this.xpReward = 7;
     }
 

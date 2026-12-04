@@ -24,6 +24,8 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
 public final class LowPolyMeshes extends SimplePreparableReloadListener<Map<String, LowPolyMesh>> {
     private static volatile Map<String, LowPolyMesh> meshes = Map.of();
+    // 体から分けた敵の武器: 持ち主のメッシュ名 -> (受け口の骨 -> 武器のメッシュ名)。武器のメッシュ名は <持ち主>__<受け口の骨> (OwnWeaponLayer)
+    private static volatile Map<String, Map<String, String>> weapons = Map.of();
 
     private LowPolyMeshes() {
     }
@@ -33,8 +35,17 @@ public final class LowPolyMeshes extends SimplePreparableReloadListener<Map<Stri
         event.registerReloadListener(new LowPolyMeshes());
     }
 
+    public static Map<String, String> weaponsOf(String owner) {
+        return weapons.getOrDefault(owner, Map.of());
+    }
+
     public static LowPolyMesh get(String name) {
         return meshes.get(name);
+    }
+
+    // 段の姿のメッシュ名 (<name><suffix>、例 push_stone_s1)。読み込まれていればそれ、無ければ元の名前
+    public static String stageName(String name, String suffix) {
+        return suffix.isEmpty() || !meshes.containsKey(name + suffix) ? name : name + suffix;
     }
 
     @Override
@@ -69,6 +80,15 @@ public final class LowPolyMeshes extends SimplePreparableReloadListener<Map<Stri
     @Override
     protected void apply(Map<String, LowPolyMesh> loaded, ResourceManager manager, ProfilerFiller profiler) {
         meshes = loaded;
+        Map<String, Map<String, String>> w = new java.util.HashMap<>();
+        for (String n : loaded.keySet()) {
+            int i = n.indexOf("__");
+            if (i > 0) {
+                w.computeIfAbsent(n.substring(0, i), k -> new java.util.HashMap<>()).put(n.substring(i + 2), n);
+            }
+        }
+        weapons = w;
+        OwnWeaponLayer.clear();
         LowPolyArmor.clearCache();
         LowPolyGlow.clear();
         LowPolyGlowTexture.clear();

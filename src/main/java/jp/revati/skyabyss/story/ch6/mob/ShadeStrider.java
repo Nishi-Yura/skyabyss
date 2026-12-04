@@ -30,7 +30,7 @@ public class ShadeStrider extends MoonMob {
     private boolean statue;
 
     public ShadeStrider(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "stomp", "fold", "unfold", "hurt", "death");
+        super(type, level, ID, "stomp", "fold", "unfold", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

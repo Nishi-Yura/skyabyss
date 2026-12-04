@@ -221,35 +221,141 @@
    "loop": false
   },
   "animation.reef_scuttler.hurt": {
-   "animation_length": 0.3,
+   "animation_length": 0.55,
    "bones": {
     "body": {
      "rotation": {
-      "0": {
+      "0.00": {
        "vector": [
         0.0,
         0.0,
         0.0
-       ]
+       ],
+       "easing": "easeInOutSine"
       },
       "0.06": {
        "vector": [
-        -8.0,
+        -11.2,
         0.0,
-        -10.0
-       ]
+        -14.0
+       ],
+       "easing": "easeOutQuad"
       },
-      "0.3": {
+      "0.20": {
+       "vector": [
+        3.92,
+        0.0,
+        4.9
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.34": {
+       "vector": [
+        -1.34,
+        0.0,
+        -1.68
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
        "vector": [
         0.0,
         0.0,
         0.0
-       ]
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "claw_r": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.13": {
+       "vector": [
+        5.04,
+        -0.0,
+        6.3
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.27": {
+       "vector": [
+        -3.92,
+        0.0,
+        -4.9
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.41": {
+       "vector": [
+        1.12,
+        -0.0,
+        1.4
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "claw_l": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.13": {
+       "vector": [
+        5.04,
+        -0.0,
+        6.3
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.27": {
+       "vector": [
+        -3.92,
+        0.0,
+        -4.9
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.41": {
+       "vector": [
+        1.12,
+        -0.0,
+        1.4
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
       }
      }
     }
-   },
-   "loop": false
+   }
   },
   "animation.reef_scuttler.death": {
    "animation_length": 1.0,

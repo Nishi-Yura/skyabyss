@@ -43,7 +43,11 @@ public final class WardenRenderer extends LowPolyGeoRenderer<HeartWarden> {
         for (String b : BONES) {
             // 闇では心臓の骨だけ残す
             boolean hide = dark && !b.equals(HEART);
-            model.getBone(b).ifPresent(bone -> bone.setHidden(hide));
+            model.getBone(b).ifPresent(bone -> {
+                bone.setHidden(hide);
+                // setHidden は子もまとめて隠すので、心臓の親 (root・body・ribs) を隠しても子は描く (子は自分の行で隠す)
+                bone.setChildrenHidden(false);
+            });
         }
         shadowRadius = dark ? 0f : 0.9f;
         super.preRender(poseStack, w, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);

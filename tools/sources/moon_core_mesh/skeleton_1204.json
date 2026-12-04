@@ -1,0 +1,141 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "root",
+    "pivot": [
+     0,
+     40,
+     0
+    ]
+   },
+   {
+    "name": "eye",
+    "parent": "core",
+    "pivot": [
+     0,
+     40,
+     -9
+    ]
+   },
+   {
+    "name": "sw_nerve0",
+    "parent": "core",
+    "pivot": [
+     2.699,
+     36.8933,
+     -6.1654
+    ]
+   },
+   {
+    "name": "sw_nerve1",
+    "parent": "core",
+    "pivot": [
+     1.7589,
+     36.9131,
+     -6.2111
+    ]
+   },
+   {
+    "name": "sw_nerve2",
+    "parent": "core",
+    "pivot": [
+     -0.3571,
+     36.9007,
+     -6.1815
+    ]
+   },
+   {
+    "name": "sw_nerve3",
+    "parent": "core",
+    "pivot": [
+     -2.0528,
+     36.8436,
+     -6.0748
+    ]
+   },
+   {
+    "name": "sw_nerve4",
+    "parent": "core",
+    "pivot": [
+     -2.0535,
+     36.7098,
+     -5.9096
+    ]
+   },
+   {
+    "name": "sw_nerve5",
+    "parent": "core",
+    "pivot": [
+     -0.368,
+     36.6581,
+     -5.8604
+    ]
+   },
+   {
+    "name": "sw_nerve6",
+    "parent": "core",
+    "pivot": [
+     1.7498,
+     36.8063,
+     -6.0169
+    ]
+   },
+   {
+    "name": "ring_a",
+    "parent": "core",
+    "pivot": [
+     0,
+     40,
+     0
+    ]
+   },
+   {
+    "name": "ring_b",
+    "parent": "core",
+    "pivot": [
+     0,
+     40,
+     0
+    ]
+   },
+   {
+    "name": "ring_c",
+    "parent": "core",
+    "pivot": [
+     0,
+     40,
+     0
+    ]
+   },
+   {
+    "name": "spire_t",
+    "parent": "core",
+    "pivot": [
+     0,
+     52,
+     0
+    ]
+   },
+   {
+    "name": "spire_b",
+    "parent": "core",
+    "pivot": [
+     0,
+     28,
+     0
+    ]
+   }
+  ]
+ }
+}

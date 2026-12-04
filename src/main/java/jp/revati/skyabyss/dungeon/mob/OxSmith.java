@@ -43,7 +43,7 @@ public class OxSmith extends DungeonBoss {
 
     public OxSmith(EntityType<? extends Monster> type, Level level) {
         super(type, level, "ox_smith", () -> SoundEvents.RAVAGER_AMBIENT, () -> SoundEvents.RAVAGER_HURT, () -> SoundEvents.RAVAGER_DEATH,
-                "grab", "bash", "slam", "hurl", "breath", "hurt", "death");
+                "grab", "bash", "slam", "hurl", "breath", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

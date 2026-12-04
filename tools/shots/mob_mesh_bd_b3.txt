@@ -1,0 +1,86 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: bandit_archer bandit_chief
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:bandit_archer 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.77 -59.71 3.30 140 12
+waitchunks
+wait 80
+chat clear
+shot bandit_archer_day_front
+camera minecraft:overworld -4.38 -60.16 -0.00 -90 6
+wait 20
+shot bandit_archer_day_side
+camera minecraft:overworld 4.38 -60.16 -0.00 90 6
+wait 20
+shot bandit_archer_day_side2
+camera minecraft:overworld 2.77 -59.71 -3.30 40 12
+wait 20
+shot bandit_archer_day_back
+camera minecraft:overworld 1.19 -59.69 2.06 150 8
+wait 20
+shot bandit_archer_day_head
+camera minecraft:overworld -4.38 -60.16 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] shoot
+wait 6
+shot bandit_archer_shoot_06
+wait 6
+shot bandit_archer_shoot_12
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.77 -59.71 3.30 140 12
+wait 40
+shot bandit_archer_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:bandit_chief 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 3.40 -59.30 4.05 140 12
+waitchunks
+wait 80
+chat clear
+shot bandit_chief_day_front
+camera minecraft:overworld -5.37 -59.86 -0.00 -90 6
+wait 20
+shot bandit_chief_day_side
+camera minecraft:overworld 5.37 -59.86 -0.00 90 6
+wait 20
+shot bandit_chief_day_side2
+camera minecraft:overworld 3.40 -59.30 -4.05 40 12
+wait 20
+shot bandit_chief_day_back
+camera minecraft:overworld 1.39 -59.23 2.40 150 8
+wait 20
+shot bandit_chief_day_head
+camera minecraft:overworld -5.37 -59.86 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 6
+shot bandit_chief_sweep_06
+wait 6
+shot bandit_chief_sweep_12
+wait 30
+cmd skyabyss dev anim @e[tag=anim] shout
+wait 8
+shot bandit_chief_shout_08
+wait 30
+cmd time set 18000
+camera minecraft:overworld 3.40 -59.30 4.05 140 12
+wait 40
+shot bandit_chief_night_front
+quit

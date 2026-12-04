@@ -27,7 +27,7 @@ public class BoltSlinger extends LateFoe {
     private boolean hopping;
 
     public BoltSlinger(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bolt_slinger", MobSounds.SPINE_HARE_AMBIENT, MobSounds.SPINE_HARE_HURT, MobSounds.SPINE_HARE_DEATH, "throw", "hop", "hurt", "death");
+        super(type, level, "bolt_slinger", MobSounds.SPINE_HARE_AMBIENT, MobSounds.SPINE_HARE_HURT, MobSounds.SPINE_HARE_DEATH, "throw", "hop", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

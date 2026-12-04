@@ -1,521 +1,891 @@
 {
-  "format_version": "1.8.0",
-  "animations": {
-    "animation.light_swarm.idle": {
-      "loop": true,
-      "animation_length": 6.0,
-      "bones": {
-        "ring_f": {
-          "rotation": [
-            "0",
-            "0",
-            "query.anim_time * 60"
-          ]
-        },
-        "ring_m": {
-          "rotation": [
-            "0",
-            "0",
-            "-query.anim_time * 40"
-          ]
-        },
-        "ring_t": {
-          "rotation": [
-            "math.sin(query.anim_time * 80 + 0) * 6",
-            "0",
-            "query.anim_time * 25"
-          ]
-        },
-        "core": {
-          "rotation": [
-            "math.sin(query.anim_time * 60 + 0) * 5",
-            "math.sin(query.anim_time * 45 + 90) * 8",
-            "0"
-          ],
-          "position": [
-            0,
-            "math.sin(query.anim_time * 70 + 0) * 0.6",
-            0
-          ]
-        }
-      }
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.light_swarm.idle": {
+   "loop": true,
+   "animation_length": 6.0,
+   "bones": {
+    "ring_f": {
+     "rotation": [
+      "0",
+      "0",
+      "query.anim_time * 60"
+     ]
     },
-    "animation.light_swarm.walk": {
-      "loop": true,
-      "animation_length": 3.0,
-      "bones": {
-        "ring_f": {
-          "rotation": [
-            "0",
-            "0",
-            "query.anim_time * 120"
-          ]
-        },
-        "ring_m": {
-          "rotation": [
-            "0",
-            "0",
-            "-query.anim_time * 90"
-          ]
-        },
-        "ring_t": {
-          "rotation": [
-            "math.sin(query.anim_time * 160 + 0) * 10",
-            "0",
-            "query.anim_time * 60"
-          ]
-        },
-        "core": {
-          "rotation": [
-            "math.sin(query.anim_time * 120 + 0) * 6",
-            "0",
-            "0"
-          ]
-        }
-      }
+    "ring_m": {
+     "rotation": [
+      "0",
+      "0",
+      "-query.anim_time * 40"
+     ]
     },
-    "animation.light_swarm.dash": {
-      "animation_length": 0.6,
-      "bones": {
-        "core": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.10": [
-              15,
-              0,
-              0
-            ],
-            "0.50": [
-              15,
-              0,
-              0
-            ],
-            "0.60": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "ring_t": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.10": [
-              0,
-              0,
-              90
-            ],
-            "0.60": [
-              0,
-              0,
-              180
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.10": [
-              0.6,
-              0.6,
-              1.4
-            ],
-            "0.50": [
-              0.6,
-              0.6,
-              1.4
-            ],
-            "0.60": [
-              1,
-              1,
-              1
-            ]
-          }
-        },
-        "ring_m": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.60": [
-              0,
-              0,
-              -120
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.10": [
-              0.75,
-              0.75,
-              1.2
-            ],
-            "0.50": [
-              0.75,
-              0.75,
-              1.2
-            ],
-            "0.60": [
-              1,
-              1,
-              1
-            ]
-          }
-        },
-        "ring_f": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.60": [
-              0,
-              0,
-              160
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.10": [
-              0.8,
-              0.8,
-              1
-            ],
-            "0.60": [
-              1,
-              1,
-              1
-            ]
-          }
-        }
-      }
+    "ring_t": {
+     "rotation": [
+      "math.sin(query.anim_time * 80 + 0) * 6",
+      "0",
+      "query.anim_time * 25"
+     ]
     },
-    "animation.light_swarm.scatter": {
-      "animation_length": 0.6,
-      "bones": {
-        "ring_f": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.60": [
-              -20,
-              0,
-              60
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.60": [
-              1.8,
-              1.8,
-              1.6
-            ]
-          }
-        },
-        "ring_m": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.60": [
-              15,
-              0,
-              -45
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.60": [
-              1.7,
-              1.7,
-              1.5
-            ]
-          }
-        },
-        "ring_t": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.60": [
-              -25,
-              0,
-              30
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.60": [
-              1.6,
-              1.6,
-              1.3
-            ]
-          }
-        },
-        "core": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.60": [
-              -10,
-              0,
-              0
-            ]
-          }
-        }
-      },
-      "loop": "hold_on_last_frame"
-    },
-    "animation.light_swarm.gather": {
-      "animation_length": 0.5,
-      "bones": {
-        "ring_f": {
-          "rotation": {
-            "0.00": [
-              -20,
-              0,
-              60
-            ],
-            "0.50": [
-              0,
-              0,
-              0
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1.8,
-              1.8,
-              1.6
-            ],
-            "0.50": [
-              1,
-              1,
-              1
-            ]
-          }
-        },
-        "ring_m": {
-          "rotation": {
-            "0.00": [
-              15,
-              0,
-              -45
-            ],
-            "0.50": [
-              0,
-              0,
-              0
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1.7,
-              1.7,
-              1.5
-            ],
-            "0.50": [
-              1,
-              1,
-              1
-            ]
-          }
-        },
-        "ring_t": {
-          "rotation": {
-            "0.00": [
-              -25,
-              0,
-              30
-            ],
-            "0.50": [
-              0,
-              0,
-              0
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1.6,
-              1.6,
-              1.3
-            ],
-            "0.50": [
-              1,
-              1,
-              1
-            ]
-          }
-        }
-      }
-    },
-    "animation.light_swarm.hurt": {
-      "animation_length": 0.22,
-      "bones": {
-        "core": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.06": [
-              0,
-              0,
-              14
-            ],
-            "0.22": [
-              0,
-              0,
-              0
-            ]
-          }
-        }
-      }
-    },
-    "animation.light_swarm.death": {
-      "animation_length": 0.8,
-      "bones": {
-        "core": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.80": [
-              0,
-              0,
-              200
-            ]
-          },
-          "position": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.80": [
-              0,
-              -12,
-              0
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.80": [
-              0.3,
-              0.3,
-              0.3
-            ]
-          }
-        },
-        "ring_f": {
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.50": [
-              2.2,
-              2.2,
-              2.2
-            ],
-            "0.80": [
-              0.2,
-              0.2,
-              0.2
-            ]
-          }
-        },
-        "ring_m": {
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.50": [
-              2.0,
-              2.0,
-              2.0
-            ],
-            "0.80": [
-              0.2,
-              0.2,
-              0.2
-            ]
-          }
-        },
-        "ring_t": {
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "0.50": [
-              1.8,
-              1.8,
-              1.8
-            ],
-            "0.80": [
-              0.2,
-              0.2,
-              0.2
-            ]
-          }
-        }
-      },
-      "loop": "hold_on_last_frame"
+    "core": {
+     "rotation": [
+      "math.sin(query.anim_time * 60 + 0) * 5",
+      "math.sin(query.anim_time * 45 + 90) * 8",
+      "0"
+     ],
+     "position": [
+      0,
+      "math.sin(query.anim_time * 70 + 0) * 0.6",
+      0
+     ]
     }
+   }
+  },
+  "animation.light_swarm.walk": {
+   "loop": true,
+   "animation_length": 3.0,
+   "bones": {
+    "ring_f": {
+     "rotation": [
+      "0",
+      "0",
+      "query.anim_time * 120"
+     ]
+    },
+    "ring_m": {
+     "rotation": [
+      "0",
+      "0",
+      "-query.anim_time * 90"
+     ]
+    },
+    "ring_t": {
+     "rotation": [
+      "math.sin(query.anim_time * 160 + 0) * 10",
+      "0",
+      "query.anim_time * 60"
+     ]
+    },
+    "core": {
+     "rotation": [
+      "math.sin(query.anim_time * 120 + 0) * 6",
+      "0",
+      "0"
+     ]
+    }
+   }
+  },
+  "animation.light_swarm.dash": {
+   "animation_length": 0.6,
+   "bones": {
+    "core": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.10": [
+       15,
+       0,
+       0
+      ],
+      "0.50": [
+       15,
+       0,
+       0
+      ],
+      "0.60": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "ring_t": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.10": [
+       0,
+       0,
+       90
+      ],
+      "0.60": [
+       0,
+       0,
+       180
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1,
+       1,
+       1
+      ],
+      "0.10": [
+       0.6,
+       0.6,
+       1.4
+      ],
+      "0.50": [
+       0.6,
+       0.6,
+       1.4
+      ],
+      "0.60": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "ring_m": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.60": [
+       0,
+       0,
+       -120
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1,
+       1,
+       1
+      ],
+      "0.10": [
+       0.75,
+       0.75,
+       1.2
+      ],
+      "0.50": [
+       0.75,
+       0.75,
+       1.2
+      ],
+      "0.60": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "ring_f": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.60": [
+       0,
+       0,
+       160
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1,
+       1,
+       1
+      ],
+      "0.10": [
+       0.8,
+       0.8,
+       1
+      ],
+      "0.60": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  },
+  "animation.light_swarm.scatter": {
+   "animation_length": 0.6,
+   "bones": {
+    "ring_f": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.60": [
+       -20,
+       0,
+       60
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1,
+       1,
+       1
+      ],
+      "0.60": [
+       1.8,
+       1.8,
+       1.6
+      ]
+     }
+    },
+    "ring_m": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.60": [
+       15,
+       0,
+       -45
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1,
+       1,
+       1
+      ],
+      "0.60": [
+       1.7,
+       1.7,
+       1.5
+      ]
+     }
+    },
+    "ring_t": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.60": [
+       -25,
+       0,
+       30
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1,
+       1,
+       1
+      ],
+      "0.60": [
+       1.6,
+       1.6,
+       1.3
+      ]
+     }
+    },
+    "core": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.60": [
+       -10,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
+  },
+  "animation.light_swarm.gather": {
+   "animation_length": 0.5,
+   "bones": {
+    "ring_f": {
+     "rotation": {
+      "0.00": [
+       -20,
+       0,
+       60
+      ],
+      "0.50": [
+       0,
+       0,
+       0
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1.8,
+       1.8,
+       1.6
+      ],
+      "0.50": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "ring_m": {
+     "rotation": {
+      "0.00": [
+       15,
+       0,
+       -45
+      ],
+      "0.50": [
+       0,
+       0,
+       0
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1.7,
+       1.7,
+       1.5
+      ],
+      "0.50": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "ring_t": {
+     "rotation": {
+      "0.00": [
+       -25,
+       0,
+       30
+      ],
+      "0.50": [
+       0,
+       0,
+       0
+      ]
+     },
+     "scale": {
+      "0.00": [
+       1.6,
+       1.6,
+       1.3
+      ],
+      "0.50": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  },
+  "animation.light_swarm.hurt": {
+   "animation_length": 0.55,
+   "bones": {
+    "core": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.06": {
+       "vector": [
+        0.0,
+        0.0,
+        19.6
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.20": {
+       "vector": [
+        0.0,
+        0.0,
+        -6.86
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.34": {
+       "vector": [
+        0.0,
+        0.0,
+        2.35
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "ring_f": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.13": {
+       "vector": [
+        -0.0,
+        -0.0,
+        -8.82
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.27": {
+       "vector": [
+        0.0,
+        0.0,
+        6.86
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.41": {
+       "vector": [
+        -0.0,
+        -0.0,
+        -1.96
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "ring_m": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.13": {
+       "vector": [
+        -0.0,
+        -0.0,
+        -8.82
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.27": {
+       "vector": [
+        0.0,
+        0.0,
+        6.86
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.41": {
+       "vector": [
+        -0.0,
+        -0.0,
+        -1.96
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "ring_t": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.13": {
+       "vector": [
+        -0.0,
+        -0.0,
+        -8.82
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.27": {
+       "vector": [
+        0.0,
+        0.0,
+        6.86
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.41": {
+       "vector": [
+        -0.0,
+        -0.0,
+        -1.96
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  },
+  "animation.light_swarm.death": {
+   "animation_length": 0.9,
+   "bones": {
+    "core": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.11": {
+       "vector": [
+        0.0,
+        0.0,
+        -20.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.38": {
+       "vector": [
+        0.0,
+        0.0,
+        76.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.65": {
+       "vector": [
+        0.0,
+        0.0,
+        212.0
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.76": {
+       "vector": [
+        0.0,
+        0.0,
+        192.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.90": {
+       "vector": [
+        0.0,
+        0.0,
+        200.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     },
+     "position": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.11": {
+       "vector": [
+        0.0,
+        1.2,
+        0.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.38": {
+       "vector": [
+        0.0,
+        -4.56,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.65": {
+       "vector": [
+        0.0,
+        -12.72,
+        0.0
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.76": {
+       "vector": [
+        0.0,
+        -11.52,
+        0.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.90": {
+       "vector": [
+        0.0,
+        -12.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     },
+     "scale": {
+      "0.00": {
+       "vector": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.11": {
+       "vector": [
+        1.07,
+        1.07,
+        1.07
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.38": {
+       "vector": [
+        0.73,
+        0.73,
+        0.73
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.65": {
+       "vector": [
+        0.26,
+        0.26,
+        0.26
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.76": {
+       "vector": [
+        0.33,
+        0.33,
+        0.33
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.90": {
+       "vector": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "ring_f": {
+     "scale": {
+      "0.00": {
+       "vector": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.15": {
+       "vector": [
+        1.08,
+        1.08,
+        1.08
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.42": {
+       "vector": [
+        0.7,
+        0.7,
+        0.7
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.69": {
+       "vector": [
+        0.15,
+        0.15,
+        0.15
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.80": {
+       "vector": [
+        0.23,
+        0.23,
+        0.23
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.90": {
+       "vector": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "ring_m": {
+     "scale": {
+      "0.00": {
+       "vector": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.15": {
+       "vector": [
+        1.08,
+        1.08,
+        1.08
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.42": {
+       "vector": [
+        0.7,
+        0.7,
+        0.7
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.69": {
+       "vector": [
+        0.15,
+        0.15,
+        0.15
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.80": {
+       "vector": [
+        0.23,
+        0.23,
+        0.23
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.90": {
+       "vector": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "ring_t": {
+     "scale": {
+      "0.00": {
+       "vector": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.15": {
+       "vector": [
+        1.08,
+        1.08,
+        1.08
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.42": {
+       "vector": [
+        0.7,
+        0.7,
+        0.7
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.69": {
+       "vector": [
+        0.15,
+        0.15,
+        0.15
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.80": {
+       "vector": [
+        0.23,
+        0.23,
+        0.23
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.90": {
+       "vector": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
   }
+ }
 }

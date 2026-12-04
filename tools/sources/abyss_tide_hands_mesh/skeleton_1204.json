@@ -1,0 +1,60 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "pool",
+    "parent": "root",
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "a1",
+    "parent": "pool",
+    "pivot": [
+     -2.4,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "a2",
+    "parent": "pool",
+    "pivot": [
+     2,
+     0,
+     0.8
+    ]
+   },
+   {
+    "name": "a3",
+    "parent": "pool",
+    "pivot": [
+     -0.8,
+     0,
+     -2
+    ]
+   },
+   {
+    "name": "a4",
+    "parent": "pool",
+    "pivot": [
+     2.8,
+     0,
+     -1.6
+    ]
+   }
+  ]
+ }
+}

@@ -32,7 +32,7 @@ public class LampMoth extends CloudMob {
     private int flaring;
 
     public LampMoth(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "flare", "hurt", "death");
+        super(type, level, ID, "flare", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
         setNoGravity(true);
     }

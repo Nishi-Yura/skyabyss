@@ -1,0 +1,151 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     30,
+     0
+    ]
+   },
+   {
+    "name": "belly",
+    "parent": "body",
+    "pivot": [
+     0,
+     30,
+     0
+    ]
+   },
+   {
+    "name": "apron",
+    "parent": "belly",
+    "pivot": [
+     0,
+     30,
+     9
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     50,
+     22
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "body",
+    "pivot": [
+     -27,
+     56,
+     5
+    ]
+   },
+   {
+    "name": "forearm_r",
+    "parent": "arm_r",
+    "pivot": [
+     -27,
+     43,
+     5
+    ]
+   },
+   {
+    "name": "socket_main",
+    "parent": "forearm_r",
+    "pivot": [
+     -27,
+     27,
+     5
+    ],
+    "rotation": [
+     45,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "body",
+    "pivot": [
+     27,
+     56,
+     5
+    ]
+   },
+   {
+    "name": "forearm_l",
+    "parent": "arm_l",
+    "pivot": [
+     27,
+     43,
+     5
+    ]
+   },
+   {
+    "name": "socket_off",
+    "parent": "forearm_l",
+    "pivot": [
+     27,
+     27,
+     5
+    ]
+   },
+   {
+    "name": "bellows_l",
+    "parent": "body",
+    "pivot": [
+     10,
+     52,
+     -11
+    ]
+   },
+   {
+    "name": "bellows_r",
+    "parent": "body",
+    "pivot": [
+     -10,
+     52,
+     -11
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "root",
+    "pivot": [
+     -10,
+     22,
+     0
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "root",
+    "pivot": [
+     10,
+     22,
+     0
+    ]
+   }
+  ]
+ }
+}

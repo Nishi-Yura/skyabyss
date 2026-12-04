@@ -1,0 +1,66 @@
+{
+ "animation_length": 0.22,
+ "bones": {
+  "body": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "0.06": [
+     0,
+     0,
+     10
+    ],
+    "0.22": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sw_clapper": {
+   "rotation": [
+    "math.sin(query.anim_time * 94 + 0) * 9",
+    0,
+    "math.sin(query.anim_time * 78 + 70) * 6"
+   ]
+  },
+  "sw_hipbell0": {
+   "rotation": [
+    "math.sin(query.anim_time * 159 + 71) * 14",
+    0,
+    "math.sin(query.anim_time * 132 + 141) * 10"
+   ]
+  },
+  "sw_hipbell1": {
+   "rotation": [
+    "math.sin(query.anim_time * 146 + 142) * 14",
+    0,
+    "math.sin(query.anim_time * 121 + 212) * 10"
+   ]
+  },
+  "sw_hipbell2": {
+   "rotation": [
+    "math.sin(query.anim_time * 132 + 213) * 14",
+    0,
+    "math.sin(query.anim_time * 110 + 283) * 10"
+   ]
+  },
+  "sw_hipbell3": {
+   "rotation": [
+    "math.sin(query.anim_time * 163 + 284) * 14",
+    0,
+    "math.sin(query.anim_time * 136 + 354) * 10"
+   ]
+  },
+  "sw_hipbell4": {
+   "rotation": [
+    "math.sin(query.anim_time * 150 + 355) * 14",
+    0,
+    "math.sin(query.anim_time * 124 + 65) * 10"
+   ]
+  }
+ }
+}

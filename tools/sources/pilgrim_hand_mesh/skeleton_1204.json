@@ -1,0 +1,78 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "wrist",
+    "parent": "root",
+    "pivot": [
+     0,
+     26,
+     6
+    ]
+   },
+   {
+    "name": "palm",
+    "parent": "wrist",
+    "pivot": [
+     0,
+     40,
+     2
+    ]
+   },
+   {
+    "name": "f1",
+    "parent": "palm",
+    "pivot": [
+     -7.5,
+     52,
+     -1
+    ]
+   },
+   {
+    "name": "f2",
+    "parent": "palm",
+    "pivot": [
+     -2.5,
+     55,
+     -1
+    ]
+   },
+   {
+    "name": "f3",
+    "parent": "palm",
+    "pivot": [
+     2.6,
+     54,
+     -1
+    ]
+   },
+   {
+    "name": "f4",
+    "parent": "palm",
+    "pivot": [
+     7.2,
+     50,
+     -1
+    ]
+   },
+   {
+    "name": "thumb",
+    "parent": "palm",
+    "pivot": [
+     -9,
+     40,
+     -2
+    ]
+   }
+  ]
+ }
+}

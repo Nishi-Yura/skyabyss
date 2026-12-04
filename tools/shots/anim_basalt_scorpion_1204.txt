@@ -1,0 +1,82 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: basalt_scorpion
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:basalt_scorpion 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.64 -60.15 3.15 140 12
+waitchunks
+wait 80
+chat clear
+shot basalt_scorpion_day_front
+camera minecraft:overworld -4.18 -60.58 -0.00 -90 6
+wait 20
+shot basalt_scorpion_day_side
+camera minecraft:overworld 4.18 -60.58 -0.00 90 6
+wait 20
+shot basalt_scorpion_day_side2
+camera minecraft:overworld 2.64 -60.15 -3.15 40 12
+wait 20
+shot basalt_scorpion_day_back
+camera minecraft:overworld 1.19 -60.69 2.96 150 8
+wait 20
+shot basalt_scorpion_day_head
+camera minecraft:overworld -4.18 -60.58 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] strike
+wait 12
+shot basalt_scorpion_strike_12
+wait 5
+shot basalt_scorpion_strike_17
+wait 4
+shot basalt_scorpion_strike_21
+wait 30
+cmd skyabyss dev anim @e[tag=anim] guard
+wait 8
+shot basalt_scorpion_guard_08
+wait 30
+cmd skyabyss dev anim @e[tag=anim] hurt
+wait 2
+shot basalt_scorpion_hurt_02
+wait 3
+shot basalt_scorpion_hurt_05
+wait 30
+cmd skyabyss dev anim @e[tag=anim] death
+wait 6
+shot basalt_scorpion_death_06
+wait 14
+shot basalt_scorpion_death_20
+wait 14
+shot basalt_scorpion_death_34
+wait 30
+cmd skyabyss dev anim @e[tag=anim] notice
+wait 6
+shot basalt_scorpion_notice_06
+wait 6
+shot basalt_scorpion_notice_12
+wait 30
+cmd skyabyss dev anim @e[tag=anim] fidget
+wait 9
+shot basalt_scorpion_fidget_09
+wait 20
+shot basalt_scorpion_fidget_29
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.64 -60.15 3.15 140 12
+wait 40
+shot basalt_scorpion_night_front
+quit

@@ -122,7 +122,10 @@ public class Rewinder extends CloudMob {
         if (level().isClientSide || !(level() instanceof ServerLevel sl)) {
             return;
         }
-        // 内の床から落ちたら真ん中へ戻る
+        // 内の床から落ちたら真ん中へ戻る (撮影の印 anim のときは戻さない)
+        if (getTags().contains("anim")) {
+            return;
+        }
         BlockPos home = ForgeIsle.mark("lord_spawn");
         if (getY() < home.getY() - 2.5) {
             setPos(home.getX() + 0.5, home.getY(), home.getZ() + 0.5);

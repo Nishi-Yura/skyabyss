@@ -31,7 +31,7 @@ public class RiftSerpent extends RiftMob {
     private int sinking = -1;
 
     public RiftSerpent(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "spit", "sink", "rise", "hurt", "death");
+        super(type, level, ID, "spit", "sink", "rise", "hurt", "death", "notice", "fidget");
         this.xpReward = 12;
     }
 

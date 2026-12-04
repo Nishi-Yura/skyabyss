@@ -1,0 +1,62 @@
+{
+ "loop": false,
+ "animation_length": 0.3,
+ "bones": {
+  "neck": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1000": {
+     "vector": [
+      -14,
+      0,
+      0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  },
+  "rider": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1000": {
+     "vector": [
+      -10,
+      0,
+      6
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  }
+ }
+}

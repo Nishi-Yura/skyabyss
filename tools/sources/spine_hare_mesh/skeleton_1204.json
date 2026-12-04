@@ -1,0 +1,141 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     6.5,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     8,
+     -6
+    ]
+   },
+   {
+    "name": "ear_l",
+    "parent": "head",
+    "pivot": [
+     -1.1,
+     10.4,
+     -6.4
+    ]
+   },
+   {
+    "name": "ear_r",
+    "parent": "head",
+    "pivot": [
+     1.1,
+     10.4,
+     -6.4
+    ]
+   },
+   {
+    "name": "fore_l",
+    "parent": "body",
+    "pivot": [
+     -2.2,
+     5.6,
+     -4
+    ]
+   },
+   {
+    "name": "fore_r",
+    "parent": "body",
+    "pivot": [
+     2.2,
+     5.6,
+     -4
+    ]
+   },
+   {
+    "name": "hind_l",
+    "parent": "body",
+    "pivot": [
+     -3,
+     5.2,
+     3.5
+    ]
+   },
+   {
+    "name": "hind_r",
+    "parent": "body",
+    "pivot": [
+     3,
+     5.2,
+     3.5
+    ]
+   },
+   {
+    "name": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     7,
+     6.6
+    ]
+   },
+   {
+    "name": "spine0",
+    "parent": "body",
+    "pivot": [
+     0,
+     8.7848,
+     -4.6
+    ]
+   },
+   {
+    "name": "spine1",
+    "parent": "body",
+    "pivot": [
+     0,
+     9.6542,
+     -2.3
+    ]
+   },
+   {
+    "name": "spine2",
+    "parent": "body",
+    "pivot": [
+     0,
+     9.9,
+     0
+    ]
+   },
+   {
+    "name": "spine3",
+    "parent": "body",
+    "pivot": [
+     0,
+     9.6542,
+     2.3
+    ]
+   },
+   {
+    "name": "spine4",
+    "parent": "body",
+    "pivot": [
+     0,
+     8.7848,
+     4.6
+    ]
+   }
+  ]
+ }
+}

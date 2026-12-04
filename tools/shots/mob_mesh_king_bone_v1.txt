@@ -1,0 +1,60 @@
+# 骨の王 メッシュ版（12/04、心臓と同じ低ポリメッシュ）。前・斜め・背・顔・中・遠・夜・ゾンビ、周 2
+world mob_box_king_bone flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_bone 0 - 40 9
+cmd summon minecraft:zombie 4.5 -60 0.5 {NoAI:1b,Rotation:[0f,0f]}
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot m1_front
+camera 9.5 -57.0 8.5 135 -6
+wait 10
+shot m1_side
+camera 11.5 -57.0 0.5 90 -4
+wait 10
+shot m1_profile
+camera 0.5 -57.0 -6.5 0 -6
+wait 10
+shot m1_back
+camera 0.5 -55.2 8.0 180 4
+wait 10
+shot m1_face
+camera 0.5 -56.0 24.5 180 -2
+wait 10
+shot m1_mid
+camera 0.5 -55.0 44.5 180 -1
+wait 10
+shot m1_far
+cmd time set midnight
+camera 0.5 -57.5 11.5 180 -4
+wait 30
+shot m1_night
+cmd time set noon
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_bone 2 - 40 9
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot m1_c2_front
+camera 9.5 -57.0 8.5 135 -6
+wait 10
+shot m1_c2_side

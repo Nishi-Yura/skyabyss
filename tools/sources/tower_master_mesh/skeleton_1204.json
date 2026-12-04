@@ -1,0 +1,159 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     28.8,
+     38.4
+    ]
+   },
+   {
+    "name": "legs",
+    "parent": "root",
+    "pivot": [
+     0,
+     28.8,
+     38.4
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     40.8,
+     38.4
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "body",
+    "pivot": [
+     0,
+     78.8,
+     19.2
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     100.8,
+     36.4
+    ]
+   },
+   {
+    "name": "jaw",
+    "parent": "head",
+    "pivot": [
+     0,
+     107.2,
+     30.4
+    ]
+   },
+   {
+    "name": "sigil",
+    "parent": "head",
+    "pivot": [
+     0,
+     156.8,
+     36.4
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -30,
+     92.8,
+     36.4
+    ]
+   },
+   {
+    "name": "fore_l",
+    "parent": "arm_l",
+    "pivot": [
+     -41,
+     52.8,
+     14.4
+    ]
+   },
+   {
+    "name": "hand_l",
+    "parent": "fore_l",
+    "pivot": [
+     -42,
+     6.8,
+     -27.6
+    ]
+   },
+   {
+    "name": "palm_l",
+    "parent": "hand_l",
+    "pivot": [
+     -42,
+     -4.8,
+     -38.6
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "body",
+    "pivot": [
+     30,
+     92.8,
+     36.4
+    ]
+   },
+   {
+    "name": "fore_r",
+    "parent": "arm_r",
+    "pivot": [
+     41,
+     52.8,
+     14.4
+    ]
+   },
+   {
+    "name": "hand_r",
+    "parent": "fore_r",
+    "pivot": [
+     42,
+     6.8,
+     -27.6
+    ]
+   },
+   {
+    "name": "index_r",
+    "parent": "hand_r",
+    "pivot": [
+     33.2,
+     1.6,
+     -48
+    ]
+   },
+   {
+    "name": "fingers_r",
+    "parent": "hand_r",
+    "pivot": [
+     45,
+     1.6,
+     -48
+    ]
+   },
+   {
+    "name": "rift",
+    "parent": "root",
+    "pivot": [
+     0,
+     112.8,
+     98.4
+    ]
+   }
+  ]
+ }
+}

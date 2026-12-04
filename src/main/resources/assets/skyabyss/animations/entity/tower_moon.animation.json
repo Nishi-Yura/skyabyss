@@ -1,421 +1,659 @@
 {
-  "format_version": "1.8.0",
-  "animations": {
-    "animation.pilgrim_moon.idle": {
-      "loop": true,
-      "animation_length": 12.0,
-      "bones": {
-        "moon": {
-          "rotation": [
-            "0",
-            "query.anim_time * 6",
-            "0"
-          ],
-          "position": [
-            0,
-            "math.sin(query.anim_time * 30 + 0) * 1.0",
-            0
-          ]
-        },
-        "clock": {
-          "rotation": [
-            "0",
-            "0",
-            "query.anim_time * -40"
-          ]
-        },
-        "chains": {
-          "rotation": [
-            "math.sin(query.anim_time * 25 + 0) * 2",
-            "0",
-            "math.sin(query.anim_time * 20 + 90) * 2"
-          ]
-        }
-      }
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.pilgrim_moon.idle": {
+   "loop": true,
+   "animation_length": 12.0,
+   "bones": {
+    "moon": {
+     "rotation": [
+      "0",
+      "query.anim_time * 6",
+      "0"
+     ],
+     "position": [
+      0,
+      "math.sin(query.anim_time * 30 + 0) * 1.0",
+      0
+     ]
     },
-    "animation.pilgrim_moon.walk": {
-      "loop": true,
-      "animation_length": 12.0,
-      "bones": {
-        "moon": {
-          "rotation": [
-            "0",
-            "query.anim_time * 6",
-            "0"
-          ],
-          "position": [
-            0,
-            "math.sin(query.anim_time * 30 + 0) * 1.0",
-            0
-          ]
-        },
-        "clock": {
-          "rotation": [
-            "0",
-            "0",
-            "query.anim_time * -40"
-          ]
-        },
-        "chains": {
-          "rotation": [
-            "math.sin(query.anim_time * 25 + 0) * 2",
-            "0",
-            "math.sin(query.anim_time * 20 + 90) * 2"
-          ]
-        }
-      }
+    "clock": {
+     "rotation": [
+      "0",
+      "0",
+      "query.anim_time * -40"
+     ]
     },
-    "animation.pilgrim_moon.pull": {
-      "animation_length": 2.0,
-      "bones": {
-        "moon": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "2.00": [
-              0,
-              -180,
-              0
-            ]
-          }
-        },
-        "clock": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "2.00": [
-              0,
-              0,
-              360
-            ]
-          }
-        },
-        "chains": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "1.00": [
-              -8,
-              0,
-              0
-            ],
-            "2.00": [
-              0,
-              0,
-              0
-            ]
-          }
-        }
-      }
-    },
-    "animation.pilgrim_moon.sweep": {
-      "animation_length": 1.4,
-      "bones": {
-        "moon": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.90": [
-              0,
-              40,
-              -15
-            ],
-            "1.00": [
-              0,
-              -50,
-              10
-            ],
-            "1.40": [
-              0,
-              0,
-              0
-            ]
-          }
-        }
-      }
-    },
-    "animation.pilgrim_moon.rewind": {
-      "animation_length": 1.6,
-      "bones": {
-        "clock": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "1.60": [
-              0,
-              0,
-              720
-            ]
-          }
-        },
-        "moon": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "1.60": [
-              0,
-              90,
-              0
-            ]
-          }
-        }
-      }
-    },
-    "animation.pilgrim_moon.fall": {
-      "animation_length": 5.0,
-      "bones": {
-        "moon": {
-          "position": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "1.00": [
-              0,
-              14,
-              0
-            ],
-            "4.70": [
-              0,
-              16,
-              0
-            ],
-            "4.85": [
-              0,
-              -4,
-              0
-            ],
-            "5.00": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "chains": {
-          "position": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "1.00": [
-              0,
-              14,
-              0
-            ],
-            "4.70": [
-              0,
-              16,
-              0
-            ],
-            "4.85": [
-              0,
-              -4,
-              0
-            ],
-            "5.00": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "clock": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "5.00": [
-              0,
-              0,
-              -1440
-            ]
-          }
-        }
-      }
-    },
-    "animation.pilgrim_moon.call": {
-      "animation_length": 2.0,
-      "bones": {
-        "clock": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "2.00": [
-              0,
-              0,
-              540
-            ]
-          }
-        },
-        "chains": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "1.00": [
-              10,
-              0,
-              0
-            ],
-            "2.00": [
-              0,
-              0,
-              0
-            ]
-          }
-        }
-      }
-    },
-    "animation.pilgrim_moon.hurt": {
-      "animation_length": 0.22,
-      "bones": {
-        "moon": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "0.06": [
-              0,
-              0,
-              10
-            ],
-            "0.22": [
-              0,
-              0,
-              0
-            ]
-          }
-        }
-      }
-    },
-    "animation.pilgrim_moon.death": {
-      "animation_length": 3.0,
-      "bones": {
-        "moon": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "3.00": [
-              -20,
-              -200,
-              10
-            ]
-          },
-          "position": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "3.00": [
-              0,
-              -30,
-              0
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "2.40": [
-              0.9,
-              0.9,
-              0.9
-            ],
-            "3.00": [
-              0.2,
-              0.2,
-              0.2
-            ]
-          }
-        },
-        "chains": {
-          "position": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "1.00": [
-              0,
-              20,
-              0
-            ],
-            "3.00": [
-              0,
-              80,
-              0
-            ]
-          }
-        },
-        "clock": {
-          "rotation": {
-            "0.00": [
-              0,
-              0,
-              0
-            ],
-            "3.00": [
-              0,
-              0,
-              720
-            ]
-          },
-          "scale": {
-            "0.00": [
-              1,
-              1,
-              1
-            ],
-            "1.50": [
-              1.3,
-              1.3,
-              1.3
-            ],
-            "3.00": [
-              0.1,
-              0.1,
-              0.1
-            ]
-          }
-        }
-      },
-      "loop": "hold_on_last_frame"
+    "chains": {
+     "rotation": [
+      "math.sin(query.anim_time * 25 + 0) * 2",
+      "0",
+      "math.sin(query.anim_time * 20 + 90) * 2"
+     ]
     }
+   }
+  },
+  "animation.pilgrim_moon.walk": {
+   "loop": true,
+   "animation_length": 12.0,
+   "bones": {
+    "moon": {
+     "rotation": [
+      "0",
+      "query.anim_time * 6",
+      "0"
+     ],
+     "position": [
+      0,
+      "math.sin(query.anim_time * 30 + 0) * 1.0",
+      0
+     ]
+    },
+    "clock": {
+     "rotation": [
+      "0",
+      "0",
+      "query.anim_time * -40"
+     ]
+    },
+    "chains": {
+     "rotation": [
+      "math.sin(query.anim_time * 25 + 0) * 2",
+      "0",
+      "math.sin(query.anim_time * 20 + 90) * 2"
+     ]
+    }
+   }
+  },
+  "animation.pilgrim_moon.pull": {
+   "animation_length": 2.0,
+   "bones": {
+    "moon": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "2.00": [
+       0,
+       -180,
+       0
+      ]
+     }
+    },
+    "clock": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "2.00": [
+       0,
+       0,
+       360
+      ]
+     }
+    },
+    "chains": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "1.00": [
+       -8,
+       0,
+       0
+      ],
+      "2.00": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.pilgrim_moon.sweep": {
+   "animation_length": 1.4,
+   "bones": {
+    "moon": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "0.90": [
+       0,
+       40,
+       -15
+      ],
+      "1.00": [
+       0,
+       -50,
+       10
+      ],
+      "1.40": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.pilgrim_moon.rewind": {
+   "animation_length": 1.6,
+   "bones": {
+    "clock": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "1.60": [
+       0,
+       0,
+       720
+      ]
+     }
+    },
+    "moon": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "1.60": [
+       0,
+       90,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.pilgrim_moon.fall": {
+   "animation_length": 5.0,
+   "bones": {
+    "moon": {
+     "position": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "1.00": [
+       0,
+       14,
+       0
+      ],
+      "4.70": [
+       0,
+       16,
+       0
+      ],
+      "4.85": [
+       0,
+       -4,
+       0
+      ],
+      "5.00": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "chains": {
+     "position": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "1.00": [
+       0,
+       14,
+       0
+      ],
+      "4.70": [
+       0,
+       16,
+       0
+      ],
+      "4.85": [
+       0,
+       -4,
+       0
+      ],
+      "5.00": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "clock": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "5.00": [
+       0,
+       0,
+       -1440
+      ]
+     }
+    }
+   }
+  },
+  "animation.pilgrim_moon.call": {
+   "animation_length": 2.0,
+   "bones": {
+    "clock": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "2.00": [
+       0,
+       0,
+       540
+      ]
+     }
+    },
+    "chains": {
+     "rotation": {
+      "0.00": [
+       0,
+       0,
+       0
+      ],
+      "1.00": [
+       10,
+       0,
+       0
+      ],
+      "2.00": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.pilgrim_moon.hurt": {
+   "animation_length": 0.55,
+   "bones": {
+    "moon": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.06": {
+       "vector": [
+        0.0,
+        0.0,
+        14.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.20": {
+       "vector": [
+        0.0,
+        0.0,
+        -4.9
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.34": {
+       "vector": [
+        0.0,
+        0.0,
+        1.68
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  },
+  "animation.pilgrim_moon.death": {
+   "animation_length": 3.0,
+   "bones": {
+    "moon": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.36": {
+       "vector": [
+        2.0,
+        20.0,
+        -1.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.26": {
+       "vector": [
+        -7.6,
+        -76.0,
+        3.8
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.16": {
+       "vector": [
+        -21.2,
+        -212.0,
+        10.6
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.52": {
+       "vector": [
+        -19.2,
+        -192.0,
+        9.6
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.00": {
+       "vector": [
+        -20.0,
+        -200.0,
+        10.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     },
+     "position": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.36": {
+       "vector": [
+        0.0,
+        3.0,
+        0.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.26": {
+       "vector": [
+        0.0,
+        -11.4,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.16": {
+       "vector": [
+        0.0,
+        -31.8,
+        0.0
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.52": {
+       "vector": [
+        0.0,
+        -28.8,
+        0.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.00": {
+       "vector": [
+        0.0,
+        -30.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     },
+     "scale": {
+      "0.00": {
+       "vector": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.36": {
+       "vector": [
+        1.08,
+        1.08,
+        1.08
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.26": {
+       "vector": [
+        0.7,
+        0.7,
+        0.7
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.16": {
+       "vector": [
+        0.15,
+        0.15,
+        0.15
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.52": {
+       "vector": [
+        0.23,
+        0.23,
+        0.23
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.00": {
+       "vector": [
+        0.2,
+        0.2,
+        0.2
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "chains": {
+     "position": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.36": {
+       "vector": [
+        0.0,
+        -8.0,
+        0.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.26": {
+       "vector": [
+        0.0,
+        30.4,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.16": {
+       "vector": [
+        0.0,
+        84.8,
+        0.0
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.52": {
+       "vector": [
+        0.0,
+        76.8,
+        0.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.00": {
+       "vector": [
+        0.0,
+        80.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "clock": {
+     "rotation": {
+      "0.00": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.36": {
+       "vector": [
+        0.0,
+        0.0,
+        -72.0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.26": {
+       "vector": [
+        0.0,
+        0.0,
+        273.6
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.16": {
+       "vector": [
+        0.0,
+        0.0,
+        763.2
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.52": {
+       "vector": [
+        0.0,
+        0.0,
+        691.2
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.00": {
+       "vector": [
+        0.0,
+        0.0,
+        720.0
+       ],
+       "easing": "easeInOutSine"
+      }
+     },
+     "scale": {
+      "0.00": {
+       "vector": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.36": {
+       "vector": [
+        1.09,
+        1.09,
+        1.09
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.26": {
+       "vector": [
+        0.66,
+        0.66,
+        0.66
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.16": {
+       "vector": [
+        0.05,
+        0.05,
+        0.05
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.52": {
+       "vector": [
+        0.14,
+        0.14,
+        0.14
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.00": {
+       "vector": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
   }
+ }
 }

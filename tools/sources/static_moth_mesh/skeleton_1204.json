@@ -1,0 +1,56 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     6,
+     0
+    ]
+   },
+   {
+    "name": "wing_l",
+    "parent": "body",
+    "pivot": [
+     1,
+     7.2,
+     0
+    ]
+   },
+   {
+    "name": "wing_r",
+    "parent": "body",
+    "pivot": [
+     -1,
+     7.2,
+     0
+    ]
+   },
+   {
+    "name": "antennae",
+    "parent": "body",
+    "pivot": [
+     0,
+     8.2,
+     5
+    ]
+   }
+  ]
+ }
+}

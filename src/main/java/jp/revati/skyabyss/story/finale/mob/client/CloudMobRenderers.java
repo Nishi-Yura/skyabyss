@@ -77,7 +77,7 @@ public final class CloudMobRenderers {
 
     static final class Foe<T extends CloudMob> extends LowPolyGeoRenderer<T> {
         Foe(EntityRendererProvider.Context ctx, String name, float shadow, float scale) {
-            super(ctx, new CloudMobRenderers.Model<>(name), e -> name, scale);
+            super(ctx, new CloudMobRenderers.Model<>(name), e -> jp.revati.skyabyss.client.lowpoly.LowPolyMeshes.stageName(name, STAGE_SUFFIX[Math.max(0, Math.min(2, e.stage() - 1))]), scale);
             this.shadowRadius = shadow;
         }
 

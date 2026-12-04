@@ -50,7 +50,7 @@ public class GeodeGolem extends DungeonBoss {
 
     public GeodeGolem(EntityType<? extends Monster> type, Level level) {
         super(type, level, "geode_golem", () -> SoundEvents.AMETHYST_BLOCK_CHIME, () -> SoundEvents.IRON_GOLEM_HURT, () -> SoundEvents.IRON_GOLEM_DEATH,
-                "punch", "pound", "shards", "rockfall", "charge", "hurt", "death");
+                "punch", "pound", "shards", "rockfall", "charge", "hurt", "death", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

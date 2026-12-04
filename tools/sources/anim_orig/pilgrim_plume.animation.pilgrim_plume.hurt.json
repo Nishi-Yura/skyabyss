@@ -1,0 +1,73 @@
+{
+ "animation_length": 0.22,
+ "bones": {
+  "arm": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "0.06": [
+     0,
+     0,
+     10
+    ],
+    "0.22": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sw_tag0": {
+   "rotation": [
+    "math.sin(query.anim_time * 76 + 0) * 10",
+    0,
+    "math.sin(query.anim_time * 63 + 70) * 12"
+   ]
+  },
+  "sw_tag1": {
+   "rotation": [
+    "math.sin(query.anim_time * 95 + 71) * 10",
+    0,
+    "math.sin(query.anim_time * 79 + 141) * 12"
+   ]
+  },
+  "sw_tag2": {
+   "rotation": [
+    "math.sin(query.anim_time * 87 + 142) * 10",
+    0,
+    "math.sin(query.anim_time * 72 + 212) * 12"
+   ]
+  },
+  "sw_tag3": {
+   "rotation": [
+    "math.sin(query.anim_time * 79 + 213) * 10",
+    0,
+    "math.sin(query.anim_time * 66 + 283) * 12"
+   ]
+  },
+  "sw_tag4": {
+   "rotation": [
+    "math.sin(query.anim_time * 98 + 284) * 10",
+    0,
+    "math.sin(query.anim_time * 81 + 354) * 12"
+   ]
+  },
+  "sw_tag5": {
+   "rotation": [
+    "math.sin(query.anim_time * 90 + 355) * 10",
+    0,
+    "math.sin(query.anim_time * 75 + 65) * 12"
+   ]
+  },
+  "sw_tag6": {
+   "rotation": [
+    "math.sin(query.anim_time * 82 + 66) * 10",
+    0,
+    "math.sin(query.anim_time * 68 + 136) * 12"
+   ]
+  }
+ }
+}

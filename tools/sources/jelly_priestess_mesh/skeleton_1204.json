@@ -1,0 +1,123 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     40,
+     0
+    ]
+   },
+   {
+    "name": "bell",
+    "parent": "body",
+    "pivot": [
+     0,
+     46,
+     0
+    ]
+   },
+   {
+    "name": "tent0",
+    "parent": "bell",
+    "pivot": [
+     10.1627,
+     41,
+     4.2095
+    ]
+   },
+   {
+    "name": "tent1",
+    "parent": "bell",
+    "pivot": [
+     4.2095,
+     41,
+     10.1627
+    ]
+   },
+   {
+    "name": "tent2",
+    "parent": "bell",
+    "pivot": [
+     -4.2095,
+     41,
+     10.1627
+    ]
+   },
+   {
+    "name": "tent3",
+    "parent": "bell",
+    "pivot": [
+     -10.1627,
+     41,
+     4.2095
+    ]
+   },
+   {
+    "name": "tent4",
+    "parent": "bell",
+    "pivot": [
+     -10.1627,
+     41,
+     -4.2095
+    ]
+   },
+   {
+    "name": "tent5",
+    "parent": "bell",
+    "pivot": [
+     -4.2095,
+     41,
+     -10.1627
+    ]
+   },
+   {
+    "name": "tent6",
+    "parent": "bell",
+    "pivot": [
+     4.2095,
+     41,
+     -10.1627
+    ]
+   },
+   {
+    "name": "tent7",
+    "parent": "bell",
+    "pivot": [
+     10.1627,
+     41,
+     -4.2095
+    ]
+   },
+   {
+    "name": "priest",
+    "parent": "body",
+    "pivot": [
+     0,
+     38,
+     0
+    ]
+   },
+   {
+    "name": "phead",
+    "parent": "priest",
+    "pivot": [
+     0,
+     34,
+     0
+    ]
+   }
+  ]
+ }
+}

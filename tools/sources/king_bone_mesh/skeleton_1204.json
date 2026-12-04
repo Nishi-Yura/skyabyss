@@ -1,0 +1,668 @@
+{
+ "c0": {
+  "description": {
+   "identifier": "geometry.king_bone_c0_lowpoly",
+   "texture_width": 256,
+   "texture_height": 256,
+   "visible_bounds_width": 8,
+   "visible_bounds_height": 6,
+   "visible_bounds_offset": [
+    0,
+    2,
+    0
+   ]
+  },
+  "bones": [
+   {
+    "name": "root",
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     20.88,
+     0
+    ]
+   },
+   {
+    "name": "robe_f",
+    "parent": "body",
+    "pivot": [
+     0,
+     19.8,
+     -2.88
+    ]
+   },
+   {
+    "name": "robe_b",
+    "parent": "body",
+    "pivot": [
+     0,
+     19.8,
+     3.24
+    ]
+   },
+   {
+    "name": "chest",
+    "parent": "body",
+    "pivot": [
+     0,
+     27,
+     1.08
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "chest",
+    "pivot": [
+     0,
+     40.68,
+     0
+    ]
+   },
+   {
+    "name": "crown",
+    "parent": "head",
+    "pivot": [
+     0,
+     46.8,
+     0.72
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "chest",
+    "pivot": [
+     -7.92,
+     37.8,
+     0
+    ]
+   },
+   {
+    "name": "fore_l",
+    "parent": "arm_l",
+    "pivot": [
+     -9.36,
+     29.16,
+     0.36
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "chest",
+    "pivot": [
+     7.92,
+     37.8,
+     0
+    ]
+   },
+   {
+    "name": "fore_r",
+    "parent": "arm_r",
+    "pivot": [
+     9.36,
+     29.16,
+     0.36
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -3.42,
+     20.88,
+     0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "body",
+    "pivot": [
+     3.42,
+     20.88,
+     0
+    ]
+   },
+   {
+    "name": "sw_rib0",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib1",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib2",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib3",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib4",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib5",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib6",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib7",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib8",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib9",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   }
+  ]
+ },
+ "c1": {
+  "description": {
+   "identifier": "geometry.king_bone_c1_lowpoly",
+   "texture_width": 256,
+   "texture_height": 256,
+   "visible_bounds_width": 8,
+   "visible_bounds_height": 6,
+   "visible_bounds_offset": [
+    0,
+    2,
+    0
+   ]
+  },
+  "bones": [
+   {
+    "name": "root",
+    "pivot": [
+     0,
+     0,
+     0.9326
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0.4031,
+     22.5504,
+     0.7996
+    ]
+   },
+   {
+    "name": "robe_f",
+    "parent": "body",
+    "pivot": [
+     0.3625,
+     21.384,
+     -1.9924
+    ]
+   },
+   {
+    "name": "robe_b",
+    "parent": "body",
+    "pivot": [
+     0.3625,
+     21.384,
+     4.1276
+    ]
+   },
+   {
+    "name": "chest",
+    "parent": "body",
+    "pivot": [
+     0.674,
+     29.16,
+     1.3379
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "chest",
+    "pivot": [
+     1.53,
+     43.9344,
+     -0.3523
+    ]
+   },
+   {
+    "name": "crown",
+    "parent": "head",
+    "pivot": [
+     2.025,
+     50.544,
+     0.7104
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "chest",
+    "pivot": [
+     -6.2538,
+     40.824,
+     -0.3628
+    ]
+   },
+   {
+    "name": "fore_l",
+    "parent": "arm_l",
+    "pivot": [
+     -8.5279,
+     31.4928,
+     0.436
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "chest",
+    "pivot": [
+     8.8959,
+     40.824,
+     -0.3628
+    ]
+   },
+   {
+    "name": "fore_r",
+    "parent": "arm_r",
+    "pivot": [
+     10.1002,
+     31.4928,
+     0.436
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -3.1421,
+     22.5504,
+     0.7996
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "body",
+    "pivot": [
+     3.9483,
+     22.5504,
+     0.7996
+    ]
+   },
+   {
+    "name": "sw_rib0",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib1",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib2",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib3",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib4",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib5",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib6",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib7",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib8",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib9",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   }
+  ]
+ },
+ "c2": {
+  "description": {
+   "identifier": "geometry.king_bone_c2_lowpoly",
+   "texture_width": 256,
+   "texture_height": 256,
+   "visible_bounds_width": 8,
+   "visible_bounds_height": 6,
+   "visible_bounds_offset": [
+    0,
+    2,
+    0
+   ]
+  },
+  "bones": [
+   {
+    "name": "root",
+    "pivot": [
+     0,
+     0,
+     1.8651
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0.8062,
+     24.2208,
+     1.5992
+    ]
+   },
+   {
+    "name": "robe_f",
+    "parent": "body",
+    "pivot": [
+     0.7249,
+     22.968,
+     -1.1047
+    ]
+   },
+   {
+    "name": "robe_b",
+    "parent": "body",
+    "pivot": [
+     0.7249,
+     22.968,
+     5.0153
+    ]
+   },
+   {
+    "name": "chest",
+    "parent": "body",
+    "pivot": [
+     1.348,
+     31.32,
+     1.5957
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "chest",
+    "pivot": [
+     3.06,
+     47.1888,
+     -0.7046
+    ]
+   },
+   {
+    "name": "crown",
+    "parent": "head",
+    "pivot": [
+     4.05,
+     54.288,
+     0.7007
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "chest",
+    "pivot": [
+     -4.5876,
+     43.848,
+     -0.7257
+    ]
+   },
+   {
+    "name": "fore_l",
+    "parent": "arm_l",
+    "pivot": [
+     -7.6957,
+     33.8256,
+     0.5119
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "chest",
+    "pivot": [
+     9.8718,
+     43.848,
+     -0.7257
+    ]
+   },
+   {
+    "name": "fore_r",
+    "parent": "arm_r",
+    "pivot": [
+     10.8403,
+     33.8256,
+     0.5119
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -2.8643,
+     24.2208,
+     1.5992
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "body",
+    "pivot": [
+     4.4766,
+     24.2208,
+     1.5992
+    ]
+   },
+   {
+    "name": "sw_rib0",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib1",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib2",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib3",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib4",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib5",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib6",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib7",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib8",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   },
+   {
+    "name": "sw_rib9",
+    "parent": "chest",
+    "pivot": [
+     0.0,
+     38.0,
+     8.5
+    ]
+   }
+  ]
+ }
+}

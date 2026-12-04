@@ -1,0 +1,62 @@
+{
+ "loop": false,
+ "animation_length": 0.3,
+ "bones": {
+  "torso": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1200": {
+     "vector": [
+      -8,
+      0,
+      3
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  },
+  "head": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1200": {
+     "vector": [
+      -8,
+      0,
+      0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  }
+ }
+}

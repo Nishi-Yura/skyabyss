@@ -27,9 +27,16 @@ public abstract class PackBeast extends ContinentFoe {
     protected int lastHowl;
     protected LivingEntity howlTarget;
 
+    // 気づき・仕草 (12/04〜) は台本を作り直した種だけ
+    static final java.util.Set<String> ACTS = java.util.Set.of("feral_dog", "ember_jackal", "thunder_wolf");
+
+    private static String[] actions(String prefix) {
+        return ACTS.contains(prefix) ? new String[] {"bite", "howl", "hurt", "death", "notice", "fidget"} : new String[] {"bite", "howl", "hurt", "death"};
+    }
+
     protected PackBeast(EntityType<? extends Monster> type, Level level, String animPrefix, Supplier<SoundEvent> ambient, Supplier<SoundEvent> hurt,
             Supplier<SoundEvent> death, Supplier<SoundEvent> bite) {
-        super(type, level, animPrefix, ambient, hurt, death, "bite", "howl", "hurt", "death");
+        super(type, level, animPrefix, ambient, hurt, death, actions(animPrefix));
         this.biteSound = bite;
         this.lastHowl = -level.random.nextInt(HOWL_EVERY);
     }

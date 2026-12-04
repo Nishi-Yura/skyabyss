@@ -21,7 +21,7 @@ public class BoneRoller extends RegionBoss {
 
     public BoneRoller(EntityType<? extends Monster> type, Level level) {
         super(type, level, "bone_roller", () -> SoundEvents.SILVERFISH_AMBIENT, () -> SoundEvents.SILVERFISH_HURT, () -> SoundEvents.SILVERFISH_DEATH,
-                "roll", "hurt", "death");
+                "roll", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

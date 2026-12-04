@@ -1,0 +1,42 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "moon",
+    "parent": "root",
+    "pivot": [
+     0,
+     36,
+     0
+    ]
+   },
+   {
+    "name": "chains",
+    "parent": "root",
+    "pivot": [
+     0,
+     36,
+     0
+    ]
+   },
+   {
+    "name": "clock",
+    "parent": "root",
+    "pivot": [
+     0,
+     36,
+     -20
+    ]
+   }
+  ]
+ }
+}

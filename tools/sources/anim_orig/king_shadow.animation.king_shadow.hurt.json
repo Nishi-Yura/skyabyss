@@ -1,0 +1,122 @@
+{
+ "animation_length": 0.3,
+ "bones": {
+  "body": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "0.08": [
+     6,
+     0,
+     5
+    ],
+    "0.30": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sw_train0": {
+   "rotation": [
+    "math.sin(query.anim_time * 38 + 0) * 6",
+    0,
+    "math.sin(query.anim_time * 32 + 70) * 6"
+   ]
+  },
+  "sw_train1": {
+   "rotation": [
+    "math.sin(query.anim_time * 48 + 71) * 6",
+    0,
+    "math.sin(query.anim_time * 40 + 141) * 6"
+   ]
+  },
+  "sw_train10": {
+   "rotation": [
+    "math.sin(query.anim_time * 44 + 142) * 6",
+    0,
+    "math.sin(query.anim_time * 36 + 212) * 6"
+   ]
+  },
+  "sw_train11": {
+   "rotation": [
+    "math.sin(query.anim_time * 40 + 213) * 6",
+    0,
+    "math.sin(query.anim_time * 33 + 283) * 6"
+   ]
+  },
+  "sw_train12": {
+   "rotation": [
+    "math.sin(query.anim_time * 49 + 284) * 6",
+    0,
+    "math.sin(query.anim_time * 41 + 354) * 6"
+   ]
+  },
+  "sw_train13": {
+   "rotation": [
+    "math.sin(query.anim_time * 45 + 355) * 6",
+    0,
+    "math.sin(query.anim_time * 37 + 65) * 6"
+   ]
+  },
+  "sw_train2": {
+   "rotation": [
+    "math.sin(query.anim_time * 41 + 66) * 6",
+    0,
+    "math.sin(query.anim_time * 34 + 136) * 6"
+   ]
+  },
+  "sw_train3": {
+   "rotation": [
+    "math.sin(query.anim_time * 50 + 137) * 6",
+    0,
+    "math.sin(query.anim_time * 42 + 207) * 6"
+   ]
+  },
+  "sw_train4": {
+   "rotation": [
+    "math.sin(query.anim_time * 46 + 208) * 6",
+    0,
+    "math.sin(query.anim_time * 38 + 278) * 6"
+   ]
+  },
+  "sw_train5": {
+   "rotation": [
+    "math.sin(query.anim_time * 42 + 279) * 6",
+    0,
+    "math.sin(query.anim_time * 35 + 349) * 6"
+   ]
+  },
+  "sw_train6": {
+   "rotation": [
+    "math.sin(query.anim_time * 38 + 350) * 6",
+    0,
+    "math.sin(query.anim_time * 32 + 60) * 6"
+   ]
+  },
+  "sw_train7": {
+   "rotation": [
+    "math.sin(query.anim_time * 48 + 61) * 6",
+    0,
+    "math.sin(query.anim_time * 40 + 131) * 6"
+   ]
+  },
+  "sw_train8": {
+   "rotation": [
+    "math.sin(query.anim_time * 44 + 132) * 6",
+    0,
+    "math.sin(query.anim_time * 36 + 202) * 6"
+   ]
+  },
+  "sw_train9": {
+   "rotation": [
+    "math.sin(query.anim_time * 40 + 203) * 6",
+    0,
+    "math.sin(query.anim_time * 33 + 273) * 6"
+   ]
+  }
+ }
+}

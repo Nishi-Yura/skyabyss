@@ -47,6 +47,25 @@ def cloth(b, face, seed):
     _set(b, face, g, pal)
 
 
+def pleat(b, face, seed, red=False):
+    """衣の板（12/04）: 左の縁 1 列を明るい布、右の縁 1 列を影（ひだ）。裾は透明のぎざぎざ。red の板だけ紅の縫い目 1 本"""
+    g, w, h = _grid(b, face)
+    pal = {'a': RB[3], 'b': RB[0], 'c': CR[2]}
+    for y in range(h):
+        _put(g, 0, y, 'a')
+        _put(g, w - 1, y, 'b')
+    if red and w >= 4:
+        x = w // 2
+        for y in range(2, h - 3):
+            if (y // 3) % 2 == 0:
+                _put(g, x, y, 'c')
+    for x2 in range(w):  # 裾のぎざぎざ（裾は面の下側 = 行の大きい側）
+        cut = int(hsh(seed + 4, x2, 0) * 3)
+        for y in range(h - cut, h):
+            g[y][x2] = ' '
+    _set(b, face, g, pal)
+
+
 def vert(b, face, seed):
     """椎骨: 縦の割れと欠け、真ん中の暗い溝"""
     g, w, h = _grid(b, face)
@@ -201,7 +220,10 @@ def wear(b, ramp, seed):
 def decorate(boxes):
     for i, b in enumerate(boxes):
         n = b.name
-        if n.startswith(('rb_clothF', 'rb_clothB')):
+        if n.startswith(('rb_robe', 'dk_robe')):
+            for f in ('north', 'south'):
+                pleat(b, f, 11 + i, red=n.startswith('rb_robe') and i % 4 == 0)
+        elif n.startswith(('rb_clothF', 'rb_clothB')):
             for f in ('north', 'south'):
                 cloth(b, f, 11 + i)
         elif n == 'cs_shell':
@@ -210,6 +232,9 @@ def decorate(boxes):
         elif n.startswith('bn_vert'):
             for f in ('north', 'south', 'east', 'west'):
                 vert(b, f, 31 + i)
+        elif '_rib' in n and n[:2] in ('bn', 'dk') and False:  # 12/04 檻の肋: 溝と欠け
+            for f in ('north', 'south', 'east', 'west'):
+                rib(b, f, 3 + i)
         elif n.startswith('bn_fan'):  # 暗い根元の節に明るい欠けを置くと散らかったので骨色の節だけ
             for f in ('north', 'south'):
                 rib(b, f, 5 + i)
@@ -230,7 +255,4 @@ def decorate(boxes):
         elif n.startswith('dk_core'):
             for f in ('north', 'south', 'east', 'west'):
                 coil(b, f, 17 + i)
-    for i, b in enumerate(boxes):
-        r = {'bn': BN, 'dk': DK, 'rb': RB, 'cr': CR}.get(b.name[:2])
-        if r and '_fan' not in b.name:
-            wear(b, r, 100 + i)
+    # 12/04: wear()（1 画素の点の散らし）はノイズに見えるので使わない

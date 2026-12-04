@@ -43,6 +43,8 @@ public class LowPolyGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEnt
         withScale(scale);
         // 光る所があるときだけ (発光マスクの画像があるときだけ) 光らせる。LowPoly.enabled の切り替えにも付いていく
         addRenderLayer(new GlowLayer<>(this, this::autoGlow));
+        // 体から分けた武器 (lowpoly/<メッシュ名>__<受け口の骨>.json) を受け口に描く
+        addRenderLayer(new OwnWeaponLayer<>(this, meshName));
     }
 
     // false のときは発光層 (AutoGlowingGeoLayer) を描かない。潮殻の心臓のように、元のキューブ版が自前の発光層を持つモブが上書きする

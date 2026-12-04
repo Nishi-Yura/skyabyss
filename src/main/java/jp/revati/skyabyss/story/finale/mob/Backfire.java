@@ -32,7 +32,7 @@ public class Backfire extends CloudMob {
     public static final int ECHO = 50;
 
     public Backfire(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "throw", "hurt", "death");
+        super(type, level, ID, "throw", "hurt", "death", "notice", "fidget");
         this.xpReward = 11;
         setNoGravity(true);
     }

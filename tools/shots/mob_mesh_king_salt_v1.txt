@@ -1,0 +1,115 @@
+# 塩の王 メッシュ版 v1（晶の尼僧・肩掛け・背の晶）+ アニメ（12/04、心臓と同じ低ポリメッシュ）。前・斜め・背・顔・中・遠・夜・ゾンビ、周 2
+world mob_mesh_king_salt flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_salt 0 - 40 9
+cmd summon minecraft:armor_stand 4.5 -60 0.5 {Rotation:[0f,0f],ShowArms:1b}
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot s1_front
+camera 9.5 -57.0 8.5 135 -6
+wait 10
+shot s1_side
+camera 11.5 -57.0 0.5 90 -4
+wait 10
+shot s1_profile
+camera 0.5 -57.0 -6.5 0 -6
+wait 10
+shot s1_back
+camera 0.5 -55.2 8.0 180 4
+wait 10
+shot s1_face
+camera 0.5 -56.0 24.5 180 -2
+wait 10
+shot s1_mid
+camera 0.5 -55.0 44.5 180 -1
+wait 10
+shot s1_far
+cmd time set midnight
+camera 0.5 -57.5 11.5 180 -4
+wait 30
+shot s1_night
+cmd time set noon
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_salt 2 - 40 9
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot s1_c2_front
+camera 9.5 -57.0 8.5 135 -6
+wait 10
+shot s1_c2_side
+cmd time set noon
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_salt 0 - 40 9
+camera 0.5 -57.0 15.5 180 -4
+wait 60
+shot an_id0
+wait 15
+shot an_id1
+wait 15
+shot an_id2
+wait 15
+shot an_id3
+camera 6.0 -56.0 5.5 135 -6
+wait 10
+camera 0.5 -55.0 -9.5 0 -8
+wait 10
+camera 0.5 -57.0 15.5 180 -2
+wait 10
+cmd damage @e[type=!minecraft:player,limit=1,sort=nearest] 1
+wait 2
+shot an_hu0
+wait 30
+camera 11.5 -56.0 14.0 140 -4
+wait 10
+cmd skyabyss abyss bossdo slam 40
+wait 8
+shot an_wu0
+wait 12
+shot an_wu1
+wait 20
+shot an_wu2
+cmd skyabyss abyss bossdo strike_slam
+wait 3
+shot an_st0
+wait 6
+shot an_st1
+wait 14
+shot an_st2
+wait 30
+cmd skyabyss abyss bossdo phase
+wait 10
+shot an_ph0
+wait 12
+shot an_ph1
+wait 30
+cmd kill @e[type=!minecraft:player]
+wait 14
+shot an_de0
+wait 16
+shot an_de1
+wait 14
+shot an_de2

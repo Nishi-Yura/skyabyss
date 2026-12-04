@@ -1,0 +1,72 @@
+# abyss の主 4 体の今の見た目（12/04、作り直す前の確認）
+world mob_box_lords_now flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss lord_rib 0 - 40 9
+cmd summon minecraft:armor_stand 4.5 -60 0.5 {Rotation:[0f,0f],ShowArms:1b}
+camera 0.5 -56.0 18.5 180 -6
+wait 60
+shot lord_rib_front
+camera 14.5 -56.0 12.5 135 -8
+wait 10
+shot lord_rib_side
+camera 0.5 -56.0 -13.5 0 -6
+wait 10
+shot lord_rib_back
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss lord_salt 0 - 40 9
+cmd summon minecraft:armor_stand 4.5 -60 0.5 {Rotation:[0f,0f],ShowArms:1b}
+camera 0.5 -56.0 18.5 180 -6
+wait 60
+shot lord_salt_front
+camera 14.5 -56.0 12.5 135 -8
+wait 10
+shot lord_salt_side
+camera 0.5 -56.0 -13.5 0 -6
+wait 10
+shot lord_salt_back
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss lord_storm 0 - 40 9
+cmd summon minecraft:armor_stand 4.5 -60 0.5 {Rotation:[0f,0f],ShowArms:1b}
+camera 0.5 -56.0 18.5 180 -6
+wait 60
+shot lord_storm_front
+camera 14.5 -56.0 12.5 135 -8
+wait 10
+shot lord_storm_side
+camera 0.5 -56.0 -13.5 0 -6
+wait 10
+shot lord_storm_back
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss lord_ash 0 - 40 9
+cmd summon minecraft:armor_stand 4.5 -60 0.5 {Rotation:[0f,0f],ShowArms:1b}
+camera 0.5 -56.0 18.5 180 -6
+wait 60
+shot lord_ash_front
+camera 14.5 -56.0 12.5 135 -8
+wait 10
+shot lord_ash_side
+camera 0.5 -56.0 -13.5 0 -6
+wait 10
+shot lord_ash_back

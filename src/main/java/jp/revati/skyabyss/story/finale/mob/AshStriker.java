@@ -32,7 +32,7 @@ public class AshStriker extends CloudMob {
     public static final int ECHO = 50;
 
     public AshStriker(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "slam", "hurt", "death");
+        super(type, level, ID, "slam", "hurt", "death", "notice", "fidget");
         this.xpReward = 15;
     }
 

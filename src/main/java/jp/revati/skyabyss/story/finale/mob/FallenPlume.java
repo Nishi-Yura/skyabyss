@@ -32,7 +32,7 @@ public class FallenPlume extends CloudMob {
     static final int TELL = 20;
 
     public FallenPlume(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "volley", "hurt", "death");
+        super(type, level, ID, "volley", "hurt", "death", "notice", "fidget");
         this.xpReward = 11;
         setNoGravity(true);
     }

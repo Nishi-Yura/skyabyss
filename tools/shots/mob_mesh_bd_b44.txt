@@ -1,0 +1,121 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: net_caster past_shadow peak_fledgling
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:net_caster 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.51 100.31 3.00 140 12
+waitchunks
+wait 80
+chat clear
+shot net_caster_day_front
+camera minecraft:overworld -3.98 99.90 -0.00 -90 6
+wait 20
+shot net_caster_day_side
+camera minecraft:overworld 3.98 99.90 -0.00 90 6
+wait 20
+shot net_caster_day_side2
+camera minecraft:overworld 2.51 100.31 -3.00 40 12
+wait 20
+shot net_caster_day_back
+camera minecraft:overworld 0.99 100.46 1.52 150 8
+wait 20
+shot net_caster_day_head
+camera minecraft:overworld -3.98 99.90 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] cast
+wait 6
+shot net_caster_cast_06
+wait 8
+shot net_caster_cast_14
+wait 8
+shot net_caster_cast_22
+wait 30
+cmd skyabyss dev anim @e[tag=anim] strike
+wait 4
+shot net_caster_strike_04
+wait 5
+shot net_caster_strike_09
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.51 100.31 3.00 140 12
+wait 40
+shot net_caster_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:past_shadow 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 3.77 -59.37 4.50 140 12
+waitchunks
+wait 80
+chat clear
+shot past_shadow_day_front
+camera minecraft:overworld -5.97 -59.99 -0.00 -90 6
+wait 20
+shot past_shadow_day_side
+camera minecraft:overworld 5.97 -59.99 -0.00 90 6
+wait 20
+shot past_shadow_day_side2
+camera minecraft:overworld 3.77 -59.37 -4.50 40 12
+wait 20
+shot past_shadow_day_back
+camera minecraft:overworld 1.39 -59.43 2.80 150 8
+wait 20
+shot past_shadow_day_head
+camera minecraft:overworld -5.97 -59.99 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] mirror
+wait 8
+shot past_shadow_mirror_08
+wait 6
+shot past_shadow_mirror_14
+wait 30
+cmd time set 18000
+camera minecraft:overworld 3.77 -59.37 4.50 140 12
+wait 40
+shot past_shadow_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:peak_fledgling 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 1.89 -60.60 2.25 140 12
+waitchunks
+wait 80
+chat clear
+shot peak_fledgling_day_front
+camera minecraft:overworld -2.98 -60.91 -0.00 -90 6
+wait 20
+shot peak_fledgling_day_side
+camera minecraft:overworld 2.98 -60.91 -0.00 90 6
+wait 20
+shot peak_fledgling_day_side2
+camera minecraft:overworld 1.89 -60.60 -2.25 40 12
+wait 20
+shot peak_fledgling_day_back
+camera minecraft:overworld 0.89 -60.77 1.84 150 8
+wait 20
+shot peak_fledgling_day_head
+camera minecraft:overworld -2.98 -60.91 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] stagger
+wait 8
+shot peak_fledgling_stagger_08
+wait 30
+cmd time set 18000
+camera minecraft:overworld 1.89 -60.60 2.25 140 12
+wait 40
+shot peak_fledgling_night_front
+quit

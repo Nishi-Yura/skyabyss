@@ -22,7 +22,7 @@ public class Bandit extends ContinentFoe {
     public static final int END = WARN + 16;
 
     public Bandit(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bandit", MobSounds.BANDIT_AMBIENT, MobSounds.BANDIT_HURT, MobSounds.BANDIT_DEATH, "swing", "hurt", "death");
+        super(type, level, "bandit", MobSounds.BANDIT_AMBIENT, MobSounds.BANDIT_HURT, MobSounds.BANDIT_DEATH, "swing", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

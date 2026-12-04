@@ -1,0 +1,128 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     12,
+     0
+    ]
+   },
+   {
+    "name": "claw_big",
+    "parent": "body",
+    "pivot": [
+     -22,
+     26,
+     4
+    ]
+   },
+   {
+    "name": "claw_big_pincer",
+    "parent": "claw_big",
+    "pivot": [
+     -42,
+     26,
+     56
+    ]
+   },
+   {
+    "name": "claw_small",
+    "parent": "body",
+    "pivot": [
+     20,
+     22,
+     6
+    ]
+   },
+   {
+    "name": "eyes",
+    "parent": "body",
+    "pivot": [
+     0,
+     18,
+     20
+    ]
+   },
+   {
+    "name": "leg_r1",
+    "parent": "body",
+    "pivot": [
+     -20,
+     10,
+     14
+    ]
+   },
+   {
+    "name": "leg_r2",
+    "parent": "body",
+    "pivot": [
+     -20,
+     10,
+     0
+    ]
+   },
+   {
+    "name": "leg_r3",
+    "parent": "body",
+    "pivot": [
+     -20,
+     10,
+     -14
+    ]
+   },
+   {
+    "name": "leg_l1",
+    "parent": "body",
+    "pivot": [
+     20,
+     10,
+     14
+    ]
+   },
+   {
+    "name": "leg_l2",
+    "parent": "body",
+    "pivot": [
+     20,
+     10,
+     0
+    ]
+   },
+   {
+    "name": "leg_l3",
+    "parent": "body",
+    "pivot": [
+     20,
+     10,
+     -14
+    ]
+   },
+   {
+    "name": "sw_sail",
+    "parent": "body",
+    "pivot": [
+     5.93,
+     71.5086,
+     6.139
+    ]
+   }
+  ]
+ }
+}

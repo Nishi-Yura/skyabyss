@@ -1,0 +1,122 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: nameless_shape net_caster forms:net_caster
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:nameless_shape 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 3.14 -59.78 3.75 140 12
+waitchunks
+wait 80
+chat clear
+shot nameless_shape_day_front
+camera minecraft:overworld -4.97 -60.30 -0.00 -90 6
+wait 20
+shot nameless_shape_day_side
+camera minecraft:overworld 4.97 -60.30 -0.00 90 6
+wait 20
+shot nameless_shape_day_side2
+camera minecraft:overworld 3.14 -59.78 -3.75 40 12
+wait 20
+shot nameless_shape_day_back
+camera minecraft:overworld 1.19 -59.79 2.36 150 8
+wait 20
+shot nameless_shape_day_head
+camera minecraft:overworld -4.97 -60.30 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] shoot
+wait 8
+shot nameless_shape_shoot_08
+wait 6
+shot nameless_shape_shoot_14
+wait 30
+cmd time set 18000
+camera minecraft:overworld 3.14 -59.78 3.75 140 12
+wait 40
+shot nameless_shape_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:net_caster 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.51 -59.69 3.00 140 12
+waitchunks
+wait 80
+chat clear
+shot net_caster_day_front
+camera minecraft:overworld -3.98 -60.10 -0.00 -90 6
+wait 20
+shot net_caster_day_side
+camera minecraft:overworld 3.98 -60.10 -0.00 90 6
+wait 20
+shot net_caster_day_side2
+camera minecraft:overworld 2.51 -59.69 -3.00 40 12
+wait 20
+shot net_caster_day_back
+camera minecraft:overworld 0.99 -59.54 1.52 150 8
+wait 20
+shot net_caster_day_head
+camera minecraft:overworld -3.98 -60.10 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] cast
+wait 6
+shot net_caster_cast_06
+wait 8
+shot net_caster_cast_14
+wait 8
+shot net_caster_cast_22
+wait 30
+cmd skyabyss dev anim @e[tag=anim] strike
+wait 4
+shot net_caster_strike_04
+wait 5
+shot net_caster_strike_09
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.51 -59.69 3.00 140 12
+wait 40
+shot net_caster_night_front
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd time set 6000
+cmd tp @e[type=!minecraft:player,distance=..40] 0 -300 0
+wait 10
+cmd summon skyabyss:net_caster 0 100 0 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 2.51 100.31 3.00 140 12
+waitchunks
+wait 40
+shot net_caster_form1_front
+camera minecraft:overworld -3.98 99.90 -0.00 -90 6
+wait 20
+shot net_caster_form1_side
+cmd tp @e[type=!minecraft:player,distance=..40] 0 -300 0
+wait 10
+cmd summon skyabyss:net_caster 0 100 0 {NoAI:1b,abyss_stage:2,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 2.51 100.31 3.00 140 12
+waitchunks
+wait 40
+shot net_caster_form2_front
+camera minecraft:overworld -3.98 99.90 -0.00 -90 6
+wait 20
+shot net_caster_form2_side
+cmd tp @e[type=!minecraft:player,distance=..40] 0 -300 0
+wait 10
+cmd summon skyabyss:net_caster 0 100 0 {NoAI:1b,abyss_stage:3,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 2.51 100.31 3.00 140 12
+waitchunks
+wait 40
+shot net_caster_form3_front
+camera minecraft:overworld -3.98 99.90 -0.00 -90 6
+wait 20
+shot net_caster_form3_side
+quit

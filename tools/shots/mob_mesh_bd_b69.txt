@@ -1,0 +1,94 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: elder_sentinel elder_sentry
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:elder_sentinel 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 4.40 -58.96 5.25 140 12
+waitchunks
+wait 80
+chat clear
+shot elder_sentinel_day_front
+camera minecraft:overworld -6.96 -59.69 -0.00 -90 6
+wait 20
+shot elder_sentinel_day_side
+camera minecraft:overworld 6.96 -59.69 -0.00 90 6
+wait 20
+shot elder_sentinel_day_side2
+camera minecraft:overworld 4.40 -58.96 -5.25 40 12
+wait 20
+shot elder_sentinel_day_back
+camera minecraft:overworld 1.49 -59.00 3.07 150 8
+wait 20
+shot elder_sentinel_day_head
+camera minecraft:overworld -6.96 -59.69 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 8
+shot elder_sentinel_attack_08
+wait 6
+shot elder_sentinel_attack_14
+wait 30
+cmd skyabyss dev anim @e[tag=anim] stomp
+wait 8
+shot elder_sentinel_stomp_08
+wait 6
+shot elder_sentinel_stomp_14
+wait 30
+cmd time set 18000
+camera minecraft:overworld 4.40 -58.96 5.25 140 12
+wait 40
+shot elder_sentinel_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:elder_sentry 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 4.40 -58.96 5.25 140 12
+waitchunks
+wait 80
+chat clear
+shot elder_sentry_day_front
+camera minecraft:overworld -6.96 -59.69 -0.00 -90 6
+wait 20
+shot elder_sentry_day_side
+camera minecraft:overworld 6.96 -59.69 -0.00 90 6
+wait 20
+shot elder_sentry_day_side2
+camera minecraft:overworld 4.40 -58.96 -5.25 40 12
+wait 20
+shot elder_sentry_day_back
+camera minecraft:overworld 1.58 -59.17 3.14 150 8
+wait 20
+shot elder_sentry_day_head
+camera minecraft:overworld -6.96 -59.69 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 8
+shot elder_sentry_attack_08
+wait 6
+shot elder_sentry_attack_14
+wait 30
+cmd skyabyss dev anim @e[tag=anim] charge
+wait 8
+shot elder_sentry_charge_08
+wait 6
+shot elder_sentry_charge_14
+wait 30
+cmd time set 18000
+camera minecraft:overworld 4.40 -58.96 5.25 140 12
+wait 40
+shot elder_sentry_night_front
+quit

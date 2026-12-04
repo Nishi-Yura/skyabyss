@@ -68,7 +68,7 @@ public class StaticMoth extends StormMob {
     private boolean humming;
 
     public StaticMoth(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "static_moth", "attack");
+        super(type, level, "static_moth", "attack", "notice", "fidget");
         this.moveControl = new FlyingMoveControl(this, 20, true);
         this.xpReward = 4;
         setNoGravity(true);

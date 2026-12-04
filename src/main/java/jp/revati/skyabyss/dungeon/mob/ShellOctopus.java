@@ -70,7 +70,7 @@ public class ShellOctopus extends DungeonBoss {
 
     public ShellOctopus(EntityType<? extends Monster> type, Level level) {
         super(type, level, "shell_octopus", () -> SoundEvents.SQUID_AMBIENT, () -> SoundEvents.SQUID_HURT, () -> SoundEvents.ELDER_GUARDIAN_DEATH,
-                "slam", "slam3", "sweep", "whirl", "ink", "grab", "plunge", "unplunge", "withdraw", "unwithdraw", "intro", "scream", "hurt", "death");
+                "slam", "slam3", "sweep", "whirl", "ink", "grab", "plunge", "unplunge", "withdraw", "unwithdraw", "intro", "scream", "hurt", "death", "fidget");
         body.reserveIds(this::setId);
     }
 

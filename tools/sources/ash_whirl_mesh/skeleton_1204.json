@@ -1,0 +1,69 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "spin",
+    "parent": "root",
+    "pivot": [
+     0,
+     10,
+     0
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "spin",
+    "pivot": [
+     0,
+     12,
+     0
+    ]
+   },
+   {
+    "name": "ring0",
+    "parent": "spin",
+    "pivot": [
+     0,
+     4,
+     0
+    ]
+   },
+   {
+    "name": "ring1",
+    "parent": "spin",
+    "pivot": [
+     0,
+     11,
+     0
+    ]
+   },
+   {
+    "name": "ring2",
+    "parent": "spin",
+    "pivot": [
+     0,
+     18,
+     0
+    ]
+   },
+   {
+    "name": "mask",
+    "parent": "spin",
+    "pivot": [
+     0,
+     24,
+     0
+    ]
+   }
+  ]
+ }
+}

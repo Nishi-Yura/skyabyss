@@ -1,0 +1,123 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     34,
+     0
+    ]
+   },
+   {
+    "name": "eye",
+    "parent": "body",
+    "pivot": [
+     0,
+     34,
+     0
+    ]
+   },
+   {
+    "name": "lid_top",
+    "parent": "body",
+    "pivot": [
+     0,
+     42,
+     2
+    ]
+   },
+   {
+    "name": "lid_bottom",
+    "parent": "body",
+    "pivot": [
+     0,
+     26,
+     2
+    ]
+   },
+   {
+    "name": "sw_tear0",
+    "parent": "lid_bottom",
+    "pivot": [
+     -9,
+     18.85,
+     -5.3803
+    ]
+   },
+   {
+    "name": "sw_tear1",
+    "parent": "lid_bottom",
+    "pivot": [
+     -6,
+     18.85,
+     -5.3803
+    ]
+   },
+   {
+    "name": "sw_tear2",
+    "parent": "lid_bottom",
+    "pivot": [
+     -3,
+     18.85,
+     -5.3803
+    ]
+   },
+   {
+    "name": "sw_tear3",
+    "parent": "lid_bottom",
+    "pivot": [
+     0,
+     18.85,
+     -5.3803
+    ]
+   },
+   {
+    "name": "sw_tear4",
+    "parent": "lid_bottom",
+    "pivot": [
+     3,
+     18.85,
+     -5.3803
+    ]
+   },
+   {
+    "name": "sw_tear5",
+    "parent": "lid_bottom",
+    "pivot": [
+     6,
+     18.85,
+     -5.3803
+    ]
+   },
+   {
+    "name": "sw_tear6",
+    "parent": "lid_bottom",
+    "pivot": [
+     9,
+     18.85,
+     -5.3803
+    ]
+   },
+   {
+    "name": "halo",
+    "parent": "body",
+    "pivot": [
+     0,
+     34,
+     0
+    ]
+   }
+  ]
+ }
+}

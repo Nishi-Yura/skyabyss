@@ -37,7 +37,7 @@ public class RockShellBeetle extends GroundFoe {
     public static final int END = WARN + 14;
 
     public RockShellBeetle(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "rock_shell_beetle", "charge", "hurt", "death");
+        super(type, level, "rock_shell_beetle", "charge", "hurt", "death", "notice", "fidget");
         this.xpReward = 3;
     }
 

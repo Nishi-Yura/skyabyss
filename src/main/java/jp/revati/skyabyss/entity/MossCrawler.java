@@ -25,7 +25,7 @@ import net.minecraft.world.level.Level;
 // 苔這い (苔芋虫): 骨の輪と苔に覆われた、五つ節の長い芋虫。低く素早く這い寄って、前の節を起こして飛びかかり、噛まれると足が重くなる
 public class MossCrawler extends GuardMob {
     public MossCrawler(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "moss_crawler", "pounce", "hurt", "death");
+        super(type, level, "moss_crawler", "pounce", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

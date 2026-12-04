@@ -25,7 +25,7 @@ public class BanditArcher extends ContinentFoe {
     public static final int END = WARN + 14;
 
     public BanditArcher(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bandit_archer", MobSounds.BANDIT_AMBIENT, MobSounds.BANDIT_HURT, MobSounds.BANDIT_DEATH, "shoot", "hurt", "death");
+        super(type, level, "bandit_archer", MobSounds.BANDIT_AMBIENT, MobSounds.BANDIT_HURT, MobSounds.BANDIT_DEATH, "shoot", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

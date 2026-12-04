@@ -39,17 +39,15 @@ public final class GuardRenderers {
 
     @SubscribeEvent
     static void register(EntityRenderersEvent.RegisterRenderers event) {
-        // 骨の番兵の肩甲骨の盾は箱の模型の受け口の骨 socket_off に入っている (12/02。前のメッシュの盾 bone_sentinel_shield は使わない)
+        // 骨の番兵の肩甲骨の盾 (socket_off) とあご骨の棍 (socket_main) は体と別のメッシュ (12/04。前のメッシュの盾 bone_sentinel_shield は使わない)
+        // (分けた武器 lowpoly/bone_sentinel__socket_*.json は LowPolyGeoRenderer の OwnWeaponLayer が描く)
         event.registerEntityRenderer(ModEntities.BONE_SENTINEL.get(), ctx -> new LowPolyGeoRenderer<jp.revati.skyabyss.entity.BoneSentinel>(ctx, "bone_sentinel", 1.0f));
         // 肋の射手・苔這い・水路の顎・番兵長・心臓も同じ。LowPoly.enabled = false で元のキューブの geo / GearLayer に戻る
         // 骨棘の射手の肋骨の弓は箱の模型の受け口の骨に入っている (12/02。前のメッシュの弓 rib_archer_bow は使わない)
         event.registerEntityRenderer(ModEntities.RIB_ARCHER.get(), ctx -> new LowPolyGeoRenderer<jp.revati.skyabyss.entity.RibArcher>(ctx, "rib_archer", 1.0f));
         event.registerEntityRenderer(ModEntities.MOSS_CRAWLER.get(), GuardRenderers::mossCrawler);
-        event.registerEntityRenderer(ModEntities.WHALEBONE_CAPTAIN.get(), ctx -> {
-            LowPolyGeoRenderer<jp.revati.skyabyss.entity.WhaleboneCaptain> r = new LowPolyGeoRenderer<>(ctx, "whalebone_captain", 1.0f);
-            r.addRenderLayer(GearLayer.lowPoly(r, "socket_main", "captain_pike"));
-            return r;
-        });
+        // 鯨骨の鉾はメッシュの socket_main の骨に入っている (12/04。敵の武器を分けるときに受け口の装備へ移す)
+        event.registerEntityRenderer(ModEntities.WHALEBONE_CAPTAIN.get(), ctx -> new LowPolyGeoRenderer<jp.revati.skyabyss.entity.WhaleboneCaptain>(ctx, "whalebone_captain", 1.0f));
         // 一章の地上の敵 (低ポリのメッシュ。倒れる動きは death アニメーションで、横倒しにはしない)
         event.registerEntityRenderer(ModEntities.ROCK_SHELL_BEETLE.get(), ctx -> noTilt(ctx, "rock_shell_beetle"));
         event.registerEntityRenderer(ModEntities.SPINE_HARE.get(), ctx -> noTilt(ctx, "spine_hare"));

@@ -1,0 +1,123 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     13.44,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     26.88,
+     0
+    ]
+   },
+   {
+    "name": "sw_moss_head",
+    "parent": "head",
+    "pivot": [
+     -0.6254,
+     37.1911,
+     -6.4341
+    ]
+   },
+   {
+    "name": "left_arm",
+    "parent": "body",
+    "pivot": [
+     6.16,
+     22.4,
+     0
+    ]
+   },
+   {
+    "name": "left_forearm",
+    "parent": "left_arm",
+    "pivot": [
+     6.16,
+     16.24,
+     0
+    ]
+   },
+   {
+    "name": "shield",
+    "parent": "left_forearm",
+    "pivot": [
+     8.4,
+     10.08,
+     0
+    ]
+   },
+   {
+    "name": "sw_moss_left_arm",
+    "parent": "left_arm",
+    "pivot": [
+     5.919,
+     27.7805,
+     -2.9106
+    ]
+   },
+   {
+    "name": "right_arm",
+    "parent": "body",
+    "pivot": [
+     -6.16,
+     22.4,
+     0
+    ]
+   },
+   {
+    "name": "right_forearm",
+    "parent": "right_arm",
+    "pivot": [
+     -6.16,
+     16.24,
+     0
+    ]
+   },
+   {
+    "name": "socket_main",
+    "parent": "right_forearm",
+    "pivot": [
+     -6.3,
+     9.0,
+     -1.0
+    ]
+   },
+   {
+    "name": "sw_moss_right_arm",
+    "parent": "right_arm",
+    "pivot": [
+     -5.6099,
+     27.7555,
+     1.5628
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "body",
+    "pivot": [
+     2.24,
+     11.2,
+     0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "body",
+    "pivot": [
+     -2.24,
+     11.2,
+     0
+    ]
+   }
+  ]
+ }
+}

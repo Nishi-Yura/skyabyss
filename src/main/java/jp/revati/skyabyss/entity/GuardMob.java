@@ -92,7 +92,10 @@ public abstract class GuardMob extends Monster implements GeoEntity, jp.revati.s
             return;
         }
         triggerAnim("action", name);
-        if (!name.equals("hurt") && guardsAgainstHurt(name)) {
+        // 仕草・気づきは飾りなので、被弾の動きで上書きしてよい (時刻は残して仕草の間隔にだけ使う)
+        if (name.equals("fidget") || name.equals("notice")) {
+            lastActionTick = Math.max(lastActionTick, tickCount - 31);
+        } else if (!name.equals("hurt") && guardsAgainstHurt(name)) {
             lastActionTick = tickCount;
         }
     }
@@ -138,6 +141,30 @@ public abstract class GuardMob extends Monster implements GeoEntity, jp.revati.s
             playAction("hurt");
         }
         return hit;
+    }
+
+    // ---- 状況の動き (12/04〜)。動作の名前に "notice" / "fidget" を持つ種だけが流す
+    // notice: 狙いを見つけた瞬間 (狙いなし → あり)。fidget: 狙いがなく立ち止まっているときに、ときどき
+    private int lastNoticeTick = -1000;
+
+    @Override
+    public void setTarget(@javax.annotation.Nullable net.minecraft.world.entity.LivingEntity target) {
+        boolean found = target != null && getTarget() == null;
+        super.setTarget(target);
+        if (found && !level().isClientSide && isAlive() && hasAction("notice")
+                && tickCount - lastActionTick > 40 && tickCount - lastNoticeTick > 200) {
+            lastNoticeTick = tickCount;
+            playAction("notice");
+        }
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (getTarget() == null && isAlive() && hasAction("fidget") && tickCount - lastActionTick > 160
+                && getDeltaMovement().horizontalDistanceSqr() < 1.0E-4 && random.nextInt(240) == 0) {
+            playAction("fidget");
+        }
     }
 
     @Override

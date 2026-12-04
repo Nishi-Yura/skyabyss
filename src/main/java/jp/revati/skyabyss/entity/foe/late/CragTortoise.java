@@ -26,7 +26,7 @@ public class CragTortoise extends LateFoe {
 
     public CragTortoise(EntityType<? extends Monster> type, Level level) {
         super(type, level, "crag_tortoise", MobSounds.ROCK_SHELL_BEETLE_AMBIENT, MobSounds.ROCK_SHELL_BEETLE_HURT, MobSounds.ROCK_SHELL_BEETLE_DEATH,
-                "guard", "ram", "hurt", "death");
+                "guard", "ram", "hurt", "death", "notice", "fidget");
         guardTaken = FRONT_TAKEN;
     }
 

@@ -1,0 +1,24 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "shard",
+    "parent": "root",
+    "pivot": [
+     0,
+     24,
+     0
+    ]
+   }
+  ]
+ }
+}

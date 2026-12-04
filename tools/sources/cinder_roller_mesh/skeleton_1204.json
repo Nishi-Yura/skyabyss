@@ -1,0 +1,344 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "name": "roll",
+    "parent": "root",
+    "pivot": [
+     0,
+     6,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "roll",
+    "pivot": [
+     0,
+     1.5,
+     0
+    ]
+   },
+   {
+    "name": "seg0",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     -9.75
+    ]
+   },
+   {
+    "name": "mem0",
+    "parent": "seg0",
+    "pivot": [
+     0,
+     1.5,
+     -8.5
+    ]
+   },
+   {
+    "name": "uropods",
+    "parent": "seg0",
+    "pivot": [
+     0,
+     1.5,
+     -9.75
+    ]
+   },
+   {
+    "name": "seg1",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     -7.25
+    ]
+   },
+   {
+    "name": "mem1",
+    "parent": "seg1",
+    "pivot": [
+     0,
+     1.5,
+     -6
+    ]
+   },
+   {
+    "name": "leg1_r",
+    "parent": "seg1",
+    "pivot": [
+     -1.5,
+     2.5,
+     -7.25
+    ]
+   },
+   {
+    "name": "leg1_l",
+    "parent": "seg1",
+    "pivot": [
+     1.5,
+     2.5,
+     -7.25
+    ]
+   },
+   {
+    "name": "seg2",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     -4.75
+    ]
+   },
+   {
+    "name": "mem2",
+    "parent": "seg2",
+    "pivot": [
+     0,
+     1.5,
+     -3.5
+    ]
+   },
+   {
+    "name": "leg2_r",
+    "parent": "seg2",
+    "pivot": [
+     -1.5,
+     2.5,
+     -4.75
+    ]
+   },
+   {
+    "name": "leg2_l",
+    "parent": "seg2",
+    "pivot": [
+     1.5,
+     2.5,
+     -4.75
+    ]
+   },
+   {
+    "name": "seg3",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     -2.25
+    ]
+   },
+   {
+    "name": "mem3",
+    "parent": "seg3",
+    "pivot": [
+     0,
+     1.5,
+     -1
+    ]
+   },
+   {
+    "name": "leg3_r",
+    "parent": "seg3",
+    "pivot": [
+     -1.5,
+     2.5,
+     -2.25
+    ]
+   },
+   {
+    "name": "leg3_l",
+    "parent": "seg3",
+    "pivot": [
+     1.5,
+     2.5,
+     -2.25
+    ]
+   },
+   {
+    "name": "seg4",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     0.25
+    ]
+   },
+   {
+    "name": "mem4",
+    "parent": "seg4",
+    "pivot": [
+     0,
+     1.5,
+     1.5
+    ]
+   },
+   {
+    "name": "leg4_r",
+    "parent": "seg4",
+    "pivot": [
+     -1.5,
+     2.5,
+     0.25
+    ]
+   },
+   {
+    "name": "leg4_l",
+    "parent": "seg4",
+    "pivot": [
+     1.5,
+     2.5,
+     0.25
+    ]
+   },
+   {
+    "name": "seg5",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     2.75
+    ]
+   },
+   {
+    "name": "mem5",
+    "parent": "seg5",
+    "pivot": [
+     0,
+     1.5,
+     4
+    ]
+   },
+   {
+    "name": "leg5_r",
+    "parent": "seg5",
+    "pivot": [
+     -1.5,
+     2.5,
+     2.75
+    ]
+   },
+   {
+    "name": "leg5_l",
+    "parent": "seg5",
+    "pivot": [
+     1.5,
+     2.5,
+     2.75
+    ]
+   },
+   {
+    "name": "seg6",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     5.25
+    ]
+   },
+   {
+    "name": "mem6",
+    "parent": "seg6",
+    "pivot": [
+     0,
+     1.5,
+     6.5
+    ]
+   },
+   {
+    "name": "leg6_r",
+    "parent": "seg6",
+    "pivot": [
+     -1.5,
+     2.5,
+     5.25
+    ]
+   },
+   {
+    "name": "leg6_l",
+    "parent": "seg6",
+    "pivot": [
+     1.5,
+     2.5,
+     5.25
+    ]
+   },
+   {
+    "name": "seg7",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     7.75
+    ]
+   },
+   {
+    "name": "mem7",
+    "parent": "seg7",
+    "pivot": [
+     0,
+     1.5,
+     9
+    ]
+   },
+   {
+    "name": "leg7_r",
+    "parent": "seg7",
+    "pivot": [
+     -1.5,
+     2.5,
+     7.75
+    ]
+   },
+   {
+    "name": "leg7_l",
+    "parent": "seg7",
+    "pivot": [
+     1.5,
+     2.5,
+     7.75
+    ]
+   },
+   {
+    "name": "seg8",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.5,
+     10.25
+    ]
+   },
+   {
+    "name": "antenna_r",
+    "parent": "seg8",
+    "pivot": [
+     -1.25,
+     2.75,
+     11.25
+    ]
+   },
+   {
+    "name": "antenna_l",
+    "parent": "seg8",
+    "pivot": [
+     1.25,
+     2.75,
+     11.25
+    ]
+   }
+  ]
+ }
+}

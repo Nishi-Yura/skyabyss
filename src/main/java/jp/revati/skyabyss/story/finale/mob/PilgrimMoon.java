@@ -126,6 +126,9 @@ public class PilgrimMoon extends CloudMob {
             return;
         }
         Vec3 f = floor();
+        if (getTags().contains("anim")) {
+            return; // 撮影の台本で呼んだもの (主の間へ戻さない)
+        }
         if (Math.abs(getX() - f.x) > 0.3 || Math.abs(getZ() - f.z) > 0.3 || Math.abs(getY() - (f.y + HOVER)) > 0.3) {
             setPos(f.x, f.y + HOVER, f.z);
             setDeltaMovement(Vec3.ZERO);

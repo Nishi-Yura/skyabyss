@@ -1,0 +1,80 @@
+# lava_toad v3: lowpoly mesh check
+world mob_mesh_lords flat
+size 1280 720
+timeout 1800
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd summon skyabyss:lava_toad 0.5 -60 3.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon minecraft:zombie -3.5 -60 2.5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+camera 0.5 -59.42 13.5 180 -4
+wait 60
+shot v3_day_front
+camera 7.7 -59.42 10.7 135 -4
+wait 12
+shot v3_day_side
+camera -9.5 -59.42 3.5 270 -4
+wait 12
+shot v3_day_side2
+camera 0.5 -59.42 -6.5 0 -4
+wait 12
+shot v3_day_back
+camera 0.5 -59.85 9.55 180 4
+wait 10
+shot v3_day_head
+camera 0.5 -58.92 27.5 180 -2
+wait 10
+shot v3_mid
+cmd time set midnight
+camera 0.5 -59.42 13.5 180 -4
+wait 30
+shot v3_night_front
+cmd time set noon
+camera 7.7 -59.42 10.7 135 -4
+wait 10
+shot v3_idle0
+wait 15
+shot v3_idle1
+wait 15
+shot v3_idle2
+wait 15
+shot v3_idle3
+wait 15
+camera 7.7 -59.42 10.7 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] erupt
+wait 6
+shot v3_anim_erupt_6
+wait 6
+shot v3_anim_erupt_12
+wait 8
+shot v3_anim_erupt_20
+wait 40
+camera 7.7 -59.42 10.7 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] tongue
+wait 6
+shot v3_anim_tongue_6
+wait 6
+shot v3_anim_tongue_12
+wait 8
+shot v3_anim_tongue_20
+wait 40

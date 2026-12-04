@@ -25,7 +25,7 @@ public class NamelessShape extends AbyssMobB {
     private static final double RANGE = 16;
 
     public NamelessShape(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "shoot", "hurt", "death");
+        super(type, level, ID, "shoot", "hurt", "death", "notice", "fidget");
         this.xpReward = 16;
         this.setNoGravity(true);
     }

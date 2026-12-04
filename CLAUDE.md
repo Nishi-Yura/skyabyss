@@ -29,7 +29,7 @@
 - `docs/HANDOFF.md` … 今の作業の作り方と状態。古い記録は `docs/history/`。
 - `docs/review/` … ユーザーに見せた絵（約 1 万枚）。一覧を出さない。名前が分かっているものだけ開く。
 - `tools/README.md` … 道具の使い方（節の見出しを Grep）。`tools/sources/` … 作り直しの元データ（消さない）。
-- 敵モデル（ボス・モブ・NPC）の作風と進め方: `docs/STYLE.md`（作る前と採点の前に参照画像を開く）。作り方の見本は `tools/models/mob/kt_*.py`。
+- 敵モデル（ボス・モブ・NPC）の作風と進め方: `docs/STYLE.md`（作る前と採点の前に参照画像を開く）。作りは心臓と同じ低ポリメッシュ（12/04 決定。見本は `tools/rough/lowpoly/abyss/boss_kit.py`）。
 - 武器の模型: 正本は `tools/models/x32/<id>.bbmodel`、台帳は `tools/models/x32/manifest.json`、道具は `tools/models/x32/look5/`。
 
 ## よく使うコマンド（リポジトリ直下で）
