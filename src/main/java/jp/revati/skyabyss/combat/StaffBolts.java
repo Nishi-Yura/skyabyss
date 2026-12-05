@@ -53,7 +53,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 //            当たる = 六つの方向へ光の筋と火花が散る星形と砕ける音。届かず消える = 小さくほどける。一人称で画面を覆わないよう、大きな粒は目の前に出さない
 // 見た目は少しずつ変わる (2026-11-11 の声「魔法使いの通常の攻撃の見た目も少しづつ変わった方がいいと思う。あきない」):
 //   - 段 (レベル 10 ごと。Look): 星の粒 → 双子星 (二つの芯が螺旋に回る) → 彗星 (大きな芯と長い尾) → 三日月 (回る弧) → 星座 (芯と三つの衛星を線で結ぶ)
-//   - 一発ごと (三発で一巡): 当たりの形が 六芒の星 → 十字 → 渦 と替わり、撃つ音の高さも替わる
+//   - 一発ごとには替えない (同じ段は同じ見た目。shot はいつも 0。攻撃力が同じなのに見た目が違うと勘違いさせるため)
 // 手元は client/weapon/StaffBoltClient が左クリックを見て、この合図 (Cast) を送る (溜めが足りるときだけ)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class StaffBolts {
@@ -100,8 +100,6 @@ public final class StaffBolts {
         return Math.max(0, Math.min(LOOKS.length - 1, level / 10));
     }
 
-    // 一発ごとの番 (三発で一巡)
-    private static final Map<UUID, Integer> SHOT = PlayerMaps.track(new HashMap<>());
     private static final Map<UUID, Long> LAST = PlayerMaps.track(new HashMap<>());
     private static final Map<UUID, Long> MANA_HINT = PlayerMaps.track(new HashMap<>());
     private static final List<Bolt> BOLTS = new ArrayList<>();
@@ -197,7 +195,7 @@ public final class StaffBolts {
         SkillManager.setMana(p, SkillManager.get(p).mana - cost);
         Vec3 look = p.getViewVector(1f);
         Vec3 tip = tip(p, look);
-        int shot = SHOT.merge(p.getUUID(), 1, (a, one) -> (a + one) % 3);
+        int shot = 0; // 2026-12-05 の声「攻撃力が変わらないのに見た目が違うと勘違いさせる。一つにして」: 一発ごとに替えず、同じ段は同じ見た目
         Bolt b = new Bolt(p, tip, look, p.attackStrengthTicker, p.getMainHandItem().getItem(), tier(jp.revati.skyabyss.rpg.Growth.get(p).level), shot);
         BOLTS.add(b);
         b.model = model(b);

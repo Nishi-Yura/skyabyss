@@ -54,7 +54,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 //   - 演出: 撃つ = 鈴の音と手元の潮の粉。印 = 潮の青緑の輪と、内で回る三角の呪の線 (遅れのあいだ縮む)。噴く = 足もとから魂の火と黒紫の粉の柱・低い鈴と牙の音
 // 見た目は少しずつ変わる (2026-11-11 の声「呪術師の遠距離攻撃も見た目かわっていく？」→「変えるようにして」。魔弾 StaffBolts と同じ作り):
 //   - 段 (レベル 10 ごと。Look): 三角の印 → 二重の輪 (逆に回る) → 五芒の印 → 鈴の紋 (四方の小さな輪) → 渦の紋 (三本の腕)。色も段ごと
-//   - 一発ごと (三発で一巡): 噴き方が 柱 → 外へ広がる波 → 縁から突き上げる牙 と替わり、鈴の高さも替わる
+//   - 一発ごとには替えない (同じ段は同じ見た目。shot はいつも 0。攻撃力が同じなのに見た目が違うと勘違いさせるため)
 // 手元は client/weapon/StaffBoltClient が左クリックを見て、この合図 (Cast) を送る (溜めが足りるときだけ)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class HexMarks {
@@ -70,8 +70,6 @@ public final class HexMarks {
     static final DustParticleOptions CURSE = new DustParticleOptions(new Vector3f(0.45f, 0.18f, 0.62f), 1.0f);
     static final DustParticleOptions PALE = new DustParticleOptions(new Vector3f(0.70f, 1.00f, 0.88f), 0.6f);
 
-    // 一発ごとの番 (三発で一巡)
-    private static final Map<UUID, Integer> SHOT = PlayerMaps.track(new HashMap<>());
     private static final Map<UUID, Long> LAST = PlayerMaps.track(new HashMap<>());
     private static final Map<UUID, Long> MANA_HINT = PlayerMaps.track(new HashMap<>());
     private static final List<Mark> MARKS = new ArrayList<>();
@@ -191,7 +189,7 @@ public final class HexMarks {
         }
         LAST.put(p.getUUID(), now);
         SkillManager.setMana(p, SkillManager.get(p).mana - cost);
-        int shot = SHOT.merge(p.getUUID(), 1, (a, one) -> (a + one) % 3);
+        int shot = 0; // 2026-12-05 の声「攻撃力が変わらないのに見た目が違うと勘違いさせる。一つにして」: 一発ごとに替えず、同じ段は同じ見た目
         int tier = tier(jp.revati.skyabyss.rpg.Growth.get(p).level);
         Mark m = new Mark(p, at, p.attackStrengthTicker, p.getMainHandItem().getItem(), tier, shot);
         m.foe = AIMED.remove(p.getUUID());
