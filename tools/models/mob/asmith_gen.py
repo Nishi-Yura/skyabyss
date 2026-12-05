@@ -55,15 +55,15 @@ def trunk(k):
     out.append(K.tube('furnace', 'belly', 'ir', [P(0, 19, 4), P(0, 23, 5), P(0, 30, 6), P(0, 35, 5)], [10, 13, 13.5, 12], 8, phase=math.pi / 8))
     for i, y in enumerate((22.5, 31.5)):
         out.append(K.tube('hoop%d' % i, 'belly', 'br', [P(0, y, 5), P(0, y + 1.6, 5)], [13.9, 14.0], 8, phase=math.pi / 8))
-    out.append(K.tube('firebox', 'belly', 'ir', [P(0, 27, 15), P(0, 27, 19.5)], [6.4, 6.0], 4, phase=SQ, flat=0.7, up=(1, 0, 0)))  # 焚き口の枠
-    out.append(K.tube('fire', 'belly', 'gl', [P(0, 27, 17.5), P(0, 27, 19.7)], [4.6, 4.6], 4, phase=SQ, flat=0.7, up=(1, 0, 0)))  # 奥の火
+    out.append(K.tube('firebox', 'belly', 'ir', [P(0, 27, 15), P(0, 27, 19.5)], [8.4, 8.0], 4, phase=SQ, flat=0.7, up=(1, 0, 0)))  # 焚き口の枠
+    out.append(K.tube('fire', 'belly', 'gl', [P(0, 27, 17.5), P(0, 27, 19.7)], [6.4, 6.4], 4, phase=SQ, flat=0.7, up=(1, 0, 0)))  # 奥の火
     for i in range(4):
-        x = -3.0 + i * 2.0
-        out.append(K.tube('grate%d' % i, 'belly', 'ir', [P(x, 23.4, 19.9), P(x, 30.6, 19.9)], [0.55, 0.55], 4, phase=SQ))
+        x = -4.2 + i * 2.8
+        out.append(K.tube('grate%d' % i, 'belly', 'ir', [P(x, 22.0, 19.9), P(x, 32.0, 19.9)], [0.55, 0.55], 4, phase=SQ))
     # 前掛け（怒ると隠れる）: 厚い革の板、膝まで
-    out.append(K.tube('apron_plate', 'apron', 'le', [P(0, 31, 14.6), P(0, 23, 15.8), P(0, 15, 16.8), P(0, 6, 17.4)], [11.5, 12.5, 12.0, 11.0], 6, flat=0.14, up=(1, 0, 0), phase=0))
+    out.append(K.tube('apron_plate', 'apron', 'le', [P(0, 19.5, 15.4), P(0, 14, 16.4), P(0, 9, 17.0), P(0, 3.5, 17.4)], [11.0, 12.0, 11.5, 10.5], 6, flat=0.14, up=(1, 0, 0), phase=0))
     for s in (-1, 1):
-        out.append(K.blob('apron_rivet%d' % (s > 0), 'apron', 'br', P(s * 8.5, 21.0, 17.9), [1.1, 1.1, 0.7], 5, 3))
+        out.append(K.blob('apron_rivet%d' % (s > 0), 'apron', 'br', P(s * 8.0, 15.0, 17.7), [1.1, 1.1, 0.7], 5, 3))
     return out
 
 
@@ -80,7 +80,7 @@ def head(k):
         out.append(K.tube('anvil_top', 'head', 'ir', [P(0, 63, 14), P(0, 64, 30), P(0, 63, 42)], [8, 9, 7], 4, phase=SQ, flat=0.45, up=(0, 0, 1)))
     out.append(K.tube('jaw', 'head', 'ir', [P(0, 46, 21), P(0, 45.5, 33), P(0, 46.5, 39)], [10, 10, 8], 6, flat=0.45, up=(1, 0, 0), phase=math.pi / 6))
     zf = 40.8 if v != 'B' else 41.2
-    out.append(K.tube('visor', 'head', 'dk', [P(-9, 60.5, zf - 1.4), P(0, 60.5, zf), P(9, 60.5, zf - 1.4)], [1.3, 1.3, 1.3], 4, phase=SQ))  # 覗きの溝
+    out.append(K.tube('visor', 'head', 'gl', [P(-9, 60.5, zf - 1.4), P(0, 60.5, zf), P(9, 60.5, zf - 1.4)], [1.3, 1.3, 1.3], 4, phase=SQ))  # 覗きの溝
     for i in range(5):  # 顎の格子
         x = -6.0 + i * 3.0
         out.append(K.tube('grill%d' % i, 'head', 'ir', [P(x, 45.0, zf - 3.2 - abs(x) * 0.25), P(x, 53.5, zf - 1.6 - abs(x) * 0.25)], [0.8, 0.8], 4, phase=SQ))

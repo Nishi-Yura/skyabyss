@@ -63,7 +63,16 @@ def painter_for(pal):
             lv = np.where(strata, lv - 1, lv)
             if dm > 1.0:
                 lv = np.where(d < 0.35, lv + 1, lv)
+            lv = np.where(X[:, 1] < 14.0, lv - 1, lv)  # 12/05: 脚と拳は 1 段暗い（上の殻と分ける）
             col = np.array(ramp)[np.clip(lv, 0, 3)]
+            if p.name.startswith('half'):  # 12/05: 半殻の割れた内側は晶洞の断面（晶の歯の並び）。外側だけが岩
+                sx = 1.0 if p.V[:, 0].mean() > 0 else -1.0
+                inner = (n[0] * sx < -0.35) & (np.abs(X[:, 0]) < 7.5)
+                cyr = np.array(pal['cy'])
+                teeth = ((X[:, 1] * 1.3 + X[:, 2] * 0.7) % 2.2) < 0.9
+                col[inner] = cyr[np.where(teeth[inner], 2, 0)]
+                rim = inner & (np.abs(X[:, 0]) > 5.6)
+                col[rim] = pal['rk'][3]  # 割れ口の白い縁
             # 晶の脈: 稲妻の折れ線（x と y の三角波の交わり）
             zig = np.abs(((X[:, 1] * 0.5) % 2.0) - 1.0) * 3.0
             vein = (np.abs(((X[:, 0] + X[:, 2] * 0.6) % 15.0) - (2.0 + zig)) < 0.32) & (n[1] < 0.6) & (p.name.startswith('back') or p.name.startswith('half'))

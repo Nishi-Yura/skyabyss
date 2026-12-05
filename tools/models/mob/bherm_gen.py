@@ -140,20 +140,21 @@ def body(k):
         e0 = b + P(s * 2.0, 4.6, -10.6)
         e1 = e0 + P(s * 1.4, 6.4, -1.4)
         out.append(K.tube('stalk%d' % (s > 0), 'body', 'cr', [e0 - P(0, 1.4, -0.4), e0, e1], [0.9, 0.8, 0.7], 6))
-        out.append(K.blob('eye%d' % (s > 0), 'body', 'sk', e1 + P(0, 0.8, 0), [1.2, 1.5, 1.2], 6, 3))
+        out.append(K.blob('eye%d' % (s > 0), 'body', 'sk', e1 + P(0, 0.9, 0), [1.7, 2.1, 1.7], 6, 4))  # 12/05: 眼を大きく
+        out.append(K.blob('eyeg%d' % (s > 0), 'body', 'gl', e1 + P(s * 0.2, 1.3, -1.45), [0.55, 0.75, 0.3], 4, 3))  # 前を向いた光る瞳
         a0 = b + P(s * 1.0, 3.0, -11.6)
         out.append(K.tube('ant%d' % (s > 0), 'body', 'cr', [a0, a0 + P(s * 3.0, 5.0, -5.0), a0 + P(s * 7.0, 7.0, -6.0)], [0.4, 0.3, 0.0], 4, tip1=True))
     for j in range(3):  # 口の脚
         out.append(K.tube('maxi%d' % j, 'body', 'cr', [b + P((j - 1) * 1.4, 0.4, -11.4), b + P((j - 1) * 1.6, -2.4, -12.4)], [0.6, 0.0], 4, tip1=True))
     # 鋏: 右が大きい
-    for nm, s, sc in (('claw_r', -1, 1.35), ('claw_l', 1, 0.7)):
+    for nm, s, sc in (('claw_r', -1, 1.8), ('claw_l', 1, 0.7)):  # 12/05: 右の大鋏を 1.35 → 1.8（遠目に寄居蟹と読ませる）
         c = PIV[nm]
         el = c + P(s * 2.0 * sc, 4.6 * sc, -2.0 * sc)  # 上へ畳み、鋏は顔の前に下を向けて構える
         wr = el + P(-s * 1.6, -1.0, -3.4 * sc)
-        out.append(K.blob(nm + '_root', nm, 'cr', c + P(0, 0, 0.8), [3.4 * sc + 0.8, 3.0 * sc + 0.6, 3.4 * sc + 0.8], 8, 4))
+        out.append(K.blob(nm + '_root', nm, 'cr', c + P(0, 0, 0.8), [2.6 * sc + 0.8, 2.4 * sc + 0.6, 2.6 * sc + 0.8], 8, 4))  # 12/05: 付け根の塊を小さく
         out.append(K.tube(nm + '_arm', nm, 'cr', [c + P(0, 0, 1.4), c, el, wr], [2.6 * sc + 0.6, 2.6 * sc + 0.5, 2.4 * sc + 0.4, 2.6 * sc + 0.4], 8))
         palm = wr + P(-s * 0.6, -2.4 * sc, -2.0 * sc)
-        out.append(K.blob(nm + '_palm', nm, 'cr', palm, [4.2 * sc, 4.8 * sc, 6.0 * sc], 8, 4, rot=K.rot_m(0, -s * 10, 0)))
+        out.append(K.blob(nm + '_palm', nm, 'cr', palm, [2.7 * sc, 4.9 * sc, 5.8 * sc], 10, 5, rot=K.rot_m(0, -s * 10, 0)))  # 12/05: 鋏の掌は左右に薄い楕円（本物の寄居蟹の鋏）
         tip = palm + P(0, -4.6 * sc, -3.0 * sc)
         out.append(K.tube(nm + '_fix', nm, 'cr', [palm + P(0, -1.6 * sc, -3.0 * sc), tip + P(-s * 0.6, -1.4 * sc, -2.0 * sc), tip + P(-s * 0.4, -0.2, -4.6 * sc)], [2.0 * sc, 1.4 * sc, 0.0], 6, tip1=True))
         out.append(K.tube(nm + '_dac', nm, 'cr', [palm + P(0, 2.4 * sc, -2.6 * sc), tip + P(s * 0.4, 2.0 * sc, -1.6 * sc), tip + P(s * 0.2, 0.2, -4.4 * sc)], [1.8 * sc, 1.3 * sc, 0.0], 6, tip1=True))

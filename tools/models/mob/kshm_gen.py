@@ -153,7 +153,9 @@ def arm(s, k):
         out.append(K.tube(a + '_up', a, 'sh', [P(s * 6.4, 47.6, -1.8), sh + P(0, -0.6, 0), el], [2.2, 2.0, 1.7], 6))
         wr = el + P(s * 1.0, 4.0, -12.0)
         out.append(K.tube(f + '_fa', f, 'sh', [el, wr], [1.6, 1.3], 6))
-        out.append(K.tube(f + '_blade', f, 'gy', [wr, wr + P(0, -5.0, -3.0), wr + P(0, -11.0, 1.0)], [1.0, 0.8, 0.0], 4, flat=0.4, up=(1, 0, 0), tip1=True))
+        # 12/05: 鎌を長く（前腕の 1.6 倍）。手首から前へ反り、下へ大きく曲がって先が内へ戻る
+        out.append(K.tube(f + '_blade', f, 'gy', [wr + P(0, 0.6, 0.6), wr + P(0, -3.0, -5.5), wr + P(-s * 0.4, -10.0, -7.5), wr + P(-s * 0.8, -16.5, -4.5),
+                                                 wr + P(-s * 1.2, -20.5, 1.5)], [1.25, 1.35, 1.1, 0.7, 0.0], 4, flat=0.32, up=(1, 0, 0), tip1=True))
         out.append(K.blob(f + '_elb', f, 'sh2', el, [1.9, 1.9, 1.9], 6, 4))
         return out
     else:

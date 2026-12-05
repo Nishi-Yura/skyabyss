@@ -83,6 +83,11 @@ def painter_for(pal):
         if mat == 'vl':
             fold = np.abs(((np.arctan2(X[:, 0], -X[:, 2]) * 5.0) % 2.0) - 1.0) < 0.18  # 薄布の縦のひだ
             lv = np.where(fold, lv - 1, lv)
+            if p.name == 'cocoon':  # 12/05: 眼のまわりの繭を紫に沈める（昼でも縦の眼が読める）
+                sock = (np.abs(X[:, 0]) < 3.6) & (X[:, 2] < -3.0) & (X[:, 1] > 20.5) & (X[:, 1] < 37.5)
+                col = np.array(ramp)[np.clip(lv, 0, len(ramp) - 1)]
+                col[sock] = pal['tn'][0]
+                return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
         col = np.array(ramp)[np.clip(lv, 0, len(ramp) - 1)]
         return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
     return paint

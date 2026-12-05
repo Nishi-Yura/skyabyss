@@ -22,7 +22,8 @@ PICK = 1
 
 PALETTES = {
     1: {'name': '1 雷雲の灰の毛・黒い顔・水色の稲妻',
-        'wl': [(66, 70, 84), (98, 104, 120), (136, 142, 158), (180, 186, 200)],
+        'wl': [(118, 120, 128), (158, 160, 166), (194, 196, 200), (226, 226, 228)],  # 12/05: 胴の毛は明るい灰に（雷雲のたてがみと分ける）
+        'cd': [(66, 70, 84), (98, 104, 120), (136, 142, 158), (180, 186, 200)],  # 雷雲のたてがみ
         'fc': [(22, 22, 26), (38, 38, 44), (60, 60, 68)],
         'hn': [(40, 36, 32), (92, 84, 70), (150, 140, 118), (204, 196, 172)],
         'hf': [(16, 14, 14), (30, 28, 26)],
@@ -59,6 +60,8 @@ CURL = ['.##...',
         '......']
 BOLT_L = [(4.6, 33.0, -3.0), (5.6, 30.4, -1.0), (4.2, 28.6, -1.6), (6.2, 26.0, -1.6), (5.0, 23.6, -1.8), (6.6, 21.4, -3.0)]  # たてがみの背側（角に隠れない）
 BOLT_R = [(-x, y + (0.8 if y < 30 else 0.0), z) for x, y, z in BOLT_L]  # 右は少しずらす（鏡の写しにしない）
+BOLT_SL = [(10.2, 31.0, -6.0), (11.6, 28.0, -5.0), (10.6, 26.4, -7.0), (12.4, 23.4, -6.4), (11.0, 21.0, -8.0)]  # 12/05: 横から見える脇の稲妻
+BOLT_SR = [(-x, y - 0.6, z - 1.0) for x, y, z in BOLT_SL]
 BOLT = ['##.....',  # 雲の腹の稲妻: 折れて下る線（7 画素おき）
         '.##....',
         '..##...',
@@ -106,9 +109,10 @@ def _snap(line, parts):
 
 
 def prepare(parts):
-    global SK, BOLT_L, BOLT_R
+    global SK, BOLT_L, BOLT_R, BOLT_SL, BOLT_SR
     SK = S.Skin(parts)
     BOLT_L, BOLT_R = _snap(BOLT_L, parts), _snap(BOLT_R, parts)
+    BOLT_SL, BOLT_SR = _snap(BOLT_SL, parts), _snap(BOLT_SR, parts)
 
 
 def _lv(n, steps, bias=0.0):
@@ -121,6 +125,8 @@ def painter_for(pal):
         k = len(X)
         mat = p.mat if p.mat in pal else 'wl'
         ramp = pal[mat]
+        if p.name.startswith(CLOUD) and 'cd' in pal:
+            ramp = pal['cd']
         steps = len(ramp)
         glow = np.zeros(k, bool)
         g = np.array(pal['gl'])
@@ -136,7 +142,7 @@ def painter_for(pal):
         cloud = p.name.startswith(CLOUD)
         if mat == 'wl':
             if cloud:  # 雷雲は胴の毛より 1 段半暗い。頂だけ明るい
-                lv = lv - 1.4 + np.where(n[1] > 0.55, 0.9, 0.0) - np.where(n[1] < -0.25, 0.8, 0.0)
+                lv = lv - 0.8 + np.where(n[1] > 0.45, 1.0, 0.0) - np.where(n[1] < -0.25, 1.0, 0.0)
             elif p.name in CURLED:
                 lv = np.where(S.tile(u, v, CURL), lv - 1.0, lv)  # 毛の巻き
             lv = np.where(S.rim(d, 0.25), lv + 0.7, lv)
@@ -144,10 +150,10 @@ def painter_for(pal):
             lv = np.where(S.rim(d, 0.2), lv + 1.0, lv)  # 黒い顔・蹄の縁の線
         col = np.array(ramp)[S.q(lv, steps)]
         if mat == 'wl' and cloud:  # たてがみの両脇を 1 本ずつ稲妻が下る（手で置いた折れ線。光は 1 系統）
-            dd = np.minimum(S.dist_poly(X, BOLT_L), S.dist_poly(X, BOLT_R))
-            bolt = dd < 0.45
+            dd = np.minimum.reduce([S.dist_poly(X, b) for b in (BOLT_L, BOLT_R, BOLT_SL, BOLT_SR)])
+            bolt = dd < 0.9
             col[bolt] = g[0]
-            col[dd < 0.2] = g[1]
+            col[dd < 0.35] = g[2]
             glow = glow | bolt
         if mat == 'hn':  # 巻きに沿った年輪の稜。根は黒く先へ淡く、陰は面の向きで
             t = np.linalg.norm(X - p.V[0], axis=1)

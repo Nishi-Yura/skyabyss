@@ -111,6 +111,10 @@ def salt():
     # 奥の縦の目
     o.append(K.blob('sg_eye', B, 'gl', c + P(0.2, 0.6, -2.6), [0.5, 1.5, 0.5], 4, 4))
     dels = ['face', 'eyeL_s', 'eyeL', 'eyeR_s', 'eyeR', 'tear', 'skull', 'cheek']
+    # 12/05: 遠目で顔が小さい → 晶洞を 1.5 倍にして冠の晶より前へ出す（支点のまわりで拡げ、前へ 1.6）
+    S, fwd = 1.5, P(0, 0.4, -1.6)
+    for q in o:
+        q.V = c + (q.V - c) * S + fwd
     return o, dels, c
 
 
@@ -136,6 +140,10 @@ def shadow():
         o.append(K.tube('sp_palp%d' % (s > 0), B, 'sh', [p0, p0 + P(s * 1.0, -0.6, -1.6), p0 + P(s * 0.6, -2.6, -2.8)], [0.5, 0.42, 0.32], 4))
         o.append(K.blob('sp_palpt%d' % (s > 0), B, 'cr', p0 + P(s * 0.6, -2.8, -2.9), [0.42, 0.5, 0.42], 4, 3))
     dels = ['mask', 'eyeL_s', 'eyeL', 'eyeR_s', 'eyeR', 'mark', 'mark2']
+    # 12/05: 面が小さい → 蜘蛛の頭を 1.4 倍にして頭巾の口から前へ 1.4 出す
+    S, fwd = 1.4, P(0, 0.0, -1.4)
+    for q in o:
+        q.V = c + (q.V - c) * S + fwd
     return o, dels, c
 
 

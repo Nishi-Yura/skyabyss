@@ -161,7 +161,7 @@ def back_furnace(k):
     # 横木: 煙突の途中を通る鉄の軛（帯の支点の高さ）
     yoke = [P(-10.4, RAG_Y - 0.6, RAG_Z - 0.4), P(-5.0, RAG_Y + 0.2, RAG_Z), P(0, RAG_Y + 0.5, RAG_Z + 0.1),
             P(5.0, RAG_Y + 0.2, RAG_Z), P(9.2, RAG_Y - 0.6, RAG_Z - 0.4)]
-    out.append(K.tube('yoke', 'chest', 'cu', yoke, 0.75, 5, phase=math.pi / 5))
+    out.append(K.tube('yoke', 'chest', 'cu', yoke, 1.8, 6, phase=math.pi / 6))  # v4（12/05）: 外套を吊る太い鉄の棒
     for i, x in enumerate((-6.5, 6.0)):  # 横木を背へ留める斜めの支柱
         out.append(K.tube('strut%d' % i, 'chest', 'ir', [P(x * 0.45, cy + 0.2 * h, cz + d * 0.8), P(x, RAG_Y - 0.4, RAG_Z)], 0.55, 4))
     return out
@@ -216,6 +216,37 @@ def rags_v3(k):
             rr.append([1.6, 2.2, 2.3, 2.1, 1.7, 1.0, 0.0][j])
         out.append(K.tube('rag%d' % i, 'sw_rag%d' % i, 'cl', pts, rr, 4, flat=0.3, phase=math.pi / 4, tip1=True,
                           up=(math.cos(a), -math.sin(a), 0.0), twist=0.5 * (1 if i % 2 else -1)))
+    return out
+
+
+def rags_v4(k):
+    """v4: 外の帯 10 本を背と肩から真下へ垂れる外套に（扇に開かず、隣と重なる幅広の布）。内の 2 本（5・6）は v3 の煙の V のまま。"""
+    out = []
+    piv = {b['name']: P(*b['pivot']) for b in skeleton(0)}
+    wing = [-150, -158, -165, -171, -176, 20, -26, 175, 170, 164, 157, 149]
+    lens = [24, 31, 27, 34, 29, 16, 12, 28, 35, 26, 32, 23]
+    wide = [2.9, 3.2, 3.3, 3.4, 3.2, 2.3, 2.3, 3.2, 3.4, 3.3, 3.2, 2.9]
+    for i in range(12):
+        p0 = piv['sw_rag%d' % i]
+        a = math.radians(wing[i])
+        ln = lens[i] * k.get('rag', 1.0)
+        smoke = abs(wing[i]) < 90
+        u = (180 - abs(wing[i])) / 30.0  # 1 = 肩の外の帯、0 = 背の真ん中
+        pts, rr = [], []
+        for j in range(7):
+            t = j / 6
+            r = ln * t - (1.4 if smoke else 0.2) * (1 - t)  # 外套の根元は軛の芯に
+            if smoke:
+                pts.append(p0 + P(math.sin(a) * r * (1.0 + 0.25 * t), math.cos(a) * r, 0.8 * t + 3.5 * t ** 2.0))
+                rr.append([1.6, 2.2, 2.3, 2.1, 1.7, 1.0, 0.0][j])
+                continue
+            out_ = math.sin(a) * r + math.copysign(1.0 * u * t, math.sin(a))  # 肩の外を少しふくらむ
+            up_ = math.cos(a) * r
+            fz = 2.4 * t - (0.6 + 2.6 * u) * t ** 2.0  # 背から離れて垂れ、肩の外の帯は裾が前へ少し寄る
+            pts.append(p0 + P(out_, up_, fz))
+            rr.append(wide[i] / 2.3 * [0.5, 2.0, 2.3, 2.3, 2.15, 1.8, 1.2][j])  # 根元は細く（隣の帯の根と重ねない）
+        out.append(K.tube('rag%d' % i, 'sw_rag%d' % i, 'cl', pts, rr, 4, flat=0.22 if not smoke else 0.3, phase=math.pi / 4, tip1=smoke,
+                          up=(math.cos(a), -math.sin(a), 0.0), twist=(0.25 if not smoke else 0.5) * (1 if i % 2 else -1)))
     return out
 
 
@@ -391,6 +422,10 @@ if __name__ == '__main__':
     elif cmd == 'bb-v3':
         F = rags_v3(DIMS['A']) + arm_v3(-1, DIMS['A']) + arm_v3(1, DIMS['A'])
         K.to_bb(F, skeleton(0), sys.argv[2], name='king_ash_v3')
+        print('parts', len(F), 'tris', tri_count(F))
+    elif cmd == 'bb-v4':
+        F = rags_v4(DIMS['A'])
+        K.to_bb(F, skeleton(0), sys.argv[2], name='king_ash_v4')
         print('parts', len(F), 'tris', tri_count(F))
     elif cmd == 'bb':
         F = build(sys.argv[2])

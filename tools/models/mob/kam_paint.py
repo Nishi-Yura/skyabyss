@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+CLOAK_V4 = True  # 灰の王 v4（12/05）: 外の帯は垂れる外套
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -101,12 +102,23 @@ def painter_for(pal, soot=()):
                 r = np.linalg.norm(X - piv, axis=1)
                 rm = np.linalg.norm(p.V - piv, axis=1).max()
                 # v3: 煤 → 燠の段（先 12% は光る燠。夜も外套の輪郭が読める）
-                col[(r > rm * 0.58) & (r <= rm * 0.72)] = np.array(pal['sk'])[1]
-                col[(r > rm * 0.72) & (r <= rm * 0.82)] = pal['em'][0]
-                col[r > rm * 0.82] = pal['em'][1]
-                tipg = r > rm * 0.90
-                col[tipg] = pal['gl'][0]
-                glow |= tipg
+                if CLOAK_V4 and p.name not in ('rag5', 'rag6'):
+                    # v4 の外套: 裾だけが燻る（扇の羽根に読ませない）。光は裾の縁 8%
+                    col[(r > rm * 0.80) & (r <= rm * 0.90)] = np.array(pal['sk'])[1]
+                    col[(r > rm * 0.90) & (r <= rm * 0.94)] = pal['em'][0]
+                    tipg = r > rm * 0.94
+                    col[tipg] = pal['em'][1]
+                    glow |= tipg
+                    out_cols = True
+                else:
+                    out_cols = False
+                if not out_cols:
+                  col[(r > rm * 0.58) & (r <= rm * 0.72)] = np.array(pal['sk'])[1]
+                  col[(r > rm * 0.72) & (r <= rm * 0.82)] = pal['em'][0]
+                  col[r > rm * 0.82] = pal['em'][1]
+                  tipg = r > rm * 0.90
+                  col[tipg] = pal['gl'][0]
+                  glow |= tipg
             else:
                 ph = (X[:, 0] * 0.42 + X[:, 2] * 0.15) % 1.0  # 縦のひだ
                 lvc = np.where(ph < 0.14, lv - 1, lv)

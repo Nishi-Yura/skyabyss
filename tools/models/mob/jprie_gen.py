@@ -138,9 +138,9 @@ def priest(k):
     rings = [ring(y, r, 12, 0.08 if y < 30 else 0.0) for y, r in prof]
     out.append(K.loft('cocoon', 'priest', 'vl', rings, tip1=P(0, 13.0, 0.0)))
     # 繭の裂け目から透ける核（光）と、裂け目の縁
-    out.append(K.blob('core', 'phead', 'gl', P(0, 29.0, -4.4), [2.2, 4.6, 2.0], 6, 3))  # phead = 繭の中の核（頷くと核が揺れる）
+    out.append(K.blob('core', 'phead', 'gl', P(0, 29.0, -5.8), [2.5, 6.2, 1.7], 6, 3))  # 12/05: 繭の外へ出して前から見える縦の眼に  # phead = 繭の中の核（頷くと核が揺れる）
     for s in (-1, 1):
-        out.append(K.tube('slit%d' % (s > 0), 'priest', 'vl', [P(s * 2.0, 35.0, -5.2), P(s * 2.8, 29.0, -6.4), P(s * 2.0, 23.0, -5.6)], [0.7, 0.9, 0.6], 5))
+        out.append(K.tube('slit%d' % (s > 0), 'priest', 'tn', [P(s * 1.2, 35.6, -5.0), P(s * 2.5, 29.0, -6.6), P(s * 1.2, 22.4, -5.4)], [0.8, 1.1, 0.7], 5))  # 縁は触手の紫（瞼）
     # 繭を巻く金の細い鎖（神殿の祭具の名残）
     for j, y in enumerate((36.0, 24.0)):
         r = 5.6 if j == 0 else 5.8
@@ -152,7 +152,7 @@ def priest(k):
         a = 2 * math.pi * j / 7
         q = ph + P(math.sin(a) * 2.0, -19.6, -math.cos(a) * 2.0)
         out.append(K.tube('spike%d' % j, 'priest', 'au', [q + P(0, 1.0, 0), q + P(math.sin(a) * 1.8, -4.4 - (j % 2) * 1.6, -math.cos(a) * 1.8)], [0.4, 0.0], 4, tip1=True))
-    out.append(K.blob('peye', 'priest', 'gl', ph + P(0, -21.0, 0), [1.0, 1.4, 1.0], 6, 3))
+    out.append(K.blob('peye', 'priest', 'gl', ph + P(0, -21.2, -0.4), [1.5, 2.0, 1.5], 6, 3))
     out.append(K.tube('pstem', 'phead', 'vl', [ph + P(0, 2.4, 0), ph + P(0, -6.0, -2.0)], [1.6, 1.6], 6))
     return out
 

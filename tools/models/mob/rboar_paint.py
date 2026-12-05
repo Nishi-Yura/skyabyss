@@ -76,7 +76,7 @@ def painter_for(pal, stage=None):
             lv = np.where(S.tile(u, v, CRACK, 1.0), lv - 2, lv)
             lv = np.where(S.rim(d, 0.45), lv + 1.2, lv)
             col = np.array(ramp)[S.q(lv, st)]
-            up = n[1] > 0.62
+            up = (n[1] > 0.55) | ((n[1] > 0.15) & (np.floor(X[:, 0] * 0.7 + X[:, 2] * 0.3) % 3 == 0) & ((X[:, 1] - p.V[:, 1].min()) > 3.0))  # 12/05: 苔を多く、側面にも縦に垂れる
             ml = SK.level(p, X, fi, len(pal['ms']), bias=0.1)
             col[up] = np.array(pal['ms'])[S.q(ml[up], len(pal['ms']))]
             return S.rgba(col), glow

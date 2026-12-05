@@ -80,14 +80,18 @@ def painter_for(pal):
             lv = np.where(np.abs(X[:, 0] - p.V[:, 0].mean()) < 0.35, lv + 0.7, lv)
         col = np.array(ramp)[S.q(lv, len(ramp))]
         if mat == 'pl':
-            col[S.rim(d, 0.3)] = pal['sp'][0]
+            rim = S.rim(d, 0.3)
+            col[rim] = pal['sp'][0]
+            seam = S.rim(d, 0.55) & (X[:, 1] < p.V[:, 1].mean() + 0.2)  # 12/05: 板の下の縁（皮との継ぎ目）から熾が漏れる
+            col[seam] = g[0]
+            glow = glow | seam
         if mat == 'sk':
             ash = ny > 0.8
             col[ash] = np.array(pal['ash'])[np.where(ny[ash] > 0.94, 1, 0)]  # 上を向く面に積もる灰
             if nm in ('disc', 'tail1'):  # 殻の板のあいだの皮に熾の割れ（細い折れ線を 3 本に 1 本だけ）
                 u = X[:, 0] * 0.55 + np.sin(X[:, 2] * 0.9) * 0.8
-                line = np.abs((u % 3.0) - 1.5) < 0.22
-                hot = (np.floor(u / 3.0) % 3) == 0
+                line = np.abs((u % 3.0) - 1.5) < 0.32
+                hot = (np.floor(u / 3.0) % 2) == 0
                 crack = line & hot & (ny > 0.3)
                 col[crack] = g[0]
                 glow = glow | crack

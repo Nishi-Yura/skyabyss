@@ -91,6 +91,17 @@ def painter_for(pal):
             lv = np.where(n[1] < -0.5, lv + 1, lv)  # 腹側・関節の内は淡い
             col = np.array(ramp)[np.clip(lv, 0, 3)]
             col[dots] = pal['sh'][2]
+            # 12/05: 背（上を向く面）は 1 段濃く、脚と腕は関節ごとに暗い帯（箱の寄せ集めに見せず、節のある一つの体に）
+            top = n[1] > 0.45
+            col[top & ~dots] = np.array(ramp)[np.clip(lv[top & ~dots] - 1, 0, 3)]
+            if p.bone.startswith('legs') or p.name.endswith('_arm'):
+                t = np.linalg.norm(X - p.V[0], axis=1)
+                band = (t % 7.0) < 0.9
+                col[band] = pal['cr'][0]
+            if p.name == 'ceph':  # 頭胸甲の溝（横の V）と縁の暗い線
+                c0 = p.V.mean(0)
+                groove = np.abs((X[:, 2] - c0[2]) - 0.35 * np.abs(X[:, 0] - c0[0])) < 0.45
+                col[groove & (n[1] > 0)] = pal['cr'][0]
             if p.name.endswith('_fix') or p.name.endswith('_dac'):  # 鋏の先は黒い
                 tip = np.linalg.norm(X - p.V[-1], axis=1) < 2.4
                 col[tip] = pal['cr'][0]
