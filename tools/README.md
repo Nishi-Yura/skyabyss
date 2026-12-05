@@ -426,6 +426,15 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 パレット `textures/item/3d/*.png` (16x16) の生成元で、`SKYABYSS_ALLOW_REGEN=1` を付ければ今と同じ物ができる。
 古い 16x16 アイコンでの上書き (`write_icon`) は、さらに `SKYABYSS_COPY_OLD_ICONS=1` を付けたときだけ行う。
 
+## ゲームの重さを測る (FPS・MSPT・区画の読み込み)
+
+- 本番の jar で: `./gradlew jar` → `build/libs` の jar を `~/skyabyss_prod/client/mods` へ → `rm -rf ~/skyabyss_prod/client/saves/perf` → `python -X utf8 tools/dev/prod_client.py ~/skyabyss_prod/client --script tools/shots/perf_prod.txt --perf`（新しい大陸の世界・町・遠くへ跳ぶ・ボス 2・敵 24・技・HUD・地図・技の画面。約 4 分）。
+- 結果は `~/skyabyss_prod/client/shots/perf_prod/shots.log` の `PERF` の行（ms/frame・fps・p99・最悪のフレーム・`mspt`（tick の頭から Post の尻まで）・`tiles`（作り込んだ地形の区画を読んだ数と ms）・描いた数）と `PERF world_create`（世界に入るまでの ms）。ゆれが大きいので 2 回流して見る。
+- 台本の手順: `perf <tick> <名前>`、技を撃ちながらなら `perfstart` … `perfend <名前>`。`--perf` のときは、その間だけ Flight Recorder の記録 `perf_<名前>.jfr` を書き、台本の `cmd` は隠した開発用のコマンドも通す（`CommandGate.inside`。遊ぶ人の側は変わらない）。
+- どこが重いか: `python -X utf8 -I tools/dev/jfr_top.py <perf_名前.jfr>` → スレッドの組（render・server・worker）ごとに self の上位と、この mod の関数の inclusive の上位、鍵の取り合いの待ち。
+- 開発環境の区間ごとの計測は `dev/Prof`（`-Dskyabyss.prof=true` か `SKYABYSS_PROF=1`、台本の `prof`。見本 `tools/shots/perf_scene.txt`）。
+- 分かった癖: `GuiGraphics.fill` は `drawManaged` の外だと 1 回ごとに描くので、画素を重ねる UI は `PlaceSkin.batch` で包む。サーバーの毎 tick・数秒ごとの仕事から `ContinentMap.surface` を大陸じゅうへ引くと、区画（xz で 1 つ 50 ms 前後）を開き直すので覚えておく。
+
 ## 自己テスト
 
 `bash tools/dev/selftest_fresh.sh ["<段>"]` で新しい大陸のワールドに流す (全段で 1〜2 時間。段の絞り方は下の「開発の速い回し方」)。この書類の `SKYABYSS_SELFTEST=1 … ./gradlew runServer` も、`bash tools/dev/mc_run.sh runServer` (枠を通す) で流す。

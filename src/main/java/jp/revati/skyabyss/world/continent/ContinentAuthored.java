@@ -507,8 +507,23 @@ public final class ContinentAuthored {
         return new Tile(a.x0, a.z0, a.y0, pal.toArray(new BlockState[0]), off, java.util.Arrays.copyOf(runs, pos));
     }
 
+    // 区画を読んだ数とかかった時間 (計測用。client/dev/ShotRunner の perf が差を記録に書く)
+    public static final java.util.concurrent.atomic.AtomicLong TILE_READS = new java.util.concurrent.atomic.AtomicLong();
+    public static final java.util.concurrent.atomic.AtomicLong TILE_READ_NANOS = new java.util.concurrent.atomic.AtomicLong();
+
     @Nullable
     private static Tile readTile(String land, int tx, int tz) {
+        long t0 = System.nanoTime();
+        try {
+            return readTile0(land, tx, tz);
+        } finally {
+            TILE_READS.incrementAndGet();
+            TILE_READ_NANOS.addAndGet(System.nanoTime() - t0);
+        }
+    }
+
+    @Nullable
+    private static Tile readTile0(String land, int tx, int tz) {
         String path = "/data/skyabyss/continent/authored/" + land + "/" + tx + "_" + tz + ".bin";
         try (InputStream raw = ContinentAuthored.class.getResourceAsStream(path)) {
             if (raw == null) {

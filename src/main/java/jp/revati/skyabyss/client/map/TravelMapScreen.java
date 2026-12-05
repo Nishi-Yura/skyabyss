@@ -936,6 +936,11 @@ public class TravelMapScreen extends Screen {
 
     // 塗りつぶした丸 (半分の画素で)
     private static void disc(GuiGraphics g, int cx, int cy, int r, int color) {
+        // 1 画素の fill を何十も重ねるので、一度の描画にまとめる (PlaceSkin.batch。中は fill だけ)
+        jp.revati.skyabyss.client.ui.PlaceSkin.batch(g, () -> disc0(g, cx, cy, r, color));
+    }
+
+    private static void disc0(GuiGraphics g, int cx, int cy, int r, int color) {
         g.pose().pushPose();
         g.pose().scale(0.5f, 0.5f, 1f);
         int rr = r * 2;
@@ -1576,6 +1581,11 @@ public class TravelMapScreen extends Screen {
 
     // 円 (半分の画素で点を打つ)。dash > 0 なら点線
     private static void circle(GuiGraphics g, int cx, int cy, int r, int color, int thick, int dash) {
+        // 1 画素の fill を何十も重ねるので、一度の描画にまとめる (PlaceSkin.batch。中は fill だけ)
+        jp.revati.skyabyss.client.ui.PlaceSkin.batch(g, () -> circle0(g, cx, cy, r, color, thick, dash));
+    }
+
+    private static void circle0(GuiGraphics g, int cx, int cy, int r, int color, int thick, int dash) {
         g.pose().pushPose();
         g.pose().scale(0.5f, 0.5f, 1f);
         for (int t = 0; t < thick; t++) {
@@ -1596,6 +1606,11 @@ public class TravelMapScreen extends Screen {
 
     // 点線 (GUI の画素で)。on = 点の長さ、gap = 間
     private static void dashed(GuiGraphics g, int x0, int y0, int x1, int y1, int color, int on, int gap) {
+        // 1 画素の fill を何十も重ねるので、一度の描画にまとめる (PlaceSkin.batch。中は fill だけ)
+        jp.revati.skyabyss.client.ui.PlaceSkin.batch(g, () -> dashed0(g, x0, y0, x1, y1, color, on, gap));
+    }
+
+    private static void dashed0(GuiGraphics g, int x0, int y0, int x1, int y1, int color, int on, int gap) {
         double len = Math.hypot(x1 - x0, y1 - y0);
         if (len < 1) {
             return;

@@ -2322,6 +2322,11 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
 
     // 夜空 (盤の中身の座標): 濃い藍の地、種で決まる星の点、真ん中の星と遠さの輪
     private void starSky(GuiGraphics g, AbilityTree t) {
+        // 星は 1 画素の fill を数千。一度の描画にまとめる (PlaceSkin.batch。中は fill だけ)
+        jp.revati.skyabyss.client.ui.PlaceSkin.batch(g, () -> starSky0(g, t));
+    }
+
+    private void starSky0(GuiGraphics g, AbilityTree t) {
         g.fill(-STAR_PAD - 400, -STAR_PAD - 400, starW + STAR_PAD + 400, starH + STAR_PAD + 400, 0xFF0B1020);
         java.util.Random rnd = new java.util.Random(t.key.hashCode());
         for (int i = 0; i < (starW + 400) * (starH + 400) / 260; i++) {
@@ -2471,58 +2476,61 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             g.drawString(font, label, net.minecraft.util.Mth.clamp(lp[0] - font.width(label) / 2, 2, starW - 2 - font.width(label)),
                     net.minecraft.util.Mth.clamp(lp[1] - 4, 2, starH - 10), pts > 0 ? PALE : SOFT, false);
         }
-        // 真ん中の星から、型ごとの最初の節へ線
-        for (AbilityNode n : t.nodes()) {
-            if (n.requires.isEmpty()) {
-                thread(g, starCx, starCy, v2L(n) + v2Size(n) / 2, v2T(n) + v2Size(n) / 2, d.hasNode(tree, n.id) ? Paper.PINK : 0x343E5C, 1, false);
-            }
-        }
-        // つなぐ線 (先に描く)。2026-11-02 の声「線が機能してない」: 前は折れ線で、同じ行どうしの横の線が重なって、どの節がどれにつながるか
-        // 読めなかった。いまは節の真ん中どうしをまっすぐ結ぶ。両方取っていれば金、手前を取っていれば (次に取れる) 明るく、ほかは暗く。
-        // マウスの下か選んだ節へつながる線は太い水色 (前提はどれか一つ取っていればよい)
-        AbilityNode focus = hoverNode != null ? hoverNode : selectedNode;
-        for (int pass = 0; pass < 2; pass++) {
+        // 線は 1 画素の fill を数百〜数千。ここは fill だけなので一度の描画にまとめる (PlaceSkin.batch)
+        jp.revati.skyabyss.client.ui.PlaceSkin.batch(g, () -> {
+            // 真ん中の星から、型ごとの最初の節へ線
             for (AbilityNode n : t.nodes()) {
-                for (String rid : n.requires) {
-                    AbilityNode r = t.node(rid);
-                    if (r == null) {
-                        continue;
-                    }
-                    boolean lit = n == focus || r == focus;
-                    if ((pass == 1) != lit) {
-                        continue;
-                    }
-                    boolean a = d.hasNode(tree, r.id);
-                    boolean b = d.hasNode(tree, n.id);
-                    // 星座の線は主な親 (前提の最初) へだけ。ほかの前提の線は、その節に指を置くか選んだときだけ出す (梯子に見えないように)
-                    if (!lit && !rid.equals(firstParent(t, n))) {
-                        continue;
-                    }
-                    // 取った道 = 桃色の糸、手前を取った道 (次に取れる) = 生成りの点線、まだ = 暗い点線。
-                    // マウスの下か選んだ節へつながる線は明るい桃色の太い糸
-                    if (Math.min(pop(r, now), pop(n, now)) < 0.85f) {
-                        continue;
-                    }
-                    int x0 = v2L(r) + v2Size(r) / 2;
-                    int y0 = v2T(r) + v2Size(r) / 2;
-                    int x1 = v2L(n) + v2Size(n) / 2;
-                    int y1 = v2T(n) + v2Size(n) / 2;
-                    Long t0 = a && b ? takenAt.get(n.id) : null;
-                    if (t0 != null && !lit) {
-                        // 取ったばかり: 前の点線の上を、親から桃色の糸が伸びていく
-                        float f = out((now - t0) / 240f);
-                        thread(g, x0, y0, x1, y1, Paper.CREAM_LO, 1, true);
-                        thread(g, x0, y0, x0 + Math.round((x1 - x0) * f), y0 + Math.round((y1 - y0) * f), Paper.PINK, 2, false);
-                        continue;
-                    }
-                    int color = lit ? Paper.PINK_HI : a && b ? Paper.PINK : a ? Paper.CREAM_LO : Paper.GREY_LO;
-                    if (!lit && !(a && b)) {
-                        color = a ? 0x7A88B0 : 0x343E5C;
-                    }
-                    thread(g, x0, y0, x1, y1, color, lit || a && b ? 2 : 1, false);
+                if (n.requires.isEmpty()) {
+                    thread(g, starCx, starCy, v2L(n) + v2Size(n) / 2, v2T(n) + v2Size(n) / 2, d.hasNode(tree, n.id) ? Paper.PINK : 0x343E5C, 1, false);
                 }
             }
-        }
+            // つなぐ線 (先に描く)。2026-11-02 の声「線が機能してない」: 前は折れ線で、同じ行どうしの横の線が重なって、どの節がどれにつながるか
+            // 読めなかった。いまは節の真ん中どうしをまっすぐ結ぶ。両方取っていれば金、手前を取っていれば (次に取れる) 明るく、ほかは暗く。
+            // マウスの下か選んだ節へつながる線は太い水色 (前提はどれか一つ取っていればよい)
+            AbilityNode focus = hoverNode != null ? hoverNode : selectedNode;
+            for (int pass = 0; pass < 2; pass++) {
+                for (AbilityNode n : t.nodes()) {
+                    for (String rid : n.requires) {
+                        AbilityNode r = t.node(rid);
+                        if (r == null) {
+                            continue;
+                        }
+                        boolean lit = n == focus || r == focus;
+                        if ((pass == 1) != lit) {
+                            continue;
+                        }
+                        boolean a = d.hasNode(tree, r.id);
+                        boolean b = d.hasNode(tree, n.id);
+                        // 星座の線は主な親 (前提の最初) へだけ。ほかの前提の線は、その節に指を置くか選んだときだけ出す (梯子に見えないように)
+                        if (!lit && !rid.equals(firstParent(t, n))) {
+                            continue;
+                        }
+                        // 取った道 = 桃色の糸、手前を取った道 (次に取れる) = 生成りの点線、まだ = 暗い点線。
+                        // マウスの下か選んだ節へつながる線は明るい桃色の太い糸
+                        if (Math.min(pop(r, now), pop(n, now)) < 0.85f) {
+                            continue;
+                        }
+                        int x0 = v2L(r) + v2Size(r) / 2;
+                        int y0 = v2T(r) + v2Size(r) / 2;
+                        int x1 = v2L(n) + v2Size(n) / 2;
+                        int y1 = v2T(n) + v2Size(n) / 2;
+                        Long t0 = a && b ? takenAt.get(n.id) : null;
+                        if (t0 != null && !lit) {
+                            // 取ったばかり: 前の点線の上を、親から桃色の糸が伸びていく
+                            float f = out((now - t0) / 240f);
+                            thread(g, x0, y0, x1, y1, Paper.CREAM_LO, 1, true);
+                            thread(g, x0, y0, x0 + Math.round((x1 - x0) * f), y0 + Math.round((y1 - y0) * f), Paper.PINK, 2, false);
+                            continue;
+                        }
+                        int color = lit ? Paper.PINK_HI : a && b ? Paper.PINK : a ? Paper.CREAM_LO : Paper.GREY_LO;
+                        if (!lit && !(a && b)) {
+                            color = a ? 0x7A88B0 : 0x343E5C;
+                        }
+                        thread(g, x0, y0, x1, y1, color, lit || a && b ? 2 : 1, false);
+                    }
+                }
+            }
+        });
         for (AbilityNode n : t.nodes()) {
             int x = v2L(n);
             int y = v2T(n);

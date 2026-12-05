@@ -28,6 +28,15 @@ public final class RegionErrandSpots {
     private RegionErrandSpots() {
     }
 
+    // 地面の高さの覚え (x, z → 高さ)。TownNetwork が 5 秒ごとに大陸じゅうの見どころ・集落・土地の真ん中の地面を引くので、
+    // 毎回作り込んだ地形の区画 (xz で詰めた 1 区画 50 ms ほど) を開き直して、地形を作る側の区画の覚え (12 区画) も追い出していた。
+    // ContinentMap は jar のデータだけで決まる (世界ごとに変わらない) ので、一度引いた高さは覚えておいてよい
+    private static final Map<Long, Integer> SURFACE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    static int surface(int x, int z) {
+        return SURFACE.computeIfAbsent(((long) x << 32) ^ (z & 0xFFFFFFFFL), k -> ContinentMap.get().surface(x, z));
+    }
+
     public static void addTo(MinecraftServer server, Map<String, BlockPos> out) {
         ServerLevel over = server.overworld();
         if (over == null || !(over.getChunkSource().getGenerator() instanceof jp.revati.skyabyss.world.continent.ContinentChunkGenerator)) {
@@ -105,7 +114,7 @@ public final class RegionErrandSpots {
                                 var level = ContinentLayout.get().levels().get(names[r]);
                                 if (level != null) {
                                     BlockPos c = level.pos();
-                                    return new BlockPos(c.getX(), ContinentMap.get().surface(c.getX(), c.getZ()) + 1, c.getZ());
+                                    return new BlockPos(c.getX(), surface(c.getX(), c.getZ()) + 1, c.getZ());
                                 }
                             }
                         }
@@ -158,7 +167,7 @@ public final class RegionErrandSpots {
                 return e.pos;
             }
         }
-        return new BlockPos(poi.x(), ContinentMap.get().surface(poi.x(), poi.z()) + 1, poi.z());
+        return new BlockPos(poi.x(), surface(poi.x(), poi.z()) + 1, poi.z());
     }
 
     // 土地の人の立つ所 (建っていなければ、集落は置き場の地面。町と野営は null)
@@ -176,7 +185,7 @@ public final class RegionErrandSpots {
                         return at;
                     }
                     BlockPos c = spots.get(i).pos();
-                    return new BlockPos(c.getX(), ContinentMap.get().surface(c.getX(), c.getZ()) + 1, c.getZ());
+                    return new BlockPos(c.getX(), surface(c.getX(), c.getZ()) + 1, c.getZ());
                 }
             }
             return null;

@@ -110,12 +110,18 @@ public enum PlaceSkin {
 
     // 面に彫った横の溝 (見出しの段の下・下の段の上の区切り): 暗い線と、その下の明るい線
     public void groove(GuiGraphics g, int x, int y, int w) {
-        hl(g, x, y, w, mix(face, edge, 0.55f));
-        hl(g, x, y + 1, w, mix(face, 0xFFFFFF, 0.1f));
+        batch(g, () -> {
+            hl(g, x, y, w, mix(face, edge, 0.55f));
+            hl(g, x, y + 1, w, mix(face, 0xFFFFFF, 0.1f));
+        });
     }
 
     // 菱 (縁の外の線つき)。rgb は面の色
     public void gem(GuiGraphics g, int cx, int cy, int r, int rgb) {
+        batch(g, () -> gem0(g, cx, cy, r, rgb));
+    }
+
+    private void gem0(GuiGraphics g, int cx, int cy, int r, int rgb) {
         for (int k = 0; k <= 1; k++) {
             int rr = r + 1 - k;
             int c = k == 0 ? edge : rgb;
@@ -144,6 +150,24 @@ public enum PlaceSkin {
             {"#.#.#", "#.#.#", "#####", "..#..", "..#.."}};
 
     // ---------------------------------------------------------------- 画素の筆
+    // 筆の一続き (fill だけ) を一度の描画にまとめる。GuiGraphics.fill は drawManaged の外だと 1 回ごとに GL へ送って描くので、
+    // 1 画素の点や 1 行の線を何百も重ねる箱・札で、1 枚の画面に数千回の描画になっていた (地図 18 fps・技の画面 12 fps)。
+    // 中で字や絵 (drawString・blit) を描かないこと (まとめた fill が最後に描かれ、重ねの順が変わる)。入れ子は外側でまとめる
+    private static int batching;
+
+    public static void batch(GuiGraphics g, Runnable fills) {
+        if (batching > 0) {
+            fills.run();
+            return;
+        }
+        batching++;
+        try {
+            g.drawManaged(fills);
+        } finally {
+            batching--;
+        }
+    }
+
     static void rect(GuiGraphics g, int x, int y, int w, int h, int c) {
         if (w > 0 && h > 0) {
             g.fill(x, y, x + w, y + h, 0xFF000000 | c);
@@ -184,10 +208,12 @@ public enum PlaceSkin {
     // 角を丸めた矩形 (r = 0〜5)
     public static void rounded(GuiGraphics g, int x, int y, int w, int h, int r, int c) {
         int[] cut = CUT[Math.max(0, Math.min(5, r))];
-        for (int j = 0; j < h; j++) {
-            int k = j < cut.length ? cut[j] : (h - 1 - j < cut.length ? cut[h - 1 - j] : 0);
-            hl(g, x + k, y + j, w - 2 * k, c);
-        }
+        batch(g, () -> {
+            for (int j = 0; j < h; j++) {
+                int k = j < cut.length ? cut[j] : (h - 1 - j < cut.length ? cut[h - 1 - j] : 0);
+                hl(g, x + k, y + j, w - 2 * k, c);
+            }
+        });
     }
 
     static void bolt(GuiGraphics g, int x, int y, int[] ramp) {
@@ -387,21 +413,25 @@ public enum PlaceSkin {
     // ---------------------------------------------------------------- 部品
     // 台・吹き出しの箱: 外の線・縁・面の模様・縁の飾り
     public void box(GuiGraphics g, int x, int y, int w, int h, int seed) {
-        rounded(g, x, y, w, h, 5, edge);
-        rounded(g, x + 1, y + 1, w - 2, h - 2, 4, rim);
-        rounded(g, x + 3, y + 3, w - 6, h - 6, 3, face);
-        paintFace(g, x + 4, y + 4, w - 8, h - 8, seed, false);
-        ornament(g, x, y, w, h);
+        batch(g, () -> {
+            rounded(g, x, y, w, h, 5, edge);
+            rounded(g, x + 1, y + 1, w - 2, h - 2, 4, rim);
+            rounded(g, x + 3, y + 3, w - 6, h - 6, 3, face);
+            paintFace(g, x + 4, y + 4, w - 8, h - 8, seed, false);
+            ornament(g, x, y, w, h);
+        });
     }
 
     // 品の札 (on = 選んだ札。縁が差し色)
     public void card(GuiGraphics g, int x, int y, int w, int h, boolean on, boolean hover, int seed) {
         int e = on ? sel : hover ? mix(cardEdge, sel, 0.5f) : cardEdge;
-        rounded(g, x, y, w, h, 3, e);
-        rounded(g, x + 1, y + 1, w - 2, h - 2, 2, e);
-        rounded(g, x + 2, y + 2, w - 4, h - 4, 2, card);
-        paintFace(g, x + 3, y + 3, w - 6, h - 6, seed, true);
-        hl(g, x + 3, y + 2, w - 6, mix(card, 0xFFFFFF, 0.15f));
+        batch(g, () -> {
+            rounded(g, x, y, w, h, 3, e);
+            rounded(g, x + 1, y + 1, w - 2, h - 2, 2, e);
+            rounded(g, x + 2, y + 2, w - 4, h - 4, 2, card);
+            paintFace(g, x + 3, y + 3, w - 6, h - 6, seed, true);
+            hl(g, x + 3, y + 2, w - 6, mix(card, 0xFFFFFF, 0.15f));
+        });
     }
 
     // 皮の釦 (選ぶ画面の決め・地図の段で同じ): 札の上に字。乗せると縁と字が差し色、押すと 1 画素沈む、押せないときは添えの色
@@ -415,7 +445,7 @@ public enum PlaceSkin {
 
     // 吹き出しの尾 (上へ向く。x, y は尾の根もとの左)
     public void tail(GuiGraphics g, int x, int y) {
-        sprite(g, new String[] {"....o.....", "...ofo....", "..offfo...", ".offfffo..", "offfffffo."}, x, y - 5, false, false, 'o', edge, 'f', rim);
+        batch(g, () -> sprite(g, new String[] {"....o.....", "...ofo....", "..offfo...", ".offfffo..", "offfffffo."}, x, y - 5, false, false, 'o', edge, 'f', rim));
     }
 
     // 吹き出し (会話と店で同じ。docs/review/ui_o3/O3.md の 1 章): 箱・上へ向く尾・上の縁の名前の札。
@@ -430,11 +460,13 @@ public enum PlaceSkin {
     // 名前の札 (吹き出しの上の縁)。幅を返す
     public int nameTag(GuiGraphics g, Font font, int x, int y, Component name) {
         int w = font.width(name) + 12;
-        rounded(g, x, y, w, 14, 2, edge);
-        rounded(g, x + 1, y + 1, w - 2, 12, 1, tag[1]);
-        rect(g, x + 2, y + 7, w - 4, 5, tag[2]);
-        hl(g, x + 2, y + 1, w - 4, tag[0]);
-        hl(g, x + 2, y + 12, w - 4, tag[3]);
+        batch(g, () -> {
+            rounded(g, x, y, w, 14, 2, edge);
+            rounded(g, x + 1, y + 1, w - 2, 12, 1, tag[1]);
+            rect(g, x + 2, y + 7, w - 4, 5, tag[2]);
+            hl(g, x + 2, y + 1, w - 4, tag[0]);
+            hl(g, x + 2, y + 12, w - 4, tag[3]);
+        });
         g.drawString(font, name, x + 6, y + 3, 0xFF000000 | tagInk, false);
         return w;
     }
@@ -444,15 +476,17 @@ public enum PlaceSkin {
         int w = font.width(label) + 14;
         int top = on ? y - 13 : y - 11;
         int f = on ? face : mix(face, 0, hover ? 0.1f : 0.22f);
-        rounded(g, x, top, w, (y - top) + 3, 3, edge);
-        rounded(g, x + 1, top + 1, w - 2, (y - top) + 2, 2, rim);
-        rect(g, x + 2, top + 2, w - 4, (y - top) + 1, f);
-        hl(g, x + 3, top + 2, w - 6, mix(f, 0xFFFFFF, 0.25f));
-        if (on) {
-            rect(g, x + 2, y, w - 4, 4, face);
-        } else {
-            hl(g, x + 1, y + 1, w - 2, edge);
-        }
+        batch(g, () -> {
+            rounded(g, x, top, w, (y - top) + 3, 3, edge);
+            rounded(g, x + 1, top + 1, w - 2, (y - top) + 2, 2, rim);
+            rect(g, x + 2, top + 2, w - 4, (y - top) + 1, f);
+            hl(g, x + 3, top + 2, w - 6, mix(f, 0xFFFFFF, 0.25f));
+            if (on) {
+                rect(g, x + 2, y, w - 4, 4, face);
+            } else {
+                hl(g, x + 1, y + 1, w - 2, edge);
+            }
+        });
         g.drawString(font, label, x + (w - font.width(label)) / 2, top + 3, 0xFF000000 | (on ? acc : mix(ink, f, 0.25f)), false);
         return w;
     }
@@ -463,9 +497,11 @@ public enum PlaceSkin {
 
     // 手持ちの札 (右寄せ。右の端 x1)
     public void purse(GuiGraphics g, int x1, int y, int w) {
-        rounded(g, x1 - w, y, w, 16, 4, edge);
-        rounded(g, x1 - w + 1, y + 1, w - 2, 14, 3, rim);
-        rounded(g, x1 - w + 2, y + 2, w - 4, 12, 2, face);
+        batch(g, () -> {
+            rounded(g, x1 - w, y, w, 16, 4, edge);
+            rounded(g, x1 - w + 1, y + 1, w - 2, 14, 3, rim);
+            rounded(g, x1 - w + 2, y + 2, w - 4, 12, 2, face);
+        });
     }
 
     // 世界の上にじかに書く字 (8 方向に暗い縁)
@@ -483,6 +519,6 @@ public enum PlaceSkin {
 
     // 選んだ選択肢の印 (右向きの三角)
     public void choiceMark(GuiGraphics g, int x, int y) {
-        sprite(g, new String[] {"#..", "##.", "###", "##.", "#.."}, x, y, false, false, '#', choiceAcc);
+        batch(g, () -> sprite(g, new String[] {"#..", "##.", "###", "##.", "#.."}, x, y, false, false, '#', choiceAcc));
     }
 }

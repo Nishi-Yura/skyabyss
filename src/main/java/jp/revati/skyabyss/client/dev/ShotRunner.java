@@ -77,6 +77,18 @@ public final class ShotRunner {
     private static boolean perfOn;
     private static long perfFrames;
     private static long perfStartNanos;
+    private static long perfLastFrame;
+    private static long[] perfFrameNanos = new long[1 << 14];
+    private static long perfTileReads;
+    private static long perfTileNanos;
+    private static jdk.jfr.Recording perfJfr;
+    private static final Object PERF_LOCK = new Object();
+    private static volatile boolean perfServer;
+    private static long perfTickSum;
+    private static long perfTickMax;
+    private static int perfTickN;
+    // 世界を作り始めた時刻 (入るまでの ms を記録に書く。0 = 書いた)
+    private static long worldStartNanos;
     private static int lastSections = -1;
     private static int stableTicks;
     private static Vec3 cameraTarget;
@@ -219,6 +231,8 @@ public final class ShotRunner {
 
     private static void enterWorld() {
         Minecraft mc = Minecraft.getInstance();
+        worldStartNanos = System.nanoTime();
+        perfJfrStart();
         if (script.server != null) {
             // 専用サーバーへ入る (マルチの確かめ)。権限・コマンドはサーバー側 (rcon) から
             say("connecting to " + script.server);
@@ -297,6 +311,14 @@ public final class ShotRunner {
         }
         if (mc.level == null || mc.player == null) {
             return;
+        }
+        if (worldStartNanos != 0) {
+            // 世界を作る (開く) のにかかった時間と、作り込んだ地形の区画を読んだ数 (起動から通算)
+            say(String.format("  PERF world_create: %.0f ms to join | tiles %d (%.0f ms)", (System.nanoTime() - worldStartNanos) / 1.0e6,
+                    jp.revati.skyabyss.world.continent.ContinentAuthored.TILE_READS.get(),
+                    jp.revati.skyabyss.world.continent.ContinentAuthored.TILE_READ_NANOS.get() / 1.0e6));
+            worldStartNanos = 0;
+            perfJfrSave("world_create");
         }
         if (mc.screen != null && index == 0 && stepTicks == 0 && !(mc.screen instanceof PauseScreen)) {
             // 読み込みの画面が消えるまで待つ
@@ -497,7 +519,16 @@ public final class ShotRunner {
                 if (first) {
                     String command = line.rest().startsWith("/") ? line.rest().substring(1) : line.rest();
                     pending = onServer(mc, (server, player) -> {
-                        int r = server.getCommands().getDispatcher().execute(command, source(server, player));
+                        // 本番の形で重さを測るとき (-Dskyabyss.perfcheck) は、隠した開発用のコマンドもこの台本の中からだけ通す (CommandGate.inside)
+                        int r = Boolean.getBoolean("skyabyss.perfcheck")
+                                ? jp.revati.skyabyss.dev.CommandGate.inside(() -> {
+                                    try {
+                                        return server.getCommands().getDispatcher().execute(command, source(server, player));
+                                    } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+                                        throw new IllegalStateException(e.getMessage(), e);
+                                    }
+                                })
+                                : server.getCommands().getDispatcher().execute(command, source(server, player));
                         say("  -> result " + r);
                     }, command);
                 }
@@ -579,20 +610,24 @@ public final class ShotRunner {
             }
             case "perf" -> {
                 // perf <tick> [名前] : その間に描いた枚数から平均のフレーム時間を記録に書く (垂直同期を切り、上限を外す)。モデルの重さの比較用
+                // p99・最悪のフレーム、サーバーの tick の重さ (mspt)、作り込んだ地形の区画を読んだ数と ms も書く
                 if (first) {
-                    mc.options.enableVsync().set(false);
-                    mc.options.framerateLimit().set(260);
-                    perfFrames = 0;
-                    perfStartNanos = System.nanoTime();
-                    perfOn = true;
+                    perfBegin(mc);
                 }
                 if (stepTicks + 1 >= line.intArg(0)) {
-                    double ms = (System.nanoTime() - perfStartNanos) / 1.0e6 / Math.max(1, perfFrames);
-                    say(String.format("  PERF %s: %.2f ms/frame (%.0f fps) over %d frames", line.args().length > 1 ? line.arg(1) : "", ms, 1000.0 / ms, perfFrames));
-                    perfOn = false;
+                    perfEnd(mc, line.args().length > 1 ? line.arg(1) : "run");
                     return true;
                 }
                 return false;
+            }
+            case "perfstart" -> {
+                // perfstart : perf と同じ計測を始めて、すぐ次の手順へ進む (技を撃ちながら測るとき)。perfend <名前> で書く
+                perfBegin(mc);
+                return true;
+            }
+            case "perfend" -> {
+                perfEnd(mc, line.args().length > 0 ? line.arg(0) : "run");
+                return true;
             }
             case "skycircle" -> {
                 // skycircle <x> <z> <半径> | off : 空の影の形を、決まった円 (縁は 10 ブロックでぼやける) にする。skypass で影を置いたあとに使う
@@ -1104,10 +1139,104 @@ public final class ShotRunner {
         }
     }
 
+    // ---------------------------------------------------------------- 重さを測る (perf / perfstart / perfend)
+    private static void perfBegin(Minecraft mc) {
+        mc.options.enableVsync().set(false);
+        mc.options.framerateLimit().set(260);
+        perfFrames = 0;
+        perfStartNanos = System.nanoTime();
+        perfLastFrame = perfStartNanos;
+        synchronized (PERF_LOCK) {
+            perfTickSum = 0;
+            perfTickMax = 0;
+            perfTickN = 0;
+        }
+        perfServer = true;
+        perfTileReads = jp.revati.skyabyss.world.continent.ContinentAuthored.TILE_READS.get();
+        perfTileNanos = jp.revati.skyabyss.world.continent.ContinentAuthored.TILE_READ_NANOS.get();
+        perfOn = true;
+        // 本番の形で測るとき (-Dskyabyss.perfcheck) は、この間だけ Flight Recorder で記録する (perf_<名前>.jfr。tools/dev/jfr_top.py で読む)
+        perfJfrStart();
+    }
+
+    private static void perfJfrStart() {
+        if (Boolean.getBoolean("skyabyss.perfcheck") && perfJfr == null) {
+            try {
+                perfJfr = new jdk.jfr.Recording(jdk.jfr.Configuration.getConfiguration("profile"));
+                perfJfr.start();
+            } catch (Throwable e) {
+                say("  jfr could not start: " + e);
+                perfJfr = null;
+            }
+        }
+    }
+
+    private static void perfJfrSave(String name) {
+        if (perfJfr != null) {
+            try {
+                perfJfr.stop();
+                perfJfr.dump(out.resolve("perf_" + name + ".jfr"));
+            } catch (Throwable e) {
+                say("  jfr could not save: " + e);
+            }
+            perfJfr.close();
+            perfJfr = null;
+        }
+    }
+
+    // サーバーの 1 tick の重さは、tick の頭 (Pre の最初) から尻 (Post の最後) まで自分で測る。
+    // バニラの tick の時間 (getTickTimesNanos) は Post の処理 (mod の毎 tick の仕事の多く) を数えないので使わない
+    private static long perfTickStart;
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    static void onServerTickPre(net.neoforged.neoforge.event.tick.ServerTickEvent.Pre event) {
+        perfTickStart = perfServer ? System.nanoTime() : 0;
+    }
+
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    static void onServerTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        if (!perfServer || perfTickStart == 0) {
+            return;
+        }
+        long v = System.nanoTime() - perfTickStart;
+        synchronized (PERF_LOCK) {
+            perfTickSum += v;
+            perfTickMax = Math.max(perfTickMax, v);
+            perfTickN++;
+        }
+    }
+
+    private static void perfEnd(Minecraft mc, String name) {
+        double ms = (System.nanoTime() - perfStartNanos) / 1.0e6 / Math.max(1, perfFrames);
+        // フレーム時間の 99 パーセンタイルと最悪 (引っかかりの目安)
+        int n = (int) Math.min(perfFrames, perfFrameNanos.length);
+        long[] f = java.util.Arrays.copyOf(perfFrameNanos, n);
+        java.util.Arrays.sort(f);
+        double p99 = n == 0 ? 0 : f[Math.min(n - 1, (int) (n * 0.99))] / 1.0e6;
+        double worst = n == 0 ? 0 : f[n - 1] / 1.0e6;
+        // サーバーの 1 tick の重さ (この間の全 tick。onServerTick が足す)
+        String mspt = "";
+        perfServer = false;
+        synchronized (PERF_LOCK) {
+            if (perfTickN > 0) {
+                mspt = String.format(" | mspt avg %.2f max %.2f over %d ticks", perfTickSum / (double) perfTickN / 1.0e6, perfTickMax / 1.0e6, perfTickN);
+            }
+        }
+        long reads = jp.revati.skyabyss.world.continent.ContinentAuthored.TILE_READS.get() - perfTileReads;
+        double readMs = (jp.revati.skyabyss.world.continent.ContinentAuthored.TILE_READ_NANOS.get() - perfTileNanos) / 1.0e6;
+        say(String.format("  PERF %s: %.2f ms/frame (%.0f fps) p99 %.2f worst %.2f over %d frames%s | tiles %d (%.0f ms) | entities %d",
+                name, ms, 1000.0 / ms, p99, worst, perfFrames, mspt, reads, readMs, mc.level != null ? mc.level.getEntityCount() : 0));
+        perfOn = false;
+        perfJfrSave(name);
+    }
+
     // ---------------------------------------------------------------- 撮る (描き終えたあと、画面へ出す前)
     @SubscribeEvent
     static void onRenderFrame(RenderFrameEvent.Post event) {
         if (perfOn) {
+            long now = System.nanoTime();
+            perfFrameNanos[(int) (perfFrames % perfFrameNanos.length)] = now - perfLastFrame;
+            perfLastFrame = now;
             perfFrames++;
         }
         if (recording && active()) {
