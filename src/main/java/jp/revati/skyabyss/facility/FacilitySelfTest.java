@@ -142,7 +142,8 @@ public final class FacilitySelfTest {
         String a = "/assets/skyabyss/";
         // 体・絵・動き (npc_<役>) は NpcModelSelfTest (段 lowpoly npc) が見る
         for (AttendantRole r : AttendantRole.values()) {
-            check(f, resource(a + "lowpoly/npc_" + r.id + ".json"), "mesh npc_" + r.id);
+            // 体はメッシュの json か、箱の模型の geo (NPC は Blockbench の箱に作り直した)
+            check(f, resource(a + "lowpoly/npc_" + r.id + ".json") || resource(a + "geo/entity/npc_" + r.id + "_lowpoly.geo.json"), "mesh or box geo npc_" + r.id);
             for (String face : Dialogue.FACES) {
                 check(f, resource(a + "textures/gui/npc/face/attendant_" + r.id + "_" + face + ".png"), "face " + r.id + " " + face);
             }

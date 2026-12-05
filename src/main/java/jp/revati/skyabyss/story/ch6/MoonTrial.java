@@ -128,6 +128,14 @@ public final class MoonTrial {
             return null;
         }
         boost(m, lord, tier);
+        // 入る人のレベルに合わせた硬さ (combat/LevelScale): 想定の Lv はその区画の Lv。渡った直後の人は近くの検索に出ないことがあるので、始めた人を必ず入れる
+        java.util.List<ServerPlayer> in = new java.util.ArrayList<>(List.of(p));
+        for (ServerPlayer q : level.getEntitiesOfClass(ServerPlayer.class, m.getBoundingBox().inflate(64), q -> q.isAlive() && !q.isSpectator())) {
+            if (!in.contains(q)) {
+                in.add(q);
+            }
+        }
+        jp.revati.skyabyss.combat.LevelScale.apply(m, levelOf(lord), in);
         Notice.place(p, Component.translatable("moon_trial.skyabyss." + lord), Component.translatable("message.skyabyss.moon_trial.tier", tier));
         return m;
     }
@@ -162,6 +170,16 @@ public final class MoonTrial {
             case "field" -> jp.revati.skyabyss.story.ch6.field.FieldArena.summon(level);
             case "rift" -> jp.revati.skyabyss.story.ch6.rift.RiftArena.summon(level);
             default -> CoreArena.summon(level);
+        };
+    }
+
+    // 主の想定の Lv (区画の Lv。MoonMob.MOON_LEVEL〜MOON_LEVEL_4)
+    public static int levelOf(String lord) {
+        return switch (lord) {
+            case "valley" -> MoonMob.MOON_LEVEL;
+            case "cliff" -> MoonMob.MOON_LEVEL_2;
+            case "field" -> MoonMob.MOON_LEVEL_3;
+            default -> MoonMob.MOON_LEVEL_4;
         };
     }
 

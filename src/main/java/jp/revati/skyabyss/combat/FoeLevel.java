@@ -45,6 +45,8 @@ public final class FoeLevel {
     public static final int SPREAD = 2;
     static final int[] WEIGHTS = {1, 2, 4, 2, 1};
     public static final double XP_PER_LEVEL = 0.10;
+    // 群れの頭 (RegionSpawner.lead。体力 ×1.5) は基準 +3 で見せる (個体差なし)
+    public static final int LEAD_PLUS = 3;
     static final double ATTACK_POW = 0.6;
     // 自己テストの中は個体差を付けない (数を確かめる試しが揺れないように)。個体差の試しだけが立てる
     public static boolean spreadInTests;
@@ -82,6 +84,16 @@ public final class FoeLevel {
             lv += Math.min(jp.revati.skyabyss.abyss.mobs.AbyssScaling.DEEP_CAP, (int) (below / jp.revati.skyabyss.abyss.mobs.AbyssScaling.DEEP_STEP));
         }
         return lv;
+    }
+
+    // 群れの頭にする (RegionSpawner.lead から。Lv を決め終えた体でも頭の Lv に書き直す)
+    public static void lead(LivingEntity e) {
+        if (e.getPersistentData().getBoolean(DONE)) {
+            int base = baseLevel(e);
+            if (base > 0) {
+                setFixed(e, base + LEAD_PLUS);
+            }
+        }
     }
 
     // 湧いた所と種から決まる基準の Lv (分からなければ 0)
@@ -280,7 +292,9 @@ public final class FoeLevel {
             if (base > 0 && base != data.getInt(KEY)) {
                 data.putInt(KEY, base);
             }
-            if (spreads(e)) {
+            if (e.getTags().contains(jp.revati.skyabyss.world.continent.RegionSpawner.PACK_LEAD_TAG)) {
+                setFixed(e, base + LEAD_PLUS);
+            } else if (spreads(e)) {
                 spread(e, roll(e.getRandom()));
             } else {
                 data.putBoolean(DONE, true);

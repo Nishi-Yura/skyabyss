@@ -354,6 +354,8 @@ public final class RegionSpawner {
         m.setCustomName(net.minecraft.network.chat.Component.translatable("entity.skyabyss.pack_leader", m.getType().getDescription())
                 .withStyle(net.minecraft.ChatFormatting.GOLD));
         m.setCustomNameVisible(true);
+        // 頭の Lv は土地の基準 +3 (combat/FoeLevel)
+        jp.revati.skyabyss.combat.FoeLevel.lead(m);
     }
 
     @Nullable

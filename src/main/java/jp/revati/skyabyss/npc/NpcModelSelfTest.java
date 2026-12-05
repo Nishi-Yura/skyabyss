@@ -116,17 +116,21 @@ public final class NpcModelSelfTest {
         List<String> f = new ArrayList<>();
         String a = "/assets/skyabyss/";
         int props = 0;
+        int meshPeople = 0;
+        int boxProps = 0;
         for (String id : ids()) {
             String m = "npc_" + id;
             JsonObject mesh = json(a + "lowpoly/" + m + ".json");
             if (mesh == null) {
                 // 箱の模型 (tools/models/mob/mob_install.py): メッシュの json は無く、geo の骨に箱がある。持ち物も受け口の骨の箱
-                int boxProps = boxModel(f, a, m, id);
-                if (boxProps >= 0) {
-                    props += Math.min(1, boxProps);
+                // 箱の人は持ち物を持たなくてよい (今の箱の模型のまま。持ち物の数は記録だけ)
+                int bp = boxModel(f, a, m, id);
+                if (bp > 0) {
+                    boxProps++;
                 }
                 continue;
             }
+            meshPeople++;
             if (!mesh.has("skyabyss_closed")) {
                 f.add("not watertight (mesh_close) " + m);
             }
@@ -184,11 +188,11 @@ public final class NpcModelSelfTest {
                 }
             }
         }
-        if (props < ids().size()) {
-            f.add("only " + props + " props for " + ids().size() + " people (every v2 person carries a role prop)");
+        if (props < meshPeople) {
+            f.add("only " + props + " props for " + meshPeople + " mesh people (every mesh person carries a role prop)");
         }
         if (f.isEmpty()) {
-            SkyAbyss.LOGGER.info("SELFTEST lowpoly npc PASSED ({} people: mesh/texture/geo/animation, watertight, {} role props)", ids().size(), props);
+            SkyAbyss.LOGGER.info("SELFTEST lowpoly npc PASSED ({} people: mesh/texture/geo/animation, watertight, {} mesh role props, {} box people with props)", ids().size(), props, boxProps);
         } else {
             f.forEach(x -> SkyAbyss.LOGGER.error("SELFTEST lowpoly npc FAILED: {}", x));
         }

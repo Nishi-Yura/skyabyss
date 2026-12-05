@@ -20,8 +20,12 @@ import net.minecraft.world.entity.MobSpawnType;
 //   ③ 作りの数で試す (untune) と個体差が外れる。主の Lv (setFixed) は個体差なし
 //   ④ 入る人のレベルで固くなる主の Lv (LevelScale.shownLevel): 下では想定の Lv、上では平均、倍率の上限で止まる
 //   ⑤ 地上の土地の基準の Lv が、土地の目安の Lv の帯の中
+//   ⑩ 本当の深淵の次元に湧かせた敵: 縦穴の上端は 32、心臓の間の底は 40 (±2 の個体差)
 public final class FoeLevelSelfTest {
     private static final List<Mob> SPAWNED = new ArrayList<>();
+    private static Mob leader;
+    private static final List<Mob> ABYSS = new ArrayList<>();
+    private static net.minecraft.server.level.ServerLevel abyss;
     private static final List<String> FAILS = new ArrayList<>();
 
     private FoeLevelSelfTest() {
@@ -54,6 +58,32 @@ public final class FoeLevelSelfTest {
         if (SPAWNED.isEmpty()) {
             FAILS.add("could not make drowned sailors");
         }
+        // ⑧ 群れの頭: 基準 +3、個体差なし
+        leader = null;
+        if (type.create(level) instanceof Mob m) {
+            m.moveTo(at.getX() - 4, at.getY() + 2, at.getZ() - 4, 0, 0);
+            m.setNoAi(true);
+            m.setNoGravity(true);
+            level.addFreshEntity(m);
+            jp.revati.skyabyss.world.continent.RegionSpawner.lead(m);
+            leader = m;
+        }
+        // ⑩ 深淵の次元: 上端 (y 236) と心臓の間の底 (y -300) に一体ずつ。区画は止めておく
+        ABYSS.clear();
+        abyss = server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "abyss")));
+        if (abyss != null) {
+            abyss.setChunkForced(0, 0, true);
+            for (int y : new int[] {236, -300}) {
+                if (type.create(abyss) instanceof Mob m) {
+                    m.moveTo(8.5, y, 8.5, 0, 0);
+                    m.setNoAi(true);
+                    m.setNoGravity(true);
+                    abyss.addFreshEntity(m);
+                    ABYSS.add(m);
+                }
+            }
+        }
         // ② 経験値の平均
         double sum = 0;
         double w = 0;
@@ -72,6 +102,26 @@ public final class FoeLevelSelfTest {
         expect(top > design && LevelScale.expectedDps(top) / LevelScale.expectedDps(design) <= LevelScale.MAX + 1e-9
                 && (top == 60 || LevelScale.expectedDps(top + 1) / LevelScale.expectedDps(design) > LevelScale.MAX),
                 "a boss met far above stops at the level where the factor reaches MAX (got " + top + ")");
+        // ⑨ 主の戦いの始め (GroupBossRoom・DungeonFloor・層の主・月の試練・塔と同じ LevelScale.apply): Lv 24 の人なら Lv 24、Lv 8 なら想定の 12
+        if (type.create(level) instanceof Mob boss) {
+            boss.moveTo(at.getX() + 6, at.getY() + 2, at.getZ() - 6, 0, 0);
+            boss.setNoAi(true);
+            boss.setNoGravity(true);
+            level.addFreshEntity(boss);
+            net.neoforged.neoforge.common.util.FakePlayer fp = new net.neoforged.neoforge.common.util.FakePlayer(level,
+                    new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "foe_level_a"));
+            jp.revati.skyabyss.rpg.Growth.setLevel(fp, 24);
+            LevelScale.apply(boss, 12, List.of(fp));
+            int high = FoeLevel.level(boss);
+            double hpHigh = boss.getMaxHealth();
+            jp.revati.skyabyss.rpg.Growth.setLevel(fp, 8);
+            LevelScale.apply(boss, 12, List.of(fp));
+            int low = FoeLevel.level(boss);
+            double hpLow = boss.getMaxHealth();
+            expect(high == 24 && low == 12 && hpHigh > hpLow * 1.2 && FoeLevel.offset(boss) == 0,
+                    "a boss fight started at Lv 24 shows Lv 24 and at Lv 8 shows Lv 12 (got " + high + " / " + low + ", hp " + hpHigh + " / " + hpLow + ")");
+            boss.discard();
+        }
         // ⑥ 深淵の基準 (上端 32・心臓の間の底 40・果てない深みの上限 48)
         expect(FoeLevel.abyssLevel(240) == 32 && FoeLevel.abyssLevel(-300) == 40 && FoeLevel.abyssLevel(-300 - 150 * 30) == 48,
                 "abyss base levels 32 / 40 / 48 (got " + FoeLevel.abyssLevel(240) + " / " + FoeLevel.abyssLevel(-300) + " / " + FoeLevel.abyssLevel(-4800) + ")");
@@ -182,6 +232,27 @@ public final class FoeLevelSelfTest {
                             "a fixed boss level on a spread foe is exactly that level with no spread (got Lv " + FoeLevel.level(b) + ")");
                 }
             }
+            if (ABYSS.size() != 2) {
+                FAILS.add("could not make foes in the abyss dimension");
+            } else {
+                int[] want = {32, 40};
+                for (int i = 0; i < 2; i++) {
+                    Mob a = ABYSS.get(i);
+                    int lv = FoeLevel.level(a);
+                    expect(FoeLevel.baseLevel(a) == want[i] && Math.abs(lv - want[i]) <= 2 && lv - FoeLevel.offset(a) == want[i],
+                            "a foe in the abyss at y " + (int) a.getY() + " has base " + want[i] + " (got base " + FoeLevel.baseLevel(a) + ", Lv " + lv + ")");
+                }
+                SkyAbyss.LOGGER.info("SELFTEST foe level abyss: top Lv {} (base {}), heart floor Lv {} (base {})", FoeLevel.level(ABYSS.get(0)),
+                        FoeLevel.baseLevel(ABYSS.get(0)), FoeLevel.level(ABYSS.get(1)), FoeLevel.baseLevel(ABYSS.get(1)));
+            }
+            if (leader == null) {
+                FAILS.add("could not make a pack leader");
+            } else {
+                int base = FoeLevel.baseLevel(leader);
+                expect(FoeLevel.level(leader) == base + FoeLevel.LEAD_PLUS && FoeLevel.offset(leader) == 0,
+                        "a pack leader shows base +" + FoeLevel.LEAD_PLUS + " with no spread (got Lv " + FoeLevel.level(leader) + ", base " + base + ")");
+                leader.discard();
+            }
             SkyAbyss.LOGGER.info(String.format(Locale.ROOT, "SELFTEST foe level spread -2..+2: %d %d %d %d %d (of %d); hp at base 15: %.3f %.3f 1 %.3f %.3f",
                     seen[0], seen[1], seen[2], seen[3], seen[4], SPAWNED.size(), FoeLevel.healthFactor(15, -2), FoeLevel.healthFactor(15, -1),
                     FoeLevel.healthFactor(15, 1), FoeLevel.healthFactor(15, 2)));
@@ -189,10 +260,15 @@ public final class FoeLevelSelfTest {
             FoeLevel.spreadInTests = false;
             SPAWNED.forEach(Mob::discard);
             SPAWNED.clear();
+            ABYSS.forEach(Mob::discard);
+            ABYSS.clear();
+            if (abyss != null) {
+                abyss.setChunkForced(0, 0, false);
+            }
         }
         FAILS.forEach(m -> SkyAbyss.LOGGER.error("SELFTEST foe level FAILED: {}", m));
         if (FAILS.isEmpty()) {
-            SkyAbyss.LOGGER.info("SELFTEST foe level PASSED (levels on spawn, spread -2..+2 with health/attack/xp by the level gap, xp mean 1, untune and boss levels, land bases)");
+            SkyAbyss.LOGGER.info("SELFTEST foe level PASSED (levels on spawn, pack leader base +3, abyss 32/40 in the real dimension, spread -2..+2 with health/attack/xp by the level gap, xp mean 1, untune and boss levels, land bases)");
         }
     }
 
