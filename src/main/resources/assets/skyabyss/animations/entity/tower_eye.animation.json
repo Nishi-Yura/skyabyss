@@ -1,9 +1,9 @@
 {
  "format_version": "1.8.0",
  "animations": {
-  "animation.lamp_eye.idle": {
+  "animation.tower_eye.idle": {
    "loop": true,
-   "animation_length": 8.0,
+   "animation_length": 180.0,
    "bones": {
     "cage": {
      "rotation": [
@@ -26,9 +26,9 @@
     }
    }
   },
-  "animation.lamp_eye.walk": {
+  "animation.tower_eye.walk": {
    "loop": true,
-   "animation_length": 4.0,
+   "animation_length": 18.0,
    "bones": {
     "cage": {
      "rotation": [
@@ -44,7 +44,7 @@
     }
    }
   },
-  "animation.lamp_eye.stare": {
+  "animation.tower_eye.stare": {
    "animation_length": 1.5,
    "bones": {
     "eye": {
@@ -155,7 +155,7 @@
    },
    "loop": "hold_on_last_frame"
   },
-  "animation.lamp_eye.closed": {
+  "animation.tower_eye.closed": {
    "animation_length": 3.0,
    "bones": {
     "shutter_l": {
@@ -254,7 +254,7 @@
     }
    }
   },
-  "animation.lamp_eye.rain": {
+  "animation.tower_eye.rain": {
    "animation_length": 1.2,
    "bones": {
     "eye": {
@@ -312,7 +312,7 @@
     }
    }
   },
-  "animation.lamp_eye.call": {
+  "animation.tower_eye.call": {
    "animation_length": 2.0,
    "bones": {
     "eye": {
@@ -370,7 +370,7 @@
     }
    }
   },
-  "animation.lamp_eye.hurt": {
+  "animation.tower_eye.hurt": {
    "animation_length": 0.55,
    "bones": {
     "cage": {
@@ -551,7 +551,7 @@
     }
    }
   },
-  "animation.lamp_eye.death": {
+  "animation.tower_eye.death": {
    "animation_length": 2.4,
    "bones": {
     "cage": {

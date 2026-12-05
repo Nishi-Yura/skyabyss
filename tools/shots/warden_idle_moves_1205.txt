@@ -1,0 +1,43 @@
+world warden_anim flat
+size 1280 720
+timeout 3600
+render 12
+clouds off
+wait 80
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+hud off
+cmd skyabyss abyss enter
+wait 40
+cmd skyabyss abyss build
+wait 900
+cmd effect give @s minecraft:night_vision 100000 0 true
+wait 60
+cmd skyabyss abyss warden wake
+wait 40
+cmd skyabyss abyss dev lamp
+cmd skyabyss abyss dev lamp
+wait 30
+cmd execute as @e[type=skyabyss:heart_warden,limit=1] at @s run tp @a ^2 ^1.5 ^9 facing entity @s eyes
+wait 60
+shot wim_0still
+cmd effect give @a minecraft:resistance 100000 4 true
+cmd gamemode survival
+wait 6
+shot wim_notice_live_6
+wait 8
+shot wim_notice_live_14
+wait 6
+shot wim_notice_live_20
+cmd gamemode spectator
+wait 80
+cmd execute as @e[type=skyabyss:heart_warden,limit=1] at @s run tp @a ^2 ^1.5 ^9 facing entity @s eyes
+wait 20
+shot wim_1still
+cmd skyabyss dev anim @e[type=skyabyss:heart_warden] fidget
+wait 15
+shot wim_fidget_15
+wait 20
+shot wim_fidget_35
+wait 20
+shot wim_fidget_55

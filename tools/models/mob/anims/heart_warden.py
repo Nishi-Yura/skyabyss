@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 心臓の番人（肋の籠の中に心臓）の気づき・仕草（12/05）。
-# 注: HeartWarden は Monster 直下で GuardMob の動作の並びを持たない → クリップだけ（流れるのは配線したとき）。
+# HeartWarden は Monster 直下（GuardMob でない）。12/05 に ACTIONS へ足し、HeartWarden.idleMoves が流す（人が 24 ブロックに入った瞬間 / 40 ブロックに誰もいないとき時々）。
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from animkit import rclip, write

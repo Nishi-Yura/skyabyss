@@ -678,8 +678,31 @@ def circuit_stake():
 
 ANIMS["circuit_stake"] = circuit_stake
 # 塔の側の目と落ちる月 (2026-11-02 に自前の形。骨は灯守の目・巡礼者の月と同じ名前なので、動きはそのまま借りる)
-ANIMS["tower_eye"] = lamp_eye
-ANIMS["tower_moon"] = pilgrim_moon
+# クリップの頭は借りた種の名前のままだと Java (animation.tower_eye.*) から引けないので付け替える (12/05)
+def _renamed(fn, old, new):
+    return lambda: {k.replace("animation." + old + ".", "animation." + new + ".", 1): v for k, v in fn().items()}
+
+
+def _tower_eye():
+    # 待機 180 秒・歩き 18 秒の輪 (揺れの 22/30/40・60/80°/秒がちょうど何周かで戻る。8 秒・4 秒だと継ぎ目で跳んだ。12/05)
+    d = _renamed(lamp_eye, "lamp_eye", "tower_eye")()
+    d["animation.tower_eye.idle"]["animation_length"] = 180.0
+    d["animation.tower_eye.walk"]["animation_length"] = 18.0
+    return d
+
+
+ANIMS["tower_eye"] = _tower_eye
+def _tower_moon():
+    # 待機・歩きを 72 秒の輪にして継ぎ目で跳ばないように (12 秒の輪だと月 6°/秒で 72°・時計 -40°/秒で 120° 跳んだ。12/05)。
+    # 72 秒なら月 5°/秒・時計 -40°/秒・揺れの 20/25/30°/秒がどれもちょうど何周かで戻る
+    d = _renamed(pilgrim_moon, "pilgrim_moon", "tower_moon")()
+    for c in ("idle", "walk"):
+        a = d["animation.tower_moon." + c]
+        a["animation_length"] = 72.0
+        a["bones"]["moon"]["rotation"] = ["0", "query.anim_time * 5", "0"]
+
+
+ANIMS["tower_moon"] = _tower_moon
 
 # 段の割れ目の色 (無ければ朝の光)
 CRACK = {"circuit_stake": (198, 160, 255, 255)}

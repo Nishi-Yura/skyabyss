@@ -435,6 +435,8 @@ def anim_ranges(mesh_name):
     """メッシュ名 -> {骨: [(min,max)*3]}。対応する animation.json が無ければ空。"""
     base = re.sub(r"_(far|mid)$", "", re.sub(r"_p[123]$", "", mesh_name))
     cands = [mesh_name, base, base.replace("_heart", "_heart")]
+    if mesh_name.startswith("abyss_") and re.search(r"_s[23]$", mesh_name):
+        cands.append(mesh_name[:-1] + "1")  # 深淵の敵は段 1〜3 で段 1 のアニメを共有する
     out = {}
     for sub in ("entity", "gear", "armor"):
         for cn in cands:

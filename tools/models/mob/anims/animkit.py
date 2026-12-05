@@ -15,6 +15,8 @@ def ch(keys):
     """keys: [(時刻, [x, y, z]) または (時刻, [x, y, z], 'easeOutBack'), ...]。
     easing はそのキーへ入る区間にかかる（GeckoLib の書き方）。既定は easeInOutSine。"""
     out = {}
+    # 時刻の順に並べる（同じ時刻は後に書いたものが勝つ）
+    keys = sorted({round(float(k[0]), 2): k for k in keys}.values(), key=lambda k: float(k[0]))
     for k in keys:
         t, v = k[0], k[1]
         e = k[2] if len(k) > 2 else 'easeInOutSine'
@@ -40,14 +42,22 @@ def cyc(length, vals, start=0.0):
     return ks
 
 
+def stem(name):
+    """(ファイルの名前, クリップの頭)。深淵の敵 abyss_<id> は abyss_<id>_s1.animation.json に animation.<id>.* で入る（段 1〜3 で共通）。"""
+    if name.startswith('abyss_') and not name[-3:-1] == '_s':
+        return name + '_s1', name[len('abyss_'):]
+    return name, name
+
+
 def write(name, clips, keep=False):
     """keep=True なら今のファイルの他のクリップを残し、渡したものだけ差し替える。"""
-    path = os.path.join(ANIM_DIR, name + '.animation.json')
+    fn, pre = stem(name)
+    path = os.path.join(ANIM_DIR, fn + '.animation.json')
     anims = {}
     if keep and os.path.exists(path):
         anims = json.load(open(path, encoding='utf-8'))['animations']
     for k, v in clips.items():
-        anims['animation.%s.%s' % (name, k)] = v
+        anims['animation.%s.%s' % (pre, k)] = v
     d = {'format_version': '1.8.0', 'animations': anims}
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(d, f, ensure_ascii=False, indent=1)
@@ -68,7 +78,7 @@ def hold(t0, t1, v):
 
 
 def load(name):
-    path = os.path.join(ANIM_DIR, name + '.animation.json')
+    path = os.path.join(ANIM_DIR, stem(name)[0] + '.animation.json')
     return json.load(open(path, encoding='utf-8'))['animations']
 
 
@@ -127,7 +137,7 @@ def enrich_hurt(name, parents, gain=1.4, length=0.55, rest=None):
 
 def parents_of(name):
     A = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'skyabyss', 'geo', 'entity')
-    for cand in (name + '_lowpoly', name):
+    for cand in (name + '_lowpoly', name, stem(name)[0] + '_lowpoly'):
         p = os.path.join(A, cand + '.geo.json')
         if os.path.exists(p):
             g = json.load(open(p, encoding='utf-8'))['minecraft:geometry'][0]
@@ -218,7 +228,7 @@ def _mol(s):
 
 
 def idle_base(name):
-    an = load(name).get('animation.%s.idle' % name, {})
+    an = load(name).get('animation.%s.idle' % stem(name)[1], {})
     out = {}
     for b, chans in an.get('bones', {}).items():
         for c in ('rotation', 'position'):

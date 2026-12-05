@@ -62,15 +62,46 @@ public class AbyssMob extends GuardMob {
     }
 
     // 種ごとの動作アニメ (tools/gen/abyss/gen_abyss_mobs_a_anims.py)。予告の構えは予告の長さと同じ
+    // 気づき・仕草・被弾は体ごとの手書き (tools/models/mob/anims/abyss_<種>.py)
     private static String[] actionsOf(AbyssMobKind k) {
         return switch (k.mode) {
-            case FLUTE -> new String[]{"call", "hurt", "death"};
-            case AMBUSH -> new String[]{"crack", "wake", "attack", "hurt", "death"};
-            case SNARE -> new String[]{"grasp", "hurt", "death"};
-            case STRIKE -> new String[]{"charge", "hurt", "death"};
-            case DIVE -> new String[]{"shadow", "dive", "attack", "hurt", "death"};
-            default -> new String[]{"attack", "hurt", "death"};
+            case FLUTE -> new String[]{"call", "hurt", "death", "notice", "fidget"};
+            case AMBUSH -> new String[]{"crack", "wake", "attack", "hurt", "death", "notice", "fidget"};
+            case SNARE -> new String[]{"grasp", "hurt", "death", "notice", "fidget"};
+            case STRIKE -> new String[]{"charge", "hurt", "death", "notice", "fidget"};
+            case DIVE -> new String[]{"shadow", "dive", "attack", "hurt", "death", "notice", "fidget"};
+            default -> new String[]{"attack", "hurt", "death", "notice", "fidget"};
         };
+    }
+
+    // 気づき・仕草を流さないとき: 予告の最中・急降下の最中・固まった抜け殻 (割れる前)・閉じた貝守。
+    // 狙いを持たない種 (笛・手・羽虫・像・鳥) は、近くに人がいる間は仕草をしない
+    @Override
+    protected boolean idleMovesBlocked() {
+        if (super.idleMovesBlocked() || kind == null) {
+            return true;
+        }
+        if (warn > 0 || diveStage != 0) {
+            return true;
+        }
+        return switch (kind.mode) {
+            case AMBUSH -> !awake;
+            case SHELL -> !entityData.get(OPEN);
+            default -> !chaser() && sawPlayer;
+        };
+    }
+
+    // 狙いを持たない種の気づき: 人が 16 ブロックの内へ入った瞬間 (GuardMob の気づきは狙いを持つ種だけ)
+    private boolean sawPlayer;
+    private int lastSeenNotice = -1000;
+
+    private void noticeWithoutTarget(Player p) {
+        boolean near = p != null && p.distanceToSqr(this) < 16 * 16;
+        if (near && !sawPlayer && !chaser() && hasAction("notice") && !idleMovesBlocked() && tickCount - lastSeenNotice > 200) {
+            lastSeenNotice = tickCount;
+            playAction("notice");
+        }
+        sawPlayer = near;
     }
 
     // 白い貝守: 殻の開け閉めは同期した OPEN で選ぶ (身と鋏だけ。殻の揺れは待機・歩きの側)
@@ -80,9 +111,22 @@ public class AbyssMob extends GuardMob {
         if (kind != null && kind.mode == AbyssMobKind.Mode.SHELL) {
             software.bernie.geckolib.animation.RawAnimation open = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("animation." + kind.id + ".open");
             software.bernie.geckolib.animation.RawAnimation shut = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop("animation." + kind.id + ".shut");
-            controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "shell", 6,
-                    state -> state.setAndContinue(entityData.get(OPEN) ? open : shut)));
+            // 殻の制御は後に足すので、身と鋏では動作 (振り・気づき・仕草・被弾) より勝つ。開いている間 (と倒れたとき) に動作が流れたら休ませて、動作を見せる。
+            // 閉じている間の被弾は休ませない (殻にこもったまま、root の揺れだけが見える)
+            controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "shell", 6, state -> {
+                boolean isOpen = entityData.get(OPEN);
+                if ((isOpen || !isAlive()) && actionPlaying()) {
+                    return software.bernie.geckolib.animation.PlayState.STOP;
+                }
+                return state.setAndContinue(isOpen ? open : shut);
+            }));
         }
+    }
+
+    // 描画側: 動作の制御 (GuardMob の "action") が動作を流している最中か
+    private boolean actionPlaying() {
+        software.bernie.geckolib.animation.AnimationController<?> action = getAnimatableInstanceCache().getManagerForId(getId()).getAnimationControllers().get("action");
+        return action != null && action.isPlayingTriggeredAnimation();
     }
 
     // 近づいて殴る種 (骨拾い・肋の番・起きた塩の抜け殻・白い貝守) の振り
@@ -227,6 +271,7 @@ public class AbyssMob extends GuardMob {
         }
         ServerLevel server = (ServerLevel) level();
         Player p = nearestPlayer(24);
+        noticeWithoutTarget(p);
         switch (kind.mode) {
             case FLUTE -> flute(server, p);
             case AMBUSH -> ambush(server, p);
