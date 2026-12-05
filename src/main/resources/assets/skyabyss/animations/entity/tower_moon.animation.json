@@ -8,7 +8,7 @@
     "moon": {
      "rotation": [
       "0",
-      "query.anim_time * 5",
+      "query.life_time * 5",
       "0"
      ],
      "position": [
@@ -21,7 +21,7 @@
      "rotation": [
       "0",
       "0",
-      "query.anim_time * -40"
+      "query.life_time * -40"
      ]
     },
     "chains": {
@@ -40,7 +40,7 @@
     "moon": {
      "rotation": [
       "0",
-      "query.anim_time * 5",
+      "query.life_time * 5",
       "0"
      ],
      "position": [
@@ -53,7 +53,7 @@
      "rotation": [
       "0",
       "0",
-      "query.anim_time * -40"
+      "query.life_time * -40"
      ]
     },
     "chains": {
@@ -72,12 +72,12 @@
      "rotation": {
       "0.00": [
        0,
-       0,
+       "query.life_time * 5 + 0",
        0
       ],
       "2.00": [
        0,
-       -180,
+       "query.life_time * 5 - 180",
        0
       ]
      }
@@ -87,12 +87,12 @@
       "0.00": [
        0,
        0,
-       0
+       "query.life_time * -40 + 0"
       ],
       "2.00": [
        0,
        0,
-       360
+       "query.life_time * -40 + 360"
       ]
      }
     },
@@ -124,22 +124,22 @@
      "rotation": {
       "0.00": [
        0,
-       0,
+       "query.life_time * 5 + 0",
        0
       ],
       "0.90": [
        0,
-       40,
+       "query.life_time * 5 + 40",
        -15
       ],
       "1.00": [
        0,
-       -50,
+       "query.life_time * 5 - 50",
        10
       ],
       "1.40": [
        0,
-       0,
+       "query.life_time * 5 + 0",
        0
       ]
      }
@@ -154,12 +154,12 @@
       "0.00": [
        0,
        0,
-       0
+       "query.life_time * -40 + 0"
       ],
       "1.60": [
        0,
        0,
-       720
+       "query.life_time * -40 + 720"
       ]
      }
     },
@@ -167,12 +167,12 @@
      "rotation": {
       "0.00": [
        0,
-       0,
+       "query.life_time * 5 + 0",
        0
       ],
       "1.60": [
        0,
-       90,
+       "query.life_time * 5 + 90",
        0
       ]
      }
@@ -245,12 +245,12 @@
       "0.00": [
        0,
        0,
-       0
+       "query.life_time * -40 + 0"
       ],
       "5.00": [
        0,
        0,
-       -1440
+       "query.life_time * -40 - 1440"
       ]
      }
     }
@@ -264,12 +264,12 @@
       "0.00": [
        0,
        0,
-       0
+       "query.life_time * -40 + 0"
       ],
       "2.00": [
        0,
        0,
-       540
+       "query.life_time * -40 + 540"
       ]
      }
     },
@@ -481,7 +481,7 @@
       "0.00": {
        "vector": [
         0.0,
-        0.0,
+        "query.life_time * 5 + 0",
         0.0
        ],
        "easing": "easeInOutSine"
@@ -489,7 +489,7 @@
       "0.36": {
        "vector": [
         2.0,
-        20.0,
+        "query.life_time * 5 + 20",
         -1.0
        ],
        "easing": "easeOutQuad"
@@ -497,7 +497,7 @@
       "1.26": {
        "vector": [
         -7.6,
-        -76.0,
+        "query.life_time * 5 - 76",
         3.8
        ],
        "easing": "easeInOutSine"
@@ -505,7 +505,7 @@
       "2.16": {
        "vector": [
         -21.2,
-        -212.0,
+        "query.life_time * 5 - 212",
         10.6
        ],
        "easing": "easeInQuad"
@@ -513,7 +513,7 @@
       "2.52": {
        "vector": [
         -19.2,
-        -192.0,
+        "query.life_time * 5 - 192",
         9.6
        ],
        "easing": "easeOutQuad"
@@ -521,7 +521,7 @@
       "3.00": {
        "vector": [
         -20.0,
-        -200.0,
+        "query.life_time * 5 - 200",
         10.0
        ],
        "easing": "easeInOutSine"
@@ -686,7 +686,7 @@
        "vector": [
         0.0,
         0.0,
-        0.0
+        "query.life_time * -40 + 0"
        ],
        "easing": "easeInOutSine"
       },
@@ -694,7 +694,7 @@
        "vector": [
         0.0,
         0.0,
-        -72.0
+        "query.life_time * -40 - 72"
        ],
        "easing": "easeOutQuad"
       },
@@ -702,7 +702,7 @@
        "vector": [
         0.0,
         0.0,
-        273.6
+        "query.life_time * -40 + 273.6"
        ],
        "easing": "easeInOutSine"
       },
@@ -710,7 +710,7 @@
        "vector": [
         0.0,
         0.0,
-        763.2
+        "query.life_time * -40 + 763.2"
        ],
        "easing": "easeInQuad"
       },
@@ -718,7 +718,7 @@
        "vector": [
         0.0,
         0.0,
-        691.2
+        "query.life_time * -40 + 691.2"
        ],
        "easing": "easeOutQuad"
       },
@@ -726,7 +726,7 @@
        "vector": [
         0.0,
         0.0,
-        720.0
+        "query.life_time * -40 + 720"
        ],
        "easing": "easeInOutSine"
       }

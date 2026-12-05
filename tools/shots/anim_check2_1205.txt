@@ -1,0 +1,119 @@
+world mob_mesh_lords flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+cmd fill -8 99 -8 8 99 8 minecraft:calcite
+camera 0.5 101 8.5 180 -6
+waitchunks 300
+wait 100
+cmd effect give @a minecraft:resistance 100000 4 true
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 2.62 101.75 2.62 135 24.2
+cmd summon skyabyss:bone_flute 0.5 100 0.5 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+shot near_bone_flute_0still
+cmd gamemode survival
+wait 4
+shot near_bone_flute_4
+wait 8
+shot near_bone_flute_12
+wait 8
+shot near_bone_flute_20
+wait 20
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 2.62 101.75 2.62 135 24.2
+cmd summon skyabyss:tide_hands 0.5 100 0.5 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+shot near_tide_hands_0still
+cmd gamemode survival
+wait 4
+shot near_tide_hands_4
+wait 8
+shot near_tide_hands_12
+wait 8
+shot near_tide_hands_20
+wait 20
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 2.34 101.37 2.34 135 24.2
+cmd summon skyabyss:charged_moth 0.5 100 0.5 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+shot near_charged_moth_0still
+cmd gamemode survival
+wait 4
+shot near_charged_moth_4
+wait 8
+shot near_charged_moth_12
+wait 8
+shot near_charged_moth_20
+wait 20
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 4.04 103.45 4.04 135 24.2
+cmd summon skyabyss:lightning_idol 0.5 100 0.5 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+shot near_lightning_idol_0still
+cmd gamemode survival
+wait 4
+shot near_lightning_idol_4
+wait 8
+shot near_lightning_idol_12
+wait 8
+shot near_lightning_idol_20
+wait 20
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 2.62 101.65 2.62 135 24.2
+cmd summon skyabyss:scorched_bird 0.5 100 0.5 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+shot near_scorched_bird_0still
+cmd gamemode survival
+wait 4
+shot near_scorched_bird_4
+wait 8
+shot near_scorched_bird_12
+wait 8
+shot near_scorched_bird_20
+wait 20
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 5.45 105.15 5.45 135 24.2
+cmd summon skyabyss:tower_moon 0.5 101 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 200
+shot spin_pull_before
+cmd skyabyss dev anim @e[type=!minecraft:player] pull
+wait 2
+shot spin_pull_start2
+wait 36
+shot spin_pull_end
+wait 4
+shot spin_pull_after2
+wait 60
+shot spin_rewind_before
+cmd skyabyss dev anim @e[type=!minecraft:player] rewind
+wait 2
+shot spin_rewind_start2
+wait 28
+shot spin_rewind_end
+wait 4
+shot spin_rewind_after2
+wait 60

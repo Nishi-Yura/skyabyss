@@ -1,0 +1,56 @@
+world mob_mesh_lords flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+cmd fill -8 99 -8 8 99 8 minecraft:calcite
+camera 0.5 101 8.5 180 -6
+waitchunks 300
+wait 100
+cmd effect give @a minecraft:resistance 100000 4 true
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 2.62 101.75 2.62 135 24.2
+cmd summon skyabyss:tide_hands 0.5 100 0.5 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+cmd gamemode survival
+wait 4
+shot order_tide_hands_4
+wait 8
+shot order_tide_hands_12
+wait 8
+shot order_tide_hands_20
+wait 8
+shot order_tide_hands_28
+wait 8
+shot order_tide_hands_36
+wait 30
+cmd gamemode spectator
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 4.04 103.45 4.04 135 24.2
+cmd summon skyabyss:lightning_idol 0.5 100 0.5 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+cmd gamemode survival
+wait 4
+shot order_lightning_idol_4
+wait 8
+shot order_lightning_idol_12
+wait 8
+shot order_lightning_idol_20
+wait 8
+shot order_lightning_idol_28
+wait 8
+shot order_lightning_idol_36
+wait 30

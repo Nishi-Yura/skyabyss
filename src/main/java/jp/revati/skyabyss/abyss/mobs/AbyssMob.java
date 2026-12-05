@@ -91,15 +91,17 @@ public class AbyssMob extends GuardMob {
         };
     }
 
-    // 狙いを持たない種の気づき: 人が 16 ブロックの内へ入った瞬間 (GuardMob の気づきは狙いを持つ種だけ)
+    // 狙いを持たない種の気づき: 人が 24 ブロック (種の動きが人を探す範囲) の内へ入った瞬間 (GuardMob の気づきは狙いを持つ種だけ)。
+    // 気づいた後の最初の予告は 1 秒 (気づきの長さ) 待つ。気づき → 予告の順に見せ、同じ tick に予告が気づきを上書きしないように
     private boolean sawPlayer;
     private int lastSeenNotice = -1000;
 
     private void noticeWithoutTarget(Player p) {
-        boolean near = p != null && p.distanceToSqr(this) < 16 * 16;
+        boolean near = p != null;
         if (near && !sawPlayer && !chaser() && hasAction("notice") && !idleMovesBlocked() && tickCount - lastSeenNotice > 200) {
             lastSeenNotice = tickCount;
             playAction("notice");
+            cool = Math.max(cool, 20);
         }
         sawPlayer = near;
     }

@@ -692,14 +692,32 @@ def _tower_eye():
 
 
 ANIMS["tower_eye"] = _tower_eye
+def _spin_by_age(d):
+    """月の Y・時計の Z の回転を体の年齢 (query.life_time) で回す (12/05)。待機は年齢×速さ、ほかの動きの回転のキーは
+    「年齢×速さ + もとの角度」にするので、待機と動きを行き来しても、輪の継ぎ目でも向きが跳ばない。tools/models/mob/anims/tower_moon.py も使う"""
+    spin = {"moon": (1, 5), "clock": (2, -40)}
+    for cid, a in d.items():
+        for bone, (ax, rate) in spin.items():
+            r = a.get("bones", {}).get(bone, {}).get("rotation")
+            if r is None:
+                continue
+            age = "query.life_time * %g" % rate
+            if isinstance(r, list):
+                r[ax] = age
+                continue
+            for k in r.values():
+                v = k["vector"] if isinstance(k, dict) else k
+                if isinstance(v[ax], (int, float)):
+                    v[ax] = "%s %s %g" % (age, "-" if v[ax] < 0 else "+", abs(v[ax]))
+    return d
+
+
 def _tower_moon():
-    # 待機・歩きを 72 秒の輪にして継ぎ目で跳ばないように (12 秒の輪だと月 6°/秒で 72°・時計 -40°/秒で 120° 跳んだ。12/05)。
-    # 72 秒なら月 5°/秒・時計 -40°/秒・揺れの 20/25/30°/秒がどれもちょうど何周かで戻る
+    # 待機・歩きは 72 秒の輪 (揺れの 20/25/30°/秒がちょうど何周かで戻る)。月と時計の回転は年齢で回す (_spin_by_age)
     d = _renamed(pilgrim_moon, "pilgrim_moon", "tower_moon")()
     for c in ("idle", "walk"):
-        a = d["animation.tower_moon." + c]
-        a["animation_length"] = 72.0
-        a["bones"]["moon"]["rotation"] = ["0", "query.anim_time * 5", "0"]
+        d["animation.tower_moon." + c]["animation_length"] = 72.0
+    return _spin_by_age(d)
 
 
 ANIMS["tower_moon"] = _tower_moon
