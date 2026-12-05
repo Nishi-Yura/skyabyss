@@ -49,10 +49,12 @@ public final class MobTuning {
         if (attacker.getTags().contains(UNTUNED)) {
             return 1;
         }
+        // 敵のレベルの個体差の分 (FoeLevel。主は 1)
+        double lv = FoeLevel.attack(attacker);
         if (!ours(attacker)) {
-            return far;
+            return far * lv;
         }
-        return (applies(attacker) ? 1 + ATTACK : (1 + BOSS_ATTACK) * LevelScale.attack(attacker)) * far;
+        return (applies(attacker) ? 1 + ATTACK : (1 + BOSS_ATTACK) * LevelScale.attack(attacker)) * far * lv;
     }
 
     // mod の敵か (雑魚も主も)
@@ -104,6 +106,8 @@ public final class MobTuning {
     public static void untune(LivingEntity e) {
         // 印を付けると、このあとも攻撃の倍率・体力の上乗せ・防具の置き換えを掛けない
         e.addTag(UNTUNED);
+        // 敵のレベルの個体差も外す
+        FoeLevel.clearSpread(e);
         AttributeInstance hp = e.getAttribute(Attributes.MAX_HEALTH);
         if (hp != null && hp.hasModifier(HEALTH_ID)) {
             hp.removeModifier(HEALTH_ID);

@@ -6,7 +6,8 @@
 - 敵の全身の低ポリメッシュ化（12/04〜12/05）は済み。王 4 体・bherm・asmith は 9、ほかの主・中ボス・名のある強敵は 8.5、普通の敵に 8 の群れ。関節の検査は全部 0。
 - 体ごとの正本の .bbmodel の並び・点・残りは `docs/history/handoff_now_2026-12-04_to_05.md`（名前で Grep）。直すときは並びに新しい .bbmodel を足して `make` → `install` → `mesh_audit.py <名前> --check --joints`。
 - 道具の不具合: `mesh_shoot.sh` の「頭」の寄りの枠は、どの敵も空か地面しか写らない（--eye を変えても同じ）。頭は引きの絵で見る。
-- 次はユーザーの指示待ち（8.5 の細かな直しは急がない）。
+- 敵のレベル（12/05）: `combat/FoeLevel`。基準の Lv（土地・外れ・深淵の深さ・種の表）から −2〜+2 の個体差で体力・攻撃・経験値（±10%/Lv）が変わる。入る人のレベルで固くなる主はそのときの Lv（`LevelScale.shownLevel`）。仕様は doc 44 の 8 章。
+- 頭の上の帯は銅の札（ラフ A を選んで清書。`EnemyHealthBars`）、ボスバーは帯の左に Lv の札（`PhasedBossBar.drawLevel`）。絵 `docs/review/foe_level/`、自己テスト `foe level`、撮影 `tools/shots/foe_level_check.txt`。
 
 ## 防具の作り方（look5）
 

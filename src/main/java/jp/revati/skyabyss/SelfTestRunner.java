@@ -506,6 +506,8 @@ public final class SelfTestRunner {
         steps.addAll(jp.revati.skyabyss.combat.HexMarkSelfTest.steps());
         // 倒すまでの時間 (土地の敵を、その土地の目安のレベルの武器の満ちた一撃で)。SKYABYSS_SELFTEST_ONLY="ttk audit"
         steps.addAll(jp.revati.skyabyss.combat.TtkAuditSelfTest.steps());
+        // 敵のレベル (個体差・主の Lv。docs/design/44 の 8 章)。SKYABYSS_SELFTEST_ONLY="foe level"
+        steps.addAll(jp.revati.skyabyss.combat.FoeLevelSelfTest.steps());
         // 完全な RPG の決まり (採集・水汲み・倒れたときの既定)。docs/design/40。SKYABYSS_SELFTEST_ONLY="rpg rules"
         steps.addAll(jp.revati.skyabyss.rpg.rules.RpgRulesSelfTest.steps());
         // 正式版の前の直し: データの版の移し替え・置く品を持たせない・頁が寄る (upgrade/)。SKYABYSS_SELFTEST_ONLY="upgrade"

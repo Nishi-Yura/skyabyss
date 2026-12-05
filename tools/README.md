@@ -117,6 +117,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 - ゲームのフォルダは `run/shots/<台本の名前>/`、撮った絵と記録は `run/shots/<台本の名前>/shots/<台本の名前>/` (`*.png` と `shots.log`)。台本ごとにフォルダが分かれるので、同じ worktree で別の台本を同時に動かしても混ざらない。同じ台本を 2 本同時に動かすときは `-PshotsName=<別名>` を付ける
 - `-PshotsName=<名>` を付けると、ゲームのフォルダは `run/shots/<名>/` だが、撮った絵と `shots.log` は `run/shots/<名>/shots/<台本の名前>/` に出る（同じ名で別の台本を流したら、台本の名前のフォルダを見る）
 - `shots.log` の最後の行が `SHOTS OK <枚数> shots` なら成功、`SHOTS FAILED: <理由>` なら失敗。コマンドの返事もここに出る (チャットには出さない)
+- 敵の Lv（12/05）: `summon ... {NeoForgeData:{skyabyss_foe_level:N}}` でその Lv の敵を出せる（個体差なし）。`/skyabyss dev foelevel <対象>` は Lv・個体差・体力の倍率を返事に、`/skyabyss dev levelscale <対象> <想定の Lv>` はまわりの人の Lv で主を固くする。見本 `tools/shots/foe_level_check.txt`
 - `runClientTest` などほかの起動でも、環境変数 `SKYABYSS_SHOTS=<台本の絶対パス>` を付ければ動く (出力先は `SKYABYSS_SHOTS_OUT` で変えられる)。開発環境でだけ動く
 - 台本の世界は `world` の名前で作る (無ければ平らな世界をクリエイティブ・コマンド可で作る。昼は進まない)。2 回目からは同じ世界を開く。巨神の背は `cmd skyabyss dev arrive <titan_back|tide_back>` で建って (無ければ) 移れる
 - 防具立てを寄って撮るとき、`camera` の y は足の高さで、目はその +1.62。y -60 の防具立てなら兜 -59.4・胴 -60.5・脚 -61.0・靴 -61.4（距離 2〜2.4）。部位ごとの台本の見本は `tools/shots/armor_{helm,chest,legs,boots,set}_delver.txt`

@@ -75,7 +75,47 @@ public final class PhasedBossBar {
         g.pose().translate(0, 0, 200);
         g.drawString(mc.font, text, x + (WIDTH - mc.font.width(text)) / 2, midY - 4, 0xFFFFFF, true);
         g.pose().popPose();
+        drawLevel(g, mc, boss, x, midY);
     }
+
+    // 帯の左の外に Lv の札 (combat/FoeLevel。docs/design/56 の 5 章): 銅の縁の石の札に、自分との差の色の字 (頭の上の帯と同じ色分け)。
+    // 入る人のレベルで固くなる主は、そのとき見込める Lv。持ち主が見つからないときは前に見た Lv
+    public static void drawLevel(GuiGraphics g, Minecraft mc, BossEvent boss, int x, int midY) {
+        net.minecraft.world.entity.LivingEntity owner = jp.revati.skyabyss.client.BossOwners.find(mc, boss, net.minecraft.world.entity.LivingEntity.class, 160);
+        if (owner == null) {
+            owner = byRatio(mc, boss);
+        }
+        int lv = owner == null ? 0 : jp.revati.skyabyss.client.hud.FoeLevelClient.level(owner);
+        if (lv > 0) {
+            LAST_LV.put(boss.getId(), lv);
+        } else {
+            lv = LAST_LV.getOrDefault(boss.getId(), 0);
+        }
+        if (lv <= 0) {
+            return;
+        }
+        String t = "Lv " + lv;
+        int w = mc.font.width(t) + 8;
+        int x1 = x - 3;
+        int x0 = x1 - w;
+        int y0 = midY - 7;
+        int y1 = midY + 6;
+        jp.revati.skyabyss.client.ui.Plate.Pal pal = jp.revati.skyabyss.client.ui.Plate.pal();
+        g.fill(x0, y0, x1, y1, 0xFF07080C);
+        g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 2, pal.fHi);
+        g.fill(x0 + 1, y0 + 2, x0 + 2, y1 - 1, pal.f);
+        g.fill(x1 - 2, y0 + 2, x1 - 1, y1 - 1, pal.fLo);
+        g.fill(x0 + 2, y1 - 2, x1 - 1, y1 - 1, pal.fLo);
+        g.fill(x0 + 2, y0 + 2, x1 - 2, y1 - 2, pal.slab);
+        g.fill(x0 + 2, y0 + 2, x1 - 2, y0 + 3, pal.slabHi);
+        g.fill(x0 + 1, y1, x1 + 1, y1 + 1, 0x70000000);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        jp.revati.skyabyss.client.hud.BandHud.outlined(g, mc.font, t, x0 + 4, midY - 3, 0xFF000000 | jp.revati.skyabyss.client.hud.FoeLevelClient.color(lv));
+        g.pose().popPose();
+    }
+
+    private static final java.util.Map<java.util.UUID, Integer> LAST_LV = new java.util.HashMap<>();
 
     // 帯の右の数: 持ち主の体力「1,240 / 3,000」(画面の数。Hp.SHOWN 倍)。持ち主が見つからなければ割合
     // (2026-11-08 の声「敵のhp表記、今%だけど、数値にして」)

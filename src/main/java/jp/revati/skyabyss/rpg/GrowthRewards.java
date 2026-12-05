@@ -279,8 +279,9 @@ public final class GrowthRewards {
         double amount;
         if (mod != null) {
             // Mod の敵もスポナー (水路の顎の巣) から湧いたものは 1/4
+            // 敵のレベルの個体差: 基準より 1 高いごとに +10% (combat/FoeLevel。主は 1 倍)。減りの補正は種の推奨 Lv のまま
             amount = mod.xp() * part * GrowthRules.levelFalloff(Growth.get(player).level, mod.contentLevel())
-                    * (spawner ? SPAWNER_FACTOR : 1.0);
+                    * (spawner ? SPAWNER_FACTOR : 1.0) * jp.revati.skyabyss.combat.FoeLevel.xp(mob);
         } else if (boss != null) {
             amount = boss * part;
         } else {

@@ -69,15 +69,30 @@ public final class LevelScale {
     public static double apply(LivingEntity boss, int designLevel, List<ServerPlayer> players) {
         if (designLevel <= 0 || players.isEmpty()) {
             boss.getPersistentData().remove(KEY);
+            if (designLevel > 0) {
+                FoeLevel.setFixed(boss, designLevel);
+            }
             return 1;
         }
         double sum = 0;
         for (ServerPlayer p : players) {
             sum += jp.revati.skyabyss.rpg.Growth.get(p).level;
         }
-        double k = factor(designLevel, sum / players.size());
+        double avg = sum / players.size();
+        double k = factor(designLevel, avg);
         Hardness.set(boss, "level", k > 1.001 ? k : 1);
+        // 頭の上・ボスバーに出す Lv (combat/FoeLevel): 想定の Lv、上のレベルで来たらその見込みの Lv
+        FoeLevel.setFixed(boss, shownLevel(designLevel, avg));
         return k;
+    }
+
+    // 倍率に見合う Lv: 下のレベルでは想定の Lv、上では平均の Lv。倍率が上限 MAX で止まるときは、止まった所の Lv
+    public static int shownLevel(int designLevel, double avg) {
+        int lv = Math.max(designLevel, (int) Math.round(avg));
+        while (lv > designLevel && expectedDps(lv) / expectedDps(designLevel) > MAX + 1e-9) {
+            lv--;
+        }
+        return lv;
     }
 
     // 体力の倍率 (2026-11-09: 受ける傷を割るのをやめ、体力に掛ける)

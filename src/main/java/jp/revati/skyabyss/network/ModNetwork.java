@@ -44,6 +44,8 @@ public final class ModNetwork {
                         (payload, context) -> jp.revati.skyabyss.client.combat.BreakGaugeClient.receive(payload))
                 .playToClient(jp.revati.skyabyss.combat.FoeStatus.Payload.TYPE, jp.revati.skyabyss.combat.FoeStatus.Payload.STREAM_CODEC,
                         (payload, context) -> jp.revati.skyabyss.client.hud.FoeStatusClient.receive(payload))
+                .playToClient(jp.revati.skyabyss.combat.FoeLevel.Payload.TYPE, jp.revati.skyabyss.combat.FoeLevel.Payload.STREAM_CODEC,
+                        (payload, context) -> jp.revati.skyabyss.client.hud.FoeLevelClient.receive(payload))
                 .playBidirectional(jp.revati.skyabyss.weapon.InspectPayload.TYPE, jp.revati.skyabyss.weapon.InspectPayload.STREAM_CODEC,
                         new net.neoforged.neoforge.network.handling.DirectionalPayloadHandler<>(
                                 (payload, context) -> jp.revati.skyabyss.client.weapon.WeaponFeel.receiveInspect(payload),
