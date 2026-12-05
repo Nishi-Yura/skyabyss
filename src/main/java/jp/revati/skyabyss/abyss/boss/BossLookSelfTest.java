@@ -119,7 +119,7 @@ public final class BossLookSelfTest {
         check(res("assets/skyabyss/lowpoly/" + stem + ".json"), "mesh missing: " + stem);
         check(res("assets/skyabyss/textures/lowpoly/" + stem + ".png"), "atlas missing: " + stem);
         check(res("assets/skyabyss/geo/entity/" + stem + "_lowpoly.geo.json"), "skeleton missing: " + stem);
-        check(res("assets/skyabyss/geo/entity/" + stem + "_lowpoly_debug.geo.json"), "debug skeleton missing: " + stem);
+        // 確かめ用の骨の箱 (_lowpoly_debug) は 90abfd0a2 で全部の体から外した (LowPoly.debug を入れる口も無い) ので見ない
     }
 
     private static void alias(String anim, String body, String... acts) {
