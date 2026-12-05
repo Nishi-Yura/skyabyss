@@ -14,7 +14,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.zip.GZIPInputStream;
 import javax.annotation.Nullable;
 import jp.revati.skyabyss.SkyAbyss;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
@@ -515,7 +514,7 @@ public final class ContinentAuthored {
             if (raw == null) {
                 return null;
             }
-            DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(new GZIPInputStream(raw, 1 << 16), 1 << 16));
+            DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(jp.revati.skyabyss.util.Packed.open(raw), 1 << 16));
             byte[] magic = new byte[8];
             in.readFully(magic);
             String magicText = new String(magic, StandardCharsets.US_ASCII);

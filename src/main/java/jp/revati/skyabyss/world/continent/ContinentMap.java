@@ -3,7 +3,6 @@ package jp.revati.skyabyss.world.continent;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.zip.GZIPInputStream;
 
 // 大陸の地形の図 (docs/design/40 の 3 章)。tools/gen/world/gen_continent.py が書いた height.bin (地面の高さ Y)・biome.bin (生物群系の番号)・region.bin (土地の番号)。
 // 1 升 = SCALE ブロック。升の間は高さをなめらかにつなぎ (双一次)、細かな揺らぎを足す。図の外は深い海。
@@ -305,7 +304,7 @@ public final class ContinentMap {
             if (raw == null) {
                 throw new IllegalStateException("missing " + path);
             }
-            DataInputStream in = new DataInputStream(new GZIPInputStream(raw));
+            DataInputStream in = new DataInputStream(jp.revati.skyabyss.util.Packed.open(raw));
             byte[] magic = new byte[4];
             in.readFully(magic);
             if (magic[0] != 'S' || magic[1] != 'K' || magic[2] != 'C' || magic[3] != 'N') {

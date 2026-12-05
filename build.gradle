@@ -158,6 +158,9 @@ configurations {
 dependencies {
     // GeckoLib: Blockbenchで作ったアニメーション付きモデルを動かす
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    // .bin を jar では xz で持つ (util/Packed)。ゲームに xz は無いので jar に同梱する
+    jarJar(implementation("org.tukaani:xz")) { version { strictly "[1.10,2)"; prefer "1.10" } }
+    additionalRuntimeClasspath "org.tukaani:xz:1.10"
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -262,7 +265,7 @@ tasks.named('runServer') {
     }
 }
 
-// jar を軽くする 2 つ (中身は変えない)。
+// jar を軽くする 3 つ (中身は変えない)。
 // (1) PNG の可逆圧縮: jar に入る (build/resources/main の) PNG を tools/dev/optimize_pngs.py で小さく書き直す。見た目 (デコードした RGBA) が元と一致したものだけ置き換える。
 //     src は触らない (前は src を書き直していて、並行の作業の間で絵の差分がぶつかった)。jar を作るときだけ走る。Python が無いと jar は止まる
 def pngOptimize = tasks.register('optimizePngs', Exec) {
@@ -272,8 +275,16 @@ def pngOptimize = tasks.register('optimizePngs', Exec) {
     outputs.upToDateWhen { false }
     commandLine 'python', 'tools/dev/optimize_pngs.py', 'build/resources/main'
 }
+// (3) .bin の詰め直し: data/ の gzip の .bin (地形の区画・巨獣の背) を xz にする (tools/dev/pack_bins.py)。ほどいた中身は同じ。
+def binPack = tasks.register('packBins', Exec) {
+    group = 'build'
+    description = 'jar に入る .bin を gzip から xz に詰め直す (build/resources/main)'
+    dependsOn 'processResources'
+    outputs.upToDateWhen { false }
+    commandLine 'python', '-I', 'tools/dev/pack_bins.py', 'build/resources/main'
+}
 tasks.named('jar') {
-    dependsOn pngOptimize
+    dependsOn pngOptimize, binPack
 }
 
 // (2) JSON の詰め込み: jar に入る (build/resources/main の) data/・assets の models・blockstates・lang・geo・animations の JSON を
