@@ -25,7 +25,7 @@ public class DrownedSailor extends ContinentFoe {
 
     public DrownedSailor(EntityType<? extends Monster> type, Level level) {
         super(type, level, "drowned_sailor", () -> SoundEvents.DROWNED_AMBIENT, () -> SoundEvents.DROWNED_HURT, () -> SoundEvents.DROWNED_DEATH,
-                "throw", "hurt", "death");
+                "throw", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

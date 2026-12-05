@@ -25,7 +25,7 @@ import software.bernie.geckolib.animation.AnimationController;
 // 骨棘の射手: 肋骨の弓で、骨の棘を放つ。当たると動きが鈍る
 public class RibArcher extends GuardMob implements RangedAttackMob {
     public RibArcher(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "rib_archer", "shoot", "hurt", "death");
+        super(type, level, "rib_archer", "shoot", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

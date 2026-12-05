@@ -28,7 +28,7 @@ public class TowerMaster extends CloudMob {
     private boolean shielded;
 
     public TowerMaster(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "rake", "flense", "clap", "breath", "sigil", "beams", "stars", "arrows", "roar", "stoke", "palm", "moon", "bow", "hurt", "death");
+        super(type, level, ID, "rake", "flense", "clap", "breath", "sigil", "beams", "stars", "arrows", "roar", "stoke", "palm", "moon", "bow", "hurt", "death", "notice", "fidget");
         this.xpReward = 0;
         setNoGravity(true);
         setPersistenceRequired();

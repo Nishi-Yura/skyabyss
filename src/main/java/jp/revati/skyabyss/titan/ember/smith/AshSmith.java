@@ -197,7 +197,7 @@ public class AshSmith extends EmberMob {
     }
 
     public AshSmith(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "ash_smith", "slam", "slam_cold", "breath", "quench", "sparks", "rage");
+        super(type, level, "ash_smith", "slam", "slam_cold", "breath", "quench", "sparks", "rage", "notice", "fidget");
         this.xpReward = 0;
         setPersistenceRequired();
     }

@@ -20,7 +20,7 @@ public class TowerEye extends CloudMob {
     private Vec3 home;
 
     public TowerEye(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death");
+        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 0;
         setNoGravity(true);
         setPersistenceRequired();

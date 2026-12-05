@@ -31,7 +31,7 @@ public class LavaToad extends DungeonBoss {
 
     public LavaToad(EntityType<? extends Monster> type, Level level) {
         super(type, level, "lava_toad", () -> SoundEvents.FROG_AMBIENT, () -> SoundEvents.FROG_HURT, () -> SoundEvents.FROG_DEATH,
-                "hop", "erupt", "tongue", "intro", "scream", "hurt", "death");
+                "hop", "erupt", "tongue", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

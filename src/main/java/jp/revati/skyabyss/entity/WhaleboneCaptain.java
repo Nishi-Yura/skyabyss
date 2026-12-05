@@ -77,7 +77,7 @@ public class WhaleboneCaptain extends GuardMob {
     private Vec3 leapTo = Vec3.ZERO;
 
     public WhaleboneCaptain(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "whalebone_captain", "sweep", "leap", "slam", "roar", "hurt", "death");
+        super(type, level, "whalebone_captain", "sweep", "leap", "slam", "roar", "hurt", "death", "notice", "fidget");
         this.xpReward = 150;
     }
 

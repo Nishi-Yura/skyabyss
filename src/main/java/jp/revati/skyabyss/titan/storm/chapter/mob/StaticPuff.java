@@ -65,7 +65,7 @@ public class StaticPuff extends GroundFoe {
     private double orbit;
 
     public StaticPuff(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "static_puff", "discharge", "charge", "hurt", "death");
+        super(type, level, "static_puff", "discharge", "charge", "hurt", "death", "notice", "fidget");
         this.moveControl = new FlyingMoveControl(this, 20, true);
         this.xpReward = 2;
         setNoGravity(true);

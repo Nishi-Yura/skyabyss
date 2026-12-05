@@ -31,7 +31,7 @@ public class BoneLancer extends DungeonBoss {
 
     public BoneLancer(EntityType<? extends Monster> type, Level level) {
         super(type, level, "bone_lancer", () -> SoundEvents.SKELETON_HORSE_AMBIENT, () -> SoundEvents.SKELETON_HORSE_HURT, () -> SoundEvents.SKELETON_HORSE_DEATH,
-                "charge", "rear", "sweep", "intro", "scream", "hurt", "death");
+                "charge", "rear", "sweep", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -49,7 +49,7 @@ public class LavaWyrm extends DungeonBoss {
 
     public LavaWyrm(EntityType<? extends Monster> type, Level level) {
         super(type, level, "lava_wyrm", () -> SoundEvents.BLAZE_AMBIENT, () -> SoundEvents.BLAZE_HURT, () -> SoundEvents.BLAZE_DEATH,
-                "bite", "lunge", "breath", "lash", "dive", "intro", "scream", "hurt", "death");
+                "bite", "lunge", "breath", "lash", "dive", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

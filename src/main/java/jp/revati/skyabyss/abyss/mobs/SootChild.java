@@ -17,7 +17,7 @@ public class SootChild extends AbyssMobB {
     public static final double DMG = 2;
 
     public SootChild(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "attack", "hurt", "death");
+        super(type, level, ID, "attack", "hurt", "death", "notice", "fidget");
         this.xpReward = 1;
     }
 

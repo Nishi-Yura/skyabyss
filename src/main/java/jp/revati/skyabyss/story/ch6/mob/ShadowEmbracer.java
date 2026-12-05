@@ -59,7 +59,7 @@ public class ShadowEmbracer extends MoonMob {
     private int roarFor;
 
     public ShadowEmbracer(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "sink", "rise", "grab", "throw", "wave", "frozen", "roar", "hurt", "death");
+        super(type, level, ID, "sink", "rise", "grab", "throw", "wave", "frozen", "roar", "hurt", "death", "notice", "fidget");
         this.xpReward = 120;
         setPersistenceRequired();
     }
@@ -78,6 +78,12 @@ public class ShadowEmbracer extends MoonMob {
         super.defineSynchedData(builder);
         builder.define(SUNK, false);
         builder.define(FROZEN, false);
+    }
+
+    // 沈んでいる・凍った間は気づき・仕草を流さない
+    @Override
+    protected boolean idleMovesBlocked() {
+        return sunk() || frozen() || super.idleMovesBlocked();
     }
 
     public boolean sunk() {

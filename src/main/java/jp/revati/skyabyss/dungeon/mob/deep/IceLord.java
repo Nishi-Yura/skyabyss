@@ -50,7 +50,7 @@ public class IceLord extends DungeonBoss {
 
     public IceLord(EntityType<? extends Monster> type, Level level) {
         super(type, level, "ice_lord", () -> SoundEvents.POLAR_BEAR_AMBIENT, () -> SoundEvents.POLAR_BEAR_HURT, () -> SoundEvents.POLAR_BEAR_DEATH,
-                "swipe", "maul", "roar", "slam", "charge", "intro", "scream", "hurt", "death");
+                "swipe", "maul", "roar", "slam", "charge", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

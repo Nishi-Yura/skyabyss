@@ -31,7 +31,7 @@ public class DustCrawler extends MoonMob {
     static final int SURFACE_TICKS = 80;
 
     public DustCrawler(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "burrow", "leap", "attack", "hurt", "death");
+        super(type, level, ID, "burrow", "leap", "attack", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
     }
 

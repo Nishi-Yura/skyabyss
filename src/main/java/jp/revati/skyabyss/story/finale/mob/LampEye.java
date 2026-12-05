@@ -59,7 +59,7 @@ public class LampEye extends CloudMob {
     private boolean toldStare;
 
     public LampEye(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death");
+        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 190;
         setNoGravity(true);
         setPersistenceRequired();
@@ -76,6 +76,12 @@ public class LampEye extends CloudMob {
 
     public int phase() {
         return phase;
+    }
+
+    // 瞼を閉じている間は気づき・仕草を流さない
+    @Override
+    protected boolean idleMovesBlocked() {
+        return closed() || super.idleMovesBlocked();
     }
 
     public boolean closed() {

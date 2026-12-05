@@ -42,6 +42,75 @@ PALETTES = {
 }
 
 
+import skinkit as S  # noqa: E402
+
+SK = None
+CLOUD = ('mane', 'billow')  # 雲のたてがみ（12/05 の G）。上が明るく腹が暗く、腹の縁を稲妻の筋が走る
+# 毛の巻き（1 字 = 1 画素、くり返し）: 小さな「の」の字の縮れ
+CURL = ['.##...',
+        '#..#..',
+        '#.#...',
+        '.#....',
+        '......',
+        '...##.',
+        '..#..#',
+        '..#.#.',
+        '...#..',
+        '......']
+BOLT_L = [(4.6, 33.0, -3.0), (5.6, 30.4, -1.0), (4.2, 28.6, -1.6), (6.2, 26.0, -1.6), (5.0, 23.6, -1.8), (6.6, 21.4, -3.0)]  # たてがみの背側（角に隠れない）
+BOLT_R = [(-x, y + (0.8 if y < 30 else 0.0), z) for x, y, z in BOLT_L]  # 右は少しずらす（鏡の写しにしない）
+BOLT = ['##.....',  # 雲の腹の稲妻: 折れて下る線（7 画素おき）
+        '.##....',
+        '..##...',
+        '.##....',
+        '##.....',
+        '.##....']
+CURLED = ('bib', 'fore_l_wool', 'fore_r_wool', 'hind_l_wool', 'hind_r_wool', 'tail', 'hsock')  # 巻きの模様は胸・腿・尾・首だけ（胴は休ませる）
+
+
+def _closest_on_tri(x, a, b, c):
+    # 三角 abc 上で x にいちばん近い点（重心座標を切り詰める簡単な版）
+    ab, ac = b - a, c - a
+    nrm = np.cross(ab, ac)
+    nn = nrm @ nrm
+    if nn < 1e-12:
+        return a
+    q = x - ((x - a) @ nrm) / nn * nrm
+    v2 = q - a
+    d00, d01, d11 = ab @ ab, ab @ ac, ac @ ac
+    d20, d21 = v2 @ ab, v2 @ ac
+    den = d00 * d11 - d01 * d01
+    v = (d11 * d20 - d01 * d21) / den
+    w = (d00 * d21 - d01 * d20) / den
+    v, w = max(v, 0.0), max(w, 0.0)
+    if v + w > 1:
+        v, w = v / (v + w), w / (v + w)
+    return a + v * ab + w * ac
+
+
+def _snap(line, parts):
+    # 折れ線を細かく分け、雲の部品のいちばん近い面へ吸い付ける（描く線が面から浮かないように）
+    tris = []
+    for p in parts:
+        if p.name.startswith(CLOUD):
+            for f in p.F:
+                for k in range(1, len(f) - 1):
+                    tris.append((p.V[f[0]], p.V[f[k]], p.V[f[k + 1]]))
+    out = []
+    for a, b in zip(line[:-1], line[1:]):
+        a, b = np.array(a, float), np.array(b, float)
+        for t in np.linspace(0, 1, 8, endpoint=False):
+            x = a + (b - a) * t
+            out.append(min((_closest_on_tri(x, *tr) for tr in tris), key=lambda y: float((y - x) @ (y - x))))
+    return out
+
+
+def prepare(parts):
+    global SK, BOLT_L, BOLT_R
+    SK = S.Skin(parts)
+    BOLT_L, BOLT_R = _snap(BOLT_L, parts), _snap(BOLT_R, parts)
+
+
 def _lv(n, steps, bias=0.0):
     lum = 0.40 + 0.52 * max(0.0, float(np.dot(n, L))) + 0.10 * float(n[1]) + bias
     return int(np.clip(round(lum * (steps - 1)), 0, steps - 1))
@@ -52,28 +121,39 @@ def painter_for(pal):
         k = len(X)
         mat = p.mat if p.mat in pal else 'wl'
         ramp = pal[mat]
+        steps = len(ramp)
         glow = np.zeros(k, bool)
         g = np.array(pal['gl'])
         if mat == 'gl':
             col = g[np.where(d < 0.4, 1, 2)]
             glow[:] = True
             return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
-        lv = np.full(k, _lv(n, len(ramp)))
+        if SK is None:  # 一覧（pal）では prepare がないので古い平らな段
+            lv = np.full(k, float(_lv(n, steps)))
+        else:
+            lv = SK.level(p, X, fi, steps)
+        u, v = S.tri_uv(X, n)
+        cloud = p.name.startswith(CLOUD)
         if mat == 'wl':
-            curl = ((np.floor(X[:, 0] * 1.3) + np.floor(X[:, 1] * 1.3) * 5 + np.floor(X[:, 2] * 1.3) * 3) % 13) == 0
-            lv = np.where(curl & (p.name == 'bib'), lv - 1, lv)  # 点は胸の毛だけ（体に散らすと汚れに見える）
-        col = np.array(ramp)[np.clip(lv, 0, len(ramp) - 1)]
-        if mat == 'wl' and p.name.startswith('puff'):  # storm cloud: dark belly, and the lightning shows as a lit seam under each puff
-            col[:] = np.array(ramp)[np.clip(lv + (1 if n[1] > 0.5 else 0) - (2 if n[1] < -0.3 else 0), 0, len(ramp) - 1)]
-            if -0.32 < n[1] < -0.02:
-                seam = ((np.floor(X[:, 0] * 0.8) + np.floor(X[:, 2] * 0.8)) % 3) != 0
-                col[seam] = g[0]
-                glow = glow | seam
-        if mat == 'hn':
+            if cloud:  # 雷雲は胴の毛より 1 段半暗い。頂だけ明るい
+                lv = lv - 1.4 + np.where(n[1] > 0.55, 0.9, 0.0) - np.where(n[1] < -0.25, 0.8, 0.0)
+            elif p.name in CURLED:
+                lv = np.where(S.tile(u, v, CURL), lv - 1.0, lv)  # 毛の巻き
+            lv = np.where(S.rim(d, 0.25), lv + 0.7, lv)
+        elif mat in ('fc', 'hf'):
+            lv = np.where(S.rim(d, 0.2), lv + 1.0, lv)  # 黒い顔・蹄の縁の線
+        col = np.array(ramp)[S.q(lv, steps)]
+        if mat == 'wl' and cloud:  # たてがみの両脇を 1 本ずつ稲妻が下る（手で置いた折れ線。光は 1 系統）
+            dd = np.minimum(S.dist_poly(X, BOLT_L), S.dist_poly(X, BOLT_R))
+            bolt = dd < 0.45
+            col[bolt] = g[0]
+            col[dd < 0.2] = g[1]
+            glow = glow | bolt
+        if mat == 'hn':  # 巻きに沿った年輪の稜。根は黒く先へ淡く、陰は面の向きで
             t = np.linalg.norm(X - p.V[0], axis=1)
-            ring = (t % 1.6) < 0.35
-            base = np.clip((t / 9.0).astype(int) + 1, 1, 3)
-            col = np.array(ramp)[np.where(ring, np.clip(base + 1, 0, 3), base)]
+            ring = (t % 1.6) < 0.5  # 年輪は暗い溝の線、間は面の向きで 2 段
+            base = np.where(lv > (steps - 1) * 0.55, 3, 2)
+            col = np.array(ramp)[np.where(ring, 1, base)]
             col[t < 1.6] = ramp[0]
         return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
     return paint

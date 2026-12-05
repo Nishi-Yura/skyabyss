@@ -31,7 +31,7 @@ public class LavaSlug extends ContinentFoe {
 
     public LavaSlug(EntityType<? extends Monster> type, Level level) {
         super(type, level, "lava_slug", () -> SoundEvents.MAGMA_CUBE_SQUISH_SMALL, () -> SoundEvents.MAGMA_CUBE_HURT_SMALL, () -> SoundEvents.MAGMA_CUBE_DEATH_SMALL,
-                "bite", "hurt", "death");
+                "bite", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

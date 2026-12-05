@@ -44,7 +44,7 @@ public class BellHermit extends DungeonBoss {
 
     public BellHermit(EntityType<? extends Monster> type, Level level) {
         super(type, level, "bell_hermit", () -> SoundEvents.TURTLE_AMBIENT_LAND, () -> SoundEvents.TURTLE_HURT, () -> SoundEvents.TURTLE_DEATH,
-                "pinch", "ring", "charge", "spin", "spit", "hurt", "death");
+                "pinch", "ring", "charge", "spin", "spit", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

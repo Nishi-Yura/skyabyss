@@ -43,7 +43,7 @@ public class PitForeman extends DungeonBoss {
 
     public PitForeman(EntityType<? extends Monster> type, Level level) {
         super(type, level, "pit_foreman", () -> SoundEvents.RAVAGER_AMBIENT, () -> SoundEvents.RAVAGER_HURT, () -> SoundEvents.RAVAGER_DEATH,
-                "slam", "sweep", "stomp", "leap", "throw", "hurt", "death");
+                "slam", "sweep", "stomp", "leap", "throw", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

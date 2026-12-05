@@ -62,7 +62,7 @@ public class PilgrimMoon extends CloudMob {
     private boolean toldPull;
 
     public PilgrimMoon(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "pull", "sweep", "rewind", "fall", "call", "hurt", "death");
+        super(type, level, ID, "pull", "sweep", "rewind", "fall", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 300;
         setNoGravity(true);
         setPersistenceRequired();

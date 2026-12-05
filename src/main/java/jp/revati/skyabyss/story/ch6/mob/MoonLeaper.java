@@ -33,7 +33,7 @@ public class MoonLeaper extends MoonMob {
     static final double POUNCE_RADIUS = 2.0;
 
     public MoonLeaper(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "leap", "attack", "hurt", "death");
+        super(type, level, ID, "leap", "attack", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
     }
 

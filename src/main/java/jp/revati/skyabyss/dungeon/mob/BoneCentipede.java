@@ -70,7 +70,7 @@ public class BoneCentipede extends DungeonBoss {
 
     public BoneCentipede(EntityType<? extends Monster> type, Level level) {
         super(type, level, "bone_centipede", () -> SoundEvents.SILVERFISH_AMBIENT, () -> SoundEvents.SILVERFISH_HURT, () -> SoundEvents.RAVAGER_DEATH,
-                "bite", "combo", "sweep", "spit", "burrow", "emerge", "erupt", "roar", "scream", "intro", "hurt", "death", "fidget");
+                "bite", "combo", "sweep", "spit", "burrow", "emerge", "erupt", "roar", "scream", "intro", "hurt", "death", "notice", "fidget");
         body.reserveIds(this::setId);
     }
 

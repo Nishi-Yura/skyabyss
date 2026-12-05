@@ -92,6 +92,10 @@ public abstract class GuardMob extends Monster implements GeoEntity, jp.revati.s
             return;
         }
         triggerAnim("action", name);
+        // 止めた構え (潜る・こもる・溜める等) を流したかを覚える。別の動作 (被弾も含む) が上書きしたら解ける
+        if (!name.equals("fidget") && !name.equals("notice")) {
+            holdingPose = holdsAction(name);
+        }
         // 仕草・気づきは飾りなので、被弾の動きで上書きしてよい (時刻は残して仕草の間隔にだけ使う)
         if (name.equals("fidget") || name.equals("notice")) {
             lastActionTick = Math.max(lastActionTick, tickCount - 31);
@@ -108,6 +112,13 @@ public abstract class GuardMob extends Monster implements GeoEntity, jp.revati.s
     // 今は被弾の動きを流さないか (止めた構えの最中。被弾で構えが解けて見えないように)
     protected boolean hurtAnimBlocked() {
         return false;
+    }
+
+    // 今は気づき・仕草を流さないか (止めた構え・続く姿勢の最中。飾りの動きで構えが解けて見えないように)
+    private boolean holdingPose;
+
+    protected boolean idleMovesBlocked() {
+        return holdingPose || hurtAnimBlocked();
     }
 
     // その動作の間は被弾の動きで上書きしないか (既定は全部。鼓動もどきの「呼ぶ」のような、繰り返す飾りの動作は false にする)
@@ -151,7 +162,7 @@ public abstract class GuardMob extends Monster implements GeoEntity, jp.revati.s
     public void setTarget(@javax.annotation.Nullable net.minecraft.world.entity.LivingEntity target) {
         boolean found = target != null && getTarget() == null;
         super.setTarget(target);
-        if (found && !level().isClientSide && isAlive() && hasAction("notice")
+        if (found && !level().isClientSide && isAlive() && hasAction("notice") && !idleMovesBlocked()
                 && tickCount - lastActionTick > 40 && tickCount - lastNoticeTick > 200) {
             lastNoticeTick = tickCount;
             playAction("notice");
@@ -161,7 +172,7 @@ public abstract class GuardMob extends Monster implements GeoEntity, jp.revati.s
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (getTarget() == null && isAlive() && hasAction("fidget") && tickCount - lastActionTick > 160
+        if (getTarget() == null && isAlive() && hasAction("fidget") && !idleMovesBlocked() && tickCount - lastActionTick > 160
                 && getDeltaMovement().horizontalDistanceSqr() < 1.0E-4 && random.nextInt(240) == 0) {
             playAction("fidget");
         }

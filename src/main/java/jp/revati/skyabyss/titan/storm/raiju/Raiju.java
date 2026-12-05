@@ -157,7 +157,7 @@ public class Raiju extends GuardMob {
     private final Set<UUID> hit = new HashSet<>();
 
     public Raiju(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "raiju");
+        super(type, level, "raiju", "notice", "fidget");
         this.xpReward = 0;
         setPersistenceRequired();
         body.reserveIds(this::setId);
@@ -234,6 +234,12 @@ public class Raiju extends GuardMob {
     // 挑む人数の倍率 (上限なし。パーティの 6 人で 4.0)
     public static float scaleFor(int challengers) {
         return 1f + 0.6f * (Math.max(1, challengers) - 1);
+    }
+
+    // 地上で構えていないときだけ気づき・仕草を流す (宙を走る・溜めの最中は流さない)
+    @Override
+    protected boolean idleMovesBlocked() {
+        return mode() != MODE_GROUND || super.idleMovesBlocked();
     }
 
     public int mode() {
@@ -1184,7 +1190,7 @@ public class Raiju extends GuardMob {
         controllers.add(new AnimationController<>(this, "hurt", 0, s -> PlayState.STOP).triggerableAnim("hurt", anim("hurt", false)));
         AnimationController<Raiju> act = new AnimationController<>(this, "action", 0, s -> PlayState.STOP);
         for (String name : new String[] {"rail_charge", "land", "pounce_crouch", "pounce_leap", "pounce_land", "claw", "roar",
-                "stand_up", "leap_up", "death"}) {
+                "stand_up", "leap_up", "death", "notice", "fidget"}) {
             act.triggerableAnim(name, anim(name, false));
         }
         act.triggerableAnim("stun_fall", RawAnimation.begin().thenPlay("animation.raiju.stun_fall").thenLoop("animation.raiju.stunned"));

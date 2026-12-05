@@ -94,7 +94,7 @@ public class ShoreWarden extends GroundFoe {
     }
 
     public ShoreWarden(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "shore_warden", "thrust", "ring", "hurt", "death");
+        super(type, level, "shore_warden", "thrust", "ring", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
     }
 

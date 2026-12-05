@@ -74,7 +74,7 @@ public class MoonCoreBoss extends MoonMob {
     private boolean toldBreak;
 
     public MoonCoreBoss(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "sweep", "rewind", "stagger", "drop", "roar", "hurt", "death");
+        super(type, level, ID, "sweep", "rewind", "stagger", "drop", "roar", "hurt", "death", "notice", "fidget");
         this.xpReward = 200;
         setPersistenceRequired();
         setNoGravity(true);

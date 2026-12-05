@@ -54,7 +54,7 @@ public class Rewinder extends CloudMob {
     private boolean toldPrints;
 
     public Rewinder(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "slam", "sweep", "prints", "call", "hurt", "death");
+        super(type, level, ID, "slam", "sweep", "prints", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 200;
         setPersistenceRequired();
     }

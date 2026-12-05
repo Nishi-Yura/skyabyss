@@ -26,7 +26,7 @@ public class BoneFootman extends BoneSoldier {
     public static final float FRONT_TAKEN = 0.3f;
 
     public BoneFootman(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_footman", "thrust", "block", "rise", "hurt", "death");
+        super(type, level, "bone_footman", "thrust", "block", "rise", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

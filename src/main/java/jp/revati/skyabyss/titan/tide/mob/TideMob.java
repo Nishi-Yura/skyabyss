@@ -40,6 +40,12 @@ public abstract class TideMob extends GuardMob {
     }
 
     // 移動のアニメーションを止めるか (像・裏返りの間)
+    // 続く姿勢 (像・殻・膨らみ等) の最中は気づき・仕草を流さない
+    @Override
+    protected boolean idleMovesBlocked() {
+        return state() != null || super.idleMovesBlocked();
+    }
+
     protected boolean frozen() {
         return false;
     }

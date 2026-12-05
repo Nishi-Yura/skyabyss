@@ -61,7 +61,7 @@ public class CrystalLizard extends DungeonBoss {
 
     public CrystalLizard(EntityType<? extends Monster> type, Level level) {
         super(type, level, "crystal_lizard", () -> SoundEvents.HOGLIN_AMBIENT, () -> SoundEvents.RAVAGER_HURT, () -> SoundEvents.RAVAGER_DEATH,
-                "bite", "tail", "dash", "charge_up", "discharge", "breath", "pounce", "intro", "scream", "hurt", "death", "fidget");
+                "bite", "tail", "dash", "charge_up", "discharge", "breath", "pounce", "intro", "scream", "hurt", "death", "notice", "fidget");
         body.reserveIds(this::setId);
     }
 

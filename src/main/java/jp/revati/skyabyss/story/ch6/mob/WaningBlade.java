@@ -74,7 +74,7 @@ public class WaningBlade extends MoonMob {
     private long lastRead = Long.MIN_VALUE;
 
     public WaningBlade(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "slash", "thrust", "wave", "kneel", "roar", "hurt", "death");
+        super(type, level, ID, "slash", "thrust", "wave", "kneel", "roar", "hurt", "death", "notice", "fidget");
         this.xpReward = 160;
         setPersistenceRequired();
     }

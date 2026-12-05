@@ -36,7 +36,7 @@ public class StrayWisp extends ContinentFoe {
     private int wanderFor;
 
     public StrayWisp(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "stray_wisp", MobSounds.STRAY_WISP_AMBIENT, MobSounds.STRAY_WISP_HURT, MobSounds.STRAY_WISP_DEATH, "pulse", "hurt", "death");
+        super(type, level, "stray_wisp", MobSounds.STRAY_WISP_AMBIENT, MobSounds.STRAY_WISP_HURT, MobSounds.STRAY_WISP_DEATH, "pulse", "hurt", "death", "notice", "fidget");
         setNoGravity(true);
     }
 

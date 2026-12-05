@@ -195,3 +195,72 @@ def _enrich(old, parents, gain, length):
             if not isinstance(v, dict):
                 res['bones'].setdefault(b, {})[c] = v
     return res
+
+
+# ---- 気づき・仕草（12/05〜）: 待機の姿勢から相対で書く ----
+# 待機の値（式なら揺れの中心、キーなら最初のキー）を骨ごとに取り、書いた値に足す。
+# こうすると、腕を構えたまま待つ体でも、気づき・仕草の始まりと終わりが待機とつながる。
+import re as _re
+
+
+def _mol(s):
+    if isinstance(s, (int, float)):
+        return float(s)
+    e = str(s)
+    e = _re.sub(r'math\.(sin|cos)\(', '_z(', e)
+    e = _re.sub(r'(query|q)\.\w+', '0', e)
+    e = e.replace('math.abs', 'abs').replace('math.', '_m.')
+    try:
+        import math as _m
+        return float(eval(e, {'_z': lambda *a: 0.0, 'abs': abs, '_m': _m, '__builtins__': {}}))
+    except Exception:
+        return 0.0
+
+
+def idle_base(name):
+    an = load(name).get('animation.%s.idle' % name, {})
+    out = {}
+    for b, chans in an.get('bones', {}).items():
+        for c in ('rotation', 'position'):
+            v = chans.get(c)
+            if v is None:
+                continue
+            if isinstance(v, dict):
+                k = sorted(v, key=float)[0]
+                x = v[k]
+                x = x.get('vector', x.get('post')) if isinstance(x, dict) else x
+            else:
+                x = v
+            if not isinstance(x, list):
+                x = [x, x, x]
+            out.setdefault(b, {})[c] = [_mol(a) for a in x]
+    return out
+
+
+def rclip(name, length, bones, loop=None, flip=False):
+    """clip() と同じ書き方で、rotation・position を待機の姿勢からの差として書く。scale はそのまま。
+    flip=True: 前が逆向きに組まれた体（攻撃で腕の X が + で前へ出る組。rib_archer など）。
+    書くのはいつもの向き（X の - で先が前・上へ、body の + で前のめり）で、ここで X・Z の回転と x・z の位置を裏返す。"""
+    base = idle_base(name)
+    nb = {}
+    for b, chans in bones.items():
+        nc = {}
+        for c, ks in chans.items():
+            if flip and c in ('rotation', 'position'):
+                ks = [(k[0], [-k[1][0], k[1][1], -k[1][2]]) + tuple(k[2:]) for k in ks]
+            o = base.get(b, {}).get(c)
+            if o is None or c == 'scale':
+                nc[c] = ks
+            else:
+                nc[c] = [(k[0], [x + y for x, y in zip(k[1], o)]) + tuple(k[2:]) for k in ks]
+        nb[b] = nc
+    return clip(length, nb, loop)
+
+
+def shake(t0, t1, a, b, step=0.06):
+    """t0〜t1 のあいだ a と b を交互に（震え・小刻みの掻き）。linear。"""
+    ks, t, i = [], t0, 0
+    while t <= t1 + 1e-6:
+        ks.append((round(t, 2), a if i % 2 == 0 else b, 'linear'))
+        t += step; i += 1
+    return ks

@@ -41,7 +41,7 @@ public class CliffCreeper extends MoonMob {
     private int regrow;
 
     public CliffCreeper(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "throw", "attack", "hurt", "death");
+        super(type, level, ID, "throw", "attack", "hurt", "death", "notice", "fidget");
         this.xpReward = 12;
     }
 

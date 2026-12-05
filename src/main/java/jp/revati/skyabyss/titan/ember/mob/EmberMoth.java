@@ -86,7 +86,7 @@ public class EmberMoth extends EmberMob {
     private final float orbitPhase;
 
     public EmberMoth(EntityType<? extends Monster> type, Level level) {
-        super(type, level, EmberIds.EMBER_MOTH, "attack");
+        super(type, level, EmberIds.EMBER_MOTH, "attack", "notice", "fidget");
         this.moveControl = new FlyingMoveControl(this, 20, true);
         this.xpReward = 2;
         this.orbitPhase = level.random.nextFloat() * Mth.TWO_PI;

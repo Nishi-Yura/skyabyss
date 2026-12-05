@@ -38,7 +38,7 @@ public class CeilingWalker extends AbyssMobB {
     private int groundTicks;
 
     public CeilingWalker(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "attack", "drop", "hurt", "death");
+        super(type, level, ID, "attack", "drop", "hurt", "death", "notice", "fidget");
         this.xpReward = 8;
     }
 

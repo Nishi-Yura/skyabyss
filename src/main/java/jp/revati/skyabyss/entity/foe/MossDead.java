@@ -32,7 +32,7 @@ public class MossDead extends ContinentFoe {
     private int lastSpores = -SPORE_EVERY / 2;
 
     public MossDead(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "moss_dead", MobSounds.MOSS_DEAD_AMBIENT, MobSounds.MOSS_DEAD_HURT, MobSounds.MOSS_DEAD_DEATH, "slam", "spores", "hurt", "death");
+        super(type, level, "moss_dead", MobSounds.MOSS_DEAD_AMBIENT, MobSounds.MOSS_DEAD_HURT, MobSounds.MOSS_DEAD_DEATH, "slam", "spores", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

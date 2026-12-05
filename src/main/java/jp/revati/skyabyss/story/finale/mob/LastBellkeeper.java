@@ -56,7 +56,7 @@ public class LastBellkeeper extends CloudMob {
     private boolean toldWave;
 
     public LastBellkeeper(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "slam", "wave", "silence", "call", "hurt", "death");
+        super(type, level, ID, "slam", "wave", "silence", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 180;
         setPersistenceRequired();
     }

@@ -29,7 +29,7 @@ public class AshWhirl extends LateFoe {
     public static final double PULL = 0.05;
 
     public AshWhirl(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "ash_whirl", MobSounds.STRAY_WISP_AMBIENT, MobSounds.STRAY_WISP_HURT, MobSounds.STRAY_WISP_DEATH, "spin", "burst", "hurt", "death");
+        super(type, level, "ash_whirl", MobSounds.STRAY_WISP_AMBIENT, MobSounds.STRAY_WISP_HURT, MobSounds.STRAY_WISP_DEATH, "spin", "burst", "hurt", "death", "notice", "fidget");
         softTaken = SOFT_TAKEN;
     }
 

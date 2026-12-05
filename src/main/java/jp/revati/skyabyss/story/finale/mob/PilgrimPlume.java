@@ -65,7 +65,7 @@ public class PilgrimPlume extends CloudMob {
     private boolean toldJudge;
 
     public PilgrimPlume(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "beat", "rain", "mark", "judge", "call", "hurt", "death");
+        super(type, level, ID, "beat", "rain", "mark", "judge", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 200;
         setNoGravity(true);
         setPersistenceRequired();

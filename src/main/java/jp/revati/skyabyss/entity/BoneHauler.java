@@ -37,7 +37,7 @@ public class BoneHauler extends GuardMob {
     private BlockPos home;
 
     public BoneHauler(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_hauler", "hurt", "death", "startle");
+        super(type, level, "bone_hauler", "hurt", "death", "startle", "notice", "fidget");
         this.xpReward = 0;
     }
 

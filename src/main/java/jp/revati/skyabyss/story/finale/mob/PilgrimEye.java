@@ -60,7 +60,7 @@ public class PilgrimEye extends CloudMob {
     private boolean toldStare;
 
     public PilgrimEye(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death");
+        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 220;
         setNoGravity(true);
         setPersistenceRequired();
@@ -77,6 +77,12 @@ public class PilgrimEye extends CloudMob {
 
     public int phase() {
         return phase;
+    }
+
+    // 瞼を閉じている間は気づき・仕草を流さない
+    @Override
+    protected boolean idleMovesBlocked() {
+        return closed() || super.idleMovesBlocked();
     }
 
     public boolean closed() {

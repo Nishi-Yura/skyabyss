@@ -16,6 +16,15 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import meshkit as K  # noqa: E402
 from abfl_paint import _lv  # noqa: E402
+import skinkit as S  # noqa: E402
+
+SK = None
+
+
+def prepare(parts):
+    # 12/05: 滑らかな陰と付け根の陰（skinkit）。一覧（pal）では呼ばれないので古い平らな段のまま
+    global SK
+    SK = S.Skin(parts)
 
 ROOT = Path(__file__).resolve().parents[3]
 PICK = 1
@@ -71,8 +80,14 @@ def painter_for(pal, stage=None, flared=False):
             return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
         if mat == 'dk':
             col = np.array(ramp)[np.where(d < 0.3, 1, 0)]
+            if p.name == 'cr_mouth':  # 背の窯の口: 奥で熾がくすぶる（殻の姿の目を引く 1 か所）
+                hot = (d > 0.35) & (n[1] > 0.2)
+                col[hot] = g[0]
+                glow = glow | hot
             return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
         lv = np.full(k, _lv(n, len(ramp), 0.0))
+        if SK is not None:
+            lv = S.q(SK.level(p, X, fi, len(ramp)), len(ramp))
         hot = np.zeros(k, bool)
         crack = np.zeros(k, bool)
         if mat == 'cl':

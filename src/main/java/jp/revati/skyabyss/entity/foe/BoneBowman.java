@@ -29,7 +29,7 @@ public class BoneBowman extends BoneSoldier {
     private boolean bashing;
 
     public BoneBowman(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_bowman", "shoot", "bash", "rise", "hurt", "death");
+        super(type, level, "bone_bowman", "shoot", "bash", "rise", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

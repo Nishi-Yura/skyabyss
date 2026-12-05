@@ -30,7 +30,7 @@ public class BellMourner extends CloudMob {
     static final int RING_COOLDOWN = 160;
 
     public BellMourner(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "ring", "strike", "hurt", "death");
+        super(type, level, ID, "ring", "strike", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

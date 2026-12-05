@@ -75,9 +75,51 @@ def core(k):
     return out
 
 
+def crust2(v):
+    """12/05 の作り直し（v2 は細い人型で特徴が薄い）。殻の形だけを変える（芯は灰被りと共有なので触らない）。"""
+    out = []
+    a_r, f_r, a_l, f_l = PIV['arm_r'], PIV['forearm_r'], PIV['arm_l'], PIV['forearm_l']
+    if v == 'D':  # 窯を背負った屑: 背の土塊が頭より高く左へ傾いて盛り上がり、頭はその下で前へ突き出す。右腕は地に届く土の大拳
+        out.append(K.tube('cr_torso', 'crust_body', 'cl', [P(0, 13.4, 0.2), P(0, 16.0, 0.0), P(0, 20.5, -0.4), P(0, 25.0, -0.6)], [3.4, 4.6, 4.8, 3.6], 7, flat=0.85, up=(0, 0, 1), phase=0.5))
+        out.append(K.tube('cr_kiln', 'crust_body', 'cl', [P(0.4, 17.6, -2.6), P(1.2, 23.0, -4.2), P(2.4, 29.4, -4.6), P(3.4, 34.4, -3.8), P(3.6, 35.6, -3.4)], [3.6, 5.6, 5.0, 3.4, 2.2], 8, phase=0.3))  # 背の窯（上が左へ傾く）
+        out.append(K.tube('cr_mouth', 'crust_body', 'dk', [P(2.8, 33.6, -3.8), P(3.4, 36.0, -3.4)], [1.6, 1.4], 6))  # 窯の口（頂の黒い穴。燃えると火が出る所）
+        out.append(K.blob('cr_lump', 'crust_body', 'cl', P(-2.6, 22.6, -3.4), [2.6, 3.0, 2.4], 6, 3))
+        out.append(K.blob('cr_head', 'crust_head', 'cl', P(0, 30.4, 2.6), [3.0, 2.6, 3.4], 7, 4))  # 前へ突き出す小さい頭
+        out.append(K.blob('cr_sh_r', 'crust_arm_r', 'cl', a_r + P(-0.8, 0.2, -0.2), [3.4, 3.0, 3.2], 6, 4))
+        out.append(K.tube('cr_up_r', 'crust_arm_r', 'cl', [a_r + P(-0.4, -1.0, 0), f_r + P(0, 1.2, 0)], [2.4, 2.0], 6))
+        out.append(K.tube('cr_fore_r', 'crust_fore_r', 'cl', [f_r + P(0, 1.0, 0), f_r + P(-0.2, -2.0, 0.4), f_r + P(-0.4, -6.4, 0.8), f_r + P(-0.4, -9.4, 1.0)], [2.2, 3.0, 4.0, 2.6], 7, phase=0.4))  # 土の大拳
+        out.append(K.tube('cr_band_l', 'crust_arm_l', 'cl', [a_l + P(0.2, 0.4, 0), a_l + P(0.3, -1.8, 0)], [1.8, 1.5], 6))
+        out.append(K.tube('cr_band_fl', 'crust_fore_l', 'cl', [f_l + P(0, -3.4, 0.5), f_l + P(0, -4.8, 0.7)], [1.4, 1.3], 6))
+        eye = [(P(-1.1, 30.6, 5.6), [0.7, 0.8, 0.5]), (P(1.4, 31.2, 5.4), [0.5, 0.55, 0.45])]  # 大きさの違う目の穴
+    elif v == 'E':  # 埴輪の面: 頭の殻が肩より広い平たい面の板（穴 3 つ）、胴は細い筒
+        out.append(K.tube('cr_torso', 'crust_body', 'cl', [P(0, 13.4, 0.2), P(0, 18.0, 0.2), P(0, 25.0, 0.6)], [3.2, 3.6, 3.0], 7))
+        out.append(K.tube('cr_head', 'crust_head', 'cl', [P(0, 26.6, 2.6), P(0, 30.4, 3.0), P(0, 35.4, 2.8), P(0, 36.4, 2.6)], [3.6, 6.4, 5.2, 2.0], 8, flat=0.35, up=(1, 0, 0)))
+        out.append(K.tube('cr_sh_r', 'crust_arm_r', 'cl', [a_r + P(-0.4, -1.0, 0), f_r + P(0, 1.2, 0)], [2.0, 1.7], 6))
+        out.append(K.tube('cr_fore_r', 'crust_fore_r', 'cl', [f_r + P(0, 1.0, 0), f_r + P(0, -5.0, 0.7)], [1.8, 1.7], 6))
+        out.append(K.tube('cr_band_fl', 'crust_fore_l', 'cl', [f_l + P(0, -3.4, 0.5), f_l + P(0, -4.8, 0.7)], [1.4, 1.3], 6))
+        eye = [(P(-1.8, 31.6, 4.4), [0.8, 0.9, 0.5]), (P(1.8, 31.6, 4.4), [0.8, 0.9, 0.5]), (P(0, 28.6, 4.4), [1.1, 0.6, 0.5])]
+    else:  # F 垂れる泥: 胴の殻が下へ流れて裾が広がり、肩から泥の筋が垂れる
+        out.append(K.tube('cr_torso', 'crust_body', 'cl', [P(0, 9.6, 0.4), P(0, 13.4, 0.2), P(0, 19.0, 0.2), P(0, 25.0, 0.6), P(0, 26.6, 0.8)], [5.6, 4.6, 4.0, 3.8, 2.4], 8))
+        for i, (x, z) in enumerate([(-3.4, 1.4), (3.0, -1.8), (-1.0, -3.0)]):
+            out.append(K.tube('cr_drip%d' % i, 'crust_body', 'cl', [P(x, 25.4, z), P(x * 1.1, 21.0, z * 1.1), P(x * 1.2, 16.4, z * 1.2)], [1.2, 0.9, 0.0], 5, tip1=True))
+        out.append(K.blob('cr_head', 'crust_head', 'cl', P(0.6, 30.2, 1.6), [3.0, 3.6, 3.0], 7, 4))
+        out.append(K.tube('cr_fore_r', 'crust_fore_r', 'cl', [f_r + P(0, 1.0, 0), f_r + P(0, -5.0, 0.7)], [2.0, 1.8], 6))
+        eye = [(P(-1.2, 31.0, 4.4), [0.75, 0.85, 0.5]), (P(1.4, 30.4, 4.4), [0.75, 0.85, 0.5])]
+    for i, (c, r) in enumerate(eye):
+        out.append(K.blob('cr_eye%d' % i, 'crust_head', 'dk', c, r, 6, 3))
+    for s, leg in ((-1, 'leg_r'), (1, 'leg_l')):
+        l = PIV[leg]
+        th = 3.0 if v == 'D' else 2.5
+        out.append(K.tube('cr_thigh_' + leg[-1], 'crust_' + leg, 'cl', [l + P(0, 0.6, 0), l + P(s * 0.3, -3.6, 0.3), l + P(s * 0.1, -7.6, 0.5)], [th, th + 0.2, 2.0], 6))
+        out.append(K.tube('cr_boot_' + leg[-1], 'crust_' + leg, 'cl', [P(l[0] + s * 0.2, 4.6, 0.2), P(l[0] + s * 0.3, 1.6, 0.4), P(l[0] + s * 0.3, 0.0, 0.6)], [1.7, 2.3, 2.4], 6))
+    return out
+
+
 def crust(k):
     """灰を練った土の殻（crust_* の骨。燃えた姿では隠れる）。"""
     v = k['v']
+    if v in 'DEF':
+        return crust2(v)
     out = []
     if v == 'A':  # 練りかけの土偶: 猫背の瘤・右肩だけ大きな塊・左腕は芯がむき出し
         out.append(K.tube('cr_torso', 'crust_body', 'cl', [P(0, 13.4, 0.2), P(0, 15.6, 0.3), P(0, 19.5, 0.4), P(0, 24.4, 0.4), P(0, 26.6, 0.8)], [3.6, 5.2, 5.0, 4.2, 2.6], 7, flat=0.82, up=(0, 0, 1), phase=0.5))  # 下ぶくれの土偶の胴
@@ -151,16 +193,17 @@ def tri_count(F):
     return sum(sum(len(f) - 2 for f in p.F) for p in F)
 
 
-NAMES = {'A': 'A 練りかけの土偶（猫背の瘤・右肩の塊）', 'B': 'B 割れた甕（樽の胴・蓋の頭）', 'C': 'C 灰の板の積み重ね'}
+NAMES = {'A': 'A 練りかけの土偶（猫背の瘤・右肩の塊）', 'B': 'B 割れた甕（樽の胴・蓋の頭）', 'C': 'C 灰の板の積み重ね',
+         'D': 'D 窯を背負った屑（頭より高い背の窯・地に届く土の大拳）', 'E': 'E 埴輪の面（肩より広い面の板）', 'F': 'F 垂れる泥（裾の広がる胴）'}
 
 
-def sil_sheet(out):
+def sil_sheet(out, letters='ABC'):
     views = [('前', 180, 5), ('横', 90, 5), ('斜め', 145, 15), ('燃えた姿', 145, 15)]
     W, H = 260, 300
     sheet = Image.new('RGBA', (W * 4, (H + 30) * 3), (20, 22, 30, 255))
     d = ImageDraw.Draw(sheet)
     font = ImageFont.truetype('C:/Windows/Fonts/meiryo.ttc', 16)
-    for r, v in enumerate('ABC'):
+    for r, v in enumerate(letters):
         y = r * (H + 30)
         F = build_view(v, False)
         d.text((8, y + 4), '%s  %d 三角形' % (NAMES[v], tri_count(F)), fill=(230, 230, 230), font=font)
@@ -174,7 +217,7 @@ def sil_sheet(out):
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'sil':
-        sil_sheet(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'docs/review/mob_rebuild/ash_husk_mesh_sil_1204.png'))
+        sil_sheet(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'docs/review/mob_rebuild/ash_husk_mesh_sil_1204.png'), sys.argv[3] if len(sys.argv) > 3 else 'ABC')
     elif cmd == 'bb':
         F = build(sys.argv[2])
         K.to_bb(F, skeleton(), sys.argv[3], name='ash_husk')

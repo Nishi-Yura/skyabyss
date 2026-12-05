@@ -63,7 +63,7 @@ public class ForgeGiant extends DungeonBoss {
 
     public ForgeGiant(EntityType<? extends Monster> type, Level level) {
         super(type, level, "forge_giant", () -> SoundEvents.IRON_GOLEM_STEP, () -> SoundEvents.IRON_GOLEM_HURT, () -> SoundEvents.IRON_GOLEM_DEATH,
-                "hammer", "combo", "sweep", "stomp", "trench", "blast", "leap", "breath", "intro", "scream", "hurt", "death");
+                "hammer", "combo", "sweep", "stomp", "trench", "blast", "leap", "breath", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

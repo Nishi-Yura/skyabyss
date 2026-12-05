@@ -23,7 +23,7 @@ public class AshHusk extends AshThrall {
     public static final int BURNOUT = 200;
 
     public AshHusk(EntityType<? extends Monster> type, Level level) {
-        super(type, level, EmberIds.ASH_THRALL, new String[] {"attack", "shell_break"});
+        super(type, level, EmberIds.ASH_THRALL, new String[] {"attack", "shell_break", "notice", "fidget"});
         this.xpReward = 4;
     }
 

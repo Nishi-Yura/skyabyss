@@ -62,7 +62,7 @@ public class FullKeeper extends MoonMob {
     private boolean toldShade;
 
     public FullKeeper(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "charge", "release", "kneel", "sweep", "orbs", "roar", "hurt", "death");
+        super(type, level, ID, "charge", "release", "kneel", "sweep", "orbs", "roar", "hurt", "death", "notice", "fidget");
         this.xpReward = 160;
         setPersistenceRequired();
     }

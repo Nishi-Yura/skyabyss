@@ -17,7 +17,7 @@ public class TowerMoon extends CloudMob {
     public static final double DMG = 22;
 
     public TowerMoon(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "pull", "sweep", "rewind", "fall", "call", "hurt", "death");
+        super(type, level, ID, "pull", "sweep", "rewind", "fall", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 0;
         setNoGravity(true);
         setPersistenceRequired();

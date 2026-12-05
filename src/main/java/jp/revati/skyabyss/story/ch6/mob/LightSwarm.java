@@ -34,7 +34,7 @@ public class LightSwarm extends MoonMob {
     private boolean scattered;
 
     public LightSwarm(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "dash", "scatter", "gather", "hurt", "death");
+        super(type, level, ID, "dash", "scatter", "gather", "hurt", "death", "notice", "fidget");
         this.xpReward = 12;
         setNoGravity(true);
     }

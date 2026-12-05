@@ -88,7 +88,7 @@ public class FeatherWarden extends StormMob {
     long diveStartedAt = -1;
 
     public FeatherWarden(EntityType<? extends Monster> type, Level level) {
-        this(type, level, "feather_warden", "attack");
+        this(type, level, "feather_warden", "attack", "notice", "fidget");
     }
 
     // 変種 (三章の地上の焼けた羽守) が自分のアニメーションの名前で作る
