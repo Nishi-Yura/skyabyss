@@ -52,7 +52,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 //   - 演出: 撃つ = 杖の先 (目から 1.3 先) に小さな光の輪と火花・澄んだ鐘の音。飛ぶ = 粉の光の芯と回る輪・後ろに金の粉の尾 (離れてから光の粒)。
 //            当たる = 六つの方向へ光の筋と火花が散る星形と砕ける音。届かず消える = 小さくほどける。一人称で画面を覆わないよう、大きな粒は目の前に出さない
 // 見た目は少しずつ変わる (2026-11-11 の声「魔法使いの通常の攻撃の見た目も少しづつ変わった方がいいと思う。あきない」):
-//   - 段 (レベル 10 ごと。Look): 星の粒 → 双子星 (二つの芯が螺旋に回る) → 彗星 (大きな芯と長い尾) → 三日月 (回る弧) → 星座 (芯と三つの衛星を線で結ぶ)
+//   - 段 (レベル 10 ごと。Look): 星の粒 → 双子星 (二つの芯が螺旋に回る) → 彗星 (大きな芯と長い尾) → 星座 (芯と三つの衛星を線で結ぶ) → 三日月 (回る弧。いちばん大きく華やかなので最上段)
 //   - 一発ごとには替えない (同じ段は同じ見た目。shot はいつも 0。攻撃力が同じなのに見た目が違うと勘違いさせるため)
 // 手元は client/weapon/StaffBoltClient が左クリックを見て、この合図 (Cast) を送る (溜めが足りるときだけ)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
@@ -74,7 +74,8 @@ public final class StaffBolts {
     static final DustParticleOptions RING = new DustParticleOptions(new Vector3f(0.82f, 0.92f, 1.00f), 0.6f);
     static final DustParticleOptions CORE = new DustParticleOptions(new Vector3f(0.95f, 0.98f, 1.00f), 1.0f);
 
-    // 段ごとの色 (芯・暈・尾・輪)
+    // 段ごとの粉の色 (芯・暈・尾・輪)。いまは粉を光の粒 (FxParticles) で出すので色は使われない。
+    // 見た目の色は模型の絵で決まり、どの段も星の白金 (段で色を替えると属性が変わったように見える)。
     record Look(DustParticleOptions core, DustParticleOptions halo, DustParticleOptions tail, DustParticleOptions ring) {
     }
 
@@ -89,10 +90,10 @@ public final class StaffBolts {
         new Look(dust(0.55f, 0.95f, 1.00f, 0.9f), dust(1.00f, 1.00f, 1.00f, 0.8f), dust(0.62f, 0.74f, 0.95f, 0.5f), dust(0.70f, 0.95f, 1.00f, 0.6f)),
         // 2 彗星 (Lv 20〜29): 大きな薄紫の芯と、藤色から青へ長く引く尾
         new Look(dust(0.92f, 0.86f, 1.00f, 1.5f), dust(0.72f, 0.60f, 1.00f, 0.9f), dust(0.55f, 0.55f, 1.00f, 0.7f), dust(0.80f, 0.70f, 1.00f, 0.6f)),
-        // 3 三日月 (Lv 30〜39): 白金の弧と琥珀の尾
-        new Look(dust(1.00f, 0.97f, 0.85f, 1.1f), dust(1.00f, 0.90f, 0.55f, 0.8f), dust(1.00f, 0.66f, 0.30f, 0.6f), dust(1.00f, 0.92f, 0.62f, 0.7f)),
-        // 4 星座 (Lv 40〜): 深い青の芯、白い衛星、金の線
+        // 3 星座 (Lv 30〜39): 深い青の芯、白い衛星、金の線
         new Look(dust(0.35f, 0.50f, 1.00f, 1.3f), dust(1.00f, 1.00f, 1.00f, 0.8f), dust(1.00f, 0.84f, 0.42f, 0.6f), dust(0.85f, 0.90f, 1.00f, 0.55f)),
+        // 4 三日月 (Lv 40〜): 白金の弧と琥珀の尾
+        new Look(dust(1.00f, 0.97f, 0.85f, 1.1f), dust(1.00f, 0.90f, 0.55f, 0.8f), dust(1.00f, 0.66f, 0.30f, 0.6f), dust(1.00f, 0.92f, 0.62f, 0.7f)),
     };
 
     // レベルの段 (10 ごと。0〜4)
@@ -365,7 +366,7 @@ public final class StaffBolts {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), q.x, q.y, q.z, 1, 0.02 * k, 0.02 * k, 0.02 * k, 0);
                 }
             }
-            case 3 -> {
+            case 4 -> {
                 // 三日月: 160 度の弧がゆっくり回る
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y, c.z, 1, 0, 0, 0, 0);
                 double base = Math.toRadians(beat * 12);
@@ -376,7 +377,7 @@ public final class StaffBolts {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), q.x, q.y, q.z, 1, 0, 0, 0, 0);
                 }
             }
-            case 4 -> {
+            case 3 -> {
                 // 星座: 芯と三つの衛星、芯から衛星へ細い線
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y, c.z, 1, 0, 0, 0, 0);
                 double base = Math.toRadians(beat * 25);
@@ -453,7 +454,7 @@ public final class StaffBolts {
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y, at.z, 1, 0, 0, 0, 0);
         ring(level, at, dir, 0.4, 12, look.ring(), shot * 15);
-        // 星座の段は、外にもう一つ大きな輪
+        // 最上段 (三日月) は、外にもう一つ大きな輪
         if (tier >= 4) {
             ring(level, at, dir, 0.62, 16, look.halo(), 0);
         }
