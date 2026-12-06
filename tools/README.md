@@ -329,6 +329,10 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 入力は `src/main/resources/assets/skyabyss_cinematic/voice_manifest.json` (台本の台詞の一覧)。台本を変えたら、環境変数 `SKYABYSS_DUMP_VOICE=<そのパス>` を付けて `SKYABYSS_SELFTEST=1 SKYABYSS_SELFTEST_ONLY=cinematic ./gradlew runServer` を一度流して書き直し、`--install` する (自己テスト `SELFTEST cinematic` が、一覧・sounds.json・.ogg が台本と合っているかを見る)。書く先は `skyabyss_cinematic/sounds/voice/` と `sounds.json` と `voice_style.txt` だけ。
 
+## 技の木の線 (`tools/gen/skill_tree/trim_links.py`)
+
+職の木の `requires` は星座に描く線と同じ (最初が星座の親、残りはときどき足す線)。木の JSON を手で直したら `python -I tools/gen/skill_tree/trim_links.py` で線をそろえる (`--check` は確かめるだけ)。`gen_trees_v3.py` の書き出しからも呼ぶ。
+
 ## 採用版の生成元 (実行してよい)
 
 キューブの geo (`geo/entity/<名>.geo.json`・`textures/entity/<名>.png`) を書く生成元は、流したあと `python tools/dev/cube_geo.py out` で `tools/sources/geo_cube/` へ出す (ゲームは低ポリのメッシュから作る点の模型で描く。キューブの geo は骨の位置の元)。武器・防具は `tools/models/x32/` の模型が先 (上の「武器の低ポリメッシュ」)。

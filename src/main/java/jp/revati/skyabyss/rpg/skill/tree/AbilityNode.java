@@ -26,7 +26,7 @@ import jp.revati.skyabyss.rpg.skill.SkillKeystone;
 //   cost      : 技の点
 //   x, y      : 格子の位置 (左上が 0, 0。画面は x * 48, y * 48)
 //   arch      : 型 (枝) の id。幹は null。archPoints = その型の点がこれ以上で取れる
-//   requires  : つながる節 (どれか一つ取っていればよい)。空なら幹の入口
+//   requires  : つながる節 (どれか一つ取っていればよい)。最初が星座の親、残りはときどき足す線。星座には全部描く (描いた線 = 買える道)。空なら幹の入口
 //   blocks    : 封じる節 (どれかを取っていると取れない。どちらの向きにも効く。古い名 excludes も読む)。同じ技の変化どうしも書く
 //   effect    : 常に効く数 (NodeEffects の鍵 → 値)。armor・knockback・move・attack_speed・attack・projectile・skill_power・cooldown・
 //               mana_cost・mana・regen・damage_taken・damage_taken_still・fire_resist・big_target・lifesteal・low_hp_armor

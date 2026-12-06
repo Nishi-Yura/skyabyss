@@ -26,6 +26,8 @@ public final class PanZoomCanvas {
     private float zoom = 1f;
     // 最初の大きさの下限 (盤が大きいときに、字と節が小さくなりすぎないように)
     private float startMin = MIN_ZOOM;
+    // この盤の縮小の下限 (既定は MIN_ZOOM。広い盤は setMinZoom で下げる)
+    private float minZoom = MIN_ZOOM;
     private double panX;
     private double panY;
     private boolean dragging;
@@ -47,7 +49,7 @@ public final class PanZoomCanvas {
     }
 
     private int minStep() {
-        return Math.max(1, (int) Math.ceil(MIN_ZOOM * unit - 1e-3));
+        return Math.max(1, (int) Math.ceil(minZoom * unit - 1e-3));
     }
 
     private int maxStep() {
@@ -69,9 +71,14 @@ public final class PanZoomCanvas {
     }
 
 
+    public void setMinZoom(float z) {
+        minZoom = Mth.clamp(z, 0.1f, 1f);
+        startMin = Math.max(startMin, minZoom);
+    }
+
     // 最初の大きさの下限を決める (既定は MIN_ZOOM)。盤が枠に入らないときは、下限まで拡げて上から見せる
     public void setStartMin(float z) {
-        startMin = Mth.clamp(z, MIN_ZOOM, 1f);
+        startMin = Mth.clamp(z, minZoom, 1f);
     }
 
     // 最初の大きさと位置: 盤が枠に入る大きさ (枠より小さい盤は 1 倍。下限まで) で、横は真ん中、縦は盤が枠より長ければ上から
@@ -159,7 +166,7 @@ public final class PanZoomCanvas {
             int k = Mth.clamp(Math.round(zoom * unit) + (dy > 0 ? 1 : -1), minStep(), maxStep());
             next = k / unit;
         } else {
-            next = Mth.clamp(dy > 0 ? zoom * STEP : zoom / STEP, MIN_ZOOM, MAX_ZOOM);
+            next = Mth.clamp(dy > 0 ? zoom * STEP : zoom / STEP, minZoom, MAX_ZOOM);
         }
         if (next == zoom) {
             return true;

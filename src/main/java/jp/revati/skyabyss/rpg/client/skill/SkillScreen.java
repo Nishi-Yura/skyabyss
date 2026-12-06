@@ -269,7 +269,9 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
         canvas.setViewport(left + BOARD_VX, top + BOARD_VY, BOARD_VW, BOARD_VH);
         canvas.setPixelUnit(fit.pixelUnit());
-        // 星座は節の占める広さに合わせた盤 (starLayout)。開いたときは入るだけ小さく (下限 0.5)、盤の真ん中を見せる
+        // 星座は節の占める広さに合わせた盤 (starLayout)。開いたときは入るだけ小さく (下限 0.5。字と星が読める大きさ)、幹と枝の付け根を見せる。
+        // 12/06 に節の間を広げて盤が枠に入らなくなったので、ホイールでは 1/4 まで引いて全体を見渡せる (拡大は画面の画素にそろう)
+        canvas.setMinZoom(0.25f);
         canvas.setStartMin(0.5f);
         fitCanvas();
         learn = addRenderableWidget(new SkinTag(left + INFO_X + Golden.S5, top + LEARN_Y, INFO_W - 2 * Golden.S5, Golden.BTN, Component.translatable("gui.skyabyss.skill.learn"), b -> learnSelected(), true));
@@ -2012,7 +2014,9 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             starLayout(t);
             canvas.setContent(starW, starH);
             canvas.reset();
-            canvas.centerOn(starW / 2.0, starH / 2.0);
+            // 職の星 (幹の根) を枠の下の端の少し上に置く: 取り始める幹と、その上の三つの枝の付け根が入る
+            double vh = canvas.toContentY(top + BOARD_VY + BOARD_VH) - canvas.toContentY(top + BOARD_VY);
+            canvas.centerOn(starW / 2.0, Math.min(starH / 2.0 + vh, starCy + 16 - vh / 2.0));
             return;
         } else {
             canvas.setContent(BOARD_W, BOARD_H);
@@ -2024,6 +2028,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     // 節の深さ (格子の行 y) が星からの遠さ、型の中の列 (格子の x) が枝の中の角度。格子の木の形 (前提・型) はそのまま、置き場だけを替える
     // 内の輪の半径・段の間隔 (盤の単位)。72 の節の木で節が重ならない最も詰めた値 (12/02 にゲームの中で全部の木を確かめた)
     static final int STAR_R0 = 26, STAR_STEP = 22, STAR_PAD = 24;
+    // 枝ぶりの星座の、親から子への線の長さの基 (前は 12) と、節どうしの最低の間 (前は 9)。12/06 に広げた
+    static final int STAR_LINK = 17, STAR_GAP = 13;
     // 枝が三つでない小さな木 (深淵・過去) は前の広さ
     static final int STAR_R0_SMALL = 34, STAR_STEP_SMALL = 24;
     // 枝の中の列の角度の幅 (格子 1 つで GRID の何倍)、縦の縮め、三つの枝の T の形と、その枝の片側の幅 (度)
@@ -2233,7 +2239,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             double ox = old[0] + NODE / 2.0, oy = old[1] + NODE / 2.0;
             if (p == null || !pos.containsKey(p.id)) {
                 double dir = Math.atan2(oy - starC, ox - starC);
-                double r = starR0 + 8 + 10 * Math.abs(wobble(n.id, 1));
+                double r = starR0 + 14 + 10 * Math.abs(wobble(n.id, 1));
                 pos.put(n.id, new double[] {starC + Math.cos(dir) * r, starC + Math.sin(dir) * r, dir});
                 continue;
             }
@@ -2243,7 +2249,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             double dir = pp[2] + (i - (k - 1) / 2.0) * Math.toRadians(34) + wobble(n.id, 2) * Math.toRadians(30);
             // 枝が自分の型の向きから外れないよう、今の置き場の向き (星から見た角度) へ寄せる
             dir = lerpAngle(dir, Math.atan2(oy - starC, ox - starC), 0.45);
-            double len = 12 + (v2Size(n) + v2Size(p)) / 3.0 + 8 * Math.abs(wobble(n.id, 3));
+            double len = STAR_LINK + (v2Size(n) + v2Size(p)) / 3.0 + 8 * Math.abs(wobble(n.id, 3));
             pos.put(n.id, new double[] {pp[0] + Math.cos(dir) * len, pp[1] + Math.sin(dir) * len, dir});
         }
         relax(order, pos);
@@ -2251,13 +2257,13 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
 
     // 重なりをほどく: 近すぎる節どうしを押し離す (真ん中の星のまわりも空ける)。置き場へ書き戻す
     private void relax(List<AbilityNode> all, java.util.Map<String, double[]> pos) {
-        for (int it = 0; it < 90; it++) {
+        for (int it = 0; it < 160; it++) {
             for (int a = 0; a < all.size(); a++) {
                 double[] pa = pos.get(all.get(a).id);
                 for (int b = a + 1; b < all.size(); b++) {
                     double[] pb = pos.get(all.get(b).id);
-                    // 間は 9 (小さな星どうしで真ん中から 20。押しやすく、指の円が隣に届きにくい)
-                    double min = (v2Size(all.get(a)) + v2Size(all.get(b))) / 2.0 + 9;
+                    // 間は STAR_GAP (12/06 の声「間が狭すぎて星座が汚く見える」で 9 から広げた)
+                    double min = (v2Size(all.get(a)) + v2Size(all.get(b))) / 2.0 + STAR_GAP;
                     double dx = pb[0] - pa[0], dy = pb[1] - pa[1];
                     double dd = Math.hypot(dx, dy);
                     if (dd < min) {
@@ -2286,28 +2292,94 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
     }
 
-    private static String firstParent(AbilityTree t, AbilityNode n) {
-        for (String rid : n.requires) {
-            if (t.node(rid) != null) {
-                return rid;
-            }
-        }
-        return null;
-    }
-
     // 小さな節は四方に光の伸びる星で描く
     private static boolean starMinor(AbilityNode n) {
         return !v2Round(n) && !v2Big(n);
     }
 
-    private static void starMark(GuiGraphics g, int cx, int cy, int col) {
-        int glow = 0x50000000 | (col & 0xFFFFFF);
-        g.fill(cx - 1, cy - 4, cx + 2, cy + 5, glow);
-        g.fill(cx - 4, cy - 1, cx + 5, cy + 2, glow);
-        g.fill(cx, cy - 4, cx + 1, cy + 5, col);
-        g.fill(cx - 4, cy, cx + 5, cy + 1, col);
-        g.fill(cx - 1, cy - 1, cx + 2, cy + 2, col);
-        g.fill(cx, cy, cx + 1, cy + 1, 0xFFFFFFFF);
+    // 小さな節の星 (12/06 の声「スキル以外が全部同じ星の見た目でわかりにくい」): 形と色で種類、明るさで状態 (取った・取れる・まだ)。
+    //   能力値 = 四角い宝石 (筋力 赤・敏捷 緑・精神 青・耐久 琥珀)、技の段 = 金の菱、刻印 = 桃色の輪、閾値 = 八方の白い大きな星、常の効き目 = 水色の四方の星
+    static final int[] STAT_COL = {0xFFE86A5A, 0xFF6ED37A, 0xFF6FA8FF, 0xFFF0B04A};
+
+    private static int starColor(AbilityNode n) {
+        return switch (n.kind) {
+            case STAT -> n.stat == null ? 0xFFCFDCFF : STAT_COL[n.stat.ordinal() % STAT_COL.length];
+            case RANK -> 0xFFF2D06A;
+            case RUNE -> 0xFFF08CC8;
+            case THRESHOLD -> 0xFFFFFFFF;
+            default -> 0xFF9CD8F0;
+        };
+    }
+
+    // 状態の明るさ: 取った = そのまま、取れる = 少し落とす、まだ = 夜空に沈める (形と色味は残す)
+    private static int starShade(int col, int state) {
+        float f = state == 3 ? 1f : state == 1 ? 0.78f : 0.36f;
+        int r = (col >> 16) & 255, gg = (col >> 8) & 255, b = col & 255;
+        int base = state == 0 ? 0x18 : 0;
+        r = Math.round(r * f) + base;
+        gg = Math.round(gg * f) + base;
+        b = Math.round(b * f) + base + (state == 0 ? 0x10 : 0);
+        return 0xFF000000 | (Math.min(255, r) << 16) | (Math.min(255, gg) << 8) | Math.min(255, b);
+    }
+
+    private static void starMark(GuiGraphics g, AbilityNode n, int cx, int cy, int state) {
+        int col = starShade(starColor(n), state);
+        int glow = (state == 3 ? 0x60000000 : 0x38000000) | (col & 0xFFFFFF);
+        int core = state == 3 ? 0xFFFFFFFF : col;
+        switch (n.kind) {
+            case STAT -> {
+                // 四角い宝石 (7×7、縁は濃く、真ん中に光)
+                g.fill(cx - 4, cy - 4, cx + 5, cy + 5, glow);
+                g.fill(cx - 3, cy - 3, cx + 4, cy + 4, col);
+                g.fill(cx - 2, cy - 2, cx + 3, cy + 3, starShade(col, 1));
+                g.fill(cx - 1, cy - 1, cx + 1, cy + 1, core);
+            }
+            case RANK -> {
+                // 金の菱 (塗り)
+                for (int dy = -4; dy <= 4; dy++) {
+                    int h = 4 - Math.abs(dy);
+                    g.fill(cx - h - 1, cy + dy, cx + h + 2, cy + dy + 1, glow);
+                    g.fill(cx - h, cy + dy, cx + h + 1, cy + dy + 1, col);
+                }
+                g.fill(cx, cy - 1, cx + 1, cy + 2, core);
+            }
+            case RUNE -> {
+                // 桃色の輪 (中に点)
+                g.fill(cx - 2, cy - 4, cx + 3, cy - 3, col);
+                g.fill(cx - 2, cy + 4, cx + 3, cy + 5, col);
+                g.fill(cx - 4, cy - 2, cx - 3, cy + 3, col);
+                g.fill(cx + 4, cy - 2, cx + 5, cy + 3, col);
+                g.fill(cx - 3, cy - 3, cx - 2, cy - 2, col);
+                g.fill(cx + 3, cy - 3, cx + 4, cy - 2, col);
+                g.fill(cx - 3, cy + 3, cx - 2, cy + 4, col);
+                g.fill(cx + 3, cy + 3, cx + 4, cy + 4, col);
+                g.fill(cx - 2, cy - 2, cx + 3, cy + 3, glow);
+                g.fill(cx, cy, cx + 1, cy + 1, core);
+            }
+            case THRESHOLD -> {
+                // 八方の大きな星
+                g.fill(cx - 1, cy - 6, cx + 2, cy + 7, glow);
+                g.fill(cx - 6, cy - 1, cx + 7, cy + 2, glow);
+                g.fill(cx, cy - 6, cx + 1, cy + 7, col);
+                g.fill(cx - 6, cy, cx + 7, cy + 1, col);
+                for (int i = 1; i <= 3; i++) {
+                    g.fill(cx - i, cy - i, cx - i + 1, cy - i + 1, col);
+                    g.fill(cx + i, cy - i, cx + i + 1, cy - i + 1, col);
+                    g.fill(cx - i, cy + i, cx - i + 1, cy + i + 1, col);
+                    g.fill(cx + i, cy + i, cx + i + 1, cy + i + 1, col);
+                }
+                g.fill(cx - 1, cy - 1, cx + 2, cy + 2, col);
+                g.fill(cx, cy, cx + 1, cy + 1, core);
+            }
+            default -> {
+                // 四方の小さな星
+                g.fill(cx - 1, cy - 4, cx + 2, cy + 5, glow);
+                g.fill(cx - 4, cy - 1, cx + 5, cy + 2, glow);
+                g.fill(cx, cy - 4, cx + 1, cy + 5, col);
+                g.fill(cx - 4, cy, cx + 5, cy + 1, col);
+                g.fill(cx, cy, cx + 1, cy + 1, core);
+            }
+        }
     }
 
     private int v2X(AbilityNode n) {
@@ -2501,10 +2573,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                         }
                         boolean a = d.hasNode(tree, r.id);
                         boolean b = d.hasNode(tree, n.id);
-                        // 星座の線は主な親 (前提の最初) へだけ。ほかの前提の線は、その節に指を置くか選んだときだけ出す (梯子に見えないように)
-                        if (!lit && !rid.equals(firstParent(t, n))) {
-                            continue;
-                        }
+                        // 線は前提を全部描く。前提は星座の親 + ときどき足す線だけ (tools/gen/skill_tree/trim_links.py)。描いた線 = 買える道 (12/06)
                         // 取った道 = 桃色の糸、手前を取った道 (次に取れる) = 生成りの点線、まだ = 暗い点線。
                         // マウスの下か選んだ節へつながる線は明るい桃色の太い糸
                         if (Math.min(pop(r, now), pop(n, now)) < 0.85f) {
@@ -2568,12 +2637,11 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             int ring = taken ? (k < 0.3f ? Paper.PINK_HI : Paper.PINK) : state == 1 ? 0xFF232A3C : Paper.GREY_LO;
             int r = round ? sz / 2 + 2 : v2Big(n) ? sz / 2 + 4 : sz / 2 + 3;
             if (starMinor(n)) {
-                int col = taken ? 0xFFF2D78A : state == 1 ? 0xFFCFDCFF : 0xFF59627E;
                 int scx = x + sz / 2, scy = y + sz / 2;
                 if (n == selectedNode || hot) {
-                    g.renderOutline(scx - 6, scy - 6, 13, 13, 0xFF000000 | (n == selectedNode ? Paper.PINK_HI : 0xCFDCFF));
+                    g.renderOutline(scx - 7, scy - 7, 15, 15, 0xFF000000 | (n == selectedNode ? Paper.PINK_HI : 0xCFDCFF));
                 }
-                starMark(g, scx, scy, col);
+                starMark(g, n, scx, scy, state);
                 g.pose().popPose();
                 continue;
             }

@@ -97,6 +97,39 @@ public final class AbilityTreeSelfTest {
         for (AbilityNode n : t.nodes()) {
             check(f, seen.contains(n.id), tag + n.id + " is not connected to the root");
         }
+        // 星座の親 (前提の最初) だけで根まで届き、その筋に「並べない節」(排他・同じ技の刻印) がなく、段・刻印・変異はその技の節の先にある
+        // (描いた線 = 買える道。どの組み立てでも、線をたどれば取れる。tools/gen/skill_tree/trim_links.py)
+        java.util.Map<Skill, String> owner = new java.util.HashMap<>();
+        for (AbilityNode n : t.nodes()) {
+            if ((n.kind == AbilityNode.Kind.ACTIVE || n.kind == AbilityNode.Kind.PASSIVE) && n.skill != null) {
+                owner.put(n.skill, n.id);
+            }
+        }
+        for (AbilityNode n : t.nodes()) {
+            List<AbilityNode> line = new ArrayList<>();
+            Set<String> chain = new HashSet<>();
+            AbilityNode cur = n;
+            while (cur != null && !cur.requires.isEmpty() && chain.add(cur.id)) {
+                cur = t.node(cur.requires.get(0));
+                if (cur != null) {
+                    line.add(cur);
+                }
+            }
+            check(f, cur != null && cur.requires.isEmpty(), tag + n.id + " does not reach a root through its first parent");
+            for (AbilityNode a : line) {
+                boolean clash = n.blocks.contains(a.id) || a.blocks.contains(n.id)
+                        || n.kind == AbilityNode.Kind.RUNE && a.kind == AbilityNode.Kind.RUNE && n.skill == a.skill;
+                check(f, !clash, tag + n.id + " can only be reached through " + a.id + ", which excludes it");
+            }
+            String own = n.kind == AbilityNode.Kind.ACTIVE || n.kind == AbilityNode.Kind.PASSIVE || n.skill == null ? null : owner.get(n.skill);
+            if (own != null && !own.equals(n.id)) {
+                boolean under = false;
+                for (AbilityNode a : line) {
+                    under |= a.id.equals(own);
+                }
+                check(f, under, tag + n.id + " is not on the line after its skill " + own);
+            }
+        }
         // 同じ升に二つ置かない。前提は上か横 (下から上へ戻らない)。職の木は縦と横の線だけ (真上か同じ行の隣)
         Set<Long> cells = new HashSet<>();
         for (AbilityNode n : t.nodes()) {
@@ -202,8 +235,11 @@ public final class AbilityTreeSelfTest {
         while (!queue.isEmpty() && !parent.containsKey(id)) {
             AbilityNode cur = queue.poll();
             for (AbilityNode n : t.nodes()) {
-                // 目当てでない変化・変異は通らない (同じ技の変化は一つだけ)。道の上の節と封じ合う節も通らない
-                boolean side = (n.kind == AbilityNode.Kind.MUTATION || n.kind == AbilityNode.Kind.RUNE) && !n.id.equals(id);
+                // 目当てでない変異と、目当てと同じ技の変化は通らない (同じ技の変化は一つだけ)。道の上の節と封じ合う節も通らない。
+                // ほかの技の変化は、そこしか線がなければ通る (星座の木は親が一つなので、変化の先にしかない節がある)
+                AbilityNode goal = t.node(id);
+                boolean side = !n.id.equals(id) && (n.kind == AbilityNode.Kind.MUTATION
+                        || n.kind == AbilityNode.Kind.RUNE && (goal == null || goal.skill == n.skill));
                 if (parent.containsKey(n.id) || !n.requires.contains(cur.id) || side || avoid.contains(n.id)) {
                     continue;
                 }
@@ -226,8 +262,29 @@ public final class AbilityTreeSelfTest {
         java.util.Collections.reverse(path);
         for (String n : path) {
             if (!d.hasNode(t.job, n)) {
+                fillArch(p, t, t.node(n));
                 take(p, n, f);
             }
+        }
+    }
+
+    // 型の点の要る節の前に、その型の取れる節 (変化・変異・要・使う技・目当てと封じ合う節でないもの) を取って点を満たす
+    private static void fillArch(FakePlayer p, AbilityTree t, AbilityNode goal) {
+        SkillData d = SkillManager.get(p);
+        for (int i = 0; i < 60 && goal != null && d.canTake(t.tree, goal, Growth.get(p).level) == SkillData.TakeResult.ARCH_POINTS; i++) {
+            AbilityNode pick = null;
+            for (AbilityNode n : t.nodes()) {
+                boolean plain = n.kind != AbilityNode.Kind.RUNE && n.kind != AbilityNode.Kind.MUTATION && n.kind != AbilityNode.Kind.TRAIT
+                        && n.kind != AbilityNode.Kind.KEYSTONE && !n.countsAsActive() && !n.blocks.contains(goal.id) && !goal.blocks.contains(n.id);
+                if (plain && goal.arch.equals(n.arch) && d.canTake(t.tree, n, Growth.get(p).level) == SkillData.TakeResult.OK) {
+                    pick = n;
+                    break;
+                }
+            }
+            if (pick == null) {
+                return;
+            }
+            SkillManager.takeNode(p, pick.id);
         }
     }
 
@@ -299,16 +356,17 @@ public final class AbilityTreeSelfTest {
             take(p, "str_1", f);
             check(f, d.statsFromNodes(Job.WARRIOR)[Stat.STRENGTH.ordinal()] == 4 && Growth.get(p).stat(Stat.STRENGTH) == 4,
                     "a stat node did not raise strength: " + Growth.get(p).stat(Stat.STRENGTH));
-            // 常時スキルは発動②の横 (線は縦と横だけ。発動②を取る前は取れない)
-            check(f, SkillManager.takeNode(p, "riposte") == SkillData.TakeResult.REQUIRES, "a side node was taken before its neighbour");
+            // 線のつながる節しか取れない (描いた線 = 買える道。返しの技は「大断ち・早」の先。発動②を取っても取れない)
+            check(f, SkillManager.takeNode(p, "riposte") == SkillData.TakeResult.REQUIRES, "a node was taken before the node its line comes from");
             take(p, "shield_rush", f);
+            check(f, SkillManager.takeNode(p, "riposte") == SkillData.TakeResult.REQUIRES, "a node was taken through a line that is not drawn");
+            take(p, "quick_titan_cleave", f);
             take(p, "riposte", f);
             take(p, "stone_stance", f);
             check(f, d.activeCount() == 2 && d.rank(Skill.RIPOSTE) == 1 && d.rank(Skill.STONE_STANCE) == 1, "passive / second active nodes are wrong");
-            check(f, d.nodeSpent(Job.WARRIOR) == 8 && d.unspentFor(Job.WARRIOR.tree, 10) == 2, "spent points are wrong: " + d.nodeSpent(Job.WARRIOR));
+            check(f, d.nodeSpent(Job.WARRIOR) == 9 && d.unspentFor(Job.WARRIOR.tree, 10) == 1, "spent points are wrong: " + d.nodeSpent(Job.WARRIOR));
             take(p, "vit_2", f);
-            take(p, "cheap_shield_rush", f);
-            check(f, SkillManager.takeNode(p, "str_4") == SkillData.TakeResult.NO_POINTS, "a node was taken without points");
+            check(f, SkillManager.takeNode(p, "cheap_shield_rush") == SkillData.TakeResult.NO_POINTS, "a node was taken without points");
             // ほかの職の点は別
             check(f, d.unspentFor(Job.ARCHER.tree, 10) == 10, "warrior points were taken from the archer");
             // 段の節
@@ -318,6 +376,7 @@ public final class AbilityTreeSelfTest {
             // 変化の節は同じ技で一つ
             takePath(p, t, "heavy_voice", f);
             check(f, d.rune(Skill.ROCK_CALL) == t.node("heavy_voice").rune, "a rune node did not set the rune");
+            takePath(p, t, "rock_skin", f);
             check(f, SkillManager.takeNode(p, "long_voice") == SkillData.TakeResult.EXCLUDED, "two runes of one skill were taken");
             // 封じる節 (型どうし): 盾の壁を取ると捨て身は取れない (逆も)
             takePath(p, t, "shield_wall", f);
