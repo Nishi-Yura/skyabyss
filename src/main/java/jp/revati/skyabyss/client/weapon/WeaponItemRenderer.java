@@ -190,6 +190,10 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
                 }
             }
             jp.revati.skyabyss.client.look.GearLookDraw.gear(cube, pose, buffers, light, overlay, foil, mythic, level);
+            // 引いている間は矢をつがえて見せる (2026-12-06「弓は矢が装填されてないから変に見える」。バニラの引き絵と同じく、矢を持っていなくても描く)
+            if (cubeStage.startsWith("_pull")) {
+                drawArrow(cube, pose, buffers, light, overlay);
+            }
         } else {
             VertexConsumer body = foil ? ItemRenderer.getFoilBuffer(buffers, RenderType.entityCutoutNoCull(tex[0]), true, true) : buffers.getBuffer(RenderType.entityCutoutNoCull(tex[0]));
             LowPoly.drawAll(pose, body, mesh, light, overlay, WHITE);
@@ -210,6 +214,55 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
         }
         WeaponTrail.draw(pose, buffers, mesh, id, context.firstPerson() ? -1 : holder == null ? -2 : holder.getId(), !context.firstPerson(), fx[0]);
         pose.popPose();
+    }
+
+    // ---------------------------------------------------------------- つがえた矢
+    private static final ResourceLocation ARROW = ResourceLocation.withDefaultNamespace("textures/entity/projectiles/arrow.png");
+    // 矢の長さ (ブロック)。弓の引きの模型の弦の頂点 (握りの高さ) に矢筈を置き、腹の向きへ伸ばす
+    static final float ARROW_LEN = 20f / 16f;
+    static final float NOCK_Y = 7.5f / 16f;   // 手で組んだ弓は、どれも弦の頂点が握りの高さ (x32 の 15 = 1/16 の 7.5) にある
+    private static final Map<LowPolyMesh, float[]> NOCK = new java.util.WeakHashMap<>();
+
+    // 弦の頂点の x (描く座標。メッシュは x を反転して焼くので、弦が一番後ろ = x が一番大きい)。無ければ空
+    private static float[] nock(LowPolyMesh mesh) {
+        return NOCK.computeIfAbsent(mesh, m -> {
+            float best = -Float.MAX_VALUE;
+            for (LowPolyMesh.Bone b : m.bones.values()) {
+                for (int i = 0; i + 2 < b.pos.length; i += 3) {
+                    if (Math.abs(b.pos[i + 1] - NOCK_Y) < 0.02f && b.pos[i] > best) {
+                        best = b.pos[i];
+                    }
+                }
+            }
+            return best == -Float.MAX_VALUE ? new float[0] : new float[] {best};
+        });
+    }
+
+    // バニラの矢の絵 (ArrowRenderer と同じ割り付け: 横の面は u 0..0.5、v 0..5/32、u 0 が矢羽) を十字の 2 枚で描く
+    private static void drawArrow(LowPolyMesh mesh, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        float[] n = nock(mesh);
+        if (n.length == 0) {
+            return;
+        }
+        float back = n[0] + 1.5f / 16f;
+        float head = back - ARROW_LEN;
+        float h = 2f * ARROW_LEN / 16f;
+        float y = NOCK_Y;
+        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(ARROW));
+        PoseStack.Pose p = pose.last();
+        float v1 = 5f / 32f;
+        arrowVertex(buf, p, back, y - h, 0f, 0f, v1, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, head, y - h, 0f, 0.5f, v1, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, head, y + h, 0f, 0.5f, 0f, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, back, y + h, 0f, 0f, 0f, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, back, y, -h, 0f, v1, 0f, 1f, 0f, light, overlay);
+        arrowVertex(buf, p, head, y, -h, 0.5f, v1, 0f, 1f, 0f, light, overlay);
+        arrowVertex(buf, p, head, y, h, 0.5f, 0f, 0f, 1f, 0f, light, overlay);
+        arrowVertex(buf, p, back, y, h, 0f, 0f, 0f, 1f, 0f, light, overlay);
+    }
+
+    private static void arrowVertex(VertexConsumer buf, PoseStack.Pose p, float x, float y, float z, float u, float v, float nx, float ny, float nz, int light, int overlay) {
+        buf.addVertex(p, x, y, z).setColor(-1).setUv(u, v).setOverlay(overlay).setLight(light).setNormal(p, nx, ny, nz);
     }
 
     // 三人称で引いていない弓を倒す角度 (度)。上の端が後ろ上、下の端が前下へ斜めに倒れる (2026-11-18 に 4 案を撮って B を選んだ)
