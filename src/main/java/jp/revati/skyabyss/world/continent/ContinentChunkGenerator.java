@@ -538,7 +538,8 @@ public final class ContinentChunkGenerator extends ChunkGenerator {
             return Blocks.DIRT_PATH.defaultBlockState();
         }
         if (d < ROAD_EDGE) {
-            return ContinentMap.hash(x, z, 0x3E11) > 0.2 ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.GRAVEL.defaultBlockState();
+            // 縁はゆるい模様で土の道と粗い土にまとめる (2026-12-06 の声「道の見た目の境目が汚い」。前は粗い土 8 割・砂利 2 割を 1 つずつ混ぜていた)
+            return ContinentMap.value(x / 5.0, z / 5.0, 0x3E11) < 0.6 ? Blocks.DIRT_PATH.defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
         }
         return null;
     }

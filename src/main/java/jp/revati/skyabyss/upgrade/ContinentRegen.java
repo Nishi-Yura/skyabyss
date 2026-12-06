@@ -70,7 +70,9 @@ public final class ContinentRegen {
     //      2 段の段が 2 か所あった。全段の自己テスト continent roads)
     // 16 = 2026-11-26 (前もって組んだ土地 (ContinentAuthored) を既定で使う。6 つの土地の地形・道・岩山・池・岩の門が変わる。
     //      ユーザー「組んだ土地をふだんから使う」)
-    public static final int VERSION = 16;
+    // 17 = 2026-12-06 (岩鯨の土地を組み直し: 土の道の高さを横の地面にそろえる・岩の門の下を弧に空ける・2 段の段差を 1 段に・地面の穴を埋める。
+    //      ユーザー「道の境目が汚い」「岩の中が四角くくり抜かれている」「ぼこぼこ穴」「2 ます段差で登れない」。tools/gen/world/authored/land.py)
+    public static final int VERSION = 17;
     static final String FILE = "skyabyss/continent_version.txt";
     static final String BACKUP = "skyabyss_backup";
     // 人の永続データ: その人が入ったときの大陸の版 (倒れて消えても、埋まっていなければ何もしないので害はない)

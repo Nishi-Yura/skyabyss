@@ -325,9 +325,9 @@ public final class ContinentPois {
             if (foes != null) {
                 job.entry.extra("foes", foes);
             }
-            // いまの部品で建てたので、隅と坑の置き換えは要らない
+            // いまの部品で建てたので、隅の置き換えは要らない。坑 (MOUTH_MARK) は付けない: 前もって組んだ土地では建て直さずにここへ来るが、
+            // 土地の地下 (坑と入口の間) は埋まっているので、建ったあと一度 fixMouth で置き直す (建てたばかりなら何も変わらない)
             job.entry.extra(CORNERS_MARK, job.entry.pos);
-            job.entry.extra(MOUTH_MARK, job.entry.pos);
             BlockPos sign = job.mark("sign");
             if (sign != null && !poi.name().isEmpty() && level.getBlockEntity(sign) instanceof net.minecraft.world.level.block.entity.SignBlockEntity be) {
                 // 行き先と道のり・土地の名・目安のレベル (4 行。sign.skyabyss.waypost.<名>.1〜4)
@@ -399,7 +399,10 @@ public final class ContinentPois {
     // その先の段の頭の上) を塞いでいた (tools/gen/world/dungeon_entrances.py)。前の版で建った入口は建て直さず、人が近づいて辺りのチャンクが
     // 読み込まれたとき一度だけ、坑の筋 (部品の x -2〜2、z -3〜-36、y -1〜-26) を今の部品で置き直す。済んだら印 MOUTH_MARK。
     // v3 (同じ日の夜の声「登れない。階段一マス無くて」): 最後の段が床より一つ上で止まっていたのに、床と同じ高さの段を足した
-    public static final String MOUTH_MARK = "mouth_v3";
+    // v4 (2026-12-06 の声「ダンジョンに入れない」): 前もって組む土地 (tools/gen/world/authored/land.py) は口の足もと (部品の rect と輪) しか守らず、
+    // その北の坑と入口の間の列を地面として積み直して石で埋めていた (鯨骨の坑は 5 段目から先が岩、門の石もなかった)。置き直す範囲を
+    // 部品の地下 (y -1 より下) の全部にした
+    public static final String MOUTH_MARK = "mouth_v4";
 
     // 置き直した数。辺りのチャンクがまだなければ -1 (何もしない)
     public static int fixMouth(ServerLevel level, Blueprint bp, BlockPos pos, int yaw) {
@@ -407,7 +410,7 @@ public final class ContinentPois {
         boolean mirror = jp.revati.skyabyss.opening.site.SiteFinder.mirror(yaw);
         List<Blueprint.Cell> shaft = new ArrayList<>();
         for (Blueprint.Cell c : bp.cells) {
-            if (c.x() >= -2 && c.x() <= 2 && c.z() <= -3 && c.z() >= -36 && c.y() <= -1 && c.y() >= -26) {
+            if (c.y() <= -1) {
                 if (!level.isLoaded(Blueprint.transform(c.x(), c.y(), c.z(), rot, mirror, pos))) {
                     return -1;
                 }

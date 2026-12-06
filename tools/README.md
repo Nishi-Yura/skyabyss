@@ -274,6 +274,8 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 - 土地全体: `python -I tools/gen/world/authored/gen_land_dump.py whale` → `SKYABYSS_AUTHORED=0 SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_dump_whale.txt -PshotsName=land_whale`（約 45 分）→ `python -I -u tools/gen/world/authored/land.py whale [tx_tz ...]`（約 7 分）→ `authored/whale/<tx>_<tz>.bin` と `index.json`。比べは `gen_land_shots.py whale` の台本 2 本と `gen_land_shots.py whale sheet`。
 - 岩鯨より後の土地は `land.py` の `LANDS` で `style: relief`（書き出しの地面・木・草を列ごと上下させて起伏をつけ、岩山・池・岩の門は `subst` で土地の石に読み替える）。撮る場所は `gen_land_shots.py` が `run/shots/land_<土地>/feats.json` から選ぶ。二つの土地にまたがる区画は、ゲームが列ごとにその地域の土地の列を使う。
 - 確かめ（ゲームなし）: `python -I tools/gen/world/authored/check_land.py <土地> ...`（道の 2 段以上・自己テストの穴の見本の所・巨神の体の下と祠の台）。
+- 岩鯨の `build_tile` は最後に `_fill_pits` で見える穴と 2 段の段差を土で埋める（町・建物と水のそば・道・巨神の体の下は触らない）。check_land の穴の数には大きな木の幹の真下（見えない）も入る。
+- 地下のあるダンジョンの入口（見どころ `dungeon_*`）の坑と入口の間は組んだ土地では埋まっている。ゲームが建ったあと一度 `ContinentPois.fixMouth`（印 `mouth_v4`）で部品の地下を置き直す。
 - `land.py` は巨神の体の下と祠の広場（`lairs.py`）・生成器の平らに残す所（都・町・船着き場）・章の跡地から 160 を書き出しの地面のまま守り、縁を 16 でなじませる。守る所を変えると岩山などの置き場が土地全体でずれるので、1 枚だけでなく土地全体を組み直す。ゲームが動いている間に組むときは `SKYABYSS_AUTHORED_OUT=<仮の置き場>` で書いてから写す（動いているゲームがあると processResources が失敗する）。
 - 看板の比べ: `sign_check.py gen` → `SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_signs.txt -PshotsName=land_signs` → `sign_check.py cmp`（元の看板は `run/shots/land_<土地>/dumps` の書き出し。x, z で合わせる）。
 - 組み直したあとに後の絵を撮り直すときは、先に `run/shots/land_<土地>_after/saves/land_<土地>_after` を消す（残っていると前の地形のまま）。

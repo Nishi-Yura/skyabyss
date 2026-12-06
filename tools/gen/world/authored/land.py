@@ -245,7 +245,8 @@ def main():
     for (fx_, fz_), r_ in flats:
         zone |= (xs - fx_) ** 2 + (zs - fz_) ** 2 <= r_ * r_
     zone &= ~in_town
-    no_road_fix = site_keep | LAIRS.zone(X0, Z0, W, D)  # 道のならしをしない所 (平らに残す所の道はならす)
+    lairz = LAIRS.zone(X0, Z0, W, D)  # 巨神の体の下と祠の広場 (仕上げのならし _fill_pits でも触らない)
+    no_road_fix = site_keep | lairz  # 道のならしをしない所 (平らに残す所の道はならす)
     site_keep |= zone
     dist_site = ndimage.distance_transform_edt(~site_keep)
     keep = ~mine | in_town | (dist_built <= 3) | (dist_water <= 3) | site_keep
@@ -289,6 +290,10 @@ def main():
     H = np.floor(Hf + 0.5).astype(np.int32)
     road_base = np.floor(Hroad).astype(np.int32)
     road_half = (Hroad - road_base) >= 0.5
+    # 半ブロックを敷くのは石畳 (町のそば dT < 36) だけ。土の道で半分以上の列は 1 上げる (2026-12-06 の声「道の境目が汚い」。
+    # 前は切り捨てのままで、四捨五入した横の地面より 1 低い列がまだらに出て、道の縁に土の段がぎざぎざに見えていた)
+    road_base = np.where(road_half & (dT >= 36), road_base + 1, road_base)
+    road_half = road_half & (dT < 36)
     H = np.where(keep, g, H)
     H = np.maximum(H, 2)
     if relief:
@@ -305,6 +310,23 @@ def main():
         P3 = np.pad(H, 3, mode="edge")
         ring = np.minimum.reduce([P3[3:-3, 6:], P3[3:-3, :-6], P3[6:, 3:-3], P3[:-6, 3:-3]])
         H = np.where(~keep & (H <= ring - 2), ring - 1, H)
+    # 隣の列と 2 段以上の差を 1 段にそろえる (2026-12-06 の声「2 ます段差になっていて登れない所がある」)。
+    # 低いほうを上げ (3 まで)、残りは高いほうを下げる (3 まで)。守る列は動かさない (守る列との境も、動かせる側だけで合わせる)
+    cross = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
+    H0 = H.copy()
+    for _ in range(12):
+        up = ndimage.maximum_filter(H, footprint=cross, mode="nearest") - 1
+        nxt = np.where(~keep, np.minimum(np.maximum(H, up), H0 + 3), H)
+        if (nxt == H).all():
+            break
+        H = nxt
+    for _ in range(12):
+        dn = ndimage.minimum_filter(H, footprint=cross, mode="nearest") + 1
+        nxt = np.where(~keep, np.maximum(np.minimum(H, dn), H0 - 3), H)
+        if (nxt == H).all():
+            break
+        H = nxt
+    print(f"slope fix: raised {int((H > H0).sum())}, lowered {int((H < H0).sum())} cols")
     # 道の線の上の 2 段以上を消す (自己テスト continent roads と同じ点の取り方)。高いほうの列を下げる (動かせないときは低いほうを上げる)。建物・水のすぐ隣と町の列は動かさない。
     #船着き場を建てた書き出しの世界の地面に段が残っていた (鯨 -252,-537 と -64,-692。2026-11-29)
     fixed = in_town | (dist_built <= 1) | (dist_water <= 1)  # 建物・水のすぐ隣は動かさない
@@ -430,13 +452,20 @@ def main():
         extra_zone |= (xs - x) ** 2 + (zs - z) ** 2 < 30 * 30
         if len(arches) >= cfg["n_arches"]:
             break
-    clear_from = np.full((D, W), 10**6, dtype=np.int32)  # この高さより上 (15 まで) を空ける (門の下の道)
+    clear_from = np.full((D, W), 10**6, dtype=np.int32)  # この高さより上 (clear_h まで) を空ける (門の下の道)
+    clear_h = np.zeros((D, W), dtype=np.int32)
+    # 空ける高さは道の芯からの距離で弧にする (2026-12-06 の声「岩の中が四角くくり抜かれている」。前は道の幅 3.5 を高さ 15 の箱で切っていた)。
+    # 芯で 15、横へ下がって 7.5 で 0。縁は 1 だけ揺らして、切り口が一直線に並ばないようにする
+    ARCH_R = 7.5
+    prof = 15.0 * np.sqrt(np.clip(1 - (dr / ARCH_R) ** 2, 0, 1)) + (S._hash2(xs, zs, 47) - 0.5) * 2.0 * (dr > 2.5)
+    prof = np.where(prof < 2.5, 0, np.round(prof)).astype(np.int32)
     for f in feats:
         if f[0] != "arch":
             continue
-        m_ = ((xs - f[1]) ** 2 + (zs - f[2]) ** 2 < 28 * 28) & (dr <= 3.5)
+        m_ = ((xs - f[1]) ** 2 + (zs - f[2]) ** 2 < 28 * 28) & (prof > 0)
         base = np.where(road_out, road_base + 1 + road_half.astype(int), H + 1)
         clear_from[m_] = base[m_]
+        clear_h[m_] = np.maximum(clear_h[m_], prof[m_])
     print(f"arches {sum(1 for f in feats if f[0] == 'arch')}")
 
     # ------------------------------------------------------------ 5. 岩山 (大・小。町から見える目印)
@@ -778,8 +807,9 @@ def build_tile(v, L, sz, sx):
     cf = sl(L["clear_from"])
     lf = sl(L["lift"])
     cf = np.where((lf != 0) & (cf < 10**5), np.maximum(cf, sl(L["R"]) + lf + 1), cf)  # 道を上げ下げした列は、その上から空ける
+    chh = sl(L["clear_h"])
     for (iz, ix) in np.argwhere(cf < 10**5):
-        ids[int(cf[iz, ix]):int(cf[iz, ix]) + 15, iz, ix] = air
+        ids[int(cf[iz, ix]):int(cf[iz, ix]) + int(chh[iz, ix]), iz, ix] = air
     # 下草と花
     fp, wh, forest = sl(L["flower_patch"]), sl(L["which"]), sl(L["forest"])
     for (iz, ix) in np.argwhere(~keep):
@@ -815,6 +845,114 @@ def build_tile(v, L, sz, sx):
     face = soil & side & above_solid & (~sl(L["in_town"]) & ~near_built & mine)[None]
     for (iy, iz, ix) in np.argwhere(face):
         ids[iy, iz, ix] = v.id(S.strata(ix + x0, iy + OY, iz + z0, 3))
+    _fill_pits(v, L, sz, sx)
+
+
+def _fill_pits(v, L, sz, sx):
+    """仕上げの地面のならし (2026-12-06 の声「地面にぼこぼこ穴が空いている」「2 ます段差で登れない所がある」)。組み終わった区画で:
+      穴   3 離れた 4 方向のどれよりも 2 以上低い地面の列 (check_land.py の穴と同じ決まり) を、まわりの低いほう - 1 まで埋める
+      段   隣の列がちょうど 2 高い土の列を 1 上げる (3 以上は崖・岩の面として残す)
+    埋めるのは土 (上は草)。岩の上の穴は岩の縞。守る列のうち章の跡地のまわりの広い平地も対象 (書き出しの世界の穴と段が残っていた)。
+    町・建物と水のそば・道・巨神の体の下と祠の広場・土地の外は触らない"""
+    import check_land as CL
+    ids = v.ids
+    SY, OY = v.sy, v.oy
+    gnd = np.array([CL.is_ground(st) for st in v.states])
+    soilw = ("grass_block", "dirt", "podzol", "moss_block", "coarse_dirt")
+    soil = np.array([any(w in st for w in soilw) and "path" not in st for st in v.states])
+    airish = np.array([st.endswith(":air") or not CL.is_ground(st) and not any(w in st for w in ("_log", "leaves", "water", "lava"))
+                       for st in v.states])
+    ok = (~sl_(L, "road2d", sz, sx) & (sl_(L, "pond_wl", sz, sx) < -10**5) & (sl_(L, "dist_built", sz, sx) > 3)
+          & (sl_(L, "dist_water", sz, sx) > 3) & sl_(L, "mine", sz, sx) & ~sl_(L, "in_town", sz, sx) & ~sl_(L, "lairz", sz, sx))
+    grass = v.id("minecraft:grass_block[snowy=false]")
+    dirt = v.id("minecraft:dirt")
+    air = v.id("minecraft:air")
+    I, K = np.arange(ids.shape[1])[:, None], np.arange(ids.shape[2])[None]
+    x0, z0 = sx.start + L["X0"], sz.start + L["Z0"]
+
+    def tops():
+        solid = ~airish[ids]
+        top = np.where(solid.any(axis=0), SY - 1 - np.argmax(solid[::-1], axis=0), -1)
+        st = ids[np.clip(top, 0, SY - 1), I, K]
+        return top, gnd[st] & (top >= 0), soil[st] & (top >= 0)
+
+    def raise_to(iz, ix, t, want, rocky):
+        x, z = ix + x0, iz + z0
+        for y in range(t + 1, want + 1):
+            ids[y, iz, ix] = v.id(S.strata(x, y + OY, z, 3)) if rocky or y < want else grass
+        if not rocky:
+            ids[t, iz, ix] = dirt
+        ids[want + 1, iz, ix] = air  # 埋めた上は空ける (底に生えていた草は埋まる)
+
+    # 道の土手: 道から d 離れた列は、いちばん近い道の列の高さ ± d に収める (生成器の道の切り通しに残った 2 段以上の岩の壁と盛り土の段を、
+    # 1 段ずつの坂に削る・盛る)。守る列 (章の跡地のまわりの平地) の道もここで直す。木の生えた列は触らない
+    road = sl_(L, "road2d", sz, sx)
+    near_road = (ndimage.distance_transform_edt(~road) <= 6) & ~road if road.any() else np.zeros_like(road)
+    if road.any():
+        top, isg, iss = tops()
+        dist, (niz, nix) = ndimage.distance_transform_edt(~road, return_indices=True)
+        rh = top[niz, nix]
+        bank = (isg & (dist > 0) & (dist <= 6) & (rh >= 0) & (sl_(L, "dist_built", sz, sx) > 3) & (sl_(L, "dist_water", sz, sx) > 3)
+                & sl_(L, "mine", sz, sx) & ~sl_(L, "in_town", sz, sx) & ~sl_(L, "lairz", sz, sx) & (top + OY >= 63)
+                & ~sl_(L, "extra_zone", sz, sx))  # 岩の門・滝・池の板の道のまわりは触らない (門の脚を削らない)
+        dd = np.floor(dist + 0.5).astype(np.int32)
+        hi, lo = rh + dd, rh - dd
+        natural = np.array([any(w in st for w in ("grass_block", "dirt", "podzol", "moss_block", ":stone", "andesite", "diorite",
+                                                     "granite", "tuff", "gravel")) and "path" not in st for st in v.states])
+        for (iz, ix) in np.argwhere(bank & (top > hi) & (top - hi <= 5)):  # 深い切り (岩山など) は残す
+            t, want = int(top[iz, ix]), int(hi[iz, ix])
+            ids[want + 1:t + 1, iz, ix] = air
+            if natural[ids[want, iz, ix]]:
+                ids[want, iz, ix] = grass  # 削った上は草 (前は切り通しの岩の面が道の縁に灰色の筋で並んだ)
+        for (iz, ix) in np.argwhere(bank & (top < lo)):
+            t, want = int(top[iz, ix]), int(lo[iz, ix])
+            if want + 1 < SY:
+                raise_to(iz, ix, t, want, False)  # 道の脇の盛り土は上を草に
+    # 道の縁のまだら: 生成器の道の縁 (砂利 2 割・粗い土 8 割を 1 つずつ混ぜた帯) を、ゆるい模様で土の道か草にまとめる
+    # (2026-12-06 の声「道の見た目の境目が汚い」)。土の道に接する砂利・粗い土の列だけ、2 回で幅 2 の帯まで
+    path_id = v.id("minecraft:dirt_path")
+    speck = np.array([st.split("[")[0] in ("minecraft:gravel", "minecraft:coarse_dirt") for st in v.states])
+    xs_, zs_ = np.meshgrid(np.arange(ids.shape[2]) + x0, np.arange(ids.shape[1]) + z0)
+    blob = S.value_noise(xs_, zs_, 5.0, 83)
+    okb = (sl_(L, "dist_built", sz, sx) > 2) & sl_(L, "mine", sz, sx) & ~sl_(L, "in_town", sz, sx)
+    for _ in range(2):
+        top, isg, iss = tops()
+        tt = np.clip(top, 0, SY - 1)
+        st_top = ids[tt, I, K]
+        ispath = (st_top == path_id) & (top >= 0)
+        p1 = np.pad(ispath, 1)
+        nbp = p1[1:-1, 2:] | p1[1:-1, :-2] | p1[2:, 1:-1] | p1[:-2, 1:-1]
+        edge = speck[st_top] & nbp & okb & (top >= 0)
+        for (iz, ix) in np.argwhere(edge):
+            ids[int(top[iz, ix]), iz, ix] = path_id if blob[iz, ix] < 0.55 else grass
+    for _ in range(10):
+        top, isg, iss = tops()
+        hh = np.where(isg, top, 10**6)
+        pad = np.pad(hh, 3, mode="edge")
+        ring = np.minimum.reduce([pad[3:-3, 6:], pad[3:-3, :-6], pad[6:, 3:-3], pad[:-6, 3:-3]])
+        pit = isg & (hh <= ring - 2) & (ring < 10**5) & ok & (top + OY >= 63)
+        # 段: 4 方向の隣 (地面の列) のどれかがちょうど 2 高く、3 以上高い隣はない土の列
+        hs = np.where(isg, top, -10**6)
+        p1 = np.pad(hs, 1, mode="constant", constant_values=-10**6)
+        nb = [p1[1:-1, 2:], p1[1:-1, :-2], p1[2:, 1:-1], p1[:-2, 1:-1]]
+        d = [n - hs for n in nb]
+        two = np.logical_or.reduce([di == 2 for di in d])
+        cliff = np.logical_or.reduce([(di >= 3) & (di < 10**5) for di in d])
+        step = (iss | near_road & isg) & two & ~cliff & ok & (top + OY >= 63)  # 道の脇 (6 まで) は切り通しの岩の面も
+        bad = pit | step
+        bad[:3, :] = bad[-3:, :] = bad[:, :3] = bad[:, -3:] = False
+        if not bad.any():
+            break
+        for (iz, ix) in np.argwhere(bad):
+            t = int(top[iz, ix])
+            want = int(ring[iz, ix]) - 1 if pit[iz, ix] else t + 1
+            if want + 1 >= SY or want <= t:
+                continue
+            raise_to(iz, ix, t, want, not iss[iz, ix] and not near_road[iz, ix])
+
+
+def sl_(L, name, sz, sx):
+    return L[name][sz, sx]
 
 
 # ------------------------------------------------------------ 起伏だけの土地 (style relief)
@@ -980,8 +1118,9 @@ def build_tile_relief(v, L, sz, sx):
     cf = sl(L["clear_from"])
     lf = sl(L["lift"])
     cf = np.where((lf != 0) & (cf < 10**5), np.maximum(cf, sl(L["R"]) + lf + 1), cf)  # 道を上げ下げした列は、その上から空ける
+    chh = sl(L["clear_h"])
     for (iz, ix) in np.argwhere(cf < 10**5):
-        ids[int(cf[iz, ix]):int(cf[iz, ix]) + 15, iz, ix] = air
+        ids[int(cf[iz, ix]):int(cf[iz, ix]) + int(chh[iz, ix]), iz, ix] = air
     # 4. 形や池にかかった木は、木ごと消す (大きな林のつながりは、かかった所のまわり 7 だけ)
     tf = tree_flags(v.states)
     prot = sl(L["protect"])
