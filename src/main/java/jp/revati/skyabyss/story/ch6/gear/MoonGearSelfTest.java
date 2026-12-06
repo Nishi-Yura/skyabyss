@@ -319,14 +319,14 @@ public final class MoonGearSelfTest {
         for (String id : all) {
             String path = id.substring(id.indexOf(':') + 1);
             check(f, exists(a + "models/item/" + path + ".json"), "item model missing: " + path);
-            check(f, java.util.Arrays.equals(pngSize(a + "textures/item/" + path + ".png"), new int[] {32, 32}), "icon is not 32x32: " + path);
+            check(f, jp.revati.skyabyss.item.GearIcon.drawn3d(path) || java.util.Arrays.equals(pngSize(a + "textures/item/" + path + ".png"), new int[] {32, 32}), "icon is not 32x32: " + path);
             check(f, ja.containsKey("item.skyabyss." + path) && en.containsKey("item.skyabyss." + path), "name missing (ja/en): " + path);
             check(f, ja.containsKey("item.skyabyss." + path + ".desc") || path.startsWith("moon_walker_"), "desc missing: " + path);
         }
         all.addAll(MoonGear.HEROICS);
         for (String id : MoonGear.HEROICS) {
             String path = id.substring(id.indexOf(':') + 1);
-            check(f, exists(a + "models/item/" + path + ".json") && java.util.Arrays.equals(pngSize(a + "textures/item/" + path + ".png"), new int[] {32, 32})
+            check(f, exists(a + "models/item/" + path + ".json") && (jp.revati.skyabyss.item.GearIcon.drawn3d(path) || java.util.Arrays.equals(pngSize(a + "textures/item/" + path + ".png"), new int[] {32, 32}))
                     && ja.containsKey("item.skyabyss." + path + ".desc") && en.containsKey("item.skyabyss." + path), "heroic assets missing: " + path);
         }
         for (String w : List.of("moon_light_sword:rare", "moon_scale_hammer:rare", "moon_tide_staff:rare", "moon_waning_bow:rare", "moon_waning_bow:rare_pull2",

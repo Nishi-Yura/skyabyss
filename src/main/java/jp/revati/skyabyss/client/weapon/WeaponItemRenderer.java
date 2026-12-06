@@ -34,8 +34,8 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
 // プレイヤーの武器 13 種を、手に持つ・地面・額縁・頭で低ポリメッシュとして描く (docs/design/15 の 4.6.2)。
-// 品の item モデル (models/item/<id>.json) は base が builtin/entity (display は持ち方の表のまま)、gui は 32x32 の絵 (perspectives)。
-// base のときだけここが呼ばれる (IClientItemExtensions#getCustomRenderer)。メッシュは階級 (common / rare / legend) で選び、
+// 品の item モデル (models/item/<id>.json) は builtin/entity (display は持ち方の表のまま)。持ち物の枠 (GUI) も平らな絵を持たず、
+// ここが同じ模型を枠いっぱいに描く (client/item/GearFit。2026-12-06)。どの視点もここが呼ばれる (IClientItemExtensions#getCustomRenderer)。メッシュは階級 (common / rare / legend) で選び、
 // アトラスと光る画像は強化 (+0〜4 / +5〜9 / +10) で選ぶ。光る画素は entityTranslucentEmissive でもう一度描く。
 // `LowPoly.weaponMeshes = false` なら元のボクセルのモデル (models/item_voxel/<名>.json) を同じ置き方で描く。
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
@@ -44,6 +44,8 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
             "tidecaller_claw", "coral_shield", "thunder_wing_bow", "thunder_wing_bow_pulling_0", "thunder_wing_bow_pulling_1", "thunder_wing_bow_pulling_2",
             "warden_glaive", "raiju_claw", "ember_war_axe", "smith_hammer", "thrall_poker"};
     private static final int WHITE = 0xFFFFFFFF;
+    // 持ち物の枠で、模型のいちばん長い辺が占める割合 (斜めに倒した外接箱で測る)
+    private static final float GUI_FILL = 1.0f;
     private static final int FULL_BRIGHT = 0xF000F0;
 
     private static WeaponItemRenderer instance;
@@ -72,6 +74,19 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
         int stage = pullStage(stack, context);
         String tier = tierName(shown, id);
         LowPolyMesh mesh = LowPolyMeshes.get("items/" + id + "/" + tier + (stage >= 0 ? "_pull" + stage : ""));
+        if (context == ItemDisplayContext.GUI) {
+            // 持ち物の枠: 平らな絵は持たず、手に持つのと同じ 3D の模型を枠いっぱいに描く (2026-12-06)
+            String key = "w:" + id + "/" + tier + "/" + stage + "/" + jp.revati.skyabyss.client.look.GearLook.weapon;
+            jp.revati.skyabyss.client.item.GearFit.draw(key, GUI_FILL, pose, buffers, (p, b) -> {
+                if (mesh != null) {
+                    cubeStage = stage >= 0 ? "_pull" + stage : "";
+                    renderMesh(mesh, id, tier, level(stack), stack.hasFoil(), mythic(stack), context, p, b, light, overlay);
+                } else {
+                    renderVoxel(id, stage, shown, p, b, light, overlay);
+                }
+            });
+            return;
+        }
         if (mesh != null) {
             cubeStage = stage >= 0 ? "_pull" + stage : "";
             renderMesh(mesh, id, tier, level(stack), stack.hasFoil(), mythic(stack), context, pose, buffers, light, overlay);
@@ -300,7 +315,10 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
 
     @SubscribeEvent
     static void registerReload(RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> VARIANTS.clear());
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> {
+            VARIANTS.clear();
+            jp.revati.skyabyss.client.item.GearFit.clear();
+        });
     }
 
     // ---------------------------------------------------------------- 誰が持っているか

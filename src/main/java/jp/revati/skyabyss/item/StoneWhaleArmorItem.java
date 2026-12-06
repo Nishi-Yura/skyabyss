@@ -54,6 +54,12 @@ public class StoneWhaleArmorItem extends ArmorItem implements ModGear, GeoItem {
     @Override
     public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
         consumer.accept(new GeoRenderProvider() {
+            // 品の見た目 (持ち物の枠・手・地面): 着た姿と同じ 3D の模型 (client/armor/ArmorItemRenderer)
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+                return jp.revati.skyabyss.client.armor.ArmorItemRenderer.get();
+            }
+
             private StoneWhaleArmorRenderer renderer;
 
             // 描画の文脈 (描画バッファ・揺れ) は GeckoLib 側で渡されないため、従来の prepForRender を使う

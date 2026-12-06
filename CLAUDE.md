@@ -38,6 +38,7 @@
 - 模型の検査: `python -I tools/models/x32/look5/model_check.py [id ...] | tail -3`
 - 持ち方の検査: `python -I tools/gen/pixel/look_holds.py --check | tail -1`
 - 模型の取り込み: `python -I tools/models/x32/look5/install.py <書き出し.bbmodel> <id>`（弓は `install_bow.py`）
+- 武器・防具の持ち物の見た目（欄も 3D の模型。品の絵は持たない）: 新しい品を足したら `python -I tools/dev/gear_3d_icons.py --apply`
 - Blockbench の通し直し: `python -I tools/models/x32/look5/bbpass.py prep|done <id> <作業フォルダ>`
 - ゲーム内の撮影: `tools/README.md` の「台本で撮るスクショ」の節
 
