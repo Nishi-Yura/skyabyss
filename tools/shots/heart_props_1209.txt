@@ -1,0 +1,35 @@
+# 心臓のボス専用の攻撃の形 8 種 (12/09。combat/prop/AttackProps.heartKind): 岩鯨 肋骨・殻 / 潮 珊瑚・真珠 / 嵐 羽根・雷 / 余燼 噴き口・欠片
+# ./gradlew runShots -Pscript=tools/shots/heart_props_1209.txt
+world heart_props flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -20 -61 -12 20 -61 12 minecraft:smooth_basalt
+hud off
+fov 60
+cmd kill @e[type=!minecraft:player]
+camera minecraft:overworld 0.5 -54 16 180 22
+waitchunks
+wait 30
+cmd skyabyss dev prop whale_rib rise -12 -60 -3 200
+cmd skyabyss dev prop tide_coral rise -4 -60 -3 200
+cmd skyabyss dev prop storm_feather rise 4 -60 -3 200
+cmd skyabyss dev prop ember_vent rise 12 -60 -3 200
+cmd skyabyss dev prop whale_shell fall -12 -60 4 6 10 200
+cmd skyabyss dev prop tide_pearl fall -4 -60 4 6 10 200
+cmd skyabyss dev prop storm_bolt rise 4 -60 4 200
+cmd skyabyss dev prop ember_shard fall 12 -60 4 6 10 200
+wait 10
+shot rise_early
+wait 14
+shot settled

@@ -106,7 +106,8 @@ public final class StormHeartClient {
         float f = t - flashStart;
         int len = flashHit ? 16 : 8;
         if (f >= 0 && f < len) {
-            float a = (1f - f / len) * (flashHit ? 0.92f : 0.25f) * (flashHit ? 1f : scale);
+            // 白い瞬きは弱く (2026-12-09 の声「めっちゃ光エフェクトやめて、目が痛い」)
+            float a = (1f - f / len) * (flashHit ? 0.3f : 0.1f) * scale;
             g.fill(0, 0, w, h, ((int) (a * 255) << 24) | 0xFFFCEC);
         }
     }

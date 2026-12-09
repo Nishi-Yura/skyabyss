@@ -134,10 +134,6 @@ public class LowPolyGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEnt
 
     @Override
     public void renderCubesOfBone(PoseStack poseStack, GeoBone bone, VertexConsumer buffer, int packedLight, int packedOverlay, int colour) {
-        // 心臓の核の骨の位置を光へ知らせる (client/fx/CoreGlowFx)
-        if (animatable != null && !glowPass && jp.revati.skyabyss.client.fx.CoreGlowFx.wants(animatable)) {
-            jp.revati.skyabyss.client.fx.CoreGlowFx.track(animatable, bone.getName(), bone.getPivotX(), bone.getPivotY(), bone.getPivotZ(), poseStack.last().pose());
-        }
         LowPolyMesh mesh = LowPoly.enabled && animatable != null ? LowPolyMeshes.get(meshName.apply(animatable)) : null;
         LowPolyMesh.Bone meshBone = mesh == null ? null : mesh.bones.get(bone.getName());
         if (meshBone == null) {
@@ -163,6 +159,17 @@ public class LowPolyGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEnt
     private ResourceLocation glowMask;
     // 開発用: 環境変数 SKYABYSS_NOGLOWSKIP=1 で quad の飛ばしを切る (出る絵が同じかを比べる用)
     private static final boolean GLOW_SKIP = !"1".equals(System.getenv("SKYABYSS_NOGLOWSKIP"));
+
+    // 心臓のボスの光る層の強さ (2026-12-09 の声「心臓のボスのめっちゃ光エフェクトやめて、目が痛い」。作り直した心臓は光る面が旧の 3〜4 倍あるため)
+    public static final float HEART_GLOW = 0.4f;
+
+    // 心臓の光る層の色 (足し合わせの光なので、色を暗くすると光が弱まる)
+    public static int heartGlow(int argb) {
+        int r = Math.round(((argb >> 16) & 0xFF) * HEART_GLOW);
+        int g = Math.round(((argb >> 8) & 0xFF) * HEART_GLOW);
+        int b = Math.round((argb & 0xFF) * HEART_GLOW);
+        return (argb & 0xFF000000) | (r << 16) | (g << 8) | b;
+    }
 
     // 光る層 (GlowLayer) の重ね描きの最中か
     private boolean glowPass;
@@ -279,6 +286,9 @@ public class LowPolyGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEnt
                 try {
                     // 眠る巨神 (DormantTitan) は、光が揺らぎながら消える
                     float factor = animatable instanceof jp.revati.skyabyss.titan.end.DormantTitan d ? d.glowFactor(partialTick) : 1f;
+                    if (animatable instanceof jp.revati.skyabyss.entity.HeartBoss) {
+                        factor *= HEART_GLOW;
+                    }
                     if (factor > 0.003f) {
                         RenderType glow = getRenderType(animatable, bufferSource);
                         if (glow != null) {

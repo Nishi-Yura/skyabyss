@@ -1,0 +1,37 @@
+# ダンジョンの主専用の攻撃の形 1 組目 10 種 (12/09。combat/prop/AttackProps.BOSS_KINDS)
+# ./gradlew runShots -Pscript=tools/shots/dungeon_props_1209.txt
+world dungeon_props flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -26 -61 -14 26 -61 14 minecraft:smooth_basalt
+hud off
+fov 60
+cmd kill @e[type=!minecraft:player]
+camera minecraft:overworld 0.5 -51 18 180 26
+waitchunks
+wait 30
+cmd skyabyss dev prop forge_vent rise -18 -60 -4 200
+cmd skyabyss dev prop ox_horn rise -9 -60 -4 200
+cmd skyabyss dev prop pit_pick rise 0 -60 -4 200
+cmd skyabyss dev prop centi_leg rise 9 -60 -4 200
+cmd skyabyss dev prop geode_cluster rise 18 -60 -4 200
+cmd skyabyss dev prop forge_slag fall -18 -60 5 6 10 200
+cmd skyabyss dev prop ox_anvil fall -9 -60 5 6 10 200
+cmd skyabyss dev prop pit_vertebra fall 0 -60 5 6 10 200
+cmd skyabyss dev prop centi_plate fall 9 -60 5 6 10 200
+cmd skyabyss dev prop geode_chunk fall 18 -60 5 6 10 200
+wait 6
+shot falling
+wait 18
+shot settled

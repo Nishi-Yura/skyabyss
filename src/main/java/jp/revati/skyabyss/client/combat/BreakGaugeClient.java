@@ -39,7 +39,7 @@ public final class BreakGaugeClient {
     private BreakGaugeClient() {
     }
 
-    // 崩れの残り (0 = 崩れていない、1 = 崩れた直後)。核の光が強まる (client/fx/CoreGlowFx)
+    // 崩れの残り (0 = 崩れていない、1 = 崩れた直後)
     public static float broken(int entityId) {
         Shown s = SHOWN.get(entityId);
         if (s == null || System.currentTimeMillis() - s.at() > STALE_MS) {

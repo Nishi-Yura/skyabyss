@@ -3,6 +3,8 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/09 夜 ダンジョンの主 2 組目 9 体の専用の技の形 14 種を入れた（`AttackProps.BOSS_KINDS`。詳しくは `docs/review/boss_audit_1209.md` の「2 組目」）。ログで 14 種とも確かめ（`hermit_shell` は再走 `1209f` で 20 件）、共通の形の漏れ 0。二枚貝 `hermit_orb` は殻が後ろへ開いていたのを前へ開くよう Blockbench で直し、蝶番・筋を殻に付けた（`docs/review/hermit_orb_1209.png`。下地 `dungeon_props.py` の殻の角度の符号と筋も直した）。寄りの絵 `docs/review/dungeon_props_1209c.png`（1 種 1 枠）、遠い絵 `docs/review/dungeon_props_1209b.png`。形は 1 組目より弱かったので 14 種を作り直した（下地を台本で太く組み直し、1 種ずつ Blockbench で手直し）。未コミット。
+- 12/09 ボスの棚卸し（`docs/review/boss_audit_1209.md`）。心臓の「核の光」`CoreGlowFx` を消し、心臓の光る層を 0.4 倍（`LowPolyGeoRenderer.HEART_GLOW`）、雷翼の閃光の白い画面を 0.3 へ。質素な 8 体の技のアニメに付いてくる動きを `tools/gen/anim/boss_body_moves.py` で足した。夜: 心臓 4 体の専用の技の形 8 種（台本 `heart_props.py` の下地に Blockbench で 3〜7 個の箱を直した 1 回目）を入れ、`AttackProps.heartKind` で心臓が出す共通の形と差し替えた（`docs/review/heart_props_1209.png`）。続けて終章・月のボス 9 体の専用の形 13 種（`boss_props.py` の下地 + Blockbench の手直し。`AttackProps.BOSS_KINDS`、`docs/review/boss_props_1209.png`）。ダンジョンの主 1 組目 5 体（炉負い・牛頭・坑頭・大百足・晶洞）の 10 種も入れた（`dungeon_props.py`、`BOSS_KINDS` は型の名前で引く、戦いのログで差し替えを確かめた）。残り: 2 組目 9 体（`docs/review/boss_audit_1209.md` の表の「まだ」）、終章・月の戦いの中での確かめ。
 - 敵の全身の低ポリメッシュ化（12/04〜12/05）は済み。王 4 体・bherm・asmith は 9、ほかの主・中ボス・名のある強敵は 8.5、普通の敵に 8 の群れ。関節の検査は全部 0。
 - 体ごとの正本の .bbmodel の並び・点・残りは `docs/history/handoff_now_2026-12-04_to_05.md`（名前で Grep）。直すときは並びに新しい .bbmodel を足して `make` → `install` → `mesh_audit.py <名前> --check --joints`。
 - 道具の不具合: `mesh_shoot.sh` の「頭」の寄りの枠は、どの敵も空か地面しか写らない（--eye を変えても同じ）。頭は引きの絵で見る。

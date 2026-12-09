@@ -79,7 +79,7 @@ public class StormHeartRenderer extends LowPolyGeoRenderer<StormHeart> {
                     ? Model.path("textures/lowpoly/storm_heart_p" + Model.phase(heart) + "_glow.png")
                     : cubeMask);
             getRenderer().reRender(model, poseStack, buffers, heart, glow, buffers.getBuffer(glow), partialTick,
-                    LightTexture.FULL_BRIGHT, packedOverlay, getRenderer().getRenderColor(heart, partialTick, packedLight).argbInt());
+                    LightTexture.FULL_BRIGHT, packedOverlay, jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer.heartGlow(getRenderer().getRenderColor(heart, partialTick, packedLight).argbInt()));
         }
     }
 

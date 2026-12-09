@@ -1,0 +1,97 @@
+# ダンジョンの主専用の攻撃の形 2 組目 14 種を 1 種ずつ寄って撮る (12/09 c、作り直し)。
+#  - 14 種を 12 マスおきに同時に出し (留まる 400 tick)、カメラを 1 種ずつ前 7 マスへ動かして撮る。間で kill しないので床の印も重ならない
+#  - 立つ形は rise (大きさ 1.0)、落ちる形は fall (警告 6・落ちる 10 tick・大きさ 1.4)。1209b と同じ大きさ
+#  - 二枚貝 (hermit_orb) は落ちて止まった形を、南・北・西の 3 方向から撮る
+#  - 一覧の絵: python -I tools/shots/props_grid_1209c.py (docs/review/dungeon_props_1209c.png と hermit_orb_1209.png)
+# ./gradlew runShots -Pscript=tools/shots/dungeon_props_1209c.txt
+world dungeon_props_d flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -96 -61 -10 72 -61 12 minecraft:smooth_basalt
+hud off
+fov 55
+camera minecraft:overworld -5.5 -60 7.5 180 10
+waitchunks
+wait 30
+
+# 立つ形 8 種
+cmd skyabyss dev prop octo_column rise -90 -60 0 400
+cmd skyabyss dev prop lizard_crystal rise -78 -60 0 400
+cmd skyabyss dev prop temple_coral rise -66 -60 0 400
+cmd skyabyss dev prop ice_lord_spike rise -54 -60 0 400
+cmd skyabyss dev prop wyrm_pillar rise -42 -60 0 400
+cmd skyabyss dev prop owl_talon rise -30 -60 0 400
+cmd skyabyss dev prop toad_bubble rise -18 -60 0 400
+cmd skyabyss dev prop hermit_shell rise -6 -60 0 400
+# 落ちる形 6 種
+cmd skyabyss dev prop octo_ink fall 6 -60 0 6 10 400
+cmd skyabyss dev prop ice_lord_icicle fall 18 -60 0 6 10 400
+cmd skyabyss dev prop wyrm_fire fall 30 -60 0 6 10 400
+cmd skyabyss dev prop jelly_orb fall 42 -60 0 6 10 400
+cmd skyabyss dev prop owl_feather fall 54 -60 0 6 10 400
+cmd skyabyss dev prop hermit_orb fall 66 -60 0 6 10 400
+wait 40
+
+camera minecraft:overworld -89.5 -60 7.5 180 10
+wait 4
+shot p01_octo_column
+camera minecraft:overworld -77.5 -60 7.5 180 10
+wait 4
+shot p02_lizard_crystal
+camera minecraft:overworld -65.5 -60 7.5 180 10
+wait 4
+shot p03_temple_coral
+camera minecraft:overworld -53.5 -60 7.5 180 10
+wait 4
+shot p04_ice_lord_spike
+camera minecraft:overworld -41.5 -60 7.5 180 10
+wait 4
+shot p05_wyrm_pillar
+camera minecraft:overworld -29.5 -60 7.5 180 10
+wait 4
+shot p06_owl_talon
+camera minecraft:overworld -17.5 -60 7.5 180 10
+wait 4
+shot p07_toad_bubble
+camera minecraft:overworld -5.5 -60 7.5 180 10
+wait 4
+shot p08_hermit_shell
+camera minecraft:overworld 6.5 -60 7.5 180 10
+wait 4
+shot p09_octo_ink
+camera minecraft:overworld 18.5 -60 7.5 180 10
+wait 4
+shot p10_ice_lord_icicle
+camera minecraft:overworld 30.5 -60 7.5 180 10
+wait 4
+shot p11_wyrm_fire
+camera minecraft:overworld 42.5 -60 7.5 180 10
+wait 4
+shot p12_jelly_orb
+camera minecraft:overworld 54.5 -60 7.5 180 10
+wait 4
+shot p13_owl_feather
+camera minecraft:overworld 66.5 -60 7.5 180 10
+wait 4
+shot p14_hermit_orb
+# 二枚貝を寄って 3 方向から
+camera minecraft:overworld 66.5 -60 4.5 180 18
+wait 4
+shot orb_south
+camera minecraft:overworld 66.5 -60 -3.5 0 18
+wait 4
+shot orb_north
+camera minecraft:overworld 62.5 -60 0.5 270 18
+wait 4
+shot orb_west

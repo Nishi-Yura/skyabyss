@@ -1,0 +1,40 @@
+{
+ "tide_beckoner": [
+  "beckon",
+  "breath",
+  "burrow",
+  "emerge",
+  "slam_pull",
+  "slam_raise",
+  "slam_strike"
+ ],
+ "pilgrim_hand": [
+  "rise"
+ ],
+ "shadow_embracer": [
+  "grab",
+  "rise",
+  "sink",
+  "throw"
+ ],
+ "lamp_eye": [
+  "call",
+  "rain",
+  "stare"
+ ],
+ "moon_scale": [
+  "slam",
+  "sweep",
+  "throw"
+ ],
+ "full_keeper": [
+  "orbs",
+  "sweep"
+ ],
+ "lord_ash": [
+  "snuff"
+ ],
+ "lord_storm": [
+  "lure"
+ ]
+}

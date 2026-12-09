@@ -1,0 +1,71 @@
+# 心臓 4 体が戦いの中で専用の技の形を出すか (12/09。AttackProps.heartKind)。SKYABYSS_PROP_LOG=1 でログの [prop] も見る
+# SKYABYSS_PROP_LOG=1 ./gradlew runShots -Pscript=tools/shots/heart_fight_props_1209.txt
+world heart_fight_props flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 240
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -30 -61 -30 30 -61 30 minecraft:smooth_basalt
+hud off
+fov 70
+cmd tp @s 0 -60 0 0 0
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd effect give @s minecraft:regeneration infinite 255 true
+camera minecraft:overworld 0.5 -50 -16 0 26
+waitchunks
+wait 30
+# ---- 岩鯨
+cmd summon skyabyss:stone_whale_heart 0.5 -60 10.5
+wait 10
+cmd skyabyss cinematic stop
+wait 120
+shot whale_0
+wait 240
+shot whale_1
+wait 240
+shot whale_2
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- 潮
+cmd summon skyabyss:tide_heart 0.5 -60 10.5
+wait 10
+cmd skyabyss cinematic stop
+wait 120
+shot tide_0
+wait 240
+shot tide_1
+wait 240
+shot tide_2
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- 嵐
+cmd summon skyabyss:thunder_wing_heart 0.5 -60 10.5
+wait 10
+cmd skyabyss cinematic stop
+wait 120
+shot storm_0
+wait 240
+shot storm_1
+wait 240
+shot storm_2
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- 余燼
+cmd summon skyabyss:ember_heart 0.5 -60 10.5
+wait 10
+cmd skyabyss cinematic stop
+wait 120
+shot ember_0
+wait 240
+shot ember_1
+wait 240
+shot ember_2

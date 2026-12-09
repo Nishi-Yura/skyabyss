@@ -434,7 +434,7 @@ public class AttackPropRenderer extends LowPolyGeoRenderer<AttackProp> {
 
     // 敵の攻撃の形の属性 (粒の色)
     static jp.revati.skyabyss.fx.FxParticles.Element foeElement(String kind) {
-        return switch (kind) {
+        return switch (jp.revati.skyabyss.combat.prop.AttackProps.baseKind(kind)) {
             case "fireball", "lava_pillar", "ash_ball", "whirlwind", "area_ember_a", "area_ember_b" -> jp.revati.skyabyss.fx.FxParticles.Element.EMBER;
             case "ice_spike", "icicle", "water_spout", "coral_spear", "shell_spike", "pearl", "area_water_a", "area_water_b", "bubble_shot", "tide_bubble" -> jp.revati.skyabyss.fx.FxParticles.Element.WATER;
             case "lightning", "crystal_spike", "area_storm_a", "area_storm_b" -> jp.revati.skyabyss.fx.FxParticles.Element.STORM;

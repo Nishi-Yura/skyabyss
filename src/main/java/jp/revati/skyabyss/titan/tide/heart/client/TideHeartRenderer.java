@@ -76,7 +76,7 @@ public class TideHeartRenderer extends jp.revati.skyabyss.client.lowpoly.LowPoly
             }
             RenderType glow = RenderType.eyes(mask);
             getRenderer().reRender(model, poseStack, buffers, heart, glow, buffers.getBuffer(glow), partialTick,
-                    LightTexture.FULL_BRIGHT, packedOverlay, getRenderer().getRenderColor(heart, partialTick, packedLight).argbInt());
+                    LightTexture.FULL_BRIGHT, packedOverlay, jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer.heartGlow(getRenderer().getRenderColor(heart, partialTick, packedLight).argbInt()));
         }
     }
 
