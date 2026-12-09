@@ -64,6 +64,9 @@ FLOATERS |= {("fallen_plume", "quills"), ("full_keeper", "sw_orbring0"), ("full_
 # 骨の王: 背の肋の扇と浮く腕は設定どおり離れて浮く（12/04）
 FLOATERS |= {("king_bone_c%d" % c, n) for c in range(3) for n in ["arm_l", "arm_r"] + ["sw_rib%d" % i for i in range(10)]}
 FLOATERS |= {("king_salt_c%d" % c, n) for c in range(3) for n in ["arm_l", "arm_r", "fore_l", "fore_r", "crown"]}  # 浮く手と頭の上を回る晶の冠
+# 岩鯨の心臓: 殻の板・継ぎ目の光・鉢の板は肉のまわりに浮いて開く殻（支点は心臓の中心、12/06）
+FLOATERS |= {("stone_whale_heart_p%d" % s, n) for s in (1, 2, 3) for n in ["plate_%d" % i for i in range(8)] + ["seam_%d" % i for i in range(8)] + ["crack_%d" % i for i in range(8)] + ["bowl_%d" % i for i in range(8)] + ["bowl_seam_%d" % i for i in range(8)]}
+FLOATERS |= {("ember_heart_p%d" % s, n) for s in (1, 2, 3) for n in ("crust", "drips", "ash_shell")}  # 心臓を包む殻の板と垂れる熔岩（板の根は心臓に沈むが、殻の形は付け根の 200 点の深さで測れない）
 SEE_LIMIT = 0.002    # 裏面透けの画素が全体の 0.2% を超えたらゲートの失敗 (重なった面の z 競合の数画素は許す)
 
 

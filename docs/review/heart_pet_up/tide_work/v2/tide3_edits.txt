@@ -1,0 +1,5 @@
+tide3_v7 -> tide3_hand7 (Blockbench, move_mesh_vertices, bb coords). v6 = plates 0-2 stay, plates 3-4 newly break onto the shard ring, stage 2 shards (5-7) shattered into the pearl ring, crescent same side as stage 2 and bigger
+same as stage 1 (kept parts): core_eye front -z0.5 / crest tip (0.6,-0.2,0.9) / plate2 outer (0.3,0.5,0) / eye0 lid top (0,-0.3,-0.15)
+stage 3 only: core_eye_lid lower half (0,-0.6,-0.25) + upper half (0,0.3,-0.15) eye wide open / crescent lower tip hooked in (1.0,0.2,-0.5) / moon left tip (-0.4,0.5,0) / flesh bottom sag (0,-0.5,-0.2) / drop0, drop3 tips (0,0.6,0)
+broken edges: plate3 v31,v32 + v46,v47, plate4 v14,v23 + v21,v22 pulled outward 0.7
+shards at 0.8x (SHARD_SCALE); broken-edge spikes pulled outward 0.7

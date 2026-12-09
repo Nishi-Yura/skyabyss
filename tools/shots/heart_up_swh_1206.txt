@@ -1,0 +1,65 @@
+# 岩鯨の心臓の作り直し（12/06）の実機: 段 1 → 吠えて段 2 → 吠えて段 3。前・斜め・夜。ゾンビは大きさの比べ。
+# ./gradlew runShots -Pscript=tools/shots/heart_up_swh_1206.txt
+world heart_up flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -55 30.5 180 8
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd summon skyabyss:stone_whale_heart 0.5 -60 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b}
+cmd summon minecraft:zombie -6.5 -60 4.5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 10
+cmd skyabyss cinematic stop
+wait 120
+camera 0.5 -55 30.5 180 8
+wait 20
+shot p1_front
+camera 19.5 -52 21.5 138 12
+wait 20
+shot p1_quarter
+camera -14.5 -54 -18.5 -38 8
+wait 20
+shot p1_back
+cmd skyabyss dev force @e[type=skyabyss:stone_whale_heart,limit=1] ROAR
+wait 140
+cmd skyabyss cinematic stop
+camera 0.5 -55 30.5 180 8
+wait 20
+shot p2_front
+camera 19.5 -52 21.5 138 12
+wait 20
+shot p2_quarter
+camera -14.5 -54 -18.5 -38 8
+wait 20
+shot p2_back
+cmd skyabyss dev force @e[type=skyabyss:stone_whale_heart,limit=1] ROAR
+wait 140
+cmd skyabyss cinematic stop
+camera 0.5 -55 30.5 180 8
+wait 20
+shot p3_front
+camera 19.5 -52 21.5 138 12
+wait 20
+shot p3_quarter
+camera -14.5 -54 -18.5 -38 8
+wait 20
+shot p3_back
+cmd time set midnight
+wait 20
+camera 0.5 -55 30.5 180 8
+wait 20
+shot p3_night

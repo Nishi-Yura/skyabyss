@@ -1,0 +1,147 @@
+# -*- coding: utf-8 -*-
+"""乗り物「星の山猫」mount_star_lynx のメッシュの出発点（12/07。敵の水準へ。道具は lordmesh.py）。
+
+  python -I tools/models/mob/msl_gen.py bb <出力.bbmodel>
+形は 12/03 の箱のモデルの大きさと骨のまま。鞍の上面は y 27.0（MountLook.seat 1.637）。
+太い脚と大きな足、頬の毛の房、先に房毛のある三角の耳、上へ巻く短い尾。背に星座（星の玉と、それを結ぶ光る線は絵）。前は -Z。
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import meshkit as K  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[3]
+GEO = ROOT / 'src/main/resources/assets/skyabyss/geo/entity/mount_star_lynx_lowpoly.geo.json'
+VIEW_C = (0, 22, -2)
+STAGE = 1
+SEAT_TOP = 27.0
+
+
+
+def P(*a):
+    return np.array(a, float)
+
+
+def skeleton(stage=None):
+    bones = json.loads(GEO.read_text(encoding='utf-8'))['minecraft:geometry'][0]['bones']
+    return [{'name': b['name'], 'parent': b.get('parent'), 'pivot': [float(x) for x in b.get('pivot', [0, 0, 0])]} for b in bones]
+
+
+# 胴の輪: z, 半幅, 背の高さ, 腹の高さ（尻が肩より高い山猫の背）
+TORSO = [(-13.0, 5.2, 25.8, 16.4), (-9.5, 6.4, 26.0, 14.8), (-4.5, 6.6, 25.6, 15.2), (0.5, 6.2, 25.4, 15.8),
+         (5.5, 6.4, 26.0, 16.2), (9.5, 6.2, 26.6, 17.0), (13.0, 5.0, 26.4, 18.8)]
+
+
+def ring(z, w, yt, yb, n=12):
+    yc = (yt + yb) / 2
+    h = (yt - yb) / 2
+    return [P(w * np.cos(2 * np.pi * j / n), yc + h * np.sin(2 * np.pi * j / n), z) for j in range(n)]
+
+
+def surf(z, deg, lift=0.0):
+    """胴の表面の点（z と、断面の角度。0 = +x、90 = 背）。"""
+    zs = [r[0] for r in TORSO]
+    w = np.interp(z, zs, [r[1] for r in TORSO])
+    yt = np.interp(z, zs, [r[2] for r in TORSO])
+    yb = np.interp(z, zs, [r[3] for r in TORSO])
+    a = np.radians(deg)
+    yc, h = (yt + yb) / 2, (yt - yb) / 2
+    return P((w + lift) * np.cos(a), yc + (h + lift) * np.sin(a), z)
+
+
+# 星座: 肩の上（4 つ）・尻の上（4 つ）・左右の脇（3 つずつ、鞍の布の下）。絵の線は SEGS を結ぶ
+STAR_ZA = [(-11.6, 140), (-9.0, 102), (-6.2, 62), (-10.4, 40),
+           (8.6, 125), (11.0, 85), (10.0, 40), (12.4, 58),
+           (-3.0, 205), (1.2, 222), (5.4, 200),
+           (-3.0, -25), (1.2, -42), (5.4, -20)]
+STARS = [tuple(surf(z, a, 0.15)) for z, a in STAR_ZA]
+SEGS = [(0, 1), (1, 2), (2, 3), (4, 5), (5, 6), (6, 7), (8, 9), (9, 10), (11, 12), (12, 13)]
+
+
+def body_parts():
+    out = []
+    out.append(K.loft('torso', 'body', 'fu', [ring(*r) for r in TORSO]))
+    # 鞍（濃い革）。上面 = SEAT_TOP
+    out.append(K.blob('saddle', 'body', 'le', P(0, SEAT_TOP - 1.0, 1.4), [5.4, 1.0, 4.4], 10, 4))
+    out.append(K.tube('pommel', 'body', 'le', [P(0, SEAT_TOP - 0.7, -2.4), P(0, SEAT_TOP + 0.9, -2.8)], [1.3, 0.9], 6))
+    out.append(K.tube('cantle', 'body', 'le', [P(-4.0, SEAT_TOP - 0.5, 5.2), P(0, SEAT_TOP + 0.8, 5.7), P(4.0, SEAT_TOP - 0.5, 5.2)], [0.8, 1.0, 0.8], 5))
+    out.append(K.blob('saddlecloth', 'body', 'cl', P(0, 25.4, 1.4), [7.0, 1.3, 5.4], 12, 4))
+    out.append(K.tube('girth', 'body', 'le', [P(-6.4, 24.4, 1.4), P(-6.9, 20.4, 1.4), P(-4.6, 16.0, 1.4), P(0, 15.3, 1.4), P(4.6, 16.0, 1.4), P(6.9, 20.4, 1.4), P(6.4, 24.4, 1.4)],
+                      [0.5] * 7, 5, flat=0.5))
+    for i, c in enumerate(STARS):
+        out.append(K.blob('star_%d' % i, 'body', 'gl', P(*c), [0.9, 0.9, 0.9], 4, 3))
+    return out
+
+
+def head_parts():
+    out = []
+    out.append(K.tube('neck', 'neck', 'fu', [P(0, 22.6, -9.8), P(0, 25.2, -12.6), P(0, 27.2, -14.6)], [4.8, 4.2, 3.6], 9))
+    # 頭: 丸く横に広い頭骨と短く平たい鼻面（犬のように長くしない）
+    out.append(K.blob('skull', 'head', 'fu', P(0, 28.4, -16.4), [4.6, 3.7, 3.9], 12, 7))
+    out.append(K.blob('muzzle', 'head', 'fu', P(0, 27.0, -19.4), [2.7, 1.7, 1.5], 8, 5))
+    out.append(K.blob('nose', 'head', 'no', P(0, 27.8, -20.7), [0.9, 0.55, 0.45], 6, 3))
+    out.append(K.blob('chin', 'head', 'cr', P(0, 25.4, -18.8), [1.9, 0.9, 1.4], 7, 4))
+    for s in (-1, 1):
+        sd = 'l' if s < 0 else 'r'
+        # 頬の毛の房: 横へ張って下へ尖る 2 枚重ね
+        out.append(K.tube('ruff_' + sd, 'head', 'cr', [P(3.2 * s, 27.2, -17.2), P(5.6 * s, 25.4, -16.6), P(7.2 * s, 22.4, -15.8)], [2.6, 2.2, 0.0], 6, flat=0.4, tip1=True))
+        out.append(K.tube('ruffb_' + sd, 'head', 'fu', [P(3.6 * s, 28.0, -15.2), P(5.6 * s, 26.6, -14.6), P(6.6 * s, 24.4, -13.8)], [2.2, 1.8, 0.0], 6, flat=0.4, tip1=True))
+        # 前を向いた大きな目
+        out.append(K.blob('eye_' + sd, 'head', 'ey', P(2.1 * s, 29.0, -19.4), [0.95, 0.75, 0.6], 6, 4))
+        out.append(K.blob('brow_' + sd, 'head', 'fu', P(2.2 * s, 30.0, -19.0), [1.3, 0.5, 0.8], 6, 3))
+        # 耳: 高い三角、先に長い黒の房毛
+        b0 = P(2.8 * s, 31.0, -15.8)
+        out.append(K.tube('ear_' + sd, 'head', 'fu', [b0, b0 + P(0.5 * s, 2.4, 0.1), b0 + P(0.8 * s, 4.6, 0.2)], [1.9, 1.3, 0.3], 4, flat=0.5))
+        out.append(K.tube('tuft_' + sd, 'head', 'so', [b0 + P(0.8 * s, 4.2, 0.2), b0 + P(1.0 * s, 7.2, 0.5)], [0.5, 0.0], 4, tip1=True))
+    return out
+
+
+def tail_parts():
+    # 短い尾（先が黒い）
+    return [K.tube('tail', 'tail', 'fu', [P(0, 24.6, 11.6), P(0, 25.8, 14.0), P(0, 26.4, 16.0)], [2.3, 2.1, 1.9], 8),
+            K.tube('tailtip', 'tail', 'so', [P(0, 26.2, 15.6), P(0, 26.8, 17.2), P(0, 27.0, 18.4)], [1.9, 1.5, 0.0], 8, tip1=True)]
+
+
+def leg_parts():
+    out = []
+    for nm, x, z, zk in (('fl', 3.6, -10.4, -10.8), ('fr', -3.6, -10.4, -10.8), ('bl', 3.6, 8.4, 11.0), ('br', -3.6, 8.4, 11.0)):
+        up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
+        s = float(np.sign(x))
+        back = nm[0] == 'b'
+        top = P(x, 23.0, z)
+        knee = P(x * 1.02, 10.0, zk)
+        if back:
+            # 太い腿が後ろへ張り、飛節が後ろへ折れて前へ戻る長い後脚
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.12, 17.0, z + 3.4), knee + P(0, 1.0, 0)], [4.6, 3.8, 2.3], 9))
+            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.2, 0), P(x, 6.2, zk + 1.8), P(x, 1.8, zk - 0.4)], [2.0, 1.5, 1.8], 8))
+        else:
+            # 前脚は太い前腕がまっすぐ下りる
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.08, 16.4, z - 0.4), knee + P(0, 1.0, 0)], [4.0, 3.4, 2.4], 9))
+            # 脛は膝で太く、足首へ向けて細くなり、足先で少し広がる（細長い脚に見えないように）
+            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.2, 0), knee + P(0, -4.4, -0.2), P(x, 1.8, zk - 0.4)], [2.9, 1.8, 2.3], 8))
+        # 大きな丸い足（雪の上を歩く）と 3 つの指の盛り上がり
+        out.append(K.blob('paw_' + nm, lo, 'fu', P(x, 1.1, zk - 0.9), [3.0, 1.2, 3.3], 8, 4))
+        for j, dx in enumerate((-1.3, 0.0, 1.3)):
+            out.append(K.blob('toe_%s%d' % (nm, j), lo, 'fu', P(x + dx * 1.15, 1.3, zk - 3.8 + abs(dx) * 0.4), [0.9, 0.85, 1.0], 6, 3))
+    return out
+
+
+def build(v=None, stage=None):
+    return body_parts() + head_parts() + tail_parts() + leg_parts()
+
+
+def tri_count(F):
+    return sum(len(p.tris()) for p in F)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'bb':
+        F = build()
+        K.to_bb(F, skeleton(), sys.argv[2], name='mount_star_lynx')
+        print('parts', len(F), 'tris', tri_count(F))

@@ -1,0 +1,3 @@
+tide1_v4 -> tide1_hand4 (Blockbench, move_mesh_vertices, bb coords). v4 = lip neck bend eased (audit see-through fix)
+liprim outer half (-0.5,0.2,-0.4) flare / core_eye front -z0.5 / crest tip (0.6,-0.2,0.9) / plate2 outer (0.3,0.5,0)
+frond0 tip (0.8,-0.4,-0.5) / plate8 outer (-0.4,-0.5,0) / eye0 lid top (0,-0.3,-0.15)

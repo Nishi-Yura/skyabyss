@@ -1,0 +1,54 @@
+# 角の荷獣の低ポリの作り直し（12/07、tools/models/mob/mhb_gen.py）。並び・前・斜め・乗った姿・駆ける姿・夜。
+# ./gradlew runShots -Pscript=tools/shots/pet_up_horn_beast_1207.txt
+world pet_up_horn flat
+size 1280 720
+timeout 900
+render 6
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+camera minecraft:overworld 0 -60 2 180 8
+waitchunks
+wait 200
+cmd skyabyss cinematic stop
+hud on
+chat clear
+hud off
+cmd tp @s 0 -60 -2 0 0
+cmd skyabyss facility mount demo
+wait 40
+shot row
+cmd tp @s 17 -59.6 2.6 0 10
+wait 15
+shot front
+cmd tp @s 21.6 -59.4 2.8 45 12
+wait 15
+shot quarter
+cmd tp @s 17 -59.4 12.4 180 10
+wait 15
+shot back
+cmd tp @s 17 -60 7 180 0
+wait 5
+cmd ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 10
+perspective front
+wait 15
+shot ride
+walk on
+wait 24
+shot run_a
+wait 3
+shot run_b
+walk off
+wait 10
+cmd time set midnight
+wait 20
+shot ride_night
+quit

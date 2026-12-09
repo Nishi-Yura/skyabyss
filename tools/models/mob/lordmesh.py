@@ -22,19 +22,22 @@ sys.path.insert(0, str(HERE))
 import meshkit as K  # noqa: E402
 
 ROOT = HERE.parents[2]
-SHORT = {'lord_rib': 'lrib', 'lord_salt': 'lsalt', 'lord_storm': 'lstorm', 'lord_ash': 'lash',
+SHORT = {'stone_whale_heart': 'swh', 'tide_heart': 'tide', 'storm_heart': 'sth', 'ember_heart': 'emh', 'mount_horn_beast': 'mhb', 'mount_ash_deer': 'mad', 'mount_great_lizard': 'mgl', 'mount_whale_calf': 'mwc', 'mount_shell_tortoise': 'mst', 'mount_storm_chick': 'msc', 'mount_ember_fox': 'mef', 'mount_abyss_gecko': 'mag', 'mount_star_lynx': 'msl', 'mount_sky_ray': 'msr', 'mount_carriage': 'mca', 'lord_rib': 'lrib', 'lord_salt': 'lsalt', 'lord_storm': 'lstorm', 'lord_ash': 'lash',
          'bone_centipede': 'bcent', 'shell_octopus': 'socto', 'crystal_lizard': 'clizm', 'forge_giant': 'fgiant', 'fort_warlord': 'fwar', 'temple_keeper': 'tkeep', 'ice_lord': 'ilord', 'lava_wyrm': 'lwyrm', 'pit_foreman': 'pfore', 'bell_hermit': 'bherm', 'geode_golem': 'ggol', 'ox_smith': 'oxs', 'bone_lancer': 'blance', 'jelly_priestess': 'jprie', 'thunder_owl': 'towl', 'lava_toad': 'ltoad', 'rock_boar': 'rboar', 'tide_crab': 'tcrab', 'storm_ram': 'sram', 'ash_lizard': 'alizd', 'ash_dragger': 'adrag', 'abyss_bone_flute': 'abfl', 'abyss_bone_picker': 'abpk', 'abyss_charged_moth': 'cmoth', 'abyss_lightning_idol': 'lidol', 'abyss_rib_guard': 'rguard', 'abyss_salt_husk': 'shusk', 'abyss_scorched_bird': 'sbird', 'abyss_tide_hands': 'thand', 'abyss_white_shell_keeper': 'wshell', 'ash_husk': 'ahusk', 'ash_smith': 'asmith', 'ash_striker': 'astrk', 'ash_thrall': 'athr', 'ash_trail': 'atrl', 'ash_whirl': 'awhl', 'backfire': 'bkfr', 'basalt_scorpion': 'bscp', 'bell_hare': 'bhar', 'bell_mourner': 'bmrn', 'bellows_imp': 'bimp', 'bolt_slinger': 'bslg', 'bolt_weasel': 'bwsl', 'bone_bowman': 'bbow', 'bone_footman': 'bfoot', 'bone_gull': 'bgull', 'bone_hauler': 'bhaul', 'bone_mortar': 'bmort', 'bone_roller': 'broll', 'bone_sentinel': 'bsent', 'bone_standard': 'bstd', 'bubble_puffer': 'bpuf', 'cave_jelly': 'cjel', 'ceiling_walker': 'cwalk', 'cinder_mite': 'cmite', 'cinder_roller': 'crol', 'circuit_stake': 'cstk', 'cliff_creeper': 'ccrp', 'coral_thrall': 'cthr', 'core_shard': 'cshd', 'crag_tortoise': 'ctrt', 'crystal_eye': 'ceye', 'drift_hermit': 'dher', 'drowned_sailor': 'dsai', 'dust_crawler': 'dcrl', 'ember_jackal': 'ejak', 'ember_keeper': 'ekep', 'ember_mole': 'emol', 'ember_moth': 'emth', 'ember_spitter': 'espt', 'grain_rat': 'grat', 'heart_warden': 'hwrd', 'heartbeat_mimic': 'hbmm', 'horn_beetle': 'hbtl', 'lamp_eater': 'leat', 'lamp_eye': 'leye', 'lamp_moth': 'lmth', 'last_bellkeeper': 'lbkp', 'lava_slug': 'lslg', 'light_swarm': 'lswm', 'lightning_gleaner': 'lgln', 'mirror_bearer': 'mbrr', 'mist_angler': 'mang', 'mist_bird': 'mbrd', 'moon_core': 'mcor', 'moon_leaper': 'mlep', 'moon_scale': 'msca', 'moss_crawler': 'mcrw', 'moss_dead': 'mded', 'moss_roller': 'mrol', 'nameless_shape': 'nlsh', 'net_caster': 'ncst', 'past_shadow': 'psha', 'peak_fledgling': 'pkfl', 'pearl_otter': 'pott', 'pilgrim_eye': 'peye', 'pilgrim_hand': 'phnd', 'pilgrim_moon': 'pmon', 'pilgrim_plume': 'pplm', 'pit_digger': 'pdig', 'plume_warden': 'pwrd', 'push_stone': 'psto', 'raiju': 'rjmb', 'reef_scuttler': 'rscu', 'rewinder': 'rwnd', 'rib_archer': 'rarc', 'rift_armor': 'rfar', 'rift_serpent': 'rfsp', 'rift_wing': 'rfwg', 'rock_shell_beetle': 'rsbt', 'rope_hanger': 'rphg', 'sand_burrower': 'sbur', 'scorched_warden': 'swrd', 'shade_strider': 'shst', 'shadow_embracer': 'shem', 'shadow_stitcher': 'shsc', 'shell_hare': 'shhr', 'shore_warden': 'shwd', 'soot_child': 'scch', 'spine_hare': 'sphr', 'static_moth': 'stmo', 'static_puff': 'stpf', 'storm_jelly': 'stjl', 'stray_wisp': 'stws', 'thunder_supplicant': 'thsp', 'thunder_wolf': 'thwf', 'tide_beckoner': 'tdbk', 'tidepool_clam': 'tpcl', 'tower_eye': 'twey', 'tower_master': 'twms', 'tower_moon': 'twmn', 'waning_blade': 'wnbl', 'whalebone_captain': 'wbcp', 'elder_sentinel': 'elsn', 'elder_sentry': 'elsy', 'elder_thrall': 'elth', 'fallen_plume': 'fpl', 'feather_warden': 'fwrd', 'feral_dog': 'fdog', 'founder': 'fndr', 'full_keeper': 'fkpr', 'bandit': 'bndt', 'bandit_archer': 'bdar', 'bandit_chief': 'bdch'}
 
 
 def mods(nm):
     """<名前>_s1〜_s3（段の形）は元の名前の道具を使い、G.STAGE に段を入れる（build が読む）。"""
     st = 0
-    if nm not in SHORT and nm[-3:-1] == '_s' and nm[-1] in '123':
+    if nm not in SHORT and nm[-3:-1] in ('_s', '_p') and nm[-1] in '123':  # _p1〜_p3 は心臓の段（12/06）
         nm, st = nm[:-3], int(nm[-1])
     s = SHORT[nm]
     G = importlib.import_module(s + '_gen')
     G.STAGE = st
-    return G, importlib.import_module(s + '_paint')
+    KP = importlib.import_module(s + '_paint')
+    if hasattr(KP, 'STAGE'):
+        KP.STAGE = st
+    return G, KP
 
 
 def make(nm, bbs, work):
@@ -50,6 +53,10 @@ def make(nm, bbs, work):
         byname.pop(n[4:], None)
     P = list(byname.values())
     sk = [dict(b) for b in G.skeleton()]
+    PM, skm = P, sk  # メッシュ JSON に書く部品と骨組み
+    if hasattr(G, 'to_rest'):  # 骨に休めの回しがある体（心臓の板）: Blockbench と絵は世界の座標、メッシュは回しの前の座標
+        PM = G.to_rest(P)
+        skm = [dict(b) for b in G.rest_skeleton()]
     if hasattr(KP, 'prepare'):  # skinkit の肌（滑らかな陰・付け根の陰）は部品の全部を先に見る
         KP.prepare(P)
     size = getattr(KP, 'ATLAS', (512, 512))  # 大きい体は絵のモジュールで ATLAS = (1024, 1024)（画素の細かさは同じ）
@@ -78,7 +85,7 @@ def make(nm, bbs, work):
         a3[~gl3] = 0
         at3.save(work / (nm + suf + '_atlas.png'))
         Image.fromarray(a3, 'RGBA').save(work / (nm + suf + '_glowmask.png'))
-    tri = K.write_mesh(work / (nm + '_mesh.json'), nm, P, uvs, sk, atlas.size, 2.0)
+    tri = K.write_mesh(work / (nm + '_mesh.json'), nm, PM, uvs, skm, atlas.size, 2.0)
     flat = np.asarray(atlas).reshape(-1, 4)
     cols = len(set(map(tuple, flat[flat[:, 3] > 0].tolist())))
     views = [K.render(P, yaw, 8, (300, 380), 5.0, G.VIEW_C, atlas=atlas, uvs=uvs, bg=(120, 150, 200, 255)) for yaw in (0, -35, 90, 180)]
