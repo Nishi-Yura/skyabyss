@@ -110,6 +110,8 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 
 ## 台本で撮るスクショ (`client/dev/ShotRunner`)
 
+- ボスに技を出させて撮る・ログを取る: ダンジョンの主は `summon ... {skyabyss_intro_done:1b}` で登場を飛ばし、`damage @e[type=skyabyss:<id>,limit=1] 1 minecraft:player_attack by @p` で叩いて怒らせる (叩かないと平地では襲ってこない)。出た技の形は `SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots ...` のログの `[prop] <形> by <型>`。例 `tools/shots/dungeon_fight_props_1209.txt`
+
 ```
 ./gradlew runShots -Pscript=tools/shots/example_tide_back.txt
 ```

@@ -46,4 +46,5 @@
 
 - Windows。Bash のヒアドキュメントは日本語が化けるので、日本語を含むスクリプトは Write で書く。
 - 多くのファイルが CRLF。置き換えるスクリプトは改行をそろえてから。
+- `SKYABYSS_*` の環境変数（`SKYABYSS_PROP_LOG=1` など）は `./gradlew` の常駐プロセスでは届かない。`bash tools/dev/mc_run.sh runShots ...` を通す。
 - Python は 3.9。日本語の長い行を含むスクリプトは先頭に `# -*- coding: utf-8 -*-` を書く（ないと SyntaxError になることがある）。

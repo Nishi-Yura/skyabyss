@@ -161,7 +161,8 @@ public class LowPolyGeoRenderer<T extends Entity & GeoAnimatable> extends GeoEnt
     private static final boolean GLOW_SKIP = !"1".equals(System.getenv("SKYABYSS_NOGLOWSKIP"));
 
     // 心臓のボスの光る層の強さ (2026-12-09 の声「心臓のボスのめっちゃ光エフェクトやめて、目が痛い」。作り直した心臓は光る面が旧の 3〜4 倍あるため)
-    public static final float HEART_GLOW = 0.4f;
+    // 12/09 夜: 0.4 でも強いので 0 (光る層を描かない)。戻すときはこの値だけ上げる
+    public static final float HEART_GLOW = 0f;
 
     // 心臓の光る層の色 (足し合わせの光なので、色を暗くすると光が弱まる)
     public static int heartGlow(int argb) {

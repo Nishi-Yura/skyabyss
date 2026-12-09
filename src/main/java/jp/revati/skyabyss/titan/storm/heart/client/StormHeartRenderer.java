@@ -67,7 +67,7 @@ public class StormHeartRenderer extends LowPolyGeoRenderer<StormHeart> {
         @Override
         public void render(PoseStack poseStack, StormHeart heart, BakedGeoModel model, RenderType renderType,
                            MultiBufferSource buffers, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-            if (heart.isInvisible()) {
+            if (heart.isInvisible() || jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer.HEART_GLOW <= 0f) {
                 return;
             }
             // 低ポリ: アトラスの光る画素の色だけを載せた絵 (tools/install/install_lowpoly_storm.py が焼く)

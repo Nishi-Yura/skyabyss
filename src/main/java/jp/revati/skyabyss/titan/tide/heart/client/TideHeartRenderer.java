@@ -67,7 +67,7 @@ public class TideHeartRenderer extends jp.revati.skyabyss.client.lowpoly.LowPoly
         @Override
         public void render(PoseStack poseStack, TideHeart heart, BakedGeoModel model, RenderType renderType,
                            MultiBufferSource buffers, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-            if (heart.isInvisible() || LowPoly.enabled) {
+            if (heart.isInvisible() || LowPoly.enabled || jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer.HEART_GLOW <= 0f) {
                 return;
             }
             ResourceLocation mask = Model.path("textures/entity/tide_heart_p" + Model.phase(heart) + "_glowmask.png");
