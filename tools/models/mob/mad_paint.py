@@ -57,6 +57,26 @@ def painter_for(pal, stage=None):
             # 尻の白い斑（鹿の目印）
             rump = (X[:, 2] > 10.0) & (X[:, 1] > 21.0) & (n[:, 2] > 0.3)
             col[rump] = np.array(pal['pe'])[np.clip(lv[rump], 0, 3)]
+            pe = np.array(pal['pe'])
+            # 背と脇に灰の斑（ずらした格子の淡い点。腹へ向かうほど消える）
+            if nm in ('torso', 'haunch'):
+                gx = (X[:, 2] + 60.0) / 2.4
+                gy = (X[:, 1] + 60.0) / 2.0 + 0.5 * (np.floor(gx) % 2)
+                dap = (np.hypot(gx % 1.0 - 0.5, gy % 1.0 - 0.5) < 0.2) & (X[:, 1] > 22.5) & (np.abs(X[:, 0]) > 2.0) & (n[:, 1] > -0.3)
+                col[dap] = pe[np.clip(lv[dap] - 2, 0, 3)]
+            # 脚: 管骨は一段暗い靴下、球節の上に淡い輪
+            if nm.startswith('shin'):
+                sock = X[:, 1] < 8.6
+                col[sock] = ramp[np.clip(lv[sock] - 1, 0, top)]
+                ring = (X[:, 1] > 3.0) & (X[:, 1] < 4.2)
+                col[ring] = pe[np.clip(lv[ring] - 1, 0, 3)]
+            # 顔: 鼻面の先と目の輪が淡い
+            if nm.startswith('snout'):
+                tip = X[:, 2] < -26.2
+                col[tip] = pe[np.clip(lv[tip] - 1, 0, 3)]
+            if nm.startswith('skull'):
+                er = (np.abs(np.hypot(np.abs(X[:, 0]) - 2.9, X[:, 1] - 35.4) - 1.25) < 0.35) & (X[:, 2] < -19.4)
+                col[er] = pe[np.clip(lv[er] - 1, 0, 3)]
         elif mat == 'pe':
             col = ramp[np.clip(lv, 0, top)]
             tuft = np.abs((X[:, 0] * 1.3 + X[:, 2] * 0.5) % 1.8 - 0.9) > 0.68

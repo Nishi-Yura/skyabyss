@@ -1,0 +1,114 @@
+# 12/14 2 回目: 星の山猫（脚の縞を弱めた）・灰の鹿（関節のある脚・斑）・甲羅の亀（盛り上がった甲板・肘）。正面・斜め・横・乗った姿。
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/pets_1214b.txt
+world pet_redo flat
+size 1280 720
+timeout 900
+render 6
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+camera minecraft:overworld 0 -60 2 180 8
+waitchunks
+wait 200
+cmd skyabyss cinematic stop
+hud on
+chat clear
+hud off
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -10.2 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -10.2 -59.0 3.4 0 10
+wait 12
+shot lynx_front
+cmd tp @s -7.4 -59.0 4.2 45 12
+wait 12
+shot lynx_quarter
+cmd tp @s -6.8 -59.2 7.0 90 6
+wait 12
+shot lynx_side
+cmd tp @s -10.2 -59.0 7.0 180 0
+wait 5
+cmd ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 30
+perspective front
+wait 20
+shot lynx_ride_front
+perspective back
+wait 20
+shot lynx_ride_back
+perspective first
+cmd ride @s dismount
+wait 10
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned 13.6 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s 13.6 -58.8 3.4 0 10
+wait 12
+shot deer_front
+cmd tp @s 16.4 -58.8 4.2 45 12
+wait 12
+shot deer_quarter
+cmd tp @s 17.0 -59.0 7.0 90 6
+wait 12
+shot deer_side
+cmd tp @s 13.6 -59.0 7.0 180 0
+wait 5
+cmd ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 30
+perspective front
+wait 20
+shot deer_ride_front
+perspective back
+wait 20
+shot deer_ride_back
+perspective first
+cmd ride @s dismount
+wait 10
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned 3.4 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s 3.4 -58.8 3.4 0 10
+wait 12
+shot tortoise_front
+cmd tp @s 6.2 -58.8 4.2 45 12
+wait 12
+shot tortoise_quarter
+cmd tp @s 6.8 -59.0 7.0 90 6
+wait 12
+shot tortoise_side
+cmd tp @s 3.4 -59.0 7.0 180 0
+wait 5
+cmd ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 30
+perspective front
+wait 20
+shot tortoise_ride_front
+perspective back
+wait 20
+shot tortoise_ride_back
+perspective first
+cmd ride @s dismount
+wait 10
+quit

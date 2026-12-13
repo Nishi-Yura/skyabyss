@@ -64,9 +64,33 @@ STARS = [tuple(surf(z, a, 0.15)) for z, a in STAR_ZA]
 SEGS = [(0, 1), (1, 2), (2, 3), (4, 5), (5, 6), (6, 7), (8, 9), (9, 10), (11, 12), (12, 13)]
 
 
+def star(name, bone, z, deg, r):
+    """胴の面に貼る 4 つ角の星（中が盛り上がる双角錐。角は胴の面に沿って伸びる）。"""
+    c = surf(z, deg, 0.1)
+    c2 = surf(z, deg, 1.1)
+    nrm = K._unit(c2 - c)
+    t1 = K._unit(np.cross(nrm, P(0, 0, 1)))
+    t2 = np.cross(nrm, t1)
+    V = [c + nrm * 0.9, c - nrm * 0.8]
+    for j in range(8):
+        a = np.pi / 4 * j
+        rr = r if j % 2 == 0 else r * 0.34
+        V.append(c + nrm * 0.12 + rr * (np.cos(a) * t1 + np.sin(a) * t2))
+    F = []
+    for j in range(8):
+        a_, b_ = 2 + j, 2 + (j + 1) % 8
+        F.append([0, a_, b_])
+        F.append([1, b_, a_])
+    return K.Part(name, bone, 'gl', V, F).orient()
+
+
 def body_parts():
     out = []
-    out.append(K.loft('torso', 'body', 'fu', [ring(*r) for r in TORSO]))
+    torso = K.loft('torso', 'body', 'fu', [ring(*r) for r in TORSO])
+    # 12/14 Blockbench: 肩甲骨の 2 つの盛り上がり（肩の輪の背の左右の点を上へ）
+    sh = (np.abs(torso.V[:, 2] + 9.5) < 0.01) & (np.abs(np.abs(torso.V[:, 0]) - 3.2) < 0.05) & (torso.V[:, 1] > 23.0)
+    torso.V[sh, 1] += 0.8
+    out.append(torso)
     # 鞍（濃い革）。上面 = SEAT_TOP
     out.append(K.blob('saddle', 'body', 'le', P(0, SEAT_TOP - 1.0, 1.4), [5.4, 1.0, 4.4], 10, 4))
     out.append(K.tube('pommel', 'body', 'le', [P(0, SEAT_TOP - 0.7, -2.4), P(0, SEAT_TOP + 0.9, -2.8)], [1.3, 0.9], 6))
@@ -74,38 +98,47 @@ def body_parts():
     out.append(K.blob('saddlecloth', 'body', 'cl', P(0, 25.4, 1.4), [7.0, 1.3, 5.4], 12, 4))
     out.append(K.tube('girth', 'body', 'le', [P(-6.4, 24.4, 1.4), P(-6.9, 20.4, 1.4), P(-4.6, 16.0, 1.4), P(0, 15.3, 1.4), P(4.6, 16.0, 1.4), P(6.9, 20.4, 1.4), P(6.4, 24.4, 1.4)],
                       [0.5] * 7, 5, flat=0.5))
-    for i, c in enumerate(STARS):
-        out.append(K.blob('star_%d' % i, 'body', 'gl', P(*c), [0.9, 0.9, 0.9], 4, 3))
+    for i, (z, a) in enumerate(STAR_ZA):
+        out.append(star('star_%d' % i, 'body', z, a, 1.9 if i % 4 == 1 else 1.4))
     return out
 
 
 def head_parts():
     out = []
-    out.append(K.tube('neck', 'neck', 'fu', [P(0, 22.6, -9.8), P(0, 25.2, -12.6), P(0, 27.2, -14.6)], [4.8, 4.2, 3.6], 9))
+    out.append(K.tube('neck', 'neck', 'fu', [P(0, 22.4, -9.8), P(0, 24.2, -12.4), P(0, 25.6, -14.4)], [5.2, 4.7, 4.0], 9))
     # 頭: 丸く横に広い頭骨と短く平たい鼻面（犬のように長くしない）
-    out.append(K.blob('skull', 'head', 'fu', P(0, 28.4, -16.4), [4.6, 3.7, 3.9], 12, 7))
-    out.append(K.blob('muzzle', 'head', 'fu', P(0, 27.0, -19.4), [2.7, 1.7, 1.5], 8, 5))
-    out.append(K.blob('nose', 'head', 'no', P(0, 27.8, -20.7), [0.9, 0.55, 0.45], 6, 3))
-    out.append(K.blob('chin', 'head', 'cr', P(0, 25.4, -18.8), [1.9, 0.9, 1.4], 7, 4))
+    out.append(K.blob('skull', 'head', 'fu', P(0, 27.4, -16.8), [5.0, 3.8, 3.8], 12, 7))
+    # 猫の口元: 左右 2 つの髭の膨らみ（白）と小さな逆三角の鼻、下に小さな顎
+    for s in (-1, 1):
+        out.append(K.blob('pad_' + ('l' if s < 0 else 'r'), 'head', 'cr', P(0.95 * s, 25.7, -19.9), [1.35, 1.0, 1.1], 7, 4))
+    out.append(K.blob('nose', 'head', 'no', P(0, 26.7, -20.9), [0.85, 0.5, 0.45], 6, 3))
+    out.append(K.blob('chin', 'head', 'cr', P(0, 24.5, -19.2), [1.3, 0.7, 1.0], 7, 4))
     for s in (-1, 1):
         sd = 'l' if s < 0 else 'r'
         # 頬の毛の房: 横へ張って下へ尖る 2 枚重ね
-        out.append(K.tube('ruff_' + sd, 'head', 'cr', [P(3.2 * s, 27.2, -17.2), P(5.6 * s, 25.4, -16.6), P(7.2 * s, 22.4, -15.8)], [2.6, 2.2, 0.0], 6, flat=0.4, tip1=True))
-        out.append(K.tube('ruffb_' + sd, 'head', 'fu', [P(3.6 * s, 28.0, -15.2), P(5.6 * s, 26.6, -14.6), P(6.6 * s, 24.4, -13.8)], [2.2, 1.8, 0.0], 6, flat=0.4, tip1=True))
+        out.append(K.tube('ruff_' + sd, 'head', 'cr', [P(3.4 * s, 26.2, -17.4), P(5.4 * s, 24.0, -16.6), P(5.8 * s, 20.4, -14.8)], [2.8, 2.3, 0.0], 6, flat=0.4, tip1=True))
+        out.append(K.tube('ruffb_' + sd, 'head', 'fu', [P(3.8 * s, 27.0, -15.2), P(6.0 * s, 25.4, -14.6), P(7.0 * s, 22.8, -13.8)], [2.4, 1.9, 0.0], 6, flat=0.4, tip1=True))
         # 前を向いた大きな目
-        out.append(K.blob('eye_' + sd, 'head', 'ey', P(2.1 * s, 29.0, -19.4), [0.95, 0.75, 0.6], 6, 4))
-        out.append(K.blob('brow_' + sd, 'head', 'fu', P(2.2 * s, 30.0, -19.0), [1.3, 0.5, 0.8], 6, 3))
+        # 猫の目: 大きなアーモンド形を外へ吊り上げる（縦の瞳は絵）
+        out.append(K.blob('eye_' + sd, 'head', 'ey', P(2.2 * s, 27.9, -19.7), [1.25, 0.8, 0.6], 6, 4, rot=K.rot_m(0, 0, 18 * s)))
+        out.append(K.blob('brow_' + sd, 'head', 'fu', P(2.3 * s, 29.0, -19.2), [1.4, 0.5, 0.8], 6, 3))
         # 耳: 高い三角、先に長い黒の房毛
-        b0 = P(2.8 * s, 31.0, -15.8)
-        out.append(K.tube('ear_' + sd, 'head', 'fu', [b0, b0 + P(0.5 * s, 2.4, 0.1), b0 + P(0.8 * s, 4.6, 0.2)], [1.9, 1.3, 0.3], 4, flat=0.5))
-        out.append(K.tube('tuft_' + sd, 'head', 'so', [b0 + P(0.8 * s, 4.2, 0.2), b0 + P(1.0 * s, 7.2, 0.5)], [0.5, 0.0], 4, tip1=True))
+        b0 = P(3.0 * s, 29.6, -16.0)
+        ear = K.tube('ear_' + sd, 'head', 'fu', [b0, b0 + P(0.6 * s, 2.8, 0.2), b0 + P(1.0 * s, 5.4, 0.4)], [2.6, 1.7, 0.3], 4, flat=0.45)
+        # 広い面を前へ向ける（耳の縦の軸のまわりに 90 度。少し外へ開く 20 度を足す）
+        a = np.radians(90 - 20 * s)
+        dx, dz = ear.V[:, 0] - b0[0], ear.V[:, 2] - b0[2]
+        ear.V[:, 0] = b0[0] + dx * np.cos(a) + dz * np.sin(a)
+        ear.V[:, 2] = b0[2] - dx * np.sin(a) + dz * np.cos(a)
+        out.append(ear)
+        out.append(K.tube('tuft_' + sd, 'head', 'so', [b0 + P(1.0 * s, 5.0, 0.4), b0 + P(0.9 * s, 6.9, 0.6), b0 + P(0.5 * s, 8.4, 0.9)], [0.6, 0.35, 0.0], 4, tip1=True))
     return out
 
 
 def tail_parts():
     # 短い尾（先が黒い）
     return [K.tube('tail', 'tail', 'fu', [P(0, 24.6, 11.6), P(0, 25.8, 14.0), P(0, 26.4, 16.0)], [2.3, 2.1, 1.9], 8),
-            K.tube('tailtip', 'tail', 'so', [P(0, 26.2, 15.6), P(0, 26.8, 17.2), P(0, 27.0, 18.4)], [1.9, 1.5, 0.0], 8, tip1=True)]
+            K.tube('tailtip', 'tail', 'so', [P(0, 26.2, 15.6), P(0, 27.4, 17.2), P(0, 28.4, 18.1)], [1.9, 1.5, 0.0], 8, tip1=True)]
 
 
 def leg_parts():
@@ -122,9 +155,9 @@ def leg_parts():
             out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.2, 0), P(x, 6.2, zk + 1.8), P(x, 1.8, zk - 0.4)], [2.0, 1.5, 1.8], 8))
         else:
             # 前脚は太い前腕がまっすぐ下りる
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.08, 16.4, z - 0.4), knee + P(0, 1.0, 0)], [4.0, 3.4, 2.4], 9))
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.1, 16.0, z + 1.4), knee + P(0, 1.0, 0)], [4.2, 3.0, 2.2], 9))
             # 脛は膝で太く、足首へ向けて細くなり、足先で少し広がる（細長い脚に見えないように）
-            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.2, 0), knee + P(0, -4.4, -0.2), P(x, 1.8, zk - 0.4)], [2.9, 1.8, 2.3], 8))
+            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.2, 0), knee + P(0, -4.6, -0.6), P(x, 1.8, zk - 0.6)], [2.4, 1.5, 2.1], 8))
         # 大きな丸い足（雪の上を歩く）と 3 つの指の盛り上がり
         out.append(K.blob('paw_' + nm, lo, 'fu', P(x, 1.1, zk - 0.9), [3.0, 1.2, 3.3], 8, 4))
         for j, dx in enumerate((-1.3, 0.0, 1.3)):

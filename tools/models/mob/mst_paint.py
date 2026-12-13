@@ -63,6 +63,13 @@ def painter_for(pal, stage=None):
                 ring = np.abs((srt[:, 0] % 2.2) - 1.1) < 0.22   # 年輪
                 col[ring & ~seam] = ramp[np.clip(lv[ring & ~seam] + 1, 0, top)]
                 col[seam] = np.array(pal['se'])[np.clip(lv[seam] - 2, 0, 1)]
+            elif nm.startswith('boss'):
+                # 台の天面は明るく年輪 1 本、側面は継ぎ目の色へ沈む
+                cc = X.mean(0)
+                side = np.abs(n @ K._unit(cc - np.array([0, 19.0, 0.5]))) < 0.75
+                col[side] = np.array(pal['se'])[np.clip(lv[side] - 1, 0, 1)]
+                rim2 = ~side & (np.linalg.norm(X - cc, axis=1) > 1.0)
+                col[rim2] = ramp[np.clip(lv[rim2] + 1, 0, top)]
             elif nm == 'rim':
                 notch = np.abs((np.arctan2(X[:, 0], X[:, 2] - 0.5) * 16 / (2 * np.pi)) % 1.0 - 0.5) > 0.44
                 col[notch] = np.array(pal['se'])[np.clip(lv[notch] - 2, 0, 1)]

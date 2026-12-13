@@ -32,6 +32,38 @@ def skeleton(stage=None):
     return [{'name': b['name'], 'parent': b.get('parent'), 'pivot': [float(x) for x in b.get('pivot', [0, 0, 0])]} for b in bones]
 
 
+# 甲羅の盛り上がった甲板（絵の継ぎ目の種と同じ所。鞍の下の 1 枚は除く）
+BOSS_SEEDS = [(0, 31.0, -9.5), (0, 31.0, 10.5),
+              (-8.5, 28.0, -7.0), (-9.5, 28.6, 3.0), (-8.0, 27.6, 12.0), (8.5, 28.0, -7.0), (9.5, 28.6, 3.0), (8.0, 27.6, 12.0),
+              (-13.0, 22.0, -10.0), (-14.0, 22.4, 0.5), (-13.0, 22.0, 11.0), (13.0, 22.0, -10.0), (14.0, 22.4, 0.5), (13.0, 22.0, 11.0),
+              (0, 25.0, -16.0), (0, 25.0, 17.0), (-7.0, 22.0, -15.0), (7.0, 22.0, -15.0), (-7.0, 22.0, 16.0), (7.0, 22.0, 16.0)]
+SHELL_C, SHELL_R = P(0, 19.0, 0.5), P(13.6, 12.4, 15.2)
+
+
+def boss(name, seed, r0=3.0, r1=1.7, h=1.1):
+    """甲羅の面に沈めた 6 角の台（下 0.7 沈め、上は h 盛り上がる）。"""
+    d = (P(*seed) - SHELL_C) / SHELL_R
+    d = d / np.linalg.norm(d)
+    c = SHELL_C + d * SHELL_R
+    if d[1] > 0.6:
+        c[1] -= 0.8 * (d[1] - 0.6)
+    nrm = K._unit((c - SHELL_C) / SHELL_R ** 2)
+    t1 = K._unit(np.cross(nrm, P(0, 0, 1)) if abs(nrm[2]) < 0.9 else np.cross(nrm, P(1, 0, 0)))
+    t2 = np.cross(nrm, t1)
+    V = [c - nrm * 0.7, c + nrm * h]
+    for rr, off in ((r0, -0.7), (r1, h)):
+        for j in range(6):
+            a = np.pi / 3 * j + 0.3
+            V.append(c + nrm * off + rr * (np.cos(a) * t1 + np.sin(a) * t2))
+    F = []
+    for j in range(6):
+        a_, b_ = j, (j + 1) % 6
+        F.append([0, 2 + b_, 2 + a_])
+        F.append([1, 8 + a_, 8 + b_])
+        F.append([2 + a_, 2 + b_, 8 + b_, 8 + a_])
+    return K.Part(name, 'body', 'sh', V, F).orient()
+
+
 def body_parts():
     out = []
     # 腹甲（淡い平たい板）と、その上の甲羅の丸屋根
@@ -51,6 +83,12 @@ def body_parts():
             q[1] += 1.4 * (-d[2] - 0.85) / 0.15        # 前は首の所で上へ反る
         return q
     out.append(K.blob('rim', 'body', 'sh', P(0, 19.4, 0.5), [15.0, 1.5, 16.6], 16, 4, fn=rimfn))
+    for i, sd in enumerate(BOSS_SEEDS):
+        big = i < 8
+        b = boss('boss_%d' % i, sd, 4.8 if big else 3.9, 3.0 if big else 2.4, 1.0 if big else 0.8)
+        if i < 2:
+            b.V[[1] + list(range(8, 14)), 1] += 0.6   # 12/14 Blockbench: 背の真ん中の 2 枚を高く（竜骨）
+        out.append(b)
     # 鞍（濃い革）と前後の反り。上面 = SEAT_TOP
     out.append(K.blob('saddle', 'body', 'le', P(0, SEAT_TOP - 1.0, 1.4), [5.8, 1.0, 4.6], 10, 4))
     out.append(K.tube('pommel', 'body', 'le', [P(0, SEAT_TOP - 0.7, -2.6), P(0, SEAT_TOP + 0.9, -3.0)], [1.3, 0.9], 6))
@@ -93,10 +131,12 @@ def leg_parts():
     for nm, x, z, kx, kz in (('fl', 8.4, -9.6, 9.4, -10.4), ('fr', -8.4, -9.6, -9.4, -10.4), ('bl', 8.4, 9.6, 9.4, 10.4), ('br', -8.4, 9.6, -9.4, 10.4)):
         up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
         s = np.sign(x)
-        out.append(K.tube('upper_' + nm, up, 'sk', [P(x * 0.75, 15.2, z), P(x + 0.8 * s, 11.6, z - 0.2), P(kx, 8.8, kz)], [3.6, 3.4, 3.4], 9))
+        out.append(K.tube('upper_' + nm, up, 'sk', [P(x * 0.75, 15.2, z), P(x + 1.6 * s, 11.6, z - 0.2 + (0.3 if z > 0 else -0.3)), P(kx, 8.8, kz)], [3.9, 3.6, 3.2], 9))  # 12/14 Blockbench: 肘を外へ
         # 下: 太い柱の脚に、甲羅と同じ色の鱗板が前に付く
-        out.append(K.tube('lower_' + nm, lo, 'sk', [P(kx, 9.6, kz), P(kx, 5.6, kz), P(kx, 2.4, kz - 0.2)], [3.5, 3.4, 3.7], 9))
-        out.append(K.blob('scute_' + nm, lo, 'sh', P(kx + 0.6 * s, 6.8, kz - 3.0), [2.2, 2.6, 0.9], 6, 4))
+        out.append(K.tube('lower_' + nm, lo, 'sk', [P(kx, 9.6, kz), P(kx, 5.6, kz), P(kx, 2.4, kz - 0.2)], [3.3, 3.0, 3.8], 9))
+        # 前の大きな鱗板 3 枚（上ほど小さく、少しずつ重なる）
+        for j, (yy, rr) in enumerate(((3.6, 1.0), (6.4, 0.9), (9.0, 0.78))):
+            out.append(K.blob('scute_%s%d' % (nm, j), lo if j < 2 else up, 'sh', P(kx + 0.5 * s, yy, kz - 2.9 + 0.15 * j), [2.3 * rr, 1.6 * rr, 0.8], 6, 4))
         out.append(K.blob('foot_' + nm, lo, 'sk', P(kx, 1.2, kz - 0.4), [3.8, 1.2, 4.0], 10, 4))
         for j, dx in enumerate((-2.0, 0.0, 2.0)):
             b0 = P(kx + dx, 1.0, kz - 3.6)

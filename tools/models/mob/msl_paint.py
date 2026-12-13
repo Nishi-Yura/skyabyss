@@ -65,14 +65,22 @@ def painter_for(pal, stage=None):
                 col[inner] = np.array(pal['cr'])[np.clip(lv[inner], 0, 3)]
                 backs = n[:, 2] > 0.4
                 col[backs] = np.array(pal['so'])[np.clip(lv[backs] - 1, 0, 2)]
-            # 山猫の斑: 脇と脚に小さな濃い楕円（ずらした格子）
-            if nm.startswith(('torso', 'thigh', 'shin', 'neck')):
+            # 脚の縞: 腿と脛を巻く濃い帯
+            if nm.startswith(('thigh', 'shin')):
+                band = (np.abs(((X[:, 1] + 60.0) / 3.4) % 1.0 - 0.5) < 0.08) & (X[:, 1] > 6.0) & (np.abs(n[:, 0]) > 0.45)
+                col[band] = ramp[np.clip(lv[band] - 2, 0, top)]
+            # 山猫の斑: 脇と首に小さな濃い楕円（ずらした格子）
+            if nm.startswith(('torso', 'neck')):
                 gx = (X[:, 2] + 60.0) / 2.6
                 gy = (X[:, 1] + 60.0) / 2.2 + 0.5 * (np.floor(gx) % 2)
                 spot = (np.hypot((gx % 1.0 - 0.5) * 1.3, gy % 1.0 - 0.5) < 0.2) & (np.abs(n[:, 0]) > 0.35) & (X[:, 1] < 23.6)
                 col[spot] = ramp[np.clip(lv[spot] - 2, 0, top)]
             # 顔: 目の端から頬へ下りる濃い線、耳の背は黒
             if nm.startswith('skull'):
+                # 額の縞（M の字の 3 本が頭の上を後ろへ流れる）
+                for sx in (0.0, 1.5, -1.5):
+                    st = (np.abs(X[:, 0] - sx * (1 + 0.15 * (X[:, 2] + 19.0))) < 0.32) & (n[:, 1] > 0.25) & (X[:, 2] < -14.0) & (X[:, 2] > -19.6 + abs(sx) * 0.4)
+                    col[st] = ramp[0]
                 tear = (np.abs(np.abs(X[:, 0]) - (2.9 + 0.5 * (29.0 - X[:, 1]))) < 0.3) & (X[:, 1] < 29.0) & (X[:, 1] > 26.6) & (X[:, 2] < -17.0)
                 col[tear] = ramp[0]
             if nm == 'torso':
@@ -86,7 +94,8 @@ def painter_for(pal, stage=None):
             glow[:] = True
         elif mat == 'ey':
             col = ramp[np.clip(lv, 0, top)]
-            pupil = np.abs(X[:, 2] - np.mean(X[:, 2])) < 0.2
+            # 猫の縦の細い瞳（前を向く面だけ）
+            pupil = (np.abs(X[:, 0] - np.mean(X[:, 0])) < 0.22) & (n[:, 2] < -0.3)
             col[pupil] = (12, 12, 24)
             glow[~pupil] = True
         elif mat == 'le':

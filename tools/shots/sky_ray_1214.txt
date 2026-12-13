@@ -1,0 +1,82 @@
+# 空の鱏の 2 回目（腹を深く・肩の肉・口・腹びれ・頭鰭を巻く・背と腹の斑）の正面・斜め・横・乗った姿（12/14）。
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/sky_ray_1214.txt
+world pet_redo flat
+size 1280 720
+timeout 900
+render 6
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+camera minecraft:overworld 0 -60 2 180 8
+waitchunks
+wait 200
+cmd skyabyss cinematic stop
+hud on
+chat clear
+hud off
+cmd kill @e[type=skyabyss:mount]
+cmd kill @e[type=minecraft:armor_stand]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -13.6 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -13.6 -58.6 1.0 0 6
+wait 12
+shot ray_front
+cmd tp @s -9.6 -58.4 3.4 45 12
+wait 12
+shot ray_quarter
+cmd tp @s -9.2 -58.8 7.4 90 6
+wait 12
+shot ray_side
+cmd tp @s -13.6 -59.0 6.0 180 0
+wait 5
+cmd ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 30
+perspective front
+wait 20
+shot ray_ride_front
+perspective back
+wait 20
+shot ray_ride_back
+perspective first
+cmd ride @s dismount
+wait 10
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -10.2 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -10.2 -59.0 3.6 0 8
+wait 12
+shot lynx_front
+cmd tp @s -7.6 -59.0 4.4 45 10
+wait 12
+shot lynx_quarter
+cmd tp @s -7.0 -59.3 7.0 90 4
+wait 12
+shot lynx_side
+cmd tp @s -10.2 -59.0 7.0 180 0
+wait 5
+cmd ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 30
+perspective front
+wait 20
+shot lynx_ride_front
+perspective back
+wait 20
+shot lynx_ride_back
+quit

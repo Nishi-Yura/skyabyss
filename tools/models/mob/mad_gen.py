@@ -114,15 +114,22 @@ def leg_parts():
     for nm, x, z, zk in (('fl', 3.6, -9.6, -10.0), ('fr', -3.6, -9.6, -10.0), ('bl', 3.6, 7.8, 10.6), ('br', -3.6, 7.8, 10.6)):
         up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
         back = nm[0] == 'b'
-        top = P(x, 24.0, z)
+        # 12/14 Blockbench: 付け根の輪を胴の中へ上げて内へ寄せる（肩・腰が箱の柱に見えないよう）
+        top = P(x * 0.5, 26.4 if nm[0] == 'b' else 26.6, z)
         knee = P(x, 11.4, zk)
         if back:   # 後ろ脚: 腿は太く後ろへ張り、飛節が後ろへ折れる
-            mid = P(x * 1.05, 18.4, z + 2.4)
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, mid, knee + P(0, 1.0, 0)], [3.4, 2.6, 1.6], 8))
+            mid = P(x * 1.06, 18.6, z + 2.6)
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, mid, knee + P(0, 1.0, 0)], [3.8, 2.9, 1.5], 8))
+            # 飛節（後ろへ尖る踵）から前下へ細い管骨、球節で少し膨らむ
+            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.4, 0.1), knee + P(0, -0.4, 0.5), P(x, 6.6, zk - 0.6), P(x, 3.6, zk - 0.5), P(x, 2.6, zk - 0.3)],
+                              [1.5, 1.45, 0.8, 1.1, 1.0], 6))
         else:
-            mid = P(x, 17.6, z - 0.3)
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, mid, knee + P(0, 1.0, 0)], [2.8, 2.0, 1.5], 8))
-        out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.4, 0.1), knee + P(0, -4.0, -0.1), P(x, 2.6, zk - 0.3)], [1.4, 1.0, 1.0], 6))
+            # 前腕: 上が筋肉で太く、膝（手根）へ向けて締まる
+            mid = P(x, 17.8, z + 0.2)
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x, 20.6, z + 0.2), mid, knee + P(0, 1.0, 0)], [3.0, 2.6, 1.9, 1.3], 8))
+            # 膝の小さな膨らみ → 細い管骨 → 球節の膨らみ → 繋ぎ
+            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.4, 0.1), knee + P(0, -0.2, 0.0), P(x, 6.8, zk - 0.2), P(x, 3.6, zk - 0.3), P(x, 2.6, zk - 0.3)],
+                              [1.3, 1.45, 0.8, 1.1, 1.0], 6))
         out.append(K.tube('hoof_' + nm, lo, 'hf', [P(x, 3.0, zk - 0.3), P(x, 1.4, zk - 0.6), P(x, 0.0, zk - 0.9)], [1.2, 1.5, 1.7], 6))
     return out
 

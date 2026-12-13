@@ -29,8 +29,8 @@ SEAT_TOP = 25.4
 PX = [0.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0, 28.0, 33.0, 38.0, 43.0, 47.5, 51.0]
 PLE = [-15.0, -14.0, -10.6, -7.0, -4.2, -1.8, 0.8, 3.4, 6.6, 9.8, 13.0, 16.0, 19.0]
 PTE = [10.5, 9.6, 8.4, 7.4, 6.8, 6.8, 7.3, 8.2, 9.8, 11.6, 13.6, 16.2, 19.0]
-PTH = [5.6, 5.4, 4.6, 3.6, 2.8, 2.2, 1.8, 1.45, 1.15, 0.9, 0.7, 0.5, 0.0]
-PY = [21.2, 21.2, 21.5, 22.0, 22.6, 23.2, 23.9, 24.6, 25.2, 25.6, 25.8, 25.8, 25.6]
+PTH = [5.6, 5.4, 4.8, 4.2, 3.6, 3.0, 2.6, 2.2, 1.9, 1.6, 1.3, 1.0, 0.0]
+PY = [21.2, 21.2, 21.5, 22.0, 22.6, 23.2, 23.9, 24.6, 25.2, 25.6, 25.6, 25.2, 24.4]
 # 翼の芯の線（絵の光る線もこれに沿う）: 弦の 0.36 の所
 WX = PX[3:12]
 WZ = [PLE[i] + 0.36 * (PTE[i] - PLE[i]) for i in range(3, 12)]
@@ -55,19 +55,31 @@ def _prof(t):
     return 2.6 * np.sqrt(t) * (1 - t)
 
 
-def section(x, scale=1.0, belly=0.38):
+# 腹の深さ（|x| ごと、厚みに掛ける）: 胴の真ん中は下へ深く膨らみ、翼の付け根の肉もまだ厚い
+BX = [0.0, 8.0, 12.0, 16.0, 20.0, 26.0, 34.0, 51.0]
+BY = [1.3, 1.25, 1.0, 0.75, 0.6, 0.48, 0.4, 0.38]
+# 背の高さ（厚みに掛ける）: 鞍の脇から翼の付け根に肩の肉の盛り上がり
+UX = [0.0, 7.0, 10.0, 13.0, 17.0, 24.0, 51.0]
+UY = [0.62, 0.62, 0.78, 0.84, 0.76, 0.64, 0.62]
+
+
+def section(x, scale=1.0, belly=None):
     """x の所の翼型の輪（10 点）。scale は弦の中心と厚みを縮める（子を親の中に沈める）。
     belly は腹の膨らみ（胴の円盤は下からも丸く見えるよう大きくする）。"""
     le, te, th, y = plan(abs(x))
     zc = (le + te) / 2
     half = (te - le) / 2 * scale
     le, te, th = zc - half, zc + half, th * scale
+    if belly is None:
+        belly = np.interp(abs(x), BX, BY)
+    upf = np.interp(abs(x), UX, UY)
     ring = [P(x, y, le)]
     for t in TU:
-        ring.append(P(x, y + th * 0.62 * _prof(t), le + (te - le) * t))
+        ring.append(P(x, y + th * upf * _prof(t), le + (te - le) * t))
     ring.append(P(x, y, te))
     for t in reversed(TU):
-        ring.append(P(x, y - th * belly * _prof(t), le + (te - le) * t))
+        # 腹の膨らみは弦の真ん中寄りへ（前縁の下は丸く、後ろは薄く絞る）
+        ring.append(P(x, y - th * belly * _prof(min(t * 0.8 + 0.08, 0.9)), le + (te - le) * t))
     return ring
 
 
@@ -86,14 +98,22 @@ def span(name, bone, xs, scale, tip=False):
 def body_parts():
     out = []
     xs = [-14.0, -11.0, -8.0, -5.0, -2.5, 0.0, 2.5, 5.0, 8.0, 11.0, 14.0]
-    out.append(K.loft('disc', 'body', 'sk', [section(x, 1.06, belly=0.85) for x in xs]))
+    out.append(K.loft('disc', 'body', 'sk', [section(x, 1.06) for x in xs]))
     # 頭鰭: 前へ伸びて内へ巻く 2 本の平たい角
     for s in (-1, 1):
         sd = 'l' if s < 0 else 'r'
-        pts = [P(5.2 * s, 21.2, -12.6), P(6.4 * s, 21.0, -17.4), P(6.2 * s, 20.6, -21.2), P(4.4 * s, 20.0, -23.6), P(2.2 * s, 19.6, -24.2)]
+        pts = [P(5.2 * s, 21.2, -12.6), P(6.4 * s, 21.0, -17.4), P(6.2 * s, 20.0, -21.2), P(4.9 * s, 19.5, -23.6), P(3.3 * s, 19.1, -24.2)]  # 12/14 Blockbench: 先を少し下へ、鋏に見えないよう外へ開く
         out.append(K.tube('horn_' + sd, 'body', 'sk', pts, [1.9, 1.8, 1.5, 1.0, 0.0], 6, flat=0.42, tip1=True))
         out.append(K.blob('eye_' + sd, 'body', 'ey', P(6.6 * s, 22.4, -11.6), [0.9, 1.0, 1.1], 6, 4))
         out.append(K.blob('brow_' + sd, 'body', 'sk', P(5.8 * s, 23.0, -10.8), [1.5, 0.8, 2.0], 6, 3))
+    # 頭の下の口: 頭鰭のあいだに横長の口の唇（下へ張り出し、正面から口が読める）
+    mo = K.blob('mouth', 'body', 'mo', P(0, 20.0, -14.4), [4.4, 0.9, 1.3], 10, 4)
+    mo.V[np.abs(mo.V[:, 0]) > 3.0] += (0, 0.5, 0.7)   # 12/14 Blockbench: 口の端を上と後ろへ（笑う口）
+    out.append(mo)
+    # 腹の後ろの腹びれ 2 枚（尾の付け根の下に下がる小さな三角）
+    for s in (-1, 1):
+        sd = 'l' if s < 0 else 'r'
+        out.append(K.tube('pelvic_' + sd, 'body', 'sk', [P(2.6 * s, 19.4, 6.0), P(4.4 * s, 18.6, 10.4), P(5.2 * s, 18.4, 13.0)], [1.6, 1.0, 0.0], 5, flat=0.35, tip1=True))
     # 背の稜（鞍の前から尾の付け根へ、低い畝）
     out.append(K.tube('ridge', 'body', 'sk', [P(0, 23.6, -8.0), P(0, 24.6, 4.0), P(0, 23.4, 10.0)], [1.2, 1.6, 0.9], 6, flat=0.6))
     # 鞍（濃い革）。上面 = SEAT_TOP
@@ -110,7 +130,13 @@ def body_parts():
 def wing_parts():
     out = []
     out += span('wing', 'wing_#', [12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 29.0], 1.0)
-    out += span('wingtip', 'wing_#2', [27.0, 30.0, 33.0, 36.0, 39.5, 43.0, 47.5], 0.96, tip=True)
+    tips = span('wingtip', 'wing_#2', [27.0, 30.0, 33.0, 36.0, 39.5, 43.0, 47.5], 0.96, tip=True)
+    # 12/14 Blockbench: 翼の先を垂らす（最後の輪 -0.5、尖り -1.2 と後ろへ 0.6）
+    for t in tips:
+        ax = np.abs(t.V[:, 0])
+        t.V[ax > 47.0, 1] -= 0.5
+        t.V[ax > 50.0] += (0, -0.7, 0.6)
+    out += tips
     return out
 
 
