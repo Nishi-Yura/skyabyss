@@ -61,9 +61,27 @@ def painter_for(pal, stage=None):
                 gz = (X[:, 2] + 50.0) / 2.2 + 0.5 * (np.floor(gx) % 2)
                 bump = (np.hypot(gx % 1.0 - 0.5, gz % 1.0 - 0.5) < 0.16) & (n[:, 1] > 0.35) & ~band
                 col[bump] = np.array(pal['bd'])[np.clip(lv[bump], 0, 2)]
+            # 全身の大きな斑（3D の升ごとに有る無しと中心をずらす。腹は除く）。縁は濃く中は灰青
+            cell = 3.2
+            q = np.floor((X + 100.0) / cell)
+            h = (q[:, 0] * 73856093 + q[:, 1] * 19349663 + q[:, 2] * 83492791) % 997 / 997.0
+            cen = (q + 0.3 + 0.4 * np.stack([h, (h * 7) % 1.0, (h * 13) % 1.0], 1)) * cell - 100.0
+            dist = np.linalg.norm(X - cen, axis=1)
+            on = (h < 0.55) & ~belly
+            rim = on & (dist < 1.25) & (dist >= 0.85)
+            dot = on & (dist < 0.85)
+            col[rim] = ramp[0]
+            col[dot] = np.array(pal['bd'])[np.clip(lv[dot] - 1, 0, 2)]
+            # 脚の縞（肘から下と腿。y に沿って 3 の周期）
+            if nm.startswith(('fore', 'elbow', 'upper')):
+                stripe = (np.abs((X[:, 1] + 30.0) % 3.0 - 1.5) < 0.35) & ~dot
+                col[stripe] = ramp[np.clip(lv[stripe] - 2, 0, top)]
+            # 喉と脚の裏は淡い
+            pale = (n[:, 1] < -0.35) & nm.startswith('skull')
+            col[pale] = np.array(pal['be'])[np.clip(lv[pale], 0, 3)]
             # 口の線: 頭の脇の下寄りを前から目の下まで
             if nm.startswith('skull'):
-                lip = (np.abs(X[:, 1] - (16.9 + 0.05 * (X[:, 2] + 30.0))) < 0.3) & (X[:, 2] < -18.0) & (np.abs(n[:, 0]) > 0.3)
+                lip = (np.abs(X[:, 1] - (11.9 + 0.05 * (X[:, 2] + 30.0))) < 0.3) & (X[:, 2] < -18.0) & (np.abs(n[:, 0]) > 0.3)
                 col[lip] = ramp[0]
             # 指の上の細い節
             if nm.startswith('toe'):

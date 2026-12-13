@@ -22,7 +22,7 @@ public enum MountLook {
     STORM_CHICK("storm_chick", 4, 140, 1.43f, 2.19f, 1.637, -40f, 56f, 2),
     EMBER_FOX("ember_fox", 5, 180, 1.00f, 1.92f, 1.575, -30f, 44f, 2),
     // 2026-11-02 に選んだ三つ (00 の 346〜348)。五章・六章・終章のあと
-    ABYSS_GECKO("abyss_gecko", 6, 220, 1.10f, 1.70f, 1.287, -30f, 56f, 2),
+    ABYSS_GECKO("abyss_gecko", 6, 220, 1.10f, 1.20f, 0.975, -30f, 56f, 2),
     STAR_LYNX("star_lynx", 7, 260, 1.00f, 1.99f, 1.637, -25f, 44f, 2),
     SKY_RAY("sky_ray", 8, 400, 1.60f, 1.94f, 1.537, -65f, 44f, 2),
     // 二頭立ての幌の荷車 (2026-11-07 の頁「二頭立ての車」の選定 A・最大 6 人・四つの心臓のあと。tools/gen/mobs/mounts_lp/carriage.py)。

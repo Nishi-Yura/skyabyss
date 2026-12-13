@@ -48,7 +48,7 @@ def painter_for(pal, stage=None):
             lv = np.clip(np.where(n @ L > 0.35, 3, np.where(n @ L > -0.05, 2, 1)), 0, top)
             col = ramp[lv]
             # 腹は淡く、喉から腹へ縦の畝（x に沿って 2.2 の周期）
-            belly = (n[:, 1] < -0.35) & nm.startswith(('torso', 'rear', 'dome', 'tail', 'flipper'))
+            belly = (n[:, 1] < -0.35) & nm.startswith(('torso', 'rear', 'dome', 'jaw', 'tail', 'flipper'))
             be = np.array(pal['be'])
             col[belly] = be[np.clip(lv[belly], 0, 3)]
             groove = belly & (np.abs(X[:, 0] % 2.2 - 1.1) < 0.3)
