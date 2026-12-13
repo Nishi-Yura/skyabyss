@@ -89,6 +89,17 @@ def painter_for(pal, stage=None):
                     line |= _seg_dist(X, _S[a], _S[b]) < 0.4
                 col[line] = g[1]
                 glow |= line
+        elif mat == 'cr' and nm.startswith('ruff'):
+            # 12/14: 頬の房が遠目に淡い板だったので、一段暗くし、下へ流れる濃い毛筋と藍の根元を足す
+            col = ramp[np.clip(lv - 1, 0, top)]
+            fu = np.array(pal['fu'])
+            u = np.abs(X[:, 0]) * 0.8 + X[:, 2] * 0.6
+            streak = np.abs((u / 1.1) % 1.0 - 0.5) < 0.17
+            col[streak] = fu[np.clip(lv[streak] + 1, 0, 4)]
+            root = X[:, 1] > (26.0 if nm.startswith('ruff_') else 26.4)
+            col[root] = fu[np.clip(lv[root] + 1, 0, 4)]
+            tip = X[:, 1] < (21.6 if nm.startswith('ruff_') else 23.8)
+            col[tip] = ramp[np.clip(lv[tip] + 1, 0, top)]
         elif mat == 'gl':
             col = g[np.clip(lv, 0, 2)]
             glow[:] = True

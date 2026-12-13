@@ -60,10 +60,15 @@ def painter_for(pal, stage=None):
             pe = np.array(pal['pe'])
             # 背と脇に灰の斑（ずらした格子の淡い点。腹へ向かうほど消える）
             if nm in ('torso', 'haunch'):
-                gx = (X[:, 2] + 60.0) / 2.4
-                gy = (X[:, 1] + 60.0) / 2.0 + 0.5 * (np.floor(gx) % 2)
-                dap = (np.hypot(gx % 1.0 - 0.5, gy % 1.0 - 0.5) < 0.2) & (X[:, 1] > 22.5) & (np.abs(X[:, 0]) > 2.0) & (n[:, 1] > -0.3)
-                col[dap] = pe[np.clip(lv[dap] - 2, 0, 3)]
+                # 12/14: 斑が 1 画素で遠目に消えていたので、格子を広げ点を大きく・不揃いに（背は大きく、腹へ小さく）
+                gx = (X[:, 2] + 60.0) / 3.6
+                gy = (X[:, 1] + 60.0) / 3.0 + 0.5 * (np.floor(gx) % 2)
+                cx, cy = np.floor(gx), np.floor(gy)
+                jit = ((cx * 7 + cy * 13) % 5) / 5.0
+                rad = 0.18 + 0.10 * jit + 0.03 * np.clip(X[:, 1] - 23.0, 0, 3)
+                keep = jit < 0.65
+                dap = keep & (np.hypot(gx % 1.0 - 0.5 - 0.15 * (jit - 0.5), gy % 1.0 - 0.5) < rad) & (X[:, 1] > 21.0) & (np.abs(X[:, 0]) > 1.6) & (n[:, 1] > -0.4) & (n[:, 1] < 0.8)
+                col[dap] = pe[np.clip(lv[dap] - 1, 0, 3)]
             # 脚: 管骨は一段暗い靴下、球節の上に淡い輪
             if nm.startswith('shin'):
                 sock = X[:, 1] < 8.6
