@@ -86,7 +86,8 @@ def section(x, scale=1.0, belly=None):
 def span(name, bone, xs, scale, tip=False):
     out = []
     for s, sd in ((1, 'l'), (-1, 'r')):
-        rings = [section(s * x, scale) for x in xs]
+        sc = scale if isinstance(scale, list) else [scale] * len(xs)
+        rings = [section(s * x, k) for x, k in zip(xs, sc)]
         t1 = None
         if tip:
             le, te, th, y = plan(PX[-1])
@@ -98,7 +99,8 @@ def span(name, bone, xs, scale, tip=False):
 def body_parts():
     out = []
     xs = [-14.0, -11.0, -8.0, -5.0, -2.5, 0.0, 2.5, 5.0, 8.0, 11.0, 14.0]
-    out.append(K.loft('disc', 'body', 'sk', [section(x, 1.06) for x in xs]))
+    # 12/14 付け根: 端の輪（|x| 14）は翼より細く、翼の中へ隠す（胴の端の縁が段に見えないように）
+    out.append(K.loft('disc', 'body', 'sk', [section(x, 0.975 if abs(x) >= 14 else 1.06) for x in xs]))
     # 頭鰭: 前へ伸びて内へ巻く 2 本の平たい角
     for s in (-1, 1):
         sd = 'l' if s < 0 else 'r'
@@ -129,7 +131,7 @@ def body_parts():
 
 def wing_parts():
     out = []
-    out += span('wing', 'wing_#', [12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 29.0], 1.0)
+    out += span('wing', 'wing_#', [12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 29.0], [1.0] * 6 + [0.94])  # 12/14 付け根: 端は翼の先より細く
     tips = span('wingtip', 'wing_#2', [27.0, 30.0, 33.0, 36.0, 39.5, 43.0, 47.5], 0.96, tip=True)
     # 12/14 Blockbench: 翼の先を垂らす（最後の輪 -0.5、尖り -1.2 と後ろへ 0.6）
     for t in tips:

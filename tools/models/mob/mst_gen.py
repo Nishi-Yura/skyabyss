@@ -131,9 +131,9 @@ def leg_parts():
     for nm, x, z, kx, kz in (('fl', 8.4, -9.6, 9.4, -10.4), ('fr', -8.4, -9.6, -9.4, -10.4), ('bl', 8.4, 9.6, 9.4, 10.4), ('br', -8.4, 9.6, -9.4, 10.4)):
         up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
         s = np.sign(x)
-        out.append(K.tube('upper_' + nm, up, 'sk', [P(x * 0.75, 15.2, z), P(x + 1.6 * s, 11.6, z - 0.2 + (0.3 if z > 0 else -0.3)), P(kx, 8.8, kz)], [3.9, 3.6, 3.2], 9))  # 12/14 Blockbench: 肘を外へ
+        out.append(K.tube('upper_' + nm, up, 'sk', [P(x * 0.75, 15.2, z), P(x + 1.6 * s, 11.6, z - 0.2 + (0.3 if z > 0 else -0.3)), P(kx, 7.6, kz)], [3.9, 3.6, 2.6], 9))  # 12/14 付け根: 腕の端を細く脛の中へ  # 12/14 Blockbench: 肘を外へ
         # 下: 太い柱の脚に、甲羅と同じ色の鱗板が前に付く
-        out.append(K.tube('lower_' + nm, lo, 'sk', [P(kx, 9.6, kz), P(kx, 5.6, kz), P(kx, 2.4, kz - 0.2)], [3.3, 3.0, 3.8], 9))
+        out.append(K.tube('lower_' + nm, lo, 'sk', [P(kx, 11.0, kz), P(kx, 5.6, kz), P(kx, 2.4, kz - 0.2)], [3.3, 3.0, 3.8], 9))  # 12/14 付け根: 脛の頭を腕の中へ（肘の段の輪を消す）
         # 前の大きな鱗板 3 枚（上ほど小さく、少しずつ重なる）
         for j, (yy, rr) in enumerate(((3.6, 1.0), (6.4, 0.9), (9.0, 0.78))):
             out.append(K.blob('scute_%s%d' % (nm, j), lo if j < 2 else up, 'sh', P(kx + 0.5 * s, yy, kz - 2.9 + 0.15 * j), [2.3 * rr, 1.6 * rr, 0.8], 6, 4))

@@ -58,7 +58,7 @@ def body_parts():
             q[1] -= 0.7 * (1 if (int(round(math.atan2(d[2], d[0]) * 4)) % 2) else 0)
         return q
     out.append(K.blob('pelt', 'body', 'pe', P(0, 27.0, 1.6), [6.2, 1.7, 5.6], 16, 5, fn=fringe))
-    out.append(K.tube('girth', 'body', 'le', [P(-6.0, 26.0, 1.4), P(-5.8, 21.0, 1.2), P(-3.8, 17.4, 1.0), P(0, 16.8, 1.0), P(3.8, 17.4, 1.0), P(5.8, 21.0, 1.2), P(6.0, 26.0, 1.4)],
+    out.append(K.tube('girth', 'body', 'le', [P(5.85 * np.cos(np.radians(d)), 23.0 + 5.65 * np.sin(np.radians(d)), zz) for d, zz in ((115, 1.4), (165, 1.2), (220, 1.0), (270, 1.0), (320, 1.0), (15, 1.2), (65, 1.4))],  # 12/14 付け根: 腹の下へ垂れないよう胴の面へ
                       [0.5] * 7, 5, flat=0.5))
     # 背筋に沿って燠の割れ目（灰の塊のあいだで光る）。左右に交互
     for i, (x, z, s) in enumerate(((-1.8, -8.6, 1.0), (1.6, -5.4, 1.2), (-1.4, 4.6, 0.9), (1.8, 9.0, 1.2), (-1.6, 11.2, 0.8))):
@@ -115,18 +115,18 @@ def leg_parts():
         up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
         back = nm[0] == 'b'
         # 12/14 Blockbench: 付け根の輪を胴の中へ上げて内へ寄せる（肩・腰が箱の柱に見えないよう）
-        top = P(x * 0.5, 26.4 if nm[0] == 'b' else 26.6, z)
+        top = P(x / 3, 23.6 if nm[0] == 'b' else 24.2, z)  # 12/14 付け根: 上げすぎて肩・腰の上に輪の板が出ていたので胴の中まで下げ、細くする
         knee = P(x, 11.4, zk)
         if back:   # 後ろ脚: 腿は太く後ろへ張り、飛節が後ろへ折れる
             mid = P(x * 1.06, 18.6, z + 2.6)
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, mid, knee + P(0, 1.0, 0)], [3.8, 2.9, 1.5], 8))
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, mid, knee + P(0, 1.0, 0)], [3.2, 2.9, 1.5], 8))
             # 飛節（後ろへ尖る踵）から前下へ細い管骨、球節で少し膨らむ
             out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.4, 0.1), knee + P(0, -0.4, 0.5), P(x, 6.6, zk - 0.6), P(x, 3.6, zk - 0.5), P(x, 2.6, zk - 0.3)],
                               [1.5, 1.45, 0.8, 1.1, 1.0], 6))
         else:
             # 前腕: 上が筋肉で太く、膝（手根）へ向けて締まる
             mid = P(x, 17.8, z + 0.2)
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x, 20.6, z + 0.2), mid, knee + P(0, 1.0, 0)], [3.0, 2.6, 1.9, 1.3], 8))
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x, 20.6, z + 0.2), mid, knee + P(0, 1.0, 0)], [2.2, 2.6, 1.9, 1.3], 8))
             # 膝の小さな膨らみ → 細い管骨 → 球節の膨らみ → 繋ぎ
             out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.4, 0.1), knee + P(0, -0.2, 0.0), P(x, 6.8, zk - 0.2), P(x, 3.6, zk - 0.3), P(x, 2.6, zk - 0.3)],
                               [1.3, 1.45, 0.8, 1.1, 1.0], 6))

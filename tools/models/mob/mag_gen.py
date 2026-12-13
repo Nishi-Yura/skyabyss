@@ -78,7 +78,7 @@ def body_parts():
     out.append(K.tube('pommel', 'body', 'le', [P(0, SEAT_TOP - 0.7, -3.0), P(0, SEAT_TOP + 0.9, -3.4)], [1.3, 0.9], 6))
     out.append(K.tube('cantle', 'body', 'le', [P(-4.2, SEAT_TOP - 0.5, 5.0), P(0, SEAT_TOP + 0.8, 5.5), P(4.2, SEAT_TOP - 0.5, 5.0)], [0.8, 1.0, 0.8], 5))
     out.append(K.blob('saddlecloth', 'body', 'cl', P(0, SEAT_TOP - 1.5, 1.0), [7.4, 1.3, 5.8], 12, 4))
-    out.append(K.tube('girth', 'body', 'le', [P(-7.4, 14.0, 1.2), P(-9.0, 10.0, 1.2), P(-7.6, 6.6, 1.2), P(0, 5.0, 1.2), P(7.6, 6.6, 1.2), P(9.0, 10.0, 1.2), P(7.4, 14.0, 1.2)],
+    out.append(K.tube('girth', 'body', 'le', [P(-4.4, 14.8, 1.2), P(-8.3, 11.8, 1.2), P(-7.6, 7.6, 1.2), P(0, 4.9, 1.2), P(7.6, 7.6, 1.2), P(8.3, 11.8, 1.2), P(4.4, 14.8, 1.2)],  # 12/14 付け根: 脇腹から浮かないよう胴の面へ
                       [0.5] * 7, 5, flat=0.5))
     # 背筋の光る斑: 鞍の前と後ろに 1 列（左右へ少しずつずらす）
     for i, (x, z) in enumerate(((-0.8, -11.0), (0.8, -7.6), (-0.6, 7.4), (0.6, 10.4))):
@@ -94,7 +94,7 @@ def head_parts():
         sd = 'l' if s < 0 else 'r'
         out.append(K.blob('eyemound_' + sd, 'head', 'sk', P(5.9 * s, 20.1 + DY, -21.0), [1.9, 2.0, 2.4], 8, 5))
         out.append(K.blob('eye_' + sd, 'head', 'ey', P(6.9 * s, 20.3 + DY, -21.2), [1.3, 1.5, 1.8], 8, 5))
-        out.append(K.blob('brow_' + sd, 'head', 'sk', P(5.2 * s, 21.4 + DY, -20.6), [1.6, 0.7, 2.4], 6, 3))
+        out.append(K.blob('brow_' + sd, 'head', 'sk', P(3.6 * s, 21.4 + DY, -20.6), [1.6, 0.7, 2.4], 6, 3))  # 12/14 Blockbench の手直し（眉を内へ）を写した
         out.append(K.blob('nostril_' + sd, 'head', 'no', P(1.4 * s, 18.4 + DY, -29.4), [0.45, 0.35, 0.4], 5, 3))
     return out
 
@@ -128,15 +128,14 @@ def leg_parts():
         hind = nm[0] == 'b'
         r0 = 3.2 if hind else 2.8
         # 上腕・腿: 横へ張り出し、中ほどが膨らむ
-        out.append(K.tube('upper_' + nm, up, 'sk', [P(x * 0.6, 9.0, z), P((x + kx) / 2 + 0.4 * s, 11.6, (z + kz) / 2), P(kx, 12.6, kz)],
+        out.append(K.tube('upper_' + nm, up, 'sk', [P(x * 0.6, 9.0, z), P((x + kx) / 2 + 0.4 * s, 11.6, (z + kz) / 2), P(kx - 0.55 * s, 12.39, kz + 0.11)],  # 12/14 付け根: 肘の玉をやめ、腕の端は少し手前で前腕の頭の中に収める
                           [r0 + 0.3, r0 + 0.4, 2.6], 8))
-        out.append(K.blob('elbow_' + nm, lo, 'sk', P(kx + 0.6 * s, 13.0, kz), [2.7, 2.6, 2.7], 8, 5))
         # 前腕・脛: 肘から外へ斜めに下りる
         wx, wz = kx + ox * s, kz + oz
         mid = P(kx + (wx - kx) * 0.62 + 0.4 * s, 6.6, (kz + wz) / 2)
-        out.append(K.tube('fore_' + nm, lo, 'sk', [P(kx, 12.0, kz), mid, P(wx, 2.0, wz)], [2.6, 2.1, 1.5], 8))
+        out.append(K.tube('fore_' + nm, lo, 'sk', [P(kx - (1.19 if hind else 0.89) * s, 13.55 if hind else 13.73, kz + (-0.43 if hind else 0.48)), mid, P(wx, 2.0, wz)], [2.6, 2.1, 1.5], 8))  # 12/14 付け根: 前腕の頭を肘より上へ伸ばして腕の端を包む（肘の玉の代わり）
         # 前腕の膨らみ（肘の下で太く、手首へ細る。棒に見えないように）
-        out.append(K.blob('fore_belly_' + nm, lo, 'sk', P((kx + mid[0]) / 2 + 0.5 * s, 9.9, (kz + mid[2]) / 2), [2.4, 2.0, 2.4], 8, 4))
+        out.append(K.blob('fore_belly_' + nm, lo, 'sk', P((kx + mid[0]) / 2 + (-0.5 if hind else 0.5) * s, 9.9, (kz + mid[2]) / 2), [2.4, 2.0, 2.4], 8, 4))
         out.append(K.blob('palm_' + nm, lo, 'sk', P(wx, 1.0, wz), [2.6, 0.9, 2.6], 8, 4))
         # 5 本の指が扇に開き、先は丸い吸盤（淡い）
         for j in range(5):

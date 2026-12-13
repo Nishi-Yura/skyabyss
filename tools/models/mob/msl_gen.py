@@ -96,7 +96,7 @@ def body_parts():
     out.append(K.tube('pommel', 'body', 'le', [P(0, SEAT_TOP - 0.7, -2.4), P(0, SEAT_TOP + 0.9, -2.8)], [1.3, 0.9], 6))
     out.append(K.tube('cantle', 'body', 'le', [P(-4.0, SEAT_TOP - 0.5, 5.2), P(0, SEAT_TOP + 0.8, 5.7), P(4.0, SEAT_TOP - 0.5, 5.2)], [0.8, 1.0, 0.8], 5))
     out.append(K.blob('saddlecloth', 'body', 'cl', P(0, 25.4, 1.4), [7.0, 1.3, 5.4], 12, 4))
-    out.append(K.tube('girth', 'body', 'le', [P(-6.4, 24.4, 1.4), P(-6.9, 20.4, 1.4), P(-4.6, 16.0, 1.4), P(0, 15.3, 1.4), P(4.6, 16.0, 1.4), P(6.9, 20.4, 1.4), P(6.4, 24.4, 1.4)],
+    out.append(K.tube('girth', 'body', 'le', [surf(1.4, d, 0.45) for d in (115, 165, 220, 270, 320, 15, 65)],  # 12/14 付け根: 腹の下へ垂れないよう胴の面へ沿わせる
                       [0.5] * 7, 5, flat=0.5))
     for i, (z, a) in enumerate(STAR_ZA):
         out.append(star('star_%d' % i, 'body', z, a, 1.9 if i % 4 == 1 else 1.4))
@@ -151,13 +151,13 @@ def leg_parts():
         knee = P(x * 1.02, 10.0, zk)
         if back:
             # 太い腿が後ろへ張り、飛節が後ろへ折れて前へ戻る長い後脚
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.12, 17.0, z + 3.4), knee + P(0, 1.0, 0)], [4.6, 3.8, 2.3], 9))
-            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.2, 0), P(x, 6.2, zk + 1.8), P(x, 1.8, zk - 0.4)], [2.0, 1.5, 1.8], 8))
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.12, 17.0, z + 3.4), knee + P(0, -0.6, 0)], [4.6, 3.8, 1.6], 9))  # 12/14 付け根: 腿の端を細く脛の中へ
+            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 2.8, 0), P(x, 6.2, zk + 1.8), P(x, 1.8, zk - 0.4)], [2.4, 1.5, 1.8], 8))  # 12/14 付け根: 脛の頭を腿の中へ
         else:
             # 前脚は太い前腕がまっすぐ下りる
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.1, 16.0, z + 1.4), knee + P(0, 1.0, 0)], [4.2, 3.0, 2.2], 9))
+            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x * 1.1, 16.0, z + 1.4), knee + P(0, -0.6, 0)], [4.2, 3.0, 1.5], 9))  # 12/14 付け根: 腿の端を細く脛の中へ
             # 脛は膝で太く、足首へ向けて細くなり、足先で少し広がる（細長い脚に見えないように）
-            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.2, 0), knee + P(0, -4.6, -0.6), P(x, 1.8, zk - 0.6)], [2.4, 1.5, 2.1], 8))
+            out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 2.8, 0), knee + P(0, -4.6, -0.6), P(x, 1.8, zk - 0.6)], [2.4, 1.5, 2.1], 8))  # 12/14 付け根: 脛の頭を腿の中へ（膝の段を消す）
         # 大きな丸い足（雪の上を歩く）と 3 つの指の盛り上がり
         out.append(K.blob('paw_' + nm, lo, 'fu', P(x, 1.1, zk - 0.9), [3.0, 1.2, 3.3], 8, 4))
         for j, dx in enumerate((-1.3, 0.0, 1.3)):
