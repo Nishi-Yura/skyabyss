@@ -109,6 +109,17 @@ def tail_parts():
     return [K.tube('tail', 'tail', 'pe', pts, [1.5, 1.4, 0.0], 7, tip1=True)]
 
 
+def thigh_tube(name, bone, mat, pts, radii, n):
+    """12/14 Blockbench: 腿の輪は脚の横への開き（x）を向きに入れず、前後（YZ）にだけ傾ける。
+    前脚の付け根は水平の輪で肩の中に沈み、後ろ脚は前後にだけ傾く。"""
+    flat = [P(pts[0][0], p[1], p[2]) for p in pts]
+    t = K.tube(name, bone, mat, flat, radii, n)
+    for i, p in enumerate(pts):
+        t.V[i * n:(i + 1) * n, 0] += p[0] - pts[0][0]
+    t.V[len(pts) * n + 1:, 0] += pts[-1][0] - pts[0][0]   # 下の端の蓋の中心（上の端の蓋は動かない）
+    return t
+
+
 def leg_parts():
     out = []
     for nm, x, z, zk in (('fl', 3.6, -9.6, -10.0), ('fr', -3.6, -9.6, -10.0), ('bl', 3.6, 7.8, 10.6), ('br', -3.6, 7.8, 10.6)):
@@ -119,14 +130,14 @@ def leg_parts():
         knee = P(x, 11.4, zk)
         if back:   # 後ろ脚: 腿は太く後ろへ張り、飛節が後ろへ折れる
             mid = P(x * 1.06, 18.6, z + 2.6)
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, mid, knee + P(0, 1.0, 0)], [3.2, 2.9, 1.5], 8))
+            out.append(thigh_tube('thigh_' + nm, up, 'fu', [top, mid, knee + P(0, 1.0, 0)], [3.2, 2.9, 1.5], 8))
             # 飛節（後ろへ尖る踵）から前下へ細い管骨、球節で少し膨らむ
             out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.4, 0.1), knee + P(0, -0.4, 0.5), P(x, 6.6, zk - 0.6), P(x, 3.6, zk - 0.5), P(x, 2.6, zk - 0.3)],
                               [1.5, 1.45, 0.8, 1.1, 1.0], 6))
         else:
             # 前腕: 上が筋肉で太く、膝（手根）へ向けて締まる
             mid = P(x, 17.8, z + 0.2)
-            out.append(K.tube('thigh_' + nm, up, 'fu', [top, P(x, 20.6, z + 0.2), mid, knee + P(0, 1.0, 0)], [2.2, 2.6, 1.9, 1.3], 8))
+            out.append(thigh_tube('thigh_' + nm, up, 'fu', [top, P(x, 20.6, z + 0.2), mid, knee + P(0, 1.0, 0)], [2.2, 2.6, 1.9, 1.3], 8))
             # 膝の小さな膨らみ → 細い管骨 → 球節の膨らみ → 繋ぎ
             out.append(K.tube('shin_' + nm, lo, 'fu', [knee + P(0, 1.4, 0.1), knee + P(0, -0.2, 0.0), P(x, 6.8, zk - 0.2), P(x, 3.6, zk - 0.3), P(x, 2.6, zk - 0.3)],
                               [1.3, 1.45, 0.8, 1.1, 1.0], 6))
