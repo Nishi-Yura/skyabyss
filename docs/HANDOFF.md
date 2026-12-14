@@ -5,7 +5,7 @@
 ## 今
 - 12/14 調べと片付け（コミット済み）: 古い世界を消した（`run/selftest_*` 131 個・`run/shots/*/saves` 1196 個。撮影は次に流すとき世界を作り直す。手で作った `run/saves/新規ワールド` 2 個は残した）。自己テストは `selftest_fresh.sh` が終わりに「n PASSED, 0 FAILED」を出し、落ちたら 1 で終わる。
 - 12/14 技の属性の名札を作った（59 の 3.1）: `rpg/skill/SkillElement`（岩・風・潮・熾・骨・雷。木のタグと同じ、魔法使いだけ技ごと）、数字は `DamageNumbers.ELEMENT`・燃える傷は `BURN`、記号は `tools/gen/ui/gen_element_glyphs.py`、撮影 `tools/shots/element_numbers.txt`、絵 `docs/review/element_numbers_1214.png`。矢で当てる技（雲穿ち）は前から白のまま。凍て潮は氷の柱に数字が隠れる。
-- 12/15 保留を片付けた（コミット済み、未プッシュ。Blockbench 5.2.4 の MCP）。手順は `tools/README.md` の「箱の面の重なり・突き抜けを直す」「低ポリの敵・巨神のメッシュ」「ペットの設計と正本の差」。
+- 12/15 保留を片付けた（コミット・プッシュ済み d64d307f2〜524a0fce9。Blockbench 5.2.4 の MCP）。手順は `tools/README.md` の「箱の面の重なり・突き抜けを直す」「低ポリの敵・巨神のメッシュ」「ペットの設計と正本の差」。
   - 余燼の巨神 中距離の顎: 付け根の後ろの縁の頂点 14 個を Blockbench で動かした（`lowpoly_bb.py`、作業 `docs/review/heart_pet_up/titan_work/`）。`mesh_audit --joints` 0。ゲーム内は未。
   - 武器: `model_check` の気づき 74 品 → 1 品。69 品は重なった面を 0.02〜0.06 だけ外へ出した（値は `look5/fix_plan.py` が決め、Blockbench の modify_cube へ打った。祠の 2 品は `shrine_*_parts.py` を直して `build_shrine.sh`、弓の引きの 3 段は `fix_plan.py pulls`）。形を変えたのは 4 品: 番人の大鍵（石を輪へ留める爪 2 個を足した）・灰の戦斧（軸の頭 33 → 32.3）・深淵の眼の杖と三日月の揺りかご（軸を襟の中で止めた）。`*_bold.py` に写した。残した 1 品: `storm_hammer` の `rod_tip`（石の上へ出る先。飾りと見て残した）。絵 `docs/review/gear_fix_1214/gear_fix_1214_sheet.png`、作業も同じフォルダ。ゲーム内は未。
   - 潮殻の心臓 段 3 の光: 絵だけ（`tide_paint.py` の `stage == 3` の枝。光の色 `GL[3]`・三日月の体 `CR[3]`、三日月は面取りの面を白い光に、真珠の割れ目に青い縁。色を変えた直し: 光の縁の色が灰青 → 青、三日月の体が少し濃い青紫）。段 1・2 の絵は画素まで同じ。作業 `tide_work/v2/w3b/`、比べ `docs/review/heart_pet_up/tide_p3_glow_1215.png`（上が前。昼 3 枚と夜）。
