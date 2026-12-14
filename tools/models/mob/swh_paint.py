@@ -77,8 +77,23 @@ def painter_for(pal):
             band = np.floor(y / 4.6)
             cell = np.floor((np.arctan2(X[:, 2], X[:, 0]) * 5.0) + band * 1.7)
             strata = (np.abs((y % 4.6) - 2.3) > 2.02) & (np.abs(n[:, 1]) < 0.7) & (_hash(cell * 3.1 + band + seed) > 0.4)  # 途切れる地層の筋
+            # 12/15 板ごとの肌の差: 明るさの寄り・濡れた下半分（波打つ潮の線より下は一段暗い）・明るい石の脈
+            lv = _lv(n, len(ramp), (_hash(seed + 3.0) - 0.5) * 0.22)
+            cc = p.V.mean(0)
+            span = max(float(np.ptp(p.V[:, 1])), 1.0)
+            ang = np.arctan2(X[:, 2], X[:, 0])
+            wet_y = cc[1] + span * (-0.34 + 0.5 * _hash(seed + 5.0)) + 0.8 * np.sin(ang * 9.0 + seed)
+            wet = (X[:, 1] < wet_y) & (span > 6.0)
+            lv = np.where(wet, lv - 1, lv)
             col = ramp[np.clip(lv, 0, len(ramp) - 1)]
             col[strata] = ramp[np.clip(lv[strata] - 2, 0, 4)]
+            tide = (np.abs(X[:, 1] - wet_y) < 0.2) & (span > 6.0) & (np.abs(n[:, 1]) < 0.7)   # 潮の線: 乾いた塩の明るい細い線
+            col[tide] = ramp[np.clip(lv[tide] + 2, 0, 4)]
+            if _hash(seed + 9.0) > 0.4:   # 明るい石の脈（割れとは逆の向きに斜めに走る細い線、板の 6 割ほど）
+                hq = _hash(seed + 11.0)
+                lat2 = (X[:, 0] - cc[0]) * math.cos(hq * 6 + 2.2) + (X[:, 2] - cc[2]) * math.sin(hq * 6 + 2.2)
+                quartz = (np.abs(lat2 + (X[:, 1] - cc[1]) * (0.5 + hq * 0.6) - (hq - 0.5) * 4) < 0.2) & (np.abs(n[:, 1]) < 0.8)
+                col[quartz] = ramp[np.clip(lv[quartz] + 1, 0, 4)]
             # 割れ（板ごとに 1〜2 本の斜めの筋）
             for j in range(2):
                 hx = _hash(seed + j * 7.1)

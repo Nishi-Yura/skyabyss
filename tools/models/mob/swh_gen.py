@@ -149,15 +149,19 @@ def slab(name, bone, mat, a0, a1, y0, y1, rfun, th=1.6, nu=5, nv=9, chamfer=0.7,
 
 def seam(name, bone, a, y0, y1, rfun, seed=0, r=0.55, inset=1.25, skip=None):
     """継ぎ目の光: 板の隙間の奥を、少し折れながら縦に走る筋。"""
-    pts = []
+    pts, rad = [], []
     n = 9
+    knot = 2 + int((_h(0, 6, seed) + 1) * 2.49)   # 光が溜まって太る所（筋ごとに違う高さ、2〜6）
     for i in range(n):
         y = y0 + (y1 - y0) * i / (n - 1)
         if skip and skip[0] < y < skip[1]:
             continue
         aa = a + (2.2 * _h(i, 3, seed) if 0 < i < n - 1 else 0.0)
         pts.append(wdir(aa) * (rfun(y) - inset) + P(0, y, 0))
-    return K.tube(name, bone, 'gl', pts, r * 0.8, 5)
+        # 太さ（12/15）: 両端は細く消え、途中は筋ごとに不揃い、溜まりの所だけ太い（どこも同じ太さの管にしない）
+        w = 0.34 if i in (0, n - 1) else (1.5 if i == knot else 0.78 + 0.3 * _h(i, 5, seed))
+        rad.append(r * 0.8 * w)
+    return K.tube(name, bone, 'gl', pts, rad, 5)
 
 
 def eye(name, bone, c, fwd, R):
@@ -174,6 +178,19 @@ def eye(name, bone, c, fwd, R):
     rad = [R * (0.34 if math.sin(2 * math.pi * k / 12) > 0.2 else 0.24) for k in range(13)]
     out.append(K.tube(name + '_lid', bone, 'fl', pts, rad, 5))
     return out
+
+
+# 段 3 の心臓の脈: (休めの回しの角度, 上下の向き) の折れ線と、点ごとの太さ。0 度 = 前。目は ±37 度前後と真ん中にある
+VEINS3 = (
+    (((-16, 1.15), (-24, 0.8), (-56, 0.3), (-64, -0.2), (-57, -0.75)), [0.4, 0.62, 0.7, 0.55, 0.3]),   # 左の幹: 上から左の目の外を回って下へ
+    (((-56, 0.3), (-71, 0.5), (-80, 0.15)), [0.5, 0.42, 0.24]),                                         # その枝: 左の後ろへ
+    (((21, 1.15), (31, 0.82), (59, 0.52), (65, 0.0), (55, -0.32)), [0.4, 0.6, 0.68, 0.52, 0.3]),        # 右の幹: 上から右の目の外へ
+    (((65, 0.0), (75, -0.42), (70, -0.95)), [0.48, 0.4, 0.22]),                                         # その枝: 右の下へ
+    (((-2, -0.66), (7, -0.9), (16, -1.2), (11, -1.5)), [0.3, 0.5, 0.46, 0.26]),                         # 大きい目の下: 心尖へ下りる短い脈
+    (((2, 1.3), (-5, 0.95), (-1, 0.66)), [0.5, 0.42, 0.24]),                                            # 大きい目の上: 大動脈の根から目へ
+    (((158, 1.0), (170, 0.6), (196, 0.2), (204, -0.4), (192, -0.9)), [0.4, 0.6, 0.68, 0.5, 0.3]),          # back trunk (the back of the heart was bare)
+    (((196, 0.2), (214, 0.45), (226, 0.1)), [0.48, 0.4, 0.22]),                                         # its branch
+)
 
 
 def on_ell(c, R, d, out=0.25):
@@ -325,10 +342,24 @@ def build(v=None, stage=None):
         big = P(-1.5, 13.5, -4.0)
         out += eye('eye0', 'core', big + P(0, 0, -3.4), P(0, 0.05, -1), 2.6)
         # 心臓の脈（光らない暗い管）
-        for j in range(6):
-            a = -60 + j * 24
-            pts = [on_ell(P(0, 15.0, -0.5), [8.0, 9.6, 7.4], wdir(a + 5 * _h(j, i, 7)) + P(0, (i - 2) * 0.5, 0), 0.0) for i in range(5)]
-            out.append(K.tube('vein%d' % j, 'heart_veins', 'vn', pts, [0.4, 0.6, 0.65, 0.55, 0.35], 5))
+        # 12/15: 等間隔の縦の 6 本は縞に見えたので、目をよけて斜めに走る幹 2 本・その枝 2 本・短い 2 本にした
+        flv = np.concatenate([np.asarray(q.V, float) for q in out if q.mat == 'fl' and q.bone == 'heart'])
+        hc = P(0, 15.0, -0.5)
+
+        def on_flesh(a, yy):
+            # the back of the heart is the atria and the aorta root, not the ellipsoid: sit on the outermost flesh vertex near this direction
+            d = K._unit(wdir(a) + P(0, yy, 0))
+            rel = flv - hc
+            along = rel @ d
+            near = np.linalg.norm(rel - np.outer(along, d), axis=1) < 1.7
+            return hc + d * ((float(along[near].max()) if near.any() else 8.0) + 0.7)   # +0.7: stand proud of the flesh like the front veins
+
+        for j, (way, rad) in enumerate(VEINS3):
+            if j >= 6:
+                pts = [on_flesh(a, yy) for a, yy in way]
+            else:
+                pts = [on_ell(hc, [8.0, 9.6, 7.4], wdir(a) + P(0, yy, 0), 0.0) for a, yy in way]
+            out.append(K.tube('vein%d' % j, 'heart_veins', 'vn', pts, rad, 5))
         # 骨の弓（鯨の顎の骨）: 鎖と一緒に chains の骨（旧のまま）。左右の 2 本を頂で組む
         for k, sd in ((0, 1), (1, -1)):
             pts = [P(sd * 0.0, 28.6, 0), P(sd * 5.0, 28.2, 0), P(sd * 9.6, 26.4, 0), P(sd * 12.6, 22.8, 0), P(sd * 13.4, 18.6, 0)]

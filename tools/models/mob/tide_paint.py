@@ -3,7 +3,7 @@
 
   python -I tools/models/mob/tide_paint.py pal [<出力.png>] [<段>]   # 配色の案の一覧
 色は docs/design/08 の 5.4 のまま: 殻は薄紫の真珠、珊瑚の赤の帯、紫の脈、フジツボは古い骨。
-光は 1 系統: 段 1・2 は青緑（目の虹彩・目のまわりの筋・割れ口の部屋・三日月の縁）、段 3 は白銀（三日月・目・水の滴）。
+光は 1 系統: 段 1・2 は青緑（目の虹彩・目のまわりの筋・割れ口の部屋・三日月の縁）、段 3 は白銀（三日月・目・水の滴。12/15: 昼でも読めるよう、芯は白・縁は青、三日月の体は青みの薄紫にした）。
 三日月は広い面を光らせない（暗い青緑の体に、光る縁と芯の線）。
 """
 from __future__ import annotations
@@ -27,10 +27,10 @@ SC = np.array([0.6, 14.2, 0.6])    # tide_gen.SC と同じ（殻の節の角度�
 
 GL = {1: [(30, 148, 158), (78, 212, 212), (194, 255, 250)],
       2: [(30, 148, 158), (78, 212, 212), (194, 255, 250)],
-      3: [(136, 158, 204), (200, 214, 244), (244, 248, 255)]}
+      3: [(96, 126, 204), (204, 220, 250), (250, 252, 255)]}   # [0] = blue edge of the light, [2] = white core
 CR = {1: [(34, 104, 116), (52, 140, 148), (82, 178, 182)],   # 体は明るめ（光らない）。暗いと実機で鉄に見えた
       2: [(34, 104, 116), (52, 140, 148), (82, 178, 182)],
-      3: [(112, 126, 166), (154, 170, 206), (198, 210, 236)]}
+      3: [(92, 108, 164), (130, 150, 204), (170, 188, 232)]}
 
 PALETTES = {
     1: {'name': '1 薄紫の真珠・珊瑚の赤・紫の脈（今の色）',
@@ -106,16 +106,22 @@ def painter_for(pal, stage=None):
             col = cr[lv]
             c = p.V.mean(0)
             rim = d < 0.28
-            col[rim] = gl[np.where(n[rim, 1] > 0.2, 2, 1)]
+            if stage == 3:
+                # stage 3: the whole bevel (the faces between the flat sides and the sharp edges) is the white light,
+                # so the lit edge reads at noon by colour alone (the emissive layer adds nothing in daylight)
+                rim = np.abs(n[:, 2]) < 0.85
+                col[rim] = gl[np.where(n[rim, 1] > -0.2, 2, 1)]
+            else:
+                col[rim] = gl[np.where(n[rim, 1] > 0.2, 2, 1)]
             glow[rim] = True
             # 芯の線: 前の面だけ、縁から一定の深さの細い線（広い面は光らせない）
             core = (d > 1.2) & (d < 1.45) & (n[:, 2] < -0.6)
-            col[core] = gl[0]
+            col[core] = gl[1 if stage == 3 else 0]
             glow[core] = True
             return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
         if mat == 'gl':
             col = gl[np.where(n @ L > 0.35, 2, 1)]
-            col[d < 0.22] = gl[0]
+            col[d < (0.1 if stage == 3 and nm.startswith('glow') else 0.22)] = gl[0]   # stage 3: thin veins stay pale
             glow[:] = True
             return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
         if mat == 'ey':
@@ -142,8 +148,14 @@ def painter_for(pal, stage=None):
             col = ramp[np.clip(lv, 1, top)]
             col[d < 0.3] = ramp[np.clip(lv[d < 0.3] + 1, 1, top)]
             ang = np.arctan2(X[:, 2] - c[2], X[:, 0] - c[0])
-            crack = np.abs(X[:, 1] - c[1] - 0.35 * np.sign(np.sin(ang * 3.0))) < 0.22
+            off = np.abs(X[:, 1] - c[1] - 0.35 * np.sign(np.sin(ang * 3.0)))
+            crack = off < 0.22
             col[crack] = gl[np.where(n[crack] @ L > 0.2, 2, 1)]
+            if stage == 3:
+                # stage 3: white crack with a blue edge on both sides (a white crack alone vanishes on the pale shell)
+                crack = off < 0.36
+                col[crack] = gl[0]
+                col[off < 0.17] = gl[2]
             glow[crack] = True
         elif mat == 'sh':
             rel = _rel(p, X)   # 節の中の 0〜1（割れて外れた欠片でも段 1 の同じ節と同じ絵）
