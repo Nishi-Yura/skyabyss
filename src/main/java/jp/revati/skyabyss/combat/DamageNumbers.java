@@ -25,8 +25,12 @@ public final class DamageNumbers {
     public static final int NORMAL = 0;
     public static final int SKILL = 1;
     public static final int KILL = 2;
+    // 続く傷 (燃える): 小さく薄い数字。火の傷は当てた人を持たないので、最後に傷を入れた人 (getKillCredit) へ送る
+    public static final int BURN = 3;
     // 粉の技の傷: POWDER + 粉の番号 (Element の並び)。数字は粉の色 (item/extra/PowderArts.COLORS)
     public static final int POWDER = 10;
+    // 属性のある技の傷: ELEMENT + 属性の番号 (rpg/skill/SkillElement の並び)。数字はその属性の色と記号 (docs/design/59 の 3.1。傷の計算は変えない)
+    public static final int ELEMENT = 20;
 
     private DamageNumbers() {
     }
@@ -60,13 +64,21 @@ public final class DamageNumbers {
     static void onDamage(LivingDamageEvent.Post event) {
         LivingEntity victim = event.getEntity();
         float amount = event.getNewDamage();
+        if (amount > 0 && !(victim instanceof Player) && !victim.level().isClientSide() && event.getSource().getEntity() == null
+                && event.getSource().is(net.minecraft.world.damagesource.DamageTypes.ON_FIRE)
+                && victim.getKillCredit() instanceof ServerPlayer igniter && !(igniter instanceof FakePlayer) && igniter.connection != null) {
+            PacketDistributor.sendToPlayer(igniter, new Payload(victim.getId(), victim.getX(), victim.getY() + victim.getBbHeight(), victim.getZ(), amount, BURN));
+            return;
+        }
         if (amount <= 0 || victim instanceof Player || victim.level().isClientSide()
                 || !(event.getSource().getEntity() instanceof ServerPlayer attacker) || attacker instanceof FakePlayer || attacker.connection == null) {
             return;
         }
         jp.revati.skyabyss.item.extra.Element powder = jp.revati.skyabyss.item.extra.PowderArts.dealing();
+        jp.revati.skyabyss.rpg.skill.Skill skill = jp.revati.skyabyss.rpg.skill.SkillActions.dealing();
+        jp.revati.skyabyss.rpg.skill.SkillElement element = jp.revati.skyabyss.rpg.skill.SkillElement.of(skill);
         int kind = powder != null ? POWDER + powder.ordinal()
-                : victim.isDeadOrDying() ? KILL : jp.revati.skyabyss.rpg.skill.SkillActions.dealing() != null ? SKILL : NORMAL;
+                : victim.isDeadOrDying() ? KILL : element != null ? ELEMENT + element.ordinal() : skill != null ? SKILL : NORMAL;
         PacketDistributor.sendToPlayer(attacker, new Payload(victim.getId(), victim.getX(), victim.getY() + victim.getBbHeight(), victim.getZ(), amount, kind));
     }
 }

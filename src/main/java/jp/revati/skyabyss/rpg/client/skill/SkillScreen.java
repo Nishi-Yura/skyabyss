@@ -1485,6 +1485,10 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             effect = Component.translatable("gui.skyabyss.skill.first").append(effect);
         }
         body.addAll(TextWrap.split(font, effect.withColor(TEXT), w));
+        Component elementLine = elementLine(s);
+        if (elementLine != null) {
+            body.addAll(TextWrap.split(font, elementLine, w));
+        }
         // 変異 (A08): 選んでいれば名前と形を添える
         Mutation mutation = jp.revati.skyabyss.rpg.skill.Mutation.of(s);
         if (mutation != null && d.mutations.containsKey(s.id)) {
@@ -2830,6 +2834,13 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         }
     }
 
+    // 属性の一行 (記号と名前。色は属性の色)。使う技だけ。属性のない技は出さない (docs/design/59 の 3.1)
+    private static Component elementLine(Skill s) {
+        jp.revati.skyabyss.rpg.skill.SkillElement e = s.active ? jp.revati.skyabyss.rpg.skill.SkillElement.of(s) : null;
+        return e == null ? null : Component.translatable("gui.skyabyss.skill.element_line",
+                Component.empty().append(e.mark()).append(" ").append(Component.translatable(e.nameKey()))).withColor(e.rgb());
+    }
+
     private List<Component> v2Lines(SkillData d, AbilityNode n, int level) {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable(n.nameKey(v2().key)).withColor(GOLD));
@@ -2885,7 +2896,13 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 int next = Math.min(n.skill.maxRank, Math.max(1, d.rank(n.skill)) + (d.hasNode(tree, n.id) ? 0 : 1));
                 lines.add(Component.translatable(n.skill.effectKey(), SkillRules.describeArgs(n.skill, next)).withColor(TEXT));
             }
-            case ACTIVE, PASSIVE, KEYSTONE -> lines.add(Component.translatable(n.skill.effectKey(), SkillRules.describeArgs(n.skill, Math.max(1, d.rank(n.skill)))).withColor(TEXT));
+            case ACTIVE, PASSIVE, KEYSTONE -> {
+                lines.add(Component.translatable(n.skill.effectKey(), SkillRules.describeArgs(n.skill, Math.max(1, d.rank(n.skill)))).withColor(TEXT));
+                Component elementLine = elementLine(n.skill);
+                if (elementLine != null) {
+                    lines.add(elementLine);
+                }
+            }
             default -> lines.add(Component.translatable(n.effectKey(key)).withColor(TEXT));
         }
         if (n.skill != null && n == t.skillNode(n.skill)) {
