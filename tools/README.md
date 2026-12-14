@@ -137,6 +137,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 | `timeout <秒>` | これを過ぎたら失敗として閉じる (既定 600) |
 | `cmd <コマンド>` | 統合サーバーで権限 4 で実行 (`/` はあってもなくても)。終わるまで待つ |
 | `camera [次元] <x> <y> <z> <yaw> <pitch>` | 体ごとそこへ置いて向きを決める (yaw 0=南 90=西 180=北 270=東、pitch 90=真下)。着くまで待つ。壁を抜けたいときは先に `cmd gamemode spectator` |
+| `camerahead [距離] [高さの割合]` | いちばん近い敵 (人とゾンビを除く) の頭の前へ置く。場所は当たりの箱から決める (距離の既定は背丈 × 1.2、高さの割合の既定は 0.85)。`lord_shots.py` の頭の寄りはこれ |
 | `look <yaw> <pitch>` | 向きだけ変える |
 | `waitchunks [最大 tick]` | まわりの描画が出そろうまで待つ (既定 600 tick まで) |
 | `wait <tick>` | 待つ |
@@ -361,6 +362,7 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 | 番兵長: `geo/entity/whalebone_captain.geo.json` / png / glowmask / animation | なし (今の geo が正本) | 直すときは geo とアトラスを直接編集する |
 | 苔這い (苔芋虫 B 案): geo / png / glowmask / animation | `tools/install/install_moss_crawler_b.py` (形の元は `rough/smooth_mob2.py` の `opt_b`。ラフの出力 `docs/review/smooth_mob_roughs2/moss_crawler/b/` も更新する) | 同じ物ができる |
 | `textures/gui/sky_vignette.png` | `tools/gen/ui/gen_vignette.py` | 同じ物ができる |
+| `textures/font/element.png`、`font/element.json`（技の属性の記号） | `tools/gen/ui/gen_element_glyphs.py` | 同じ物ができる |
 | 成長: `textures/gui/growth/{status,hud}.png`、`sounds/rpg/level_up.ogg` | `tools/gen/items/gen_growth_assets.py` | 同じ物ができる (ogg はバイト列だけ毎回変わるが、音は同じ)。画面の配置を変えたら `GrowthScreen.java` と値をそろえる |
 | 見る者: `geo/entity/watcher.geo.json`、`textures/entity/watcher{,_glowmask,_glint}.png`、`animations/entity/watcher.animation.json` | なし (今の geo が正本) | 直すときは geo とアトラスを直接編集する |
 | `sounds/prologue/*.ogg` (見る者の音) | `tools/gen/sound/gen_watcher_sounds.py` | 同じ物ができる |
@@ -446,8 +448,8 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ## 自己テスト
 
-`bash tools/dev/selftest_fresh.sh ["<段>"]` で新しい大陸のワールドに流す (全段で 1〜2 時間。段の絞り方は下の「開発の速い回し方」)。この書類の `SKYABYSS_SELFTEST=1 … ./gradlew runServer` も、`bash tools/dev/mc_run.sh runServer` (枠を通す) で流す。
-入口は `src/main/java/jp/revati/skyabyss/SelfTestRunner.java`。段を 1 tick に 1 つずつ流し、重い段のあとはサーバーが追いつくのを待つので、`max-tick-time` は既定の 60000 のままでよい。ログの `SELFTEST <名前> PASSED / FAILED` と最後の `SELFTEST PASSED / FAILED` (全部済むと `all steps done`) を見る。`SELFTEST runner:` の行に段ごとの時間。
+`bash tools/dev/selftest_fresh.sh ["<段>"]` で新しい大陸のワールドに流す (全段で 20〜30 分。最後に `[selftest_fresh] SELFTEST PASSED / FAILED` のまとめを出し、落ちた段があれば終了コード 1。段の絞り方は下の「開発の速い回し方」)。この書類の `SKYABYSS_SELFTEST=1 … ./gradlew runServer` も、`bash tools/dev/mc_run.sh runServer` (枠を通す) で流す。
+入口は `src/main/java/jp/revati/skyabyss/SelfTestRunner.java`。段を 1 tick に 1 つずつ流し、重い段のあとはサーバーが追いつくのを待つので、`max-tick-time` は既定の 60000 のままでよい。ログの `SELFTEST <名前> PASSED / FAILED` を見る (全部済むと `SELFTEST runner: all steps done`。サーバーは段が落ちても 0 で終わるので、合否は FAILED の行で数える)。`SELFTEST runner:` の行に段ごとの時間。
 
 ## 装備まわりの文と絵
 

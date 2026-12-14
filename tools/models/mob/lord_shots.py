@@ -17,7 +17,7 @@ ap.add_argument('tag')
 ap.add_argument('--cmd', default='skyabyss abyss boss {n} 0 - 40 9')
 ap.add_argument('--dist', type=float, default=11.0)
 ap.add_argument('--eye', type=float, default=2.5, help='足もとからのカメラの高さ（ブロック）')
-ap.add_argument('--head', default='0.5 -55.2 7.0 180 4', help='頭の寄りのカメラ')
+ap.add_argument('--head', default=None, help='頭の寄りのカメラ（x y z yaw pitch）。省くと camerahead（ゲームの中の当たりの箱から頭の前へ置く）')
 ap.add_argument('--headbone', default=None, help='頭の骨の名前。--mscale と組で、頭の寄りのカメラを骨の支点から置く')
 ap.add_argument('--mscale', type=float, default=2.0, help='描画の倍率（GuardRenderers の LowPolyGeoRenderer の数）')
 ap.add_argument('--hdist', type=float, default=3.5, help='頭の寄りのカメラの距離（ブロック）')
@@ -56,7 +56,7 @@ views = [('day_front', 0.5, cz + D, 180), ('day_side', 0.5 + D * 0.72, cz + D * 
          ('day_back', 0.5, cz - D, 0)]
 for nm, x, z, yaw in views:
     L += ['camera %.1f %.2f %.1f %d -4' % (x, y, z, yaw), 'wait %d' % (60 if nm == 'day_front' else 12), 'shot %s_%s' % (t, nm)]
-L += ['camera ' + a.head, 'wait 10', 'shot %s_day_head' % t]
+L += [('camera ' + a.head) if a.head else 'camerahead', 'wait 10', 'shot %s_day_head' % t]
 L += ['camera 0.5 %.2f %.1f 180 -2' % (y + 0.5, cz + D * 2.4), 'wait 10', 'shot %s_mid' % t]
 L += ['cmd time set midnight', 'camera 0.5 %.2f %.1f 180 -4' % (y, cz + D), 'wait 30', 'shot %s_night_front' % t, 'cmd time set noon']
 L += ['camera %.1f %.2f %.1f 135 -4' % (0.5 + D * 0.72, y, cz + D * 0.72), 'wait 10']

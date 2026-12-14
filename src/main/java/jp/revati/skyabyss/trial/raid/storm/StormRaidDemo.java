@@ -58,6 +58,28 @@ public final class StormRaidDemo {
         }
         room = null;
         ctx = null;
+        releaseForced();
+    }
+
+    // show で読み込んだままにした塊。次の show と off で外す (外し忘れると、その世界で読み込まれ続ける)
+    private static final java.util.List<net.minecraft.world.level.ChunkPos> FORCED = new java.util.ArrayList<>();
+    private static ServerLevel forcedIn;
+
+    private static void force(ServerLevel lv, int cx, int cz) {
+        if (lv.setChunkForced(cx, cz, true)) {
+            forcedIn = lv;
+            FORCED.add(new net.minecraft.world.level.ChunkPos(cx, cz));
+        }
+    }
+
+    private static void releaseForced() {
+        if (forcedIn != null) {
+            for (net.minecraft.world.level.ChunkPos c : FORCED) {
+                forcedIn.setChunkForced(c.x, c.z, false);
+            }
+        }
+        FORCED.clear();
+        forcedIn = null;
     }
 
     private static void show(ServerLevel lv, String id) {
@@ -74,7 +96,7 @@ public final class StormRaidDemo {
         };
         for (int cx = (x - 24) >> 4; cx <= (x + 24) >> 4; cx++) {
             for (int cz = (5000 - 40) >> 4; cz <= (5000 + 40) >> 4; cz++) {
-                lv.setChunkForced(cx, cz, true);
+                force(lv, cx, cz);
             }
         }
         try {

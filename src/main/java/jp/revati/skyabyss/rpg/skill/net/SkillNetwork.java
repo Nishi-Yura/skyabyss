@@ -93,7 +93,9 @@ public final class SkillNetwork {
                 .playToServer(SkillLoadoutPayload.TYPE, SkillLoadoutPayload.STREAM_CODEC, (payload, context) -> {
                     if (context.player() instanceof ServerPlayer player) {
                         if (payload.save()) {
-                            SkillManager.saveLoadout(player, payload.index());
+                            if (!SkillManager.saveLoadout(player, payload.index())) {
+                                return;
+                            }
                             Notice.bar(player, ModText.lore("message.skyabyss.skill.loadout_saved", payload.index() + 1));
                         } else {
                             SkillManager.LoadoutResult r = SkillManager.loadLoadout(player, payload.index());

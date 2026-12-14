@@ -120,7 +120,8 @@ public final class PlaySelfTest {
         int ok = 0;
         int skipped = 0;
         for (String name : PlayPlaces.names()) {
-            if (name.startsWith("abyss-depth-") || name.equals("abyss") || name.equals("overworld")) {
+            // 巨神の名前だけ (whale など) は背へ乗せるだけで、立つ場所を引かない (PlayPlaces.go が Playtest.board を呼ぶ)
+            if (name.startsWith("abyss-depth-") || name.equals("abyss") || name.equals("overworld") || Playtest.index(name) >= 0) {
                 continue;
             }
             if (PlayPlaces.spot(server, name) != null) {

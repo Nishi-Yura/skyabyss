@@ -534,13 +534,46 @@ public final class ShotRunner {
                 }
                 return pending.isDone();
             }
-            case "camera" -> {
+            case "camera", "camerahead" -> {
                 // camera [次元] x y z yaw pitch : 体ごと置く (観戦の姿にしておくと壁を抜ける。cmd gamemode spectator)
+                // camerahead [距離] [高さの割合] : いちばん近い敵 (人とゾンビを除く) の頭の前へ置く。場所はゲームの中の当たりの箱から決める
+                //   (模型の倍率や骨の位置を当てずに済む)。距離の既定は背丈 × 1.2 (2.5 以上)、高さの割合の既定は 0.85 (足もと 0 〜 頭の上 1)
                 if (first) {
-                    int o = line.args().length >= 6 ? 1 : 0;
-                    ResourceKey<Level> dim = o == 1 ? ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(line.arg(0))) : null;
-                    double x = line.doubleArg(o), y = line.doubleArg(o + 1), z = line.doubleArg(o + 2);
-                    float yaw = (float) line.doubleArg(o + 3), pitch = (float) line.doubleArg(o + 4);
+                    double x, y, z;
+                    float yaw, pitch;
+                    ResourceKey<Level> dim = null;
+                    if (line.op().equals("camerahead")) {
+                        net.minecraft.world.entity.LivingEntity foe = null;
+                        double best = Double.MAX_VALUE;
+                        for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+                            if (e instanceof net.minecraft.world.entity.LivingEntity le && !(e instanceof net.minecraft.world.entity.player.Player)
+                                    && e.getType() != net.minecraft.world.entity.EntityType.ZOMBIE && e.distanceToSqr(mc.player) < best) {
+                                best = e.distanceToSqr(mc.player);
+                                foe = le;
+                            }
+                        }
+                        if (foe == null) {
+                            throw new IllegalStateException("camerahead: no mob near the camera");
+                        }
+                        double h = foe.getBbHeight();
+                        double dist = line.args().length > 0 ? line.doubleArg(0) : Math.max(2.5, h * 1.2);
+                        double up = line.args().length > 1 ? line.doubleArg(1) : 0.85;
+                        float face = foe.yBodyRot;
+                        double rad = Math.toRadians(face);
+                        x = foe.getX() - Math.sin(rad) * dist;
+                        z = foe.getZ() + Math.cos(rad) * dist;
+                        y = foe.getY() + h * up - 1.62;
+                        yaw = face + 180f;
+                        pitch = 2f;
+                    } else {
+                        int o = line.args().length >= 6 ? 1 : 0;
+                        dim = o == 1 ? ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(line.arg(0))) : null;
+                        x = line.doubleArg(o);
+                        y = line.doubleArg(o + 1);
+                        z = line.doubleArg(o + 2);
+                        yaw = (float) line.doubleArg(o + 3);
+                        pitch = (float) line.doubleArg(o + 4);
+                    }
                     cameraTarget = new Vec3(x, y, z);
                     cameraDim = dim != null ? dim : mc.level.dimension();
                     ResourceKey<Level> target = cameraDim;

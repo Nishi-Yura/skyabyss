@@ -35,8 +35,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 // 各系統を 1 tick に 1 つずつ順に流す (重いものは系統の中をさらに何 tick かに分ける)。
 // 1 tick にまとめて動かすと、サーバーのウォッチドッグ (max-tick-time=60000) に止められるため。
 // 重い段のあとは、サーバーが予定の時刻に追いつくまで次の段を待つ (下の onServerTick)。
-// 結果の行 (SELFTEST <名前> PASSED / FAILED) は各系統が書く。最後のまとめ (SELFTEST PASSED / FAILED) と
-// サーバーを止めるのは岩鯨の背の自己テスト (TitanBackSelfTest) の最後の段
+// 結果の行 (SELFTEST <名前> PASSED / FAILED) は各系統が書く。全部済むと「SELFTEST runner: all steps done」を書いてサーバーを止める
+// (落ちた段があっても終了コードは 0。まとめと終了コードは tools/dev/selftest_fresh.sh がログから数えて出す)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class SelfTestRunner {
     // 一段: 前の段が終わってから waitBefore tick 待って、action を毎 tick 呼ぶ。true を返したら次の段へ

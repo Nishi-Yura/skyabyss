@@ -317,19 +317,20 @@ public final class StormMobSelfTest {
         Pig pig = make(level, EntityType.PIG, top(floor), made);
         pig.setNoAi(true);
         BlockPos rod = floor.offset(2, 1, 0);
-        level.setBlock(rod, Blocks.LIGHTNING_ROD.defaultBlockState(), 3);
-        if (StormRods.find(level, pig.position(), 3.0) == null) {
-            notes.add("ring-to-rod skipped: StormRods does not see a vanilla lightning rod (the real rod block replaced the stub)");
-        } else {
-            float hp = pig.getHealth();
+        // 柱は StormRods に登録したものだけが雷を引く (バニラの避雷針は見ない)。試しの柱を登録し、終わったら外す
+        StormRods.register(level, rod);
+        try {
+            check(failures, StormRods.find(level, pig.position(), 3.0) != null, "the test rod is not found within 3 of the target");
+            float before = pig.getHealth();
             sup.callAt(pig);
             check(failures, sup.lastCall != null && sup.lastCall.distanceTo(pig.position()) < 1e-6, "supplicant calls at the target's feet");
             for (int i = 0; i < ThunderSupplicant.RING_TICKS + 1; i++) {
                 StormStrike.tick(level);
             }
-            check(failures, pig.getHealth() == hp, "bolt goes to the rod within 3 (pig hp " + pig.getHealth() + ")");
+            check(failures, pig.getHealth() == before, "bolt goes to the rod within 3 (pig hp " + pig.getHealth() + ")");
+        } finally {
+            StormRods.unregister(level, rod);
         }
-        level.setBlock(rod, Blocks.AIR.defaultBlockState(), 3);
         pig.invulnerableTime = 0;
         float hp = pig.getHealth();
         sup.callAt(pig);
