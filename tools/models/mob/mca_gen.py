@@ -176,8 +176,22 @@ def yoke_parts():
             (-13.0, 30.0, -33.0), (13.0, 30.0, -33.0), 2.0, 2.0)]
 
 
+HAND = ROOT / 'tools/sources/mount_carriage_mesh/hand_1215.json'   # Blockbench で動かした頂点の位置（正本 mca_hand2 と同じ）
+
+
 def build(v=None, stage=None):
-    return cart_parts() + wheel_parts() + horse_parts('a_', 8.8) + horse_parts('b_', -8.8) + yoke_parts()
+    F = cart_parts() + wheel_parts() + horse_parts('a_', 8.8) + horse_parts('b_', -8.8) + yoke_parts()
+    # 12/15: Blockbench の手直しを表から入れ、設計と正本の差を 0 にする（設計から作り直しても手直しが残る）。
+    # 形を変えて頂点の数が変わった部品は表と合わないので止まる（その部品の行を表から消して、手直しをやり直す）
+    if HAND.exists():
+        tab = json.loads(HAND.read_text(encoding='utf-8'))
+        for p in F:
+            t = tab.get(p.name)
+            if t:
+                assert t['n'] == len(p.V) and abs(t['s'] - float(np.abs(p.V).sum())) < 0.02, 'hand_1215.json: %s の頂点の数が違う' % p.name
+                for i, x, y, z in t['v']:
+                    p.V[int(i)] = (x, y, z)
+    return F
 
 
 def tri_count(F):

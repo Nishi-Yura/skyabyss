@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -95,23 +96,47 @@ def leg_parts():
     for nm, x, z, kx, kz in (('fl', 4.6, -13.6, 10.0, -14.6), ('fr', -4.6, -13.6, -10.0, -14.6), ('bl', 4.6, 3.6, 10.2, 3.0), ('br', -4.6, 3.6, -10.2, 3.0)):
         up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
         s = np.sign(x)
+        fr = nm[0] == 'f'
         top = P(x * 0.6, 18.4, z)
         knee = P(kx, 12.4, kz)
-        # 上: 胴から横へ張り、膝で下へ折れる（肘の瘤）
-        out.append(K.tube('upper_' + nm, up, 'sc', [top, P(x + 2.6 * s, 16.6, z - 0.3), knee + P(0.6 * s, 0.6, 0)], [3.4, 2.9, 2.6], 8))
-        out.append(K.blob('elbow_' + nm, lo, 'sc', knee, [2.7, 2.5, 2.7], 8, 5))
-        # 下: 前腕は真下へ、指は前へ広がり爪は黄色
-        out.append(K.tube('fore_' + nm, lo, 'sc', [knee + P(0, -0.6, 0), knee + P(0, -6.0, -0.1), P(kx, 2.2, kz - 0.2)], [2.2, 1.9, 2.0], 7))
-        out.append(K.blob('foot_' + nm, lo, 'sc', P(kx, 1.0, kz - 0.6), [2.6, 1.0, 2.6], 8, 4))
-        for j, dx in enumerate((-1.6, 0.0, 1.6)):
-            b0 = P(kx + dx, 1.0, kz - 2.0)
-            out.append(K.tube('toe_%s%d' % (nm, j), lo, 'sc', [b0, b0 + P(dx * 0.4, -0.2, -1.6)], [0.7, 0.55], 5))
-            out.append(K.tube('claw_%s%d' % (nm, j), lo, 'te', [b0 + P(dx * 0.4, -0.2, -1.4), b0 + P(dx * 0.55, -0.8, -2.8)], [0.5, 0.0], 4, tip1=True))
+        # 12/15 作り直し: 太さの変わらない棒が真下へ下りる机の脚だったので、蜥蜴の這う脚にした。
+        # 上: 肩（腰）の筋の瘤が胴の脇から張り出し、肘（膝）へ細る。後ろ脚の腿は前より太い
+        out.append(K.tube('upper_' + nm, up, 'sc', [top, P(x + 2.4 * s, 17.3, z - 0.3), P(kx - 1.7 * s, 14.8, kz), knee + P(0.6 * s, 0.4, 0)],
+                          [3.7, 3.5, 2.8, 2.3] if fr else [4.4, 4.1, 3.1, 2.5], 8))
+        # 肘は後ろへ、膝は前へ尖る（関節の向きで前脚と後ろ脚が見分けられる）
+        out.append(K.blob('elbow_' + nm, lo, 'sc', knee + P(0.5 * s, 0.4, 0.7 if fr else -0.7), [2.3, 2.1, 2.6], 8, 5))
+        # 下: 肘から外・前（後ろ脚は外・後ろ）へ斜めに下り、手首で細る
+        wrist = P(kx + 1.5 * s, 2.7, kz + (-1.7 if fr else 1.3))
+        out.append(K.tube('fore_' + nm, lo, 'sc', [knee + P(0, -0.4, 0), P(kx + 1.0 * s, 7.3, kz + (-0.5 if fr else 1.0)), wrist], [2.5, 2.05, 1.3], 7))
+        # 足: 平たく広い掌を外へ 18 度開き、4 本の長い指を扇に広げる。爪は長く下へ曲がる
+        fc = wrist + P(0.3 * s, -1.6, -1.2)
+        out.append(K.blob('foot_' + nm, lo, 'sc', fc, [2.4, 0.95, 2.7], 8, 4))
+        for j, (deg, ln) in enumerate(((-46, 2.0), (-15, 2.7), (15, 2.9), (46, 2.3))):
+            t = math.radians(deg * s + 18 * s)
+            dv = P(math.sin(t), 0, -math.cos(t))
+            b0 = fc + dv * 1.5 + P(0, 0.05, 0)
+            tip = b0 + dv * ln + P(0, -0.25, 0)
+            out.append(K.tube('toe_%s%d' % (nm, j), lo, 'sc', [b0, tip], [0.72, 0.5], 5))
+            out.append(K.tube('claw_%s%d' % (nm, j), lo, 'te', [tip - dv * 0.2, tip + dv * 1.3 + P(0, -0.55, 0)], [0.48, 0.0], 4, tip1=True))
     return out
 
 
+HAND = ROOT / 'tools/sources/mount_great_lizard_mesh/hand_1215.json'   # Blockbench で動かした頂点の位置（正本 mgl_hand1 + mgl_legs_hand1 と同じ）
+
+
 def build(v=None, stage=None):
-    return body_parts() + head_parts() + tail_parts() + leg_parts()
+    F = body_parts() + head_parts() + tail_parts() + leg_parts()
+    # 12/15: Blockbench の手直しを表から入れ、設計と正本の差を 0 にする（設計から作り直しても手直しが残る）。
+    # 形を変えて頂点の数が変わった部品は表と合わないので止まる（その部品の行を表から消して、手直しをやり直す）
+    if HAND.exists():
+        tab = json.loads(HAND.read_text(encoding='utf-8'))
+        for p in F:
+            t = tab.get(p.name)
+            if t:
+                assert t['n'] == len(p.V) and abs(t['s'] - float(np.abs(p.V).sum())) < 0.02, 'hand_1215.json: %s の頂点の数が違う' % p.name
+                for i, x, y, z in t['v']:
+                    p.V[int(i)] = (x, y, z)
+    return F
 
 
 def tri_count(F):

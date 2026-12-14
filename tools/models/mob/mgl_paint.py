@@ -48,9 +48,35 @@ def painter_for(pal, stage=None):
         if mat == 'sc':
             lv = np.clip(np.where(n @ L > 0.35, 3, np.where(n @ L > -0.05, 2, 1)), 0, top)
             col = ramp[lv]
-            # 背の濃い横縞（z に沿って 5 の周期）、腹は黄土
-            band = (n[:, 1] > 0.2) & (np.abs((X[:, 2] + 40.0) % 5.0 - 2.5) < 0.9)
-            col[band] = np.array(pal['dk'])[np.clip(lv[band] - 1, 0, 2)]
+            trunk = nm.startswith(('torso', 'hips', 'neck', 'tail'))
+            limb = nm.startswith(('upper', 'elbow', 'fore', 'foot', 'toe'))
+            band = np.zeros(k, bool)
+            if trunk:
+                # 12/15: 細い縞は遠目に見えず緑一色だったので、背で太く脇腹へ下りるほど細る楔の帯にした（大蜥蜴の鞍の斑）。
+                # 帯の間の脇腹には黄土の丸い斑が 1 列（帯と交互）
+                lo_y, hi_y = float(p.V[:, 1].min()), float(p.V[:, 1].max())
+                t = np.clip((X[:, 1] - lo_y) / max(hi_y - lo_y, 1e-3), 0, 1)
+                ph = (X[:, 2] + 40.0) % 7.5 - 3.75
+                band = (np.abs(ph) < 0.35 + 1.75 * np.clip((t - 0.3) / 0.7, 0, 1)) & (t > 0.3)
+                col[band] = np.array(pal['dk'])[np.clip(lv[band] - 1, 0, 2)]
+                ph2 = (X[:, 2] + 40.0 + 3.75) % 7.5 - 3.75
+                spot = (ph2 ** 2 + ((t - 0.5) * (hi_y - lo_y)) ** 2 < 0.85 ** 2) & (np.abs(n[:, 0]) > 0.45) & ~nm.startswith('tail3')
+                col[spot] = np.array(pal['be'])[np.clip(lv[spot] + 1, 0, 3)]
+                low = (t < 0.3) & (n[:, 1] > -0.25)   # 脇腹の下は一段明るい（腹の黄土へつなぐ）
+                col[low] = ramp[np.clip(lv[low] + 1, 0, top)]
+            elif limb:
+                # 脚: 長さに沿って濃い輪（上腕・腿は太い輪が 2 本、前腕・脛は細い輪が 3 本）
+                c0 = p.V.mean(0)
+                ax = np.linalg.svd(p.V - c0, full_matrices=False)[2][0]
+                u = (X - c0) @ ax
+                per = 4.6 if nm.startswith('upper') else 3.3
+                band = (np.abs(u % per - per * 0.5) < (0.62 if nm.startswith('upper') else 0.4)) & nm.startswith(('upper', 'fore'))
+                col[band] = np.array(pal['dk'])[np.clip(lv[band] - 1, 0, 2)]
+            elif nm.startswith(('skull', 'snout')):
+                # 頭: 目を通って鼻へ走る濃い筋（脇の面だけ）
+                yy = X[:, 1] - float(p.V[:, 1].mean())
+                band = (np.abs(yy - 0.5) < 0.42) & (np.abs(n[:, 0]) > 0.55)
+                col[band] = np.array(pal['dk'])[np.clip(lv[band] - 1, 0, 2)]
             belly = (n[:, 1] < -0.4) & nm.startswith(('torso', 'hips', 'neck', 'tail', 'snout', 'skull'))
             col[belly] = np.array(pal['be'])[np.clip(lv[belly], 0, 3)]
             # 鱗の目（面の縁を一段明るく）
