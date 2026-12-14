@@ -23,10 +23,10 @@ PARTS = [
     # 鈴（小さな冠、すぐ丸く張る肩、まっすぐな胴、裾で開く。角は落とす）
     ("bell_crown", "bronze", [11, 40, -2], [15, 42, 2], "plain"),
     ("bell_shoulder_a", "bronze", [9, 38, -3], [17, 40, 3], "plain"),
-    ("bell_shoulder_b", "bronze", [10, 38, -4], [16, 40, 4], "plain"),
+    ("bell_shoulder_b", "bronze", [10, 37.98, -4], [16, 40.02, 4], "plain"),
     ("bell_body_a", "bronze", [8, 31, -4], [18, 38, 4], "grad"),
-    ("bell_body_b", "bronze", [9, 31, -5], [17, 38, 5], "grad"),
+    ("bell_body_b", "bronze", [9, 30.98, -5], [17, 38.02, 5], "grad"),
     ("bell_lip_a", "bronze", [7, 28, -5], [19, 31, 5], "grad"),
-    ("bell_lip_b", "bronze", [8, 28, -6], [18, 31, 6], "grad"),
+    ("bell_lip_b", "bronze", [8, 27.98, -6], [18, 31.02, 6], "grad"),
     ("clapper_glow", "sky", [11, 24, -2], [15, 28, 2], "gem"),
 ]

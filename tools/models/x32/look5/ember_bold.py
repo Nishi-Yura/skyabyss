@@ -271,7 +271,7 @@ def ember_ash_knife():
 def ember_war_axe():
     """灰の戦斧（エピック）: 鉄の頬から +x に三日月の刃、刃先は焼けたまま橙に光り、縁が炎の形に三つの歯で波打つ（歯の先が光る）。背は焼き物の重り"""
     m = M('ember_war_axe')
-    haft(m, -14, 2, 33, bands=(11,))
+    haft(m, -14, 2, 32.3, bands=(11,))  # 12/14 Blockbench: 軸の頭を 33 → 32.3（斧の頭の上へ突き抜けていた）
     axe_head(m, 7.5, 10.25)
     for k, a in enumerate((-40, 0, 40)):
         ra = math.radians(a)

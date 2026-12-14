@@ -346,6 +346,7 @@ def wild_deep_eye_staff():
     瞳が雷の色。輪は二本の腕で杖に留まる
     ※ 2026-11-21 に Blockbench で手を入れた（節をつないだ絞りの輪を一本の輪の帯のメッシュに替え、六枚の羽根を互い違いに前後へ傾けた）。メッシュの形と UV はスクリプト（al_gen.py）で作って MCP で置き、UV は書き出した .bbmodel にスクリプトで入れた。正本は tools/models/x32/wild_deep_eye_staff.bbmodel。この関数から prep し直すと手入れが消える。同日、取り込み済みの絵に Blockbench の筆で描き足した（輪の外の縁に明るい真鍮と内の縁に影、羽根の上の縁に明るい線）。画素は塗りの計画をスクリプト（paint_plan.py）で決め、paint_with_brush で 1 画素ずつ打った"""
     m = M('wild_deep_eye_staff')
+    # 12/14 Blockbench: 正本の軸の頭を 37.405 → 36.6（襟の中で止める。襟の上へ突き抜けていた）。正本の軸は 11/21 の手直しでここの 28 より長い
     staff(m, 28)
     m.arc('ring', B, (0, 34), 4, 0, 360, 12, [1.1] * 12, 1.6, 3, 5)
     for k in range(6):
