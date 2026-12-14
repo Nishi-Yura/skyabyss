@@ -22,7 +22,13 @@ public final class FoeLevelClient {
     public static void receive(FoeLevel.Payload p) {
         check();
         if (LEVELS.size() > 4096) {
-            LEVELS.clear();
+            // もういない体の行だけ捨てる (全部捨てると、見えている敵の Lv が見え直すまで消える)
+            ClientLevel level = of;
+            if (level == null) {
+                LEVELS.clear();
+            } else {
+                LEVELS.keySet().removeIf(id -> level.getEntity(id) == null);
+            }
         }
         LEVELS.put(p.entityId(), p.level());
     }
