@@ -157,11 +157,20 @@ public final class SiteAudit {
         Report one = new Report();
         BuildAudit.scan(g, box, label, one);
         // 枠は部品の外へ 3 マス広い。範囲の外の戸・向きのある物 (近くの村の家の戸・かまど) は、この Mod の部品ではないので数えない
+        // はしごを持たない部品 (荷車の傍らの道など) の枠に入ったはしごは、隣の建物のもの。出口が枠の外にあって LADDER_TOP と出た (12/14、世界の種しだい)
+        boolean hasLadder = false;
+        for (Blueprint.Cell c : bp.cells) {
+            hasLadder |= c.state().getBlock() instanceof net.minecraft.world.level.block.LadderBlock;
+        }
         for (Finding f : one.findings) {
-            boolean foreign = (f.kind().startsWith("DOOR_") || f.kind().equals("ATTACH_FACING")) && f.pos() != null
+            boolean outside = f.pos() != null
                     && (f.pos().getX() < r[0] || f.pos().getX() > r[2] || f.pos().getZ() < r[1] || f.pos().getZ() > r[3]);
+            boolean foreign = (f.kind().startsWith("DOOR_") || f.kind().equals("ATTACH_FACING")) && outside;
+            foreign |= f.kind().startsWith("LADDER_") && f.pos() != null && (outside || !hasLadder);
             if (foreign) {
-                rep.suppressed.add(f + " [outside the part: a neighbouring vanilla structure]");
+                rep.suppressed.add(f + (f.kind().startsWith("LADDER_")
+                        ? " [a ladder this part did not place: a neighbouring structure]"
+                        : " [outside the part: a neighbouring vanilla structure]"));
             } else {
                 rep.add(f);
             }
