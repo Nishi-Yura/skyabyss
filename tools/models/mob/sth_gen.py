@@ -400,7 +400,46 @@ def arcs_left():
     return out
 
 
-def build(v=None, stage=None):
+def smalls(stage):
+    """12/15 second-size shapes on the dark heart: a bird's breastbone. A keel down the front under the core, three thin
+    ribs a side that leave the keel and wrap each lobe to the back, a row of small vertebra knobs down the back.
+    Stage 3: the storm has snapped half of the ribs (short stubs with a point)."""
+    lob = [lobe('lobe_l', *LOBES[0]), lobe('lobe_r', *LOBES[1])]
+    cloud = np.concatenate([np.asarray(q.V, float) for q in lob])
+    c0 = P(0.0, 16.4, -0.3)
+
+    def surf(d, out_=0.0):
+        d = K._unit(d)
+        rel = cloud - c0
+        along = rel @ d
+        near = np.linalg.norm(rel - np.outer(along, d), axis=1) < 1.5
+        return c0 + d * ((float(along[near].max()) if near.any() else 4.5) + out_)
+    out = []
+    kp = [surf(P(0, -0.30, -1), 0.0), surf(P(0, -0.62, -0.8), 0.45), surf(P(0, -0.95, -0.4), 0.75), surf(P(0, -1, 0.05), 0.5), surf(P(0, -0.8, 0.5), -0.1)]
+    out.append(K.tube('keel', 'heart', 'bo', kp, [0.4, 0.62, 0.7, 0.55, 0.3], 5, flat=0.5, up=(1, 0, 0)))
+    snapped = {(-1, 1), (1, 0), (1, 2)} if stage == 3 else set()
+    for sx in (-1, 1):
+        for k, yk in enumerate((-0.08, -0.36, -0.66)):
+            pts = []
+            n = 6
+            for i in range(n):
+                phi = math.radians(22 + (150 - 14 * k) * i / (n - 1))
+                rise = 0.16 * math.sin(math.pi * i / (n - 1)) + 0.05 * _h(k, i, 51 + sx)
+                pts.append(surf(P(sx * math.sin(phi), yk + rise, -math.cos(phi)), 0.12 if 0 < i < n - 1 else -0.25))
+            nm = 'rib_%s%d' % ('l' if sx < 0 else 'r', k)
+            r = 0.4 - 0.04 * k
+            if (sx, k) in snapped:
+                out.append(K.tube(nm, 'heart', 'bo', pts[:3] + [pts[2] + (pts[2] - pts[1]) * 0.45 + P(0, 0.5, 0)], [r, r, r * 0.8, 0.0], 5, tip1=True))
+            else:
+                out.append(K.tube(nm, 'heart', 'bo', pts, [r * 0.8, r, r, r, r * 0.9, r * 0.6], 5))
+    for j, yy in enumerate((0.55, 0.2, -0.15, -0.5)):
+        c = surf(P(0.04 * (j % 2), yy, 1), -0.25)
+        rr = 0.85 - 0.1 * j
+        out.append(K.blob('vert%d' % j, 'heart', 'bo', c, [rr, rr * 0.8, rr], 6, 4))
+    return out
+
+
+def _build_base(v=None, stage=None):
     stage = stage or STAGE
     if stage == 3:
         POSES[3] = POSE3['C'] if V3 == 'D' else POSE3[V3]
@@ -421,6 +460,12 @@ def build(v=None, stage=None):
             al = arcs_left()
             out += al + _mirror(al, {'wing_l': 'wing_r'})
     return out
+
+
+def build(v=None, stage=None):
+    """The start shape with the 12/15 add-on parts (the canonical .bbmodel lists hold the hand-edited copies)."""
+    stage = stage or STAGE
+    return _build_base(v, stage) + smalls(stage)
 
 
 def tri_count(F):
@@ -450,6 +495,9 @@ if __name__ == '__main__':
         sil_sheet(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'docs/review/heart_pet_up/storm_sil_1206.png'))
     elif cmd == 'bb':
         STAGE = int(sys.argv[2])
-        F = build(None, STAGE)
+        F = _build_base(None, STAGE)   # base only: the add-ons come from the hand-edited part files
         K.to_bb(F, skeleton(STAGE), sys.argv[3], name='storm_heart_p%d' % STAGE)
         print('parts', len(F), 'tris', tri_count(F))
+    elif cmd == 'part':   # add-on parts of one stage: part <stage> <function> <out>
+        STAGE = int(sys.argv[2])
+        K.to_bb(globals()[sys.argv[3]](STAGE), skeleton(STAGE), sys.argv[4], name='storm_heart_p%d_%s' % (STAGE, sys.argv[3]))

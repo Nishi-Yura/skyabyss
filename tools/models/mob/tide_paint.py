@@ -209,8 +209,15 @@ def painter_for(pal, stage=None):
                 col[n[:, 1] < -0.25] = ramp[1]
             else:
                 # 真珠の肉の層: 横に波打つ細い帯（一段暗い）
-                y = X[:, 1] + 0.6 * np.sin(X[:, 0] * 0.55 + X[:, 2] * 0.4)
-                layer = np.abs((y % 2.8) - 1.4) > 1.22
+                # 12/15: the level lines crossed the facets and read as bricks. Muscle fibres instead: they run from the crown
+                # down to the apex with a slow twist, broken into strokes, a lit crest beside each
+                ang = np.arctan2(X[:, 2] - HC[2], X[:, 0] - HC[0])
+                wave = np.sin(ang * 6.0 + X[:, 1] * 0.34 + 1.2 * np.sin(ang * 2.0 + X[:, 1] * 0.21))
+                stroke = np.sin(np.floor(X[:, 1] / 3.4) * 12.9898 + np.floor(ang * 1.9) * 78.233) * 43758.5453
+                stroke = (stroke - np.floor(stroke)) > 0.3
+                layer = (np.abs(wave) < 0.2) & stroke
+                crest = (wave > 0.2) & (wave < 0.42) & stroke & (n[:, 1] > -0.4)
+                col[crest] = ramp[np.clip(lv[crest] + 1, 0, 3)]
                 col[layer] = ramp[np.clip(lv[layer] - 1, 0, 3)]
                 # 上の方の珊瑚の赤の斑（冠の根元に集める）
                 rel = X - HC

@@ -66,6 +66,7 @@
 python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly_roughs/bone_sentinel_shield_mesh.json:docs/review/lowpoly_roughs/bone_sentinel_shield_atlas.png:bone_sentinel_shield:socket_off
 ```
 
+- 心臓に部品を足す（12/15）: `python -I tools/models/mob/<swh|tide|emh|sth>_gen.py part <段> <関数> <出力.bbmodel>`（関数は `smalls`・`jaws`）で足す分だけの .bbmodel を作り、Blockbench で直して書き出し、`lordmesh.py <名前>_p<段> make <正本>,…,<足し> <作業>` の並びの最後に足す。作り直した .bbmodel は別の名前で書く（同じパスだと Blockbench は開いている古いタブを前に出すだけ）。雷翼・余燼は install のあと `python -I tools/models/mob/heart_glow_bake.py [storm] [ember]`
 - 敵のメッシュを Blockbench で直す往復（12/04〜）: `tools/models/mob/meshkit.py`。骨の王の見本: `python -I tools/models/mob/kbm_gen.py bb A <出発点.bbmodel>` → `kbm.py open <出発点>`（起動中の Blockbench.exe に渡すと free 形式のメッシュで開く。開いている名前と同じファイルは古いタブを使い回すので、毎回新しい名前で）→ MCP の `move_mesh_vertices` で直し `export_model`（codec project）→ `kbm.py make <書き出し>[,<足し>] <作業>` → `kbm.py install <作業>`（`box_models.txt` から外して install_lowpoly）。正本は `docs/review/mob_rebuild/kbm_work/kbm*.bbmodel`。`gen_abyss_boss_models.py`・`install_boss_split.py` を流すと骨の王のメッシュが古い版で上書きされる。
 - 王ごとの道具は同じ形: 灰の王 `kam_gen.py`・`kam_paint.py`・`kam.py`、塩の王 `ksm_*`、影の王 `kshm_*`、雷の王 `kstm_*`（新しい王は skeleton_1204.json を今の geo から書き出して始める。部品だけ直すときはその部品だけを to_bb で書き出し Blockbench を通して make に後ろから足す）（12/04）。make は後に渡した .bbmodel が同じ名前の部品を置き換える（直した部品だけを別ファイルで渡せる）。周ごとの骨の支点は `tools/sources/king_<名>_mesh/skeleton_1204.json`。
 - 敵アニメの作り込み（12/04〜）: 台本は `tools/models/mob/anims/<名前>.py`（小道具 `animkit.py`: easing つきキー・`enrich_all_hurts` で薄い被弾を 4 段に）。新しい動作 `notice`・`fidget` は種の動作の並びに足すだけで GuardMob が流す。関節だけ数分で確かめる: `python -I -c "import sys,os;sys.path.insert(0,'tools/audit');import mesh_audit as m;[print(os.path.basename(p),{k:j['status'] for k,j in m.joint_check(m.load_mesh(p),os.path.basename(p)[:-5]).items() if j['status']!='ok'}) for p in m.mesh_files() if os.path.basename(p)[:-5] in sys.argv[1:]]" <名前> ...`（全体の監査は約 55 分）
@@ -117,6 +118,8 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 ./gradlew runShots -Pscript=tools/shots/example_tide_back.txt
 ```
 
+- 素材を入れ直した直後に `runShots` を 2 本同時に始めない（`processResources` がぶつかって片方が BUILD FAILED になり、古い絵が残る）。順に流し、絵の時刻を install の時刻と比べる
+- 心臓の近くの絵（段 1〜3 × 前・斜め・後ろ）: 台本 `tools/shots/{swh,tide,storm,ember}_close_1215.txt` → `python -I tools/shots/close_sheet.py <shotsName> <出力.png>` で 1 枚に
 - ゲームのフォルダは `run/shots/<台本の名前>/`、撮った絵と記録は `run/shots/<台本の名前>/shots/<台本の名前>/` (`*.png` と `shots.log`)。台本ごとにフォルダが分かれるので、同じ worktree で別の台本を同時に動かしても混ざらない。同じ台本を 2 本同時に動かすときは `-PshotsName=<別名>` を付ける
 - `-PshotsName=<名>` を付けると、ゲームのフォルダは `run/shots/<名>/` だが、撮った絵と `shots.log` は `run/shots/<名>/shots/<台本の名前>/` に出る（同じ名で別の台本を流したら、台本の名前のフォルダを見る）
 - `shots.log` の最後の行が `SHOTS OK <枚数> shots` なら成功、`SHOTS FAILED: <理由>` なら失敗。コマンドの返事もここに出る (チャットには出さない)

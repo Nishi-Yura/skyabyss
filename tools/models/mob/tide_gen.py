@@ -191,14 +191,14 @@ def _basis(fwd, u, w):
     return np.stack([x, y, z], 1)
 
 
-def barnacle(name, bone, c, d, R=1.0, seed=0):
+def barnacle(name, bone, c, d, R=1.0, seed=0, n=7):
     """フジツボ: 低い火山の形（外へ広がる裾・口の縁・中の窪み）。d は外向き。"""
     d = K._unit(d)
     u = K._unit(np.cross(d, P(0, 1, 0))) if abs(d[1]) < 0.9 else P(1, 0, 0)
     w = np.cross(d, u)
     rings = []
     for h, r in ((-0.6, 1.0), (0.35, 0.95), (0.95, 0.62), (1.15, 0.48), (0.55, 0.24)):
-        rings.append([c + d * h * R + (u * math.cos(2 * math.pi * k / 7) + w * math.sin(2 * math.pi * k / 7)) * r * R * (1 + 0.08 * _h(k, seed)) for k in range(7)])
+        rings.append([c + d * h * R + (u * math.cos(2 * math.pi * k / n) + w * math.sin(2 * math.pi * k / n)) * r * R * (1 + 0.08 * _h(k, seed)) for k in range(n)])
     return K.loft(name, bone, 'bo', rings)
 
 
@@ -369,7 +369,87 @@ def _broken_plate(i, spans, v, stage):
     return grp
 
 
-def build(v=None, stage=None):
+def _plate_smalls(i, bone, spans, v):
+    """12/15 second-size shapes of one shell segment: growth ribs over the front and the outer face, a blunt murex horn
+    on the outer edge, and two small barnacles beside the old one. Sunk into the segment (no gaps)."""
+    out = []
+    a0, a1 = spans[i]
+    s = _sh(v)
+
+    def ab(th):
+        t = sp_t(th, v)
+        return s['a'][0] + (s['a'][1] - s['a'][0]) * t, s['b'][0] + (s['b'][1] - s['b'][0]) * t
+    nr = 2 if i < 6 else 3
+    for j in range(nr):
+        f = (j + 0.7) / (nr + 0.4) + 0.05 * _h(i, j, 21)
+        lean = 2.2 * _h(i, j, 22)                      # ribs fan a little, never parallel
+        pts = []
+        for (ux, wy, dth) in ((-0.72, -1.0, -lean), (0.0, -1.03, -lean * 0.4), (0.74, -1.0, 0.0), (1.1, -0.3, lean * 0.5), (1.05, 0.6, lean)):
+            th = a0 + (a1 - a0) * f + dth
+            a, b = ab(th)
+            u, w = sp_frame(th)
+            pts.append(sp_pt(th, v) + u * (ux * a) + w * (wy * b))
+        r = 0.34 + 0.05 * i
+        out.append(K.tube('rib%d_%d' % (i, j), bone, 'sh', pts, [r * 0.7, r, r, r * 1.1, r * 0.7], 4))
+    if i >= 2:                                        # horns grow with the shell: none on the two smallest segments
+        th = a0 + (a1 - a0) * (0.34 + 0.2 * (i % 2))
+        a, b = ab(th)
+        u, w = sp_frame(th)
+        tn = K._unit(sp_pt(th + 1, v) - sp_pt(th - 1, v))
+        L = 1.5 + 0.42 * i
+        c = sp_pt(th, v) + u * (a - 0.5) + w * (-0.25 * b)
+        out.append(K.tube('horn%d' % i, bone, 'sh', [c, c + u * L * 0.55 - tn * 0.2 * L, c + u * L - tn * 0.62 * L + w * (-0.3)], [0.5 + 0.11 * i, 0.36 + 0.07 * i, 0.0], 5, tip1=True))
+    for k, pi, f, off in BARNS:
+        if pi != i:
+            continue
+        for m, (df, do, R) in enumerate(((0.13, 0.3, 0.55), (-0.09, -0.38, 0.42))[:2 - k % 2]):
+            th = a0 + (a1 - a0) * min(0.92, max(0.08, f + df))
+            a, b = ab(th)
+            u, w = sp_frame(th)
+            c = sp_pt(th, v) + u * ((off + do) * a * 0.8) + w * (-b + 0.15)
+            out.append(barnacle('barn%d_%d' % (k, m), bone if bone == 'shard' else 'barnacle', c, P(0, 0, -1) + u * 0.3, R, seed=k * 3 + m, n=5))
+    return out
+
+
+def smalls(stage, v=None):
+    """12/15 the add-on parts of one stage: the shell smalls (they break off with their segment) and the heart smalls:
+    two atria and an apex so the pearl flesh is a heart and not a ball, muscle cords on the sides and the back, a few
+    barnacles low on the back. The front around the eyes stays calm."""
+    v = v or VAR
+    spans = plate_spans(v)
+    keep = {1: len(spans), 2: 5, 3: 3}[stage]
+    out = []
+    for i in range(keep):
+        out += _plate_smalls(i, 'spiral', spans, v)
+    for i, phi, y in RING.get(stage, ()):
+        grp = _plate_smalls(i, 'shard', spans, v)
+        a0, a1 = spans[i]
+        g = np.mean(plate('plate%d' % i, 'shard', 'sh', a0, a1, v, seed=i).V, 0)
+        R = K.rot_m(0, phi, 0) @ K.rot_m(0, 0, (-14.0, 11.0, -20.0, 9.0)[i % 4])
+        T = P(RING_R * math.sin(math.radians(phi)), y, RING_R * math.cos(math.radians(phi)))
+        for q in grp:
+            q.V = (q.V - g) * SHARD_SCALE @ R.T + T
+        out += grp
+    # heart: atria (top back, left one larger), apex (down and a little to one side)
+    out.append(K.blob('atrium0', 'heart', 'fl', HC + P(-3.0, 5.0, 2.2), [3.6, 3.0, 3.3], 9, 5))
+    out.append(K.blob('atrium1', 'heart', 'fl', HC + P(3.3, 4.6, 1.6), [3.0, 2.6, 2.9], 9, 5))
+    out.append(K.tube('apex', 'heart', 'fl', [HC + P(0.4, -3.6, 0.2), HC + P(1.1, -6.6, 0.3), HC + P(2.0, -8.8, 0.5)], [4.6, 2.9, 0.0], 9, tip1=True))
+    for j, a in enumerate((68, 122, 250, 304)):       # cords: from the atria down to the apex over the sides and the back
+        pts = []
+        for i in range(6):
+            t = i / 5
+            pol = 0.55 + t * 2.1
+            az = math.radians(a + 26 * t * (1 if j % 2 else -1) + 8 * math.sin(i * 1.9 + j))
+            d = P(math.cos(az) * math.sin(pol), math.cos(pol), math.sin(az) * math.sin(pol))
+            pts.append(on_ell(HC, HR, d, -0.15))
+        out.append(K.tube('cord%d' % j, 'heart', 'fl', pts, [0.5, 0.78, 0.9, 0.85, 0.7, 0.45], 4, flat=0.7))
+    for j, (dx, dy, dz, R) in enumerate(((-0.45, -0.5, 0.75, 0.62), (0.7, -0.3, 0.62, 0.5))):
+        d = K._unit(P(dx, dy, dz))
+        out.append(barnacle('hbarn%d' % j, 'heart', on_ell(HC, HR, d, -0.1), d, R, seed=40 + j, n=5))
+    return out
+
+
+def _build_base(v=None, stage=None):
     """段 1 が順に壊れていく: 段 2 は外の節 5〜7 が割れて回り（フジツボごと）、節 8・口・枝は落ちて無い。
     段 3 は内の節 0〜2 だけ残り、節 3〜4 が新たに割れて回る。段 2 の欠片は砕けて真珠の輪になる。
     三日月は段 2 で殻の抜けた側（+X）に出て、段 3 で同じ側のまま大きく白銀になる。
@@ -424,6 +504,12 @@ def build(v=None, stage=None):
     return out
 
 
+def build(v=None, stage=None):
+    """The start shape with the 12/15 add-on parts (the canonical .bbmodel lists hold the hand-edited copies)."""
+    stage = stage or STAGE
+    return _build_base(v, stage) + smalls(stage, v)
+
+
 def tri_count(F):
     return sum(len(p.tris()) for p in F)
 
@@ -451,6 +537,9 @@ if __name__ == '__main__':
         sil_sheet(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'docs/review/heart_pet_up/tide_sil_1206.png'))
     elif cmd == 'bb':
         STAGE = int(sys.argv[2])
-        F = build(None, STAGE)
+        F = _build_base(None, STAGE)   # base only: the add-ons come from the hand-edited part files
         K.to_bb(F, skeleton(STAGE), sys.argv[3], name='tide_heart_p%d' % STAGE)
         print('parts', len(F), 'tris', tri_count(F))
+    elif cmd == 'part':   # add-on parts of one stage: part <stage> <function> <out>
+        STAGE = int(sys.argv[2])
+        K.to_bb(globals()[sys.argv[3]](STAGE), skeleton(STAGE), sys.argv[4], name='tide_heart_p%d_%s' % (STAGE, sys.argv[3]))

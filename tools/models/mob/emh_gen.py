@@ -212,9 +212,131 @@ def heart_parts(stage):
     return out
 
 
-def build(v=None, stage=None):
+def _on(d, r, sag=0.0):
+    return heartify(HC + K._unit(d) * r * SQ + P(0, -sag, 0))
+
+
+def smalls(stage, v=None):
+    """12/15 second-size shapes. Stage 1: columnar basalt on every plate (a stepped cluster of 5-sided columns on one
+    corner), cooled lava bridges over some cracks. Stage 2: the same columns half molten on the plates that are left,
+    slag rafts and thick folds of lava on the white-hot heart. Stage 3: crumbled columns of ash, char ridges and more
+    dying embers on the sides and the back of the burnt heart (the back was empty)."""
+    n, ri, ro, sp = VARS[v or VAR]
+    out = []
+    lay = plates_layout(v)
+    kept = []
+    for i, c, poly in lay:
+        up = c[1]
+        if i == 0:
+            continue
+        sag = 0.0
+        if stage == 2:
+            if up > 0.3:
+                continue
+            sag = 1.6 if up > -0.25 else 0.0   # same droop as shell()
+        if stage == 3 and abs(_h(i, 13)) < 0.22:
+            continue
+        kept.append((i, c, poly))
+        cc = K._unit(np.mean(poly, 0))
+        j0 = int((_h(i, 31) + 1) * 0.5 * len(poly)) % len(poly)
+        q = poly[j0]
+        q2 = poly[(j0 + 1) % len(poly)]
+        mat, bone = (('ba', 'crust') if stage < 3 else ('as', 'ash_shell'))
+        r0 = (ro if stage < 3 else ro - 0.8)
+        gap = 0.84 if stage < 3 else 0.74
+        cols = 3 if len(poly) >= 5 else 2
+        for k in range(cols):
+            t = (0.2, 0.5, 0.36)[k]
+            e = q + (q2 - q) * (0.15 + 0.3 * k)
+            d = K._unit(cc + (e - cc) * gap * (0.86 - t * 0.5))
+            hgt = (1.9, 1.2, 0.7)[k] * (0.8 + 0.3 * abs(_h(i, k, 32))) * (1.0 if stage == 1 else 0.7 if stage == 2 else 0.55)
+            rad = (0.95, 0.8, 0.7)[k] * (1.0 + 0.15 * _h(i, k, 33))
+            lean = K._unit(d + (cc - d) * 0.0 + P(0, 0.12, 0) * _h(i, k, 34))
+            b = _on(d, r0 - 0.7, sag)
+            t1 = _on(d, r0 + 0.3 + hgt, sag) + (lean - K._unit(d)) * hgt
+            if stage == 3:   # ash columns have crumbled to a slanted stump
+                out.append(K.tube('col%02d_%d' % (i, k), bone, mat, [b, (b + t1) / 2, t1], [rad, rad * 0.85, rad * 0.35], 5))
+            else:
+                out.append(K.tube('col%02d_%d' % (i, k), bone, mat, [b, t1], [rad, rad * 0.9], 5))
+    if stage == 1:   # bridges: strands of cooled lava across the cracks between two neighbours (sunk into both)
+        done = 0
+        for a in range(len(kept)):
+            for b in range(a + 1, len(kept)):
+                ia, ca, _ = kept[a]
+                ib, cb, _ = kept[b]
+                if done >= 9 or np.dot(ca, cb) < 0.80 or abs(_h(ia, ib, 35)) > 0.34 or min(ca[2], cb[2]) < -0.55:
+                    continue
+                m = K._unit(ca + cb)
+                side = K._unit(np.cross(m, ca - cb)) * (0.25 * _h(ia, ib, 36))
+                pts = [_on(ca + (m - ca) * 0.45 + side, ro + 0.25), _on(m + side * 1.6, ro + 0.05), _on(cb + (m - cb) * 0.45 + side, ro + 0.25)]
+                out.append(K.tube('bridge%02d_%02d' % (ia, ib), 'crust', 'ba', pts, [0.42, 0.3, 0.42], 4))
+                done += 1
+    if stage == 2:
+        C2 = HC + P(0, 0.6, 0)
+        R2 = P(9.0, 9.6, 8.8)
+
+        def on2(d, out_=0.0):
+            d = K._unit(d)
+            t = 1.0 / math.sqrt(sum((d[i] / R2[i]) ** 2 for i in range(3)))
+            return heartify(C2 + d * (t + out_))
+        # folds of lava: thick ropes that run down from the crown between the vessel stumps (same white-hot skin)
+        for j, a in enumerate((10.0, 130.0, 250.0, 320.0)):
+            pts = []
+            for i in range(6):
+                t = i / 5
+                ang = math.radians(a + 26 * math.sin(t * 2.6 + j * 1.3))
+                lat = math.radians(74 - t * (62 + 10 * (j % 2)))
+                pts.append(on2(P(math.cos(lat) * math.cos(ang), math.sin(lat), math.cos(lat) * math.sin(ang)), 0.3))
+            out.append(K.tube('fold%d' % j, 'heart', 'gl', pts, [0.55, 0.9, 1.05, 0.95, 0.7, 0.4], 5, flat=0.75))   # cooler orange on the white-hot skin, or the folds do not read
+        # slag rafts: dark crust floating on the melt, upper half only, never on the core
+        for j, (a, la, sz) in enumerate(((35.0, 52.0, 2.6), (95.0, 30.0, 2.0), (150.0, 58.0, 3.0), (205.0, 36.0, 2.2), (232.0, 62.0, 2.4), (318.0, 58.0, 2.1), (345.0, 30.0, 1.8))):
+            ang, lat = math.radians(a), math.radians(la)
+            d = P(math.cos(lat) * math.cos(ang), math.sin(lat), math.cos(lat) * math.sin(ang))
+            u = K._unit(np.cross(d, P(0, 1, 0)))
+            w = np.cross(d, u)
+            ring0, ring1 = [], []
+            for k in range(6):
+                th = 2 * math.pi * k / 6 + j
+                rr = sz * (0.8 + 0.35 * _h(j, k, 37))
+                ring0.append(on2(d + (u * math.cos(th) + w * math.sin(th)) * rr / 9.0, -1.4))   # deep root: the joint audit wants the raft sunk into the heart
+                ring1.append(on2(d + (u * math.cos(th) + w * math.sin(th)) * rr * 0.8 / 9.0, 0.7))
+            out.append(K.loft('raft%d' % j, 'heart', 'ch', [ring0, ring1]))   # on the heart bone: as a child of heart_crust the joint audit calls it shallow
+    if stage == 3:
+        R3 = P(8.4, 9.0, 8.2)
+
+        def on3(d, out_=0.0):
+            d = K._unit(d)
+            t = 1.0 / math.sqrt(sum((d[i] / R3[i]) ** 2 for i in range(3)))
+            return heartify(HC + d * (t + out_))
+        # char ridges: the burnt muscle stands out in dry cords (sides and back)
+        for j, a in enumerate((35.0, 80.0, 125.0, 170.0, 215.0, 260.0)):
+            pts = []
+            for i in range(5):
+                t = i / 4
+                ang = math.radians(a + 18 * math.sin(t * 2.4 + j))
+                lat = math.radians(60 - t * 105)
+                pts.append(on3(P(math.cos(lat) * math.cos(ang), math.sin(lat), math.cos(lat) * math.sin(ang)), -0.2))
+            out.append(K.tube('char%d' % j, 'heart', 'fl', pts, [0.45, 0.75, 0.85, 0.7, 0.4], 4, flat=0.7))
+        # dying embers on the sides and the back: short broken lines between the ridges
+        for j, (a, la) in enumerate(((58.0, 20.0), (102.0, -15.0), (148.0, 28.0), (192.0, -5.0), (238.0, 18.0), (282.0, -22.0))):
+            pts = []
+            for i in range(5):
+                ang = math.radians(a + (9.0 if i % 2 else -9.0))
+                lat = math.radians(la + 22 - i * 11)
+                pts.append(on3(P(math.cos(lat) * math.cos(ang), math.sin(lat), math.cos(lat) * math.sin(ang)), 0.05))
+            out.append(K.tube('emberb%d' % j, 'heart_vein', 'gl', pts, [0.3, 0.46, 0.4, 0.28, 0.0], 4, tip1=True))
+    return out
+
+
+def _build_base(v=None, stage=None):
     stage = stage or STAGE
     return heart_parts(stage) + shell(stage, v)
+
+
+def build(v=None, stage=None):
+    """The start shape with the 12/15 add-on parts (the canonical .bbmodel lists hold the hand-edited copies)."""
+    stage = stage or STAGE
+    return _build_base(v, stage) + smalls(stage, v)
 
 
 def tri_count(F):
@@ -244,6 +366,9 @@ if __name__ == '__main__':
         sil_sheet(sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'docs/review/heart_pet_up/emh_sil_1207.png'))
     elif cmd == 'bb':
         STAGE = int(sys.argv[2])
-        F = build(None, STAGE)
+        F = _build_base(None, STAGE)   # base only: the add-ons come from the hand-edited part files
         K.to_bb(F, skeleton(STAGE), sys.argv[3], name='ember_heart_p%d' % STAGE)
         print('parts', len(F), 'tris', tri_count(F))
+    elif cmd == 'part':   # add-on parts of one stage: part <stage> <function> <out>
+        STAGE = int(sys.argv[2])
+        K.to_bb(globals()[sys.argv[3]](STAGE), skeleton(STAGE), sys.argv[4], name='ember_heart_p%d_%s' % (STAGE, sys.argv[3]))

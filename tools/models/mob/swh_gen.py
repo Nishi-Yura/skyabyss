@@ -190,6 +190,8 @@ VEINS3 = (
     (((2, 1.3), (-5, 0.95), (-1, 0.66)), [0.5, 0.42, 0.24]),                                            # 大きい目の上: 大動脈の根から目へ
     (((158, 1.0), (170, 0.6), (196, 0.2), (204, -0.4), (192, -0.9)), [0.4, 0.6, 0.68, 0.5, 0.3]),          # back trunk (the back of the heart was bare)
     (((196, 0.2), (214, 0.45), (226, 0.1)), [0.48, 0.4, 0.22]),                                         # its branch
+    (((122, 0.95), (112, 0.45), (126, -0.15), (114, -0.8)), [0.36, 0.54, 0.5, 0.26]),                    # 12/15b flank vein (heart's left-back)
+    (((240, 0.9), (251, 0.35), (237, -0.25), (247, -0.85)), [0.36, 0.54, 0.5, 0.26]),                     # 12/15b flank vein (right-back)
 )
 
 
@@ -254,7 +256,69 @@ def base_and_roots():
     return out
 
 
-def build(v=None, stage=None):
+def smalls(stage, rf=None):
+    """12/15c second-size shapes: whale-bone staples that pin the plates across the seams, and small rock knobs on the plates.
+    Stage 1 whole staples / stage 2 snapped stubs / stage 3 short stubs on the bowl. Each belongs to one plate bone."""
+    rf = rf or (lambda y: r_shell(y, VAR))  # noqa: E731
+    out = []
+
+    def at(a, y, dr):
+        return wdir(a) * (rf(y) + dr) + P(0, y, 0)
+    names = ['plate_%d' % k for k in range(8)] if stage in (1, 2) else ['bowl_%d' % k for k in range(8)]
+    gone = (4, 5) if stage == 2 else ()
+    for k, bn in enumerate(names):
+        if k in gone:
+            continue
+        a = bone_rot(stage, bn)
+        edge = a + 22.5                                     # the seam on this plate's far edge
+        front = abs(((edge + 180) % 360) - 180) < 1.0       # the front slit keeps the eye clear
+        if stage == 2:                                      # stage 2 puts its stub on the seam on side sd
+            front = abs(((a + (22.5 if k % 2 else -22.5) + 180) % 360) - 180) < 1.0
+        if stage == 1 and not front:
+            for j, y in enumerate((Y0 + 5.2 + 1.6 * _h(k, 3, 5), Y0 + 13.4 + 1.8 * _h(k, 4, 5))):
+                if _h(k, j, 7) < 0.22:
+                    continue
+                tl = (_h(k, j, 8) - 0.5) * 1.6               # staples sit a little crooked
+                pts = [at(edge - 10.5, y - tl, -0.7), at(edge - 8.5, y - tl * 0.6, 0.85), at(edge, y, 1.15), at(edge + 8.5, y + tl * 0.6, 0.85), at(edge + 10.5, y + tl, -0.7)]
+                out.append(K.tube('staple%d_%d' % (k, j), bn, 'bo', pts, [0.5, 0.56, 0.5, 0.56, 0.5], 5))
+        elif stage == 2 and not front:
+            y = Y0 + 6.0 + 8.0 * _h(k, 5, 5)
+            sd = 1 if k % 2 else -1
+            ed = a + sd * 22.5
+            pts = [at(ed - sd * 10.5, y, -0.7), at(ed - sd * 8.5, y + 0.3, 0.9), at(ed - sd * 3.5, y + 0.9, 1.7 + _h(k, 6, 5))]
+            out.append(K.tube('staple%d_0' % k, bn, 'bo', pts, [0.5, 0.56, 0.3], 5))
+        elif stage == 3 and k % 2 == 0:
+            y = 7.2 + 1.2 * _h(k, 7, 5)
+            pts = [at(edge - 10.5, y, -0.7), at(edge - 8.5, y + 0.3, 0.8), at(edge - 5.0, y + 1.0, 1.4)]
+            out.append(K.tube('staple%d_0' % k, bn, 'bo', pts, [0.5, 0.54, 0.3], 5))
+        # rock knobs: one big and one small per plate (one per bowl piece), never on the same course
+        top = Y1 if stage in (1, 2) else 9.4
+        for j in range(2 if stage in (1, 2) else 1):
+            da = (-11.0, 9.0)[j] + 5.0 * (_h(k, j, 11) - 0.5)
+            y = Y0 + (0.3, 0.68)[(j + k) % 2] * (top - Y0) + 1.5 * (_h(k, j, 12) - 0.5)
+            if k in (1, 2) and stage in (1, 2) and abs(y - YC) < 7.5:
+                y = Y1 - 3.4 - j                              # keep clear of the eye slit on the two front plates
+            s = (1.9, 1.3)[j] * (0.85 + 0.4 * _h(k, j, 13))
+            out.append(K.blob('knob%d_%d' % (k, j), bn, 'st', at(a + da, y, -0.55 * s), [s, s * 0.8, s], 6, 4))
+    return out
+
+
+
+def jaws(stage):
+    """12/15d the outline of stages 1-2 was a ball: the two whale jaw bones that carry the chains in stage 3 already
+    clasp the shell here, from the collar out over the side seams and down, like the handles of an urn."""
+    out = []
+    for k, sd in ((0, 1), (1, -1)):
+        pts = [P(sd * 6.4, 23.4, 0.4), P(sd * 10.6, 24.0, 0.5), P(sd * 14.0, 21.6, 0.3), P(sd * 15.2, 16.6, 0.0),
+               P(sd * 14.4, 11.0, -0.2), P(sd * 12.2, 7.0, -0.3), P(sd * 9.0, 5.4, -0.3)]
+        out.append(K.tube('jawc%d' % k, 'crown', 'bo', pts, [0.95, 1.1, 1.08, 1.0, 0.9, 0.78, 0.66], 7, flat=1.5, up=(0, 0, 1)))
+        # the socket where the jaw meets the collar, and the coronoid process: a blunt fin of bone on the elbow
+        out.append(K.blob('jawk%d' % k, 'crown', 'bo', P(sd * 7.2, 23.2, 0.4), [1.9, 1.4, 1.8], 7, 4))
+        out.append(K.tube('jawf%d' % k, 'crown', 'bo', [P(sd * 13.2, 21.8, 0.3), P(sd * 15.4, 23.4, 0.2), P(sd * 16.8, 25.6, 0.0)], [0.9, 0.7, 0.0], 6, flat=1.4, up=(0, 0, 1), tip1=True))
+    return out
+
+
+def _build_base(v=None, stage=None):
     stage = stage or STAGE
     v = v or VAR
     rf = lambda y: r_shell(y, v)  # noqa: E731
@@ -380,6 +444,12 @@ def build(v=None, stage=None):
     return out
 
 
+def build(v=None, stage=None):
+    """The start shape with the 12/15 add-on parts (the canonical .bbmodel lists hold the hand-edited copies)."""
+    stage = stage or STAGE
+    return _build_base(v, stage) + smalls(stage) + (jaws(stage) if stage in (1, 2) else [])
+
+
 def tri_count(F):
     return sum(len(p.tris()) for p in F)
 
@@ -408,6 +478,10 @@ if __name__ == '__main__':
     elif cmd == 'bb':
         st = int(sys.argv[2])
         STAGE = st
-        F = build(None, st)
+        F = _build_base(None, st)   # base only: the add-ons come from the hand-edited part files
         K.to_bb(F, skeleton(st), sys.argv[3], name='stone_whale_heart_p%d' % st)
         print('parts', len(F), 'tris', tri_count(F))
+    elif cmd == 'part':   # one group of parts as an add-on .bbmodel: part <stage> <function> <out>
+        st = int(sys.argv[2])
+        STAGE = st
+        K.to_bb(globals()[sys.argv[3]](st), skeleton(st), sys.argv[4], name='stone_whale_heart_p%d_%s' % (st, sys.argv[3]))
