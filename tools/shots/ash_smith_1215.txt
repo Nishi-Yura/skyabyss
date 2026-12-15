@@ -1,0 +1,90 @@
+# ash_smith rebuild 12/15: same body framing as ref_close_1215, plus head close-ups, sides, back, night, slam.
+world asmith_1215 flat
+size 1280 720
+timeout 1800
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -57 12.5 180 0
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -57 12.5 180 0
+cmd summon skyabyss:ash_smith 0.5 -60 3.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 60
+cmd skyabyss cinematic stop
+hud off
+camera 0.5 -58 8.5 180 -4
+wait 20
+shot body
+camera 0.5 -58.2 9.4 180 -3
+wait 12
+shot head
+camera 3.3 -58.2 8.9 142 -3
+wait 12
+shot head_q
+camera -2.3 -58.2 8.9 218 -3
+wait 12
+shot head_q2
+cmd summon minecraft:zombie -3.5 -60 2.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+camera 0.5 -59.12 13.5 180 -4
+wait 12
+shot front
+camera 7.7 -59.12 10.7 135 -4
+wait 12
+shot side
+camera -6.7 -59.12 10.7 225 -4
+wait 12
+shot side2
+camera 9.5 -59.12 3.5 90 -4
+wait 12
+shot prof
+camera 0.5 -59.12 -6.5 0 -4
+wait 12
+shot back
+camera 5.5 -58.4 -2.5 30 -2
+wait 12
+shot back_q
+camera 0.5 -58.62 27.5 180 -2
+wait 10
+shot mid
+cmd time set midnight
+camera 0.5 -59.12 13.5 180 -4
+wait 30
+shot night
+cmd time set noon
+camera 7.7 -59.12 10.7 135 -4
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] slam
+wait 6
+shot slam_6
+wait 6
+shot slam_12
+wait 8
+shot slam_20
+wait 60
+camera 0.5 -59.12 -6.5 0 -4
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] breath
+wait 20
+shot breath_back
+wait 60
+cmd data merge entity @e[type=skyabyss:ash_smith,limit=1] {Health:150f}
+camera 0.5 -59.12 13.5 180 -4
+wait 100
+shot rage_front
+camera 7.7 -59.12 10.7 135 -4
+wait 10
+shot rage_side
+quit
