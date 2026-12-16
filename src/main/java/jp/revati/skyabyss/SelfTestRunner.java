@@ -407,6 +407,8 @@ public final class SelfTestRunner {
         steps.add(Step.once("guild week", jp.revati.skyabyss.endgame.GuildWeekSelfTest::run));
         // イサナの章ごとの居場所 (港・火のそば・鯨見。story/IsanaPost)。SKYABYSS_SELFTEST_ONLY="isana post"
         steps.add(Step.once("isana post", jp.revati.skyabyss.story.IsanaPostSelfTest::run));
+        // 二つ目の天の鍵の欠片の引き合う演出 (story/FragmentPull。docs/design/14_beta.md の 3.8)。SKYABYSS_SELFTEST_ONLY="fragment pull"
+        steps.add(Step.once("fragment pull", jp.revati.skyabyss.story.FragmentPullSelfTest::run));
         // 五章からの物語の厚み (門のイサナ・月の問いと地上の答え・終章の見送りと結末のあと・雲の島のこだま)。SKYABYSS_SELFTEST_ONLY="story late"
         steps.add(Step.once("story late", jp.revati.skyabyss.story.StoryLateSelfTest::run));
         // 今日・今週 (クエストログの時計の頁。quest/Clocks)。SKYABYSS_SELFTEST_ONLY="clocks"

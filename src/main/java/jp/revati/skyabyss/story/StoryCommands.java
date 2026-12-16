@@ -44,6 +44,11 @@ public final class StoryCommands {
                             SkyKey.replay(ctx.getSource().getPlayerOrException());
                             return 1;
                         }))
+                        // 二つ目の欠片の引き合う演出だけを流す (FragmentPull。数えない)
+                        .then(Commands.literal("pull").executes(ctx -> {
+                            FragmentPull.start(ctx.getSource().getPlayerOrException());
+                            return 1;
+                        }))
                         .then(Commands.literal("reset").then(Commands.argument("players", EntityArgument.players()).executes(StoryCommands::reset)))));
     }
 
