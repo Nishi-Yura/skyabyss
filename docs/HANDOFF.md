@@ -3,11 +3,20 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/17 心臓の 2 巡目（未コミット）。正本の並びを次に変えた（作業フォルダは各 `*_work/`）:
+  - 岩鯨: 顎骨を「牙」に（輪郭 3 案 A 抱く／B 牙／C 開いた口から B。台本 `swh_gen.jaws`）。基の蝶番から外へ反って襟の上で先が離れる。段 2 は +X が肩で折れ、先が横に浮く。`jaws_hand2` → `swh<段>_jaws_hand3`（段 1・2、作業 `out1f`・`out2f`）。
+  - 雷翼: 竜骨の下半分を胴へ沈め、肩から目の下へ寄る叉骨（`sth_gen._furcula`）を足した。`storm<段>_hand*,storm<段>_smalls_hand1` の後ろに `storm<段>_keel_hand2`（`sth_gen.py part <段> keel`、作業 `w1k〜w3k`）。
+  - 余燼 段 2: 目の両脇から下へ巻く襞 2 本と、冷えた泡 6 個（`emh_gen.front2`）。並びの最後に `ember2_front_hand1`（作業 `w2f`）。
+  - 潮殻: 節の角を長く外へ立て（同じ `horn%d` で置き換え）、芯の前を横切る血管と枝 2 本（`tide_gen.front`）。並びの最後に `tide<段>_front_hand1`（作業 `o1f〜o3f`）。
+  - どれも Blockbench で 2〜5 か所動かした（数値で打ち、正面の画面は段ごとに 1 回見た）。`mesh_audit --check --joints` は 0（潮殻の 15 点は前からある `vessel` の骨のねじれた辺 5 本）。近くの絵 `docs/review/heart_pet_up/{swh_jaws,storm_close,ember_close,tide_close}_1217.png`。採点はし直していない。
+  - 残り: 余燼 段 2 の正面の上半分（核の淡い面）はまだ広い。潮殻の角は近い絵でも小さく見える。gen の `jaws` などは手直し前の形。
+- 12/17 ゲーム内の確かめ: 祠の鈴の杖・鎚と、引きの 3 段を直した弓 6 本（`tools/shots/gear_left_1217.txt`・一人称の引き `gear_left_1217b.txt`）。崩れ・弦の外れは見えない。絵 `docs/review/gear_fix_1214/gear_left_ingame_1217.png`・`bow_pulls_ingame_1217.png`。三人称の正面では弓は縁しか見えないので、引きは一人称（`hud off` にすると手も消える）で撮る。
+- 12/17 `docs/design/14_beta.md` の既知の問題 5・7・9 を「仕様」に直した。6（二つ目の欠片が引き合う音と説明文）は 00 の 56 で「入れる」と決まっているが、まだ作っていない。
 - 12/15 夜 心臓 12 体に二つ目の大きさの形を足した（未コミット。ユーザー「全ての心臓のモデルを仕上げて」）。採点と残りは `docs/review/heart_pet_up/hearts_score_1215.md`、近くの絵は同じ所の `{swh,tide,storm,ember}_close_1215*.png`。どの段も 9 には届いていない（7.5〜8.5）。
   - 足したもの: 岩鯨 = 殻を両脇から抱く鯨の顎骨（段 1・2。段 3 の弓と同じ骨）、はみ出た瘤を板の上へ、石の肌から濡れ・石英・層の明暗をやめて線だけに。潮殻 = 節の肋・角・小さなフジツボ、芯に心房 2 つ・心尖・筋、肉の肌を筋に。余燼 = 板ごとの柱状の玄武岩、割れ目の橋（段 1）、熔岩の襞と焦げの板（段 2）、焦げの筋と残り火（段 3）。雷翼 = 竜骨・肋 6 本・背の節（段 3 は肋 3 本が折れる）。
   - 正本の並び（後ろに足す）: 岩鯨 `swh1_d,swh1_seams_hand1,swh1_smalls_hand3,swh1_jaws_hand2`／`swh2_e,swh2_cracks_hand1,swh2_smalls_hand3,swh2_jaws_hand2`／`swh3_d,swh3_seams_hand1,swh3_veins_back_hand1,swh3_veins_flank_hand2,swh3_smalls_hand3`（作業 `out1e〜out3e`）。潮殻 `tide<段>_hand*,tide<段>_smalls_hand2`（`o1s〜o3s`）。余燼 `ember<段>_hand*,ember<段>_smalls_hand1`、段 2 はさらに `ember2_melt_hand1`（`w1s〜w3s`）。雷翼 `storm<段>_hand*,storm<段>_smalls_hand1`（`w1s〜w3s`）。検査は 12 体とも失敗 0。
   - 作り方と撮り方は `tools/README.md`（「心臓に部品を足す」「心臓の近くの絵」）。Blockbench の手直しは体ごとに 3〜7 か所で、ほとんどは先や輪を数値で動かしただけ（画面を見たのは岩鯨の顎・潮殻・余燼の各 1 回）。アニメは `heart_anim_check.txt` で段 1 の 37 技を遠くから見て、崩れなし（`hearts_anim_1215.png`。近くでの突き抜け・段 2・3 は未確認）。台本の `build()` は足した部品を含む（手直しは写していない）。
-  - 次（2 巡目、悪い順）: 岩鯨の顎骨が「取っ手の付いた壺」に見える（輪郭 3 案を比べ直す。段 2 の折れが見えない）／潮殻の芯の前の面と見えない角／余燼 段 2 の前の無地／雷翼の竜骨の先が棒。採点は基準 3 体と同じ 1 枚で。余燼の近い台本は模型が切れるのでカメラを引く。
+  - 2 巡目は 12/17 に入れた（上の行）。
 - 12/15 灰の鍛冶（`ash_smith`）を作り直した（未コミット。別セッション）。兜は前後の筒のふたをやめ、丸い鉢・眉庇・沈めた溝の奥の目 2 本・鼻筋・前へ出た顎当て（格子 5 本）・渡りの帯・息抜きの穴に分けた。肩当ては「上の 2 枚が浮く」をやめ、肩の玉に沈めた 3 枚の重ね板 + 首の立て板 + 鋲（モチーフからの変更点）。小物: 焚き口の扉とひさし・腰の小鎚・前掛けの帯と物入れと当て布・籠手の節・脛当て・鞴の弁と鋲・火箸の焼けた塊（光は橙 1 系統のまま、目・焚き口・塊）。絵は前が影に落ちていた光の向きを直し（この体は前が +Z）、継ぎ目と鋲の列・手で置いた傷・煤と熱の色・灰。
   - 正本の並び `asmith5_out,asmith5_bag,asmith6_out,asmith7_out`（作業 `docs/review/mob_rebuild/asmith_work/`、出力 `m5`。前の正本は `m4`）。3996 三角（体と武器の合計）・26 色・検査 0（`--check --joints`）。Blockbench の手直しは 7 か所（角の先・眉庇の中央・下の肩板の外縁・顎の下唇・前掛けの裾・鉢の凹み。角の先は `asmith7` でやり直し、鉢の後ろの峰も 1 か所）。シルエット 3 案 `ash_smith_mesh_sil_1215.png`（A を選んだ。B は金床の兜と鞴の左右差が消える、C は顔がまた平らな板）。
   - install は書き込みが一時的にはねられて失敗することがある（12/15 に 2 回。最後の行が `installed ash_smith …` であることと絵の時刻を確かめる）。install のあとは必ず `python -I tools/models/mob/asmith_paint.py glow`（加算の発光絵 `ash_smith_glow(_white).png` の焼き直し）。撮影 `tools/shots/ash_smith_1215.txt`、前後と基準の比べ絵 `docs/review/mob_rebuild/ash_smith_rebuild_1215.png`（前の寄りの絵は `asmith_work/before_1215/`）。

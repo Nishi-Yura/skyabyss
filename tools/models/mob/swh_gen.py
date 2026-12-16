@@ -306,15 +306,27 @@ def smalls(stage, rf=None):
 
 def jaws(stage):
     """12/15d the outline of stages 1-2 was a ball: the two whale jaw bones that carry the chains in stage 3 already
-    clasp the shell here, from the collar out over the side seams and down, like the handles of an urn."""
+    clasp the shell here.
+    12/17 the loop from the collar down to the base read as the handles of an urn (outline sheet: A hugging the shell =
+    a ball again, C a jaw round the waist = no change, B tusks = picked): each jaw now rises from a hinge knob at the
+    base, bows out past the shell and ends in a free tip above the collar, so the outline is two crescents, not a loop.
+    Stage 2: the +X jaw is snapped at the shoulder (jagged stump) and its tip hangs loose beside it."""
     out = []
+    pts_all = [P(10.2, 4.6, 0.6), P(13.6, 9.5, 0.4), P(14.8, 15.0, 0.0), P(13.6, 20.6, -0.6), P(11.0, 25.2, -1.2), P(7.6, 28.4, -1.6)]
+    rad = [1.0, 1.15, 1.1, 0.95, 0.65, 0.0]
     for k, sd in ((0, 1), (1, -1)):
-        pts = [P(sd * 6.4, 23.4, 0.4), P(sd * 10.6, 24.0, 0.5), P(sd * 14.0, 21.6, 0.3), P(sd * 15.2, 16.6, 0.0),
-               P(sd * 14.4, 11.0, -0.2), P(sd * 12.2, 7.0, -0.3), P(sd * 9.0, 5.4, -0.3)]
-        out.append(K.tube('jawc%d' % k, 'crown', 'bo', pts, [0.95, 1.1, 1.08, 1.0, 0.9, 0.78, 0.66], 7, flat=1.5, up=(0, 0, 1)))
-        # the socket where the jaw meets the collar, and the coronoid process: a blunt fin of bone on the elbow
-        out.append(K.blob('jawk%d' % k, 'crown', 'bo', P(sd * 7.2, 23.2, 0.4), [1.9, 1.4, 1.8], 7, 4))
-        out.append(K.tube('jawf%d' % k, 'crown', 'bo', [P(sd * 13.2, 21.8, 0.3), P(sd * 15.4, 23.4, 0.2), P(sd * 16.8, 25.6, 0.0)], [0.9, 0.7, 0.0], 6, flat=1.4, up=(0, 0, 1), tip1=True))
+        pts = [p * P(sd, 1, 1) for p in pts_all]
+        if stage == 2 and sd > 0:
+            # snapped just above the widest point: the stump ends in a broken face, the lost tip floats beside it
+            stump = pts[:3] + [P(14.2, 18.4, -0.3)]
+            out.append(K.tube('jawc%d' % k, 'crown', 'bo', stump, [1.0, 1.15, 1.1, 1.0], 7, flat=1.5, up=(0, 0, 1)))
+            out.append(K.tube('jawc%d_chip' % k, 'crown', 'bo', [P(14.0, 18.6, -0.3), P(13.6, 19.5, -0.5)], [0.75, 0.0], 5, flat=1.3, up=(0, 0, 1), tip1=True))
+            tip = [P(16.6, 21.6, -1.4), P(15.4, 25.6, -2.0), P(13.0, 28.6, -2.4)]
+            out.append(K.tube('jawt%d' % k, 'crown', 'bo', tip, [0.85, 0.55, 0.0], 6, flat=1.4, up=(0, 0, 1), tip1=True))
+        else:
+            out.append(K.tube('jawc%d' % k, 'crown', 'bo', pts, rad, 7, flat=1.5, up=(0, 0, 1), tip1=True))
+        # the hinge knob where the jaw is seated in the base ring
+        out.append(K.blob('jawk%d' % k, 'crown', 'bo', P(sd * 10.0, 4.4, 0.6), [2.0, 1.6, 1.9], 7, 4))
     return out
 
 

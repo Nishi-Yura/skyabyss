@@ -328,6 +328,34 @@ def smalls(stage, v=None):
     return out
 
 
+def front2(stage):
+    """12/17 stage 2 add-on: the front of the white-hot heart was one plain pale face round the eye ring. Two folds of
+    lava curl round both sides of the eye from the shoulders and pool below it, and a scatter of half-cooled blisters
+    sits on the lower front (darker orange, never on the eye). New names: added after the hand-edited parts."""
+    out = []
+    if stage != 2:
+        return out
+    C2, R2 = HC + P(0, 0.6, 0), P(9.0, 9.6, 8.8)
+
+    def on2(d, out_=0.0):
+        d = K._unit(d)
+        t = 1.0 / math.sqrt(sum((d[i] / R2[i]) ** 2 for i in range(3)))
+        return heartify(C2 + d * (t + out_))
+    for j, sd in enumerate((-1, 1)):
+        pts = []
+        for i in range(7):
+            t = i / 6
+            ang = math.radians(270 + sd * (52 - 34 * t))   # from the shoulder in towards under the eye
+            lat = math.radians(48 - t * 78)
+            pts.append(on2(P(math.cos(lat) * math.cos(ang), math.sin(lat), math.cos(lat) * math.sin(ang)), 0.25))
+        out.append(K.tube('ffold%d' % j, 'heart', 'gl', pts, [0.5, 0.85, 1.0, 1.05, 0.95, 0.75, 0.45], 5, flat=0.75))
+    for j, (a, la, r) in enumerate(((246, -18, 0.9), (262, -36, 1.1), (284, -26, 0.8), (296, -44, 0.95), (276, -52, 0.7), (232, -40, 0.75))):
+        ang, lat = math.radians(a), math.radians(la)
+        c = on2(P(math.cos(lat) * math.cos(ang), math.sin(lat), math.cos(lat) * math.sin(ang)), -0.2)
+        out.append(K.blob('blister%d' % j, 'heart', 'ch', c, [r, r * 0.8, r], 6, 3))
+    return out
+
+
 def _build_base(v=None, stage=None):
     stage = stage or STAGE
     return heart_parts(stage) + shell(stage, v)

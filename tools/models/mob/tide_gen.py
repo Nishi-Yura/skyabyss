@@ -449,6 +449,36 @@ def smalls(stage, v=None):
     return out
 
 
+def front(stage, v=None):
+    """12/17 add-on after smalls_hand2. (1) The front of the heart below the eyes was one calm pink face: a coronary
+    vessel now runs across it from the upper left down to the apex, with two branches down the lower front.
+    (2) The murex horns lay along the shell and could not be seen: the same horn%d names (they replace the old ones),
+    twice as long, standing out from the shell and only a little swept back."""
+    v = v or VAR
+    spans = plate_spans(v)
+    keep = {1: len(spans), 2: 5, 3: 3}[stage]
+    s = _sh(v)
+    out = []
+    for i in range(2, keep):
+        a0, a1 = spans[i]
+        th = a0 + (a1 - a0) * (0.34 + 0.2 * (i % 2))
+        t = sp_t(th, v)
+        a, b = s['a'][0] + (s['a'][1] - s['a'][0]) * t, s['b'][0] + (s['b'][1] - s['b'][0]) * t
+        u, w = sp_frame(th)
+        tn = K._unit(sp_pt(th + 1, v) - sp_pt(th - 1, v))
+        L = 2.6 + 0.7 * i
+        c = sp_pt(th, v) + u * (a - 0.6) + w * (-0.25 * b)
+        out.append(K.tube('horn%d' % i, 'spiral', 'sh', [c, c + u * L * 0.5 - tn * 0.12 * L, c + u * L * 0.9 - tn * 0.3 * L + w * (-0.15 * L)],
+                          [0.62 + 0.12 * i, 0.42 + 0.08 * i, 0.0], 5, tip1=True))
+    route = [(-0.72, -0.02, -0.7), (-0.42, -0.3, -0.85), (-0.05, -0.55, -0.85), (0.3, -0.78, -0.6), (0.42, -0.92, -0.3)]
+    pts = [on_ell(HC, HR, P(*d), 0.12) for d in route]
+    out.append(K.tube('cor0', 'heart', 'vn', pts, [0.35, 0.55, 0.6, 0.5, 0.3], 5))
+    for j, (k, d1, d2) in enumerate(((1, (-0.55, -0.62, -0.62), (-0.48, -0.85, -0.35)), (2, (0.05, -0.8, -0.62), (-0.1, -0.95, -0.3)))):
+        bp = [pts[k], on_ell(HC, HR, P(*d1), 0.1), on_ell(HC, HR, P(*d2), 0.05)]
+        out.append(K.tube('corb%d' % j, 'heart', 'vn', bp, [0.4, 0.3, 0.15], 5))
+    return out
+
+
 def _build_base(v=None, stage=None):
     """段 1 が順に壊れていく: 段 2 は外の節 5〜7 が割れて回り（フジツボごと）、節 8・口・枝は落ちて無い。
     段 3 は内の節 0〜2 だけ残り、節 3〜4 が新たに割れて回る。段 2 の欠片は砕けて真珠の輪になる。

@@ -400,6 +400,40 @@ def arcs_left():
     return out
 
 
+def _keel(surf):
+    """12/17 the old keel stood 0.5-0.75 off the lobes at the bottom and read as a stick hanging under the heart. Now a
+    deep thin blade (tall in Y-Z, thin in X) that is highest under the core and sinks back into the lobes at both ends."""
+    # 12/17b seen from the front the blade was still a straight white bar: only its top half stands out now
+    kp = [surf(P(0, -0.30, -1), -0.1), surf(P(0, -0.60, -0.82), 0.3), surf(P(0, -0.88, -0.48), 0.05), surf(P(0, -1, -0.05), -0.5), surf(P(0, -0.85, 0.45), -0.8)]
+    return K.tube('keel', 'heart', 'bo', kp, [0.45, 0.9, 0.7, 0.4, 0.2], 5, flat=0.35, up=(1, 0, 0))
+
+
+def _furcula(surf):
+    """12/17b the wishbone: two thin bones from the shoulders of the lobes that meet in a small knob on top of the keel,
+    so the front reads as a V of bone and not as one bar."""
+    out = []
+    for k, sx in enumerate((-1, 1)):
+        pts = [surf(P(sx * 0.82, 0.18, -0.55), -0.1), surf(P(sx * 0.6, -0.05, -0.8), 0.25), surf(P(sx * 0.3, -0.2, -0.95), 0.3), surf(P(sx * 0.04, -0.3, -1), 0.15)]
+        out.append(K.tube('furc%d' % k, 'heart', 'bo', pts, [0.3, 0.42, 0.42, 0.38], 5))
+    out.append(K.blob('furcknob', 'heart', 'bo', surf(P(0, -0.3, -1), 0.2), [0.7, 0.6, 0.6], 6, 3))
+    return out
+
+
+def keel(stage):
+    """the keel alone, as an add-on part that replaces the one in storm<stage>_smalls_hand1 (same name)."""
+    lob = [lobe('lobe_l', *LOBES[0]), lobe('lobe_r', *LOBES[1])]
+    cloud = np.concatenate([np.asarray(q.V, float) for q in lob])
+    c0 = P(0.0, 16.4, -0.3)
+
+    def surf(d, out_=0.0):
+        d = K._unit(d)
+        rel = cloud - c0
+        along = rel @ d
+        near = np.linalg.norm(rel - np.outer(along, d), axis=1) < 1.5
+        return c0 + d * ((float(along[near].max()) if near.any() else 4.5) + out_)
+    return [_keel(surf)] + _furcula(surf)
+
+
 def smalls(stage):
     """12/15 second-size shapes on the dark heart: a bird's breastbone. A keel down the front under the core, three thin
     ribs a side that leave the keel and wrap each lobe to the back, a row of small vertebra knobs down the back.
@@ -415,8 +449,8 @@ def smalls(stage):
         near = np.linalg.norm(rel - np.outer(along, d), axis=1) < 1.5
         return c0 + d * ((float(along[near].max()) if near.any() else 4.5) + out_)
     out = []
-    kp = [surf(P(0, -0.30, -1), 0.0), surf(P(0, -0.62, -0.8), 0.45), surf(P(0, -0.95, -0.4), 0.75), surf(P(0, -1, 0.05), 0.5), surf(P(0, -0.8, 0.5), -0.1)]
-    out.append(K.tube('keel', 'heart', 'bo', kp, [0.4, 0.62, 0.7, 0.55, 0.3], 5, flat=0.5, up=(1, 0, 0)))
+    out.append(_keel(surf))
+    out += _furcula(surf)
     snapped = {(-1, 1), (1, 0), (1, 2)} if stage == 3 else set()
     for sx in (-1, 1):
         for k, yk in enumerate((-0.08, -0.36, -0.66)):
