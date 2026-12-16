@@ -1,0 +1,38 @@
+# 2026-12-17: 余燼の順路の部屋 1 の入口で、どちらを向いているか（正面が壁に見えた）。左右・後ろ・上から
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_er1_entry_1217.txt -PshotsName=route_er1
+world route_er1 normal
+size 1280 720
+timeout 3000
+guiscale 2
+render 10
+wait 100
+cmd skyabyss cinematic stop
+cmd skyabyss playtest skip opening
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd skyabyss playtest god on
+cmd skyabyss playtest board ember
+wait 600
+waitchunks
+wait 40
+cmd skyroute start
+wait 300
+waitchunks
+wait 60
+chat clear
+hud on
+shot e0_now
+cmd tp @s ~ ~ ~ ~90 0
+wait 20
+shot e1_right
+cmd tp @s ~ ~ ~ ~90 0
+wait 20
+shot e2_back
+cmd tp @s ~ ~ ~ ~90 0
+wait 20
+shot e3_left
+cmd tp @s ~ ~ ~ ~90 0
+cmd gamemode spectator
+cmd tp @s ~ ~14 ~ ~ 85
+wait 40
+shot e4_top

@@ -1,0 +1,64 @@
+# 2026-12-17: 雷翼の順路を心臓の間まで進め、心臓の戦いの最中に目的の帯が「心臓を止めよう」に変わるかを撮る
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_heart_obj_1217.txt -PshotsName=route_heart_obj
+world route_heart_obj normal
+size 1280 720
+timeout 6000
+guiscale 2
+render 10
+
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd skyabyss playtest skip opening
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd skyabyss playtest god on
+cmd skyabyss playtest gear storm
+cmd skyabyss playtest board storm
+wait 600
+waitchunks
+wait 40
+chat clear
+hud on
+cmd skyroute start
+wait 300
+waitchunks
+wait 100
+
+cmd skyroute pass
+wait 160
+click 250 180
+wait 120
+waitchunks
+wait 100
+cmd skyroute pass
+wait 160
+click 250 180
+wait 120
+waitchunks
+wait 100
+cmd skyroute pass
+wait 160
+click 250 180
+wait 120
+waitchunks
+wait 100
+chat clear
+shot h0_front
+cmd skyroute status
+cmd data get entity @s Pos
+# 前室から北の大門へ歩く
+walk on
+wait 120
+walk off
+wait 200
+shot h1_walked
+wait 400
+chat clear
+shot h2_fight
+wait 400
+chat clear
+shot h3_fight_later
+cmd skyroute status

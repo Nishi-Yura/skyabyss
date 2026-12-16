@@ -77,6 +77,12 @@ public final class EmberCarry extends EmberRoom {
         // 冷えた炉 (台と三つの口、南の壁ぎわの煙突)
         RaidKit.fill(lv, ctx.local(-4, 0, 9), ctx.local(4, 0, 11), b(Blocks.POLISHED_BLACKSTONE_BRICKS));
         RaidKit.fill(lv, ctx.local(-3, 1, 12), ctx.local(3, 4, 12), b(Blocks.POLISHED_BLACKSTONE_BRICKS));
+        // 煙突の根元のアーチ (幅 3・高さ 3): 入口の戸の正面にあるので、入ってすぐ奥が見えるように道 (x = 0) を抜く
+        RaidKit.fill(lv, ctx.local(-1, 1, 12), ctx.local(1, 3, 12), Blocks.AIR.defaultBlockState());
+        // アーチの縁は北の炉の口と同じ熾の色 (両脇の柱と上の梁。踏まない高さなので熱くない)
+        RaidKit.fill(lv, ctx.local(-2, 1, 12), ctx.local(-2, 3, 12), b(Blocks.MAGMA_BLOCK));
+        RaidKit.fill(lv, ctx.local(2, 1, 12), ctx.local(2, 3, 12), b(Blocks.MAGMA_BLOCK));
+        RaidKit.fill(lv, ctx.local(-2, 4, 12), ctx.local(2, 4, 12), b(Blocks.MAGMA_BLOCK));
         RaidKit.fill(lv, ctx.local(-1, 5, 12), ctx.local(1, 6, 12), b(Blocks.BLACKSTONE));
         for (int x : SOCKET_X) {
             RaidKit.fill(lv, ctx.local(x, 1, 10), ctx.local(x, 1, 11), b(Blocks.POLISHED_BLACKSTONE_BRICKS));

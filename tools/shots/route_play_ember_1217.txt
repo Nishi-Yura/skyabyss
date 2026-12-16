@@ -1,0 +1,64 @@
+# 2026-12-17: 余燼の背の順路を、乗り込み → 到着の台 → 部屋 1〜3 → 心臓の前室まで撮る (目的の帯・合図が出るか)
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_play_ember_1217.txt -PshotsName=route_play_ember
+world route_play_ember normal
+size 1280 720
+timeout 6000
+guiscale 2
+render 10
+
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd skyabyss playtest skip opening
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd skyabyss playtest god on
+cmd skyabyss playtest gear ember
+cmd skyabyss playtest board ember
+wait 600
+waitchunks
+wait 40
+chat clear
+hud on
+shot s0_arrival
+cmd skyroute status
+cmd skyroute start
+wait 300
+waitchunks
+wait 100
+shot s1_room1
+cmd skyroute status
+wait 400
+shot s1_room1_later
+
+cmd skyroute pass
+wait 160
+shot s1_after_pass
+click 250 180
+wait 120
+waitchunks
+wait 100
+shot s2_room2
+cmd skyroute status
+
+cmd skyroute pass
+wait 160
+click 250 180
+wait 120
+waitchunks
+wait 100
+shot s3_room3
+cmd skyroute status
+wait 600
+shot s3_room3_later
+
+cmd skyroute pass
+wait 160
+click 250 180
+wait 120
+waitchunks
+wait 100
+shot s4_heart_front
+cmd skyroute status

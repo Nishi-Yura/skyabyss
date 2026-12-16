@@ -3,6 +3,10 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/17 巨神の背の順路を台本で通した（一覧 `docs/review/route_playthrough_1217.md`）。雷翼・余燼とも、到着 → 部屋 1〜3 → 前室 → 大門 → 心臓の戦いまで運ばれ、目的の帯も出た。自己テストは 51 段すべて通過。
+  - ユーザーの決定で 2 つ直した: 余燼 ER1 の煙突の根元に 3×3 のアーチ（縁はマグマ。`EmberCarry`）／心臓の帯が出たら目的を「心臓を止めよう」"Stop the heart" に（`TrialBoardClient`・`MusicDirector.heartBarShown`）。自己テスト 6 PASSED、絵 `docs/review/route_fix_1217.png`。
+  - 人の時間・迷いやすさは未測定（既知の問題 3・15 は残る）。試遊のあと、ログの `Raid: group … entered room` 行から段ごとの時間を出す。
+  - 台本 `tools/shots/route_play_{storm,ember}_1217.txt`（順路）・`route_heart_*`・`route_storm_gate_1217.txt`（大門）・`route_er1_*`。撮影で観戦者にすると順路が終わる（`TrialRoute.present` は観戦者を数えない）。
 - 12/17 心臓の 2 巡目（未コミット）。正本の並びを次に変えた（作業フォルダは各 `*_work/`）:
   - 岩鯨: 顎骨を「牙」に（輪郭 3 案 A 抱く／B 牙／C 開いた口から B。台本 `swh_gen.jaws`）。基の蝶番から外へ反って襟の上で先が離れる。段 2 は +X が肩で折れ、先が横に浮く。`jaws_hand2` → `swh<段>_jaws_hand3`（段 1・2、作業 `out1f`・`out2f`）。
   - 雷翼: 竜骨の下半分を胴へ沈め、肩から目の下へ寄る叉骨（`sth_gen._furcula`）を足した。`storm<段>_hand*,storm<段>_smalls_hand1` の後ろに `storm<段>_keel_hand2`（`sth_gen.py part <段> keel`、作業 `w1k〜w3k`）。

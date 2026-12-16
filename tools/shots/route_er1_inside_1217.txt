@@ -1,0 +1,19 @@
+# 2026-12-17: 余燼 ER1 の入口の戸と冷えた炉の煙突の位置（部屋の中・北側の上から南を見る）
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_er1_inside_1217.txt -PshotsName=route_er1
+world route_er1 normal
+size 1280 720
+timeout 1500
+guiscale 2
+render 10
+wait 100
+cmd skyabyss cinematic stop
+waitchunks
+wait 40
+hud off
+cmd gamemode spectator
+cmd tp @s 5120.5 70 4100.5 0 35
+wait 40
+shot i0_from_north
+cmd tp @s 5126.5 66 4111.5 90 10
+wait 40
+shot i1_side

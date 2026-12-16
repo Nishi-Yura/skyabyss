@@ -1,0 +1,41 @@
+# 2026-12-17: 雷翼の順路の続き。心臓の前室 (route_play_storm_1217 の終わり) から落ちたら戻るか、大門へ歩いて心臓の間に入るか
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_heart_storm_1217.txt -PshotsName=route_play_storm
+world route_play_storm normal
+size 1280 720
+timeout 3000
+guiscale 2
+render 10
+wait 100
+cmd skyabyss cinematic stop
+waitchunks
+wait 40
+chat clear
+hud on
+cmd skyroute status
+cmd data get entity @s Pos
+# 前室の下の空へ落とす (survival、god は on のまま)
+cmd execute at @s run summon minecraft:marker ~ ~ ~ {Tags:["hf"]}
+cmd gamemode survival
+cmd tp @s ~ ~-40 ~
+wait 200
+shot h0_fell
+cmd data get entity @s Pos
+cmd skyroute status
+wait 400
+shot h1_fell_later
+cmd data get entity @s Pos
+cmd skyroute status
+# 前室へ戻して、大門のほうへ歩く
+cmd tp @s @e[tag=hf,limit=1]
+wait 60
+cmd data get entity @s Pos
+shot h2_back_front
+walk on
+wait 100
+walk off
+wait 20
+shot h3_walked_in
+cmd data get entity @s Pos
+wait 200
+shot h4_sealed
+cmd skyroute status

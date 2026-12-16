@@ -267,6 +267,7 @@
   "objective.skyabyss.route_step3": "Third trial: %s (%s)",
   "objective.skyabyss.route_mid": "Defeat %s",
   "objective.skyabyss.route_heart": "To the heart",
+  "objective.skyabyss.route_heart_fight": "Stop the heart",
   "objective.skyabyss.route_carrying": "Soon you are carried on to %s",
   "objective.skyabyss.route_heart_room": "the heart chamber",
   "trial.skyabyss.rarity.common": "Common",

@@ -45,7 +45,9 @@ public final class TrialBoardClient {
                     net.minecraft.network.chat.Component.translatable("trial.skyabyss.midboss." + jp.revati.skyabyss.trial.TrialRegions.signalTitan(r.titan()))).getString();
         }
         if (r.step() >= jp.revati.skyabyss.trial.TrialRoute.LAST_STEP) {
-            return net.minecraft.network.chat.Component.translatable("objective.skyabyss.route_heart").getString();
+            // 心臓の間で心臓の帯が出たら、向かう目的から止める目的へ
+            String key = jp.revati.skyabyss.client.music.MusicDirector.heartBarShown(mc) ? "objective.skyabyss.route_heart_fight" : "objective.skyabyss.route_heart";
+            return net.minecraft.network.chat.Component.translatable(key).getString();
         }
         return net.minecraft.network.chat.Component.translatable("objective.skyabyss.route_step" + r.step(),
                 net.minecraft.network.chat.Component.translatable("trial.skyabyss.cell." + r.cellId()),

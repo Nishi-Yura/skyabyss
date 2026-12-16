@@ -1,0 +1,47 @@
+# 2026-12-17: 余燼 ER1 で、入口の戸を入った所（煙突の裏）から、煙突の脇を歩いて北へ抜けられるか（東・西の両方）
+# 部屋の原点 5120 64 4096、戸 z=4112、煙突 z=4108 x 5117..5123、休み場 5120 65 4115
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_er1_walk_1217.txt -PshotsName=route_er1
+world route_er1 normal
+size 1280 720
+timeout 2000
+guiscale 2
+render 10
+wait 100
+cmd skyabyss cinematic stop
+cmd gamemode survival
+cmd tp @s 5120.5 65 4115.5 180 0
+waitchunks
+wait 40
+hud on
+chat clear
+shot k0_rest
+# 東へ
+cmd tp @s 5120.5 65 4110.5 270 0
+wait 10
+walk on
+wait 40
+walk off
+cmd data get entity @s Pos
+cmd tp @s ~ ~ ~ 180 0
+wait 5
+walk on
+wait 60
+walk off
+wait 5
+cmd data get entity @s Pos
+shot k1_east_north
+# 西へ
+cmd tp @s 5120.5 65 4110.5 90 0
+wait 10
+walk on
+wait 40
+walk off
+cmd data get entity @s Pos
+cmd tp @s ~ ~ ~ 180 0
+wait 5
+walk on
+wait 60
+walk off
+wait 5
+cmd data get entity @s Pos
+shot k2_west_north
