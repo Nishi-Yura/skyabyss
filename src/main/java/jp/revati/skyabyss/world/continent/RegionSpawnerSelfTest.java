@@ -104,10 +104,199 @@ public final class RegionSpawnerSelfTest {
             f.add("the capital center is not counted as town (spawns would enter it)");
         }
         RegionSpawner.clearAll(level);
+        String questNote = questFoes(level, f) + ", " + questPlaces(f);
+        RegionSpawner.clearAll(level);
         if (f.isEmpty()) {
-            SkyAbyss.LOGGER.info("SELFTEST region spawns PASSED ({} entries in {} regions, day/night/terrain picks, marked spawns, towns kept clear, night pack leader)", entries, t.size());
+            SkyAbyss.LOGGER.info("SELFTEST region spawns PASSED ({} entries in {} regions, day/night/terrain picks, marked spawns, towns kept clear, night pack leader, quest foes: {})", entries, t.size(), questNote);
         } else {
             f.forEach(s -> SkyAbyss.LOGGER.error("SELFTEST region spawns FAILED: {}", s));
         }
+    }
+
+    // 頼みの敵 (RegionSpawner.questNeed / questSpawn): 岩鯨の野で、夜だけの骸 (moss_dead) を 3 体倒す頼みを持つと、
+    // 時刻に関わらず近くに出て、3 体そろうと出すのをやめる。表に無い野盗は出る。頭だけの頼みは出さない
+    private static String questFoes(ServerLevel level, List<String> f) {
+        ContinentMap map = ContinentMap.get();
+        BlockPos spot = null;
+        int ground = RegionSpawner.biomeId("plains");
+        for (int j = 4; j < map.size - 4 && spot == null; j += 3) {
+            for (int i = 4; i < map.size - 4 && spot == null; i += 3) {
+                int x = map.originX + i * map.scale;
+                int z = map.originZ + j * map.scale;
+                if (map.region(x, z) == ContinentMap.WHALE && map.biome(x, z) == ground && !ContinentRoads.flattened(x, z)) {
+                    spot = new BlockPos(x, 0, z);
+                }
+            }
+        }
+        if (spot == null) {
+            f.add("quest foes: no whale plains found on the map");
+            return "-";
+        }
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                level.getChunk((spot.getX() >> 4) + dx, (spot.getZ() >> 4) + dz);
+            }
+        }
+        spot = new BlockPos(spot.getX(), level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, spot.getX(), spot.getZ()), spot.getZ());
+        if (jp.revati.skyabyss.opening.site.SiteGuard.inTown(level, spot)) {
+            return "skipped (the whale plains spot is in a town)";
+        }
+        FakePlayer p = new FakePlayer(level, new GameProfile(UUID.randomUUID(), "quest_foes"));
+        p.setPos(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
+        List<String> errors = new ArrayList<>();
+        List<jp.revati.skyabyss.quest.QuestDef> defs = new ArrayList<>();
+        defs.add(probe("selftest/quest_foes_dead", "skyabyss:moss_dead", 3, errors));
+        defs.add(probe("selftest/quest_foes_bandit", "skyabyss:bandit", 2, errors));
+        defs.add(probe("selftest/quest_foes_chief", "skyabyss:bandit_chief", 1, errors));
+        if (!errors.isEmpty()) {
+            f.add("quest foes: probe quests did not parse: " + errors);
+            return "-";
+        }
+        Runnable restore = jp.revati.skyabyss.quest.QuestManager.addTemporary(defs);
+        int dead = 0;
+        int bandits = 0;
+        boolean chiefNeeded;
+        try {
+            jp.revati.skyabyss.quest.Quests.start(p, "selftest/quest_foes_chief");
+            chiefNeeded = !RegionSpawner.questNeed(level, p).isEmpty();
+            // 夜を名に持つ頼み: 昼は出さず、夜は夜に湧く種だけ (時刻を回して両方見る)
+            long keepTime = level.getDayTime();
+            if (jp.revati.skyabyss.quest.Quests.start(p, "daily_night_watch")) {
+                level.setDayTime(keepTime - keepTime % 24000L + 6000L);
+                if (!RegionSpawner.questNeed(level, p).isEmpty()) {
+                    f.add("quest foes: the night watch asked for foes by day: " + RegionSpawner.questNeed(level, p));
+                }
+                level.setDayTime(keepTime - keepTime % 24000L + 18000L);
+                java.util.Set<String> nightNeed = RegionSpawner.questNeed(level, p);
+                if (nightNeed.isEmpty() || !nightNeed.stream().allMatch(RegionSpawner::nightKind)) {
+                    f.add("quest foes: the night watch at night asked for " + nightNeed);
+                }
+                level.setDayTime(keepTime);
+                jp.revati.skyabyss.quest.Quests.forget(p, "daily_night_watch");
+            } else {
+                f.add("quest foes: could not start daily_night_watch");
+            }
+            jp.revati.skyabyss.quest.Quests.start(p, "selftest/quest_foes_dead");
+            java.util.Set<String> need = RegionSpawner.questNeed(level, p);
+            if (!need.equals(java.util.Set.of("skyabyss:moss_dead"))) {
+                f.add("quest foes: need should be just moss_dead, was " + need);
+            }
+            for (int k = 0; k < 40 && !RegionSpawner.questNeed(level, p).isEmpty(); k++) {
+                dead += RegionSpawner.questSpawn(level, p, RegionSpawner.questNeed(level, p));
+            }
+            if (dead < 3) {
+                f.add("quest foes: only " + dead + " moss_dead were placed around a quest holder (night " + RegionSpawner.night(level) + ")");
+            } else if (!RegionSpawner.questNeed(level, p).isEmpty()) {
+                f.add("quest foes: still asked for more after " + dead + " were placed");
+            }
+            // 上限: 足りないと言われ続けても、まわりの土地の湧きの敵は QUEST_HARD_CAP (+ 一組) を超えない
+            for (int k = 0; k < 60; k++) {
+                RegionSpawner.questSpawn(level, p, java.util.Set.of("skyabyss:moss_dead"));
+            }
+            int around = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(RegionSpawner.KEEP), x -> x.getTags().contains(RegionSpawner.REGION_TAG) && x.isAlive()).size();
+            if (around > RegionSpawner.QUEST_HARD_CAP + 5) {
+                f.add("quest foes: " + around + " region foes piled up around a quest holder (hard cap " + RegionSpawner.QUEST_HARD_CAP + ")");
+            }
+            RegionSpawner.clearAll(level);
+            jp.revati.skyabyss.quest.Quests.start(p, "selftest/quest_foes_bandit");
+            for (int k = 0; k < 20 && bandits == 0; k++) {
+                java.util.Set<String> n = RegionSpawner.questNeed(level, p);
+                n.remove("skyabyss:moss_dead");
+                bandits += n.isEmpty() ? 0 : RegionSpawner.questSpawn(level, p, n);
+            }
+            if (bandits == 0) {
+                f.add("quest foes: bandits (not in the whale table) were never placed for a bandit quest");
+            }
+        } finally {
+            restore.run();
+        }
+        if (chiefNeeded) {
+            f.add("quest foes: a leader-only quest asked for spawns");
+        }
+        return dead + " dead, " + bandits + " bandits at " + spot.toShortString();
+    }
+
+    // 場所の分かる町の頼み (集落の人の頼み = 集落、同じ段に「poi:@名」の合図がある = その見どころ) の「倒そう」の敵が、
+    // その場所の土地の表にある (または野盗)。浜の種しか無ければ、場所から 56 の中にその地形がある
+    private static String questPlaces(List<String> f) {
+        ContinentMap map = ContinentMap.get();
+        List<List<RegionSpawner.Entry>> t = RegionSpawner.table();
+        java.util.Map<String, BlockPos> hamlets = new java.util.HashMap<>();
+        for (ContinentLayout.Frontier h : FrontierHamlets.spots()) {
+            hamlets.put("hamlet_" + h.key(), h.pos());
+        }
+        java.util.Map<String, BlockPos> pois = new java.util.HashMap<>();
+        for (ContinentPois.Poi poi : ContinentPois.all()) {
+            pois.put(poi.name(), new BlockPos(poi.x(), 0, poi.z()));
+        }
+        int checked = 0;
+        for (jp.revati.skyabyss.quest.QuestDef def : jp.revati.skyabyss.quest.QuestManager.all()) {
+            if (!def.id().startsWith("town/")) {
+                continue;
+            }
+            for (jp.revati.skyabyss.quest.QuestDef.Stage stage : def.stages()) {
+                BlockPos place = null;
+                String where = null;
+                for (jp.revati.skyabyss.quest.QuestDef.Objective ob : stage.objectives()) {
+                    for (String target : ob.targets()) {
+                        if (ob.type().equals("signal") && target.startsWith("poi:@") && pois.containsKey(target.substring(5))) {
+                            place = pois.get(target.substring(5));
+                            where = target;
+                        }
+                    }
+                }
+                if (place == null && def.giver() != null) {
+                    jp.revati.skyabyss.town.RegionFolk.Folk folk = jp.revati.skyabyss.town.RegionFolk.byId(def.giver().replace("skyabyss:guest_", ""));
+                    if (folk != null && hamlets.containsKey(folk.town())) {
+                        place = hamlets.get(folk.town());
+                        where = folk.town();
+                    }
+                }
+                if (place == null) {
+                    continue;
+                }
+                for (jp.revati.skyabyss.quest.QuestDef.Objective ob : stage.objectives()) {
+                    if (!ob.type().equals("kill")) {
+                        continue;
+                    }
+                    checked++;
+                    int region = map.region(place.getX(), place.getZ());
+                    boolean ok = false;
+                    for (String target : ob.targets()) {
+                        if (RegionSpawner.QUEST_ROAMING.contains(target)) {
+                            ok = true;
+                        }
+                        for (RegionSpawner.Entry e : region >= 0 && region < t.size() ? t.get(region) : List.<RegionSpawner.Entry>of()) {
+                            if (!e.entity().equals(target)) {
+                                continue;
+                            }
+                            if (!e.biomes().contains(RegionSpawner.biomeId("beach"))) {
+                                ok = true;
+                                continue;
+                            }
+                            for (int dx = -56; dx <= 56 && !ok; dx += 8) {
+                                for (int dz = -56; dz <= 56 && !ok; dz += 8) {
+                                    ok = e.biomes().contains(map.biome(place.getX() + dx, place.getZ() + dz));
+                                }
+                            }
+                        }
+                    }
+                    if (!ok) {
+                        f.add("quest foes: " + def.id() + " kill " + ob.targets() + " has no spawnable target near " + where + " " + place.toShortString()
+                                + " (region " + (region >= 0 && region < RegionSpawner.REGIONS.length ? RegionSpawner.REGIONS[region] : region) + ")");
+                    }
+                }
+            }
+        }
+        if (checked < 15) {
+            f.add("quest foes: only " + checked + " placed town kill objectives were checked (expected the 9 hamlets and 6 side chains)");
+        }
+        return checked + " placed town kills";
+    }
+
+    private static jp.revati.skyabyss.quest.QuestDef probe(String id, String target, int count, List<String> errors) {
+        String json = "{\"category\":\"sub\",\"order\":99,\"stages\":[{\"id\":\"k\",\"objectives\":[{\"id\":\"kill\",\"type\":\"kill\",\"count\":" + count
+                + ",\"targets\":[\"" + target + "\"],\"party\":false}]}]}";
+        return jp.revati.skyabyss.quest.QuestDef.parse(id, com.google.gson.JsonParser.parseString(json).getAsJsonObject(), errors);
     }
 }

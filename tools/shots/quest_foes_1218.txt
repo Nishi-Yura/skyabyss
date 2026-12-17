@@ -1,0 +1,100 @@
+# 12/18 場所の決まっていない「倒そう」で待たないか (RegionSpawner の頼みの敵。docs/design/44 の 2 章)
+# ch1_land_1218.txt の世界を使う: -PshotsName=ch1_land_1218
+# A 岩鯨の野で、夜に「昼だけの岩殻虫」を 4 匹 (集落の頼み) / B 鐘衛の墓所で野犬 4 (森だけの種。サイドの頼み) / C 灰の荒野で野盗 3 (土地の表に無い種)
+world ch1_land_1218b continent
+size 1280 720
+timeout 2400
+render 10
+guiscale 2
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd gamemode creative
+
+# ---- A: 夜の岩殻虫
+echo == A night beetles
+cmd time set 18000
+cmd skyabyss quest forget @s "town/hamlet_bellwatch_miner"
+cmd skyabyss quest start @s "town/hamlet_bellwatch_miner"
+cmd spreadplayers 142 -870 0 1 false @s
+waitchunks 300
+wait 20
+cmd kill @e[type=skyabyss:rock_shell_beetle]
+cmd skyabyss quest list @s
+echo -- 10 s later
+wait 200
+cmd execute if entity @e[type=skyabyss:rock_shell_beetle,distance=..64]
+cmd gamemode spectator
+camerahead
+wait 20
+shot qa_night_beetle
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:rock_shell_beetle,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute if entity @e[type=skyabyss:rock_shell_beetle,distance=..64]
+cmd execute as @e[type=skyabyss:rock_shell_beetle,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:rock_shell_beetle,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+
+# ---- B: 鐘衛の墓所の野犬 (昼)
+echo == B graves dogs
+cmd time set 6000
+cmd skyabyss quest forget @s "town/side_pilgrim_2"
+cmd skyabyss quest start @s "town/side_pilgrim_2"
+cmd spreadplayers -608 460 0 1 false @s
+waitchunks 300
+wait 20
+cmd kill @e[type=skyabyss:feral_dog]
+cmd skyabyss quest list @s
+echo -- 10 s later
+wait 200
+cmd execute if entity @e[type=skyabyss:feral_dog,distance=..64]
+cmd gamemode spectator
+camerahead
+wait 20
+shot qb_graves_dogs
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:feral_dog,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:feral_dog,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+
+# ---- C: 灰の荒野の野盗 (表に無い種)
+echo == C ember bandits
+cmd skyabyss quest forget @s "town/ember_watch"
+cmd skyabyss quest start @s "town/ember_watch"
+cmd spreadplayers 60 1120 0 1 false @s
+waitchunks 300
+wait 20
+cmd kill @e[type=skyabyss:bandit]
+cmd kill @e[type=skyabyss:bandit_archer]
+cmd skyabyss quest list @s
+echo -- 10 s later
+wait 200
+cmd execute if entity @e[type=skyabyss:bandit,distance=..64]
+cmd execute if entity @e[type=skyabyss:bandit_archer,distance=..64]
+cmd gamemode spectator
+camerahead
+wait 20
+shot qc_ember_bandits
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:bandit,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bandit_archer,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:bandit,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bandit_archer,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s

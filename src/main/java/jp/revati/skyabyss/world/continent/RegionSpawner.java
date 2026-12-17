@@ -229,6 +229,14 @@ public final class RegionSpawner {
     public static int trySpawn(ServerLevel level, ServerPlayer player) {
         // 外れの帯 (FrontierBand) では近くの上限が多く、群れは昼も出て、道には野盗の見回りが来る
         boolean far = FrontierBand.far(player.getX(), player.getZ());
+        // 頼みの「倒そう」の敵が近くに足りなければ、先にそれを出す (近くの上限より先に見る)
+        java.util.Set<String> need = questNeed(level, player);
+        if (!need.isEmpty()) {
+            int q = questSpawn(level, player, need);
+            if (q > 0) {
+                return q;
+            }
+        }
         if (nearCount(level, player) >= (far ? FrontierBand.NEAR_CAP : NEAR_CAP)) {
             return 0;
         }
@@ -279,6 +287,177 @@ public final class RegionSpawner {
             } else if (packed) {
                 m.addTag(PACK_TAG);
             }
+        }
+        return made;
+    }
+
+    // ---------------------------------------------------------------- 頼みの敵 (docs/design/44 の 1 章「頼みの敵」)
+    // 2026-12-18 の声「クエストを進めるのに、待つことが無いようにして」。場所の決まっていない「〜を倒そう」の目的
+    // (町・集落・サイドの頼み、大陸の日の見回り) は、自然の湧きを待っていた (昼だけ・地形だけの種、表の中の重みの小ささ、近くの上限)。
+    // 進行中の目的の敵が人のまわり QUEST_NEAR (出す所 MAX_DIST より広く) に「残りの数 (QUEST_MAX_NEAR まで)」いなければ、表の重みより先にそれを出す。
+    //   まわり KEEP に土地の湧きの敵が QUEST_HARD_CAP 体いれば出さない。
+    //   時刻は見ない (夜の種も昼に出る)。地形は QUEST_TRIES か所試して合う所を選び、無ければ地形も見ない
+    //   (浜の種 = 地形に beach を含む種は、地形を外さない)。near (はじまりの島) は外さない。
+    //   土地の表に無い種のうち、野盗 (QUEST_ROAMING) だけはどの土地にも出す。頭 (ContinentPois.LEADER_KINDS) は出さない。
+    //   背・深淵の敵は、それぞれの場所の仕組みが出すので、ここは大陸の地上だけ。出した敵はふつうの湧きと同じ印 (96 離れれば消える)
+    public static final double QUEST_NEAR = 64;
+    // 頼みの敵を出すのをやめる、まわり (KEEP) の土地の湧きの敵の数 (目的の敵が遠くへ歩いて数えられなくなっても、増え続けないように)
+    public static final int QUEST_HARD_CAP = NEAR_CAP + 2 * 4;
+    public static final int QUEST_MAX_NEAR = 4;
+    public static final int QUEST_TRIES = 6;
+    public static final java.util.Set<String> QUEST_ROAMING = java.util.Set.of("skyabyss:bandit", "skyabyss:bandit_archer");
+    // 夜を名に持つ頼み (12/18 の声「夜だけにして」): 夜だけ出す。出す種も、表で夜に湧く行 (night か any) があるものだけ
+    public static final java.util.Set<String> QUEST_NIGHT_ONLY = java.util.Set.of("town/ch1_apprentice", "daily_night_watch");
+
+    // 進行中の「倒そう」の目的のうち、近くに敵が足りないものの種 (空 = 出さなくてよい)
+    public static java.util.Set<String> questNeed(ServerLevel level, ServerPlayer player) {
+        java.util.Set<String> need = new java.util.LinkedHashSet<>();
+        var box = player.getBoundingBox().inflate(QUEST_NEAR);
+        for (Map.Entry<String, jp.revati.skyabyss.quest.QuestLog.Entry> e : jp.revati.skyabyss.quest.QuestLog.of(player).quests().entrySet()) {
+            jp.revati.skyabyss.quest.QuestDef def = jp.revati.skyabyss.quest.QuestManager.quest(e.getKey());
+            jp.revati.skyabyss.quest.QuestLog.Entry entry = e.getValue();
+            if (def == null || entry.done || entry.stage < 0 || entry.stage >= def.stages().size()) {
+                continue;
+            }
+            List<jp.revati.skyabyss.quest.QuestDef.Objective> obs = def.stages().get(entry.stage).objectives();
+            for (int i = 0; i < obs.size(); i++) {
+                jp.revati.skyabyss.quest.QuestDef.Objective ob = obs.get(i);
+                int left = ob.count() - entry.progress(i);
+                if (!ob.type().equals("kill") || left <= 0) {
+                    continue;
+                }
+                List<String> targets = ob.targets();
+                int alive = level.getEntitiesOfClass(Mob.class, box, m -> m.isAlive() && targets.contains(EntityType.getKey(m.getType()).toString())).size();
+                boolean nightOnly = QUEST_NIGHT_ONLY.contains(e.getKey());
+                if (nightOnly && !night(level)) {
+                    continue;
+                }
+                if (alive < Math.min(left, QUEST_MAX_NEAR)) {
+                    for (String t : targets) {
+                        if (!ContinentPois.LEADER_KINDS.contains(t) && (!nightOnly || nightKind(t))) {
+                            need.add(t);
+                        }
+                    }
+                }
+            }
+        }
+        return need;
+    }
+
+    // どこかの土地の表で、夜に湧く行 (night か any) がある種か (野盗はいつでもよい)
+    static boolean nightKind(String entity) {
+        if (QUEST_ROAMING.contains(entity)) {
+            return true;
+        }
+        for (List<Entry> list : table()) {
+            for (Entry e : list) {
+                if (e.entity().equals(entity) && e.time() != Time.DAY) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // need の種を、人から MIN_DIST〜MAX_DIST の地面に一組出す。出した数
+    public static int questSpawn(ServerLevel level, ServerPlayer player, java.util.Set<String> need) {
+        if (ContinentOutskirts.onIsland(level, player.blockPosition())
+                || level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(KEEP), m -> m.getTags().contains(REGION_TAG) && m.isAlive()).size() >= QUEST_HARD_CAP) {
+            return 0;
+        }
+        ContinentMap map = ContinentMap.get();
+        List<List<Entry>> t = table();
+        int beach = biomeId("beach");
+        BlockPos loose = null;
+        List<Entry> looseList = List.of();
+        for (int k = 0; k < QUEST_TRIES; k++) {
+            double angle = level.random.nextDouble() * Math.PI * 2;
+            double dist = MIN_DIST + level.random.nextDouble() * (MAX_DIST - MIN_DIST);
+            int x = (int) Math.floor(player.getX() + Math.cos(angle) * dist);
+            int z = (int) Math.floor(player.getZ() + Math.sin(angle) * dist);
+            BlockPos at = ground(level, x, z);
+            if (at == null || jp.revati.skyabyss.opening.site.SiteGuard.inTown(level, at) || ContinentRoads.flattened(x + 0.5, z + 0.5)
+                    || ContinentOutskirts.onIsland(level, at)) {
+                continue;
+            }
+            int region = map.region(x, z);
+            int biome = map.biome(x, z);
+            List<Entry> fit = new ArrayList<>();
+            List<Entry> relaxed = new ArrayList<>();
+            if (region >= 0 && region < t.size()) {
+                for (Entry e : t.get(region)) {
+                    if (!need.contains(e.entity())) {
+                        continue;
+                    }
+                    // 時刻は見ない: fitsAt に昼夜を合わせて渡す
+                    boolean night = e.time() == Time.NIGHT;
+                    if (e.fitsAt(biome, night, x, z)) {
+                        fit.add(e);
+                    } else if (!e.biomes().contains(beach) && new Entry(e.entity(), e.weight(), Time.ANY, List.of(), e.min(), e.max(), e.near()).fitsAt(biome, night, x, z)) {
+                        relaxed.add(e);
+                    }
+                }
+            }
+            if (!fit.isEmpty()) {
+                return questPlace(level, player, x, z, at, fit);
+            }
+            if (loose == null && !relaxed.isEmpty()) {
+                loose = at;
+                looseList = relaxed;
+            }
+            if (loose == null && relaxed.isEmpty() && fit.isEmpty()) {
+                List<Entry> roam = new ArrayList<>();
+                for (String n : need) {
+                    if (QUEST_ROAMING.contains(n)) {
+                        roam.add(new Entry(n, 1, Time.ANY, List.of(), 1, 2));
+                    }
+                }
+                if (!roam.isEmpty() && !hasTableTarget(t, region, need)) {
+                    loose = at;
+                    looseList = roam;
+                }
+            }
+        }
+        return loose == null ? 0 : questPlace(level, player, loose.getX(), loose.getZ(), loose, looseList);
+    }
+
+    // その土地の表に need の種があるか (あれば野盗で代えない)
+    static boolean hasTableTarget(List<List<Entry>> t, int region, java.util.Set<String> need) {
+        if (region < 0 || region >= t.size()) {
+            return false;
+        }
+        for (Entry e : t.get(region)) {
+            if (need.contains(e.entity())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static int questPlace(ServerLevel level, ServerPlayer player, int x, int z, BlockPos at, List<Entry> list) {
+        int total = 0;
+        for (Entry e : list) {
+            total += Math.max(1, e.weight());
+        }
+        int k = level.random.nextInt(total);
+        Entry pick = list.get(0);
+        for (Entry e : list) {
+            k -= Math.max(1, e.weight());
+            if (k < 0) {
+                pick = e;
+                break;
+            }
+        }
+        int n = pick.min() + (pick.max() > pick.min() ? level.random.nextInt(pick.max() - pick.min() + 1) : 0);
+        int made = 0;
+        for (int i = 0; i < n; i++) {
+            BlockPos p = i == 0 ? at : ground(level, x + level.random.nextInt(5) - 2, z + level.random.nextInt(5) - 2);
+            if (p != null && spawn(level, pick.entity(), p, player) != null) {
+                made++;
+            }
+        }
+        if (made > 0) {
+            SkyAbyss.LOGGER.debug("Region spawner: quest foe {} x{} at {}", pick.entity(), made, at.toShortString());
         }
         return made;
     }

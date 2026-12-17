@@ -3,6 +3,7 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/18 場所の決まっていない「倒そう」で待たない: 大陸の湧き（`RegionSpawner.questNeed`/`questSpawn`）が進行中の頼みの敵を先に近くへ出す（時刻は見ない。夜を名に持つ 2 本だけ夜のみ）。背・深淵・心臓はもとから待たないのでそのまま。報告 `docs/review/quest_foes_1218.md`、設計書 44 の 2 章、台本 `tools/shots/quest_foes_1218.txt`。自己テスト `region spawns`・`npc` 通過。
 - 12/17 巨神の背の順路を台本で通した（一覧 `docs/review/route_playthrough_1217.md`）。雷翼・余燼とも、到着 → 部屋 1〜3 → 前室 → 大門 → 心臓の戦いまで運ばれ、目的の帯も出た。自己テストは 51 段すべて通過。
   - ユーザーの決定で 2 つ直した: 余燼 ER1 の煙突の根元に 3×3 のアーチ（縁はマグマ。`EmberCarry`）／心臓の帯が出たら目的を「心臓を止めよう」"Stop the heart" に（`TrialBoardClient`・`MusicDirector.heartBarShown`）。自己テスト 6 PASSED、絵 `docs/review/route_fix_1217.png`。
   - 人の時間・迷いやすさは未測定（既知の問題 3・15 は残る）。試遊のあと、ログの `Raid: group … entered room` 行から段ごとの時間を出す。
