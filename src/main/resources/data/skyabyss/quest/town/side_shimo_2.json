@@ -1,0 +1,37 @@
+{
+  "category": "sub",
+  "order": 422,
+  "giver": "skyabyss:guest_frostfort_hunter",
+  "chapter": "titan_storm",
+  "min_stage": 2,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "count": 5,
+          "targets": [
+            "skyabyss:static_puff"
+          ]
+        },
+        {
+          "id": "cloudwatch_post",
+          "type": "signal",
+          "target": "poi:@cloudwatch_post",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 15,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 50
+      }
+    ]
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "npc": "skyabyss:guest_camp_mapmaker",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "seki3_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_seki_3",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "seki3_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_seki_3",
+        "is": "active"
+      }
+    },
+    {
+      "node": "seki2_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_seki_2",
+        "is": "active"
+      }
+    },
+    {
+      "node": "seki1_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_seki_1",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "seki1_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_seki_1",
+        "is": "active"
+      }
+    }
+  ],
+  "nodes": {
+    "seki1_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "seki1_back_b": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "seki1_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "seki1_back_a",
+          "kind": "quest",
+          "do": [
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_camp_mapmaker"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "goto": "seki1_back_b",
+          "kind": "talk"
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "seki1_wait": {
+      "face": "neutral"
+    },
+    "seki1_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "seki2_wait": {
+      "face": "neutral"
+    },
+    "seki2_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "seki3_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "seki3_back_b": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "seki3_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "seki3_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:paper",
+              "count": 1,
+              "token": "side_seki_copy"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_camp_mapmaker"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:paper",
+              "count": 1,
+              "token": "side_seki_map",
+              "name": "item.skyabyss.side.seki_map",
+              "lore": [
+                "item.skyabyss.side.seki_map.lore"
+              ]
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:paper",
+            "count": 1,
+            "token": "side_seki_copy"
+          }
+        },
+        {
+          "id": "b",
+          "goto": "seki3_back_b",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:paper",
+              "count": 1,
+              "token": "side_seki_copy"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_camp_mapmaker"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:iron_nugget",
+              "count": 1,
+              "token": "side_seki_weight",
+              "name": "item.skyabyss.side.seki_weight",
+              "lore": [
+                "item.skyabyss.side.seki_weight.lore"
+              ]
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:paper",
+            "count": 1,
+            "token": "side_seki_copy"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:paper",
+                "count": 1,
+                "token": "side_seki_copy"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:paper",
+              "count": 1,
+              "token": "side_seki_copy",
+              "name": "item.skyabyss.side.seki_copy",
+              "lore": [
+                "item.skyabyss.side.seki_copy.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "seki3_lost": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "seki3_wait": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "lost",
+          "goto": "seki3_lost",
+          "kind": "talk",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "quest",
+                "quest": "town/side_seki_3",
+                "is": "active",
+                "stage": "fort"
+              },
+              {
+                "type": "not",
+                "of": [
+                  {
+                    "type": "item",
+                    "item": "minecraft:paper",
+                    "count": 1,
+                    "token": "side_seki_copy"
+                  }
+                ]
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:paper",
+              "count": 1,
+              "token": "side_seki_copy",
+              "name": "item.skyabyss.side.seki_copy",
+              "lore": [
+                "item.skyabyss.side.seki_copy.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bye",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    }
+  },
+  "add_options": {
+    "after": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "seki1_ask",
+          "goto": "seki1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 3
+              },
+              {
+                "type": "quest",
+                "quest": "town/camp_mapmaker",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_seki_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_seki_1"
+            }
+          ]
+        },
+        {
+          "id": "seki2_ask",
+          "goto": "seki2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 3
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_seki_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_seki_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_seki_2"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

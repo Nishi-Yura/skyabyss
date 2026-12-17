@@ -1,0 +1,89 @@
+{
+  "npc": "skyabyss:guest_whale_lookout",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "gonji4_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_4",
+        "is": "active",
+        "stage": "back"
+      }
+    }
+  ],
+  "nodes": {
+    "gonji4_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji4_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "gonji4_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_tongue"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_whale_lookout"
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:bone",
+            "count": 1,
+            "token": "side_gonji_tongue"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:bone",
+                "count": 1,
+                "token": "side_gonji_tongue"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_tongue",
+              "name": "item.skyabyss.side.gonji_tongue",
+              "lore": [
+                "item.skyabyss.side.gonji_tongue.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    }
+  }
+}

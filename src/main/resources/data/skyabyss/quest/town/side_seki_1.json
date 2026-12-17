@@ -1,0 +1,40 @@
+{
+  "category": "sub",
+  "order": 424,
+  "giver": "skyabyss:guest_camp_mapmaker",
+  "chapter": "titan_ember",
+  "min_stage": 3,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "charcoal_hamlet",
+          "type": "signal",
+          "target": "poi:@charcoal_hamlet",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_camp_mapmaker",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 30,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 50
+      }
+    ]
+  }
+}

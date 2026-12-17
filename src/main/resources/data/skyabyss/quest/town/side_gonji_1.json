@@ -1,0 +1,46 @@
+{
+  "category": "sub",
+  "order": 414,
+  "giver": "skyabyss:guest_whale_bonecarver",
+  "chapter": "titan_whale",
+  "min_stage": 0,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "first_rib",
+          "type": "signal",
+          "target": "poi:@first_rib",
+          "party": false
+        },
+        {
+          "id": "gate_ribs",
+          "type": "signal",
+          "target": "poi:@gate_ribs",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_whale_bonecarver",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 2,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 30
+      }
+    ]
+  }
+}

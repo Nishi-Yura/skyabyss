@@ -1,0 +1,52 @@
+{
+  "category": "sub",
+  "order": 421,
+  "giver": "skyabyss:guest_frostfort_hunter",
+  "chapter": "titan_storm",
+  "min_stage": 2,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "kite_hamlet",
+          "type": "signal",
+          "target": "poi:@kite_hamlet",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:paper",
+          "count": 1,
+          "token": "side_shimo_rule",
+          "name": "item.skyabyss.side.shimo_rule",
+          "lore": [
+            "item.skyabyss.side.shimo_rule.lore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_frostfort_hunter",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 15,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 50
+      }
+    ]
+  }
+}

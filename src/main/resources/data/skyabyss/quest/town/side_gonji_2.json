@@ -1,0 +1,60 @@
+{
+  "category": "sub",
+  "order": 415,
+  "giver": "skyabyss:guest_whale_bonecarver",
+  "chapter": "titan_whale",
+  "min_stage": 0,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "count": 4,
+          "targets": [
+            "skyabyss:moss_crawler"
+          ]
+        },
+        {
+          "id": "mistwatch_post",
+          "type": "signal",
+          "target": "poi:@mistwatch_post",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:flint",
+          "count": 1,
+          "token": "side_gonji_wedge",
+          "name": "item.skyabyss.side.gonji_wedge",
+          "lore": [
+            "item.skyabyss.side.gonji_wedge.lore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_whale_bonecarver",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 2,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "npc": "skyabyss:guest_camp_pilgrim",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "pilgrim4_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_4",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "pilgrim4_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_4",
+        "is": "active"
+      }
+    },
+    {
+      "node": "pilgrim3_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_3",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "pilgrim3_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_3",
+        "is": "active"
+      }
+    },
+    {
+      "node": "pilgrim2_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_2",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "pilgrim2_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_2",
+        "is": "active"
+      }
+    },
+    {
+      "node": "pilgrim1_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_1",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "pilgrim1_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_pilgrim_1",
+        "is": "active"
+      }
+    }
+  ],
+  "nodes": {
+    "pilgrim1_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim1_back_b": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim1_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "pilgrim1_back_a",
+          "kind": "quest",
+          "do": [
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_camp_pilgrim"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "goto": "pilgrim1_back_b",
+          "kind": "talk"
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "pilgrim1_wait": {
+      "face": "neutral"
+    },
+    "pilgrim1_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim2_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim2_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "pilgrim2_back_a",
+          "kind": "quest",
+          "do": [
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_camp_pilgrim"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "pilgrim2_wait": {
+      "face": "neutral"
+    },
+    "pilgrim2_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim3_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim3_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "pilgrim3_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:iron_nugget",
+              "count": 1,
+              "token": "side_pilgrim_shard"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_camp_pilgrim"
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:iron_nugget",
+            "count": 1,
+            "token": "side_pilgrim_shard"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:iron_nugget",
+                "count": 1,
+                "token": "side_pilgrim_shard"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:iron_nugget",
+              "count": 1,
+              "token": "side_pilgrim_shard",
+              "name": "item.skyabyss.side.pilgrim_shard",
+              "lore": [
+                "item.skyabyss.side.pilgrim_shard.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "pilgrim3_wait": {
+      "face": "neutral"
+    },
+    "pilgrim3_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim4_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim4_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "pilgrim4_back_a",
+          "kind": "quest",
+          "do": [
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_camp_pilgrim"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "pilgrim4_lost": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "pilgrim4_wait": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "lost",
+          "goto": "pilgrim4_lost",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:gold_nugget",
+                "count": 1,
+                "token": "side_pilgrim_bell"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:gold_nugget",
+              "count": 1,
+              "token": "side_pilgrim_bell",
+              "name": "item.skyabyss.side.pilgrim_bell",
+              "lore": [
+                "item.skyabyss.side.pilgrim_bell.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bye",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "pilgrim4_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    }
+  },
+  "add_options": {
+    "after": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "pilgrim1_ask",
+          "goto": "pilgrim1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/camp_pilgrim",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_pilgrim_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_pilgrim_1"
+            }
+          ]
+        },
+        {
+          "id": "pilgrim2_ask",
+          "goto": "pilgrim2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_pilgrim_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_pilgrim_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_pilgrim_2"
+            }
+          ]
+        },
+        {
+          "id": "pilgrim3_ask",
+          "goto": "pilgrim3_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_pilgrim_2",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_pilgrim_3",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_pilgrim_3"
+            }
+          ]
+        },
+        {
+          "id": "pilgrim4_ask",
+          "goto": "pilgrim4_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_pilgrim_3",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_pilgrim_4",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_pilgrim_4"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:gold_nugget",
+              "count": 1,
+              "token": "side_pilgrim_bell",
+              "name": "item.skyabyss.side.pilgrim_bell",
+              "lore": [
+                "item.skyabyss.side.pilgrim_bell.lore"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

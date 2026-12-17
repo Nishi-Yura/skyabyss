@@ -1,0 +1,40 @@
+{
+  "category": "sub",
+  "order": 410,
+  "giver": "skyabyss:guest_camp_pilgrim",
+  "chapter": "titan_whale",
+  "min_stage": 0,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "bellcharm_shrine",
+          "type": "signal",
+          "target": "poi:@bellcharm_shrine",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_camp_pilgrim",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 2,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 30
+      }
+    ]
+  }
+}

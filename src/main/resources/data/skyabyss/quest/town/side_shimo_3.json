@@ -1,0 +1,99 @@
+{
+  "category": "sub",
+  "order": 423,
+  "giver": "skyabyss:guest_frostfort_hunter",
+  "chapter": "titan_storm",
+  "min_stage": 2,
+  "start_when": {
+    "type": "quest",
+    "quest": "town/side_shimo_2",
+    "is": "done"
+  },
+  "stages": [
+    {
+      "id": "stone",
+      "objectives": [
+        {
+          "id": "brokenwing_tower",
+          "type": "signal",
+          "target": "poi:@brokenwing_tower",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:flint",
+          "count": 1,
+          "token": "side_shimo_stone",
+          "name": "item.skyabyss.side.shimo_stone",
+          "lore": [
+            "item.skyabyss.side.shimo_stone.lore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ring",
+      "objectives": [
+        {
+          "id": "carry",
+          "type": "condition",
+          "if": {
+            "type": "item",
+            "item": "minecraft:flint",
+            "count": 1,
+            "token": "side_shimo_stone"
+          }
+        },
+        {
+          "id": "thunderstone_ring",
+          "type": "signal",
+          "target": "poi:@thunderstone_ring",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "take",
+          "item": "minecraft:flint",
+          "count": 1,
+          "token": "side_shimo_stone"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_frostfort_hunter",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 15,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 120
+      },
+      {
+        "item": "minecraft:flint",
+        "count": 1,
+        "token": "side_shimo_chip",
+        "name": "item.skyabyss.side.shimo_chip",
+        "lore": [
+          "item.skyabyss.side.shimo_chip.lore"
+        ]
+      },
+      {
+        "item": "skyabyss:box_rare_3",
+        "count": 1
+      }
+    ]
+  }
+}
