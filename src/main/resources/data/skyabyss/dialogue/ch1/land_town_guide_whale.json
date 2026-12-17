@@ -1,0 +1,35 @@
+{
+  "npc": "skyabyss:guest_town_guide_whale",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch1m_g1",
+      "if": {
+        "type": "quest",
+        "quest": "ch1/whale_town",
+        "is": "active",
+        "stage": "guide"
+      }
+    }
+  ],
+  "nodes": {
+    "ch1m_g1": {
+      "face": "grave",
+      "next": "ch1m_g2"
+    },
+    "ch1m_g2": {
+      "face": "neutral",
+      "next": "ch1m_g3"
+    },
+    "ch1m_g3": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}

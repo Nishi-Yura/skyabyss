@@ -1,0 +1,101 @@
+{
+  "category": "main",
+  "chapter": "titan_whale",
+  "order": 16,
+  "giver": "skyabyss:whale_chaser",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "type": "quest",
+        "quest": "ch1/whale_town",
+        "is": "done"
+      },
+      {
+        "type": "any",
+        "of": [
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "prepare"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "see_whale"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "board"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "inscriptions"
+          }
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "ask",
+      "xp": 0,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:whale_chaser",
+          "topic": "ch1m_i1"
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@northwatch_tower",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:moss_crawler",
+            "skyabyss:moss_dead",
+            "skyabyss:rock_shell_beetle"
+          ],
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 5,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 20
+      }
+    ]
+  }
+}

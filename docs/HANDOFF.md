@@ -7,6 +7,10 @@
   - ユーザーの決定で 2 つ直した: 余燼 ER1 の煙突の根元に 3×3 のアーチ（縁はマグマ。`EmberCarry`）／心臓の帯が出たら目的を「心臓を止めよう」"Stop the heart" に（`TrialBoardClient`・`MusicDirector.heartBarShown`）。自己テスト 6 PASSED、絵 `docs/review/route_fix_1217.png`。
   - 人の時間・迷いやすさは未測定（既知の問題 3・15 は残る）。試遊のあと、ログの `Raid: group … entered room` 行から段ごとの時間を出す。
   - 台本 `tools/shots/route_play_{storm,ember}_1217.txt`（順路）・`route_heart_*`・`route_storm_gate_1217.txt`（大門）・`route_er1_*`。撮影で観戦者にすると順路が終わる（`TrialRoute.present` は観戦者を数えない）。
+- 12/17 メインクエストの見直し: 一章だけ 3 本（ほかは 7〜8 本）だったので、土地のメインを 5 本足した（鯨見の町・小石の野営・苔塚の火・北見の塔・鯨の鼻の洞。`gen_land_mains.py`、42 の 2 章、報告 `docs/review/main_quests_1217.md`）。経験値は 5 本で 125、「雲の下の歌」の報酬を 240 → 115 にした。自己テスト `ch1 land`・`ch1 p6`・`xp table` 通過、ゲーム内は町 → 無名の丘 → 案内人の段まで確認。会話の中身と野営 → 塚の流れは人の手でまだ見ていない。未コミット。
+- 12/17 サイドの頼みを土地ごとに厚くする 第 2 段（作った。未コミット・ゲームでは未確認）: ユーザーが推奨どおりを選んだ（鐘の野 A・岩鯨 A・潮殻 B・雷翼 A・余燼 A）。連作 5 本・頼み 17 本を `tools/gen/story/gen_side_chains.py` で生成（`quest/town/side_*`・`dialogue/side/`・`skyabyss_town` の lang）。案と作りの違いは `docs/review/side_quests_1217.md` の頭。
+  - 確かめたこと: JSON・lang のキー・場所の名前・会話の行き先・頼みと段の参照はスクリプトで全部そろう。Java は触っていない。
+  - 自己テスト `npc` は通った（12/17。頼み 159・会話 76、参照はすべて解決。`NpcQuestSelfTest` の「雲の下の歌」の報酬のしきい値を 200 → 100 に直した）。ゲームの中ではまだ遊んでいない。
 - 12/17 心臓の 2 巡目（未コミット）。正本の並びを次に変えた（作業フォルダは各 `*_work/`）:
   - 岩鯨: 顎骨を「牙」に（輪郭 3 案 A 抱く／B 牙／C 開いた口から B。台本 `swh_gen.jaws`）。基の蝶番から外へ反って襟の上で先が離れる。段 2 は +X が肩で折れ、先が横に浮く。`jaws_hand2` → `swh<段>_jaws_hand3`（段 1・2、作業 `out1f`・`out2f`）。
   - 雷翼: 竜骨の下半分を胴へ沈め、肩から目の下へ寄る叉骨（`sth_gen._furcula`）を足した。`storm<段>_hand*,storm<段>_smalls_hand1` の後ろに `storm<段>_keel_hand2`（`sth_gen.py part <段> keel`、作業 `w1k〜w3k`）。

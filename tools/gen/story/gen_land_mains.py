@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 二〜四章のメインクエスト（土地の中で完結）を書く。設計は docs/design/42 の 2 章。
+# 一〜四章のメインクエスト（土地の中で完結）を書く。設計は docs/design/42 の 2 章。
 #   新しい頼み     data/skyabyss/quest/ch<n>/<id>.json
 #   足し書きの会話 data/skyabyss/dialogue/ch<n>/land_<人>.json（"extends" と "entries_first"）
 #   文             assets/skyabyss_ch<n>/lang/{ja_jp,en_us}.json（メインの頼み main_* は skyabyss_story）
@@ -197,7 +197,41 @@ quest('ch4/ash_return', 'titan_ember', 46, 'guest_ember_survivor',
        stage('forge', [reach('soot_forge')], 10)],
       30, [coins(30)])
 
-NS = {'ch2': 'skyabyss_ch2', 'ch3': 'skyabyss_ch3', 'ch4': 'skyabyss_ch4'}
+# 一章 鯨見の町（2026-12-17。二〜四章と同じ型: 町の外れ → 町の南の野営と塚（続けて回る）→ 町の西の塔 → 跡地のそばの洞。どれもその場で済む）
+SONG_ON = ['find_chaser', 'prepare', 'see_whale', 'board', 'inscriptions']
+SONG_SITE = ['see_whale', 'board', 'inscriptions', 'heart']
+BONE_OR_MOSS = ['bone_footman', 'bone_bowman', 'moss_crawler', 'moss_dead']
+quest('ch1/whale_town', 'titan_whale', 13, 'guest_town_guide_whale',
+      all_of(chapter_stage(0), any_of(*[stage_is('main_song', s) for s in SONG_ON])),
+      [stage('arrive', [town('whale')], 5),
+       stage('hill', [reach('nameless_hill')], 10),
+       stage('guide', [talk('talk', 'guest_town_guide_whale', 'ch1m_g1')], 5)],
+      5, [coins(15)])
+quest('ch1/koishi_camp', 'titan_whale', 14, 'guest_town_guide_whale',
+      all_of(chapter_stage(0), done('ch1/whale_town')),
+      [stage('camp', [reach('koishi_camp')], 5),
+       stage('clear', [kill(BANDITS, 3)], 10),
+       stage('letter', [lore('read', 'roads/brothers_1')], 5)],
+      5, [coins(20)])
+quest('ch1/moss_barrow', 'titan_whale', 15, 'guest_town_guide_whale',
+      all_of(chapter_stage(0), done('ch1/koishi_camp')),
+      [stage('barrow', [reach('moss_barrow')], 10),
+       stage('clear', [kill(BONE_OR_MOSS, 4)], 10)],
+      5, [coins(20), {'item': 'skyabyss:town_bread', 'count': 2}])
+quest('ch1/northwatch', 'titan_whale', 16, 'whale_chaser',
+      all_of(chapter_stage(0), done('ch1/whale_town'), any_of(*[stage_is('main_song', s) for s in SONG_ON[1:]])),
+      [stage('ask', [talk('talk', 'whale_chaser', 'ch1m_i1')], 0),
+       stage('tower', [reach('northwatch_tower')], 10),
+       stage('clear', [kill(['moss_crawler', 'moss_dead', 'rock_shell_beetle'], 4)], 10)],
+      5, [coins(20)])
+quest('ch1/whale_nostril', 'titan_whale', 17, 'artisan',
+      all_of(chapter_stage(0), any_of(*[stage_is('main_song', s) for s in SONG_SITE])),
+      [stage('ask', [talk('talk', 'artisan', 'ch1m_a1')], 0),
+       stage('cave', [reach('whale_nostril')], 10),
+       stage('clear', [kill(BONE_OR_MOSS, 4)], 10)],
+      5, [coins(25)])
+
+NS = {'ch1': 'skyabyss_ch1', 'ch2': 'skyabyss_ch2', 'ch3': 'skyabyss_ch3', 'ch4': 'skyabyss_ch4'}
 
 
 # ---------------------------------------------------------------- 既存の頼みの直し
@@ -317,7 +351,7 @@ DIALOGUE_PATCHES = {'storyteller_story.json': patch_storyteller_key, 'ch4/storyt
                     'ch2/whale_chaser_harbor.json': patch_harbor_after}
 
 # 章のクエストの経験値の総量 (表 4-2 のクエスト 55% +- 5。自己テスト xp table) を変えないよう、足した頼みの分を同じ章のメインの報酬から引く
-REWARD_XP = {'main_tide': 140, 'ch2/ebb_road': 150, 'ch2/salt_road': 60, 'ch2/ebb_boat': 70,
+REWARD_XP = {'main_song': 115, 'main_tide': 140, 'ch2/ebb_road': 150, 'ch2/salt_road': 60, 'ch2/ebb_boat': 70,
              'main_thunder': 420, 'ch3/sub_isana_wait': 280, 'ch3/lightning_pillars': 140,
              'main_key': 860, 'ch4/fire_draught': 160}
 
@@ -331,6 +365,15 @@ PATCHES = {
 # ---------------------------------------------------------------- 足し書きの会話
 # ファイル → (人, [(入口の節, 条件)], [(節, 表情, 次の節 / None なら「ok」の選択肢で閉じる, do)])
 DIALOGUES = {
+    'ch1/land_town_guide_whale.json': ('guest_town_guide_whale',
+        [('ch1m_g1', stage_is('ch1/whale_town', 'guide'))],
+        [('ch1m_g1', 'grave', 'ch1m_g2', None), ('ch1m_g2', 'neutral', 'ch1m_g3', None), ('ch1m_g3', 'neutral', None, None)]),
+    'ch1/land_whale_chaser.json': ('whale_chaser',
+        [('ch1m_i1', stage_is('ch1/northwatch', 'ask'))],
+        [('ch1m_i1', 'grave', 'ch1m_i2', None), ('ch1m_i2', 'neutral', None, None)]),
+    'ch1/land_artisan.json': ('artisan',
+        [('ch1m_a1', stage_is('ch1/whale_nostril', 'ask'))],
+        [('ch1m_a1', 'neutral', 'ch1m_a2', None), ('ch1m_a2', 'grave', None, None)]),
     'ch2/land_tide_lightkeeper.json': ('guest_tide_lightkeeper',
         [('ch2m_k1', stage_is('ch2/harbor_light', 'keeper'))],
         [('ch2m_k1', 'grave', 'ch2m_k2', None), ('ch2m_k2', 'neutral', 'ch2m_k3', None), ('ch2m_k3', 'neutral', None, None)]),
@@ -377,6 +420,101 @@ def d_text(npc, lines):
     for node, val in lines.items():
         T['dialogue.skyabyss.' + npc + '.' + node] = val
 
+
+# ---- 一章
+q_text('ch1/whale_town', ('鯨見の町', 'Kujirami'),
+       ('岩鯨の丘陵の鯨見の町に着いた。町の案内人に、町の外れの無名の丘のことを聞く。',
+        'You reach Kujirami in the stone whale hills. Ask the town guide about the Nameless Hill at the edge of town.'),
+       ('名を刻まない墓。戻ってくるかもしれない人のために、名前を空けておく町。\n案内人は、町の南東の野営に居ついた野盗のことも気にしていた。',
+        'Graves with no names, kept blank for people who might yet come back.\nThe guide was also worried about the bandits camped southeast of town.'),
+       {'arrive.journal': ('語り部は言っていた。岩鯨を追う人が、北の丘陵の鯨見の町にいる。\n町の広場には、旅の人に道を教える案内人がいるという。',
+                           'The storyteller said someone who chases the stone whale lives in Kujirami, in the northern hills.\nThe town square has a guide who shows travelers the way.'),
+        'arrive.arrive': ('鯨見の町へ行こう', 'Go to Kujirami'),
+        'hill.journal': ('案内人の話では、町のすぐ南に、名を刻まない墓が並ぶ丘がある。\n岩鯨の背から戻らなかった人を、鯨見の人はそこに葬るのだという。',
+                         'The guide says a hill just south of town is lined with graves that bear no names.\nThe people of Kujirami bury there those who never came back from the whale\'s back.'),
+        'hill.reach': ('町の南の、無名の丘へ行こう', 'Go to the Nameless Hill'),
+        'hill.lead': ('案内人「無名の丘は町のすぐ南だよ。墓に名前はないけどね」', 'Guide: "The Nameless Hill is just south of town. The graves have no names."'),
+        'guide.journal': ('どの墓にも名がなかった。花だけは新しい。\n案内人に、あの墓のことを聞いてみよう。',
+                          'None of the graves had a name, but the flowers were fresh.\nAsk the guide about them.'),
+        'guide.talk': ('案内人に、無名の丘のことを聞こう', 'Ask the guide about the Nameless Hill')})
+d_text('guest_town_guide_whale', {
+    'ch1m_g1': ('見てきたのかい。あの墓には、だれの名も刻まないんだ。\n名を刻んだら、その人はもう戻らないことになる。鯨見じゃ、そう言うのさ。',
+                'You went to see them? We carve no names on those graves.\nCarve a name, and that person is never coming back. That\'s what we say in Kujirami.'),
+    'ch1m_g2': ('背から戻らなかった人は、みんなあそこにいる。帰ってくるかもしれないから、名前は空けておくんだ。\n……あんた、どこかで見た顔のような気がするね。',
+                'Everyone who never came back from the back is up there. We leave the names blank in case they return.\n...You know, your face looks familiar somehow.'),
+    'ch1m_g3': ('背へ上るなら、イサナに会うといい。岩鯨を一番よく見ている人だ。\nそれと、町の南東の小石の野営には気をつけて。野盗が、都へ行く荷を狙ってるんだ。',
+                'If you mean to climb the back, see Isana. Nobody watches the stone whale more closely.\nAnd watch out for Koishi\'s Camp southeast of town. Bandits there go after the loads bound for the capital.'),
+    'ch1m_g3.ok': ('野営を見てくる。', 'I\'ll look into the camp.'),
+})
+
+q_text('ch1/koishi_camp', ('小石の野営', 'Koishi\'s Camp'),
+       ('都へ運ぶ荷を狙う野盗が、町の南東の小石の野営にいる。野営を払い、頭目に宛てた手紙を読む。',
+        'Bandits who prey on loads bound for the capital hold Koishi\'s Camp southeast of town. Clear the camp and read the letter left for its leader.'),
+       ('手紙は、ミオという兄から末弟のコイシに宛てたものだった。「母の分を返してもらうだけだ」\n兄弟はほかにもいるらしい。別の土地の野営にも、同じような手紙があるかもしれない。',
+        'The letter was from a brother named Mio to Koishi, the youngest: "We are only taking back Mother\'s share."\nThere seem to be more brothers. Other camps in other lands may hold letters like this one.'),
+       {'camp.journal': ('案内人が言っていた。町の南東の野営に野盗が居ついて、都へ運ぶ荷を狙っている。\n頭目は、コイシという若い男だという。',
+                         'The guide said bandits have settled in a camp southeast of town and go after the loads bound for the capital.\nTheir leader is a young man called Koishi.'),
+        'camp.reach': ('町の南東の、小石の野営へ行こう', 'Go to Koishi\'s Camp'),
+        'camp.lead': ('案内人「小石の野営は町の南東だよ。荷車が二台やられた」', 'Guide: "Koishi\'s Camp is southeast of town. They\'ve already hit two carts."'),
+        'clear.journal': ('野営には、コイシの一味がいる。', 'Koishi\'s gang holds the camp.'),
+        'clear.kill': ('小石の野営の野盗を退けよう', 'Drive off Koishi\'s gang'),
+        'letter.journal': ('焚き火のそばに、板が立ててある。だれかがコイシに宛てた手紙だ。',
+                           'A board stands by the campfire. It is a letter someone wrote to Koishi.'),
+        'letter.read': ('野営の手紙を読もう', 'Read the letter at the camp')})
+
+q_text('ch1/moss_barrow', ('苔塚の火', 'The Fire at the Moss Barrow'),
+       ('小石の野営から、東の苔塚のあたりに煙が見えた。墓守のいない塚で、だれが火を焚いているのか見に行く。',
+        'From Koishi\'s Camp you saw smoke near the Moss Barrow to the east. Find out who keeps a fire at a barrow with no keeper.'),
+       ('塚の火のそばに、鯨見の結び方で縛った薪の束があった。町のだれかが、まだ火を絶やさずにいる。\n背から戻る人が、この火を目印に帰ってこられるように。',
+        'By the fire lay a bundle of firewood tied with a Kujirami knot. Someone from town still keeps it burning,\nso that anyone coming back from the back can find their way home by it.'),
+       {'barrow.journal': ('野営から東を見ると、苔塚のあたりに細い煙が上がっていた。\n塚の墓守は、ずっと前にいなくなったはずだ。',
+                           'Looking east from the camp, you saw a thin line of smoke above the Moss Barrow.\nThe barrow\'s keeper is supposed to have left long ago.'),
+        'barrow.reach': ('野営の東の、苔塚へ行こう', 'Go to the Moss Barrow'),
+        'clear.journal': ('塚のまわりで、骸の兵が起きだしてくる。火のそばを片づけよう。',
+                          'Bone soldiers are stirring around the barrow. Clear the area by the fire.'),
+        'clear.kill': ('苔塚のまわりの敵を払おう', 'Clear the foes around the barrow')})
+
+q_text('ch1/northwatch', ('北見の塔', 'The Northwatch Tower'),
+       ('イサナの頼み。町の西の北見の塔に、昔の見張りが岩鯨のことを刻んだ壁がある。読みに行く。',
+        'Isana\'s request. The Northwatch Tower west of town has a wall where an old lookout carved notes on the stone whale. Go and read it.'),
+       ('「北の丘が一晩で形を変えた。岩鯨が寝返った」\n岩鯨は眠るとき、丘ごと寝返るのかもしれない。昔の見張りは、それを見ていたのだ。',
+        '"The northern hill changed shape in one night. The stone whale rolled over."\nPerhaps the whale rolls over, hills and all, when it sleeps. The old lookout saw it happen.'),
+       {'ask.journal': ('イサナが何か言いたそうにしている。', 'Isana seems to have something to say.'),
+        'ask.talk': ('イサナと話そう', 'Talk to Isana'),
+        'tower.journal': ('イサナが言っていた。町の西の北見の塔は、鯨見の見張り台ができる前の見張りの塔だ。\n最後の見張りが、壁に何かを刻んでいったという。',
+                          'Isana said the Northwatch Tower west of town was the lookout before Kujirami had its own.\nThe last lookout carved something on its wall before leaving.'),
+        'tower.reach': ('町の西の、北見の塔へ行こう', 'Go to the Northwatch Tower'),
+        'tower.lead': ('イサナ「北見の塔は町の西だ。壁の字を読んできてくれ」', 'Isana: "The Northwatch Tower is west of town. Read what\'s on the wall."'),
+        'clear.journal': ('塔のまわりに、丘の獣が集まっている。', 'Hill beasts have gathered around the tower.'),
+        'clear.kill': ('北見の塔のまわりの獣を払おう', 'Clear the beasts around the tower')})
+d_text('whale_chaser', {
+    'ch1m_i1': ('北見の塔を知ってるか。町の西の、崩れかけた塔だ。\n鯨見の見張り台ができる前は、あそこから岩鯨を見ていた。',
+                'Do you know the Northwatch Tower? The half-fallen tower west of town.\nBefore Kujirami had its own lookout, that is where people watched the whale.'),
+    'ch1m_i2': ('最後の見張りが、壁に何か刻んでいったらしい。俺は読みそびれた。\n背へ上る前に、あんたの目で読んできてくれ。岩鯨のくせが、何か分かるかもしれない。',
+                'The last lookout carved something on the wall, they say. I never got around to reading it.\nRead it for me before you climb the back. It might tell us something about the whale\'s habits.'),
+    'ch1m_i2.ok': ('塔へ行ってみる。', 'I\'ll go to the tower.'),
+})
+
+q_text('ch1/whale_nostril', ('鯨の鼻の洞', 'The Whale\'s Nostril'),
+       ('旅の職人の頼み。荷車の道の北東にある鯨の鼻の洞で、洞の息を聞いてくる。',
+        'The artisan\'s request. Go to the Whale\'s Nostril, a cave northeast of the cart road, and listen to it breathe.'),
+       ('洞の奥で、風が吸って吐いてを繰り返していた。上の空をゆく岩鯨の息と、同じ間で。\n背の上で迷ったら、この間で歩けばいい。職人はそう言っていた。',
+        'Deep in the cave, the wind drew in and out, in the same rhythm as the stone whale breathing in the sky above.\nIf you lose your way on the back, walk to that rhythm. So the artisan said.'),
+       {'ask.journal': ('旅の職人が、荷車のそばで手招きしている。', 'The artisan is beckoning you over by the cart.'),
+        'ask.talk': ('旅の職人と話そう', 'Talk to the artisan'),
+        'cave.journal': ('職人の話では、荷車の道の北東に、息をする洞がある。\n土地の人は、鯨の鼻の洞と呼ぶ。',
+                         'The artisan says a cave that breathes lies northeast of the cart road.\nLocals call it the Whale\'s Nostril.'),
+        'cave.reach': ('荷車の道の北東の、鯨の鼻の洞へ行こう', 'Go to the Whale\'s Nostril'),
+        'cave.lead': ('職人「洞は荷車の道の北東だ。耳をすませて行け」', 'Artisan: "The cave is northeast of the cart road. Keep your ears open."'),
+        'clear.journal': ('洞の中に、骸の兵がいる。静かにさせないと、息が聞こえない。',
+                          'Bone soldiers are inside the cave. You can\'t hear it breathe until they\'re dealt with.'),
+        'clear.kill': ('鯨の鼻の洞の敵を払おう', 'Clear the foes in the cave')})
+d_text('artisan', {
+    'ch1m_a1': ('この先の北東に、鯨の鼻と呼ばれる洞がある。\n洞が息をする、と土地の者は言う。', 'Northeast of here there\'s a cave they call the Whale\'s Nostril.\nThe locals say it breathes.'),
+    'ch1m_a2': ('洞の息は、上の岩鯨の息と同じ間で揺れるそうだ。俺の耳じゃ、もう聞き分けられん。\n背に上る前に、あんたの耳で聞いておけ。骸が入りこんでいるから、気をつけろ。',
+                'They say its breath sways in time with the whale above. My ears can\'t tell anymore.\nListen with your own before you climb the back. Bones have crept inside, so be careful.'),
+    'ch1m_a2.ok': ('聞いてくる。', 'I\'ll go listen.'),
+})
 
 # ---- 二章
 q_text('ch2/harbor_light', ('渡し場の灯', 'The Ferry Light'),

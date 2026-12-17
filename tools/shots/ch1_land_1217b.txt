@@ -1,0 +1,32 @@
+# 12/17 一章の土地のメイン: 町が建ち終わるのを待ってから、着いた段が済むかを見る
+world ch1_land_1217b continent
+size 1280 720
+timeout 3000
+render 10
+guiscale 2
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd time set 4000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd skyabyss dev opening build
+wait 200
+cmd skyabyss play quest set main_song find_chaser
+cmd spreadplayers -120 -760 0 1 false @s
+waitchunks 600
+wait 1200
+cmd skyabyss townflag goto whale
+wait 200
+cmd skyabyss play quest list
+chat clear
+open questlog
+wait 30
+shot q1_town_late
+close
+cmd spreadplayers -176 -560 0 1 false @s
+waitchunks 300
+wait 200
+open questlog
+wait 30
+shot q2_hill_late

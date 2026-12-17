@@ -1,0 +1,64 @@
+# 12/17 一章の土地のメイン (ch1/whale_town ほか 5 本)。頼みの帳面と、行き先の場所を撮る
+world ch1_land_1217 continent
+size 1280 720
+timeout 3000
+render 10
+guiscale 2
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd time set 4000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd skyabyss play skip opening
+wait 40
+cmd skyabyss play quest set main_song find_chaser
+cmd skyabyss play quest reset ch1/whale_nostril
+cmd spreadplayers -120 -760 0 1 false @s
+waitchunks 600
+wait 200
+chat clear
+open questlog
+wait 30
+shot q1_town
+close
+cmd spreadplayers -176 -560 0 1 false @s
+waitchunks 300
+wait 120
+cmd tp @s ~ ~ ~ 180 10
+wait 20
+shot p1_hill
+open questlog
+wait 30
+shot q2_after_hill
+close
+cmd skyabyss play quest done ch1/whale_town
+cmd spreadplayers -16 -556 0 1 false @s
+waitchunks 300
+wait 120
+cmd tp @s ~ ~ ~ 180 10
+wait 20
+shot p2_camp
+cmd spreadplayers 140 -532 0 1 false @s
+waitchunks 300
+wait 100
+cmd tp @s ~ ~ ~ 180 10
+wait 20
+shot p3_barrow
+cmd spreadplayers -420 -736 0 1 false @s
+waitchunks 300
+wait 100
+cmd tp @s ~ ~ ~ 180 10
+wait 20
+shot p4_tower
+cmd spreadplayers 296 -1080 0 1 false @s
+waitchunks 300
+wait 100
+cmd tp @s ~ ~ ~ 180 10
+wait 20
+shot p5_nostril
+cmd skyabyss play quest set main_song prepare
+wait 60
+open questlog
+wait 30
+shot q3_prepare

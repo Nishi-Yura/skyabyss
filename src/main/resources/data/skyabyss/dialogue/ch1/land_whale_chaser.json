@@ -1,0 +1,31 @@
+{
+  "npc": "skyabyss:whale_chaser",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch1m_i1",
+      "if": {
+        "type": "quest",
+        "quest": "ch1/northwatch",
+        "is": "active",
+        "stage": "ask"
+      }
+    }
+  ],
+  "nodes": {
+    "ch1m_i1": {
+      "face": "grave",
+      "next": "ch1m_i2"
+    },
+    "ch1m_i2": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}

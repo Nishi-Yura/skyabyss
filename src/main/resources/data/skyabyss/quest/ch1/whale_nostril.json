@@ -1,0 +1,97 @@
+{
+  "category": "main",
+  "chapter": "titan_whale",
+  "order": 17,
+  "giver": "skyabyss:artisan",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "type": "any",
+        "of": [
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "see_whale"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "board"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "inscriptions"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "heart"
+          }
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "ask",
+      "xp": 0,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:artisan",
+          "topic": "ch1m_a1"
+        }
+      ]
+    },
+    {
+      "id": "cave",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@whale_nostril",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:bone_footman",
+            "skyabyss:bone_bowman",
+            "skyabyss:moss_crawler",
+            "skyabyss:moss_dead"
+          ],
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 5,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 25
+      }
+    ]
+  }
+}

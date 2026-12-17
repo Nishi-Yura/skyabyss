@@ -1,0 +1,31 @@
+{
+  "npc": "skyabyss:artisan",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch1m_a1",
+      "if": {
+        "type": "quest",
+        "quest": "ch1/whale_nostril",
+        "is": "active",
+        "stage": "ask"
+      }
+    }
+  ],
+  "nodes": {
+    "ch1m_a1": {
+      "face": "neutral",
+      "next": "ch1m_a2"
+    },
+    "ch1m_a2": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}
