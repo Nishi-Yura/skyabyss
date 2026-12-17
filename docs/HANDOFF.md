@@ -7,7 +7,7 @@
   - ユーザーの決定で 2 つ直した: 余燼 ER1 の煙突の根元に 3×3 のアーチ（縁はマグマ。`EmberCarry`）／心臓の帯が出たら目的を「心臓を止めよう」"Stop the heart" に（`TrialBoardClient`・`MusicDirector.heartBarShown`）。自己テスト 6 PASSED、絵 `docs/review/route_fix_1217.png`。
   - 人の時間・迷いやすさは未測定（既知の問題 3・15 は残る）。試遊のあと、ログの `Raid: group … entered room` 行から段ごとの時間を出す。
   - 台本 `tools/shots/route_play_{storm,ember}_1217.txt`（順路）・`route_heart_*`・`route_storm_gate_1217.txt`（大門）・`route_er1_*`。撮影で観戦者にすると順路が終わる（`TrialRoute.present` は観戦者を数えない）。
-- 12/17 メインクエストの見直し: 一章だけ 3 本（ほかは 7〜8 本）だったので、土地のメインを 5 本足した（鯨見の町・小石の野営・苔塚の火・北見の塔・鯨の鼻の洞。`gen_land_mains.py`、42 の 2 章、報告 `docs/review/main_quests_1217.md`）。経験値は 5 本で 125、「雲の下の歌」の報酬を 240 → 115 にした。自己テスト `ch1 land`・`ch1 p6`・`xp table` 通過、ゲーム内は町 → 無名の丘 → 案内人の段まで確認。会話の中身と野営 → 塚の流れは人の手でまだ見ていない。未コミット。
+- 12/17 メインクエストの見直し: 一章だけ 3 本（ほかは 7〜8 本）だったので、土地のメインを 5 本足した（鯨見の町・小石の野営・苔塚の火・北見の塔・鯨の鼻の洞。`gen_land_mains.py`、42 の 2 章、報告 `docs/review/main_quests_1217.md`）。経験値は 5 本で 125、「雲の下の歌」の報酬を 240 → 115 にした。12/18 ゲームで会話 3 本・野営 → 塚・骨の兵を確かめた（`docs/review/main_quests_1217.md` の 7、絵 `docs/review/ch1_ingame_1218.png`）。塚と洞は頭の骸の旗手を数えないと 3/4 で止まったので数えるようにした（4 本は済むまで、北見の塔は自然の湧きで 3/4 まで通した）。自己テスト `ch1 land`・`xp table`・`npc` 通過。残り: 本物の荷車のそばの職人の「北東」の向き、塚と洞の数 4（余り 0）を 3 にするかはユーザーが決める。未コミット。
 - 12/17 サイドの頼みを土地ごとに厚くする 第 2 段（作った。未コミット・ゲームでは未確認）: ユーザーが推奨どおりを選んだ（鐘の野 A・岩鯨 A・潮殻 B・雷翼 A・余燼 A）。連作 5 本・頼み 17 本を `tools/gen/story/gen_side_chains.py` で生成（`quest/town/side_*`・`dialogue/side/`・`skyabyss_town` の lang）。案と作りの違いは `docs/review/side_quests_1217.md` の頭。
   - 確かめたこと: JSON・lang のキー・場所の名前・会話の行き先・頼みと段の参照はスクリプトで全部そろう。Java は触っていない。
   - 自己テスト `npc` は通った（12/17。頼み 159・会話 76、参照はすべて解決。`NpcQuestSelfTest` の「雲の下の歌」の報酬のしきい値を 200 → 100 に直した）。ゲームの中ではまだ遊んでいない。

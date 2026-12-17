@@ -200,7 +200,8 @@ quest('ch4/ash_return', 'titan_ember', 46, 'guest_ember_survivor',
 # 一章 鯨見の町（2026-12-17。二〜四章と同じ型: 町の外れ → 町の南の野営と塚（続けて回る）→ 町の西の塔 → 跡地のそばの洞。どれもその場で済む）
 SONG_ON = ['find_chaser', 'prepare', 'see_whale', 'board', 'inscriptions']
 SONG_SITE = ['see_whale', 'board', 'inscriptions', 'heart']
-BONE_OR_MOSS = ['bone_footman', 'bone_bowman', 'moss_crawler', 'moss_dead']
+# 塚と洞の骨の兵は歩兵 2・弓兵 1 と頭の骨の番人 (bone_standard) の 4 体で、8 分おき (ContinentPois.foes)。頭も数えないと 4 に届かない
+BONE_OR_MOSS = ['bone_footman', 'bone_bowman', 'bone_standard', 'moss_crawler', 'moss_dead']
 quest('ch1/whale_town', 'titan_whale', 13, 'guest_town_guide_whale',
       all_of(chapter_stage(0), any_of(*[stage_is('main_song', s) for s in SONG_ON])),
       [stage('arrive', [town('whale')], 5),
@@ -441,7 +442,7 @@ d_text('guest_town_guide_whale', {
     'ch1m_g1': ('見てきたのかい。あの墓には、だれの名も刻まないんだ。\n名を刻んだら、その人はもう戻らないことになる。鯨見じゃ、そう言うのさ。',
                 'You went to see them? We carve no names on those graves.\nCarve a name, and that person is never coming back. That\'s what we say in Kujirami.'),
     'ch1m_g2': ('背から戻らなかった人は、みんなあそこにいる。帰ってくるかもしれないから、名前は空けておくんだ。\n……あんた、どこかで見た顔のような気がするね。',
-                'Everyone who never came back from the back is up there. We leave the names blank in case they return.\n...You know, your face looks familiar somehow.'),
+                'Everyone who never came back from the whale\'s back is up there. We leave the names blank in case they return.\n...You know, your face looks familiar somehow.'),
     'ch1m_g3': ('背へ上るなら、イサナに会うといい。岩鯨を一番よく見ている人だ。\nそれと、町の南東の小石の野営には気をつけて。野盗が、都へ行く荷を狙ってるんだ。',
                 'If you mean to climb the back, see Isana. Nobody watches the stone whale more closely.\nAnd watch out for Koishi\'s Camp southeast of town. Bandits there go after the loads bound for the capital.'),
     'ch1m_g3.ok': ('野営を見てくる。', 'I\'ll look into the camp.'),
@@ -466,7 +467,7 @@ q_text('ch1/moss_barrow', ('苔塚の火', 'The Fire at the Moss Barrow'),
        ('小石の野営から、東の苔塚のあたりに煙が見えた。墓守のいない塚で、だれが火を焚いているのか見に行く。',
         'From Koishi\'s Camp you saw smoke near the Moss Barrow to the east. Find out who keeps a fire at a barrow with no keeper.'),
        ('塚の火のそばに、鯨見の結び方で縛った薪の束があった。町のだれかが、まだ火を絶やさずにいる。\n背から戻る人が、この火を目印に帰ってこられるように。',
-        'By the fire lay a bundle of firewood tied with a Kujirami knot. Someone from town still keeps it burning,\nso that anyone coming back from the back can find their way home by it.'),
+        'By the fire lay a bundle of firewood tied with a Kujirami knot. Someone from town still keeps it burning,\nso that anyone returning from the whale\'s back can find their way home by it.'),
        {'barrow.journal': ('野営から東を見ると、苔塚のあたりに細い煙が上がっていた。\n塚の墓守は、ずっと前にいなくなったはずだ。',
                            'Looking east from the camp, you saw a thin line of smoke above the Moss Barrow.\nThe barrow\'s keeper is supposed to have left long ago.'),
         'barrow.reach': ('野営の東の、苔塚へ行こう', 'Go to the Moss Barrow'),
@@ -485,8 +486,8 @@ q_text('ch1/northwatch', ('北見の塔', 'The Northwatch Tower'),
                           'Isana said the Northwatch Tower west of town was the lookout before Kujirami had its own.\nThe last lookout carved something on its wall before leaving.'),
         'tower.reach': ('町の西の、北見の塔へ行こう', 'Go to the Northwatch Tower'),
         'tower.lead': ('イサナ「北見の塔は町の西だ。壁の字を読んできてくれ」', 'Isana: "The Northwatch Tower is west of town. Read what\'s on the wall."'),
-        'clear.journal': ('塔のまわりに、丘の獣が集まっている。', 'Hill beasts have gathered around the tower.'),
-        'clear.kill': ('北見の塔のまわりの獣を払おう', 'Clear the beasts around the tower')})
+        'clear.journal': ('塔のまわりを、丘の獣や苔の亡者がうろついている。', 'Hill beasts and moss dead prowl around the tower.'),
+        'clear.kill': ('北見の塔のまわりの敵を払おう', 'Clear the foes around the tower')})
 d_text('whale_chaser', {
     'ch1m_i1': ('北見の塔を知ってるか。町の西の、崩れかけた塔だ。\n鯨見の見張り台ができる前は、あそこから岩鯨を見ていた。',
                 'Do you know the Northwatch Tower? The half-fallen tower west of town.\nBefore Kujirami had its own lookout, that is where people watched the whale.'),

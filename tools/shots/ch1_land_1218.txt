@@ -1,0 +1,233 @@
+# 12/18 一章の土地のメイン 5 本: 会話 3 本・小石の野営 → 苔塚・塚と鯨の鼻の洞の敵 (昼と夜)
+world ch1_land_1218b continent
+size 1280 720
+timeout 3600
+render 10
+guiscale 2
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd gamemode creative
+cmd skyabyss dev opening build
+wait 200
+cmd skyabyss play quest set main_song prepare
+cmd spreadplayers -120 -760 0 1 false @s
+waitchunks 600
+wait 1200
+cmd skyabyss townflag goto whale
+wait 200
+cmd skyabyss dev grounds sites
+cmd skyabyss play quest list
+
+# ---- 1. 案内人 (whale_town の guide)
+echo == guide
+cmd skyabyss quest start @s "ch1/whale_town"
+cmd skyabyss quest stage @s "ch1/whale_town" guide
+chat clear
+cmd skyabyss dev talk "skyabyss:guest_town_guide_whale"
+wait 100
+shot t_g1
+cmd skyabyss dev talk say continue
+wait 100
+shot t_g2
+cmd skyabyss dev talk say continue
+wait 100
+shot t_g3
+cmd skyabyss dev talk say 0
+wait 20
+close
+cmd skyabyss play quest list
+
+# ---- 1. イサナ (northwatch の ask)
+echo == chaser
+cmd skyabyss quest start @s "ch1/northwatch"
+cmd skyabyss quest stage @s "ch1/northwatch" ask
+chat clear
+cmd skyabyss dev talk "skyabyss:whale_chaser"
+wait 100
+shot t_i1
+cmd skyabyss dev talk say continue
+wait 100
+shot t_i2
+cmd skyabyss dev talk say 0
+wait 20
+close
+cmd skyabyss play quest list
+
+# ---- 1. 職人 (whale_nostril の ask)
+echo == artisan
+cmd skyabyss quest start @s "ch1/whale_nostril"
+cmd skyabyss quest stage @s "ch1/whale_nostril" ask
+cmd skyabyss npc spawn artisan 1
+wait 20
+chat clear
+cmd skyabyss dev talk "skyabyss:artisan"
+wait 100
+shot t_a1
+cmd skyabyss dev talk say continue
+wait 100
+shot t_a2
+cmd skyabyss dev talk say 0
+wait 20
+close
+cmd skyabyss play quest list
+
+# ---- 2. 小石の野営 (-16, -568)
+echo == koishi
+cmd skyabyss quest start @s "ch1/koishi_camp"
+cmd skyabyss quest stage @s "ch1/koishi_camp" camp
+cmd spreadplayers -16 -630 0 1 false @s
+waitchunks 400
+wait 300
+echo -- before (60 away)
+cmd execute if entity @e[type=skyabyss:bandit,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bandit_archer,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100]
+cmd spreadplayers -16 -568 0 1 false @s
+wait 100
+cmd skyabyss play quest list
+echo -- at camp
+cmd execute if entity @e[type=skyabyss:bandit,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bandit_archer,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bandit_chief,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100]
+chat clear
+open questlog
+wait 30
+shot k1_camp_log
+close
+shot k2_camp
+cmd execute as @e[type=skyabyss:bandit,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 20
+cmd skyabyss play quest list
+# 読むのが先でも詰まらないか (手紙を戦いの途中で読む)
+cmd skyabyss lore unlock @s roads/brothers_1
+wait 40
+cmd skyabyss play quest list
+cmd execute as @e[type=skyabyss:bandit_archer,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bandit_chief,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss play quest list
+chat clear
+open questlog
+wait 30
+shot k3_after_log
+close
+
+# ---- 2/3. 苔塚 (140, -544) 昼
+echo == barrow day
+cmd time set 6000
+cmd spreadplayers 140 -600 0 1 false @s
+waitchunks 400
+wait 300
+cmd spreadplayers 140 -544 0 1 false @s
+wait 100
+cmd skyabyss play quest list
+echo -- at barrow (day)
+cmd execute if entity @e[type=skyabyss:bone_footman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bone_bowman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bone_standard,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+chat clear
+open questlog
+wait 30
+shot b1_barrow_log
+close
+shot b2_barrow
+cmd gamemode spectator
+camerahead
+wait 20
+shot b3_bone
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:bone_footman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_bowman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_standard,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss play quest list
+echo -- natural spawns, day, 1200 ticks
+wait 1200
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=60,y=-64,z=-624,dx=160,dy=400,dz=160]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=60,y=-64,z=-624,dx=160,dy=400,dz=160]
+cmd execute if entity @e[type=skyabyss:rock_shell_beetle,x=60,y=-64,z=-624,dx=160,dy=400,dz=160]
+echo -- natural spawns, night, 1200 ticks
+cmd time set 18000
+wait 1200
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=60,y=-64,z=-624,dx=160,dy=400,dz=160]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=60,y=-64,z=-624,dx=160,dy=400,dz=160]
+cmd execute if entity @e[type=skyabyss:bone_footman,x=60,y=-64,z=-624,dx=160,dy=400,dz=160]
+cmd skyabyss play quest list
+
+# ---- 3. 鯨の鼻の洞 (296, -1092) 夜
+echo == nostril night
+cmd skyabyss quest start @s "ch1/whale_nostril"
+cmd skyabyss quest stage @s "ch1/whale_nostril" cave
+cmd spreadplayers 296 -1150 0 1 false @s
+waitchunks 400
+wait 300
+cmd spreadplayers 296 -1092 0 1 false @s
+wait 100
+cmd skyabyss play quest list
+echo -- at cave (night)
+cmd execute if entity @e[type=skyabyss:bone_footman,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bone_bowman,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bone_standard,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100]
+chat clear
+open questlog
+wait 30
+shot n1_cave_log
+close
+shot n2_cave
+cmd gamemode spectator
+camerahead
+wait 20
+shot n3_bone
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:bone_footman,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_bowman,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_standard,x=246,y=-64,z=-1142,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss play quest list
+chat clear
+open questlog
+wait 30
+shot n4_after_log
+close
+
+# ---- 北見の塔 (-420, -748): 自然の湧きだけ。昼と夜
+echo == northwatch day
+cmd time set 6000
+cmd skyabyss quest start @s "ch1/northwatch"
+cmd skyabyss quest stage @s "ch1/northwatch" tower
+cmd spreadplayers -420 -810 0 1 false @s
+waitchunks 400
+wait 200
+cmd spreadplayers -420 -748 0 1 false @s
+wait 100
+cmd skyabyss play quest list
+shot w1_tower
+wait 1200
+echo -- tower day after 1200
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:rock_shell_beetle,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute as @e[type=skyabyss:moss_crawler,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:moss_dead,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:rock_shell_beetle,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 20
+cmd skyabyss play quest list
+echo == northwatch night
+cmd time set 18000
+wait 1200
+echo -- tower night after 1200
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:rock_shell_beetle,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute as @e[type=skyabyss:moss_crawler,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:moss_dead,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:rock_shell_beetle,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 20
+cmd skyabyss play quest list
