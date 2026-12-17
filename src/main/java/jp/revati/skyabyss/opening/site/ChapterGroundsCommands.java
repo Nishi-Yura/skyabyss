@@ -167,7 +167,9 @@ public final class ChapterGroundsCommands {
                 }
             }
         }
-        return null;
+        // 人ごとの章の小要素 (ch1_lost_cart など。ChapterSites の計画。建つ前でも立つ場所はある)
+        var chapterSites = ChapterSites.sites(server, name);
+        return nth - seen < chapterSites.size() && nth >= seen ? chapterSites.get(nth - seen).pos() : null;
     }
 
     private static int go(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {

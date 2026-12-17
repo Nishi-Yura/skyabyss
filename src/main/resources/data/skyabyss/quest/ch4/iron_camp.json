@@ -49,6 +49,18 @@
           "target": "poi:@kurogane_camp",
           "party": false
         }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "kurogane_camp",
+          "targets": [
+            "skyabyss:bandit",
+            "skyabyss:bandit_archer",
+            "skyabyss:bandit_chief"
+          ],
+          "count": 3
+        }
       ]
     },
     {

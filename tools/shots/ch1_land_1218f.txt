@@ -1,0 +1,102 @@
+# 12/18 待たずに進めるか: 着いた段の終わりに数える敵を足す (action poi_foes) と、本物の荷車のそばの職人
+# ch1_land_1218.txt の世界を使う: -PshotsName=ch1_land_1218
+world ch1_land_1218b continent
+size 1280 720
+timeout 2400
+render 10
+guiscale 2
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd gamemode creative
+
+# ---- 苔塚: 着く前に塚の敵を倒しておき (数えない段)、着いたとき空でも敵が足されるか
+echo == barrow empty
+cmd skyabyss quest forget @s "ch1/moss_barrow"
+wait 40
+cmd skyabyss quest list @s
+cmd spreadplayers 140 -620 0 1 false @s
+waitchunks 300
+wait 100
+cmd tick sprint 10000
+wait 1200
+cmd spreadplayers 140 -570 0 1 false @s
+wait 100
+cmd skyabyss quest list @s
+echo -- kill the barrow foes before reaching (not counted)
+cmd execute as @e[type=skyabyss:bone_footman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_bowman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_standard,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:moss_crawler,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:moss_dead,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+cmd spreadplayers 140 -544 0 1 false @s
+wait 100
+cmd skyabyss quest list @s
+echo -- after reaching
+cmd execute if entity @e[type=skyabyss:bone_footman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bone_bowman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd gamemode spectator
+camerahead
+wait 20
+shot f1_barrow_added
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:bone_footman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_bowman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_standard,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:moss_crawler,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:moss_dead,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+
+# ---- 北見の塔: 自然の湧きを待たずに 4 体いるか
+echo == northwatch
+cmd skyabyss quest stage @s "ch1/northwatch" tower
+cmd spreadplayers -420 -748 0 1 false @s
+waitchunks 300
+wait 100
+cmd skyabyss quest list @s
+cmd execute if entity @e[type=skyabyss:moss_crawler,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:moss_dead,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:rock_shell_beetle,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100]
+shot f2_tower_added
+cmd execute as @e[type=skyabyss:moss_crawler,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:moss_dead,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:rock_shell_beetle,x=-470,y=-64,z=-798,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+chat clear
+open questlog
+wait 30
+shot f3_after_log
+close
+
+# ---- 本物の荷車 (一章の地の中心 166, -988 のまわりに建つ) のそばの職人
+echo == cart
+cmd skyabyss quest forget @s "ch1/whale_nostril"
+cmd skyabyss lore unlock @s chapter1/whale_chaser
+cmd skyabyss dev grounds go whale center 0 2 0 10
+waitchunks 400
+wait 600
+cmd skyabyss dev grounds go whale ch1_lost_cart 6 2 0 10
+waitchunks 300
+wait 300
+cmd execute as @e[type=skyabyss:artisan,limit=3] run data get entity @s Pos
+cmd execute at @e[type=skyabyss:artisan,limit=1,sort=nearest] run tp @s ~ ~ ~2.5 180 10
+wait 40
+cmd skyabyss quest list @s
+chat clear
+cmd skyabyss dev talk "skyabyss:artisan"
+wait 100
+shot f4_artisan_cart
+cmd skyabyss dev talk say continue
+wait 60
+cmd skyabyss dev talk say 0
+wait 20
+close
+cmd skyabyss quest list @s

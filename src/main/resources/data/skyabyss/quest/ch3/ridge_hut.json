@@ -49,6 +49,17 @@
           "target": "poi:@ridge_hut",
           "party": false
         }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "ridge_hut",
+          "targets": [
+            "skyabyss:static_puff",
+            "skyabyss:storm_jelly"
+          ],
+          "count": 6
+        }
       ]
     },
     {

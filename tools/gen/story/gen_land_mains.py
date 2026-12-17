@@ -109,6 +109,12 @@ NEW = {}
 
 
 def quest(qid, chapter, order, giver, start, stages, xp, items):
+    # 「〜に着く」のすぐあとの「〜を払おう」: 着いた段の終わりに、数える敵が場所のまわりに足りなければ足す (action poi_foes)。
+    # 敵の出し直しの間 (8 分) や自然の湧きを待たずに進める (2026-12-18)
+    for prev, cur in zip(stages, stages[1:]):
+        po, co = prev['objectives'], cur['objectives']
+        if len(po) == 1 and len(co) == 1 and po[0]['type'] == 'signal' and po[0]['target'].startswith('poi:@') and co[0]['type'] == 'kill':
+            prev['do'] = [{'type': 'poi_foes', 'poi': po[0]['target'][len('poi:@'):], 'targets': co[0]['targets'], 'count': co[0]['count']}]
     NEW[qid] = {
         'category': 'main',
         'chapter': chapter,
@@ -497,21 +503,21 @@ d_text('whale_chaser', {
 })
 
 q_text('ch1/whale_nostril', ('鯨の鼻の洞', 'The Whale\'s Nostril'),
-       ('旅の職人の頼み。荷車の道の北東にある鯨の鼻の洞で、洞の息を聞いてくる。',
-        'The artisan\'s request. Go to the Whale\'s Nostril, a cave northeast of the cart road, and listen to it breathe.'),
+       ('旅の職人の頼み。巨神の肋骨の北東にある鯨の鼻の洞で、洞の息を聞いてくる。',
+        'The artisan\'s request. Go to the Whale\'s Nostril, a cave northeast of the Titan Ribs, and listen to it breathe.'),
        ('洞の奥で、風が吸って吐いてを繰り返していた。上の空をゆく岩鯨の息と、同じ間で。\n背の上で迷ったら、この間で歩けばいい。職人はそう言っていた。',
         'Deep in the cave, the wind drew in and out, in the same rhythm as the stone whale breathing in the sky above.\nIf you lose your way on the back, walk to that rhythm. So the artisan said.'),
        {'ask.journal': ('旅の職人が、荷車のそばで手招きしている。', 'The artisan is beckoning you over by the cart.'),
         'ask.talk': ('旅の職人と話そう', 'Talk to the artisan'),
-        'cave.journal': ('職人の話では、荷車の道の北東に、息をする洞がある。\n土地の人は、鯨の鼻の洞と呼ぶ。',
-                         'The artisan says a cave that breathes lies northeast of the cart road.\nLocals call it the Whale\'s Nostril.'),
-        'cave.reach': ('荷車の道の北東の、鯨の鼻の洞へ行こう', 'Go to the Whale\'s Nostril'),
-        'cave.lead': ('職人「洞は荷車の道の北東だ。耳をすませて行け」', 'Artisan: "The cave is northeast of the cart road. Keep your ears open."'),
+        'cave.journal': ('職人の話では、巨神の肋骨の北東に、息をする洞がある。\n土地の人は、鯨の鼻の洞と呼ぶ。',
+                         'The artisan says a cave that breathes lies northeast of the Titan Ribs.\nLocals call it the Whale\'s Nostril.'),
+        'cave.reach': ('巨神の肋骨の北東の、鯨の鼻の洞へ行こう', 'Go to the Whale\'s Nostril'),
+        'cave.lead': ('職人「洞は巨神の肋骨の北東だ。耳をすませて行け」', 'Artisan: "The cave is northeast of the Titan Ribs. Keep your ears open."'),
         'clear.journal': ('洞の中に、骸の兵がいる。静かにさせないと、息が聞こえない。',
                           'Bone soldiers are inside the cave. You can\'t hear it breathe until they\'re dealt with.'),
         'clear.kill': ('鯨の鼻の洞の敵を払おう', 'Clear the foes in the cave')})
 d_text('artisan', {
-    'ch1m_a1': ('この先の北東に、鯨の鼻と呼ばれる洞がある。\n洞が息をする、と土地の者は言う。', 'Northeast of here there\'s a cave they call the Whale\'s Nostril.\nThe locals say it breathes.'),
+    'ch1m_a1': ('巨神の肋骨から北東へ行くと、鯨の鼻と呼ばれる洞がある。\n洞が息をする、と土地の者は言う。', 'Northeast of the Titan Ribs there\'s a cave they call the Whale\'s Nostril.\nThe locals say it breathes.'),
     'ch1m_a2': ('洞の息は、上の岩鯨の息と同じ間で揺れるそうだ。俺の耳じゃ、もう聞き分けられん。\n背に上る前に、あんたの耳で聞いておけ。骸が入りこんでいるから、気をつけろ。',
                 'They say its breath sways in time with the whale above. My ears can\'t tell anymore.\nListen with your own before you climb the back. Bones have crept inside, so be careful.'),
     'ch1m_a2.ok': ('聞いてくる。', 'I\'ll go listen.'),

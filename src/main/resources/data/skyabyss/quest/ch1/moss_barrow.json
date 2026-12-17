@@ -29,6 +29,20 @@
           "target": "poi:@moss_barrow",
           "party": false
         }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "moss_barrow",
+          "targets": [
+            "skyabyss:bone_footman",
+            "skyabyss:bone_bowman",
+            "skyabyss:bone_standard",
+            "skyabyss:moss_crawler",
+            "skyabyss:moss_dead"
+          ],
+          "count": 4
+        }
       ]
     },
     {

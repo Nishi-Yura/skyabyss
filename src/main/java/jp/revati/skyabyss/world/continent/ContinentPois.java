@@ -546,6 +546,69 @@ public final class ContinentPois {
         }
     }
 
+    // 頼みの「〜を払おう」の段が始まるとき (前の段 = 名のある場所に着いた。quest の action poi_foes): 数える敵が
+    // 場所のまわり (QUEST_FOES_RADIUS) に count 体いなければ、足りない分をその場に出す。出し直しの間 (FOES_COOLDOWN) は見ない。
+    // 先に敵を倒していた人・自然の湧きを待つ所 (北見の塔など) でも、着けばすぐ数えられる (2026-12-18「クエストを進めるのに待つことが無いように」)。
+    // 頭 (野盗の頭目・骸の旗手) は数える対象でも足さない。足すのは列の頭でないもの (無ければ列の頭)
+    static final int QUEST_FOES_RADIUS = 40;
+    static final java.util.Set<String> LEADER_KINDS = java.util.Set.of("skyabyss:bandit_chief", "skyabyss:bone_standard");
+
+    public static int questFoes(ServerPlayer player, String name, List<String> targets, int count) {
+        if (!(player.level() instanceof ServerLevel level) || !in(level) || targets.isEmpty() || count <= 0) {
+            return 0;
+        }
+        List<Poi> list = all();
+        int index = -1;
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).name().equals(name)) {
+                index = i;
+                break;
+            }
+        }
+        if (index < 0) {
+            return 0;
+        }
+        Poi poi = list.get(index);
+        SiteData.Entry e = entry(SiteData.get(level), index);
+        String kind = poi.kind();
+        boolean below = kind.equals("barrow") || kind.equals("mine") || kind.equals("cave");
+        BlockPos mark = e == null ? null : e.extra("foes");
+        BlockPos at = mark != null ? mark : e != null ? e.pos : new BlockPos(poi.x(), 0, poi.z());
+        boolean atMark = mark != null && below;
+        List<EntityType<?>> types = new ArrayList<>();
+        List<EntityType<?>> leaders = new ArrayList<>();
+        for (String t : targets) {
+            EntityType.byString(t).ifPresent(type -> (LEADER_KINDS.contains(t) ? leaders : types).add(type));
+        }
+        if (types.isEmpty()) {
+            types.addAll(leaders);
+        }
+        if (types.isEmpty()) {
+            return 0;
+        }
+        var box = new net.minecraft.world.phys.AABB(at).inflate(QUEST_FOES_RADIUS, 48, QUEST_FOES_RADIUS);
+        int alive = level.getEntitiesOfClass(Mob.class, box, m -> m.isAlive() && targets.contains(EntityType.getKey(m.getType()).toString())).size();
+        int placed = 0;
+        for (int k = 0; alive + placed < count && k < count; k++) {
+            double a = k * 2.1 + 0.7;
+            int r = atMark ? 2 : 6;
+            int x = at.getX() + (int) Math.round(Math.cos(a) * r);
+            int z = at.getZ() + (int) Math.round(Math.sin(a) * r);
+            int y = atMark ? at.getY() : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (types.get(k % types.size()).create(level) instanceof Mob m) {
+                m.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360f, 0f);
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.EVENT, null);
+                m.setPersistenceRequired();
+                level.addFreshEntity(m);
+                placed++;
+            }
+        }
+        if (placed > 0) {
+            SkyAbyss.LOGGER.info("Continent pois: quest foes at {} ({}): {} alive, placed {}", name, at.toShortString(), alive, placed);
+        }
+        return placed;
+    }
+
     // 大陸 (地上) にいるか
     public static boolean in(Level level) {
         return level instanceof ServerLevel && level.dimension() == Level.OVERWORLD;

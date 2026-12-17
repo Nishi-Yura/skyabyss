@@ -70,6 +70,18 @@
           "target": "poi:@northwatch_tower",
           "party": false
         }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "northwatch_tower",
+          "targets": [
+            "skyabyss:moss_crawler",
+            "skyabyss:moss_dead",
+            "skyabyss:rock_shell_beetle"
+          ],
+          "count": 4
+        }
       ]
     },
     {

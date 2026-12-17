@@ -55,6 +55,17 @@
           "target": "poi:@ash_graves",
           "party": false
         }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "ash_graves",
+          "targets": [
+            "skyabyss:cinder_mite",
+            "skyabyss:ash_husk"
+          ],
+          "count": 5
+        }
       ]
     },
     {

@@ -45,6 +45,17 @@
           "target": "poi:@idol_mine",
           "party": false
         }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "idol_mine",
+          "targets": [
+            "skyabyss:basalt_scorpion",
+            "skyabyss:ember_spitter"
+          ],
+          "count": 4
+        }
       ]
     },
     {

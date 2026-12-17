@@ -49,6 +49,16 @@
           "target": "poi:@net_huts",
           "party": false
         }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "net_huts",
+          "targets": [
+            "skyabyss:reef_scuttler"
+          ],
+          "count": 5
+        }
       ]
     },
     {
