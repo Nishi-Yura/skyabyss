@@ -296,7 +296,7 @@ public final class RegionSpawner {
     // (町・集落・サイドの頼み、大陸の日の見回り) は、自然の湧きを待っていた (昼だけ・地形だけの種、表の中の重みの小ささ、近くの上限)。
     // 進行中の目的の敵が人のまわり QUEST_NEAR (出す所 MAX_DIST より広く) に「残りの数 (QUEST_MAX_NEAR まで)」いなければ、表の重みより先にそれを出す。
     //   まわり KEEP に土地の湧きの敵が QUEST_HARD_CAP 体いれば出さない。
-    //   時刻は見ない (夜の種も昼に出る)。地形は QUEST_TRIES か所試して合う所を選び、無ければ地形も見ない
+    //   時刻は見ない (夜の種も昼に出る)。ただし表で昼だけの種 (dayOnlyKind) は夜は出さず、昼まで待つ (12/18「昼まで待とう」)。地形は QUEST_TRIES か所試して合う所を選び、無ければ地形も見ない
     //   (浜の種 = 地形に beach を含む種は、地形を外さない)。near (はじまりの島) は外さない。
     //   土地の表に無い種のうち、野盗 (QUEST_ROAMING) だけはどの土地にも出す。頭 (ContinentPois.LEADER_KINDS) は出さない。
     //   背・深淵の敵は、それぞれの場所の仕組みが出すので、ここは大陸の地上だけ。出した敵はふつうの湧きと同じ印 (96 離れれば消える)
@@ -334,6 +334,10 @@ public final class RegionSpawner {
                 }
                 if (alive < Math.min(left, QUEST_MAX_NEAR)) {
                     for (String t : targets) {
+                        // 昼だけの種 (12/18 の声「昼まで待とう」): 夜は出さない。昼になれば出す
+                        if (night(level) && dayOnlyKind(t)) {
+                            continue;
+                        }
                         if (!ContinentPois.LEADER_KINDS.contains(t) && (!nightOnly || nightKind(t))) {
                             need.add(t);
                         }
@@ -342,6 +346,22 @@ public final class RegionSpawner {
             }
         }
         return need;
+    }
+
+    // 表の行がすべて昼 (day) だけの種か (表に無い種は false)
+    static boolean dayOnlyKind(String entity) {
+        boolean seen = false;
+        for (List<Entry> list : table()) {
+            for (Entry e : list) {
+                if (e.entity().equals(entity)) {
+                    if (e.time() != Time.DAY) {
+                        return false;
+                    }
+                    seen = true;
+                }
+            }
+        }
+        return seen;
     }
 
     // どこかの土地の表で、夜に湧く行 (night か any) がある種か (野盗はいつでもよい)

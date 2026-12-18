@@ -144,9 +144,38 @@ public final class SiteJob {
     }
 
     // ---------------------------------------------------------------- 範囲
+    // 強行して建てる台 (force) の縁の輪の幅。ふさわしくない地形 (砂の丘など) にも建つので、ふだんの輪 (bp.ring) では
+    // 台のまわりが崖になる (12/18 潮垣の砦村 hamlet_t_se)。輪を広げ、台の高さとの差を外へ 1 マスごとに FORCE_SLOPE までに抑えて
+    // まわりの地面へ下ろす / 上げる (差が小さい所はそのままの地面。buildColumns)
+    static final int FORCE_RING = 24;
+    static final double FORCE_SLOPE = 0.75;
+
+    private int ring() {
+        return force && bp.level && !pillar ? Math.max(bp.ring, FORCE_RING) : bp.ring;
+    }
+
+    // 8 マスの格子の角に 0〜1.5 の値を置き、間を線形に補う (隣の列との差は 1.5 / 8 より小さい)
+    static double forceJitter(int x, int z) {
+        int gx = Math.floorDiv(x, 8);
+        int gz = Math.floorDiv(z, 8);
+        double fx = (x - gx * 8) / 8.0;
+        double fz = (z - gz * 8) / 8.0;
+        double a = corner(gx, gz) * (1 - fx) + corner(gx + 1, gz) * fx;
+        double b = corner(gx, gz + 1) * (1 - fx) + corner(gx + 1, gz + 1) * fx;
+        return a * (1 - fz) + b * fz;
+    }
+
+    private static double corner(int gx, int gz) {
+        long h = (gx * 341873128712L) ^ (gz * 132897987541L);
+        h ^= h >>> 29;
+        h *= 0x9E3779B97F4A7C15L;
+        h ^= h >>> 32;
+        return ((h & 1023) / 1023.0) * 1.5;
+    }
+
     private int[] computeRect() {
         int[] r = bp.worldRect(rot, mirror, new BlockPos(origin.getX(), 0, origin.getZ()));
-        int m = bp.ring + 1;
+        int m = ring() + 1;
         return new int[] {r[0] - m, r[1] - m, r[2] + m, r[3] + m};
     }
 
@@ -395,6 +424,10 @@ public final class SiteJob {
                         conflictFound();
                         return;
                     }
+                    if (force && !in) {
+                        // 強行の台の広い輪: 水の列は盛らない (海や池へ砂の岬を出さない)
+                        wetCols.add(BlockPos.asLong(x, 0, z));
+                    }
                     groundCache[(x - x0) + (z - z0) * w] = origin.getY() - 1;
                     continue;
                 }
@@ -559,6 +592,13 @@ public final class SiteJob {
                 int target;
                 if (in) {
                     target = bp.level ? groundH : g;
+                } else if (force && bp.level && dist <= ring() && wetCols.contains(BlockPos.asLong(x, 0, z))) {
+                    target = g;
+                } else if (force && bp.level && dist <= ring()) {
+                    // 強行の台: 台の高さから外へ 1 マスごとに FORCE_SLOPE まで。まわりの地面がその内なら触らない
+                    // 8 マスの格子でなめらかに変わる 0〜1.5 のゆらぎ (段の線が等高線のようにそろわない。隣の列とは 1 段までしか違わない)
+                    int lim = (int) Math.floor(dist * FORCE_SLOPE + forceJitter(x, z));
+                    target = groundH + Math.max(-lim, Math.min(lim, g - groundH));
                 } else if (bp.level && bp.ring > 0 && dist <= bp.ring) {
                     // なめらかにつなぐ (台の縁で折れず、まわりの地面へ寝かせて入る。2026-10-28)
                     double t = dist / (double) (bp.ring + 1);
@@ -567,7 +607,9 @@ public final class SiteJob {
                 } else {
                     target = g;
                 }
-                list.add(new int[] {x, z, target, in ? 1 : 0, g});
+                // 強行の台の広い輪のうち、ふだんの輪 (bp.ring) より外で地面を変えない列は、木も草も触らない (2 = 触らない)
+                boolean keep = !in && force && bp.level && dist > bp.ring && target == g;
+                list.add(new int[] {x, z, target, in ? 1 : keep ? 2 : 0, g});
             }
         }
         cols = new int[list.size() * 5];
@@ -596,6 +638,10 @@ public final class SiteJob {
             boolean in = cols[i + 3] == 1;
             int g = cols[i + 4];
             colIndex++;
+            if (cols[i + 3] == 2) {
+                // 強行の台の広い輪で、地面を変えない列 (木も草もそのまま)
+                continue;
+            }
             if (pillar && pillarCols.contains(BlockPos.asLong(x, 0, z))) {
                 // 石の台: 内の列は水底から上面まで石 (上面は石レンガ)、輪の水の列は触らない
                 if (in) {

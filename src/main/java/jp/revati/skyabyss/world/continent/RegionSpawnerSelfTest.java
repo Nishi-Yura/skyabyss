@@ -148,6 +148,18 @@ public final class RegionSpawnerSelfTest {
         defs.add(probe("selftest/quest_foes_dead", "skyabyss:moss_dead", 3, errors));
         defs.add(probe("selftest/quest_foes_bandit", "skyabyss:bandit", 2, errors));
         defs.add(probe("selftest/quest_foes_chief", "skyabyss:bandit_chief", 1, errors));
+        // 昼だけの種 (12/18「昼まで待とう」): 夜は出さず、昼は出す
+        String dayKind = null;
+        for (List<RegionSpawner.Entry> list : RegionSpawner.table()) {
+            for (RegionSpawner.Entry e : list) {
+                if (dayKind == null && RegionSpawner.dayOnlyKind(e.entity())) {
+                    dayKind = e.entity();
+                }
+            }
+        }
+        if (dayKind != null) {
+            defs.add(probe("selftest/quest_foes_day", dayKind, 3, errors));
+        }
         if (!errors.isEmpty()) {
             f.add("quest foes: probe quests did not parse: " + errors);
             return "-";
@@ -175,6 +187,22 @@ public final class RegionSpawnerSelfTest {
                 jp.revati.skyabyss.quest.Quests.forget(p, "daily_night_watch");
             } else {
                 f.add("quest foes: could not start daily_night_watch");
+            }
+            if (dayKind != null && jp.revati.skyabyss.quest.Quests.start(p, "selftest/quest_foes_day")) {
+                level.setDayTime(keepTime - keepTime % 24000L + 18000L);
+                if (RegionSpawner.questNeed(level, p).contains(dayKind)) {
+                    f.add("quest foes: the day-only " + dayKind + " was asked for at night");
+                }
+                level.setDayTime(keepTime - keepTime % 24000L + 6000L);
+                if (!RegionSpawner.questNeed(level, p).contains(dayKind)) {
+                    f.add("quest foes: the day-only " + dayKind + " was not asked for by day");
+                }
+                level.setDayTime(keepTime);
+                jp.revati.skyabyss.quest.Quests.forget(p, "selftest/quest_foes_day");
+            } else if (dayKind == null) {
+                f.add("quest foes: no day-only kind in the region tables");
+            } else {
+                f.add("quest foes: could not start the day-only probe quest");
             }
             jp.revati.skyabyss.quest.Quests.start(p, "selftest/quest_foes_dead");
             java.util.Set<String> need = RegionSpawner.questNeed(level, p);

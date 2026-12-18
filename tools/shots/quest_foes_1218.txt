@@ -1,6 +1,6 @@
 # 12/18 場所の決まっていない「倒そう」で待たないか (RegionSpawner の頼みの敵。docs/design/44 の 2 章)
 # ch1_land_1218.txt の世界を使う: -PshotsName=ch1_land_1218
-# A 岩鯨の野で、夜に「昼だけの岩殻虫」を 4 匹 (集落の頼み) / B 鐘衛の墓所で野犬 4 (森だけの種。サイドの頼み) / C 灰の荒野で野盗 3 (土地の表に無い種)
+# A 岩鯨の野で「昼だけの岩殻虫」4 匹 (集落の頼み): 夜は出ない -> 昼に出る / B 鐘衛の墓所で野犬 4 (森だけ。サイド) / C 灰の荒野で野盗 3 (表に無い種) / D 夜の熾り蟲 (日の頼み) / E 鯨の骨 (苔這い)
 world ch1_land_1218b continent
 size 1280 720
 timeout 2400
@@ -23,13 +23,23 @@ waitchunks 300
 wait 20
 cmd kill @e[type=skyabyss:rock_shell_beetle]
 cmd skyabyss quest list @s
-echo -- 10 s later
+# 12/18 夕「昼まで待とう」: 昼だけの種は夜は出さない (0 のはず) -> 昼にすると出る
+echo -- night 10 s later (expect none)
+wait 200
+cmd execute if entity @e[type=skyabyss:rock_shell_beetle,distance=..64]
+cmd gamemode spectator
+wait 20
+shot qa_night_none
+# the region spawner skips spectators: wait in creative
+cmd gamemode creative
+cmd time set 6000
+echo -- day 10 s later
 wait 200
 cmd execute if entity @e[type=skyabyss:rock_shell_beetle,distance=..64]
 cmd gamemode spectator
 camerahead
 wait 20
-shot qa_night_beetle
+shot qa_day_beetle
 cmd gamemode creative
 cmd execute as @e[type=skyabyss:rock_shell_beetle,distance=..64] run damage @s 1000 minecraft:player_attack by @p
 wait 40
@@ -98,3 +108,74 @@ cmd execute as @e[type=skyabyss:bandit,distance=..64] run damage @s 1000 minecra
 cmd execute as @e[type=skyabyss:bandit_archer,distance=..64] run damage @s 1000 minecraft:player_attack by @p
 wait 40
 cmd skyabyss quest list @s
+
+# ---- D: land daily at night (daily_mite_clear, cinder_mite has a night row)
+echo == D ember mites at night
+cmd time set 18000
+cmd skyabyss quest forget @s "daily_mite_clear"
+cmd skyabyss quest start @s "daily_mite_clear"
+cmd spreadplayers 500 1250 0 1 false @s
+waitchunks 300
+wait 20
+cmd skyabyss cinematic stop
+cmd kill @e[type=skyabyss:cinder_mite]
+cmd skyabyss quest list @s
+echo -- 10 s later
+wait 200
+cmd execute if entity @e[type=skyabyss:cinder_mite,distance=..64]
+cmd gamemode spectator
+camerahead
+wait 20
+shot qd_night_mites
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:cinder_mite,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+
+# ---- E: whale_bone (moss_crawler) by day on the whale plains
+echo == E whale bone crawlers
+cmd time set 6000
+cmd skyabyss quest forget @s "town/whale_bone"
+cmd skyabyss quest start @s "town/whale_bone"
+cmd spreadplayers 142 -870 0 1 false @s
+waitchunks 300
+wait 20
+cmd kill @e[type=skyabyss:moss_crawler]
+cmd skyabyss quest list @s
+echo -- 10 s later
+wait 200
+cmd execute if entity @e[type=skyabyss:moss_crawler,distance=..64]
+cmd gamemode spectator
+camerahead
+wait 20
+shot qe_whale_crawlers
+cmd gamemode creative
+cmd execute as @e[type=skyabyss:moss_crawler,distance=..64] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+
+# ---- F: the twin quest places moved into the ember land (12/18, poi_places_data NEW_PLACES)
+echo == F twin places
+cmd skyabyss quest forget @s "town/hamlet_smokewatch_twin"
+cmd skyabyss quest start @s "town/hamlet_smokewatch_twin"
+cmd skyabyss dev spot "poi:@twins_house"
+waitchunks 300
+wait 600
+cmd skyabyss dev spot "poi:@twins_house"
+wait 100
+cmd skyabyss quest list @s
+cmd gamemode spectator
+cmd tp @s ~ ~18 ~-16 0 50
+wait 20
+shot qf_twins_house
+cmd gamemode creative
+cmd skyabyss dev spot "poi:@drip_cave"
+waitchunks 300
+wait 600
+cmd skyabyss dev spot "poi:@drip_cave"
+wait 100
+cmd skyabyss quest list @s
+cmd gamemode spectator
+cmd tp @s ~ ~18 ~-16 0 50
+wait 20
+shot qf_drip_cave

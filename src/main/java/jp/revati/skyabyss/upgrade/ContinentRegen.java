@@ -72,7 +72,9 @@ public final class ContinentRegen {
     //      ユーザー「組んだ土地をふだんから使う」)
     // 17 = 2026-12-06 (岩鯨の土地を組み直し: 土の道の高さを横の地面にそろえる・岩の門の下を弧に空ける・2 段の段差を 1 段に・地面の穴を埋める。
     //      ユーザー「道の境目が汚い」「岩の中が四角くくり抜かれている」「ぼこぼこ穴」「2 ます段差で登れない」。tools/gen/world/authored/land.py)
-    public static final int VERSION = 17;
+    // 18 = 2026-12-18 (煙見の里の「二本の背丈」の行き先、双子の家・水滴の洞を鐘の野から余燼の土地の中へ (海を渡らせない)。
+    //      動かし尽くして元の場所に強行して建てる集落 (潮垣の砦村) の台の縁を、まわりの地形へなだらかに下ろす)
+    public static final int VERSION = 18;
     static final String FILE = "skyabyss/continent_version.txt";
     static final String BACKUP = "skyabyss_backup";
     // 人の永続データ: その人が入ったときの大陸の版 (倒れて消えても、埋まっていなければ何もしないので害はない)

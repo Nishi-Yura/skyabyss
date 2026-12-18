@@ -1,16 +1,26 @@
 # 12/18 the tide SE hamlet (tidefort) built in place after the relocations ran out (SiteJob: hamlets now force like footprints)
 world ch1_land_1218b continent
 size 1280 720
-timeout 600
+timeout 1200
 render 12
 clouds off
 wait 100
 cmd skyabyss cinematic stop
-cmd gamemode spectator
+cmd skyabyss play chapter 4
+wait 100
+cmd skyabyss cinematic stop
+# the hamlet is built only near a non-spectator player (FrontierHamlets)
+cmd gamemode creative
 cmd time set 6000
 cmd tp @s 1420 130 700
 waitchunks 300
-wait 100
+# a fresh world: the hamlet runs out of moves first, then builds in place (about 1-3 min)
+wait 1200
+cmd tp @s 1420 130 700
+wait 1200
+cmd tp @s 1420 130 700
+wait 1200
+cmd gamemode spectator
 hud off
 camera 1420 120 760 180 30
 wait 30
