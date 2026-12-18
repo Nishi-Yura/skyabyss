@@ -1,0 +1,181 @@
+# 12/18 ash_smith (asmith m5): every animation in 3 frames on the NoAI body, then QUENCH and SPARKS forced on a live one
+# floor and troughs at the smith room coordinates (AshSmithArena, unshifted), so the quench walk ends where the camera looks
+world asmith_1218 flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -57 12.5 180 0
+waitchunks 300
+wait 60
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd summon skyabyss:ash_smith 0.5 -60 3.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 60
+cmd skyabyss cinematic stop
+hud off
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] idle
+wait 18
+shot a_idle_0
+wait 18
+shot a_idle_1
+wait 21
+shot a_idle_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] walk
+wait 8
+shot a_walk_0
+wait 8
+shot a_walk_1
+wait 9
+shot a_walk_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] slam_cold
+wait 8
+shot a_slam_cold_0
+wait 9
+shot a_slam_cold_1
+wait 10
+shot a_slam_cold_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] quench
+wait 13
+shot a_quench_0
+wait 13
+shot a_quench_1
+wait 15
+shot a_quench_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] sparks
+wait 9
+shot a_sparks_0
+wait 9
+shot a_sparks_1
+wait 10
+shot a_sparks_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] rage
+wait 8
+shot a_rage_0
+wait 8
+shot a_rage_1
+wait 9
+shot a_rage_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] hurt
+wait 2
+shot a_hurt_0
+wait 3
+shot a_hurt_1
+wait 3
+shot a_hurt_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] death
+wait 12
+shot a_death_0
+wait 12
+shot a_death_1
+wait 14
+shot a_death_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] notice
+wait 6
+shot a_notice_0
+wait 6
+shot a_notice_1
+wait 7
+shot a_notice_2
+wait 40
+camera 7.7 -59.12 10.7 135 -4
+cmd skyabyss dev anim @e[type=skyabyss:ash_smith,limit=1] fidget
+wait 14
+shot a_fidget_0
+wait 14
+shot a_fidget_1
+wait 16
+shot a_fidget_2
+wait 40
+cmd kill @e[type=skyabyss:ash_smith]
+wait 20
+cmd tp @s 44.5 100 92.5 180 30
+waitchunks 300
+wait 40
+cmd fill 24 86 56 64 86 90 minecraft:smooth_basalt
+cmd fill 24 87 56 64 99 90 minecraft:air
+cmd setblock 36 87 73 minecraft:water_cauldron[level=3]
+cmd setblock 52 87 73 minecraft:water_cauldron[level=3]
+cmd fill 42 99 90 47 99 95 minecraft:barrier
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 4 true
+cmd tp @s 44.5 100 92.5 180 30
+cmd summon skyabyss:ash_smith 44.5 87 73.5 {PersistenceRequired:1b,Rotation:[0f,0f]}
+wait 60
+cmd skyabyss cinematic stop
+hud off
+camera 44.5 89.5 82.5 180 8
+wait 20
+shot live_stand
+cmd skyabyss dev emberforce @e[type=skyabyss:ash_smith,limit=1] SPARKS 6
+wait 8
+shot sparks_0
+wait 12
+shot sparks_1
+wait 12
+shot sparks_2
+wait 14
+shot sparks_3
+wait 80
+cmd skyabyss dev emberforce @e[type=skyabyss:ash_smith,limit=1] QUENCH 6
+camera 41.5 89.5 81.5 195 10
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_0
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_1
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_2
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_3
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_4
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_5
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_6
+wait 15
+cmd execute as @e[type=skyabyss:ash_smith,limit=1] run data get entity @s Pos
+shot quench_7
+wait 15
+shot quench_late_0
+wait 15
+shot quench_late_1
+wait 15
+shot quench_late_2
+wait 15
+shot quench_late_3
+quit

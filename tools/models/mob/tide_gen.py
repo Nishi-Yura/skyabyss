@@ -479,6 +479,33 @@ def front(stage, v=None):
     return out
 
 
+def horns2(stage, v=None):
+    """12/18 add-on after front_hand1. The horns still read small even close up: they were shell-pale on the pale
+    shell. Same horn%d names (replace front's), coral red, about 1.6x longer and thicker at the root, standing straight
+    out; segments 3 and up get a second, shorter horn (hornb%d) further along the plate, so each plate carries a row."""
+    v = v or VAR
+    spans = plate_spans(v)
+    keep = {1: len(spans), 2: 5, 3: 3}[stage]
+    s = _sh(v)
+    out = []
+
+    def horn(name, i, frac, L, r0):
+        a0, a1 = spans[i]
+        th = a0 + (a1 - a0) * frac
+        t = sp_t(th, v)
+        a, b = s['a'][0] + (s['a'][1] - s['a'][0]) * t, s['b'][0] + (s['b'][1] - s['b'][0]) * t
+        u, w = sp_frame(th)
+        tn = K._unit(sp_pt(th + 1, v) - sp_pt(th - 1, v))
+        c = sp_pt(th, v) + u * (a - 0.9) + w * (-0.25 * b)
+        out.append(K.tube(name, 'spiral', 'co', [c, c + u * L * 0.5 - tn * 0.1 * L, c + u * L * 0.92 - tn * 0.26 * L + w * (-0.12 * L)],
+                          [r0, r0 * 0.62, 0.0], 5, tip1=True))
+    for i in range(2, keep):
+        horn('horn%d' % i, i, 0.34 + 0.2 * (i % 2), 4.2 + 1.15 * i, 0.85 + 0.15 * i)
+        if i >= 3:
+            horn('hornb%d' % i, i, 0.78 - 0.2 * (i % 2), 2.6 + 0.6 * i, 0.6 + 0.1 * i)
+    return out
+
+
 def _build_base(v=None, stage=None):
     """段 1 が順に壊れていく: 段 2 は外の節 5〜7 が割れて回り（フジツボごと）、節 8・口・枝は落ちて無い。
     段 3 は内の節 0〜2 だけ残り、節 3〜4 が新たに割れて回る。段 2 の欠片は砕けて真珠の輪になる。

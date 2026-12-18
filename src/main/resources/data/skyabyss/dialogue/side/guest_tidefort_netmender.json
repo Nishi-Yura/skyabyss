@@ -254,7 +254,7 @@
           "do": [
             {
               "type": "take",
-              "item": "minecraft:white_wool",
+              "item": "minecraft:phantom_membrane",
               "count": 1,
               "token": "side_fusa_sail"
             },
@@ -275,7 +275,7 @@
           ],
           "if": {
             "type": "item",
-            "item": "minecraft:white_wool",
+            "item": "minecraft:phantom_membrane",
             "count": 1,
             "token": "side_fusa_sail"
           }
@@ -287,7 +287,7 @@
           "do": [
             {
               "type": "take",
-              "item": "minecraft:white_wool",
+              "item": "minecraft:phantom_membrane",
               "count": 1,
               "token": "side_fusa_sail"
             },
@@ -297,7 +297,7 @@
             },
             {
               "type": "give",
-              "item": "minecraft:white_wool",
+              "item": "minecraft:phantom_membrane",
               "count": 1,
               "token": "side_fusa_east",
               "name": "item.skyabyss.side.fusa_east",
@@ -308,7 +308,7 @@
           ],
           "if": {
             "type": "item",
-            "item": "minecraft:white_wool",
+            "item": "minecraft:phantom_membrane",
             "count": 1,
             "token": "side_fusa_sail"
           }
@@ -322,7 +322,7 @@
             "of": [
               {
                 "type": "item",
-                "item": "minecraft:white_wool",
+                "item": "minecraft:phantom_membrane",
                 "count": 1,
                 "token": "side_fusa_sail"
               }
@@ -331,7 +331,7 @@
           "do": [
             {
               "type": "give",
-              "item": "minecraft:white_wool",
+              "item": "minecraft:phantom_membrane",
               "count": 1,
               "token": "side_fusa_sail",
               "name": "item.skyabyss.side.fusa_sail",

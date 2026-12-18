@@ -999,9 +999,12 @@ public final class SiteJob {
             phase = Phase.DONE;
             return;
         }
-        if (relocations > maxRings && entry.kind.equals("footprint") && home != null) {
+        if (relocations > maxRings && (entry.kind.equals("footprint") || entry.kind.equals(jp.revati.skyabyss.world.continent.FrontierHamlets.KIND))
+                && home != null) {
             // 足跡は「ここに巨神が通った」という物語の目印で、足跡の頁 (prologue/footprints) の条件でもある。動かし尽くして消すより、
             // 元の場所で、人の建物や木があっても (水の列は避けて) 建てる。first_hour_log B-6 (同じ種でも足跡が 0〜1 個の世界があった)
+            // 外れの集落も同じ: 地図の決まった場所で、住人と頼み (quest/town/hamlet_*・side_*) が付く。諦めると FrontierHamlets が
+            // 2 秒ごとに建て直しを積み、いつまでも建たなかった (12/18 潮垣の砦村 hamlet_t_se。下の苔石レンガで止まっていた)
             force = true;
             relocations = 0;
             SkyAbyss.LOGGER.warn("Opening site {} at {}: no free land after {} moves; building it in place anyway", label, home, maxRings);

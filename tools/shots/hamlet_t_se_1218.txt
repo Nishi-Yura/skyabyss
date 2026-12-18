@@ -1,0 +1,27 @@
+# 12/18 the tide SE hamlet (tidefort) built in place after the relocations ran out (SiteJob: hamlets now force like footprints)
+world ch1_land_1218b continent
+size 1280 720
+timeout 600
+render 12
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set 6000
+cmd tp @s 1420 130 700
+waitchunks 300
+wait 100
+hud off
+camera 1420 120 760 180 30
+wait 30
+shot tse_south
+camera 1470 115 700 90 30
+wait 30
+shot tse_east
+camera 1420 150 700 0 89
+wait 30
+shot tse_top
+camera 1400 100 735 160 15
+wait 30
+shot tse_low
+quit

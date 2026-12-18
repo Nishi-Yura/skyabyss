@@ -92,6 +92,28 @@ public final class QuestCommands {
             return;
         }
         d.register(Commands.literal(SkyAbyss.MODID).requires(s -> s.hasPermission(2))
+                // 開発用: 頼みの行き先 (town_hand:guest_<人> / poi:@<名>) へ飛ぶ。地図の印と同じ場所 (RegionErrandSpots)
+                .then(Commands.literal("dev").then(Commands.literal("spot").then(Commands.argument("signal", StringArgumentType.string()).executes(ctx -> {
+                    net.minecraft.server.level.ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    String sig = StringArgumentType.getString(ctx, "signal");
+                    net.minecraft.server.level.ServerLevel over = p.server.overworld();
+                    net.minecraft.core.BlockPos found = jp.revati.skyabyss.town.RegionErrandSpots.spotOf(over, sig, p.blockPosition());
+                    if (found == null && sig.startsWith("town_hand:guest_")) {
+                        // 野営の人は野営の見どころが建つまで立ち位置が無い: 見どころへ寄る (建てば次の呼び出しで立ち位置へ)
+                        jp.revati.skyabyss.town.RegionFolk.Folk f = jp.revati.skyabyss.town.RegionFolk.byId(sig.substring("town_hand:guest_".length()));
+                        if (f != null && f.town().equals(jp.revati.skyabyss.town.RegionFolk.CAMP)) {
+                            found = jp.revati.skyabyss.town.RegionErrandSpots.spotOf(over, "poi:@" + f.mark(), null);
+                        }
+                    }
+                    final net.minecraft.core.BlockPos at = found;
+                    if (at == null) {
+                        ctx.getSource().sendFailure(net.minecraft.network.chat.Component.literal("no spot for " + sig));
+                        return 0;
+                    }
+                    p.teleportTo(over, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, p.getYRot(), 0f);
+                    ctx.getSource().sendSuccess(() -> net.minecraft.network.chat.Component.literal("[spot] " + sig + " " + at.toShortString()), false);
+                    return 1;
+                }))))
                 .then(Commands.literal("dev").then(Commands.literal("talk")
                         .then(Commands.literal("say").then(Commands.argument("choice", StringArgumentType.word()).executes(ctx -> {
                             net.minecraft.server.level.ServerPlayer p = ctx.getSource().getPlayerOrException();
@@ -101,8 +123,30 @@ public final class QuestCommands {
                                 return 0;
                             }
                             String c = StringArgumentType.getString(ctx, "choice");
-                            int index = c.equals("continue") ? jp.revati.skyabyss.npc.DialogueService.CONTINUE
-                                    : c.equals("leave") ? jp.revati.skyabyss.npc.DialogueService.LEAVE : Integer.parseInt(c);
+                            int index;
+                            if (c.equals("continue")) {
+                                index = jp.revati.skyabyss.npc.DialogueService.CONTINUE;
+                            } else if (c.equals("leave")) {
+                                index = jp.revati.skyabyss.npc.DialogueService.LEAVE;
+                            } else if (c.chars().allMatch(Character::isDigit)) {
+                                index = Integer.parseInt(c);
+                            } else {
+                                // 選択肢の id で選ぶ (見えている選択肢だけ。台本が番号のずれに左右されない)
+                                index = -1;
+                                jp.revati.skyabyss.npc.Dialogue dd = jp.revati.skyabyss.npc.DialogueManager.dialogue(lastRole);
+                                jp.revati.skyabyss.npc.Dialogue.Node nn = dd == null ? null : dd.nodes().get(node);
+                                if (nn != null) {
+                                    for (int i : jp.revati.skyabyss.npc.DialogueService.shownOptions(p)) {
+                                        if (nn.options().get(i).id().equals(c)) {
+                                            index = i;
+                                        }
+                                    }
+                                }
+                                if (index < 0) {
+                                    ctx.getSource().sendFailure(net.minecraft.network.chat.Component.literal("no shown option " + c + " in " + node));
+                                    return 0;
+                                }
+                            }
                             jp.revati.skyabyss.npc.DialogueService.choose(p, node, index);
                             describe(ctx.getSource(), p);
                             return 1;

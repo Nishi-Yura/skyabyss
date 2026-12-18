@@ -356,6 +356,39 @@ def front2(stage):
     return out
 
 
+def front3(stage):
+    """12/18 stage 2 add-on: the upper front above the eye ring was still one wide pale face. Three cooled crust scabs
+    (dark, flattened against the surface, uneven sizes) sit on it, joined to the ring and to each other by thin dark
+    cracks, so the pale reads as lava between cooling skins. New names: added after front2's hand edit."""
+    out = []
+    if stage != 2:
+        return out
+    C2, R2 = HC + P(0, 0.6, 0), P(9.0, 9.6, 8.8)
+
+    def on2(a, la, out_=0.0):
+        a, la = math.radians(a), math.radians(la)
+        d = K._unit(P(math.cos(la) * math.cos(a), math.sin(la), math.cos(la) * math.sin(a)))
+        t = 1.0 / math.sqrt(sum((d[i] / R2[i]) ** 2 for i in range(3)))
+        return heartify(C2 + d * (t + out_))
+    scabs = ((244, 34, 2.8, 2.0), (298, 36, 2.6, 1.9), (270, 56, 2.4, 1.6), (226, 24, 1.6, 1.3))   # (経, 緯, 幅, 高さ)
+    for j, (a, la, rw, rh) in enumerate(scabs):
+        c = on2(a, la, 0.85)
+        n = K._unit(c - heartify(C2))
+        # 面に沿って平たい: 法線の向きは薄く
+        thin = 1.1
+        rx = rw * (1 - abs(n[0]) * (1 - thin / rw))
+        ry = rh * (1 - abs(n[1]) * (1 - thin / rh))
+        rz = max(thin, rw * (1 - abs(n[2])))
+        out.append(K.blob('scab%d' % j, 'heart', 'ch', c, [rx, ry, rz], 7, 4))
+    # かさぶたをつなぐ細い割れ（輪の上 → かさぶた → かさぶた）
+    cracks = (((256, 14), (248, 24), (244, 34)), ((284, 16), (294, 26), (298, 36)), ((244, 34), (256, 48), (270, 56)),
+              ((298, 36), (286, 48), (270, 56)), ((244, 34), (232, 28), (226, 24)), ((270, 56), (266, 68), (258, 76)))
+    for j, ps in enumerate(cracks):
+        pts = [on2(a, la, 0.45) for a, la in ps]
+        out.append(K.tube('scrack%d' % j, 'heart', 'ch', pts, [0.3, 0.42, 0.28], 4))
+    return out
+
+
 def _build_base(v=None, stage=None):
     stage = stage or STAGE
     return heart_parts(stage) + shell(stage, v)

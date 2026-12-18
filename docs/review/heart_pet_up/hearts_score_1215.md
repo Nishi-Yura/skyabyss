@@ -20,3 +20,14 @@
 | 雷翼 | 8 | 8.5 | 8 | 竜骨の先が下へ棒のように出る／段 3 は骨が細い |
 
 共通: 基準は肋・指・鋲・格子のような二つ目の大きさの形が体じゅうにあるのに、心臓の芯は滑らかな塊のまま。
+
+## 2 巡目のあと（12/18 朝、近くの絵 `*_close_1218.png`。基準 3 体と見比べた）
+
+| 体 | 段 1 | 段 2 | 段 3 | まだ 9 に届かない所（悪い順） |
+|---|---|---|---|---|
+| 余燼 | 8 | 7.5 | 7.5 | 段 2: 白熱の芯の顔はまだ広く無地。瘡蓋 4 つとひび（`front3`）は輪の外の暗い斑にしか読めない。芯の面そのものに段か割れを入れないと上がらない |
+| 潮殻 | 7.5 | 7.5 | 7.5 | 角を珊瑚の赤で太く長くした（`horns2`）が、前からは灰の殻の節に隠れて縞の一部に見える。角は横・上からなら読める。前の見え方は殻の節の並びで決まっている |
+| 岩鯨 | 8 | 8 | 8 | 変わらず |
+| 雷翼 | 8 | 8.5 | 8 | 変わらず |
+
+正本の並び（`lordmesh.py make` に渡す順）: 余燼 段 2 `ember2_hand2,ember2_smalls_hand1,ember2_melt_hand1,ember2_front_hand1,ember2_front3_hand2`（作業 `ember_work/w2h`）。潮殻 `tide1_hand4,tide1_smalls_hand2,tide1_front_hand1,tide1_horns_hand1`（o1h）・`tide2_hand8,tide2_smalls_hand2,tide2_front_hand1,tide2_horns_hand1`（o2h）・`tide3_hand7,tide3_smalls_hand2,tide3_front_hand1,tide3_horns_gen`（o3h）。mesh_audit は 4 つとも 0。

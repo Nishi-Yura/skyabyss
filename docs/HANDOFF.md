@@ -3,6 +3,9 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/18 朝（ユーザーが寝ている間、未コミット）: サイドの頼み 17 本をゲームで受ける会話 → 行き先 → 倒す → 渡す会話まで通し、17 本とも済んだ（`docs/review/side_quests_1217.md` の 11、台本 `tools/shots/side_quests_1218.txt`）。直したのは 2 つ。潮垣の砦村 `hamlet_t_se` がどの世界でも建たなかった件は、集落も足跡と同じく動かし尽くしたら元の場所に強行して建てるようにした（`SiteJob.relocate`。絵 `docs/review/hamlet_t_se_1218.png`）。もう 1 つは、帆の切れ端が置ける羊毛で渡せなかった件で、ファントムの皮膜に替えた。台本用に `skyabyss dev spot "<signal>"` と `dev talk say <選択肢 id>` を足した。
+  - 心臓: 余燼 段 2 の芯の上に瘡蓋とひび、潮殻 段 1〜3 に珊瑚の角を Blockbench で手直しして入れた。採点は `docs/review/heart_pet_up/hearts_score_1215.md` の末尾（余燼 2 と潮殻はまだ 7.5。前から見た読みやすさが残り）。
+  - 灰の鍛冶: 10 の動きをゲームで撮った（`docs/review/mob_rebuild/ash_smith_anims_1218.png`・`ash_smith_moves_1218.png`）。怒りで新しい肩当てが顔を覆うので、腕の上げと頭の下げを小さくした（`ash_smith_rage_1218.png`）。焼き入れ・火花は形が崩れず、技も出た。
 - 12/18 場所の決まっていない「倒そう」で待たない: 大陸の湧き（`RegionSpawner.questNeed`/`questSpawn`）が進行中の頼みの敵を先に近くへ出す（時刻は見ない。夜を名に持つ 2 本だけ夜のみ）。背・深淵・心臓はもとから待たないのでそのまま。報告 `docs/review/quest_foes_1218.md`、設計書 44 の 2 章、台本 `tools/shots/quest_foes_1218.txt`。自己テスト `region spawns`・`npc` 通過。
 - 12/17 巨神の背の順路を台本で通した（一覧 `docs/review/route_playthrough_1217.md`）。雷翼・余燼とも、到着 → 部屋 1〜3 → 前室 → 大門 → 心臓の戦いまで運ばれ、目的の帯も出た。自己テストは 51 段すべて通過。
   - ユーザーの決定で 2 つ直した: 余燼 ER1 の煙突の根元に 3×3 のアーチ（縁はマグマ。`EmberCarry`）／心臓の帯が出たら目的を「心臓を止めよう」"Stop the heart" に（`TrialBoardClient`・`MusicDirector.heartBarShown`）。自己テスト 6 PASSED、絵 `docs/review/route_fix_1217.png`。
