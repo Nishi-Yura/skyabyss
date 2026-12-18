@@ -1,0 +1,38 @@
+# 敵・NPC の箱の模型の試作 (tools/models/mob): 背晶の大蜥蜴と旅の職人 (章ごとの装い 4 つ) をゲームの中で撮る
+world shots flat
+size 1280 720
+timeout 600
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd time set 6000
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 45 -61 30 minecraft:smooth_basalt destroy
+fov 50
+hud off
+chat clear
+cmd summon skyabyss:crystal_lizard 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:artisan 30 -60 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Variant:1}
+cmd summon skyabyss:artisan 32 -60 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Variant:2}
+cmd summon skyabyss:artisan 34 -60 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Variant:3}
+cmd summon skyabyss:artisan 36 -60 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Variant:4}
+camera minecraft:overworld 9 -55 10 140 22
+waitchunks
+wait 80
+chat clear
+shot lizard_front
+camera minecraft:overworld -16 -56 2 -97 15
+wait 20
+shot lizard_side
+camera minecraft:overworld 33 -58.6 6.5 180 6
+wait 20
+shot artisan_front
+camera minecraft:overworld 33 -58.4 -5.5 0 8
+wait 20
+shot artisan_back
+quit

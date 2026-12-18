@@ -45,20 +45,74 @@ public final class FrontierCaches {
     public record Cache(int id, int region, int x, int z) {
     }
 
-    private static List<Cache> all;
+    private static volatile List<Cache> all;
+    private static Thread job;
 
     private FrontierCaches() {
     }
 
-    public static synchronized List<Cache> all() {
-        if (all == null) {
-            all = List.copyOf(find());
+    // 置き場さがしは外れの帯じゅうの地面を見る (作り込んだ地形の区画を百あまり開く) ので数秒かかる。初めて外れの帯へ入った tick に
+    // サーバーで調べると 7 秒ほど止まっていたので、サーバーが立ったら裏のスレッドで (FishingSpots と同じ)
+    @SubscribeEvent
+    static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
+        startFind();
+    }
+
+    static synchronized void startFind() {
+        if (all != null || job != null) {
+            return;
         }
-        return all;
+        Thread t = new Thread(() -> {
+            try {
+                long t0 = System.nanoTime();
+                all = List.copyOf(find());
+                SkyAbyss.LOGGER.info("[frontier] {} caches in {} ms", all.size(), (System.nanoTime() - t0) / 1_000_000);
+            } catch (Throwable ex) {
+                SkyAbyss.LOGGER.error("[frontier] cache search failed", ex);
+            }
+        }, "skyabyss-frontier-caches");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        job = t;
+        t.start();
+    }
+
+    // 出来ていれば全部。まだなら空 (待たない。tick から)
+    static List<Cache> ready() {
+        List<Cache> a = all;
+        if (a == null) {
+            startFind();
+            return List.of();
+        }
+        return a;
+    }
+
+    // 出来るまで待って全部 (自己テスト用。tick の中から呼ばない)
+    public static List<Cache> all() {
+        List<Cache> a = all;
+        if (a != null) {
+            return a;
+        }
+        startFind();
+        Thread t;
+        synchronized (FrontierCaches.class) {
+            t = job;
+        }
+        if (t != null) {
+            try {
+                t.join();
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        a = all;
+        return a != null ? a : List.of();
     }
 
     static List<Cache> find() {
         ContinentMap map = ContinentMap.get();
+        // 地面は GroundScan で見る (区画を一つにつき一度だけ読み、地形を作る側の区画の覚えを追い出さない。別のスレッドで使ってよい)
+        ContinentAuthored.GroundScan scan = new ContinentAuthored.GroundScan();
         ContinentLayout lay = ContinentLayout.get();
         List<int[]> picked = new ArrayList<>();
         List<Cache> out = new ArrayList<>();
@@ -67,7 +121,7 @@ public final class FrontierCaches {
                 // 格子のままでは並んで見えるので、場所ごとに少しずらす
                 int jx = x + (int) Math.round(ContinentMap.hash(x, 0, z ^ 0x3C1) * SPACING * 0.35);
                 int jz = z + (int) Math.round(ContinentMap.hash(z, 0, x ^ 0x7A5) * SPACING * 0.35);
-                if (!FrontierBand.far(jx, jz) || !flat(map, jx, jz)) {
+                if (!FrontierBand.far(jx, jz) || !flat(map, scan, jx, jz)) {
                     continue;
                 }
                 if (near(picked, jx, jz, MIN_GAP) || roadNear(lay, jx, jz) || poiNear(jx, jz) || spotNear(lay, jx, jz) || secretNear(jx, jz)) {
@@ -81,13 +135,19 @@ public final class FrontierCaches {
     }
 
     // 海より上で、まわり ±3 の高さの差が 2 まで
-    static boolean flat(ContinentMap map, int x, int z) {
-        int c = map.surface(x, z);
+    // ContinentMap.surface と同じ値 (作り込んだ地面があればそれ、無ければ生成器の地面)
+    static int surface(ContinentMap map, ContinentAuthored.GroundScan scan, int x, int z) {
+        int ag = scan.ground(x, z);
+        return ag != Integer.MIN_VALUE ? ag : map.generatedSurface(x, z);
+    }
+
+    static boolean flat(ContinentMap map, ContinentAuthored.GroundScan scan, int x, int z) {
+        int c = surface(map, scan, x, z);
         if (c < ContinentChunkGenerator.SEA_LEVEL + 2) {
             return false;
         }
         for (int[] d : new int[][] {{3, 0}, {-3, 0}, {0, 3}, {0, -3}}) {
-            if (Math.abs(map.surface(x + d[0], z + d[1]) - c) > 2) {
+            if (Math.abs(surface(map, scan, x + d[0], z + d[1]) - c) > 2) {
                 return false;
             }
         }
@@ -198,7 +258,7 @@ public final class FrontierCaches {
             if (p.isSpectator() || !FrontierBand.far(p.getX(), p.getZ())) {
                 continue;
             }
-            for (Cache c : all()) {
+            for (Cache c : ready()) {
                 double dx = p.getX() - c.x();
                 double dz = p.getZ() - c.z();
                 if (dx * dx + dz * dz > (double) BUILD_RADIUS * BUILD_RADIUS) {

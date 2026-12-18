@@ -1,0 +1,51 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "shield",
+    "parent": "body",
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "cannon",
+    "parent": "body",
+    "pivot": [
+     0,
+     7,
+     -0.5
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     -3.5,
+     7.2,
+     -1.5
+    ]
+   }
+  ]
+ }
+}

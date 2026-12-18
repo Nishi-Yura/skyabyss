@@ -1,0 +1,5 @@
+ember<段>_v -> ember<段>_hand (Blockbench, move_mesh_vertices, bb coords). Plates keep the same names/keys in all stages (spherical Voronoi, emh_gen.plates_layout).
+stage 1 (ember1_v1 -> ember1_hand1): spike tips bent up like rising flame: pl02 v19 (0.8,1,0) / pl25 v16 (-0.8,0.8,0) / pl24 v19 (0,1,-0.5) / pl03 v22 (0.5,0.6,0)
+            pl08 v13 (-0.4,0.8,0) / pl15 v22 (0.4,0.8,0) / pl05 v16, pl07 v16 (0,0.7,0); core_eye~gl v33 (0,0.5,0) / v0 (0,-0.5,0) taller core
+stage 2 (ember2_v2 -> ember2_hand2): pl25 v16 (-0.6,0.6,0) / pl24 v19 (0,0.7,-0.4) / pl08 v13 (-0.3,0.6,0) / pl15 v22 (0.3,0.6,0); core_eye~gl as stage 1
+stage 3 (ember3_v3 -> ember3_hand3): pl02 v19 (0.4,0.5,0) / pl25 v16 (-0.4,0.4,0) / pl24 v19 (0,0.5,-0.25); core_eye~em v33 (0,0.3,0) / v0 (0,-0.3,0)

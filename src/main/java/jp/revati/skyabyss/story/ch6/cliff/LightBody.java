@@ -18,7 +18,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 // 星術「軽身」(上弦の崖の月の溜まりで覚える。docs/design/46 の 4.2・4.4.1)。覚えたあとは、月の上で空中にいるとき跳ぶ鍵をもう一度押すと、
 // もう一段跳ぶ (着くまで一度)。道具も技の枠もいらない。動きは画面の側で決まるので、跳ぶのは画面の側 (client/LightBodyClient)、
-// サーバーは印 (覚えたか) を持ち、跳んだ知らせで落ちた高さを戻して音と粒を出す。印は倒れても残す (util/LifeKeep)
+// サーバーは印 (覚えたか) を持ち、跳んだ知らせで落ちた高さを戻して音と粒を出す (知らせは着くまで一度だけ受ける)。印は倒れても残す (util/LifeKeep)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class LightBody {
     public static final String TAG = "skyabyss_moon_light_body";
@@ -69,16 +69,48 @@ public final class LightBody {
         }
     }
 
-    // 跳んだ知らせ: 月の上で覚えた人だけ。落ちた高さを戻し、足もとに星の粒の輪と音
+    // 跳んだ人 → 知らせを受けた時刻。着く (水・梯子・飛行・乗り物も) まで次の知らせは受けない (画面の側 LightBodyClient の used と同じ決まり)。
+    // 着いたのを見落としても遊びを止めないよう、RETRY tick 過ぎたら受ける
+    private static final java.util.Map<java.util.UUID, Long> LEAPT = jp.revati.skyabyss.util.PlayerMaps.track(new java.util.HashMap<>());
+    static final int RETRY = 20;
+
+    // 跳んだ知らせ: 月の上で覚えた人だけ、着くまで一度。落ちた高さを戻し、足もとに星の粒の輪と音
     static void leap(ServerPlayer p) {
         if (!learned(p) || p.level().dimension() != MoonWorld.LEVEL) {
             return;
         }
+        long now = p.serverLevel().getGameTime();
+        Long last = LEAPT.get(p.getUUID());
+        if (last != null && now >= last && now - last < RETRY) {
+            return;
+        }
+        LEAPT.put(p.getUUID(), now);
         p.fallDistance = 0;
         p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), CliffBlocks.LIGHT_BODY.get(), SoundSource.PLAYERS, 0.7f, 1.3f);
         for (int i = 0; i < 12; i++) {
             double a = i / 12.0 * Math.PI * 2;
             p.serverLevel().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX() + Math.cos(a) * 0.6, p.getY(), p.getZ() + Math.sin(a) * 0.6, 1, 0, 0, 0, 0.01);
+        }
+    }
+
+    // 着いた: 次の跳躍を受けられる
+    static void landed(ServerPlayer p) {
+        LEAPT.remove(p.getUUID());
+    }
+
+    // 落ちて着いた (動きの知らせごとに見るので、同じ tick に着いてまた跳んでも見落とさない)
+    @SubscribeEvent
+    static void onFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+        if (!LEAPT.isEmpty() && event.getEntity() instanceof ServerPlayer p) {
+            landed(p);
+        }
+    }
+
+    @SubscribeEvent
+    static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!LEAPT.isEmpty() && event.getEntity() instanceof ServerPlayer p
+                && (p.onGround() || p.isInWater() || p.onClimbable() || p.getAbilities().flying || p.isPassenger())) {
+            landed(p);
         }
     }
 

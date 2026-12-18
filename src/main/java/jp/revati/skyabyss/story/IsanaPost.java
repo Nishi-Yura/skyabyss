@@ -33,7 +33,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 // ふだんは鯨見の町の見張り台のそば (NpcSpawner.keepTownChaser)。章のあいだだけ、その土地の町に来る。
 // 居場所は人ごと: 鯨見のイサナと、港・火のそばのイサナを立て、その人の進みで見える方を一人に決める (NpcEntity.broadcastToPlayer)。
 //   HARBOR  汐守の港 (二章)。段階 1 (岩鯨を止めた) で、噂の話を聞いた (印 c2_harbor) か、頼み main_tide が噂の段を越えた・終えた人。
-//           段階 2 (潮殻を止めた) でも、港で心臓のあとの話 (印 c2_harbor_done) をするまで。三章の頼み main_thunder が支度の段を越えたら港を離れる
+//           段階 2 (潮殻を止めた) でも、港で心臓のあとの話 (印 c2_harbor_done) をするまで。三章の頼み main_thunder が噂の段を越えたら港を離れる
 //           立つ所: 汐守の町の中心から海へいちばん近い岸の、水際から 3〜12 手前の平らな所。顔は町の方へ (海に背を向ける)
 //   HUT     風待の里の焚き火のそば (三章)。段階 2 で港を離れたあと。段階 3 (雷翼を止めた) でも、「俺は残る」の話 (印 ch3g_stay_told) をするまで。
 //           四章の頼み main_ember が支度の段を越えたら離れる。立つ所: 町の休み場 (印 rest) にいちばん近い焚き火 (24 以内) から 2〜6 の平らな所。
@@ -111,7 +111,8 @@ public final class IsanaPost {
         }
         if (stage == 2) {
             QuestLog.Entry thunder = log.entry("main_thunder");
-            boolean thunderEarly = thunder == null || !thunder.done && thunder.stage <= 1;
+            // 噂の段を越えたら (都で聞いた・風待に着いた) 風待の火のそばへ。三章の土地の頼み (ch3/kite_village) で港へ戻らせない (docs/design/42 の 2 章)
+            boolean thunderEarly = thunder == null || !thunder.done && thunder.stage < 1;
             return !flags.contains(FLAG_DONE) && thunderEarly ? Post.HARBOR : Post.HUT;
         }
         if (flags.contains(FLAG_STAY)) {

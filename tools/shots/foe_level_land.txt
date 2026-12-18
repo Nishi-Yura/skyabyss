@@ -1,0 +1,69 @@
+# 本当の大陸で土地ごとの敵の Lv を見る (12/05): 岩鯨の町の近く 8・外れ 15、灰の土地 27、群れの頭 +3
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/foe_level_land.txt -PshotsName=foe_level_land
+# foeland は町の近く (150〜400) か外れの帯へ跳び、南 (yaw 0) を向く。敵は前に出す (個体差で基準 ±2)
+world foe_level_land continent
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+cmd skyabyss level set @s 12
+# 岩鯨の土地 (2) の町の近く: 基準 8
+cmd skyabyss dev foeland 2 near
+waitchunks
+wait 60
+cmd kill @e[type=!minecraft:player,distance=..80]
+cmd execute at @s run fill ~-6 ~ ~-2 ~6 ~6 ~10 minecraft:air
+cmd execute at @s run summon skyabyss:drowned_sailor ~-3 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~-1 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~1 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~3 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+wait 20
+cmd tp @s ~ ~ ~ 0 20
+cmd skyabyss dev foelevel @e[tag=fl]
+wait 200
+shot whale_near
+cmd kill @e[tag=fl]
+# 岩鯨の外れの帯: 基準 15。手前の一体を群れの頭にする (基準 +3 = 18)
+cmd skyabyss dev foeland 2 far
+waitchunks
+wait 60
+cmd kill @e[type=!minecraft:player,distance=..80]
+cmd execute at @s run fill ~-6 ~ ~-2 ~6 ~6 ~10 minecraft:air
+cmd execute at @s run summon skyabyss:drowned_sailor ~-3 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~-1 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~1 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~3 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl","ld"]}
+wait 20
+cmd skyabyss dev foelead @e[tag=ld]
+wait 5
+cmd tp @s ~ ~ ~ 0 20
+cmd skyabyss dev foelevel @e[tag=fl]
+wait 200
+shot whale_far_leader
+cmd kill @e[tag=fl]
+# 灰の土地 (5) の町の近く: 基準 27
+cmd skyabyss level set @s 27
+cmd skyabyss dev foeland 5 near
+waitchunks
+wait 60
+cmd kill @e[type=!minecraft:player,distance=..80]
+cmd execute at @s run fill ~-6 ~ ~-2 ~6 ~6 ~10 minecraft:air
+cmd execute at @s run summon skyabyss:drowned_sailor ~-2 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~0 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+cmd execute at @s run summon skyabyss:drowned_sailor ~2 ~ ~6 {NoAI:1b,Rotation:[180f,0f],Tags:["fl"]}
+wait 20
+cmd tp @s ~ ~ ~ 0 20
+cmd skyabyss dev foelevel @e[tag=fl]
+wait 200
+shot ember_near
+cmd kill @e[tag=fl]
+# 深淵 (32/40) は撮影では区画が読み込まれないので、自己テスト foe level の ⑩ (本当の深淵の次元に湧かせる) で見る

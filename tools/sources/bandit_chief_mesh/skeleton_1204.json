@@ -1,0 +1,96 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "body",
+    "parent": null,
+    "pivot": [
+     0,
+     14.4,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     28.8,
+     0
+    ]
+   },
+   {
+    "name": "left_arm",
+    "parent": "body",
+    "pivot": [
+     6.05,
+     26.4,
+     0
+    ]
+   },
+   {
+    "name": "left_forearm",
+    "parent": "left_arm",
+    "pivot": [
+     6.38,
+     19.8,
+     0
+    ]
+   },
+   {
+    "name": "offhand",
+    "parent": "left_forearm",
+    "pivot": [
+     6.6,
+     12.6,
+     -0.5
+    ]
+   },
+   {
+    "name": "right_arm",
+    "parent": "body",
+    "pivot": [
+     -6.05,
+     26.4,
+     0
+    ]
+   },
+   {
+    "name": "right_forearm",
+    "parent": "right_arm",
+    "pivot": [
+     -6.38,
+     19.8,
+     0
+    ]
+   },
+   {
+    "name": "weapon",
+    "parent": "right_forearm",
+    "pivot": [
+     -6.6,
+     12.6,
+     -0.5
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "body",
+    "pivot": [
+     2.31,
+     13.2,
+     0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "body",
+    "pivot": [
+     -2.31,
+     13.2,
+     0
+    ]
+   }
+  ]
+ }
+}

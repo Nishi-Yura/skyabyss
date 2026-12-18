@@ -5,7 +5,6 @@
 ## 決まり
 
 - 返事は日本語。作業ブランチは `m1-sky-pass`。`main` へ直接コミットしない。頼まれるまでプッシュ・コミットしない。
-- コミットに入れないもの: `docs/design/60_gear_look_roles.md`（他の人の途中の変更あり）、`tools/shots/gear_tower.txt`、`docs/review/tower_ruin_rough.png`、`tools/models/x32/look5/vox.py`。
 - 模型の直しは必ず Blockbench (MCP) を通す。`.bbmodel` へ数値を直接書かない。
 - 防具は 1 部位ずつ作り、見直しは回数の上限なしで納得いくまで（`docs/HANDOFF.md` の「作り方」）。
 - フォルダの名前や場所は変えない（スクリプト・サイト・書類が場所を決め打ちで指している）。
@@ -30,6 +29,7 @@
 - `docs/HANDOFF.md` … 今の作業の作り方と状態。古い記録は `docs/history/`。
 - `docs/review/` … ユーザーに見せた絵（約 1 万枚）。一覧を出さない。名前が分かっているものだけ開く。
 - `tools/README.md` … 道具の使い方（節の見出しを Grep）。`tools/sources/` … 作り直しの元データ（消さない）。
+- 敵モデル（ボス・モブ・NPC）の作風と進め方: `docs/STYLE.md`（作る前と採点の前に参照画像を開く）。作りは心臓と同じ低ポリメッシュ（12/04 決定。見本は `tools/rough/lowpoly/abyss/boss_kit.py`）。
 - 武器の模型: 正本は `tools/models/x32/<id>.bbmodel`、台帳は `tools/models/x32/manifest.json`、道具は `tools/models/x32/look5/`。
 
 ## よく使うコマンド（リポジトリ直下で）
@@ -38,6 +38,7 @@
 - 模型の検査: `python -I tools/models/x32/look5/model_check.py [id ...] | tail -3`
 - 持ち方の検査: `python -I tools/gen/pixel/look_holds.py --check | tail -1`
 - 模型の取り込み: `python -I tools/models/x32/look5/install.py <書き出し.bbmodel> <id>`（弓は `install_bow.py`）
+- 武器・防具の持ち物の見た目（欄も 3D の模型。品の絵は持たない）: 新しい品を足したら `python -I tools/dev/gear_3d_icons.py --apply`
 - Blockbench の通し直し: `python -I tools/models/x32/look5/bbpass.py prep|done <id> <作業フォルダ>`
 - ゲーム内の撮影: `tools/README.md` の「台本で撮るスクショ」の節
 
@@ -45,4 +46,5 @@
 
 - Windows。Bash のヒアドキュメントは日本語が化けるので、日本語を含むスクリプトは Write で書く。
 - 多くのファイルが CRLF。置き換えるスクリプトは改行をそろえてから。
+- `SKYABYSS_*` の環境変数（`SKYABYSS_PROP_LOG=1` など）は `./gradlew` の常駐プロセスでは届かない。`bash tools/dev/mc_run.sh runShots ...` を通す。
 - Python は 3.9。日本語の長い行を含むスクリプトは先頭に `# -*- coding: utf-8 -*-` を書く（ないと SyntaxError になることがある）。

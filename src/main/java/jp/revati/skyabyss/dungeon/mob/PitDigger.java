@@ -25,7 +25,7 @@ public class PitDigger extends ContinentFoe {
 
     public PitDigger(EntityType<? extends Monster> type, Level level) {
         super(type, level, "pit_digger", () -> SoundEvents.SKELETON_AMBIENT, () -> SoundEvents.SKELETON_HURT, () -> SoundEvents.SKELETON_DEATH,
-                "swing", "hurt", "death");
+                "swing", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

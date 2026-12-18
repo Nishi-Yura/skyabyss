@@ -353,7 +353,7 @@ public final class AbyssGearSelfTest {
         for (String id : all) {
             String path = id.substring(id.indexOf(':') + 1);
             check(f, exists(a + "models/item/" + path + ".json"), "item model missing: " + path);
-            check(f, java.util.Arrays.equals(pngSize(a + "textures/item/" + path + ".png"), new int[] {32, 32}), "icon is not 32x32: " + path);
+            check(f, jp.revati.skyabyss.item.GearIcon.drawn3d(path) || java.util.Arrays.equals(pngSize(a + "textures/item/" + path + ".png"), new int[] {32, 32}), "icon is not 32x32: " + path);
             check(f, ja.containsKey("item.skyabyss." + path) && en.containsKey("item.skyabyss." + path), "name missing (ja/en): " + path);
         }
         for (String w : List.of("abyss_lamp_sword:rare", "abyss_sinking_anchor:legend", "abyss_pulse_dagger:legend",

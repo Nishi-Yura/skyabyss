@@ -1,0 +1,111 @@
+# 岩鯨の心臓の作り直し（12/06）: 段ごとの技の動き。防具立ては大きさの比べ。
+world heart_up flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 14.5 -53 24.5 150 10
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd summon skyabyss:stone_whale_heart 0.5 -60 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b}
+cmd summon minecraft:armor_stand -7.5 -60 3.5 {Rotation:[180f,0f]}
+wait 10
+cmd skyabyss cinematic stop
+wait 120
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] thrust
+wait 6
+shot p1_thrust_06
+wait 10
+shot p1_thrust_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] leap
+wait 6
+shot p1_leap_06
+wait 10
+shot p1_leap_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] roar_1
+wait 6
+shot p1_roar_1_06
+wait 10
+shot p1_roar_1_16
+wait 40
+cmd skyabyss dev force @e[type=skyabyss:stone_whale_heart,limit=1] ROAR
+wait 140
+cmd skyabyss cinematic stop
+wait 20
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] volley
+wait 6
+shot p2_volley_06
+wait 10
+shot p2_volley_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] reclose
+wait 6
+shot p2_reclose_06
+wait 10
+shot p2_reclose_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] roar_2
+wait 6
+shot p2_roar_2_06
+wait 10
+shot p2_roar_2_16
+wait 40
+cmd skyabyss dev force @e[type=skyabyss:stone_whale_heart,limit=1] ROAR
+wait 140
+cmd skyabyss cinematic stop
+wait 20
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] chain
+wait 6
+shot p3_chain_06
+wait 10
+shot p3_chain_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] shell_drop
+wait 6
+shot p3_shell_drop_06
+wait 10
+shot p3_shell_drop_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] beam
+wait 6
+shot p3_beam_06
+wait 10
+shot p3_beam_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] stagger
+wait 6
+shot p3_stagger_06
+wait 10
+shot p3_stagger_16
+wait 40
+camera 14.5 -53 24.5 150 10
+cmd skyabyss dev anim @e[type=skyabyss:stone_whale_heart,limit=1] death
+wait 6
+shot p3_death_06
+wait 10
+shot p3_death_16
+wait 40

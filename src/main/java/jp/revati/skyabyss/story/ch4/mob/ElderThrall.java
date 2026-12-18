@@ -77,7 +77,7 @@ public class ElderThrall extends AshThrall {
     public int waves;
 
     public ElderThrall(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "elder_thrall", new String[] {"attack", "shell_break", "crack", "wave"});
+        super(type, level, "elder_thrall", new String[] {"attack", "shell_break", "crack", "wave", "notice", "fidget"});
         this.xpReward = 20;
     }
 

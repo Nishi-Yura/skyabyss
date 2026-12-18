@@ -1,0 +1,85 @@
+{
+  "category": "main",
+  "chapter": "titan_whale",
+  "order": 14,
+  "giver": "skyabyss:guest_town_guide_whale",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "type": "quest",
+        "quest": "ch1/whale_town",
+        "is": "done"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "camp",
+      "xp": 5,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@koishi_camp",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "koishi_camp",
+          "targets": [
+            "skyabyss:bandit",
+            "skyabyss:bandit_archer",
+            "skyabyss:bandit_chief"
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:bandit",
+            "skyabyss:bandit_archer",
+            "skyabyss:bandit_chief"
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "letter",
+      "xp": 5,
+      "objectives": [
+        {
+          "id": "read",
+          "type": "lore",
+          "targets": [
+            "roads/brothers_1"
+          ]
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 5,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 20
+      }
+    ]
+  }
+}

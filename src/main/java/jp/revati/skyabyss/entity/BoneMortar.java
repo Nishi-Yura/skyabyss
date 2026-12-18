@@ -62,7 +62,7 @@ public class BoneMortar extends GuardMob {
     private final List<Vec3[]> shells = new ArrayList<>();
 
     public BoneMortar(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_mortar", "aim", "fire", "hurt", "death");
+        super(type, level, "bone_mortar", "aim", "fire", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

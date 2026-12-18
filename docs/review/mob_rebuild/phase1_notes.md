@@ -1,0 +1,185 @@
+# 手順 1 の覚え書き（手順 2 の Blockbench 清書・取り込みで見ること）
+
+**12/02 ユーザーの答え（手順 2 の前提）**: 巨神の本体（*_titan）は作り直さない／island_ferryman は tide_ferryman と別人のまま（設定の方を直す）／NPC の長い裾は割って脚の骨に付ける、杖は手の骨で持たせ直し、だめなら外す／ラフで足した持ち物は残す（光は設計書にあるものだけ）／光る所は設計書に合わせる（ash_trail の手形は光らせない、lord_rib は doc 15 の赤）／段の絵 _s1/_s2 は各体の清書と一緒に形も分けて作る／順番は mob_rebuild_plan.md 3 章（地上の敵 → 強敵・ボス → abyss_* → NPC → 乗り物、地上の敵では潮の約 20 体を先に）。
+
+- 手に持つ武器（作らない。持ち主が組み込む）: captain_pike → whalebone_captain、coral_spear / coral_spear_statue → coral_thrall、shore_harpoon。
+- bubble_puffer: root が Y 180° 回っていて口は geo の +Z。胸びれ rot=[0,-50,0]。
+- cave_jelly: 傘の上 28.6 が当たりの高さ 27.2 より少し上。
+- lord_salt: 絵 256×256。closed で頭が殻に入りきらない恐れ。BossLook の道筋（取り込みが普通と違うかも）。
+- net_caster: 腕のアニメ +150 で後ろへ上がって見えるかも。段の絵 _s1/_s2 を作り直す要あり（CloudMobRenderers）。
+- mist_bird（12/02 取り込み済み）: 段は形 2 歪み（暗く・光る割れ目・風切り羽 1 枚欠け）、形 3 崩れ（さらに暗く・割れ目が増え・翼の先が割れて浮く）。絵 `mist_bird_ingame_1202.png`（元の姿）・`mist_bird_forms_1202.png`（3 段の下見）。形 2・3 はゲームで未確認: `/skyabyss abyss mob mist_bird 2` で出すと台本の中ではすぐ消える（雲の敵は y 20 より下で消える LOST_Y も注意）。 → 形 2・3 は summon の NBT abyss_stage で出す（AbyssMobB が読む。台本 mob_box_forms.txt）。
+- coral_thrall（12/02 取り込み済み）の残り: 銛 coral_spear はまだ古いメッシュ（GearLayer.lowPoly）。箱で組み込み、TideMobRenderers の GearLayer 行を外す（メッシュは AttackProps が使うので消さない）。像は statue の glowmask を置かず光らせない。撮影で Statue:1b を付けても像の姿にならなかった（潮の状態で上書き？）→ 像の絵はゲームで未確認。 → 12/02 夕: 銛を箱で組み込み GearLayer を外した。像は `/skyabyss tidemob tide high` で出る（台本 mob_box_thrall2.txt）。
+- coral_thrall: 頭は geo の +Z（root 180°、zflip）。像の絵 coral_thrall_statue_F.png は同じ UV。像でも発光マスクが効き目が光る→像の扱いを決める。coral_spear のメッシュは技の小道具（AttackProps）でも使うので消さない。
+- drowned_sailor: 銛は arm_r の箱（別模型でない）。
+- jelly_priestess: 切り抜き描画なので傘は不透明。lash で回る触手のひだの見え方は未確認。
+- whale_chaser（NPC）: 前が +Z。裾は body に付けたので歩きで脚先が出るかも。hood2 は空。 → 12/02 済み（裾を脚の骨へ割った）。
+- tide_shell: 箱 177・絵 1024。TideShellRenderer は LowPolyLodModel のメッシュ前提→描き手の手当てが要る。_mid/_far（LOD）の扱い未定。背の次元の亀と形がずれる。下見は --scale 2 で数分。
+- young_tide_shell: 座席 6 つ分の甲板を空けた。歌のかけらが支点より 0.5 上（出る・消えるの 5 倍で揺れて見えるかも）。
+- skiff: GeckoLib でなく SkiffClient が BoatRenderer 内で lowpoly/skiff.json を描く→描き手の直しが要る。 → 12/02 済み: SkiffClient が焼いた geo の箱を直に描く。
+- tide_crab: 脚が櫛のように平行→Blockbench で扇に回す。 → 12/02 済み（rod_fwd/rod_up で扇に）。
+- tide_beckoner: 「脚の生えた建物」に見える。slam_raise（claw_big Y -150°）で腕が胴の角に入る恐れ。絵 512x256。 → 12/02 済み（胴を丸め、膝の高い扇の脚。slam_raise で胴に入らないのを撮影で確認）。
+- shore_warden: 右の拳 x -5.5 と socket_main x -4.5 が 1 ずれ→銛の握りをゲームで確認。 → 12/02 済み（握りを拳の中心へ寄せた）。
+- shore_harpoon: shore_warden の socket_main に付く別メッシュ（GuardRenderers.java:68）。下書き shore_harpoon_final.py（番人の geo に箱 15 個を足す、未下見）あり→清書のとき採るか決める。 → 12/02 採用（番人の設計が import。GearLayer 行を外し、メッシュは lowpoly_retired/shore_harpoon/）。
+- pearl_otter: 左は geo の +X。
+- shell_hare: 新月の谷（doc 46）の敵。段の絵 _s1/_s2 が要る。slam で耳が殻に食い込む恐れ。
+- shell_octopus: 骨の腕は 5 本（doc は八本）。光は殻と腕の先の 2 か所（doc 55）。設計が geo_preview を import。
+- 道具: mobkit は面と大きさの合わない art を黙って切る（警告を足すと良い）。
+- mist_angler: 竿と灯は自分の骨（weapon・lantern）。この敵だけ左が +X。
+- hooked_glaive: feather_warden の socket_main に付く（StormMobRenderers 43-44）。
+- ceiling_walker: 天井では X 180° で回すので顔が進む向きの反対になるはず。腕の根は腰側 y21。
+- rope_hanger: 引く技で figure だけ 22° 傾き、頭の結び目と縄がずれる恐れ。
+- tower_eye: shutter_l は -X 側。目玉の上を Blockbench で丸める。1.8 倍の大きい目あり。アニメは lamp_eye を借用→moon01 の lamp_eye と影を比べる。
+- 段の絵（_s1/_s2）: ceiling_walker・rope_hanger・tower_eye にもある。取り込み時に全員まとめて扱いを決める。
+- bone_sentinel: 光は胸の髄の穴。右手のあご骨の棍は新規。背の帆が首の回しで当たる恐れ。盾 bone_sentinel_shield は socket_off に箱で組み込んだ→取り込み時に GuardRenderers.java:45 の GearLayer と lowpoly/bone_sentinel_shield.json を外す（二重になる）。
+- bone_mortar: 反動（砲 +20°）で砲身が盾の板に触れる→板を下げるか切り欠く。脚は body に付けた。
+- bone_roller: 光は新規→描き手が光のマスクを読むようにする要あり。丸まりで脚が外へ出る。
+- 道具: seg で回した箱は下の面の暗さで塗られることがある（素材を全面同じ明るさにして回避）。ppu=2 で art を手で 2 倍にする dbl() を各自で書いている→mobkit に足すと良い。
+- 土地の分けは名前からの推定なので外れあり（cliff_creeper・dust_crawler は月 ch6、crystal_eye・geode_golem は雷晶の空洞 doc 55）。並べて見るときは doc の土地で並べ直す。
+- cliff_creeper: throw で腕 X +150、鋏が地面か岩に当たる恐れ。脚 3 本ずつ 1 骨、足先の幅 23（前は 14）。
+- dust_crawler: jaw を上あごにした。walk で大鋏（長さ 33、判定幅 16）が盾に近づく。
+- geode_golem: 頭の箱が支点より 15 前→頭の 33° 回しで 8 ずれる。
+- 段の絵と発光マスク: 段のない絵にはマスクが無い組み合わせあり（MoonMobRenderers）。段の絵の作り直しと一緒に決める。
+- area_*（area_stone_a/b ほか）: 敵ではなく範囲攻撃の模型（AreaFx.meshOf、lowpoly/look/d/）。この作り直しの対象外。
+- bone_centipede: 174 箱・絵 512。f0 が大きく回る技で肋骨が頭に当たる恐れ。冠が板の箱→Blockbench で。
+- bone_lancer: 槍は arm_r の箱。intro/scream（arm_r X 150°）の槍の通り道は未確認。sweep で騎手の脚が馬を横切る。兜が箱。
+- 道具: seg は Z に沿って上がる角材だと断面が転がる（各自 zseg で補った）→mobkit の seg に「断面の向き」を足すと良い。
+- rock_boar: 背の頂 y38 が当たりの高さ 32 を超える。背から見ると右の岩の板（plate_*_r）のどれかで灰色の格子が出る→Blockbench で確認。
+- pit_foreman: 槌は arm_r の箱（slam で 184°）。兜の棘 y59 が当たりの高さ 54 超え。脚と胴がまっすぐな柱・顔が見えない→手順 2 で。
+- push_stone: 月の敵（doc 46）。段の絵 _s1/_s2 の作り直し要。半径 11.6。
+- stone_whale: 箱 72・ppu 1。StoneWhaleRenderer（8 倍・LowPolyLodModel の近中遠前提）→描き手の手当て要。_mid/_far/heart_p1〜3 未定。背の次元の島が前の近景メッシュから起きているので形がずれる（doc 02 §3.1）。
+- whalebone_captain: captain_pike を socket_main に箱で組み込み済み→取り込み時に GuardRenderers.java:54 の GearLayer を消す（二重になる）。待機での鉾の向き未確認。前垂れ・後ろ垂れが脚とぶつかる恐れ。角の折れ口を清書で。
+- young_stone_whale: 鞍 z ±50（前は ±51.2）。遠目に箱の舟→背の濃淡と頭の丸みを清書で。絵 1024、下見 3〜4 分。
+- bolt_slinger: 投げで右腕 X -150→+60、前後逆に見えるかも（zflip なし）。lang に名前なし（題は doc 44 の雷石投げ）。外套は胴の骨→腿と前の裾が重なる恐れ。
+- bolt_weasel: 腰 16° 傾け→走りで後ろの腿と重なる恐れ。脚が短く足先が胴に隠れるかも。
+- moss_roller: 光なし。甲は shell_f/shell_b を z=0 で分けて重ねた。
+- horn_beetle: 角が前より 5 長い。光（水色）が体の藍と近い→決まり 9 なら稲妻の黄へ。
+- pit_digger: 鶴嘴は arm_r の箱（受け口なし）。光は帽子の蝋燭。
+- lord_rib: PaperCutLayer の輪の色が doc 15「赤」と注釈「金白」で食い違い→決める。sw_lamp4・7 は空。背丈 66→73。lord_salt（ppu1）と細かさが不揃い。
+- 道具: seg の箱は回した後の面の上下が読みにくい→面の向きを返す補助があると良い。
+- tower_master: 箱 222・絵 2048x1024。今は lowpoly/tower_master.json で描かれ geo は骨だけ→Foe（5 倍、CloudMobRenderers:46）が箱へ切り替わるか確認。光は星の傷の青白 1 色で、設計書の光の 4 か所（head・mouth・chest・crown）とずれる。sigil・palm_l は待機中 scale 0。jaw の開きの向きを確認。肩当ては腕の骨→合掌・倒れるで胴に沈む。根が細い脚の束に見える→清書で太く。胸の星座・冠の宝石・肋は表だけ。
+- crag_tortoise: 峰の頂 22.6 が当たりの高さ 19 超え。頂の雪が帽子に見える。
+- drift_hermit: 敵意なし（潮の浜）。殻は Java の注釈=流木、doc 51=巻き貝で食い違い→流木で作った。
+- circuit_stake: 巡り路の杭（doc 54）。段の絵 _F/_F_s1/_F_s2 を同じ UV で作った。高さ 53（前 45.5）。
+- fallen_plume: 約束の島の敵（doc 50）。段の絵 _s1/_s2 は未作。軸はまっすぐ→反らすなら Blockbench で。
+- ash_husk_poker: ash_husk の socket_main に付く持ち物（Ch4Renderers ThrallVariant）。
+- ash_dragger: 灰袋が尾の骨→丸まる（頭 -80・尾 +80）と袋が背の上へ跳ねる恐れ。
+- ash_lizard: 脚は骨 1 本ずつで肘が曲がらない→歩きが硬いかも。
+- ash_husk: 専用 geo なし（ash_thrall_lowpoly の骨）。前は +Z で zflip。燃えた姿の絵 ash_husk_F_flared.png と光あり。描き手は geo/entity/ash_husk.geo.json を読む（identifier geometry.ash_husk）。0.85 倍。
+- peak_fledgling: 待機で翼を Y 80° たたむ→たたむと翼の先が少し外へ開く。
+- lightning_gleaner: 胴が箱っぽい→丸める。光は荷の口（荷を落とすと消える）。
+- feather_warden: hooked_glaive の受け口 socket_main 支点 (-6.6,12.4,4.3) X -15°、fist_r を置いた→清書で鉤槍の向きを合わせる。冠羽が正面から耳に見える。前は zflip で +Z。
+- lord_storm: 心臓と前のめくれた膜が箱っぽい→Blockbench で丸める。
+- 姿勢を当てた下見の道具: scratchpad/storm03/pose.py（geo の骨に回転を足して描く）→手順 2 で使えるなら tools へ移す。
+- rift_wing: 月の淵の敵（doc 46 §4.6）。段の絵 _s1/_s2 と光も同じ UV で設計ファイルが書く→古い s1/s2 と一緒に替える。頭が四角い→清書で。
+- static_moth: 前 +Z。ChargeLayer 用 static_moth_charge.png も書く。
+- static_puff: 前髪・頬・尾の房は body へ移し、tuft_* は頂の 4 房。芯が箱っぽい→清書で。
+- storm_jelly: 光は芯と糸（一続き）。charge で手前の糸の根が芯の下を横切る。
+- 道具: 水平な厚さ 0 の板は上下の面の絵の左右が返る恐れ→北の面に描いて X -90° で寝かせる（各自で回避）。
+- ash_poker: ash_thrall の socket_main に箱で組み込み→描き手の GearLayer.lowPoly(.., "socket_main", "ash_poker") を外す。
+- ash_thrall: 殻と燃え上がりの 2 枚の絵（同じ UV）と光。前 +Z。
+- ash_striker: 終章の炉の島（doc 50）。slam の打ち下ろしが後ろへ向く恐れ。段の絵 _s1/_s2 未作。
+- ash_smith（中ボス）: 大鎚 socket_main・火箸 socket_off を箱で組み込み→AshSmithClient の GearLayer を外す。ash_smith_glow_white.png を作り直す。大鎚の休め [45,0,0] で頭が床近く。
+- 道具: ember02 が tools/models/mob/ash_kit.py（rod_x・art の大きさの check・draw）を作った→mobkit へ取り込む候補。
+- storm_ram: 浮く雲 y41 が当たり 37 超え。頭突き +40° で角が肩の毛に触れる恐れ。毛の模様が編み物に見えないか。
+- thunder_owl（氷穴の中ボス 1.4 倍）: 耳羽の先 約 5.2 ブロックで当たり 3.8 超え。翼を開く技の見え方は未確認。
+- thunder_supplicant: 前 +Z。杖 supplicant_staff は StormMobRenderers:54-55 の GearLayer（socket_main）。腕が短い棒→清書で。
+- thunder_wing（巨神）: StormWingRenderer 8 倍・LowPolyLodModel 近中遠前提→手当て要。_mid/_far 未定。build の visible_bounds が 8×6 固定で小さい。titan_volumes/thunder_wing.json が前の形のまま。
+- 道具（要確認）: mirror は east/west の art の前後を返さない、と storm06 の報告。承認済みの模型も使っているので、直すなら全部の設計を流し直して見比べる。geo_preview に真上・真下の向きを足すと良い。
+- ash_trail: 淵の灰の層（doc 36）。光が掌と床の手形の 2 か所→手形が光ると「見えない敵」の見つけやすさが変わる。ユーザーに聞く。腕が技で X 90° 回り床へ刺さらないか。段の絵 _s1/_s2 作り直し要。
+- ash_whirl: 渦の透ける板が散らかって見える。
+- backfire: 炉の島（doc 50、兄弟 ash_striker）。段の絵 _s1/_s2 作り直し要。
+- basalt_scorpion: 構え・突きの回しの向きはゲームと未照合。
+- thunder_wolf: 鬣が細い棘の列で塊に読めない→清書で太く。
+- young_thunder_wing: 嘴が箱で鉤が弱い・冠羽が前から小さい。halo 空。歌の粒が支点から離れ拍動で揺れる。色は親 thunder_wing と未照合。絵 1024。
+- ember_jackal: 毛の割れ目は光らない赤にした（doc 44 は割れ目から熾が透ける）→清書で決める。頭が肩より高い（骨の都合）。
+- bellows_imp: 熔けた坑道の道中（doc 55）。火掻きは arm_r の箱。筒の口が頭の角に重なり火吹き -16° で当たる恐れ。
+- cinder_roller: 余燼の土地（doc 13）。前 +Z。--curled で丸まりの確かめ用 geo を書ける。球が床より下へ出る（前と同じ）。
+- ember_spitter: jaw の支点が口の前の縁（z -8）→spit で開きが口の後ろにできる。骨と形が合わない→手順 2 で。tail 空。
+- ember_mole: 甲の板が木箱っぽい。
+- ember_moth: 前 +Z（下見の「前」は尾側）。
+- ember_keeper: 深淵の灰の層（doc 36）。衣が箱っぽい。段の絵 _s1/_s2 未作。胴だけ X +10° 傾け→heat（腕 70°）で頭・腕とのつなぎを確認。
+- 面の向き: geo の +X 側の外向きの面は Blockbench（下見）では west（x 反転のため。正しい挙動）。
+- plume_warden: 終章の雲海（doc 50）。段の絵 _s1/_s2 描き直し要。
+- raiju（嵐の中ボス）: 前 +Z。鬣は mane（body の子）で chest の回しに付かない。doc と違い角を足し、光は鬣と尾の先だけ。thunder_wolf と影を比べる。
+- rift_armor: 月の下弦の淵（doc 46 §4.6）。swing で腕が後ろへ上がり刃が脚の脇を通る（前の模型も同じ）→アニメで確認。目の隙間は光らせていない（doc と違う）。waning_blade と影を比べる。段の絵要。
+- rift_serpent: 月の下弦の淵。jaw を上あごにした（前は開くと頭にめり込んでいた）。段の絵要。
+- up/down の面の絵の向きは Blockbench で確認（storm04 の報告）。
+- watcher: 敵でない（序章からの人影「前のループの自分の影」、doc 01:56・00 の 5,8。WatcherEntity は Entity、描き手 WatcherRenderer）。作り直すならプレイヤー比率の人影として NPC と一緒に別に設計（顔なし・裾の霞・目）。
+- **巨神そのもの（未決・ユーザーに聞く）**: 作り直すかは mob_rebuild_plan.md 113 行で未回答。stone_whale・tide_shell・thunder_wing はラフを作ったが ember_titan は作っていない。背の次元のブロックの体が本体と同じ形・色（doc 13:223）なので、形を変えると背中とずれる。
+- forge_giant: 鎚は fore_r と一体。開いたあごが胸の格子を前から隠す。
+- lava_toad（中ボス）: 舌の技の位置 (0,-1,-7) は未確認。正面が箱らしい→頭の角を落とす。
+- lava_slug: 特になし。
+- scorched_warden: 雷の土地の名づき（feather_warden の変種）。sw_feath_cloak_l の支点が親 cloak_l と逆の位置→揺れを確認。scorched_glaive は socket_main に付く物（未作）。
+- soot_child: 淵の灰の層。段の絵 _s1/_s2 要。目は光らせていない（前は熾の目が鍵だった）。
+- young_ember: 乗り物（doc 28）。鞍 y40 で 6 席は絵。胴はほぼ水平（鞍のため）。絵 1024。
+- smith_hammer・smith_tongs: ash_smith の持ち物、ash_smith_final.py に組み込み済み→AshSmithClient.java 120-121 行の GearLayer を外す。
+- moon_leaper: 前のメッシュより大きめ。鎌が attack/leap（+110〜126°）で胴の下に入る恐れ。
+- mirror_bearer: hide で頭が下がると冠が甲羅に刺さる恐れ。甲羅が板の重ね気味。
+- light_swarm: 三日月の欠けで前の輪の結晶が浮いて見える（群れなので可）。
+- moon_core（六章の主）: 珠が角を落とした箱→丸める。右の裂け目が読めない。根は目の子で目と一緒に回る（前も同じ）。背の三日月は PaperCutLayer。
+- 道具: ash_kit.check は透ける板の絵を見ない。rod_x で輪が崩れた例あり（原因未確認）。
+- lava_wyrm: とぐろがまだ「輪の壁の台」に読める→清書で崩す。尾が胴の上で lash は宙を薙ぐ。
+- lord_ash（深淵の灰の層の主）: BossLook の stem（lowpoly/lord_ash.json）。jaw の X+ が後ろ下へ球に沈む（前と同じ）。
+- ox_smith（中ボス）: 盾は打ちの頂点で前上 56°、火ばさみは掴みで前上 30° を向く→アニメと合わせて直す。
+- scorched_glaive: scorched_warden の socket_main（支点 [-6.6,12.4,4.3]、柄 +Y、Ch3MobRenderers.java:30）。
+- 道具: ember07_kit.py（zseg・fit・both）もできた。ash_kit.py と合わせて mobkit へまとめる候補。
+- moon_scale（上弦の主）: tilt で皿が拳に近い。slam -60° で針の根元が肩の瘤を通り抜ける。月の岩が立方体に見える。
+- nameless_shape: 深み（doc 36）。欠片の Y の回しの向き未確認。
+- past_shadow: 深み。前 +Z はアニメからの推定→ゲームで確認。影が普通の人型で弱い。
+- pilgrim_eye（終章のラスボス第 2 形態）: 光が虹彩と涙の 2 か所→1 か所に絞るか決める。rain で白目が瞼の前を越える。PaperCutLayer の CLOUDS。
+- 段の絵: moon03 の 4 体にも _s1/_s2 あり。
+- bell_hare: 横から胴が長く水平で猫に見える→胴を詰める。
+- bell_hermit（潮の洞の中ボス）: idle が head の骨を動かすが geo に無い。鐘の角が四角い。鋏の指先・触角の絵の前後は未確認。
+- bell_mourner: ring の頂点で鐘が頭巾・顔に食い込む恐れ。段の絵 _s1/_s2 あり。
+- 下見で回した面に縦の縞が出ることがある（geo_preview の描き方の可能性）。
+- elder_rake: elder_thrall の socket_main に付く持ち物（Ch4Renderers.java:49 ThrallVariant）。
+- core_shard（六章の主の盾）: core_shard_s1/_s2 は今の描き手で使われていない様子。
+- elder_sentinel（岩鯨の背の小さな中ボス）: 盾の石積みが暗く横から扉に見える。突進で左前腕 Y -90°・合図で右腕 -180° は未確認。
+- elder_sentry（一章の割れ殻の洞の主）: 頭骨が苔の幕でほぼ見えない。振りかぶり -150° で棍が長すぎるかも。
+- lamp_moth・lamp_eye: 終章の灯の島（doc 50）。lamp_eye は主（体力 1000）。雲の段の絵 _s1/_s2 要。tower_eye とは杯／灯籠で影が別（scratchpad/moon01/eye_silhouettes.png）。
+- lamp_eater・heartbeat_mimic: 深淵（doc 36）。lamp_eater の jaw +40 で下唇と牙が体に潜る→口の線を上げる案。煤の子と影を比べていない。
+- 鎧戸・花弁の Y の向き（要確認）: アニメの Y+ が geo と同じ向きなら lamp_eye・tower_eye の shutter_l（+100）は後ろへ回り前を覆わない。heartbeat_mimic の petal も同様。Blockbench かゲームで確かめる。
+- waning_blade: 持ち物でなくボス「残月の剣守」。垂れが body の骨で kneel/thrust で脚が突き抜けそう。rift_armor と影を比べる。段の絵要。
+- shadow_stitcher: 暗がりで body・arm を隠し head の輪と目が浮く（MoonMobRenderers）。前 -Z は未確認。段の絵要。
+- shadow_embracer: 珠と輪が body の骨→grab・throw・wave で腕が離れても胸の前に残る。段の絵要。
+- tower_moon: あいだの塔（doc 54 §2.5）。形とアニメは pilgrim_moon を借りる決まりだが、ラフは色と割れ目でわざと変えた→そろえるか決める。
+- 終章の主 4 体（rewinder・pilgrim_hand・pilgrim_moon・pilgrim_plume、doc 50）: 取り込み後に boss_looks_paint.py の CLOUDS をかけ直すと金が灰になり時計の輪・留め金が溶ける→かけ直さないか色の扱いを決める。段の絵要。cloud_kit.py（輪・歯車・鎖）あり。
+- rewinder: 槌の頭が前から足もとの箱に見える。帽子の上の眼鏡が目に見える。
+- pilgrim_hand: 雲は root（動かない）。甲の継ぎ当ての絵が見えない。
+- pilgrim_moon: 月は Y で回り帯・鎖・時計は回らない（clear_check 済み）。tower_moon とそろえるか決める。
+- pilgrim_plume: 真横から 1 本の線に見える。
+- 道具: seg で作った透ける板は北の面の絵が長さの向きに逆に出る。
+- elder_thrall（四章の名づき）: ash_thrall_lowpoly の骨を 1.15 倍。熊手 elder_rake を socket_main に組み込み→Ch4Renderers.java:159 の GearLayer を elder_thrall の時だけ外す分け方が要る（ThrallVariant は ash_husk と共通）。158 行の ash_poker も確認。絵 2 枚（_F と flared_F）。
+- fort_warlord（崩れた見張りの砦の主）: 大鉈が前から細い線にしか見えない。
+- founder（終章の隠れた主）: 光を目から竿の鐘へ変えた（doc 53 と違う→確認）。頭巾の反りに段差。段の絵は founder_pilgrim.py の式で出力。羽根は PaperCutLayer。
+- full_keeper（六章 満月の野の主）: 袖が柱・頭巾の先が角材・珠が平たい板に見える。段の絵あり。背の三日月は PaperCutLayer。
+- supplicant_staff: thunder_supplicant の socket_main（StormMobRenderers.java:54-55）→清書で組み込む。
+- temple_keeper（沈んだ神殿の主）: 長衣が三段の重ね箱で塔に見える→裾の広がりを作り直す。触手が前から短い。角の先 y63（前 55.5）。槍は fore_r。
+- storyteller: ユーザーが NPC の手本にした模型。今のメッシュの形を箱へ移しただけ→置き換える前に今の模型と並べて見せる。頭巾が箱っぽく先が階段状。
+- shade_strider（六章 月）: 段の絵要。fold（脚を畳む）を Blockbench で確認。
+- ice_lord（吹雪の氷穴の主）: 箱っぽさが強い・霜の縞が弱い。slam -150° で肩鎧が腕と大きく振れる。
+- heart_warden（五章）: PaperCutLayer の青緑の後光と鍵穴の枠が二重になる恐れ。boss_looks_paint.py の扱いを決める。
+- last_bellkeeper（終章）: 雲の灰白だけで単調。垂れ布が正面から歯に見える。段の絵と boss_looks_paint の扱い要。
+- npc06（ember_survivor・ember_watch・emberfort_smith・emberfort_survivor）: 比べ絵 phase1/npc06_group.png。体の置き方の小道具 npc_ember_kit.py。survivor の頭巾が箱っぽい・smith の火箸が細い・emberfort_survivor の襟巻きの端が腕の振りで袖とぶつかる恐れ、髪の上の箱が帽子に見える。
+- NPC の持ち物: 今は別メッシュ・別の絵（npc_*_prop_l / prop_back / prop_l_glow）。ラフでは本体の geo の受け口の骨（prop_l / prop_r / prop_back）へ箱で入れた→取り込み時に別メッシュの持ち物の描き方を外す。
+- npc_abyss_porter: 歩きで腕を後ろへ振ると袋と灯りに当たりそう。
+- npc_apothecary・npc_black_marketeer: 長い裾が hem の骨で、歩きで脚が前の板を抜けそう。
+- npc_black_marketeer: 墓守（gravekeeper）と肩掛け・外套が同じ→並べて確かめる。
+- npc_box_opener: 拡大鏡は doc 52:70 の「眼鏡」と違う→直すか決める。箱が foreL の揺れで胴に入りそう。
+- npc09（lightvillage_comber・moon_past1〜3）: 並べた絵 scratchpad/npc09/all.png。持ち物は NpcModels.PropLayer の別メッシュと二重→取り込みで外す。TownGuestRenderer が head を回すので、お下げ・頭巾の先・垂れ・襟巻きが当たらないか確認。doc 46 の砂時計の場所が 234 行「腰」と 244 行「左手」で食い違い（左手にした）→doc を直す。小道具 npc09_kit.py。
+- npc05（camp_mapmaker・camp_minstrel・camp_pilgrim・child）: 並べた絵 scratchpad/npc05/all.png。mapmaker の地図筒・羽根ペンは新規。child は骨が大人と同じで背丈同じ（頭を大きくした）。歩きは脚 ±22° に裾が数度しか動かず、外套・裾を脚が突き抜ける→NPC 全員の歩きの裾の扱いを決める。シオネの頭の布・子の髪の頂が箱。小道具 npc05_kit.py。
+- 道具: 組ごとに npc*_kit.py が 4 本できた（npc01・npc05・npc09・npc_ember）→mobkit にまとめる。
+- npc07（fisher・frostfort_fletcher・frostfort_hunter・herbalist）: 並べた絵 scratchpad/npc07/sheet.png。herbalist の杖は新規（歩きで先が地面に沈むか浮く→だめなら外す）。fletcher の襟巻き・hunter の肩掛けが頭を回すと顔とぶつかる恐れ。小道具 npc07_kit.py。
+- npc04（bellwatch_crone・bellwatch_miner・bonefort_beacon・bonefort_scribe）: 並べた絵 scratchpad/npc04/sheet.png。新しい受け口 prop_r・prop_back も、描き手が別メッシュを探さないようにする。scribe の三つ編みは body 骨（頭 70° 回しのため、hairB の揺れなし）。長い裾の 2 人は脚の箱を消し足先だけ（語り部と同じ扱い）→NPC の裾の扱いの候補。miner の鶴嘴が walk で右脚と触れる恐れ。小道具 npc04_kit.py。
+- npc08（inner_ferryman・island_ferryman・isle_ferryman・lightvillage_apprentice）: **doc 40:206 と RegionFolk.java では island_ferryman は「汐守の渡し守と同じ絵」**→別人で作った。どちらに合わせるかユーザーに聞く。櫂と頭巾の間 0.9 しかない。小道具 ferry_kit.py。
+- npc02（drunkard・food_vendor・gravekeeper・guest_apprentice）: 並べた絵 scratchpad/npc02/。新規の持ち物: drunkard の杯、gravekeeper の光る角灯（外してよい）、apprentice の縄。food_vendor は腸詰め→干し魚。gravekeeper は歩きで裾を脚が突き抜け、話す動きで袖が肩掛けを抜けそう。小道具 npc02_kit.py。
+- npc03（ash_apprentice・baker・bard・bellkeeper）: 並べた絵 scratchpad/npc03/group.png。bard の髪が頭を回すと楽器を横切りそう、楽器の胴が背から浮く。bellkeeper の杖は歩きで先が浮いて揺れる（herbalist と同じ問題→NPC の杖の扱いをまとめて決める）。小道具 npc03_kit.py（同じ平面の面を 0.05 ずらす z-fighting 対策つき）。別の組の似た役（弟子・楽師）とのかぶりは未比較→全 NPC の一覧で見る。
+- npc10（moon_past4・mother・sailor・smokewatch_reader）: 比べ絵 phase1/npc10_group.png（下の段は過去 1〜4）。past4 の髪の上が箱、肩より下の髪は body（頭の向きで継ぎ目がずれる恐れ）。mother は裾を脚が突き抜けやすい。sailor は頷くと髭が襟巻きに食い込みそう。reader の持ち物は水筒→煙壺に替えた。小道具 npc10_kit.py（内へ曲がる前腕用 rod3）。
+- npc11（smokewatch_twin・storm_elder・storm_hutkeeper・tide_ferryman）: 比べ絵 phase1/npc11_group.png。tide_ferryman の灯（光）は台詞に無く新規→光らせない案あり。elder の長衣・ferryman の外套が hem で歩きで脚が突き抜ける恐れ。island_ferryman と同じ絵にする設定（RegionFolk.java:34）とは食い違い→ユーザーに聞く。
+- npc12（tide_lightkeeper・tidefort_netmender・tidefort_watch・town_guide）: 比べ絵 phase1/npc12_group.png。netmender の網は板で真横から細い。town_guide の体は都と四つの町の案内人みなが使う（RegionFolk 81-83）ので土地の色なし。光は lightkeeper の点灯竿の籠と guide の角灯。
+- npc13（weaver・whale_bonecarver・whale_lookout・windmill_keeper）: 比べ絵 phase1/npc13_group.png。weaver は長衣の下の段を脚の骨に半分ずつ付けた（突き抜けない代わりに hem との継ぎ目がずれる恐れ）→NPC の裾の扱いの第 3 案。weaver を女の人にした（設計書に男女なし）。背の物は頭の回る半径 6.4 の外へ。小道具 npc13_kit.py。
+- npc14（windmill_mossguard・guide・guild_clerk・innkeeper）: 比べ絵 phase1/npc14_group.png。mossguard の杖は話す動きを避けて背へ。guild_clerk の鯨の紋が小さく鯨に見えない。innkeeper の腹の出が弱い。mossguard・innkeeper は大股で裾を脚が突き抜ける恐れ。
+- npc17（survivor_salt・survivor_storm・tool_merchant・tower_keeper）: 比べ絵 phase1/npc17_group.png。salt の三脚は prop_r で歩きで地面から浮き沈み（杖と同じ問題）。storm は足先だけ。tower_keeper の光は背に浮く塔のかけらの紫の継ぎ目、胸までの髭が頭を回すと肩掛けに当たる恐れ。
+- npc18（trade_keeper・training_master）: 比べ絵 phase1/npc18_group.png。trade_keeper の帽子の紋が車掌の帽子に見える恐れ、天秤の皿が膝の高さで脚に当たらないか。training_master は袴で足袋だけ。アニメは animation.attendant.*。
+- npc15（material_trader・outfitter・perch_keeper・shrine_priest）: 比べ絵 phase1/npc15_group.png。描き手は AttendantRenderer。膝までの裾は左右に割って脚の骨へ付けた（hem は空）。perch_keeper の竿は揺れない左手へ。npc_ember_kit.arm は手を肘と受け口の X の中間に置くので手が受け口から少しずれる。
+- npc16（smith・storage_keeper・survivor_ash・survivor_bone）: 比べ絵 phase1/npc16_group.png。smith の槌の頭が歩きで地面に沈む恐れ・髭が頭 70° で肩に当たる。storage_keeper と survivor_bone の両手持ちは prop_r だけ→左手がずれる恐れ、荷札が顔に見える。survivor_ash の鶴嘴の柄が肩から 1.4 浮く・腿までの裾を脚が突き抜ける恐れ・測量士ハヤセの帯と重なる。

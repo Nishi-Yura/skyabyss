@@ -1,0 +1,42 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     10,
+     0
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "body",
+    "pivot": [
+     0,
+     10,
+     0
+    ]
+   },
+   {
+    "name": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.5,
+     0
+    ]
+   }
+  ]
+ }
+}

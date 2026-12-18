@@ -27,7 +27,7 @@ public class ThunderOwl extends DungeonBoss {
 
     public ThunderOwl(EntityType<? extends Monster> type, Level level) {
         super(type, level, "thunder_owl", () -> SoundEvents.PARROT_AMBIENT, () -> SoundEvents.PARROT_HURT, () -> SoundEvents.PARROT_DEATH,
-                "dive", "gust", "strike", "intro", "scream", "hurt", "death");
+                "dive", "gust", "strike", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

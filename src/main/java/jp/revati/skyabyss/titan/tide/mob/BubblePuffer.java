@@ -62,7 +62,7 @@ public class BubblePuffer extends TideMob {
     private final Map<UUID, Integer> spineHit = new HashMap<>();
 
     public BubblePuffer(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bubble_puffer", "attack", "deflate");
+        super(type, level, "bubble_puffer", "attack", "deflate", "notice", "fidget");
         this.moveControl = new FlyingMoveControl(this, 10, true);
         this.xpReward = 6;
         setNoGravity(true);

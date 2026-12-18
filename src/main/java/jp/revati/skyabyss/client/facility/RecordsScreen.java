@@ -60,7 +60,7 @@ public class RecordsScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override

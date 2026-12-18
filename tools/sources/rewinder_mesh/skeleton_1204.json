@@ -1,0 +1,114 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     26,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     47,
+     -1.4
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "body",
+    "pivot": [
+     -6,
+     44,
+     0
+    ]
+   },
+   {
+    "name": "tongs",
+    "parent": "arm_l",
+    "pivot": [
+     -7.4,
+     22,
+     -4.2
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "body",
+    "pivot": [
+     6,
+     44,
+     0
+    ]
+   },
+   {
+    "name": "hammer",
+    "parent": "arm_r",
+    "pivot": [
+     7.4,
+     22,
+     -4.2
+    ]
+   },
+   {
+    "name": "wheel",
+    "parent": "body",
+    "pivot": [
+     0,
+     42,
+     5.2
+    ]
+   },
+   {
+    "name": "sw_gear0",
+    "parent": "wheel",
+    "pivot": [
+     12.9384,
+     37.9885,
+     5.7419
+    ]
+   },
+   {
+    "name": "sw_gear1",
+    "parent": "wheel",
+    "pivot": [
+     -13.2478,
+     44.9885,
+     5.7419
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "body",
+    "pivot": [
+     -2.2,
+     24,
+     0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "body",
+    "pivot": [
+     2.2,
+     24,
+     0
+    ]
+   }
+  ]
+ }
+}

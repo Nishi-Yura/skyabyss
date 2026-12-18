@@ -1,0 +1,746 @@
+# 12/18 side quests 17 (gen_side_chains.py) played through: ask talk -> go -> kill -> hand talk
+# world: ch1_land_1218b (continent). -PshotsName=ch1_land_1218
+world ch1_land_1218b continent
+size 1280 720
+timeout 9000
+render 10
+guiscale 2
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd skyabyss play chapter 4
+wait 100
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd gamemode creative
+cmd effect give @s minecraft:resistance infinite 10 true
+cmd clear @s
+
+# ==== pilgrim
+echo ==== pilgrim
+cmd skyabyss quest start @s "town/camp_pilgrim"
+cmd skyabyss quest next @s "town/camp_pilgrim"
+cmd skyabyss quest next @s "town/camp_pilgrim"
+cmd skyabyss quest next @s "town/camp_pilgrim"
+cmd skyabyss quest next @s "town/camp_pilgrim"
+cmd skyabyss quest next @s "town/camp_pilgrim"
+
+echo == side_pilgrim_1
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say pilgrim1_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_pilgrim_1 go
+cmd skyabyss dev spot "poi:@bellcharm_shrine"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@bellcharm_shrine"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_pilgrim_1 back
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_pilgrim_2
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say pilgrim2_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_pilgrim_2 go
+cmd skyabyss dev spot "poi:@bellguard_graves"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@bellguard_graves"
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:feral_dog,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:feral_dog,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:feral_dog,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:feral_dog,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+shot side_pilgrim_2_go
+echo -- side_pilgrim_2 back
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_pilgrim_3
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say pilgrim3_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_pilgrim_3 go
+cmd skyabyss dev spot "poi:@cracked_bell_field"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@cracked_bell_field"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_pilgrim_3 back
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_pilgrim_4
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say pilgrim4_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_pilgrim_4 go
+cmd skyabyss dev spot "poi:@cityview_tree"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@cityview_tree"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_pilgrim_4 back
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_pilgrim"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_pilgrim"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+# ==== gonji
+echo ==== gonji
+cmd skyabyss quest start @s "town/whale_bone"
+cmd skyabyss quest next @s "town/whale_bone"
+cmd skyabyss quest next @s "town/whale_bone"
+cmd skyabyss quest next @s "town/whale_bone"
+cmd skyabyss quest next @s "town/whale_bone"
+cmd skyabyss quest next @s "town/whale_bone"
+
+echo == side_gonji_1
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_bonecarver"
+wait 10
+cmd skyabyss dev talk say gonji1_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_gonji_1 go
+cmd skyabyss dev spot "poi:@first_rib"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@first_rib"
+wait 40
+cmd skyabyss quest list @s
+cmd skyabyss dev spot "poi:@gate_ribs"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@gate_ribs"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_gonji_1 back
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_bonecarver"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_gonji_2
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_bonecarver"
+wait 10
+cmd skyabyss dev talk say gonji2_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_gonji_2 go
+cmd skyabyss dev spot "poi:@mistwatch_post"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@mistwatch_post"
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:moss_crawler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:moss_crawler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:moss_crawler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:moss_crawler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+shot side_gonji_2_go
+echo -- side_gonji_2 back
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_bonecarver"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_gonji_3
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_bonecarver"
+wait 10
+cmd skyabyss dev talk say gonji3_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_gonji_3 go
+cmd skyabyss dev spot "poi:@whalebone_tree"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@whalebone_tree"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_gonji_3 back
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_bonecarver"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_gonji_4
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_bonecarver"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_bonecarver"
+wait 10
+cmd skyabyss dev talk say gonji4_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_gonji_4 back
+cmd skyabyss townflag goto whale
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_lookout"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_whale_lookout"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_whale_lookout"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+# ==== fusa
+echo ==== fusa
+cmd skyabyss quest start @s "town/hamlet_tidefort_netmender"
+cmd skyabyss quest next @s "town/hamlet_tidefort_netmender"
+cmd skyabyss quest next @s "town/hamlet_tidefort_netmender"
+cmd skyabyss quest next @s "town/hamlet_tidefort_netmender"
+cmd skyabyss quest next @s "town/hamlet_tidefort_netmender"
+cmd skyabyss quest next @s "town/hamlet_tidefort_netmender"
+
+echo == side_fusa_1
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_tidefort_netmender"
+wait 10
+cmd skyabyss dev talk say fusa1_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_fusa_1 go
+cmd skyabyss dev spot "poi:@brine_hulk"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@brine_hulk"
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+shot side_fusa_1_go
+echo -- side_fusa_1 back
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_tidefort_netmender"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_fusa_2
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_tidefort_netmender"
+wait 10
+cmd skyabyss dev talk say fusa2_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_fusa_2 go
+cmd skyabyss dev spot "poi:@tidewait_tree"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@tidewait_tree"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_fusa_2 back
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_tidefort_netmender"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_fusa_3
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_tidefort_netmender"
+wait 10
+cmd skyabyss dev talk say fusa3_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_fusa_3 go
+cmd skyabyss dev spot "poi:@sunk_tower"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@sunk_tower"
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:reef_scuttler,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+shot side_fusa_3_go
+echo -- side_fusa_3 back
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_tidefort_netmender"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_tidefort_netmender"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+# ==== shimo
+echo ==== shimo
+cmd skyabyss quest start @s "town/hamlet_frostfort_hunter"
+cmd skyabyss quest next @s "town/hamlet_frostfort_hunter"
+cmd skyabyss quest next @s "town/hamlet_frostfort_hunter"
+cmd skyabyss quest next @s "town/hamlet_frostfort_hunter"
+cmd skyabyss quest next @s "town/hamlet_frostfort_hunter"
+cmd skyabyss quest next @s "town/hamlet_frostfort_hunter"
+
+echo == side_shimo_1
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_frostfort_hunter"
+wait 10
+cmd skyabyss dev talk say shimo1_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_shimo_1 go
+cmd skyabyss dev spot "poi:@kite_hamlet"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@kite_hamlet"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_shimo_1 back
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_frostfort_hunter"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_shimo_2
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_frostfort_hunter"
+wait 10
+cmd skyabyss dev talk say shimo2_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_shimo_2 go
+cmd skyabyss dev spot "poi:@cloudwatch_post"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@cloudwatch_post"
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:static_puff,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:static_puff,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:static_puff,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:static_puff,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+shot side_shimo_2_go
+cmd skyabyss quest list @s
+
+echo == side_shimo_3
+cmd skyabyss quest list @s
+echo -- side_shimo_3 stone
+cmd skyabyss dev spot "poi:@brokenwing_tower"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@brokenwing_tower"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_shimo_3 ring
+cmd skyabyss dev spot "poi:@thunderstone_ring"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@thunderstone_ring"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_shimo_3 back
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_frostfort_hunter"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_frostfort_hunter"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+# ==== seki
+echo ==== seki
+cmd skyabyss quest start @s "town/camp_mapmaker"
+cmd skyabyss quest next @s "town/camp_mapmaker"
+cmd skyabyss quest next @s "town/camp_mapmaker"
+cmd skyabyss quest next @s "town/camp_mapmaker"
+cmd skyabyss quest next @s "town/camp_mapmaker"
+cmd skyabyss quest next @s "town/camp_mapmaker"
+
+echo == side_seki_1
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_mapmaker"
+wait 10
+cmd skyabyss dev talk say seki1_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_seki_1 go
+cmd skyabyss dev spot "poi:@charcoal_hamlet"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@charcoal_hamlet"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_seki_1 back
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_mapmaker"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo == side_seki_2
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_mapmaker"
+wait 10
+cmd skyabyss dev talk say seki2_ask
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+echo -- side_seki_2 go
+cmd skyabyss dev spot "poi:@sulfur_mine"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@sulfur_mine"
+wait 40
+cmd skyabyss quest list @s
+wait 200
+cmd execute as @e[type=skyabyss:basalt_scorpion,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:basalt_scorpion,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:basalt_scorpion,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+wait 300
+cmd execute as @e[type=skyabyss:basalt_scorpion,distance=..72] run damage @s 1000 minecraft:player_attack by @p
+wait 30
+cmd skyabyss quest list @s
+shot side_seki_2_go
+cmd skyabyss quest list @s
+
+echo == side_seki_3
+cmd skyabyss quest list @s
+echo -- side_seki_3 fort
+cmd skyabyss dev spot "poi:@furnaceguard_fort"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "poi:@furnaceguard_fort"
+wait 40
+cmd skyabyss quest list @s
+echo -- side_seki_3 back
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+waitchunks 300
+wait 60
+cmd skyabyss dev spot "town_hand:guest_camp_mapmaker"
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_camp_mapmaker"
+wait 10
+cmd skyabyss dev talk say a
+wait 6
+cmd skyabyss dev talk say ok
+wait 6
+cmd skyabyss quest list @s
+cmd skyabyss quest list @s
+
+echo ==== end
+cmd skyabyss quest list @s

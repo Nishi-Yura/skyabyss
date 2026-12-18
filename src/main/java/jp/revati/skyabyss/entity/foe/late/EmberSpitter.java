@@ -32,7 +32,7 @@ public class EmberSpitter extends LateFoe {
     private boolean puffing;
 
     public EmberSpitter(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "ember_spitter", MobSounds.MOSS_CRAWLER_AMBIENT, MobSounds.MOSS_CRAWLER_HURT, MobSounds.MOSS_CRAWLER_DEATH, "spit", "puff", "hurt", "death");
+        super(type, level, "ember_spitter", MobSounds.MOSS_CRAWLER_AMBIENT, MobSounds.MOSS_CRAWLER_HURT, MobSounds.MOSS_CRAWLER_DEATH, "spit", "puff", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

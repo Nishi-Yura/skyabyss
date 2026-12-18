@@ -38,7 +38,7 @@ public class LampEater extends AbyssMobB {
     private Vec3 lampAt;
 
     public LampEater(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "snuff", "hurt", "death");
+        super(type, level, ID, "snuff", "hurt", "death", "notice", "fidget");
         this.xpReward = 6;
     }
 

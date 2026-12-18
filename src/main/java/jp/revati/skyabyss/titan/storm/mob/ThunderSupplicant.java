@@ -49,7 +49,7 @@ public class ThunderSupplicant extends StormMob {
     Vec3 lastCall;
 
     public ThunderSupplicant(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "thunder_supplicant", "cast", "attack");
+        super(type, level, "thunder_supplicant", "cast", "attack", "notice", "fidget");
         this.xpReward = 8;
     }
 

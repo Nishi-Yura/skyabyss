@@ -34,7 +34,7 @@ public class NetCaster extends CloudMob {
     public static final int ROOT = 30;
 
     public NetCaster(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "cast", "strike", "hurt", "death");
+        super(type, level, ID, "cast", "strike", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

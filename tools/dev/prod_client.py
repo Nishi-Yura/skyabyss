@@ -7,6 +7,7 @@
 (launcher_profiles.json を置いてから)。mods/ に配る jar を入れておく。
 - versions/neoforge-*/ と継いだバニラの json を読み、足りないライブラリは json の URL (Mojang・NeoForge の配布元) から取る。
 - 素材 (assets) は開発で取った gradle の置き場 (~/.gradle/caches/neoformruntime/assets) を使う (取り直さない)。
+- --perf を付けると、開発用のコマンドを通し (-Dskyabyss.perfcheck=true)、台本の perf の間の Flight Recorder の記録を撮影のフォルダに perf_<名前>.jfr で書く。
 - --script を渡すと SKYABYSS_SHOTS に入れ、-Dskyabyss.prodcheck=true を付ける (撮影の台本は本番の jar ではこの印のときだけ動く。開発用のコマンドは使えない)。
 - オフラインの名前で入る (一人遊びとオフラインのサーバーだけ)。
 """
@@ -99,6 +100,9 @@ def main(argv):
             "assets_index_name": v["assetIndex"]["id"], "auth_uuid": "00000000000000000000000000000001", "auth_access_token": "0",
             "clientid": "0", "auth_xuid": "0", "user_type": "legacy", "resolution_width": "1600", "resolution_height": "900"}
     jvm = ["-Xmx4G"] + (["-Dskyabyss.prodcheck=true"] if script else []) + flat(v["arguments"]["jvm"], subs)
+    # --perf: 重さを測る。開発用のコマンドを通し (-Dskyabyss.perfcheck)、台本の perf の間だけ Flight Recorder で記録する
+    if "--perf" in argv:
+        jvm = ["-Dskyabyss.perfcheck=true", "-XX:FlightRecorderOptions=stackdepth=256"] + jvm
     game = flat(v["arguments"]["game"], subs)
     # 実演・時間の決まりの引数は落とす (quickPlay などは置き換えの残りが出る)
     clean = []

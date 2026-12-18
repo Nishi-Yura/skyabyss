@@ -31,7 +31,7 @@ public class StormRam extends RegionBoss {
     private int lastRear = -150;
 
     public StormRam(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "storm_ram", MobSounds.STORM_RAM_AMBIENT, MobSounds.STORM_RAM_HURT, MobSounds.STORM_RAM_DEATH, "charge", "rear", "butt", "hurt", "death");
+        super(type, level, "storm_ram", MobSounds.STORM_RAM_AMBIENT, MobSounds.STORM_RAM_HURT, MobSounds.STORM_RAM_DEATH, "charge", "rear", "butt", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -32,7 +32,7 @@ public class BoneStandard extends BoneSoldier {
     private int lastPlant = -PLANT_EVERY / 2;
 
     public BoneStandard(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_standard", "sweep", "plant", "rise", "hurt", "death");
+        super(type, level, "bone_standard", "sweep", "plant", "rise", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

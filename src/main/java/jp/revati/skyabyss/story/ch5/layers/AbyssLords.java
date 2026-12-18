@@ -310,6 +310,8 @@ public final class AbyssLords {
             hp.setBaseValue(want);
             le.setHealth(le.getMaxHealth());
         }
+        // 入る人のレベルに合わせた硬さ (combat/LevelScale。docs/design/47 の 2.1.1): 想定の Lv は層の主の間の深さの Lv (FoeLevel.abyssLevel)
+        jp.revati.skyabyss.combat.LevelScale.apply(le, jp.revati.skyabyss.combat.FoeLevel.abyssLevel(at.getY()), in);
         var sc = le.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE);
         if (sc != null) {
             sc.setBaseValue(SCALE[li]);

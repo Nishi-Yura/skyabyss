@@ -1,0 +1,205 @@
+# 12/17 祠の 2 品と引きの 3 段を直した弓 6 本のゲーム内の確かめ
+world gear_left_1217 flat
+size 960 540
+timeout 3000
+render 6
+clouds off
+guiscale 2
+cmd time set noon
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd gamemode survival
+cmd effect give @s minecraft:resistance 9999 4 true
+camera 0 -60 0 0 0
+cmd skyabyss cinematic stop
+waitchunks
+chat clear
+wait 200
+cmd skyabyss level set @p 50
+swingpose off
+cmd kill @e[type=!player]
+cmd item replace entity @s armor.head with minecraft:air
+cmd item replace entity @s armor.chest with minecraft:air
+cmd item replace entity @s armor.legs with minecraft:air
+cmd item replace entity @s armor.feet with minecraft:air
+cmd give @s minecraft:arrow 64
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot h_shrine_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:shrine_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot h_shrine_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_storm_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot b_abyss_storm_bow_0
+use
+wait 4
+shot b_abyss_storm_bow_1
+wait 6
+shot b_abyss_storm_bow_2
+wait 14
+shot b_abyss_storm_bow_3
+stopuse
+cmd tp @s 0.5 -60 0.5 -150 0
+wait 6
+use
+wait 24
+shot b_abyss_storm_bow_side
+stopuse
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:ember_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot b_ember_bow_0
+use
+wait 4
+shot b_ember_bow_1
+wait 6
+shot b_ember_bow_2
+wait 14
+shot b_ember_bow_3
+stopuse
+cmd tp @s 0.5 -60 0.5 -150 0
+wait 6
+use
+wait 24
+shot b_ember_bow_side
+stopuse
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:storm_gale_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot b_storm_gale_bow_0
+use
+wait 4
+shot b_storm_gale_bow_1
+wait 6
+shot b_storm_gale_bow_2
+wait 14
+shot b_storm_gale_bow_3
+stopuse
+cmd tp @s 0.5 -60 0.5 -150 0
+wait 6
+use
+wait 24
+shot b_storm_gale_bow_side
+stopuse
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_crater_longbow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot b_wild_crater_longbow_0
+use
+wait 4
+shot b_wild_crater_longbow_1
+wait 6
+shot b_wild_crater_longbow_2
+wait 14
+shot b_wild_crater_longbow_3
+stopuse
+cmd tp @s 0.5 -60 0.5 -150 0
+wait 6
+use
+wait 24
+shot b_wild_crater_longbow_side
+stopuse
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_lighthouse_longbow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot b_wild_lighthouse_longbow_0
+use
+wait 4
+shot b_wild_lighthouse_longbow_1
+wait 6
+shot b_wild_lighthouse_longbow_2
+wait 14
+shot b_wild_lighthouse_longbow_3
+stopuse
+cmd tp @s 0.5 -60 0.5 -150 0
+wait 6
+use
+wait 24
+shot b_wild_lighthouse_longbow_side
+stopuse
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 -60 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_scope_longbow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+wait 8
+shot b_wild_scope_longbow_0
+use
+wait 4
+shot b_wild_scope_longbow_1
+wait 6
+shot b_wild_scope_longbow_2
+wait 14
+shot b_wild_scope_longbow_3
+stopuse
+cmd tp @s 0.5 -60 0.5 -150 0
+wait 6
+use
+wait 24
+shot b_wild_scope_longbow_side
+stopuse
+hud on
+fov 70

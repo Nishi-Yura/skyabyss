@@ -1,0 +1,70 @@
+# 骨の王 v2 アニメ（STYLE.md 案 B）のゲーム内の確かめ 2026-12-03
+world mob_box_king_bone flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 9.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_bone 0 - 40 9
+camera 0.5 -56.5 7.5 180 -8
+wait 60
+shot front
+camera 6.0 -56.0 5.5 135 -6
+wait 10
+shot side
+camera 0.5 -55.0 -9.5 0 -8
+wait 10
+shot back
+camera 0.5 -57.6 4.5 180 2
+wait 10
+shot chest
+cmd damage @e[type=!minecraft:player,limit=1,sort=nearest] 1
+wait 2
+shot hu0
+wait 30
+camera 7.5 -55.0 9.0 145 -4
+wait 10
+cmd skyabyss abyss bossdo slam 40
+wait 8
+shot wu0
+wait 12
+shot wu1
+wait 20
+shot wu2
+cmd skyabyss abyss bossdo strike_slam
+wait 3
+shot st0
+wait 6
+shot st1
+wait 14
+shot st2
+wait 30
+cmd skyabyss abyss bossdo phase
+wait 10
+shot ph0
+wait 12
+shot ph1
+wait 30
+cmd kill @e[type=!minecraft:player]
+wait 14
+shot de0
+wait 16
+shot de1
+wait 14
+shot de2

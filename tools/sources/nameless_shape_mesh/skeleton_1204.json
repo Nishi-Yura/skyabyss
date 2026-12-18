@@ -1,0 +1,60 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "root",
+    "pivot": [
+     0,
+     12,
+     0
+    ]
+   },
+   {
+    "name": "shard",
+    "parent": "core",
+    "pivot": [
+     0,
+     12,
+     0
+    ]
+   },
+   {
+    "name": "ring",
+    "parent": "root",
+    "pivot": [
+     0,
+     14,
+     0
+    ]
+   },
+   {
+    "name": "cloth",
+    "parent": "root",
+    "pivot": [
+     0,
+     4,
+     0
+    ]
+   },
+   {
+    "name": "hem",
+    "parent": "root",
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}

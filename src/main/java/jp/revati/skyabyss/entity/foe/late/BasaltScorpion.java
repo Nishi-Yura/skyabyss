@@ -27,7 +27,7 @@ public class BasaltScorpion extends LateFoe {
 
     public BasaltScorpion(EntityType<? extends Monster> type, Level level) {
         super(type, level, "basalt_scorpion", MobSounds.ROCK_SHELL_BEETLE_AMBIENT, MobSounds.ROCK_SHELL_BEETLE_HURT, MobSounds.ROCK_SHELL_BEETLE_DEATH,
-                "guard", "strike", "hurt", "death");
+                "guard", "strike", "hurt", "death", "notice", "fidget");
         guardTaken = FRONT_TAKEN;
     }
 

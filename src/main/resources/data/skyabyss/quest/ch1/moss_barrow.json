@@ -1,0 +1,80 @@
+{
+  "category": "main",
+  "chapter": "titan_whale",
+  "order": 15,
+  "giver": "skyabyss:guest_town_guide_whale",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "type": "quest",
+        "quest": "ch1/koishi_camp",
+        "is": "done"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "barrow",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@moss_barrow",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "poi_foes",
+          "poi": "moss_barrow",
+          "targets": [
+            "skyabyss:bone_footman",
+            "skyabyss:bone_bowman",
+            "skyabyss:bone_standard",
+            "skyabyss:moss_crawler",
+            "skyabyss:moss_dead"
+          ],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "targets": [
+            "skyabyss:bone_footman",
+            "skyabyss:bone_bowman",
+            "skyabyss:bone_standard",
+            "skyabyss:moss_crawler",
+            "skyabyss:moss_dead"
+          ],
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 5,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 20
+      },
+      {
+        "item": "skyabyss:town_bread",
+        "count": 2
+      }
+    ]
+  }
+}

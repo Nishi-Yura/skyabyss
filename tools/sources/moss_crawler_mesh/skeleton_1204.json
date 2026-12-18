@@ -1,0 +1,254 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "name": "seg1",
+    "parent": "root",
+    "pivot": [
+     0,
+     4,
+     -10.5
+    ]
+   },
+   {
+    "name": "seg2",
+    "parent": "seg1",
+    "pivot": [
+     0,
+     4,
+     -7
+    ]
+   },
+   {
+    "name": "seg3",
+    "parent": "seg2",
+    "pivot": [
+     0,
+     4,
+     -3.4
+    ]
+   },
+   {
+    "name": "seg4",
+    "parent": "seg3",
+    "pivot": [
+     0,
+     4,
+     0.2
+    ]
+   },
+   {
+    "name": "seg5",
+    "parent": "seg4",
+    "pivot": [
+     0,
+     4,
+     3.8
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "seg5",
+    "pivot": [
+     0,
+     5,
+     8
+    ]
+   },
+   {
+    "name": "eyes",
+    "parent": "head",
+    "pivot": [
+     0,
+     5.6,
+     12
+    ]
+   },
+   {
+    "name": "jaw",
+    "parent": "head",
+    "pivot": [
+     0,
+     2.4,
+     9
+    ]
+   },
+   {
+    "name": "teeth",
+    "parent": "jaw",
+    "pivot": [
+     0,
+     2.4,
+     9
+    ]
+   },
+   {
+    "name": "ant_l",
+    "parent": "head",
+    "pivot": [
+     1.6,
+     8,
+     9
+    ]
+   },
+   {
+    "name": "lure_l",
+    "parent": "ant_l",
+    "pivot": [
+     2.4,
+     12.2,
+     10.4
+    ]
+   },
+   {
+    "name": "ant_r",
+    "parent": "head",
+    "pivot": [
+     -1.6,
+     8,
+     9
+    ]
+   },
+   {
+    "name": "lure_r",
+    "parent": "ant_r",
+    "pivot": [
+     -2.4,
+     12.2,
+     10.4
+    ]
+   },
+   {
+    "name": "l3_u",
+    "parent": "seg5",
+    "pivot": [
+     3,
+     3,
+     2
+    ]
+   },
+   {
+    "name": "l3_l",
+    "parent": "l3_u",
+    "pivot": [
+     4.6,
+     1.9,
+     2
+    ]
+   },
+   {
+    "name": "r3_u",
+    "parent": "seg5",
+    "pivot": [
+     -3,
+     3,
+     2
+    ]
+   },
+   {
+    "name": "r3_l",
+    "parent": "r3_u",
+    "pivot": [
+     -4.6,
+     1.9,
+     2
+    ]
+   },
+   {
+    "name": "l2_u",
+    "parent": "seg3",
+    "pivot": [
+     3,
+     3,
+     -1.6
+    ]
+   },
+   {
+    "name": "l2_l",
+    "parent": "l2_u",
+    "pivot": [
+     4.6,
+     1.9,
+     -1.6
+    ]
+   },
+   {
+    "name": "r2_u",
+    "parent": "seg3",
+    "pivot": [
+     -3,
+     3,
+     -1.6
+    ]
+   },
+   {
+    "name": "r2_l",
+    "parent": "r2_u",
+    "pivot": [
+     -4.6,
+     1.9,
+     -1.6
+    ]
+   },
+   {
+    "name": "l1_u",
+    "parent": "seg2",
+    "pivot": [
+     3,
+     3,
+     -5.2
+    ]
+   },
+   {
+    "name": "l1_l",
+    "parent": "l1_u",
+    "pivot": [
+     4.6,
+     1.9,
+     -5.2
+    ]
+   },
+   {
+    "name": "r1_u",
+    "parent": "seg2",
+    "pivot": [
+     -3,
+     3,
+     -5.2
+    ]
+   },
+   {
+    "name": "r1_l",
+    "parent": "r1_u",
+    "pivot": [
+     -4.6,
+     1.9,
+     -5.2
+    ]
+   },
+   {
+    "name": "tail",
+    "parent": "seg1",
+    "pivot": [
+     0,
+     4,
+     -12
+    ]
+   }
+  ]
+ }
+}

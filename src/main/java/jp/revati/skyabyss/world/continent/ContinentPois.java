@@ -51,7 +51,7 @@ public final class ContinentPois {
     static final String FOUND_TAG = "skyabyss_poi_found";
     // 土地ごとの発見の経験値 (野・島・岩鯨・潮殻・雷翼・余燼。ContinentMap の土地の番号の順)
     // 土地ごと (草原・外れ・岩鯨・潮・嵐・灰)。章の初めての場所が章の経験値の 20% になるよう、土地の見どころの数で割った値 (04 の 3 章、自己テスト xp table)
-    static final int[] DISCOVER_XP = {6, 10, 9, 33, 63, 98};
+    static final int[] DISCOVER_XP = {6, 10, 9, 33, 63, 92};
 
     // 土地の見どころを初めて見つけた経験値 (隠れた発見はその倍。ContinentSecrets)
     public static int discoverXp(int region) {
@@ -325,9 +325,9 @@ public final class ContinentPois {
             if (foes != null) {
                 job.entry.extra("foes", foes);
             }
-            // いまの部品で建てたので、隅と坑の置き換えは要らない
+            // いまの部品で建てたので、隅の置き換えは要らない。坑 (MOUTH_MARK) は付けない: 前もって組んだ土地では建て直さずにここへ来るが、
+            // 土地の地下 (坑と入口の間) は埋まっているので、建ったあと一度 fixMouth で置き直す (建てたばかりなら何も変わらない)
             job.entry.extra(CORNERS_MARK, job.entry.pos);
-            job.entry.extra(MOUTH_MARK, job.entry.pos);
             BlockPos sign = job.mark("sign");
             if (sign != null && !poi.name().isEmpty() && level.getBlockEntity(sign) instanceof net.minecraft.world.level.block.entity.SignBlockEntity be) {
                 // 行き先と道のり・土地の名・目安のレベル (4 行。sign.skyabyss.waypost.<名>.1〜4)
@@ -399,7 +399,10 @@ public final class ContinentPois {
     // その先の段の頭の上) を塞いでいた (tools/gen/world/dungeon_entrances.py)。前の版で建った入口は建て直さず、人が近づいて辺りのチャンクが
     // 読み込まれたとき一度だけ、坑の筋 (部品の x -2〜2、z -3〜-36、y -1〜-26) を今の部品で置き直す。済んだら印 MOUTH_MARK。
     // v3 (同じ日の夜の声「登れない。階段一マス無くて」): 最後の段が床より一つ上で止まっていたのに、床と同じ高さの段を足した
-    public static final String MOUTH_MARK = "mouth_v3";
+    // v4 (2026-12-06 の声「ダンジョンに入れない」): 前もって組む土地 (tools/gen/world/authored/land.py) は口の足もと (部品の rect と輪) しか守らず、
+    // その北の坑と入口の間の列を地面として積み直して石で埋めていた (鯨骨の坑は 5 段目から先が岩、門の石もなかった)。置き直す範囲を
+    // 部品の地下 (y -1 より下) の全部にした
+    public static final String MOUTH_MARK = "mouth_v4";
 
     // 置き直した数。辺りのチャンクがまだなければ -1 (何もしない)
     public static int fixMouth(ServerLevel level, Blueprint bp, BlockPos pos, int yaw) {
@@ -407,7 +410,7 @@ public final class ContinentPois {
         boolean mirror = jp.revati.skyabyss.opening.site.SiteFinder.mirror(yaw);
         List<Blueprint.Cell> shaft = new ArrayList<>();
         for (Blueprint.Cell c : bp.cells) {
-            if (c.x() >= -2 && c.x() <= 2 && c.z() <= -3 && c.z() >= -36 && c.y() <= -1 && c.y() >= -26) {
+            if (c.y() <= -1) {
                 if (!level.isLoaded(Blueprint.transform(c.x(), c.y(), c.z(), rot, mirror, pos))) {
                     return -1;
                 }
@@ -541,6 +544,69 @@ public final class ContinentPois {
                 level.addFreshEntity(m);
             }
         }
+    }
+
+    // 頼みの「〜を払おう」の段が始まるとき (前の段 = 名のある場所に着いた。quest の action poi_foes): 数える敵が
+    // 場所のまわり (QUEST_FOES_RADIUS) に count 体いなければ、足りない分をその場に出す。出し直しの間 (FOES_COOLDOWN) は見ない。
+    // 先に敵を倒していた人・自然の湧きを待つ所 (北見の塔など) でも、着けばすぐ数えられる (2026-12-18「クエストを進めるのに待つことが無いように」)。
+    // 頭 (野盗の頭目・骸の旗手) は数える対象でも足さない。足すのは列の頭でないもの (無ければ列の頭)
+    static final int QUEST_FOES_RADIUS = 40;
+    static final java.util.Set<String> LEADER_KINDS = java.util.Set.of("skyabyss:bandit_chief", "skyabyss:bone_standard");
+
+    public static int questFoes(ServerPlayer player, String name, List<String> targets, int count) {
+        if (!(player.level() instanceof ServerLevel level) || !in(level) || targets.isEmpty() || count <= 0) {
+            return 0;
+        }
+        List<Poi> list = all();
+        int index = -1;
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).name().equals(name)) {
+                index = i;
+                break;
+            }
+        }
+        if (index < 0) {
+            return 0;
+        }
+        Poi poi = list.get(index);
+        SiteData.Entry e = entry(SiteData.get(level), index);
+        String kind = poi.kind();
+        boolean below = kind.equals("barrow") || kind.equals("mine") || kind.equals("cave");
+        BlockPos mark = e == null ? null : e.extra("foes");
+        BlockPos at = mark != null ? mark : e != null ? e.pos : new BlockPos(poi.x(), 0, poi.z());
+        boolean atMark = mark != null && below;
+        List<EntityType<?>> types = new ArrayList<>();
+        List<EntityType<?>> leaders = new ArrayList<>();
+        for (String t : targets) {
+            EntityType.byString(t).ifPresent(type -> (LEADER_KINDS.contains(t) ? leaders : types).add(type));
+        }
+        if (types.isEmpty()) {
+            types.addAll(leaders);
+        }
+        if (types.isEmpty()) {
+            return 0;
+        }
+        var box = new net.minecraft.world.phys.AABB(at).inflate(QUEST_FOES_RADIUS, 48, QUEST_FOES_RADIUS);
+        int alive = level.getEntitiesOfClass(Mob.class, box, m -> m.isAlive() && targets.contains(EntityType.getKey(m.getType()).toString())).size();
+        int placed = 0;
+        for (int k = 0; alive + placed < count && k < count; k++) {
+            double a = k * 2.1 + 0.7;
+            int r = atMark ? 2 : 6;
+            int x = at.getX() + (int) Math.round(Math.cos(a) * r);
+            int z = at.getZ() + (int) Math.round(Math.sin(a) * r);
+            int y = atMark ? at.getY() : level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (types.get(k % types.size()).create(level) instanceof Mob m) {
+                m.moveTo(x + 0.5, y, z + 0.5, level.random.nextFloat() * 360f, 0f);
+                m.finalizeSpawn(level, level.getCurrentDifficultyAt(m.blockPosition()), MobSpawnType.EVENT, null);
+                m.setPersistenceRequired();
+                level.addFreshEntity(m);
+                placed++;
+            }
+        }
+        if (placed > 0) {
+            SkyAbyss.LOGGER.info("Continent pois: quest foes at {} ({}): {} alive, placed {}", name, at.toShortString(), alive, placed);
+        }
+        return placed;
     }
 
     // 大陸 (地上) にいるか

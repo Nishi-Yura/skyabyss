@@ -63,11 +63,12 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
     static final double TANDEM_BACK = 0.42;
     // 幌の荷車の席 (ブロック。x = 横、y = 座る高さ、z = 前が正)。前の御者台が持ち主、後ろの三列の腰掛けに五人
     // (tools/gen/mobs/mounts_lp/carriage.py の BENCHES: 御者台 z -0.5・上面 22.35、後ろ z 13 / 23 / 33・上面 19.85。1/16 ブロック、前 = -z)
+    // 12/03 箱の荷車（tools/models/mob/mount_carriage_final.py）に合わせた: 御者台の上面 32・後ろの腰掛けの上面 21（画素）、z は geo の -z/16
     static final double[][] CARRIAGE_SEATS = {
-            {0, 1.334, 0.03},
-            {0.34, 1.178, -0.81}, {-0.34, 1.178, -0.81},
-            {0.34, 1.178, -1.44}, {-0.34, 1.178, -1.44},
-            {0, 1.178, -2.06}};
+            {0, 1.938, -0.59},
+            {0.34, 1.25, -1.24}, {-0.34, 1.25, -1.24},
+            {0.34, 1.25, -1.75}, {-0.34, 1.25, -1.75},
+            {0, 1.25, -2.22}};
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     @Nullable

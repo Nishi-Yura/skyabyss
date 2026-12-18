@@ -67,7 +67,7 @@ public class MoonScale extends MoonMob {
     private long holesBack;
 
     public MoonScale(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "throw", "tilt", "slam", "sweep", "topple", "roar", "hurt", "death");
+        super(type, level, ID, "throw", "tilt", "slam", "sweep", "topple", "roar", "hurt", "death", "notice", "fidget");
         this.xpReward = 140;
         setPersistenceRequired();
     }

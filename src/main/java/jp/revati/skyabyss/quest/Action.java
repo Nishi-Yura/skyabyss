@@ -35,9 +35,10 @@ import net.minecraft.world.item.ItemStack;
 //   facility    {open, shop}       : 都の施設の働き (店・預かり所・宿・止まり木・地図・ギルド・修理。facility.FacilityActions)
 //   town        {act}              : 町のクエストと裏通りの働き (酒場の地下の壁を開ける・地図屋の噂と描き足し。town.TownActions)
 //   runs        {titan?}           : 背中の踏破の記録 (巨神ごと・人数の部ごとの最速と、今週のギルドの心臓の数) をチャットに出す (facility.guild.TitanRunData)
+//   poi_foes    {poi, targets, count} : 名のある場所 (continent/pois.json の name) のまわりに、targets の敵が count 体いなければ足す (ContinentPois.questFoes)
 public final class Action {
     public static final Set<String> TYPES = Set.of("quest_start", "signal", "affinity", "flag", "unflag", "lore", "give", "take", "xp",
-            "open_board", "remake_ward", "facility", "town", "lesson", "runs");
+            "open_board", "remake_ward", "facility", "town", "lesson", "runs", "poi_foes");
 
     private final String type;
     private final JsonObject json;
@@ -111,6 +112,7 @@ public final class Action {
             case "remake_ward" -> "titan";
             case "facility" -> "open";
             case "town", "lesson" -> "act";
+            case "poi_foes" -> "poi";
             default -> null;
         };
         if (need != null && !o.has(need)) {
@@ -162,6 +164,14 @@ public final class Action {
                 }
             }
             case "lore" -> Lore.unlock(player, str("entry"), true);
+            // 名のある場所に着いた段の終わりに、次の「払おう」の段で数える敵が足りなければ出す (world/continent/ContinentPois.questFoes)
+            case "poi_foes" -> {
+                java.util.List<String> targets = new java.util.ArrayList<>();
+                if (json.has("targets") && json.get("targets").isJsonArray()) {
+                    json.getAsJsonArray("targets").forEach(el -> targets.add(el.getAsString()));
+                }
+                jp.revati.skyabyss.world.continent.ContinentPois.questFoes(player, str("poi"), targets, integer("count", 1));
+            }
             case "give" -> {
                 Item item = Condition.item(str("item"));
                 if (item != null && optStr("page") != null) {

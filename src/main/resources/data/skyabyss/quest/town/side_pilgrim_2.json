@@ -1,0 +1,48 @@
+{
+  "category": "sub",
+  "order": 411,
+  "giver": "skyabyss:guest_camp_pilgrim",
+  "chapter": "titan_whale",
+  "min_stage": 0,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "count": 4,
+          "targets": [
+            "skyabyss:feral_dog"
+          ]
+        },
+        {
+          "id": "bellguard_graves",
+          "type": "signal",
+          "target": "poi:@bellguard_graves",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_camp_pilgrim",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 2,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 30
+      }
+    ]
+  }
+}

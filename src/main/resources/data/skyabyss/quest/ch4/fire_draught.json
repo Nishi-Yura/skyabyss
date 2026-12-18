@@ -1,6 +1,6 @@
 {
   "category": "main",
-  "order": 41,
+  "order": 43,
   "giver": "skyabyss:artisan",
   "chapter": "titan_ember",
   "start_when": {
@@ -13,17 +13,8 @@
       },
       {
         "type": "quest",
-        "quest": "main_ember",
-        "is": "started"
-      },
-      {
-        "type": "not",
-        "of": {
-          "type": "quest",
-          "quest": "main_ember",
-          "is": "active",
-          "stage": "rumor"
-        }
+        "quest": "ch4/iron_camp",
+        "is": "done"
       }
     ]
   },
@@ -59,9 +50,12 @@
         {
           "id": "draggers",
           "type": "kill",
-          "target": "skyabyss:ash_dragger",
           "count": 3,
-          "party": false
+          "party": false,
+          "targets": [
+            "skyabyss:ash_dragger",
+            "skyabyss:cinder_mite"
+          ]
         }
       ]
     },
@@ -91,7 +85,7 @@
     }
   ],
   "reward": {
-    "xp": 240,
+    "xp": 160,
     "items": [],
     "affinity": {
       "skyabyss:artisan": 3

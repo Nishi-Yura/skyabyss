@@ -61,7 +61,7 @@ public class LightningGleaner extends GuardMob {
     private int peck = 60;
 
     public LightningGleaner(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "lightning_gleaner", "peck", "flap", "flee", "packless", "hurt", "death");
+        super(type, level, "lightning_gleaner", "peck", "flap", "flee", "packless", "hurt", "death", "notice", "fidget");
         this.xpReward = 1;
     }
 

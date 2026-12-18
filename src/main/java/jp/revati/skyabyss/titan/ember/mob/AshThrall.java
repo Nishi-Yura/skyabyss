@@ -77,7 +77,7 @@ public class AshThrall extends EmberMob {
     private UUID lastPlayer;
 
     public AshThrall(EntityType<? extends Monster> type, Level level) {
-        this(type, level, EmberIds.ASH_THRALL, new String[] {"attack", "shell_break"});
+        this(type, level, EmberIds.ASH_THRALL, new String[] {"attack", "shell_break", "notice", "fidget"});
     }
 
     // 変種 (四章の地上の灰被りの屑・古い灰被り。story/ch4/mob) 用: アニメの名前の頭と動作を替える

@@ -106,33 +106,6 @@ public final class Plate {
         }
     }
 
-    // 角を n 画素落とした四角を塗る
-    private static void fillNotched(Paper.Sheet s, int x, int y, int w, int h, int n, int c) {
-        s.rect(x, y, w, h, c);
-        for (int j = 0; j < n; j++) {
-            for (int i = 0; i < n - j; i++) {
-                clear(s, x + i, y + j);
-                clear(s, x + w - 1 - i, y + j);
-                clear(s, x + i, y + h - 1 - j);
-                clear(s, x + w - 1 - i, y + h - 1 - j);
-            }
-        }
-    }
-
-    // 角を n 画素落とした一画素の線
-    private static void notchOutline(Paper.Sheet s, int x, int y, int w, int h, int n, int c) {
-        s.rect(x + n, y, w - 2 * n, 1, c);
-        s.rect(x + n, y + h - 1, w - 2 * n, 1, c);
-        s.rect(x, y + n, 1, h - 2 * n, c);
-        s.rect(x + w - 1, y + n, 1, h - 2 * n, c);
-        for (int i = 1; i < n; i++) {
-            s.px(x + n - i, y + i, c);
-            s.px(x + w - 1 - n + i, y + i, c);
-            s.px(x + n - i, y + h - 1 - i, c);
-            s.px(x + w - 1 - n + i, y + h - 1 - i, c);
-        }
-    }
-
     // 一画素の輪。上と左は tl、下と右は br
     private static void ring(Paper.Sheet s, int x, int y, int w, int h, int tl, int br) {
         s.rect(x, y, w, 1, tl);
@@ -153,19 +126,25 @@ public final class Plate {
         return f - i > (BAYER[y & 3][x & 3] + 0.5f) / 16f ? ramp[i + 1] : ramp[i];
     }
 
-    // 画面を開いたときの入り: 舞台ごと 160ms で濃くなる (UiFit.end が戻す)。舞台の地を描く前に呼ぶ
+    // 画面を開いたときの入り: 舞台ごと 100ms で一度濃くなる (ずらさない。UiFit.end が戻す)。舞台の地を描く前に呼ぶ
     private static Object fadeOwner;
     private static long fadeAt;
 
     public static void openFade(GuiGraphics g) {
+        fade(g, openAlpha());
+    }
+
+    // 開いてからの濃さ (0..1。100ms で 1)
+    public static float openAlpha() {
         Object s = net.minecraft.client.Minecraft.getInstance().screen;
         if (s != fadeOwner) {
             fadeOwner = s;
             fadeAt = net.minecraft.Util.getMillis();
         }
-        float t = Math.max(0f, Math.min(1f, (net.minecraft.Util.getMillis() - fadeAt) / 160f));
-        fade(g, 1f - (1f - t) * (1f - t) * (1f - t));
+        return Math.max(0f, Math.min(1f, (net.minecraft.Util.getMillis() - fadeAt) / OPEN_MS));
     }
+
+    public static final float OPEN_MS = 100f;
 
     // 切り絵の紙一枚 (Paper.cut) の代わり: 紙の色で部品を決める。生成り = 沈んだ欄、桃色 = 灯った升、黒 = 浮いた升、ほか = 平らな升
     public static void piece(GuiGraphics g, int x, int y, int w, int h, int body) {
@@ -329,31 +308,55 @@ public final class Plate {
     }
 
     // ---------- 地 ----------
-    // 窓の全体を暗くする (後ろの景色はバニラのぼかしのまま)。上と下は少し濃く
+    // 窓の全体を暗くする (後ろの景色はバニラのぼかしのまま。うっすら分かる濃さ)。上と下は少し濃く
     public static void backdrop(GuiGraphics g, int width, int height, float a) {
-        int al = Math.round(0x58 * Math.max(0f, Math.min(1f, a)));
-        g.fill(0, 0, width, height, (al << 24) | 0x05060A);
-        int e = Math.round(0x70 * Math.max(0f, Math.min(1f, a)));
-        g.fillGradient(0, 0, width, height / 3, (e << 24) | 0x05060A, 0x0005060A);
-        g.fillGradient(0, height * 2 / 3, width, height, 0x0005060A, (e << 24) | 0x05060A);
+        int al = Math.round(0xC8 * Math.max(0f, Math.min(1f, a)));
+        g.fill(0, 0, width, height, (al << 24) | 0x0A0C12);
+        int e = Math.round(0x60 * Math.max(0f, Math.min(1f, a)));
+        g.fillGradient(0, 0, width, height / 4, (e << 24) | 0x0A0C12, 0x000A0C12);
+        g.fillGradient(0, height * 3 / 4, width, height, 0x000A0C12, (e << 24) | 0x0A0C12);
     }
 
-    // ---------- 板 ----------
-    // head = 板の上の端から、見出しの下の線まで (0 なら見出しなし)
+    // ---------- 譜面 (板を敷かない。docs/design/56 の 2.1) ----------
+    // 飾り罫の形 (世界の物を額にする): 鐘 = 店・取引・預け、骨 = 装備・持ち物・組、碑 = 帳・頼み・地図・技
+    public enum Motif {
+        BELL, BONE, STELE
+    }
+
+    // 読む所の地: 縁を引かない暗い面 (端の 12 画素で世界へ溶ける)。字の下に景色が透けないように
+    public static void ground(GuiGraphics g, int x, int y, int w, int h) {
+        int soft = Math.min(12, Math.min(w, h) / 4);
+        for (int i = 0; i < soft; i++) {
+            int al = Math.round(GROUND_A * (i + 1) / (float) (soft + 1));
+            int c = (al << 24) | 0x0A0C12;
+            g.fill(x + i, y + i, x + w - i, y + i + 1, c);
+            g.fill(x + i, y + h - i - 1, x + w - i, y + h - i, c);
+            g.fill(x + i, y + i + 1, x + i + 1, y + h - i - 1, c);
+            g.fill(x + w - i - 1, y + i + 1, x + w - i, y + h - i - 1, c);
+        }
+        g.fill(x + soft, y + soft, x + w - soft, y + h - soft, (GROUND_A << 24) | 0x0A0C12);
+    }
+
+    private static final int GROUND_A = 0xC0;
+
+    // head = 上の飾り罫の高さ (板の上の端から。0 なら上の端のすぐ下)
     public static void panel(GuiGraphics g, int x, int y, int w, int h, int head, Accent ac) {
-        Pal p = pal();
-        // 硬い影 (右と下に 2 画素)
-        g.fill(x + 3, y + h, x + w + 2, y + h + 2, 0x70000000);
-        g.fill(x + w, y + 3, x + w + 2, y + h, 0x70000000);
-        Paper.draw(g, "plate_panel_" + w + "x" + h + "_" + head, "", x, y, w, h, s -> paintBronze(s, w, h, head, p));
+        panel(g, x, y, w, h, head, Motif.BELL);
     }
 
-    // 窓の大きさで変わる板 (旅の地図など)。slot ごとに一枚だけ持ち、大きさが変わったら塗り直す (大きさごとに絵を溜めない)
+    // 譜面一枚: 暗い地と、上下の銅の飾り罫 (端は渦・骨・碑、真ん中に鐘・椎骨・碑)。
+    // 舞台の大きさの板 (論理の 0,0) は、窓の全体を暗くした地 (Paper.dim) の上なので地を敷かない (箱の縁を作らない)
+    public static void panel(GuiGraphics g, int x, int y, int w, int h, int head, Motif m) {
+        if (x != 0 || y != 0) {
+            ground(g, x, y, w, h);
+        }
+        ornament(g, x + 2, x + w - 2, y + (head > 0 ? head : 3), m);
+        ornament(g, x + 2, x + w - 2, y + h - 3, m);
+    }
+
+    // 窓の大きさで変わる板 (旅の地図など)
     public static void panelFor(GuiGraphics g, String slot, int x, int y, int w, int h, int head) {
-        Pal p = pal();
-        g.fill(x + 3, y + h, x + w + 2, y + h + 2, 0x70000000);
-        g.fill(x + w, y + 3, x + w + 2, y + h, 0x70000000);
-        Paper.draw(g, "plate_panel_" + slot, w + "x" + h + "_" + head, x, y, w, h, s -> paintBronze(s, w, h, head, p));
+        panel(g, x, y, w, h, head, Motif.STELE);
     }
 
     // 窓の大きさで変わる欄 (panelFor と同じく slot ごとに一枚)
@@ -366,90 +369,117 @@ public final class Plate {
         });
     }
 
-    private static void paintBronze(Paper.Sheet s, int w, int h, int head, Pal p) {
-        fillNotched(s, 0, 0, w, h, 2, p.slab);
-        // 銅の縁 (3 画素の棒。光は左上から)
-        ring(s, 1, 1, w - 2, h - 2, p.fHi, p.fDeep);
-        ring(s, 2, 2, w - 4, h - 4, p.f, p.fLo);
-        ring(s, 3, 3, w - 6, h - 6, p.fLo, p.f);
-        ring(s, 4, 4, w - 8, h - 8, p.outline, p.outline);
-        s.rect(5, 5, w - 10, 1, p.slabHi);
-        s.rect(5, h - 6, w - 10, 1, p.slabLo);
-        if (head > 0) {
-            int hc = mix(p.slab, 0xFF000000, 0.38f);
-            s.rect(5, 5, w - 10, head - 7, hc);
-            s.rect(5, 5, w - 10, 1, mix(hc, 0xFFFFFFFF, 0.10f));
-            s.rect(5, head - 2, w - 10, 1, p.f);
-            s.rect(5, head - 1, w - 10, 1, p.fLo);
-            s.rect(5, head, w - 10, 1, p.outline);
-            s.rect(5, head + 1, w - 10, 1, p.slabHi);
-        }
-        // 緑青: 下の二つの角から、棒に沿ってにじむ (角ほど濃く、離れるほど途切れる)。上の角からは短く垂れる
-        int[][] along = {{0, 13}, {15, 4}, {21, 2}, {26, 1}, {31, 1}};
-        int[][] alongLo = {{0, 6}, {8, 2}, {12, 1}};
-        int[][] alongIn = {{0, 4}, {6, 1}};
-        for (int side = 0; side < 2; side++) {
-            for (int[] r : along) {
-                for (int i = 0; i < r[1]; i++) {
-                    int d = 8 + r[0] + i;
-                    s.px(side == 0 ? d : w - 1 - d, h - 3, p.pat);
-                    if (r[0] + i < 11) {
-                        s.px(side == 0 ? 2 : w - 3, h - 1 - d, p.pat);
-                    }
-                }
-            }
-            for (int[] r : alongLo) {
-                for (int i = 0; i < r[1]; i++) {
-                    int d = 8 + r[0] + i;
-                    s.px(side == 0 ? d : w - 1 - d, h - 2, p.patLo);
-                    s.px(side == 0 ? 1 : w - 2, h - 1 - d, p.patLo);
-                }
-            }
-            for (int[] r : alongIn) {
-                for (int i = 0; i < r[1]; i++) {
-                    int d = 8 + r[0] + i;
-                    s.px(side == 0 ? d : w - 1 - d, h - 4, p.pat);
-                    s.px(side == 0 ? 3 : w - 4, h - 1 - d, p.patLo);
-                }
-            }
-            for (int d = 8; d < 13; d++) {
-                s.px(side == 0 ? 2 : w - 3, d, d == 12 ? p.patLo : p.pat);
-            }
-            s.px(side == 0 ? 3 : w - 4, 8, p.patLo);
-        }
-        // 角の鋲の板 (6x6)
-        int[][] corners = {{1, 1}, {w - 7, 1}, {1, h - 7}, {w - 7, h - 7}};
-        for (int i = 0; i < 4; i++) {
-            int cx = corners[i][0];
-            int cy = corners[i][1];
-            boolean low = i >= 2;
-            ring(s, cx - 1, cy - 1, 8, 8, p.outline, p.outline);
-            s.rect(cx, cy, 6, 6, p.f);
-            ring(s, cx, cy, 6, 6, p.fHi, low ? p.fDeep : p.fLo);
-            s.px(cx + 2, cy + 2, mix(p.fHi, 0xFFFFFFFF, 0.6f));
-            s.px(cx + 3, cy + 2, p.fHi);
-            s.px(cx + 2, cy + 3, p.fLo);
-            s.px(cx + 3, cy + 3, p.fDeep);
-            if (low) {
-                s.px(cx + 1, cy + 4, p.pat);
-                s.px(cx + 4, cy + 4, p.pat);
-                s.px(cx + (i == 2 ? 1 : 4), cy + 3, p.patLo);
-                s.px(cx + 4, cy + 1, i == 3 ? p.pat : p.f);
-            }
-        }
-        notchOutline(s, 0, 0, w, h, 2, p.outline);
+    // 端と真ん中の形 (行 = 罫の y からのずれ。端は左の形、右は左右を返す)。'h' = 明るい色、'#' = 色、'l' = 暗い色、'g' = 碑文の青緑
+    private static final String[] BELL_END = {".hhh..", "h...h.", "h.##.#", "h.#...", ".h...."};
+    private static final String[] BELL_MID = {"...h...", "..hhh..", "..h##..", ".h####.", "#######", "...l..."};
+    private static final String[] BONE_END = {".hh...", "hh##..", "..####", "hh##..", ".hh...."};
+    private static final String[] BONE_MID = {"..h.h..", ".hh#hh.", "hh###h#", ".l###l.", "..l.l.."};
+    private static final String[] STELE_END = {"..h...", ".h#...", "h#g###", ".l#...", "..l..."};
+    private static final String[] STELE_MID = {"..hhh..", ".h###l.", ".hg#gl.", ".h#g#l.", ".hg#gl.", "#######"};
+    // 上の段のずれ (行 0 が罫の y から何段上か)
+    private static final int END_UP = 2;
+
+    // 飾り罫 (x0〜x1、罫の y)。罫は二本 (上が暗い銅、下が銅の影)
+    public static void ornament(GuiGraphics g, int x0, int x1, int y, Motif m) {
+        Pal p = pal();
+        int[] cols = colors(m, p);
+        String[] end = m == Motif.BONE ? BONE_END : m == Motif.STELE ? STELE_END : BELL_END;
+        String[] mid = m == Motif.BONE ? BONE_MID : m == Motif.STELE ? STELE_MID : BELL_MID;
+        int ew = end[0].length();
+        g.fill(x0 + ew, y - 1, x1 - ew, y, p.fDeep);
+        g.fill(x0 + ew, y, x1 - ew, y + 1, p.fLo);
+        stamp(g, end, x0, y - END_UP, false, cols);
+        stamp(g, end, x1 - ew, y - END_UP, true, cols);
+        int mw = mid[0].length();
+        int up = m == Motif.BONE ? 2 : mid.length - 2;
+        stamp(g, mid, (x0 + x1) / 2 - mw / 2, y - up, false, cols);
     }
 
-    // 板の一部だけの見出しの段 (帳の左の頁など。panel の head と同じ描き方で、x〜x+w だけ)。head = 板の上の端から下の線まで
+    // {明るい, 色, 暗い, 青緑}
+    private static int[] colors(Motif m, Pal p) {
+        return switch (m) {
+            case BONE -> new int[] {0xFFECE6D6, 0xFFB8AE96, 0xFF6E6656, p.pat};
+            case STELE -> new int[] {0xFFA4A8B4, 0xFF6C7084, 0xFF3A3E4C, p.pat};
+            default -> new int[] {p.fHi, p.f, p.fLo, p.pat};
+        };
+    }
+
+    private static void stamp(GuiGraphics g, String[] rows, int x, int y, boolean flip, int[] cols) {
+        for (int j = 0; j < rows.length; j++) {
+            String r = rows[j];
+            int n = r.length();
+            for (int i = 0; i < n; i++) {
+                char ch = r.charAt(flip ? n - 1 - i : i);
+                int c = switch (ch) {
+                    case 'h' -> cols[0];
+                    case '#' -> cols[1];
+                    case 'l' -> cols[2];
+                    case 'g' -> cols[3];
+                    default -> 0;
+                };
+                if (c != 0) {
+                    g.fill(x + i, y + j, x + i + 1, y + j + 1, c);
+                }
+            }
+        }
+    }
+
+    // 譜面の中の縦の点線 (一覧と説明の区切り。3 画素おき)
+    public static void dotsV(GuiGraphics g, int x, int y0, int y1) {
+        for (int y = y0; y < y1; y += 3) {
+            g.fill(x, y, x + 1, y + 1, pal().fDeep);
+        }
+    }
+
+    // 行のあいだの横の点線
+    public static void dotsH(GuiGraphics g, int x0, int x1, int y) {
+        for (int x = x0; x < x1; x += 3) {
+            g.fill(x, y, x + 1, y + 1, 0xFF2A2E3C);
+        }
+    }
+
+    // 選んだ行の印 (左の小さな三角。5 段)。地は塗らない
+    public static void mark(GuiGraphics g, int x, int cy) {
+        int c = 0xFF000000 | pal().head;
+        for (int k = 0; k < 3; k++) {
+            g.fill(x + k, cy - 2 + k, x + k + 1, cy + 3 - k, c);
+        }
+    }
+
+    // 選んだ行の印が移る (60ms)。key = 一覧ごとの名前、y = 印の行の真ん中。今の印の y を返す
+    private static final class Mark {
+        float from;
+        float to;
+        float cur;
+        long last;
+        long at;
+    }
+
+    private static final java.util.Map<String, Mark> MARKS = new java.util.HashMap<>();
+
+    public static int markY(String key, int y) {
+        long now = net.minecraft.Util.getMillis();
+        Mark m = MARKS.computeIfAbsent(key, k -> new Mark());
+        // しばらく描いていなければ (乗せていなかった) 移らずにその行へ
+        if (now - m.last > 200) {
+            m.from = m.to = m.cur = y;
+            m.at = now - 1000;
+        } else if (m.to != y) {
+            m.from = m.cur;
+            m.to = y;
+            m.at = now;
+        }
+        float t = Math.min(1f, (now - m.at) / 60f);
+        m.cur = m.from + (m.to - m.from) * t;
+        m.last = now;
+        return Math.round(m.cur);
+    }
+
+    // 見出しの下の罫 (板の一部だけ。帳の左の頁など)。head = 板の上の端から罫まで
     public static void headBand(GuiGraphics g, int x, int w, int head) {
         Pal p = pal();
-        int hc = mix(p.slab, 0xFF000000, 0.38f);
-        g.fill(x, 5, x + w, head - 2, hc);
-        g.fill(x, 5, x + w, 6, mix(hc, 0xFFFFFFFF, 0.10f));
-        g.fill(x, head - 2, x + w, head - 1, p.f);
-        g.fill(x, head - 1, x + w, head, p.fLo);
-        g.fill(x, head, x + w, head + 1, p.outline);
-        g.fill(x, head + 1, x + w, head + 2, p.slabHi);
+        g.fill(x, head - 1, x + w, head, p.fDeep);
+        g.fill(x, head, x + w, head + 1, p.fLo);
     }
 
     // ---------- 欄 (沈んだ面) ----------
@@ -469,31 +499,27 @@ public final class Plate {
         g.fill(x, y + 1, x + w, y + 2, p.slabHi);
     }
 
-    // ---------- 升 (押せる小さな板) ----------
-    private static void body(Paper.Sheet s, int w, int h, int body, int top, int lip, int lipRows, int outline) {
-        fillNotched(s, 0, 0, w, h, 1, body);
-        s.rect(1, 1, w - 2, 1, top);
-        s.rect(1, h - 1 - lipRows, w - 2, lipRows, lip);
-        notchOutline(s, 0, 0, w, h, 1, outline);
-    }
-
+    // ---------- 升 (沈んだ四角。浮かない) ----------
+    // 上と左が暗く、下と右が明るい縁。ON = 選んだ升 (銅の縁)、HOVER = 乗せた升 (縁が少し明るい)、FLAT = 使えない升 (縁なし)
     public static void tile(GuiGraphics g, int x, int y, int w, int h, int state, Accent ac) {
         Pal p = pal();
-        String name = "plate_tile_" + w + "x" + h + "_" + state + (state == ON ? "_" + Integer.toHexString(ac.mid()) : "");
+        String name = "plate_slot_" + w + "x" + h + "_" + state;
         Paper.draw(g, name, "", x, y, w, h, s -> {
+            s.rect(0, 0, w, h, p.well);
             switch (state) {
                 case ON -> {
-                    int b = mix(0xFF202534, ac.mid(), 0.20f);
-                    body(s, w, h, b, mix(b, 0xFFFFFFFF, 0.22f), mix(b, 0xFF000000, 0.50f), 2, p.fHi);
-                    // 金の角を一画素ずつ太らせる
-                    s.px(1, 1, p.fHi);
-                    s.px(w - 2, 1, p.fHi);
-                    s.px(1, h - 2, p.f);
-                    s.px(w - 2, h - 2, p.f);
+                    ring(s, 0, 0, w, h, p.fLo, p.fHi);
+                    s.rect(1, 1, w - 2, 1, mix(p.well, 0xFF000000, 0.35f));
                 }
-                case HOVER -> body(s, w, h, 0xFF283046, 0xFF3C4662, 0xFF12151E, 2, p.f);
-                case FLAT -> body(s, w, h, p.well, p.well, p.well, 0, 0xFF1C202C);
-                default -> body(s, w, h, 0xFF202534, 0xFF2E3548, 0xFF12151E, 2, p.outline);
+                case HOVER -> {
+                    ring(s, 0, 0, w, h, p.wellTL, 0xFF4A5068);
+                    s.rect(1, 1, w - 2, 1, mix(p.well, 0xFF000000, 0.35f));
+                }
+                case FLAT -> ring(s, 0, 0, w, h, 0xFF0C0E14, 0xFF161A24);
+                default -> {
+                    ring(s, 0, 0, w, h, p.wellTL, p.wellBR);
+                    s.rect(1, 1, w - 2, 1, mix(p.well, 0xFF000000, 0.35f));
+                }
             }
         });
     }
@@ -501,97 +527,89 @@ public final class Plate {
     // 升の上の字の色 (RGB)
     public static int tileInk(int state, Accent ac) {
         Pal p = pal();
-        return state == ON ? 0xFFF6EA : state == HOVER ? p.text : p.soft;
+        return state == ON ? p.head : state == FLAT ? p.dim : p.text;
     }
 
-    // ---------- 釦 ----------
-    // PRESS は 1 画素沈む (下の縁が 1 画素になる)。字の色を返す
+    // ---------- 釦 (鐘の形。押せる物だけの形) ----------
+    // 丸い肩・広がる裾 (左右に 1 画素)・吊る輪 (上に 2 画素)・下 2 画素の厚み。PRESS は 1 画素沈む (厚みが 1 画素になる)。
+    // 絵は箱の外に 1 画素 (裾) と上に 2 画素 (輪) はみ出す。当たり判定は箱のまま。字の色を返す
     public static int button(GuiGraphics g, Font font, int x, int y, int w, int h, Component label, boolean primary, int state, Accent ac) {
         Pal p = pal();
         int[] c = buttonColors(p, primary, state);
         boolean press = state == PRESS;
-        int yy = y + (press ? 1 : 0);
-        int hh = h - (press ? 1 : 0);
-        int lipRows = state == FLAT ? 0 : press ? 1 : 2;
-        String name = "plate_btn_" + w + "x" + hh + "_" + (primary ? "p" : "s") + state;
-        Paper.draw(g, name, "", x, yy, w, hh, s -> body(s, w, hh, c[0], press ? mix(c[0], 0xFF000000, 0.25f) : c[1], c[2], lipRows, c[3]));
+        boolean off = state == FLAT;
+        String name = "plate_bellbtn_" + w + "x" + h + "_" + (primary ? "p" : "s") + state;
+        Paper.draw(g, name, "", x - 1, y - 2, w + 2, h + 2, s -> paintBell(s, w, h, press, off, c));
         if (label != null) {
+            int bh = h - 2;
+            int top = y + (press ? 1 : 0);
+            int ty = top + Math.max(1, (bh - 8) / 2 + 1);
             int tw = font.width(label);
-            g.drawString(font, label, x + (w - tw) / 2, yy + (hh - lipRows - 7) / 2 + (press ? 1 : 0), 0xFF000000 | c[4], false);
+            int room = w - 4;
+            if (tw <= room) {
+                g.drawString(font, label, x + (w - tw) / 2, ty, 0xFF000000 | c[4], false);
+            } else {
+                FitText.draw(g, font, label, x + 2, ty, room, 0xFF000000 | c[4], false);
+            }
         }
         return c[4];
     }
 
-    // {地, 上の光, 下の縁, 外の線, 字 (RGB)}
+    // 鐘の絵 (紙の座標: 箱の左上が (1, 2))
+    private static void paintBell(Paper.Sheet s, int w, int h, boolean press, boolean off, int[] c) {
+        int ox = 1;
+        int oy = 2 + (press ? 1 : 0);
+        int bh = h - 2;
+        int sh = Math.min(3, w / 5);
+        int[] ins = new int[bh];
+        for (int j = 0; j < bh; j++) {
+            ins[j] = j == 0 ? sh : j == 1 ? Math.min(1, sh) : j == bh - 1 ? -1 : 0;
+        }
+        // 厚み (押せないものは平ら)
+        if (!off) {
+            int lip = press ? 1 : 2;
+            s.rect(ox - 1, oy + bh, w + 2, lip, c[5]);
+        }
+        for (int j = 0; j < bh; j++) {
+            int d = ins[j];
+            s.rect(ox + d, oy + j, w - 2 * d, 1, c[2]);
+            if (j > 0 && j < bh - 1) {
+                int in = Math.max(d + 1, ins[j - 1]);
+                s.rect(ox + in, oy + j, w - 2 * in, 1, j == 1 ? c[1] : c[0]);
+            }
+        }
+        // 吊る輪
+        if (!off) {
+            int lx = ox + w / 2 - 2;
+            s.rect(lx, oy - 2, 4, 2, c[2]);
+            s.rect(lx + 1, oy - 2, 2, 1, c[1]);
+        }
+    }
+
+    // {地, 上の光, 縁, (未使用), 字 (RGB), 厚み}
     private static int[] buttonColors(Pal p, boolean primary, int state) {
         if (state == FLAT) {
-            return new int[] {p.well, p.well, p.well, 0xFF1C202C, p.dim};
+            return new int[] {0xFF151821, 0xFF151821, 0xFF2A3044, 0, p.dim, 0};
         }
         boolean hot = state == HOVER;
         if (primary) {
-            int b = mix(p.f, p.fHi, hot ? 0.62f : 0.28f);
-            return new int[] {b, mix(p.fHi, 0xFFFFFFFF, hot ? 0.55f : 0.30f), p.fLo, hot ? 0xFFFFF2D0 : p.outline, 0x2A1808};
+            int face = hot ? mix(p.f, p.fHi, 0.45f) : p.f;
+            return new int[] {face, hot ? mix(p.fHi, 0xFFFFFFFF, 0.35f) : p.fHi, p.fDeep, 0, 0x2A1808, 0xFF2E1A0E};
         }
-        return new int[] {hot ? 0xFF343C56 : 0xFF2A3044, hot ? 0xFF4A5674 : 0xFF3E4864, 0xFF151924, hot ? p.fHi : p.outline, p.text};
+        int face = hot ? 0xFF3C4459 : 0xFF2C3242;
+        return new int[] {face, hot ? 0xFF59627C : 0xFF454D63, hot ? p.f : p.fDeep, 0, p.text, 0xFF2E1A0E};
     }
 
-    // つまみ (選んだものは灯った升、ほかは沈んだ升)
+    // つまみ: 厚みなし。字と、選んだものだけ下の線
     public static void tab(GuiGraphics g, Font font, int x, int y, int w, int h, Component label, boolean on, boolean hover) {
-        int state = on ? ON : hover ? HOVER : REST;
-        tile(g, x, y - (on ? 1 : 0), w, h + (on ? 1 : 0), state, GOLD);
-        int rgb = tileInk(state, GOLD);
-        int tw = Math.min(font.width(label), w - 4);
-        FitText.draw(g, font, label, x + (w - tw) / 2, y + (h - 9) / 2, w - 4, 0xFF000000 | rgb, false);
-    }
-
-    // 品を立てる窓 (店の右上): 欄の中に淡い光と石の台
-    public static void plinth(GuiGraphics g, int x, int y, int w, int h, Accent ac) {
         Pal p = pal();
-        Paper.draw(g, "plate_plinth_" + w + "x" + h + "_" + Integer.toHexString(ac.mid()), "", x, y, w, h, s -> {
-            int[] ramp = {p.well, mix(p.well, ac.mid(), 0.07f), mix(p.well, ac.mid(), 0.14f), mix(p.well, ac.mid(), 0.22f), mix(p.well, ac.mid(), 0.31f)};
-            float cx = w / 2f;
-            float cy = h * 0.46f;
-            for (int j = 0; j < h; j++) {
-                for (int i = 0; i < w; i++) {
-                    float dx = (i - cx) / (w * 0.55f);
-                    float dy = (j - cy) / (h * 0.62f);
-                    s.px(i, j, dither(ramp, Math.max(0f, 1f - (float) Math.sqrt(dx * dx + dy * dy)), i, j));
-                }
-            }
-            // 石の台 (二段)
-            int top = h - 19;
-            int stone = mix(p.well, 0xFFB8B2A0, 0.42f);
-            int hi = mix(stone, 0xFFFFFFFF, 0.30f);
-            int lo = mix(stone, 0xFF000000, 0.45f);
-            int w1 = Math.min(w - 24, 84);
-            int x1 = (w - w1) / 2;
-            s.rect(x1, top, w1, 6, stone);
-            s.rect(x1, top, w1, 1, hi);
-            s.rect(x1, top + 5, w1, 1, lo);
-            s.rect(x1 - 6, top + 6, w1 + 12, 8, mix(stone, 0xFF000000, 0.18f));
-            s.rect(x1 - 6, top + 6, w1 + 12, 1, stone);
-            s.rect(x1 - 6, top + 13, w1 + 12, 1, lo);
-            for (int i = x1 - 6 + 9; i < x1 + w1 + 6; i += 14) {
-                s.rect(i, top + 7, 1, 6, lo);
-            }
-            s.rect(0, top + 14, w, h - top - 14, mix(p.well, 0xFF000000, 0.35f));
-            s.rect(0, top + 14, w, 1, mix(p.well, ac.mid(), 0.25f));
-            ring(s, 0, 0, w, h, p.wellTL, p.wellBR);
-        });
-    }
-
-    // 釦の上を斜めに渡る光 (t = 0..1 で左から右へ。釦の地の中だけ)
-    public static void shine(GuiGraphics g, int x, int y, int w, int h, float t) {
-        if (t <= 0f || t >= 1f) {
-            return;
-        }
-        int lead = x + Math.round(t * (w + h + 8)) - 4;
-        for (int j = 1; j < h - 3; j++) {
-            int x0 = Math.max(x + 1, lead - j - 5);
-            int x1 = Math.min(x + w - 1, lead - j);
-            if (x1 > x0) {
-                g.fill(x0, y + j, x1, y + j + 1, 0x50FFFFFF);
-            }
+        int tw = Math.min(font.width(label), w - 2);
+        int tx = x + (w - tw) / 2;
+        int ty = y + Math.max(0, (h - 11) / 2);
+        int rgb = on ? p.head : hover ? p.text : p.soft;
+        FitText.draw(g, font, label, tx, ty, w - 2, 0xFF000000 | rgb, false);
+        if (on) {
+            g.fill(tx - 1, ty + 10, tx + tw + 1, ty + 11, 0xFF000000 | p.head);
         }
     }
 
@@ -606,9 +624,14 @@ public final class Plate {
 
         @Override
         protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            int state = !active ? FLAT : isHovered() ? HOVER : REST;
+            int state = !active ? FLAT : isHovered() ? (pressed() ? PRESS : HOVER) : REST;
             button(g, net.minecraft.client.Minecraft.getInstance().font, getX(), getY(), getWidth(), getHeight(), getMessage(), primary, state, NEUTRAL);
         }
+    }
+
+    // 左の釦を押している間か (釦の 1 画素の沈み)
+    public static boolean pressed() {
+        return net.minecraft.client.Minecraft.getInstance().mouseHandler.isLeftPressed();
     }
 
     // ---------- 小さな札・目盛り ----------
@@ -637,7 +660,7 @@ public final class Plate {
         }
     }
 
-    // 縁を走る光 (板の縁から inset 画素入った輪の上を、u = 0..1 で一周。尾は len 画素)
+    // 縁を走る光 (HUD の技の枠が使えるようになった一度きりの合図だけ。画面では使わない)。u = 0..1 で一周、尾は len 画素
     public static void runLight(GuiGraphics g, int x, int y, int w, int h, int inset, float u, int len, int rgb) {
         int rw = w - inset * 2;
         int rh = h - inset * 2;

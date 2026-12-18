@@ -1,0 +1,170 @@
+# 重さを測る (本番の形): python -X utf8 tools/dev/prod_client.py ~/skyabyss_prod/client --script tools/shots/perf_prod.txt --perf
+# 記録の PERF の行 (FPS・p99・mspt・区画を読んだ数と ms) と、場面ごとの perf_<名前>.jfr (python -X utf8 -I tools/dev/jfr_top.py) を見る
+# 毎回新しい大陸の世界で測る (世界のフォルダ perf を消してから流す)
+world perf continent
+size 1600 900
+timeout 1500
+guiscale 2
+render 12
+echo world_joined
+
+# 1. 生まれた所 (地形を作る重さ: 入った直後から 15 秒)
+perf 300 spawn_load
+waitchunks 1200
+perf 200 spawn_idle
+
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doWeatherCycle false
+cmd gamemode spectator
+
+# 2. 町 (作り込んだ地形の区画を読む)
+cmd skyabyss townflag goto whale
+perf 300 town_load
+waitchunks 1200
+perf 200 town_idle
+
+# 3. 新しい地形の中を進む (600 ブロック先へ跳んで作らせる)
+cmd tp @s ~600 ~40 ~
+perf 300 travel_load
+waitchunks 1200
+perf 200 travel_idle
+
+# 4. ボス 2 体 (低ポリの大きい模型: あいだの塔の主・岩鯨の心臓。落ちる月は塔の外では消える)。サバイバルで狙わせる (耐性で倒れない)
+cmd skyabyss townflag goto whale
+waitchunks 1200
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd effect give @s minecraft:regeneration infinite 255 true
+cmd execute at @s run summon skyabyss:tower_master ^ ^ ^14
+cmd execute at @s run summon skyabyss:stone_whale_heart ^8 ^ ^16
+wait 40
+perf 200 bosses
+cmd kill @e[type=skyabyss:tower_master]
+cmd kill @e[type=skyabyss:stone_whale_heart]
+
+# 5. ふつうの敵 24 体
+cmd execute at @s run summon skyabyss:bandit ^-4 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^-2 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^0 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^2 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^4 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^6 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^-4 ^ ^13
+cmd execute at @s run summon skyabyss:bandit ^-2 ^ ^13
+cmd execute at @s run summon skyabyss:bandit ^0 ^ ^13
+cmd execute at @s run summon skyabyss:bandit ^2 ^ ^13
+cmd execute at @s run summon skyabyss:bandit ^4 ^ ^13
+cmd execute at @s run summon skyabyss:bandit ^6 ^ ^13
+cmd execute at @s run summon skyabyss:bandit ^-4 ^ ^16
+cmd execute at @s run summon skyabyss:bandit ^-2 ^ ^16
+cmd execute at @s run summon skyabyss:bandit ^0 ^ ^16
+cmd execute at @s run summon skyabyss:bandit ^2 ^ ^16
+cmd execute at @s run summon skyabyss:bandit ^4 ^ ^16
+cmd execute at @s run summon skyabyss:bandit ^6 ^ ^16
+cmd execute at @s run summon skyabyss:bandit ^-4 ^ ^19
+cmd execute at @s run summon skyabyss:bandit ^-2 ^ ^19
+cmd execute at @s run summon skyabyss:bandit ^0 ^ ^19
+cmd execute at @s run summon skyabyss:bandit ^2 ^ ^19
+cmd execute at @s run summon skyabyss:bandit ^4 ^ ^19
+cmd execute at @s run summon skyabyss:bandit ^6 ^ ^19
+wait 40
+perf 200 foes24
+
+# 6. 技を続けて撃つ (敵 24 体に向けて。弓 → 戦士)
+cmd skyabyss level set @p 30
+cmd skyabyss job choose archer
+cmd item replace entity @s weapon.mainhand with minecraft:bow
+cmd skyabyss skill forget @s
+cmd skyabyss skill learn @s far_shot 1
+cmd skyabyss skill learn @s hawk_eye 1
+cmd skyabyss skill learn @s bow_spirit 2
+cmd skyabyss skill slot @s 1 bow_spirit
+cmd skyabyss skill slot @s 2 cloud_pierce
+perfstart
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 1
+wait 10
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill cast @s 2
+wait 10
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 1
+wait 10
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill cast @s 2
+wait 10
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 1
+wait 10
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill cast @s 2
+wait 10
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 1
+wait 10
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill cast @s 2
+wait 10
+perfend skills_archer
+cmd execute at @s run summon skyabyss:bandit ^-4 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^-2 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^0 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^2 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^4 ^ ^10
+cmd execute at @s run summon skyabyss:bandit ^6 ^ ^10
+cmd skyabyss job choose warrior
+cmd item replace entity @s weapon.mainhand with skyabyss:storm_sword
+cmd skyabyss skill forget @s
+cmd skyabyss skill points @s 40
+cmd skyabyss skill learn @s titan_cleave 3
+cmd skyabyss skill learn @s rock_call 2
+cmd skyabyss skill slot @s 1 titan_cleave
+cmd skyabyss skill slot @s 2 rock_call
+perfstart
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 1
+wait 15
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 2
+wait 15
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 1
+wait 15
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 2
+wait 15
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 1
+wait 15
+cmd skyabyss skill cooldowns @s
+cmd skyabyss skill mana @s full
+cmd skyabyss skill cast @s 2
+wait 15
+perfend skills_warrior
+cmd kill @e[type=skyabyss:bandit]
+wait 20
+
+# 7. HUD と地図・技の画面
+hud on
+perf 100 hud
+open travel_map
+wait 20
+perf 100 map
+close
+open skills
+wait 20
+perf 100 skills_screen
+close
+wait 10
+quit

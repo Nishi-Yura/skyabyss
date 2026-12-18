@@ -28,7 +28,7 @@ public class TowerMaster extends CloudMob {
     private boolean shielded;
 
     public TowerMaster(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "rake", "flense", "clap", "breath", "sigil", "beams", "stars", "arrows", "roar", "stoke", "palm", "moon", "bow", "hurt", "death");
+        super(type, level, ID, "rake", "flense", "clap", "breath", "sigil", "beams", "stars", "arrows", "roar", "stoke", "palm", "moon", "bow", "hurt", "death", "notice", "fidget");
         this.xpReward = 0;
         setNoGravity(true);
         setPersistenceRequired();
@@ -105,6 +105,18 @@ public class TowerMaster extends CloudMob {
         yHeadRot = 0f;
         setXRot(0f);
         setDeltaMovement(Vec3.ZERO);
+    }
+
+    // 当たりが 44×56×44 (約 10 万ブロック) あるので、バニラの毎 tick の「当たりの中の水を調べて押す」と「動く (0 でも中のブロックを全部見る)」が、
+    // クライアントとサーバーの両方で 1 tick に数 ms ずつかかっていた (描く側の 4 割)。主は動かない (重さなし・速さ 0・押し返し無効・毎 tick 速さ 0)
+    // ので、水の押しと動きを飛ばす。人を押し出す (Mob.aiStep の pushEntities) はそのまま
+    @Override
+    protected boolean updateInWaterStateAndDoFluidPushing() {
+        return false;
+    }
+
+    @Override
+    public void travel(net.minecraft.world.phys.Vec3 travelVector) {
     }
 
     @Override

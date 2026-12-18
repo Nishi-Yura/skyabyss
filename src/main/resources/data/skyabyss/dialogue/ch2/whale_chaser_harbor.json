@@ -74,6 +74,15 @@
             "is": "active",
             "stage": "report"
           }
+        },
+        {
+          "type": "not",
+          "of": {
+            "type": "quest",
+            "quest": "main_thunder",
+            "is": "active",
+            "stage": "prepare"
+          }
         }
       ]
     },

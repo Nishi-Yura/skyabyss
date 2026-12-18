@@ -19,13 +19,12 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import jp.revati.skyabyss.client.ui.Paper;
 
 // 巡りの報いの幕 (endgame/CircuitCamps.Reward。巡り路を終えたとき)。Wynncraft のルートランの報いの箱のように、
-// 中央の箱が揺れて、引いた品を一つずつ札へ出す。階級が高いほど揺れが長く強く、箱の後ろの階級の色の紙の菱が大きく育つ (ヒロイック・神器は音も大きい)。
+// 中央の箱が揺れて、引いた品を一つずつ札へ出す。階級が高いほど揺れが長く強く、箱の後ろの階級の色の菱が大きく育つ (ヒロイック・神器は音も大きい)。
 // 押す (か Space) と残りを全部出す。品はもう旅袋に入っている (幕は見せるだけ)。Esc で閉じる。
-// 組み方は選ぶ類の「三枚を扇に」(client/ui/PickStage。docs/design/56 の 2.1) の舞台: 左上に題と野営地・印・鐘銭。
-// 出た品は少し傾けた生成りの札 (下から 9 枚ずつ詰める。影は階級の色 = 意味の色を黒の側に)。出た瞬間の札は桃色で持ち上がる。下の山の上に数と手引き
+// 組み方は選ぶ画面の PA (client/ui/PickStage): 世界の上に、左上に題と野営地・印・鐘銭 (縁取りの字)。
+// 出た品は皮の札 (下から 9 枚ずつ詰める。傾けない。影は階級の色)。出た瞬間の札と指した札は持ち上がり縁が差し色。左下に数と手引き
 public class CircuitRewardScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
     private static final int W = PickStage.W;
     private static final int H = PickStage.H;
@@ -162,7 +161,7 @@ public class CircuitRewardScreen extends Screen implements jp.revati.skyabyss.cl
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        PickStage.dim(g, width, height);
     }
 
     @Override
@@ -190,9 +189,7 @@ public class CircuitRewardScreen extends Screen implements jp.revati.skyabyss.cl
             shake = k * (next.atLeast(GearTier.HEROIC) ? 3.5f : next.atLeast(GearTier.EPIC) ? 2.2f : 1.2f);
             int max = next.atLeast(GearTier.HEROIC) ? 40 : next.atLeast(GearTier.EPIC) ? 32 : 24;
             int r = 2 * Math.round((8 + k * (max - 8)) / 2f);
-            float cx = W / 2f;
-            Paper.cut(g, "reward_burst", new float[] {cx, chestCy - r, cx + r, chestCy, cx, chestCy + r, cx - r, chestCy},
-                    0xFF000000 | next.rgb(), Paper.BLACK_LO, 3, 3);
+            PickStage.diamond(g, W / 2, chestCy, r, 0xFF000000 | next.rgb());
         }
         float sx = (float) Math.sin((t + partialTick) * 2.1) * shake;
         float sy = (float) Math.cos((t + partialTick) * 2.7) * shake * 0.5f;
@@ -205,10 +202,12 @@ public class CircuitRewardScreen extends Screen implements jp.revati.skyabyss.cl
         hovered = ItemStack.EMPTY;
         for (int i = 0; i < items().size(); i++) {
             int[] s = slot(i);
-            float ang = ((i * 5) % 7 - 3) * 1.3f;
+            jp.revati.skyabyss.client.ui.PlaceSkin skin = PickStage.skin();
             if (i >= shown) {
-                // まだの札は伏せた灰の紙
-                Paper.cut(g, "reward_slot" + i, Paper.rotRect(s[0] + SLOT / 2f, s[1] + SLOT / 2f, SLOT - 6, SLOT - 6, ang), Paper.GREY_LO, 0, 0, 0);
+                // まだの札は伏せた小さな升 (皮の面を沈めた色)
+                jp.revati.skyabyss.client.ui.PlaceSkin.rounded(g, s[0] + 3, s[1] + 3, SLOT - 6, SLOT - 6, 2, skin.edge);
+                jp.revati.skyabyss.client.ui.PlaceSkin.rounded(g, s[0] + 4, s[1] + 4, SLOT - 8, SLOT - 8, 2,
+                        jp.revati.skyabyss.client.inventory.GearPanel.mixRgb(skin.card, skin.edge, 0.5f));
                 continue;
             }
             ItemStack st = items().get(i);
@@ -216,8 +215,9 @@ public class CircuitRewardScreen extends Screen implements jp.revati.skyabyss.cl
             boolean on = mx >= s[0] && mx < s[0] + SLOT && my >= s[1] && my < s[1] + SLOT;
             boolean fresh = i == flashSlot && flash > 0;
             int lift = fresh || on ? 2 : 0;
-            Paper.cut(g, "reward_slot" + i, Paper.rotRect(s[0] + SLOT / 2f, s[1] + SLOT / 2f - lift, SLOT, SLOT, ang), fresh || on ? Paper.PINK : Paper.CREAM,
-                    rgb, 2, 3 + lift);
+            // 影は階級の色
+            jp.revati.skyabyss.client.ui.PlaceSkin.rounded(g, s[0] + 2, s[1] + 2, SLOT, SLOT, 3, rgb & 0xFFFFFF);
+            skin.card(g, s[0], s[1] - lift, SLOT, SLOT, fresh || on, false, 40 + i);
             g.pose().pushPose();
             g.pose().translate(s[0] + 3, s[1] + 3 - lift, 0);
             g.pose().scale(1.5f, 1.5f, 1f);

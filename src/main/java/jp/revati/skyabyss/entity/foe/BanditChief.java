@@ -30,7 +30,7 @@ public class BanditChief extends ContinentFoe {
     private int lastShout = -SHOUT_EVERY / 2;
 
     public BanditChief(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bandit_chief", MobSounds.BANDIT_CHIEF_AMBIENT, MobSounds.BANDIT_CHIEF_HURT, MobSounds.BANDIT_CHIEF_DEATH, "sweep", "shout", "hurt", "death");
+        super(type, level, "bandit_chief", MobSounds.BANDIT_CHIEF_AMBIENT, MobSounds.BANDIT_CHIEF_HURT, MobSounds.BANDIT_CHIEF_DEATH, "sweep", "shout", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

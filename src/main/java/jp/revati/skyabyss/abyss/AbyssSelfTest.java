@@ -362,7 +362,7 @@ public final class AbyssSelfTest {
 
     private static void assets() {
         for (String id : AbyssSetup.legends()) {
-            check(AbyssSelfTest.class.getResource("/assets/skyabyss/textures/item/" + id + ".png") != null, "no texture for " + id);
+            check(AbyssSelfTest.class.getResource("/assets/skyabyss/textures/item/" + id + ".png") != null || jp.revati.skyabyss.item.GearIcon.drawn3d(id), "no texture for " + id);
             check(AbyssSelfTest.class.getResource("/assets/skyabyss/models/item/" + id + ".json") != null, "no model for " + id);
         }
     }

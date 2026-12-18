@@ -1,0 +1,35 @@
+{
+  "npc": "skyabyss:guest_tide_lightkeeper",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch2m_k1",
+      "if": {
+        "type": "quest",
+        "quest": "ch2/harbor_light",
+        "is": "active",
+        "stage": "keeper"
+      }
+    }
+  ],
+  "nodes": {
+    "ch2m_k1": {
+      "face": "grave",
+      "next": "ch2m_k2"
+    },
+    "ch2m_k2": {
+      "face": "neutral",
+      "next": "ch2m_k3"
+    },
+    "ch2m_k3": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}

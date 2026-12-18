@@ -1,0 +1,40 @@
+# 終章・月のボス専用の攻撃の形 13 種 (12/09。combat/prop/AttackProps.BOSS_KINDS)
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/boss_props_1209.txt
+world boss_props flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -26 -61 -14 26 -61 14 minecraft:smooth_basalt
+hud off
+fov 60
+cmd kill @e[type=!minecraft:player]
+camera minecraft:overworld 0.5 -50 24 180 24
+waitchunks
+wait 30
+cmd skyabyss dev prop founder_spire rise -18 -60 -7 200
+cmd skyabyss dev prop lamp_wick rise -9 -60 -7 200
+cmd skyabyss dev prop pilgrim_gaze rise 0 -60 -7 200
+cmd skyabyss dev prop bell_toll rise 9 -60 -7 200
+cmd skyabyss dev prop full_pillar rise 18 -60 -7 200
+cmd skyabyss dev prop moon_sickle rise -13 -60 0 200
+cmd skyabyss dev prop plume_quill rise -4 -60 0 200
+cmd skyabyss dev prop founder_moon rise 4 -60 0 200
+cmd skyabyss dev prop core_moon rise 13 -60 0 200
+cmd skyabyss dev prop lamp_drop fall -13 -60 7 6 10 200
+cmd skyabyss dev prop pilgrim_tear fall -4 -60 7 6 10 200
+cmd skyabyss dev prop moon_orb fall 4 -60 7 6 10 200
+cmd skyabyss dev prop mirror_shard fall 13 -60 7 6 10 200
+wait 10
+shot rise_early
+wait 14
+shot settled

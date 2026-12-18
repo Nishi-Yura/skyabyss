@@ -48,7 +48,7 @@ public class CinderMite extends EmberMob {
     private int touchCooldown;
 
     public CinderMite(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "cinder_mite", "attack");
+        super(type, level, "cinder_mite", "attack", "notice", "fidget");
         this.xpReward = 1;
     }
 

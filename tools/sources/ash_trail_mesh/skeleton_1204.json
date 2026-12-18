@@ -1,0 +1,96 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "prints",
+    "parent": "root",
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     2.2,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     2.6,
+     -4
+    ]
+   },
+   {
+    "name": "leg_l1",
+    "parent": "body",
+    "pivot": [
+     1.6,
+     1.6,
+     -2
+    ]
+   },
+   {
+    "name": "leg_r1",
+    "parent": "body",
+    "pivot": [
+     -1.6,
+     1.6,
+     -2
+    ]
+   },
+   {
+    "name": "leg_l2",
+    "parent": "body",
+    "pivot": [
+     1.6,
+     1.6,
+     2
+    ]
+   },
+   {
+    "name": "leg_r2",
+    "parent": "body",
+    "pivot": [
+     -1.6,
+     1.6,
+     2
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "body",
+    "pivot": [
+     2,
+     2.4,
+     -2
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "body",
+    "pivot": [
+     -2,
+     2.4,
+     -2
+    ]
+   }
+  ]
+ }
+}

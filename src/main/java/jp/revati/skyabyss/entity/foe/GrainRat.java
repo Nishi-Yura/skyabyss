@@ -21,7 +21,7 @@ public class GrainRat extends ContinentFoe {
     public static final int END = WARN + 12;
 
     public GrainRat(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "grain_rat", MobSounds.GRAIN_RAT_AMBIENT, MobSounds.GRAIN_RAT_HURT, MobSounds.GRAIN_RAT_DEATH, "bite", "hurt", "death");
+        super(type, level, "grain_rat", MobSounds.GRAIN_RAT_AMBIENT, MobSounds.GRAIN_RAT_HURT, MobSounds.GRAIN_RAT_DEATH, "bite", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

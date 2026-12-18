@@ -14,7 +14,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import jp.revati.skyabyss.client.ui.Paper;
 
 // 封の箱の欄 (旅袋のつまみの四つ目。docs/design/52 の 7 章・00 の 310)。持っている封の箱を種類ごとに見る画面 (開けるのは町の封切り師)。
 // 押すと一つ (シフトで全部) 持ち物へ取り出せる (落とす・仲間に渡すため。BoxNetwork.TakeOut)。
@@ -22,7 +21,8 @@ import jp.revati.skyabyss.client.ui.Paper;
 //   左の板: 重ねた箱の名前と数。右の板: 手引き。持ち物と同じ組み方 (client/inventory/GearPanel。docs/design/56 の 4 章)
 public class BoxPouchScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
     static final int W = GearPanel.W, H = GearPanel.H;
-    static final int GOLD = 0xFF000000 | Paper.ON_BLACK_PINK, TEXT = 0xFF000000 | Golden.TEXT, DIM = 0xFF000000 | Paper.ON_BLACK_SOFT;
+    // 皮 (色・面の材料) は自分の立つ場所で替わる (client/ui/PlaceSkin.here。持ち物 ID と同じ箱とつまみ)
+    private jp.revati.skyabyss.client.ui.PlaceSkin skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
     static final int CORE_H = 180;
     private static final Golden.Box LEFT = GearPanel.left(CORE_H);
     private static final Golden.Box RIGHT = GearPanel.right(CORE_H);
@@ -66,7 +66,25 @@ public class BoxPouchScreen extends Screen implements jp.revati.skyabyss.client.
 
     @Override
     protected void init() {
-        GearPanel.addTabs(this::addRenderableWidget, this::left, this::top, 2);
+        skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
+        GearPanel.addTabs(this::addRenderableWidget, this::left, this::top, 2, () -> skin);
+    }
+
+    // 撮影用: 皮を替える (client/dev/ShotRunner の shopskin)
+    public void showSkin(String key) {
+        skin = jp.revati.skyabyss.client.ui.PlaceSkin.of(key);
+    }
+
+    private int ink() {
+        return 0xFF000000 | skin.ink;
+    }
+
+    private int soft() {
+        return 0xFF000000 | skin.soft;
+    }
+
+    private int acc() {
+        return 0xFF000000 | skin.acc;
     }
 
     @Override
@@ -87,24 +105,25 @@ public class BoxPouchScreen extends Screen implements jp.revati.skyabyss.client.
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         // 他のつまみ (持ち物・装飾・旅袋) は AbstractContainerScreen の暗い幕だけ。素の Screen の暈し + 明るい幕を使うと、この欄だけ背景が明るくなる (2026-11-11 の声)
-        renderTransparentBackground(g);
+        // 世界は見せたまま、少しだけ沈める (持ち物 ID と同じ)
+        g.fill(0, 0, width, height, 0x40080A10);
         int px = left(), py = top();
         g.pose().pushPose();
         g.pose().translate(px, py, 0);
-        GearPanel.panels(g, CORE_H);
+        GearPanel.panels(g, CORE_H, skin);
         // 右の板: 手引き
         int hy = RIGHT.y() + GearPanel.PAD + 1;
         for (var line : font.split(Component.translatable("skyabyss_box.pouch.hint"), RIGHT.w() - 2 * GearPanel.PAD)) {
-            g.drawString(font, line, RIGHT.x() + GearPanel.PAD, hy, DIM, false);
+            g.drawString(font, line, RIGHT.x() + GearPanel.PAD, hy, soft(), false);
             hy += Golden.ROW;
         }
         g.pose().popPose();
         int x = px + DX, y = py + DY;
-        g.drawString(font, Component.translatable("skyabyss_box.pouch.titan"), x + X0, y + 19, Paper.ON_BLACK_HI, false);
-        g.drawString(font, Component.translatable("skyabyss_box.pouch.rarity"), x + X0, y + 52, Paper.ON_BLACK_HI, false);
+        g.drawString(font, Component.translatable("skyabyss_box.pouch.titan"), x + X0, y + 19, acc(), false);
+        g.drawString(font, Component.translatable("skyabyss_box.pouch.rarity"), x + X0, y + 52, acc(), false);
         for (int b = 0; b < 5; b++) {
             String n = NUMERALS[b];
-            g.drawString(font, n, x + BAND_X + b * PITCH + (16 - font.width(n)) / 2, y + 58, DIM, false);
+            g.drawString(font, n, x + BAND_X + b * PITCH + (16 - font.width(n)) / 2, y + 58, soft(), false);
         }
         for (int r = 0; r < TIERS.length; r++) {
             g.drawString(font, Component.translatable(TIERS[r].translationKey()), x + X0, y + 73 + r * 19, 0xFF000000 | TIERS[r].rgb(), false);
@@ -113,9 +132,9 @@ public class BoxPouchScreen extends Screen implements jp.revati.skyabyss.client.
         for (Spot s : spots) {
             int n = count(s.kind());
             int sx = x + s.x(), sy = y + s.y();
-            Golden.slot(g, sx - 1, sy - 1, 18);
+            GearPanel.slot(g, skin, sx - 1, sy - 1);
             if (n > 0) {
-                Paper.edge(g, sx - 1, sy - 1, sx + 17, sy + 17, 0xFF3A4054);
+                GearPanel.slotEdge(g, sx - 1, sy - 1, GearPanel.mixRgb(skin.face, skin.ink, 0.35f));
             }
             g.renderItem(stack(s.kind()), sx, sy);
             if (n <= 0) {
@@ -141,19 +160,19 @@ public class BoxPouchScreen extends Screen implements jp.revati.skyabyss.client.
             for (Spot t : spots) {
                 total += count(t.kind());
             }
-            g.drawString(font, title, x, y, GOLD, false);
-            g.drawString(font, Component.translatable("skyabyss_box.screen.count", total), x, y + Golden.ROW, total > 0 ? TEXT : DIM, false);
+            g.drawString(font, title, x, y, acc(), false);
+            g.drawString(font, Component.translatable("skyabyss_box.screen.count", total), x, y + Golden.ROW, total > 0 ? ink() : soft(), false);
             return;
         }
         Component text = stack(s.kind()).getHoverName();
-        int color = s == null ? DIM : 0xFF000000 | SealedBoxItem.color(s.kind());
+        int color = s == null ? soft() : 0xFF000000 | SealedBoxItem.color(s.kind());
         for (var line : font.split(text, w)) {
             g.drawString(font, line, x, y, color, false);
             y += Golden.ROW;
         }
         if (s != null) {
             int n = count(s.kind());
-            g.drawString(font, Component.translatable("skyabyss_box.screen.count", n), x, y, n > 0 ? TEXT : DIM, false);
+            g.drawString(font, Component.translatable("skyabyss_box.screen.count", n), x, y, n > 0 ? ink() : soft(), false);
         }
     }
 

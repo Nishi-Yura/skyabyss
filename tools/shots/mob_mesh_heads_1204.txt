@@ -1,0 +1,101 @@
+# heads 1204: king and lord heads rebuilt (front, face, 3/4 face)
+world mob_mesh_heads flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd skyabyss abyss boss king_ash 0 - 40 9
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot hd_ash_front
+camera 0.5 -55.2 7.0 180 4
+wait 10
+shot hd_ash_face
+camera 4.5 -55.2 5.5 145 4
+wait 10
+shot hd_ash_face34
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd skyabyss abyss boss king_salt 0 - 40 9
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot hd_salt_front
+camera 0.5 -55.2 7.0 180 4
+wait 10
+shot hd_salt_face
+camera 4.5 -55.2 5.5 145 4
+wait 10
+shot hd_salt_face34
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd skyabyss abyss boss king_shadow 0 - 40 9
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot hd_shadow_front
+camera 0.5 -55.2 7.0 180 4
+wait 10
+shot hd_shadow_face
+camera 4.5 -55.2 5.5 145 4
+wait 10
+shot hd_shadow_face34
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd skyabyss abyss boss king_storm 0 - 40 9
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot hd_storm_front
+camera 0.5 -55.2 7.0 180 4
+wait 10
+shot hd_storm_face
+camera 4.5 -55.2 5.5 145 4
+wait 10
+shot hd_storm_face34
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd skyabyss abyss boss lord_rib 0 - 40 9
+camera 0.5 -57.5 11.5 180 -4
+wait 60
+shot hd_rib_front
+camera 0.5 -55.0 7.0 180 4
+wait 10
+shot hd_rib_face
+camera 4.5 -55.0 5.5 145 4
+wait 10
+shot hd_rib_face34
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10

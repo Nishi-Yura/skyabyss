@@ -53,7 +53,7 @@ public class TempleKeeper extends DungeonBoss {
 
     public TempleKeeper(EntityType<? extends Monster> type, Level level) {
         super(type, level, "temple_keeper", () -> SoundEvents.DROWNED_AMBIENT, () -> SoundEvents.DROWNED_HURT, () -> SoundEvents.DROWNED_DEATH,
-                "thrust", "pierce", "whirl", "flood", "gaze", "intro", "scream", "hurt", "death");
+                "thrust", "pierce", "whirl", "flood", "gaze", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

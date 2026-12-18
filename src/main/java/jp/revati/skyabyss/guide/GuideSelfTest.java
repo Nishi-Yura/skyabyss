@@ -780,20 +780,20 @@ public final class GuideSelfTest {
             for (String id : ChapterXpBudget.LEGACY) {
                 check(f, QuestManager.quest(id) != null, "LEGACY lists a quest that does not exist: " + id);
             }
-            // 新しい分の数え方: 一章の新しいクエスト (10 + 10 + 10。本物の支度の段と重ならない ID) を足すと数える。既存・繰り返し・ほかの章は数えない
-            // (一章の本物の支度の段 250 と洞 40・骨の坑 40 が入っているので、足せるのは 70 まで)
+            // 新しい分の数え方: 一章の新しいクエスト (1 + 1 + 1。本物の支度の段と重ならない ID) を足すと数える。既存・繰り返し・ほかの章は数えない
+            // (一章は土地のメイン 5 本 (12/17) で枠 450 のうち 445 まで使っているので、空きに収まる小さな値で数え方だけを見る)
             List<String> errors = new ArrayList<>();
             List<QuestDef> defs = new ArrayList<>();
             for (String probe : List.of("a", "b", "c")) {
-                defs.add(quest("ch1/xp_probe_" + probe, prepJson("t_xp_" + probe, 10), errors));
+                defs.add(quest("ch1/xp_probe_" + probe, prepJson("t_xp_" + probe, 1), errors));
             }
             int before = ChapterXpBudget.newQuestXp(QuestManager.all(), 1);
             int before2 = ChapterXpBudget.newQuestXp(QuestManager.all(), 2);
             restore = QuestManager.addTemporary(defs);
             int after = ChapterXpBudget.newQuestXp(QuestManager.all(), 1);
-            check(f, after - before == 30 && ChapterXpBudget.newQuestXp(QuestManager.all(), 2) == before2,
+            check(f, after - before == 3 && ChapterXpBudget.newQuestXp(QuestManager.all(), 2) == before2,
                     "the new quests were not counted (" + before + " -> " + after + ") or leaked into another chapter");
-            check(f, ChapterXpBudget.overruns(QuestManager.all()).isEmpty(), "30 more new xp in chapter 1 was flagged though the budget has room");
+            check(f, ChapterXpBudget.overruns(QuestManager.all()).isEmpty(), "3 more new xp in chapter 1 was flagged though the budget has room");
             restore.run();
             // 超えたら見つける (読み込みの検査と自己テストの両方)
             defs.add(quest("ch1/prep_extra", prepJson("t_extra", 700), errors));

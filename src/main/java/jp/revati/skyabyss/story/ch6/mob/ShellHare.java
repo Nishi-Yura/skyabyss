@@ -33,7 +33,7 @@ public class ShellHare extends MoonMob {
     static final double SLAM_RADIUS = 2.2;
 
     public ShellHare(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "slam", "attack", "hurt", "death");
+        super(type, level, ID, "slam", "attack", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
     }
 

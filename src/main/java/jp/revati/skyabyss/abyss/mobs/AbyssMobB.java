@@ -47,6 +47,21 @@ public abstract class AbyssMobB extends GuardMob {
         entityData.set(STAGE, Math.max(1, Math.min(AbyssScaling.FORM_MAX, form)));
     }
 
+    // 形を保存する (読み直しで元の姿に戻らないように。台本の撮影は summon の NBT {abyss_stage:2} で形を決める)
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putInt("abyss_stage", stage());
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("abyss_stage")) {
+            setStage(tag.getInt("abyss_stage"));
+        }
+    }
+
     // 湧いたときに一度だけ。形と HP・傷の基の値 (湧いた高さの倍率はここで決める)
     public void tune(int form, double hp, double dmg) {
         tunedY = blockPosition().getY();

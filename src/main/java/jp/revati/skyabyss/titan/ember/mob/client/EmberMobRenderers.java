@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import jp.revati.skyabyss.SkyAbyss;
 import jp.revati.skyabyss.client.entity.GearLayer;
+import jp.revati.skyabyss.client.lowpoly.LowPoly;
 import jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer;
 import jp.revati.skyabyss.titan.ember.EmberIds;
 import jp.revati.skyabyss.titan.ember.mob.AshThrall;
@@ -26,7 +27,7 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 
 // 余燼の背の敵の描画 (素材は tools/install/install_ember_mobs.py)。GeckoLib のモデルと、熾・割れ目・目を暗闇で光らせる層。
 // 灰被り: 殻のある姿と燃え上がった姿で、テクスチャ (ash_thrall / ash_thrall_flared) と見せる骨 (crust_* / flare_*) を替える。
-//         火掻き棒は別のモデル (geo/gear/ash_poker) を受け口 socket_main に付ける。
+//         火掻き棒は低ポリでは箱で模型の socket_main に組み込み済み (12/02)。キューブのときだけ別のモデル (geo/gear/ash_poker)。
 // 燠虫: 丸まっている間は脚・触角・尾肢・節の間の膜を隠す (玉の内側にしまう)。
 // 死ぬときはバニラの「横に倒れる」回転をせず、モデルの死のアニメーションで倒れる
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
@@ -46,7 +47,7 @@ public final class EmberMobRenderers {
     }
 
     // 低ポリ (client/lowpoly): 骨・アニメは GeckoLib、骨ごとのメッシュは自前。発光層 (熾・割れ目・目) は LowPolyGeoRenderer が付ける。
-    //。
+    // LowPoly.enabled = false で元のキューブの geo / GearLayer に戻る
     static class MobRenderer<T extends EmberMob> extends LowPolyGeoRenderer<T> {
         MobRenderer(EntityRendererProvider.Context ctx, String name, float shadow) {
             super(ctx, name, 1.0f);
@@ -71,6 +72,7 @@ public final class EmberMobRenderers {
     static final List<String> FLARE = List.of("flare_body", "flare_head");
 
     static final class ThrallModel extends LowPolyGeoRenderer.Model<AshThrall> {
+        private static final ResourceLocation FLARED = id("textures/entity/ash_thrall_flared.png");
         // 低ポリ: 同じメッシュ・UV で、燃え上がった姿は別のアトラス (と発光マスク)
         private static final ResourceLocation FLARED_LOW = id("textures/lowpoly/ash_thrall_flared.png");
 
@@ -80,14 +82,17 @@ public final class EmberMobRenderers {
 
         @Override
         public ResourceLocation getTextureResource(AshThrall thrall) {
-            return thrall.isFlared() ? FLARED_LOW : super.getTextureResource(thrall);
+            if (LowPoly.enabled && !LowPoly.debug) {
+                return thrall.isFlared() ? FLARED_LOW : super.getTextureResource(thrall);
+            }
+            return thrall.isFlared() && LowPoly.cubeHere(FLARED) ? FLARED : super.getTextureResource(thrall);
         }
     }
 
     static final class ThrallRenderer extends MobRenderer<AshThrall> {
         ThrallRenderer(EntityRendererProvider.Context ctx) {
             super(ctx, new ThrallModel(), EmberIds.ASH_THRALL, 0.45f);
-            addRenderLayer(GearLayer.lowPoly(this, "socket_main", "ash_poker"));
+            addRenderLayer(new GearLayer<>(this, "socket_main", "ash_poker", mob -> "idle").activeWhen(() -> !LowPoly.enabled));
         }
 
         @Override

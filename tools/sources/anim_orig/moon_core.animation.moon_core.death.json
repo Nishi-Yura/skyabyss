@@ -1,0 +1,98 @@
+{
+ "animation_length": 2.0,
+ "bones": {
+  "core": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "2.00": [
+     0,
+     -360,
+     0
+    ]
+   },
+   "position": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "2.00": [
+     0,
+     -20,
+     0
+    ]
+   },
+   "scale": {
+    "0.00": [
+     1,
+     1,
+     1
+    ],
+    "1.00": [
+     1.4,
+     1.4,
+     1.4
+    ],
+    "2.00": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "sw_nerve0": {
+   "rotation": [
+    "math.sin(query.anim_time * 51 + 0) * 9",
+    0,
+    "math.sin(query.anim_time * 42 + 70) * 9"
+   ]
+  },
+  "sw_nerve1": {
+   "rotation": [
+    "math.sin(query.anim_time * 64 + 71) * 9",
+    0,
+    "math.sin(query.anim_time * 53 + 141) * 9"
+   ]
+  },
+  "sw_nerve2": {
+   "rotation": [
+    "math.sin(query.anim_time * 58 + 142) * 9",
+    0,
+    "math.sin(query.anim_time * 48 + 212) * 9"
+   ]
+  },
+  "sw_nerve3": {
+   "rotation": [
+    "math.sin(query.anim_time * 53 + 213) * 9",
+    0,
+    "math.sin(query.anim_time * 44 + 283) * 9"
+   ]
+  },
+  "sw_nerve4": {
+   "rotation": [
+    "math.sin(query.anim_time * 65 + 284) * 9",
+    0,
+    "math.sin(query.anim_time * 54 + 354) * 9"
+   ]
+  },
+  "sw_nerve5": {
+   "rotation": [
+    "math.sin(query.anim_time * 60 + 355) * 9",
+    0,
+    "math.sin(query.anim_time * 50 + 65) * 9"
+   ]
+  },
+  "sw_nerve6": {
+   "rotation": [
+    "math.sin(query.anim_time * 55 + 66) * 9",
+    0,
+    "math.sin(query.anim_time * 45 + 136) * 9"
+   ]
+  }
+ },
+ "loop": "hold_on_last_frame"
+}

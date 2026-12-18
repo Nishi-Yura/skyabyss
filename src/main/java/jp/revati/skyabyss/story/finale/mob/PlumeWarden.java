@@ -38,7 +38,7 @@ public class PlumeWarden extends CloudMob {
     static final double PUSH = 1.5;
 
     public PlumeWarden(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "charge", "hurt", "death");
+        super(type, level, ID, "charge", "hurt", "death", "notice", "fidget");
         this.xpReward = 15;
     }
 

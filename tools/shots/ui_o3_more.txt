@@ -1,0 +1,121 @@
+# 店の類の残り (掲示板 BoardScreen・厩舎 MountShopScreen・取引所 TradeScreen) を O3「吹き出しと品の札」で (docs/design/56 の 2.1)
+# SKYABYSS_UI_SKIN=a SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_o3_more.txt -PshotsName=land_mains
+world land_mains continent
+size 1920 1080
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+hud on
+cmd spreadplayers -120 -760 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 100
+chat clear
+cmd execute at @e[type=skyabyss:attendant,limit=1,sort=nearest,nbt={Role:"tool_merchant"}] run tp @p ~ ~ ~2.8 180 12
+wait 20
+chat clear
+
+open board_demo
+wait 30
+shot o3_board
+click 312 73
+wait 10
+shot o3_board_pick
+close
+wait 4
+open mount_demo
+wait 30
+shot o3_mount
+close
+wait 4
+# 取引所: 出すの札にする持ち物を持たせる。押す所は GUI 座標 (札 1 段目 y 77、列 x 270/315/360/405。選択肢 x 352、行 y 186/200/218)
+cmd clear @s
+cmd give @s minecraft:iron_ingot 20
+cmd give @s minecraft:amethyst_shard 6
+cmd give @s minecraft:bread 10
+cmd give @s minecraft:copper_ingot 12
+cmd give @s minecraft:gold_ingot 5
+cmd give @s minecraft:string 30
+cmd give @s minecraft:feather 9
+cmd give @s minecraft:leather 4
+cmd give @s minecraft:oak_log 32
+cmd give @s minecraft:apple 3
+wait 10
+open trade_demo_0
+wait 30
+shot o3_trade_0
+click 312 73
+wait 6
+shot o3_trade_0_pick
+hover 413 63
+wait 4
+shot o3_trade_0_tip
+click 352 200
+wait 10
+shot o3_trade_offer
+close
+wait 4
+open trade_demo_1
+wait 30
+shot o3_trade_1
+click 270 77
+click 315 77
+click 360 77 1
+click 360 77 1
+wait 6
+shot o3_trade_1_pick
+click 295 174
+wait 6
+shot o3_trade_1_p2
+close
+wait 4
+open trade_demo_2
+wait 30
+shot o3_trade_2
+click 120 222
+wait 6
+shot o3_trade_2_app2
+click 352 218
+wait 6
+shot o3_trade_2_cancel
+click 315 77
+wait 6
+shot o3_trade_2_summary
+close
+wait 4
+open trade_demo_3
+wait 30
+shot o3_trade_3
+close
+wait 4
+open trade_demo_4
+wait 30
+shot o3_trade_4
+close
+wait 4
+shopskin abyss
+open board_demo
+wait 30
+shot o3_board_abyss
+close
+wait 4
+open mount_demo
+wait 30
+shot o3_mount_abyss
+close
+wait 4
+open trade_demo_0
+wait 30
+shot o3_trade_abyss
+close
+wait 4
+shopskin -
+quit

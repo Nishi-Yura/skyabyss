@@ -54,7 +54,7 @@ public class BoneGull extends GuardMob {
     private Vec3 home;
 
     public BoneGull(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_gull", "cry", "dive", "hurt", "death");
+        super(type, level, "bone_gull", "cry", "dive", "hurt", "death", "notice", "fidget");
         this.moveControl = new FlyingMoveControl(this, 20, true);
         this.xpReward = 4;
         this.orbit = random.nextDouble() * Math.PI * 2;

@@ -51,7 +51,7 @@ import net.minecraft.world.phys.Vec3;
 //   見た目   案 B (肋の獣) の本番モデル (client/WardenRenderer)。動きは playAction で全員に流す (ACTIONS。tools/gen/world/gen_heart_warden_moves.py)
 public class HeartWarden extends Monster implements GeoEntity {
     static final String ANIM = "animation.heart_warden.";
-    public static final String[] ACTIONS = {"claw", "lunge", "snuff", "phase", "hurt", "death", "sweep", "slam", "spikes", "pulse", "pincer", "leap", "frenzy"};
+    public static final String[] ACTIONS = {"claw", "lunge", "snuff", "phase", "hurt", "death", "sweep", "slam", "spikes", "pulse", "pincer", "leap", "frenzy", "notice", "fidget"};
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop(ANIM + "idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop(ANIM + "walk");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -245,10 +245,30 @@ public class HeartWarden extends Monster implements GeoEntity {
             tickSnuff(level);
             return;
         }
+        idleMoves(level);
         chase(level);
         tickFollow(level);
         if (--cooldown <= 0) {
             act(level);
+        }
+    }
+
+    // 気づき・仕草 (12/05、手書きのクリップ tools/models/mob/anims/heart_warden.py)。飾りなので技・被弾で上書きしてよい。
+    // 気づき: 人が 24 ブロックの内へ入った瞬間 (技の最中でなく、前の気づきから 10 秒)。仕草: 40 ブロックの内に誰もいず、止まっているとき、ときどき
+    private boolean sawPlayer;
+    private int lastNoticeTick = -1000;
+
+    private void idleMoves(ServerLevel level) {
+        ServerPlayer t = target(level);
+        boolean near = t != null && t.distanceToSqr(this) < 24 * 24;
+        boolean free = tickCount >= actionEndTick && isAlive();
+        if (near && !sawPlayer && free && tickCount - lastNoticeTick > 200) {
+            lastNoticeTick = tickCount;
+            playAction("notice");
+        }
+        sawPlayer = near;
+        if (t == null && free && tickCount - actionEndTick > 160 && getDeltaMovement().horizontalDistanceSqr() < 1.0E-4 && random.nextInt(240) == 0) {
+            playAction("fidget");
         }
     }
 

@@ -1,0 +1,43 @@
+# bell_hermit だけを見る (12/09 再走 f。e は ice_lord と貝が重複していたので作り直した)
+#  - bell_hermit の鐘の輪 (shell_spike -> hermit_shell): HP 80% 未満・9 マス以内・240 tick ごと。choose() の順は 回転(5.5 マス以内・180 tick) > 吐き出し(5 マスより遠い・120 tick) > 鐘の輪
+#  - 4.5 マスに置くと吐き出しは出ず、回転の後に鐘の輪が出るはず。60 を 1 回入れて HP を 7 割弱へ
+# SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/dungeon_fight_props_1209f.txt
+world dungeon_fight_props flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 240
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -30 -61 -30 30 -61 30 minecraft:smooth_basalt
+hud off
+fov 70
+cmd tp @s 0 -60 0 0 0
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd effect give @s minecraft:regeneration infinite 255 true
+camera minecraft:overworld 0.5 -50 -16 0 26
+waitchunks
+wait 30
+
+# ---- bell_hermit
+cmd summon skyabyss:bell_hermit 0.5 -60 4.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:bell_hermit,limit=1] 1 minecraft:player_attack by @p
+wait 100
+cmd damage @e[type=skyabyss:bell_hermit,limit=1] 60 minecraft:player_attack by @p
+wait 300
+cmd damage @e[type=skyabyss:bell_hermit,limit=1] 1 minecraft:player_attack by @p
+wait 300
+shot bell_hermit
+wait 200
+shot bell_hermit
+cmd kill @e[type=!minecraft:player]
+wait 20

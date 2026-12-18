@@ -42,7 +42,7 @@ public class FortWarlord extends DungeonBoss {
 
     public FortWarlord(EntityType<? extends Monster> type, Level level) {
         super(type, level, "fort_warlord", () -> SoundEvents.VINDICATOR_AMBIENT, () -> SoundEvents.VINDICATOR_HURT, () -> SoundEvents.VINDICATOR_DEATH,
-                "sweep", "combo", "leap", "charge", "intro", "scream", "hurt", "death");
+                "sweep", "combo", "leap", "charge", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

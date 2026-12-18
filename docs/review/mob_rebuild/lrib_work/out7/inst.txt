@@ -1,0 +1,2 @@
+split socket_main -> lowpoly/lord_rib__socket_main.json (socket socket_main, 56 tris)
+installed lord_rib: 25 bones, 3400 triangles -> src\main\resources\assets\skyabyss\geo\entity\lord_rib_lowpoly.geo.json

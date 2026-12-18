@@ -1,0 +1,71 @@
+# 敵のレベルの確かめ (12/05): 湧いたままの敵の個体差・中ボスのボスバーの Lv・入る人のレベルで変わる主の Lv
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/foe_level_check.txt -PshotsName=foe_level_check
+# 平らな世界も大陸の図では草原なので、地上の敵の基準は草原の 3 (番兵長は背の外なので 3。想定の Lv 12 は levelscale で書く)
+world foe_level_check flat
+size 1280 720
+timeout 900
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd weather clear
+cmd gamerule doMobSpawning false
+cmd fill -20 119 -20 20 119 20 minecraft:smooth_basalt
+fov 60
+cmd tp @s 0 120 0 0 0
+cmd gamemode creative
+cmd skyabyss level set @s 14
+camera minecraft:overworld 1.2 121.7 0.8 0 4
+waitchunks
+wait 40
+cmd kill @e[type=!minecraft:player,distance=..60]
+# 個体差: 同じ船乗りを 5 体 (Lv は 1〜5 のどれか)
+cmd summon skyabyss:drowned_sailor -3.6 120 6 {NoAI:1b,Rotation:[180f,0f]}
+cmd summon skyabyss:drowned_sailor -1.8 120 6 {NoAI:1b,Rotation:[180f,0f]}
+cmd summon skyabyss:drowned_sailor 0 120 6 {NoAI:1b,Rotation:[180f,0f]}
+cmd summon skyabyss:drowned_sailor 1.8 120 6 {NoAI:1b,Rotation:[180f,0f]}
+cmd summon skyabyss:drowned_sailor 3.6 120 6 {NoAI:1b,Rotation:[180f,0f]}
+wait 20
+cmd skyabyss dev foelevel @e[type=skyabyss:drowned_sailor]
+cmd damage @e[type=skyabyss:drowned_sailor,limit=1,sort=nearest] 6
+cmd damage @e[type=skyabyss:drowned_sailor,limit=1,sort=furthest] 4
+wait 300
+chat clear
+shot spread
+cmd kill @e[type=skyabyss:drowned_sailor]
+# 中ボス: 番兵長 (地上の草原では基準 3。自分 Lv 14 なので灰)
+cmd summon skyabyss:whalebone_captain 0 120 9 {Rotation:[180f,0f]}
+wait 40
+cmd skyabyss dev foelevel @e[type=skyabyss:whalebone_captain]
+shot midboss_lv12
+# 入る人のレベルで固くなる主: 自分 Lv 20 で挑む → Lv 20
+cmd skyabyss level set @s 20
+cmd skyabyss dev levelscale @e[type=skyabyss:whalebone_captain] 12
+wait 20
+shot midboss_scaled_lv20
+# 自分 Lv 40 → 倍率が上限で止まる所まで
+cmd skyabyss level set @s 40
+cmd skyabyss dev levelscale @e[type=skyabyss:whalebone_captain] 12
+wait 20
+shot midboss_scaled_lv40
+# 自分 Lv 8 (下で来たら想定の Lv 12。自分より 4 上なので橙)
+cmd skyabyss level set @s 8
+cmd skyabyss dev levelscale @e[type=skyabyss:whalebone_captain] 12
+wait 20
+shot midboss_scaled_lv8
+# 名札のある敵と状態のアイコン (帯の上のアイコンの高さ・名札とのすき間)
+cmd kill @e[type=skyabyss:whalebone_captain]
+cmd skyabyss level set @s 14
+cmd summon skyabyss:drowned_sailor 0 120 4 {NoAI:1b,Rotation:[180f,0f],CustomName:'"Named"',CustomNameVisible:1b,Tags:["nm"]}
+cmd summon skyabyss:drowned_sailor 1.8 120 4 {NoAI:1b,Rotation:[180f,0f],Tags:["st"]}
+cmd effect give @e[tag=st] minecraft:poison 60 0
+cmd effect give @e[tag=st] minecraft:slowness 60 1
+cmd effect give @e[tag=nm] minecraft:weakness 60 0
+cmd damage @e[tag=st,limit=1] 4
+wait 40
+camera minecraft:overworld 0.9 121.9 1.2 0 -2
+wait 5
+shot icons_nameplate

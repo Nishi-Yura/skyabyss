@@ -47,7 +47,7 @@ public class AshDragger extends EmberMob {
     private int calm;
 
     public AshDragger(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "ash_dragger", "curl", "uncurl");
+        super(type, level, "ash_dragger", "curl", "uncurl", "notice", "fidget");
         this.xpReward = 1;
     }
 

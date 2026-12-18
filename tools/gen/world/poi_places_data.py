@@ -62,8 +62,6 @@ P = [
      "ここに眠るのは|指を七本|なくした王|起こすな", "Here sleeps|a king who lost|seven fingers|Do not wake him"),
     (29, "shepherd_barrow", "羊飼いの塚", "Shepherd's Barrow", "pen",
      "羊を守って|狼と組みあい|ここに眠る|羊は一頭も死なず", "He held the wolf|to save the flock|and sleeps here|No sheep died"),
-    (20, "drip_cave", "水滴の洞", "Dripstone Mouth", "bedroll",
-     "中で水の落ちる音を|数えた|九百で|眠った", "I counted drops|falling inside|At nine hundred|I fell asleep"),
     (35, "foxfire_cave", "狐火の洞", "Foxfire Hollow", "cairn_lamp",
      "西へ百三十歩|古い焚き火の跡|誰かが|まだ待っている", "130 steps west|an old campfire|Someone there|is still waiting"),
     (7, "thresher_farm", "麦打ちの家", "Thresher's Farm", "scarecrow",
@@ -92,8 +90,6 @@ P = [
      "北の苔の祠が|本当の祠|ここは|その写し", "The true shrine|is the mossy one|to the north|This is a copy"),
     (12, "weaver_ruin", "機織りの家", "Weaver's Ruin", "loom",
      "布を織りかけたまま|出て行った|糸はまだ|張っている", "She left|cloth half woven|The threads|are still taut"),
-    (27, "twins_house", "双子の家", "Twins' House", "garden",
-     "柱に背丈の印が|二本|一本だけ|途中で止まる", "Two height marks|on the post|One of them|stops halfway"),
     (18, "bellless_tower", "鐘なしの塔", "Bell-less Tower", "banner_pole",
      "鐘は都へ|運ばれた|塔は今も|鳴る時を待つ", "The bell went|to the city|The tower still|waits to ring"),
     (33, "northwatch_tower", "北見の塔", "North-Watch Tower", "view_bench",
@@ -273,4 +269,10 @@ NEW_PLACES = [
      "凧の糸は|銅をねじって作る|雷を|地へ逃がすために", "Kite string is|twisted copper|to ground|the lightning"),
     ("roadside_shrine", -1392, 560, "south_moss_shrine", "南の苔祠", "South Moss Shrine", "offering",
      "雷の夜は|ここで越せ|苔が|雷を吸う", "Wait out storms|here|The moss|drinks lightning"),
+    # 煙見の里 (余燼の北 e_n, 584,576) の「二本の背丈」の行き先。前は鐘の野 (124,268 / -4,428) にあり、里から海を渡っていた (12/18)。
+    # 番号は pois.json の 27 / 20 のまま、余燼の土地の中へ移す (里から北西 170・西北西 230、歩いて海を渡らない)
+    ("ruined_house", 463, 455, "twins_house", "双子の家", "Twins' House", "garden",
+     "柱に背丈の印が|二本|一本だけ|途中で止まる", "Two height marks|on the post|One of them|stops halfway"),
+    ("cave", 361, 516, "drip_cave", "水滴の洞", "Dripstone Mouth", "bedroll",
+     "中で水の落ちる音を|数えた|九百で|眠った", "I counted drops|falling inside|At nine hundred|I fell asleep"),
 ]

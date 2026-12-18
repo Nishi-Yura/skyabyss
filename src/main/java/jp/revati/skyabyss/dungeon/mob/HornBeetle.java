@@ -26,7 +26,7 @@ public class HornBeetle extends ContinentFoe {
 
     public HornBeetle(EntityType<? extends Monster> type, Level level) {
         super(type, level, "horn_beetle", () -> SoundEvents.SILVERFISH_AMBIENT, () -> SoundEvents.SHULKER_HURT, () -> SoundEvents.SHULKER_DEATH,
-                "bolt", "hurt", "death");
+                "bolt", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

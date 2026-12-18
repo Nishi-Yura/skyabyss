@@ -1,0 +1,196 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     15,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     28,
+     1
+    ]
+   },
+   {
+    "name": "crust_head",
+    "parent": "head",
+    "pivot": [
+     0,
+     28,
+     1
+    ]
+   },
+   {
+    "name": "flare_head",
+    "parent": "head",
+    "pivot": [
+     0,
+     28,
+     1
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "body",
+    "pivot": [
+     -5,
+     25.5,
+     0.75
+    ]
+   },
+   {
+    "name": "forearm_r",
+    "parent": "arm_r",
+    "pivot": [
+     -6,
+     19,
+     1
+    ]
+   },
+   {
+    "name": "socket_main",
+    "parent": "forearm_r",
+    "pivot": [
+     -6,
+     12.5,
+     2
+    ],
+    "rotation": [
+     0,
+     0,
+     -8
+    ]
+   },
+   {
+    "name": "crust_fore_r",
+    "parent": "forearm_r",
+    "pivot": [
+     -6,
+     19,
+     1
+    ]
+   },
+   {
+    "name": "crust_arm_r",
+    "parent": "arm_r",
+    "pivot": [
+     -5,
+     25.5,
+     0.75
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "body",
+    "pivot": [
+     5,
+     25.5,
+     0.75
+    ]
+   },
+   {
+    "name": "forearm_l",
+    "parent": "arm_l",
+    "pivot": [
+     6,
+     19,
+     1
+    ]
+   },
+   {
+    "name": "crust_fore_l",
+    "parent": "forearm_l",
+    "pivot": [
+     6,
+     19,
+     1
+    ]
+   },
+   {
+    "name": "crust_arm_l",
+    "parent": "arm_l",
+    "pivot": [
+     5,
+     25.5,
+     0.75
+    ]
+   },
+   {
+    "name": "crust_body",
+    "parent": "body",
+    "pivot": [
+     0,
+     15,
+     0
+    ]
+   },
+   {
+    "name": "flare_body",
+    "parent": "body",
+    "pivot": [
+     0,
+     15,
+     0
+    ]
+   },
+   {
+    "name": "leg_r",
+    "parent": "root",
+    "pivot": [
+     -2.5,
+     15,
+     0
+    ]
+   },
+   {
+    "name": "crust_leg_r",
+    "parent": "leg_r",
+    "pivot": [
+     -2.5,
+     15,
+     0
+    ]
+   },
+   {
+    "name": "leg_l",
+    "parent": "root",
+    "pivot": [
+     2.5,
+     15,
+     0
+    ]
+   },
+   {
+    "name": "crust_leg_l",
+    "parent": "leg_l",
+    "pivot": [
+     2.5,
+     15,
+     0
+    ]
+   }
+  ]
+ }
+}

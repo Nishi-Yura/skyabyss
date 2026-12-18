@@ -14,7 +14,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.zip.GZIPInputStream;
 import javax.annotation.Nullable;
 import jp.revati.skyabyss.SkyAbyss;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
@@ -239,22 +238,72 @@ public final class ContinentAuthored {
         synchronized (CACHE) {
             Tile t = CACHE.get(k);
             if (t == null) {
-                List<Tile> parts = new ArrayList<>();
-                List<Integer> regions = new ArrayList<>();
-                for (Land land : owners) {
-                    Tile p = readTile(land.name, tx, tz);
-                    if (p != null) {
-                        parts.add(p);
-                        regions.add(LAND_REGION.getOrDefault(land.name, -1));
-                    }
-                }
-                if (parts.isEmpty()) {
+                t = load(tx, tz, owners);
+                if (t == null) {
                     return null;
                 }
-                t = parts.size() == 1 ? parts.get(0) : merge(parts, regions);
                 CACHE.put(k, t);
             }
             return t;
+        }
+    }
+
+    // 区画を読む (覚えの箱を通さない)。どの土地にも無ければ null
+    @Nullable
+    private static Tile load(int tx, int tz, List<Land> owners) {
+        List<Tile> parts = new ArrayList<>();
+        List<Integer> regions = new ArrayList<>();
+        for (Land land : owners) {
+            Tile p = readTile(land.name, tx, tz);
+            if (p != null) {
+                parts.add(p);
+                regions.add(LAND_REGION.getOrDefault(land.name, -1));
+            }
+        }
+        if (parts.isEmpty()) {
+            return null;
+        }
+        return parts.size() == 1 ? parts.get(0) : merge(parts, regions);
+    }
+
+    // 大陸を広く見る一回きりの調べ (釣り場さがしなど) 用の ground()。区画を一つにつき一度だけ読み、列の高さを表にして
+    // 区画の本体は捨てる (表は 1 区画 128 KB)。共有の覚えの箱 (12 区画) を通さないので、地形を作る側の箱を追い出さず、
+    // 鍵を取り合わない。別のスレッドから使ってよい (一つの GroundScan は一つのスレッドで)。返す値は ground() と同じ
+    public static final class GroundScan {
+        private static final short NONE = Short.MIN_VALUE;
+        private final Map<Long, short[]> heights = new HashMap<>();
+
+        public int ground(int x, int z) {
+            if (lands().isEmpty()) {
+                return Integer.MIN_VALUE;
+            }
+            int tx = Math.floorDiv(x, TILE);
+            int tz = Math.floorDiv(z, TILE);
+            long k = key(tx, tz);
+            List<Land> owners = TILE_LAND.get(k);
+            if (owners == null) {
+                return Integer.MIN_VALUE;
+            }
+            short[] h = heights.get(k);
+            if (h == null) {
+                h = new short[TILE * TILE];
+                java.util.Arrays.fill(h, NONE);
+                Tile t = load(tx, tz, owners);
+                if (t != null) {
+                    for (int dz = 0; dz < TILE; dz++) {
+                        for (int dx = 0; dx < TILE; dx++) {
+                            int wx = tx * TILE + dx;
+                            int wz = tz * TILE + dz;
+                            if (t.col(wx, wz) >= 0) {
+                                h[dz * TILE + dx] = (short) t.ground(wx, wz);
+                            }
+                        }
+                    }
+                }
+                heights.put(k, h);
+            }
+            short v = h[Math.floorMod(z, TILE) * TILE + Math.floorMod(x, TILE)];
+            return v == NONE ? Integer.MIN_VALUE : v;
         }
     }
 
@@ -458,17 +507,34 @@ public final class ContinentAuthored {
         return new Tile(a.x0, a.z0, a.y0, pal.toArray(new BlockState[0]), off, java.util.Arrays.copyOf(runs, pos));
     }
 
+    // 区画を読んだ数とかかった時間 (計測用。client/dev/ShotRunner の perf が差を記録に書く)
+    public static final java.util.concurrent.atomic.AtomicLong TILE_READS = new java.util.concurrent.atomic.AtomicLong();
+    public static final java.util.concurrent.atomic.AtomicLong TILE_READ_NANOS = new java.util.concurrent.atomic.AtomicLong();
+
     @Nullable
     private static Tile readTile(String land, int tx, int tz) {
+        long t0 = System.nanoTime();
+        try {
+            return readTile0(land, tx, tz);
+        } finally {
+            TILE_READS.incrementAndGet();
+            TILE_READ_NANOS.addAndGet(System.nanoTime() - t0);
+        }
+    }
+
+    @Nullable
+    private static Tile readTile0(String land, int tx, int tz) {
         String path = "/data/skyabyss/continent/authored/" + land + "/" + tx + "_" + tz + ".bin";
         try (InputStream raw = ContinentAuthored.class.getResourceAsStream(path)) {
             if (raw == null) {
                 return null;
             }
-            DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(new GZIPInputStream(raw, 1 << 16), 1 << 16));
+            DataInputStream in = new DataInputStream(new java.io.BufferedInputStream(jp.revati.skyabyss.util.Packed.open(raw), 1 << 16));
             byte[] magic = new byte[8];
             in.readFully(magic);
-            if (!"SKYTILE1".equals(new String(magic, StandardCharsets.US_ASCII))) {
+            String magicText = new String(magic, StandardCharsets.US_ASCII);
+            boolean bytes = "SKYTILE2".equals(magicText); // 2: 数と番号を 1 バイトずつ並べた形 (tools/gen/world/authored/alib.py の encode_tile)
+            if (!bytes && !"SKYTILE1".equals(magicText)) {
                 throw new IOException("bad header in " + path);
             }
             byte[] json = new byte[in.readInt()];
@@ -491,15 +557,36 @@ public final class ContinentAuthored {
             int[] off = new int[TILE * TILE];
             int pos = 0;
             for (int c = 0; c < TILE * TILE; c++) {
-                int n = in.readUnsignedShort();
+                int n;
+                if (bytes) {
+                    n = in.readUnsignedByte();
+                    if (n == 0xFE) {
+                        n = in.readUnsignedShort();
+                    } else if (n == 0xFF) {
+                        n = NONE;
+                    }
+                } else {
+                    n = in.readUnsignedShort();
+                }
                 if (n == NONE) {
                     off[c] = -1;
                     continue;
                 }
                 off[c] = pos;
                 runs[pos++] = (short) n;
-                for (int i = 0; i < n * 2; i++) {
-                    runs[pos++] = (short) in.readUnsignedShort();
+                if (bytes) {
+                    for (int i = 0; i < n; i++) {
+                        int len = in.readUnsignedByte();
+                        if (len == 0xFF) {
+                            len = in.readUnsignedShort();
+                        }
+                        runs[pos++] = (short) len;
+                        runs[pos++] = (short) in.readUnsignedByte();
+                    }
+                } else {
+                    for (int i = 0; i < n * 2; i++) {
+                        runs[pos++] = (short) in.readUnsignedShort();
+                    }
                 }
             }
             return new Tile(tx * TILE, tz * TILE, y0, palette, off, runs);

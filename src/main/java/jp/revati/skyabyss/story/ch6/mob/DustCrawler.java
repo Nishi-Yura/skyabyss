@@ -31,7 +31,7 @@ public class DustCrawler extends MoonMob {
     static final int SURFACE_TICKS = 80;
 
     public DustCrawler(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "burrow", "leap", "attack", "hurt", "death");
+        super(type, level, ID, "burrow", "leap", "attack", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
     }
 
@@ -72,6 +72,9 @@ public class DustCrawler extends MoonMob {
     @Override
     public void tick() {
         super.tick();
+        if (!level().isClientSide && buried() && getTags().contains("anim")) {
+            setBuried(false); // 撮影の台本で呼んだもの (地上の姿を撮る)
+        }
         // 潜って進むと砂が盛り上がる (見る人への予告)
         if (!level().isClientSide && buried() && getDeltaMovement().horizontalDistanceSqr() > 0.001 && tickCount % 3 == 0 && level() instanceof ServerLevel sl) {
             sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), getY() + 0.1, getZ(),

@@ -3,27 +3,22 @@ package jp.revati.skyabyss.client.endgame;
 import java.util.ArrayList;
 import java.util.List;
 
-import jp.revati.skyabyss.client.ui.FitText;
 import jp.revati.skyabyss.client.ui.Golden;
-import jp.revati.skyabyss.client.ui.JpWrap;
-import jp.revati.skyabyss.client.ui.Paper;
 import jp.revati.skyabyss.client.ui.PickStage;
 import jp.revati.skyabyss.client.ui.UiFit;
 import jp.revati.skyabyss.endgame.CircuitCamps;
-import jp.revati.skyabyss.item.GearTier;
 import jp.revati.skyabyss.item.ModGear;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 // 巡り路の野営地の画面 (endgame/CircuitCamps。報いの箱を押すと開く)。
-// 組み方は選ぶ類の「三枚を扇に」(client/ui/PickStage。docs/design/56 の 2.1) の舞台で、中身は祠の報いの頁と同じく黒い紙にじかに:
-//   左上に題と野営地の名。左に階級ごとの段 (階級の名と出やすさは黒の上に階級の色、品は少し傾けた生成りの札。指すと桃色で品の説明)。
-//   右の列に入れ替えまでの時間・引き方・決まり・今日の残り・「歩き出す」(歩いているあいだは「やめる」)。下の山の上に神器の出やすさ
+// 組み方は選ぶ画面の PA「人物と札の列」(client/ui/PickStage。docs/review/ui_pick/PICK.md): 世界の上に縁取りの字と皮の札:
+//   左上に題と野営地の名。左に階級ごとの段 (階級の名と出やすさは階級の色、品は皮の升。指すと縁が差し色で品の説明)。
+//   右の列に入れ替えまでの時間・引き方・決まり・今日の残り、右下に決めの釦を一つ「歩き出す」(歩いているあいだは「やめる」)。左下に神器の出やすさ
 public class CircuitCampScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
     // 段 (階級 4 + 薬・糧・鐘銭)
     private static final int ROW_X = 16;
@@ -33,7 +28,6 @@ public class CircuitCampScreen extends Screen implements jp.revati.skyabyss.clie
     private static final int ROW_Y = 40;
     private static final int ROW_STEP = 32;
     private static final int BTN_W = 96;
-    private static final int BTN_Y = 188;
 
     private final UiFit fit = new UiFit();
     private final CircuitCamps.View view;
@@ -65,10 +59,11 @@ public class CircuitCampScreen extends Screen implements jp.revati.skyabyss.clie
     @Override
     protected void init() {
         fit.fit(width, height, PickStage.W, PickStage.H, 3f);
-        addRenderableWidget(Paper.tag(Component.translatable(view.running() ? "gui.skyabyss.camp.stop" : "gui.skyabyss.camp.start"), b -> {
+        addRenderableWidget(new PickStage.Btn(PickStage.RIGHT_X + PickStage.RIGHT_W - BTN_W, PickStage.FOOT_Y - 2, BTN_W, 18,
+                Component.translatable(view.running() ? "gui.skyabyss.camp.stop" : "gui.skyabyss.camp.start"), b -> {
             PacketDistributor.sendToServer(view.running() ? new CircuitCamps.Stop() : new CircuitCamps.Start(view.camp()));
             onClose();
-        }).bounds(PickStage.RIGHT_X + PickStage.RIGHT_W - BTN_W, PickStage.footBtn(BTN_Y), BTN_W, Golden.BTN).primary().build());
+        }));
     }
 
     @Override
@@ -78,7 +73,7 @@ public class CircuitCampScreen extends Screen implements jp.revati.skyabyss.clie
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        PickStage.dim(g, width, height);
     }
 
     // 段ごとの品 (階級 0..3、4 = 薬・糧・鐘銭)
@@ -125,16 +120,13 @@ public class CircuitCampScreen extends Screen implements jp.revati.skyabyss.clie
             Component name = supply ? Component.translatable("gui.skyabyss.camp.supply")
                     : Component.literal(Component.translatable("gear.skyabyss.tier." + CircuitCamps.TIERS[t].key).getString());
             int rgb = supply ? Golden.TEXT : CircuitCamps.TIERS[t].rgb();
-            FitText.draw(g, font, name, ROW_X, y + 4, LABEL_W - 4, rgb, false);
-            FitText.draw(g, font, Component.literal(String.format(java.util.Locale.ROOT, pct < 1 ? "%.1f%%" : "%.0f%%", pct)), ROW_X, y + 15, LABEL_W - 4,
-                    Paper.ON_BLACK_SOFT, false);
+            PickStage.say(g, font, Component.literal(PickStage.cut(font, name.getString(), LABEL_W - 4)), ROW_X, y + 4, rgb);
+            PickStage.say(g, font, Component.literal(String.format(java.util.Locale.ROOT, pct < 1 ? "%.1f%%" : "%.0f%%", pct)), ROW_X, y + 15, PickStage.GREY);
             List<ItemStack> items = rows.get(t);
             for (int i = 0; i < items.size(); i++) {
                 int x = ROW_X + LABEL_W + i * TILE_STEP;
                 boolean on = mx >= x && mx < x + TILE && my >= y && my < y + TILE;
-                float ang = ((t * 5 + i * 3) % 7 - 3) * 1.2f;
-                Paper.cut(g, "camp_tile" + t + "_" + i, Paper.rotRect(x + TILE / 2f, y + TILE / 2f, TILE, TILE, ang), on ? Paper.PINK : Paper.CREAM,
-                        on ? Paper.BLACK_LO : Paper.PINK_LO, 1, 2);
+                PickStage.skin().card(g, x, y, TILE, TILE, on, false, t * 7 + i);
                 g.pose().pushPose();
                 g.pose().translate(x + 1, y + 1, 0);
                 g.pose().scale(1.5f, 1.5f, 1f);
@@ -144,22 +136,16 @@ public class CircuitCampScreen extends Screen implements jp.revati.skyabyss.clie
                     hovered = items.get(i);
                 }
             }
-            // 神器の段には桃色の菱
-            if (!supply && CircuitCamps.TIERS[t] == GearTier.MYTHIC && !items.isEmpty()) {
-                Paper.pin(g, ROW_X + LABEL_W + TILE - 1, y, 3, true);
-            }
         }
         // 右の列: 入れ替えまでの時間・引き方・決まり・今日の残り
         int rx = PickStage.RIGHT_X;
         int rw = PickStage.RIGHT_W;
-        PickStage.column(g);
-        PickStage.footRight(g);
         int ry = PickStage.colY(40);
-        ry = para(g, Component.translatable("gui.skyabyss.camp.pool", time(view.secondsToRotate())), rx, ry, rw, PickStage.ON_PINK) + Golden.S5;
-        ry = para(g, Component.translatable("gui.skyabyss.camp.how"), rx, ry, rw, Paper.ON_BLACK_SOFT) + Golden.S5;
-        para(g, Component.translatable("gui.skyabyss.camp.rules"), rx, ry, rw, Paper.ON_BLACK_DIM);
-        FitText.draw(g, font, Component.translatable("gui.skyabyss.camp.left", view.runsLeft()), rx, 180, rw,
-                view.runsLeft() > 0 ? Paper.ON_BLACK_HI : Paper.ON_BLACK_DIM, false);
+        ry = PickStage.para(g, font, Component.translatable("gui.skyabyss.camp.pool", time(view.secondsToRotate())), rx, ry, rw, 3, PickStage.WHITE) + Golden.S5;
+        ry = PickStage.para(g, font, Component.translatable("gui.skyabyss.camp.how"), rx, ry, rw, 4, PickStage.GREY) + Golden.S5;
+        PickStage.para(g, font, Component.translatable("gui.skyabyss.camp.rules"), rx, ry, rw, Math.max(1, (176 - ry) / 11), PickStage.GREY);
+        PickStage.say(g, font, Component.literal(PickStage.cut(font, Component.translatable("gui.skyabyss.camp.left", view.runsLeft()).getString(), rw)), rx, 186,
+                view.runsLeft() > 0 ? PickStage.skin().acc : PickStage.GREY);
         PickStage.hint(g, font, Component.translatable("gui.skyabyss.camp.chance"));
         for (net.minecraft.client.gui.components.Renderable r : renderables) {
             r.render(g, mx, my, partialTick);
@@ -168,15 +154,6 @@ public class CircuitCampScreen extends Screen implements jp.revati.skyabyss.clie
         if (!hovered.isEmpty()) {
             g.renderTooltip(font, hovered, screenX, screenY);
         }
-    }
-
-    // 折り返した文 (返すのは次の行の y)
-    private int para(GuiGraphics g, Component text, int x, int y, int w, int color) {
-        for (FormattedCharSequence line : JpWrap.split(font, text, w)) {
-            g.drawString(font, line, x, y, color, false);
-            y += 11;
-        }
-        return y;
     }
 
     @Override

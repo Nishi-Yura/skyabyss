@@ -10,6 +10,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import jp.revati.skyabyss.Config;
 import jp.revati.skyabyss.SkyAbyss;
 import jp.revati.skyabyss.combat.DamageNumbers;
+import jp.revati.skyabyss.rpg.skill.SkillElement;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -69,9 +70,9 @@ public final class DamageNumbersClient {
         }
         for (Num n : NUMS) {
             // 粉の技の数字は、ほかの数字と混ぜない (粉の色のまま別に出す)
-            if (n.entity == p.entity() && n.age <= MERGE_TICKS && (n.kind >= DamageNumbers.POWDER) == (p.kind() >= DamageNumbers.POWDER)) {
+            if (n.entity == p.entity() && n.age <= MERGE_TICKS && merges(n.kind, p.kind())) {
                 n.amount += p.amount();
-                n.kind = Math.max(n.kind, p.kind());
+                n.kind = n.kind == DamageNumbers.KILL || p.kind() == DamageNumbers.KILL ? DamageNumbers.KILL : Math.max(n.kind, p.kind());
                 n.age = 0;
                 return;
             }
@@ -137,22 +138,26 @@ public final class DamageNumbersClient {
             // 出た瞬間に大きく弾んで、すぐ落ち着く (2026-11-02 の声「攻撃力の迫力がない」)。大きい傷ほど大きく (35 で 1 倍、300 で 1.25 倍、1000 で 1.4 倍)。
             // 遠くても読めるよう、距離で少し大きく
             float age = n.age + partial;
-            float pop = age < 4 ? 1.7f - 0.175f * age : 1f;
+            boolean burn = n.kind == DamageNumbers.BURN;
+            float pop = burn ? 1f : age < 4 ? 1.7f - 0.175f * age : 1f;
             float big = Mth.clamp(0.66f + 0.215f * (float) Math.log10(shown), 0.85f, 1.6f);
-            float size = (n.kind == DamageNumbers.KILL ? 1.35f : n.kind == DamageNumbers.SKILL ? 1.15f : 1f) * pop * big
+            float size = (burn ? 0.7f : n.kind == DamageNumbers.KILL ? 1.35f : n.kind == DamageNumbers.SKILL || n.kind >= DamageNumbers.ELEMENT ? 1.15f : 1f) * pop * big
                     * (float) Mth.clamp(0.8 + dist * 0.035, 0.8, 2.2) * 0.05f;
-            int alpha = (int) (255 * Mth.clamp(t < 0.75f ? 1f : (1f - t) / 0.25f, 0f, 1f));
+            int alpha = (int) ((burn ? 150 : 255) * Mth.clamp(t < 0.75f ? 1f : (1f - t) / 0.25f, 0f, 1f));
             if (alpha < 8) {
                 continue;
             }
             // 出た瞬間は白く光り、2 tick で種類の色 (ふつう 白、技 金、とどめ 赤みの金) へ
-            int rgb = n.kind >= DamageNumbers.POWDER ? powderColor(n.kind - DamageNumbers.POWDER)
+            SkillElement element = burn ? SkillElement.EMBER : element(n.kind);
+            int rgb = burn || n.kind >= DamageNumbers.ELEMENT && element != null ? element.rgb()
+                    : n.kind >= DamageNumbers.POWDER ? powderColor(n.kind - DamageNumbers.POWDER)
                     : n.kind == DamageNumbers.KILL ? 0xFFB347 : n.kind == DamageNumbers.SKILL ? 0xFFD966 : 0xFFFFFF;
-            if (age < 2) {
+            if (age < 2 && !burn) {
                 rgb = mix(0xFFFFFF, rgb, age / 2f);
             }
             String text = Integer.toString(shown);
-            FormattedCharSequence seq = Component.literal(text).withStyle(net.minecraft.ChatFormatting.BOLD).getVisualOrderText();
+            Component number = burn ? Component.literal(text) : Component.literal(text).withStyle(net.minecraft.ChatFormatting.BOLD);
+            FormattedCharSequence seq = (element == null ? number : Component.empty().append(element.mark()).append(number)).getVisualOrderText();
             ps.pushPose();
             ps.translate(at.x - cam.x, at.y - cam.y, at.z - cam.z);
             ps.mulPose(camera.rotation());
@@ -176,6 +181,22 @@ public final class DamageNumbersClient {
         int g = (int) Mth.lerp(k, a >> 8 & 255, b >> 8 & 255);
         int bl = (int) Mth.lerp(k, a & 255, b & 255);
         return r << 16 | g << 8 | bl;
+    }
+
+    private static boolean merges(int a, int b) {
+        if (a == DamageNumbers.BURN || b == DamageNumbers.BURN) {
+            return a == b;
+        }
+        if (a < DamageNumbers.POWDER && b < DamageNumbers.POWDER) {
+            return true;
+        }
+        boolean powder = a >= DamageNumbers.POWDER && a < DamageNumbers.ELEMENT || b >= DamageNumbers.POWDER && b < DamageNumbers.ELEMENT;
+        return a == b || !powder && (a == DamageNumbers.KILL || b == DamageNumbers.KILL);
+    }
+
+    private static SkillElement element(int kind) {
+        return kind >= DamageNumbers.ELEMENT ? SkillElement.byIndex(kind - DamageNumbers.ELEMENT)
+                : kind >= DamageNumbers.POWDER ? SkillElement.byIndex(kind - DamageNumbers.POWDER) : null;
     }
 
     private static int powderColor(int i) {

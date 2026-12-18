@@ -201,6 +201,7 @@ public final class EmberLoot {
             Notice.narrate(player, EmberLore.HEART_STILLED);
             if (fragment) {
                 Notice.unlock(player, "message.skyabyss.fragment_received");
+                jp.revati.skyabyss.story.FragmentPull.received(player);   // 二つ目なら引き合う演出 (14 の 3.8)
                 // 四つが一つになるのは story の SkyKey が 1 秒ごとに見て組む。まだそろわないときだけ、手の中の語りを出す
                 if (!jp.revati.skyabyss.story.SkyKey.ready(player)) {
                     Notice.narrate(player, EmberLore.HEART_FRAGMENT);

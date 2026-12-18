@@ -1,0 +1,49 @@
+# 旅の職人の動きの確認 (tools/models/mob/npc_artisan_anim.py): 待機（槌で掌を叩く 2.2 秒・2.7 秒）、話す（use で話しかける）、歩き
+world shots flat
+size 1280 720
+timeout 600
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd time set 6000
+cmd gamemode creative
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 60
+hud off
+chat clear
+cmd summon skyabyss:artisan 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Variant:1}
+camera minecraft:overworld 1.2 -60 3.2 160 14
+waitchunks
+wait 20
+chat clear
+shot idle_00
+wait 36
+shot idle_tap1
+wait 8
+shot idle_tap1b
+wait 10
+shot idle_tap2
+use
+wait 4
+stopuse
+wait 8
+shot talk_04
+wait 25
+shot talk_gesture
+wait 20
+shot talk_point
+close
+cmd summon skyabyss:artisan 6 -60 8 {Rotation:[0f,0f],PersistenceRequired:1b,Variant:3}
+camera minecraft:overworld 6 -57.5 15 180 12
+wait 60
+shot walk_a
+wait 7
+shot walk_b
+wait 7
+shot walk_c
+quit

@@ -1,0 +1,44 @@
+# 2026-12-17: 雷翼の心臓の前室から大門への渡り廊下を上から見る（脇から空へ落ちられるか）。前室 4352.5 119 4067.5
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_storm_walkway_1217.txt -PshotsName=route_play_storm
+world route_play_storm normal
+size 1280 720
+timeout 2000
+guiscale 2
+render 10
+wait 100
+cmd skyabyss cinematic stop
+respawn
+wait 100
+cmd data get entity @s Pos
+cmd data get entity @s Dimension
+cmd skyroute status
+cmd gamemode spectator
+cmd tp @s 4352.5 121 4067.5
+waitchunks
+wait 60
+hud off
+cmd tp @s 4352.5 160 4067.5 0 90
+wait 60
+shot w0_top
+cmd tp @s 4352.5 160 4090.5 0 90
+wait 60
+shot w1_top_south
+cmd tp @s 4370.5 128 4080.5 90 25
+wait 60
+shot w2_side_east
+cmd tp @s 4334.5 128 4080.5 270 25
+wait 60
+shot w3_side_west
+# 歩いて大門へ
+cmd tp @s 4352.5 119 4067.5
+cmd gamemode survival
+wait 40
+hud on
+cmd data get entity @s Rotation
+walk on
+wait 120
+walk off
+wait 20
+shot w4_walked
+cmd data get entity @s Pos
+cmd skyroute status

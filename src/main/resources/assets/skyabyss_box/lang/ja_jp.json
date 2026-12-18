@@ -34,6 +34,7 @@
   "skyabyss_box.screen.cutting": "封を切っている…",
   "skyabyss_box.screen.none": "封印の箱を持っていない。敵や主がまれに落とす。巨神の背では、その巨神の箱が出る。",
   "skyabyss_box.screen.skip": "Esc で飛ばす",
+  "skyabyss_box.screen.kinds": "持っている箱 %s 種",
   "skyabyss_box.screen.summary": "開けた品 (%s)",
   "skyabyss_box.pouch.titan": "巨神の箱",
   "skyabyss_box.pouch.rarity": "階級の箱",

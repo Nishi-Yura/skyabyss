@@ -83,24 +83,24 @@ public final class TowerDeskScreen extends Screen {
         int x = PartyStage.HEAD_X;
         int y = Y_BUTTONS;
         if (state.leader().isEmpty()) {
-            Button create = Paper.tag(Component.translatable("gui.skyabyss.tower_desk.create"), b -> cmd("create"))
+            Button create = Paper.skinTag(Component.translatable("gui.skyabyss.tower_desk.create"), b -> cmd("create"))
                     .bounds(x, y, 89, Golden.BTN).primary().build();
             create.active = !state.usedToday();
             addRenderableWidget(create);
             // 入れる隊 (札の代わりに縦に)
             for (int i = 0; i < Math.min(4, state.joinLeaders().size()); i++) {
                 String leader = state.joinLeaders().get(i);
-                Button join = Paper.tag(Component.translatable("gui.skyabyss.tower_desk.join", leader, state.joinCounts().get(i), state.max()), b -> cmd("join " + leader))
+                Button join = Paper.skinTag(Component.translatable("gui.skyabyss.tower_desk.join", leader, state.joinCounts().get(i), state.max()), b -> cmd("join " + leader))
                         .bounds(x, y + 26 + i * (STEP + 2), 180, Golden.BTN).build();
                 join.active = !state.usedToday();
                 addRenderableWidget(join);
             }
         } else {
             if (state.isLeader()) {
-                addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.tower_desk.start"), b -> cmd("start"))
+                addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.tower_desk.start"), b -> cmd("start"))
                         .bounds(x, y, 89, Golden.BTN).primary().build());
             }
-            addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.tower_desk.quit"), b -> cmd("quit"))
+            addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.tower_desk.quit"), b -> cmd("quit"))
                     .bounds(state.isLeader() ? x + 95 : x, y, 89, Golden.BTN).build());
             if (state.isLeader()) {
                 // 今週の賭け (右の帯): 押すと選ぶ / 外す (三つまで)
@@ -110,7 +110,7 @@ public final class TowerDeskScreen extends Screen {
                     String id = state.wagers().get(i);
                     boolean on = state.chosen().contains(id);
                     Component label = Component.literal(on ? "✔ " : "").append(Component.translatable("message.skyabyss.tower.wager." + id));
-                    Button w = Paper.tag(label, b -> cmd("wager " + id))
+                    Button w = Paper.skinTag(label, b -> cmd("wager " + id))
                             .bounds(sx, WAGER_TOP + i * step, PartyStage.STRIP_W - 6, Golden.BTN)
                             .tooltip(Tooltip.create(Component.translatable("message.skyabyss.tower.wager." + id + ".desc"))).build();
                     w.active = on || state.chosen().size() < state.pickMax();
@@ -119,12 +119,12 @@ public final class TowerDeskScreen extends Screen {
             }
         }
         int fy = PartyStage.footBtn(PartyStage.FOOT_Y);
-        addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.tower_desk.shop"), b -> cmd("shop")).bounds(20, fy, 80, Golden.BTN).build());
-        addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.tower_desk.records"), b -> {
+        addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.tower_desk.shop"), b -> cmd("shop")).bounds(20, fy, 80, Golden.BTN).build());
+        addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.tower_desk.records"), b -> {
             cmd("records");
             Minecraft.getInstance().setScreen(new ChatScreen(""));
         }).bounds(106, fy, 80, Golden.BTN).build());
-        addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.tower_desk.close"), b -> onClose()).bounds(316, fy, 76, Golden.BTN).build());
+        addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.tower_desk.close"), b -> onClose()).bounds(316, fy, 76, Golden.BTN).build());
     }
 
     private void cmd(String sub) {
@@ -145,7 +145,7 @@ public final class TowerDeskScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     // 名前から顔の id (いま繋がっていればその人の、いなければ名前から決まる顔)

@@ -82,7 +82,7 @@ public class JourneyScreen extends Screen {
         fit.fit(width, height, LedgerStage.W, LedgerStage.H, 3f);
         RpgTabs.addHead(this::addRenderableWidget, LedgerStage.K_HEAD, RpgTabs.JOURNEY, true);
         // 記録の画面 (踏破・塔・深み・釣り・早駆け・転生・空見。record/RecordsHub) を開く釦。左下の山の上
-        addRenderableWidget(Paper.tag(Component.translatable("gui.skyabyss.records_hub.open"),
+        addRenderableWidget(Paper.skinTag(Component.translatable("gui.skyabyss.records_hub.open"),
                 b -> jp.revati.skyabyss.client.record.RecordsHubScreen.request(jp.revati.skyabyss.record.RecordsHub.CLEAR))
                 .bounds(ROW_X, LedgerStage.footBtn(LedgerStage.FOOT_Y + 4), 70, Golden.BTN).build());
         PacketDistributor.sendToServer(new Journey.Request());
@@ -103,7 +103,7 @@ public class JourneyScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override
@@ -263,8 +263,7 @@ public class JourneyScreen extends Screen {
         int y = CODEX_Y;
         boolean hot = codexHit(mx, my);
         // 板の側: 押せる所 (狩人の手帳へ) は升
-        jp.revati.skyabyss.client.ui.Plate.tile(g, SIDE_X - 4, CODEX_Y - 4, SIDE_W + 4, CODEX_BOTTOM - CODEX_Y + 4,
-                hot ? jp.revati.skyabyss.client.ui.Plate.HOVER : jp.revati.skyabyss.client.ui.Plate.REST, jp.revati.skyabyss.client.ui.Plate.GOLD);
+        jp.revati.skyabyss.client.ui.PlaceSkin.forScreen().card(g, SIDE_X - 4, CODEX_Y - 4, SIDE_W + 4, CODEX_BOTTOM - CODEX_Y + 4, hot, false, 11);
         LedgerStage.section(g, font, Component.translatable("gui.skyabyss.journey.codex"), x, y, 11, Paper.INK_HEAD);
         ListTag sets = data.getList("sets", Tag.TAG_COMPOUND);
         int done = 0;

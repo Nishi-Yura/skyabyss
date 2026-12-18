@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.function.IntFunction;
-import java.util.zip.GZIPInputStream;
 
 import jp.revati.skyabyss.SkyAbyss;
 import net.minecraft.core.BlockPos;
@@ -59,7 +58,7 @@ public final class TitanBodyBlocks {
             if (raw == null) {
                 throw new IllegalStateException(resource + " is missing");
             }
-            DataInputStream in = new DataInputStream(new GZIPInputStream(raw, 1 << 16));
+            DataInputStream in = new DataInputStream(jp.revati.skyabyss.util.Packed.open(raw));
             byte[] magic = new byte[4];
             in.readFully(magic);
             if (!new String(magic, StandardCharsets.US_ASCII).equals("TBT1")) {

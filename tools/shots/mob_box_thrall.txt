@@ -1,0 +1,61 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: coral_thrall
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:coral_thrall 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.51 -59.69 3.00 140 12
+waitchunks
+wait 80
+chat clear
+shot coral_thrall_day_front
+camera minecraft:overworld -3.98 -60.10 -0.00 -90 6
+wait 20
+shot coral_thrall_day_side
+camera minecraft:overworld 3.98 -60.10 -0.00 90 6
+wait 20
+shot coral_thrall_day_side2
+camera minecraft:overworld 2.51 -59.69 -3.00 40 12
+wait 20
+shot coral_thrall_day_back
+camera minecraft:overworld 0.99 -59.54 2.02 150 8
+wait 20
+shot coral_thrall_day_head
+camera minecraft:overworld -3.98 -60.10 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 5
+shot coral_thrall_attack_05
+wait 4
+shot coral_thrall_attack_09
+wait 5
+shot coral_thrall_attack_14
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.51 -59.69 3.00 140 12
+wait 40
+shot coral_thrall_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:coral_thrall 0 -60 0 {NoAI:1b,Statue:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.51 -59.69 3.00 140 12
+wait 40
+shot coral_thrall_statue_01
+cmd time set 18000
+wait 40
+shot coral_thrall_statue_02
+quit

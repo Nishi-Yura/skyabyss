@@ -1,0 +1,86 @@
+# UI の A 鐘の譜面の清書 (2026-11-30): 店 (買う・売る・買い戻す)。昼の明るい平らな世界で撮る (板なしでも字が読めるか)
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_a_1130_shop.txt -PshotsName=plate_shop
+world plate_shop flat
+size 1920 1080
+timeout 600
+render 4
+clouds off
+guiscale 4
+
+cmd time set noon
+cmd weather clear
+cmd gamemode survival
+cmd skyabyss playtest skip opening
+cmd skyabyss cinematic stop
+cmd skyabyss level set @p 12
+cmd skyabyss job choose mage
+hud on
+camera 0 -60 8 180 0
+waitchunks
+chat clear
+wait 40
+cmd skyabyss facility coins 5000
+wait 20
+
+# 買う: 4 行目を選び、決めの釦に乗せる
+cmd skyabyss cinematic stop
+cmd skyabyss facility shop smithy
+wait 10
+click 118 136
+hover 405 234
+wait 8
+overlap a_shop
+shot a_shop
+# 2 行目に乗せる (字の色だけ変わる。右の列は乗せた行)
+hover 118 84
+wait 6
+shot a_shop_hover
+# 決めの釦を押している間 (1 画素沈む) は撮れないので、閉じる釦に乗せる
+hover 340 234
+wait 4
+shot a_shop_close_hover
+# 決めの釦を押して買う (手持ちが減り、数の上に -n が跳ねる)
+cmd give @s skyabyss:rock_shell_scrap 20
+cmd give @s skyabyss:bone_chip 20
+wait 4
+click 118 70
+wait 2
+click 405 234
+wait 3
+shot a_shop_bought
+# 買えたかの確かめ (持っている砥石の数を返事に出す)
+cmd clear @s skyabyss:rock_whetstone 0
+close
+wait 4
+
+# 売る
+cmd give @s minecraft:cobblestone 12
+cmd skyabyss facility shop smithy
+wait 10
+click 70 34
+wait 6
+hover 405 234
+wait 6
+shot a_shop_sell
+close
+wait 4
+
+# 買い戻す (封切り師)
+cmd skyabyss facility act buyback
+wait 10
+hover 118 84
+wait 8
+shot a_buyback
+close
+wait 4
+
+# 開く動き (100ms で一度濃くなる)
+cmd skyabyss facility shop smithy
+wait 1
+shot a_shop_open_0
+wait 1
+shot a_shop_open_1
+wait 3
+shot a_shop_open_2
+close
+wait 4

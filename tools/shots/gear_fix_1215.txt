@@ -1,0 +1,976 @@
+# 12/15 weapon face fixes, in-game check (71 items; 4 reshaped ones get 2 extra close shots)
+world gear_fix_1215 flat
+size 960 540
+timeout 6000
+render 6
+clouds off
+guiscale 2
+cmd time set noon
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd gamemode survival
+cmd gamerule doMobLoot false
+camera 0 -60 0 0 0
+hud off
+cmd skyabyss cinematic stop
+waitchunks
+chat clear
+wait 200
+cmd skyabyss level set @p 30
+swingpose off
+gearlook all a
+cmd kill @e[type=!player]
+armortier auto
+cmd item replace entity @s armor.head with minecraft:air
+cmd item replace entity @s armor.chest with minecraft:air
+cmd item replace entity @s armor.legs with minecraft:air
+cmd item replace entity @s armor.feet with minecraft:air
+hud on
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_ash_scythe
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_ash_scythe
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_depth_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_depth_bow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_key_sword
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_key_sword
+fov 24
+wait 6
+shot zoom_a_abyss_key_sword
+cmd tp @s 0.5 -60 0.5 60 0
+wait 8
+shot zoom_b_abyss_key_sword
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_lamp_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_lamp_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_sinking_anchor
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_sinking_anchor
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_stake_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_stake_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_storm_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_storm_bow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_storm_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_storm_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_storm_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_storm_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_storm_sword
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_storm_sword
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_tide_dagger
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_tide_dagger
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:abyss_whale_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_abyss_whale_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:coral_shield
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_coral_shield
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:divine_eyelid_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_divine_eyelid_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:divine_warden_blade
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_divine_warden_blade
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:ember_ash_knife
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_ember_ash_knife
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:ember_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_ember_bow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:ember_cinder_blade
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_ember_cinder_blade
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:ember_war_axe
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_ember_war_axe
+fov 24
+wait 6
+shot zoom_a_ember_war_axe
+cmd tp @s 0.5 -60 0.5 60 0
+wait 8
+shot zoom_b_ember_war_axe
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:moon_full_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_moon_full_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:moon_halo_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_moon_halo_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:moon_tide_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_moon_tide_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:storm_anvil_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_storm_anvil_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:storm_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_storm_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:storm_gale_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_storm_gale_bow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:tide_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_tide_bow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:tide_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_tide_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:tidecaller_claw
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_tidecaller_claw
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:travel_shield
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_travel_shield
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whale_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whale_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whale_bow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whale_bow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whale_choir_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whale_choir_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whale_dagger
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whale_dagger
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whale_deep_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whale_deep_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whale_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whale_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whale_star_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whale_star_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:whalebone_greatsword
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_whalebone_greatsword
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_ashrite_maul
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_ashrite_maul
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_ashsow_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_ashsow_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_ballspark_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_ballspark_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_bellows_hammer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_bellows_hammer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_calming_censer
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_calming_censer
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_ceiling_claw
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_ceiling_claw
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_cloudhymn_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_cloudhymn_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_cloudreader_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_cloudreader_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_conductor_axe
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_conductor_axe
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_crater_longbow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_crater_longbow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_deep_eye_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_deep_eye_staff
+fov 24
+wait 6
+shot zoom_a_wild_deep_eye_staff
+cmd tp @s 0.5 -60 0.5 60 0
+wait 8
+shot zoom_b_wild_deep_eye_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_delver_sword
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_delver_sword
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_emberbug_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_emberbug_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_fluff_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_fluff_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_frostfang_dagger
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_frostfang_dagger
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_gale_glaive
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_gale_glaive
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_hourglass_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_hourglass_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_lighthouse_longbow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_lighthouse_longbow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_loom_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_loom_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_mirror_dagger
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_mirror_dagger
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_moss_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_moss_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_oar_blade
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_oar_blade
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_peak_totem
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_peak_totem
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_raincall_bell_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_raincall_bell_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_scope_longbow
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_scope_longbow
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_shell_claw
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_shell_claw
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_shipwright_maul
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_shipwright_maul
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_snowsplitter_axe
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_snowsplitter_axe
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_starchart_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_starchart_staff
+fov 24
+wait 6
+shot zoom_a_wild_starchart_staff
+cmd tp @s 0.5 -60 0.5 60 0
+wait 8
+shot zoom_b_wild_starchart_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_stormdrum_totem
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_stormdrum_totem
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_stormwolf_fang
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_stormwolf_fang
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_tidewatch_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_tidewatch_staff
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_venom_fang
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_venom_fang
+hud on
+fov 70
+cmd tp @s 0.5 -60 0.5 0 0
+cmd item replace entity @s weapon.mainhand with skyabyss:wild_warden_crown_staff
+close
+wait 12
+chat clear
+hud off
+perspective front
+fov 52
+cmd tp @s 0.5 -60 0.5 -60 0
+wait 8
+shot cl_wild_warden_crown_staff
+quit

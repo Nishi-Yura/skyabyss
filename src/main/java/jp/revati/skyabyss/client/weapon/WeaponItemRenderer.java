@@ -34,16 +34,19 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 
 // プレイヤーの武器 13 種を、手に持つ・地面・額縁・頭で低ポリメッシュとして描く (docs/design/15 の 4.6.2)。
-// 品の item モデル (models/item/<id>.json) は base が builtin/entity (display は持ち方の表のまま)、gui は 32x32 の絵 (perspectives)。
-// base のときだけここが呼ばれる (IClientItemExtensions#getCustomRenderer)。メッシュは階級 (common / rare / legend) で選び、
+// 品の item モデル (models/item/<id>.json) は builtin/entity (display は持ち方の表のまま)。持ち物の枠 (GUI) も平らな絵を持たず、
+// ここが同じ模型を枠いっぱいに描く (client/item/GearFit。2026-12-06)。どの視点もここが呼ばれる (IClientItemExtensions#getCustomRenderer)。メッシュは階級 (common / rare / legend) で選び、
 // アトラスと光る画像は強化 (+0〜4 / +5〜9 / +10) で選ぶ。光る画素は entityTranslucentEmissive でもう一度描く。
-// メッシュの無い品だけ、元のボクセルのモデル (models/item_voxel/<名>.json) を同じ置き方で描く。
+// `LowPoly.weaponMeshes = false` なら元のボクセルのモデル (models/item_voxel/<名>.json) を同じ置き方で描く。
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
 public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
     private static final String[] VOXEL_MODELS = {"whalebone_greatsword", "captain_pike", "waterway_fang", "tide_shell_trident", "coral_harpoon",
             "tidecaller_claw", "coral_shield", "thunder_wing_bow", "thunder_wing_bow_pulling_0", "thunder_wing_bow_pulling_1", "thunder_wing_bow_pulling_2",
             "warden_glaive", "raiju_claw", "ember_war_axe", "smith_hammer", "thrall_poker"};
     private static final int WHITE = 0xFFFFFFFF;
+    // 持ち物の枠で、模型のいちばん長い辺が占める割合 (斜めに倒した外接箱で測る)
+    private static final float GUI_FILL = 1.0f;
+    private static final int FULL_BRIGHT = 0xF000F0;
 
     private static WeaponItemRenderer instance;
     // 三人称で今描いている生き物 (弓の引き絵を決めるため)。RenderLivingEvent の Pre/Post の間だけ入る。一人称は自分
@@ -71,6 +74,19 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
         int stage = pullStage(stack, context);
         String tier = tierName(shown, id);
         LowPolyMesh mesh = LowPolyMeshes.get("items/" + id + "/" + tier + (stage >= 0 ? "_pull" + stage : ""));
+        if (context == ItemDisplayContext.GUI) {
+            // 持ち物の枠: 平らな絵は持たず、手に持つのと同じ 3D の模型を枠いっぱいに描く (2026-12-06)
+            String key = "w:" + id + "/" + tier + "/" + stage + "/" + jp.revati.skyabyss.client.look.GearLook.weapon;
+            jp.revati.skyabyss.client.item.GearFit.draw(key, GUI_FILL, pose, buffers, (p, b) -> {
+                if (mesh != null) {
+                    cubeStage = stage >= 0 ? "_pull" + stage : "";
+                    renderMesh(mesh, id, tier, level(stack), stack.hasFoil(), mythic(stack), context, p, b, light, overlay);
+                } else {
+                    renderVoxel(id, stage, shown, p, b, light, overlay);
+                }
+            });
+            return;
+        }
         if (mesh != null) {
             cubeStage = stage >= 0 ? "_pull" + stage : "";
             renderMesh(mesh, id, tier, level(stack), stack.hasFoil(), mythic(stack), context, pose, buffers, light, overlay);
@@ -105,6 +121,11 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
 
+    // 神器の光の脈 (0〜1。約 2.6 秒で一巡)
+    public static float mythicPulse() {
+        return 0.5f + 0.5f * (float) Math.sin(System.currentTimeMillis() / 420.0);
+    }
+
     private static void renderMesh(LowPolyMesh mesh, String id, String tier, int level, boolean foil, boolean mythic, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         ResourceLocation[] tex = variant(mesh.texture, level);
         pose.pushPose();
@@ -138,7 +159,7 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
             pose.scale(grow, grow, grow);
         }
         // 輝き (foil: エンチャント・品の foil): 本体のメッシュを glint の描画型へもう一度流す (バニラの item と同じ getFoilBuffer。UV はアトラスのまま)
-        // 点の模型 (client/splat)。強化の段の絵で塗る。光る画素は光る点になる
+        // 強化の段の絵で塗る
         LowPolyMesh cube = jp.revati.skyabyss.client.look.GearLookDraw.cube(look, id + cubeStage);
         if (cube == null && !cubeStage.isEmpty()) {
             cube = jp.revati.skyabyss.client.look.GearLookDraw.cube(look, id);
@@ -169,13 +190,79 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
                 }
             }
             jp.revati.skyabyss.client.look.GearLookDraw.gear(cube, pose, buffers, light, overlay, foil, mythic, level);
+            // 引いている間は矢をつがえて見せる (2026-12-06「弓は矢が装填されてないから変に見える」。バニラの引き絵と同じく、矢を持っていなくても描く)
+            if (cubeStage.startsWith("_pull")) {
+                drawArrow(cube, pose, buffers, light, overlay);
+            }
         } else {
-            jp.revati.skyabyss.client.splat.SplatDraw.mesh(mesh, tex[0], null, pose.last().pose(), buffers, light, overlay, WHITE);
+            VertexConsumer body = foil ? ItemRenderer.getFoilBuffer(buffers, RenderType.entityCutoutNoCull(tex[0]), true, true) : buffers.getBuffer(RenderType.entityCutoutNoCull(tex[0]));
+            LowPoly.drawAll(pose, body, mesh, light, overlay, WHITE);
+            if (tex[1] != null) {
+                LowPoly.drawAll(pose, buffers.getBuffer(RenderType.entityTranslucentEmissive(tex[1])), mesh, FULL_BRIGHT, overlay, WHITE);
+                if (mythic) {
+                    // 神器: 光る画素をもう一度、脈打つ濃さで重ねる
+                    int a = (int) (40 + 150 * mythicPulse());
+                    LowPoly.drawAll(pose, buffers.getBuffer(RenderType.entityTranslucentEmissive(tex[1])), mesh, FULL_BRIGHT, overlay, (a << 24) | 0xFFFFFF);
+                }
+            }
         }
         // 動きの間だけ: 刃の軌跡の帯を引く (TRAIL)
         float[] fx = effects(context);
+        if (fx[1] > 0.02f && tex[1] != null) {
+            int a = Math.min(255, (int) (fx[1] * 255f));
+            LowPoly.drawAll(pose, buffers.getBuffer(RenderType.entityTranslucentEmissive(tex[1])), mesh, FULL_BRIGHT, overlay, (a << 24) | 0xFFFFFF);
+        }
         WeaponTrail.draw(pose, buffers, mesh, id, context.firstPerson() ? -1 : holder == null ? -2 : holder.getId(), !context.firstPerson(), fx[0]);
         pose.popPose();
+    }
+
+    // ---------------------------------------------------------------- つがえた矢
+    private static final ResourceLocation ARROW = ResourceLocation.withDefaultNamespace("textures/entity/projectiles/arrow.png");
+    // 矢の長さ (ブロック)。弓の引きの模型の弦の頂点 (握りの高さ) に矢筈を置き、腹の向きへ伸ばす
+    static final float ARROW_LEN = 20f / 16f;
+    static final float NOCK_Y = 7.5f / 16f;   // 手で組んだ弓は、どれも弦の頂点が握りの高さ (x32 の 15 = 1/16 の 7.5) にある
+    private static final Map<LowPolyMesh, float[]> NOCK = new java.util.WeakHashMap<>();
+
+    // 弦の頂点の x (描く座標。メッシュは x を反転して焼くので、弦が一番後ろ = x が一番大きい)。無ければ空
+    private static float[] nock(LowPolyMesh mesh) {
+        return NOCK.computeIfAbsent(mesh, m -> {
+            float best = -Float.MAX_VALUE;
+            for (LowPolyMesh.Bone b : m.bones.values()) {
+                for (int i = 0; i + 2 < b.pos.length; i += 3) {
+                    if (Math.abs(b.pos[i + 1] - NOCK_Y) < 0.02f && b.pos[i] > best) {
+                        best = b.pos[i];
+                    }
+                }
+            }
+            return best == -Float.MAX_VALUE ? new float[0] : new float[] {best};
+        });
+    }
+
+    // バニラの矢の絵 (ArrowRenderer と同じ割り付け: 横の面は u 0..0.5、v 0..5/32、u 0 が矢羽) を十字の 2 枚で描く
+    private static void drawArrow(LowPolyMesh mesh, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        float[] n = nock(mesh);
+        if (n.length == 0) {
+            return;
+        }
+        float back = n[0] + 1.5f / 16f;
+        float head = back - ARROW_LEN;
+        float h = 2f * ARROW_LEN / 16f;
+        float y = NOCK_Y;
+        VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(ARROW));
+        PoseStack.Pose p = pose.last();
+        float v1 = 5f / 32f;
+        arrowVertex(buf, p, back, y - h, 0f, 0f, v1, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, head, y - h, 0f, 0.5f, v1, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, head, y + h, 0f, 0.5f, 0f, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, back, y + h, 0f, 0f, 0f, 0f, 0f, 1f, light, overlay);
+        arrowVertex(buf, p, back, y, -h, 0f, v1, 0f, 1f, 0f, light, overlay);
+        arrowVertex(buf, p, head, y, -h, 0.5f, v1, 0f, 1f, 0f, light, overlay);
+        arrowVertex(buf, p, head, y, h, 0.5f, 0f, 0f, 1f, 0f, light, overlay);
+        arrowVertex(buf, p, back, y, h, 0f, 0f, 0f, 1f, 0f, light, overlay);
+    }
+
+    private static void arrowVertex(VertexConsumer buf, PoseStack.Pose p, float x, float y, float z, float u, float v, float nx, float ny, float nz, int light, int overlay) {
+        buf.addVertex(p, x, y, z).setColor(-1).setUv(u, v).setOverlay(overlay).setLight(light).setNormal(p, nx, ny, nz);
     }
 
     // 三人称で引いていない弓を倒す角度 (度)。上の端が後ろ上、下の端が前下へ斜めに倒れる (2026-11-18 に 4 案を撮って B を選んだ)
@@ -281,7 +368,10 @@ public final class WeaponItemRenderer extends BlockEntityWithoutLevelRenderer {
 
     @SubscribeEvent
     static void registerReload(RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> VARIANTS.clear());
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> {
+            VARIANTS.clear();
+            jp.revati.skyabyss.client.item.GearFit.clear();
+        });
     }
 
     // ---------------------------------------------------------------- 誰が持っているか

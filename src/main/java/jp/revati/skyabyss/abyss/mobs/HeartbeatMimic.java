@@ -20,7 +20,7 @@ public class HeartbeatMimic extends AbyssMobB {
     public static final double LURE_RANGE = 16;
 
     public HeartbeatMimic(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "bite", "lure", "hurt", "death");
+        super(type, level, ID, "bite", "lure", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
     }
 

@@ -1,0 +1,52 @@
+{
+  "category": "sub",
+  "order": 412,
+  "giver": "skyabyss:guest_camp_pilgrim",
+  "chapter": "titan_whale",
+  "min_stage": 0,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "cracked_bell_field",
+          "type": "signal",
+          "target": "poi:@cracked_bell_field",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:iron_nugget",
+          "count": 1,
+          "token": "side_pilgrim_shard",
+          "name": "item.skyabyss.side.pilgrim_shard",
+          "lore": [
+            "item.skyabyss.side.pilgrim_shard.lore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_camp_pilgrim",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 2,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 30
+      }
+    ]
+  }
+}

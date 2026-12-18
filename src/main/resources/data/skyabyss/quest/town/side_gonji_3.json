@@ -1,0 +1,52 @@
+{
+  "category": "sub",
+  "order": 416,
+  "giver": "skyabyss:guest_whale_bonecarver",
+  "chapter": "titan_whale",
+  "min_stage": 0,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "whalebone_tree",
+          "type": "signal",
+          "target": "poi:@whalebone_tree",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:bone",
+          "count": 1,
+          "token": "side_gonji_rib",
+          "name": "item.skyabyss.side.gonji_rib",
+          "lore": [
+            "item.skyabyss.side.gonji_rib.lore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_whale_bonecarver",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 2,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 30
+      }
+    ]
+  }
+}

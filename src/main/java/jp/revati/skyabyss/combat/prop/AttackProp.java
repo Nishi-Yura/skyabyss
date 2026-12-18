@@ -245,6 +245,14 @@ public class AttackProp extends Entity implements GeoEntity, jp.revati.skyabyss.
         return false;
     }
 
+    // 描く箱 (視錐台で間引く箱)。当たり箱は 0.5 ブロックしかなく、模型 (大きさを掛けて数ブロック) より小さいので、
+    // 近づいて足もとが画面の外へ出ると模型ごと消えていた (2026-12-05 の声「近づいたら消える」)。模型が届く広さまで広げる
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        double r = 6.0 * Math.max(1f, size());
+        return getBoundingBox().inflate(r, r, r);
+    }
+
     @Override
     public boolean shouldRenderAtSqrDistance(double d) {
         return d < 128 * 128;

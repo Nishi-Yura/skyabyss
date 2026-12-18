@@ -5,10 +5,32 @@
     {
       "node": "ch4g_forge_read",
       "if": {
-        "type": "quest",
-        "quest": "ch4/forge_ruins",
-        "is": "active",
-        "stage": "tell"
+        "type": "any",
+        "of": [
+          {
+            "type": "quest",
+            "quest": "ch4/forge_ruins",
+            "is": "active",
+            "stage": "tell"
+          },
+          {
+            "type": "all",
+            "of": [
+              {
+                "type": "quest",
+                "quest": "ch4/forge_ruins",
+                "is": "done"
+              },
+              {
+                "type": "not",
+                "of": {
+                  "type": "flag",
+                  "flag": "ch4g_forge_read_told"
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -104,7 +126,13 @@
     },
     "ch4g_forge_read": {
       "face": "grave",
-      "next": "ch4g_forge_read2"
+      "next": "ch4g_forge_read2",
+      "do": [
+        {
+          "type": "flag",
+          "flag": "ch4g_forge_read_told"
+        }
+      ]
     },
     "ch4g_forge_read2": {
       "face": "grave",

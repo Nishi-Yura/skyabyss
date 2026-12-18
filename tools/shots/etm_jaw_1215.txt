@@ -1,0 +1,63 @@
+# Ember titan mid LOD jaw (12/15 fix): camera 96..192 from the centre so the _mid mesh is drawn.
+world etm_jaw_1215 flat
+size 1280 720
+timeout 1200
+render 16
+clouds off
+cmd time set noon
+cmd weather clear
+cmd gamemode creative
+cmd skyabyss progress grant @p thunder_wing
+camera 0.5 -60 0.5 0 0
+waitchunks
+cmd skyabyss titan summon ember
+wait 60
+cmd skyabyss titan rest ember here
+wait 60
+cmd gamemode spectator
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^62 ^20 ^160 facing ^0 ^8 ^100
+wait 200
+cmd skyabyss cinematic stop
+wait 40
+cmd skyabyss cinematic stop
+wait 20
+hud off
+chat clear
+fov 30
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^0 ^20 ^178 facing ^0 ^8 ^103
+cmd skyabyss cinematic stop
+wait 30
+shot front
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^62 ^20 ^160 facing ^0 ^8 ^100
+cmd skyabyss cinematic stop
+wait 30
+shot q_right
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^-62 ^20 ^160 facing ^0 ^8 ^100
+cmd skyabyss cinematic stop
+wait 30
+shot q_left
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^100 ^10 ^100 facing ^0 ^8 ^98
+cmd skyabyss cinematic stop
+wait 30
+shot side_right
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^-100 ^10 ^100 facing ^0 ^8 ^98
+cmd skyabyss cinematic stop
+wait 30
+shot side_left
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^75 ^3 ^66 facing ^0 ^8 ^98
+cmd skyabyss cinematic stop
+wait 30
+shot low_back_right
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^-75 ^3 ^66 facing ^0 ^8 ^98
+cmd skyabyss cinematic stop
+wait 30
+shot low_back_left
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^20 ^2 ^170 facing ^0 ^10 ^103
+cmd skyabyss cinematic stop
+wait 30
+shot low_front
+fov 70
+cmd execute as @e[type=skyabyss:ember_titan,limit=1] at @s run tp @p ^62 ^20 ^160 facing ^0 ^8 ^100
+wait 30
+shot wide
+quit

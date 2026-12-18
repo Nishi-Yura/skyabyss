@@ -1,7 +1,7 @@
 {
   "category": "main",
-  "order": 22,
-  "giver": "skyabyss:whale_chaser",
+  "order": 24,
+  "giver": "skyabyss:guest_tide_ferryman",
   "chapter": "titan_tide",
   "start_when": {
     "type": "all",
@@ -48,7 +48,7 @@
     }
   ],
   "reward": {
-    "xp": 100,
+    "xp": 70,
     "items": [],
     "affinity": {
       "skyabyss:whale_chaser": 3

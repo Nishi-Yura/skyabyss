@@ -459,13 +459,14 @@ public final class StorySelfTest {
         next(p);
         check(node(p).equals("ms_key_return"), "the storyteller's answer (ms_key_return) did not follow: " + node(p), f);
         next(p);
-        check(node(p).equals("ms_key4") && stage(p, "main_key").equals("show"), "main_key should wait for Isana's answer: " + node(p) + " / " + stage(p, "main_key"), f);
+        // 天の鍵は語り部かイサナのどちらか一人で済む (docs/design/42 の 2 章)。もう一人の答えも、あとから聞ける
+        check(node(p).equals("ms_key4") && stage(p, "main_key").equals("done"), "main_key should finish at the storyteller's answer: " + node(p) + " / " + stage(p, "main_key"), f);
         pick(p, ST, "ok", f);
-        // イサナは一度だけ鍵の話をする。答え (ms_c_key3) でメイン「天の鍵」が終わる 二人の別々の答え)
+        // イサナは一度だけ鍵の話をする (二人の別々の答え)
         talk(p, wc, "ms_c_key", f);
         next(p);
         next(p);
-        check(node(p).equals("ms_c_key3") && stage(p, "main_key").equals("done"), "main_key did not finish at Isana's answer: " + node(p) + " / " + stage(p, "main_key"), f);
+        check(node(p).equals("ms_c_key3"), "Isana's answer (ms_c_key3) did not follow: " + node(p), f);
         pick(p, WC, "ok", f);
         DialogueService.open(p, wc);
         check(!node(p).equals("ms_c_key"), "Isana talked about the key twice", f);

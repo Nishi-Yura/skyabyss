@@ -46,6 +46,10 @@ public final class WhaleRaidDemo {
         event.getDispatcher().register(Commands.literal("skywhaleraid").requires(s -> s.hasPermission(2))
                 // 見比べの「前」: 飾りを切って建てる (順路の部屋にも効く。撮り終えたら on に戻す)
                 .then(Commands.literal("decor").then(Commands.literal("on").executes(c -> decor(true))).then(Commands.literal("off").executes(c -> decor(false))))
+                .then(Commands.literal("off").executes(c -> {
+                    releaseForced();
+                    return 1;
+                }))
                 .then(Commands.literal("show").then(Commands.argument("id", StringArgumentType.word()).executes(c -> {
                     String id = StringArgumentType.getString(c, "id");
                     String done = show(c.getSource().getLevel(), id);
@@ -54,15 +58,37 @@ public final class WhaleRaidDemo {
                 }))));
     }
 
+    // show で読み込んだままにした塊。次の show と off で外す (外し忘れると、その世界で読み込まれ続ける)
+    private static final java.util.List<net.minecraft.world.level.ChunkPos> FORCED = new java.util.ArrayList<>();
+    private static ServerLevel forcedIn;
+
+    private static void force(ServerLevel lv, int cx, int cz) {
+        if (lv.setChunkForced(cx, cz, true)) {
+            forcedIn = lv;
+            FORCED.add(new net.minecraft.world.level.ChunkPos(cx, cz));
+        }
+    }
+
+    private static void releaseForced() {
+        if (forcedIn != null) {
+            for (net.minecraft.world.level.ChunkPos c : FORCED) {
+                forcedIn.setChunkForced(c.x, c.z, false);
+            }
+        }
+        FORCED.clear();
+        forcedIn = null;
+    }
+
     public static String show(ServerLevel lv, String id) {
         BlockPos o = originOf(id);
         RaidRoom room = id.equals(WhaleMidRoom()) ? MidRooms.create(Titans.STONE_WHALE) : RaidRooms.create(id);
         if (o == null || room == null) {
             return "unknown room " + id;
         }
+        releaseForced();
         for (int cx = (o.getX() - 32) >> 4; cx <= (o.getX() + 32) >> 4; cx++) {
             for (int cz = (o.getZ() - 48) >> 4; cz <= (o.getZ() + 48) >> 4; cz++) {
-                lv.setChunkForced(cx, cz, true);
+                force(lv, cx, cz);
             }
         }
         RaidCtx ctx = RaidCtx.forSolo(lv, UUID.nameUUIDFromBytes(("whale demo " + id).getBytes(java.nio.charset.StandardCharsets.UTF_8)),

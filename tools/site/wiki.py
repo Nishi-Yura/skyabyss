@@ -82,10 +82,13 @@ def icon_src(item_id):
             tex = os.path.join(RES, "assets", tns, "textures", tpath + ".png")
     if not tex or not os.path.exists(tex):
         tex = os.path.join(RES, "assets", ns, "textures", "item", path + ".png")
+    name = path + ".png"
     if not os.path.exists(tex):
+        # 武器・防具は持ち物でも 3D の模型で描くので品の絵が無い (2026-12-06)。前に写したサイトの絵があればそれを使う
+        if os.path.exists(os.path.join(ICONS, name)):
+            return "img/wiki/" + name
         return ""
     os.makedirs(ICONS, exist_ok=True)
-    name = path + ".png"
     shutil.copyfile(tex, os.path.join(ICONS, name))
     return "img/wiki/" + name
 

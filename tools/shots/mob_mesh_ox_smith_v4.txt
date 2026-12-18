@@ -1,0 +1,80 @@
+# ox_smith v4: lowpoly mesh check
+world mob_mesh_lords flat
+size 1280 720
+timeout 1800
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd summon skyabyss:ox_smith 0.5 -60 3.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon minecraft:zombie -3.5 -60 2.5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+camera 0.5 -59.12 12.5 180 -4
+wait 60
+shot v4_day_front
+camera 7.0 -59.12 10.0 135 -4
+wait 12
+shot v4_day_side
+camera -8.5 -59.12 3.5 270 -4
+wait 12
+shot v4_day_side2
+camera 0.5 -59.12 -5.5 0 -4
+wait 12
+shot v4_day_back
+camera 0.5 -58.73 7.62 180 4
+wait 10
+shot v4_day_head
+camera 0.5 -58.62 25.1 180 -2
+wait 10
+shot v4_mid
+cmd time set midnight
+camera 0.5 -59.12 12.5 180 -4
+wait 30
+shot v4_night_front
+cmd time set noon
+camera 7.0 -59.12 10.0 135 -4
+wait 10
+shot v4_idle0
+wait 15
+shot v4_idle1
+wait 15
+shot v4_idle2
+wait 15
+shot v4_idle3
+wait 15
+camera 7.0 -59.12 10.0 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] grab
+wait 6
+shot v4_anim_grab_6
+wait 6
+shot v4_anim_grab_12
+wait 8
+shot v4_anim_grab_20
+wait 40
+camera 7.0 -59.12 10.0 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] slam
+wait 6
+shot v4_anim_slam_6
+wait 6
+shot v4_anim_slam_12
+wait 8
+shot v4_anim_slam_20
+wait 40

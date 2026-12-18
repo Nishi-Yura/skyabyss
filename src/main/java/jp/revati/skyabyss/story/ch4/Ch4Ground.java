@@ -57,8 +57,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 //   ch4_ash_watch       灰降りの高台     石の舞台と碑。夜に着くと、灰の地の眠る場所の上に赤い粒 (眠る場所の見当)。イサナに「高台」の一言の印
 //
 // ---------------------------------------------------------------- 支度の段 (メインの段。順不同。PrepQuests の四章の 2 本)
-//   ch4/fire_draught  (職人)   火除けの薬 2 (円の縁の温かい灰を薬師に見せると二つ作ってくれる。薬師の店でも買える) → 職人に見せる (伝承 ch4/fire_draught)
-//   ch4/forge_ruins   (語り部) 消えた炉の坑を抜ける (伝承 ch4/forge_page) → 語り部に頁を見せる
+//   ch4/fire_draught  (職人。鉄の野営のあと)   火除けの薬 2 (円の縁の温かい灰を薬師に見せると二つ作ってくれる。薬師の店でも買える) → 職人に見せる (伝承 ch4/fire_draught)
+//   ch4/forge_ruins   (職人)   消えた炉の坑を抜ける (伝承 ch4/forge_page) → 坑の口の職人に頁を見せる (語り部の読みは、あとで都で一度)
 //   二本そろうと合図 ch4_ready (進捗 ember_trail)。メイン「灰の昇る山」には「乗る」の段 (伝承 chapter1/ember_ruins) を足した。
 //   灰の鍛え手 (背中の中ボス) が構える前の一言「返しに来たか」(伝承 ch4/return_the_beat) は、鍛え手が現れたとき近くの人に (onSmithJoin)
 @EventBusSubscriber(modid = SkyAbyss.MODID)

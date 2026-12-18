@@ -1,0 +1,144 @@
+# 12/14 ペット 6 体の付け根（脚・ひれ・翼・首・尾が胴へ入る所）を低い斜め前・横・斜め後ろから撮る。直す前と後で同じ台本。
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/joints_1214.txt -PshotsName=<before|after>
+world pet_redo flat
+size 1280 720
+timeout 900
+render 6
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode spectator
+camera minecraft:overworld 0 -60 2 180 8
+waitchunks
+wait 200
+cmd skyabyss cinematic stop
+hud on
+chat clear
+hud off
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -6.8 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -3.80 -60.9 3.60 40 -10
+wait 12
+shot gecko_qf
+cmd tp @s -2.40 -60.9 7.00 90 -8
+wait 12
+shot gecko_side
+cmd tp @s -3.80 -60.9 10.40 140 -10
+wait 12
+shot gecko_qb
+cmd tp @s -5.20 -60.9 4.40 30 -25
+wait 12
+shot gecko_under
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -13.6 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -9.70 -60.9 2.58 40 -10
+wait 12
+shot ray_qf
+cmd tp @s -7.88 -60.9 7.00 90 -8
+wait 12
+shot ray_side
+cmd tp @s -9.70 -60.9 11.42 140 -10
+wait 12
+shot ray_qb
+cmd tp @s -11.52 -60.9 3.62 30 -25
+wait 12
+shot ray_under
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -10.2 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -7.20 -60.9 3.60 40 -10
+wait 12
+shot lynx_qf
+cmd tp @s -5.80 -60.9 7.00 90 -8
+wait 12
+shot lynx_side
+cmd tp @s -7.20 -60.9 10.40 140 -10
+wait 12
+shot lynx_qb
+cmd tp @s -8.60 -60.9 4.40 30 -25
+wait 12
+shot lynx_under
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned 6.8 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s 10.55 -60.9 2.75 40 -10
+wait 12
+shot calf_qf
+cmd tp @s 12.30 -60.9 7.00 90 -8
+wait 12
+shot calf_side
+cmd tp @s 10.55 -60.9 11.25 140 -10
+wait 12
+shot calf_qb
+cmd tp @s 8.80 -60.9 3.75 30 -25
+wait 12
+shot calf_under
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned 13.6 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s 17.20 -60.9 2.92 40 -10
+wait 12
+shot deer_qf
+cmd tp @s 18.88 -60.9 7.00 90 -8
+wait 12
+shot deer_side
+cmd tp @s 17.20 -60.9 11.08 140 -10
+wait 12
+shot deer_qb
+cmd tp @s 15.52 -60.9 3.88 30 -25
+wait 12
+shot deer_under
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned 3.4 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s 7.15 -60.9 2.75 40 -10
+wait 12
+shot tortoise_qf
+cmd tp @s 8.90 -60.9 7.00 90 -8
+wait 12
+shot tortoise_side
+cmd tp @s 7.15 -60.9 11.25 140 -10
+wait 12
+shot tortoise_qb
+cmd tp @s 5.40 -60.9 3.75 30 -25
+wait 12
+shot tortoise_under
+wait 10

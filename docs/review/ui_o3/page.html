@@ -1,0 +1,122 @@
+<title>O3 の清書</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 今の A (ゲーム内) → 新しい 3 案 (絵 2 枚 + 部品の帯 + 選ぶ釦) → 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; text-wrap: balance; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.refs { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 28px; font-size: 14px; color: var(--soft); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .refs { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .pick:active { transform: none; } }
+.shots3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.shots3 img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 760px) { .shots3 { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.tbl { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--cu); font-weight: normal; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>O3 の清書（場所で見た目が変わる）</h1>
+    <p class="lead">O3「吹き出しと品の札」を清書しました。<strong>組み方と部品の形はどこでも同じ</strong>（左下に吹き出し・右に選択肢・右上に品の札・その下に手持ち）で、<strong>皮（色・材料・縁の飾り）だけが場所で替わります</strong>。町・巨神の背・深淵の 3 か所を、会話 → 店のひと続きで描きました。品は本物の鍛冶場の中身です（足りない素材は紅、2 章からの品は「？」）。背景はゲームで撮った素の画面です。巨神の背では店主が床に埋まって写らず、深淵では店主が吹き出しの後ろに隠れています（撮り方の都合で、清書の組み方の問題ではありません）。</p>
+  </header>
+
+  <section class="plan">
+    <h2>町 <small>明るい樫の板・銅の鋲・銅の札。差し色は銅の赤</small></h2>
+    <div class="two"><img src="o3_town_talk.png" alt="町 会話"><img src="o3_town_shop.png" alt="町 店"></div>
+  </section>
+  <section class="plan">
+    <h2>巨神の背 <small>夜の布・巨神の骨の縁・骨の札。差し色は碑文の青緑</small></h2>
+    <div class="two"><img src="o3_titan_talk.png" alt="巨神の背 会話"><img src="o3_titan_shop.png" alt="巨神の背 店"></div>
+  </section>
+  <section class="plan">
+    <h2>深淵 <small>暗い石板・光る碑文の字・結晶・石の札。差し色は結晶の青緑</small></h2>
+    <div class="two"><img src="o3_abyss_talk.png" alt="深淵 会話"><img src="o3_abyss_shop.png" alt="深淵 店"></div>
+  </section>
+
+  <section class="plan">
+    <h2>どこでも同じにしたもの</h2>
+    <ul class="points">
+      <li>吹き出しは左下、上の縁に名前の札、尾は店主の方へ。本文は 2 行</li>
+      <li>選択肢は吹き出しの右に字で。選んだ行は左の印と差し色。会話では「品を見る…」、店では「1 つ買う / 8 つ買う / やめておく」</li>
+      <li>品の札は右上の台に 4 × 2。選んだ札は縁が差し色。9 品から ◀ ▶ で頁を送る。つまみ（買う・売る・買い戻す）は台の上の札</li>
+      <li>会話から店に入っても、吹き出しと選択肢は動かず、品の台が右上に出るだけ</li>
+    </ul>
+  </section>
+
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ答えていません。</p>
+      <button class="pick" type="button" data-pick="OK" aria-pressed="false">この形で進める</button>
+      <button class="pick" type="button" data-pick="直す" aria-pressed="false">直してほしい</button>
+      <label for="note">直したい所・足したい場所の皮（塔・雲海・月など）、ほかの画面（頼みの帳・持ち物・地図）もこの部品で揃えるか、今の A の実装をコミットしてよいか</label>
+      <textarea id="note" placeholder="自由に書いてください"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_o3";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。下の釦で答えられます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

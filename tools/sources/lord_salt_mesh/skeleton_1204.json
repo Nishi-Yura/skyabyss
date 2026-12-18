@@ -1,0 +1,78 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     6.9,
+     0
+    ]
+   },
+   {
+    "name": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     5.75,
+     16.1
+    ]
+   },
+   {
+    "name": "shell",
+    "parent": "body",
+    "pivot": [
+     0,
+     13.8,
+     6.9
+    ]
+   },
+   {
+    "name": "neck",
+    "parent": "body",
+    "pivot": [
+     0,
+     11.5,
+     -11.5
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "neck",
+    "pivot": [
+     0,
+     27.6,
+     -24.15
+    ]
+   },
+   {
+    "name": "stalk_l",
+    "parent": "head",
+    "pivot": [
+     -2.53,
+     32.2,
+     -25.3
+    ]
+   },
+   {
+    "name": "stalk_r",
+    "parent": "head",
+    "pivot": [
+     2.53,
+     32.2,
+     -25.3
+    ]
+   }
+  ]
+ }
+}

@@ -14,15 +14,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
-import jp.revati.skyabyss.client.ui.Paper;
 
 // 挑戦の加護を選ぶ画面 (trial/RouteBoons)。試練の板と同じ石板の枠に、二枚の札。
 // 押す (または 1 / 2) と選んで閉じる。Esc では閉じない (閉じると選び直せず、選び終わるまで仲間も次の部屋へ運ばれないため。
 // 残りの秒がたつとサーバーが一つ目に決めて閉じる)。幕の最中に届いたら預かり、幕が終わって画面が空いたら開く。
-// 組み方は選ぶ類の「三枚を扇に」(client/ui/PickStage。docs/design/56 の 2.1): 二枚の札を扇に (乗せた札は桃色で持ち上がる)、
-// 左上に題と残りの秒、右の黒い紙に手引き
+// 組み方は選ぶ画面の PA「人物と札の列」(client/ui/PickStage。docs/review/ui_pick/pa_boon.png): 世界の上に二枚の札を立てる (乗せた札は持ち上がり縁が差し色)、
+// 左上に題と残りの秒、右に手引き (縁取りの字)。時間のある選びなので、札を押すとすぐ決まる (決めの釦は置かない)
 @net.neoforged.fml.common.EventBusSubscriber(modid = jp.revati.skyabyss.SkyAbyss.MODID, value = net.neoforged.api.distmarker.Dist.CLIENT)
 public class RouteBoonScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
     private static final int W = PickStage.W;
@@ -140,53 +138,38 @@ public class RouteBoonScreen extends Screen implements jp.revati.skyabyss.client
     }
 
     // ---------------------------------------------------------------- 絵
-    private static int argb(float alpha, int rgb) {
-        return (Mth.clamp((int) (alpha * 255f), 0, 255) << 24) | (rgb & 0xFFFFFF);
-    }
-
     @Override
     public void render(GuiGraphics g, int screenX, int screenY, float partialTick) {
         Font font = Minecraft.getInstance().font;
-        jp.revati.skyabyss.client.ui.Paper.dim(g, width, height);
+        PickStage.dim(g, width, height);
         fit.fit(width, height, W, H, 3f, 0.5f);
         hover = locked() ? -1 : cardAt(fit.x(screenX), fit.y(screenY));
         fit.begin(g);
         PickStage.backdrop(g, fit, width, height);
         int left = (int) Math.max(0, Math.ceil((until - System.currentTimeMillis()) / 1000.0));
         PickStage.title(g, font, Component.translatable("gui.skyabyss.boon.title"), Component.translatable("gui.skyabyss.boon.choose", left));
-        PickStage.hover(hover);
         for (int i = 0; i < 2; i++) {
             RouteBoons.Boon b = boons[i];
             boolean on = hover == i;
-            if (!PickStage.deal(g, i, 2)) {
-                continue;
-            }
             PickStage.card(g, i, 2, on, on);
             int[] in = PickStage.inner(i, 2, on);
             int x = in[0];
             int ny = in[1];
             int w = in[2];
-            // 押す数字の菱と名前
-            Paper.pin(g, x + 5, ny + 5, 5, !on);
+            // 押す数字と名前 (選んだ札は名が差し色)
             String n = String.valueOf(i + 1);
-            g.drawString(font, n, x + 6 - font.width(n) / 2, ny + 1, argb(1f, 0xFFF6EA), false);
-            jp.revati.skyabyss.client.ui.FitText.draw(g, font, Component.literal(Component.translatable(b.key()).getString()), x + 16, ny + 1, w - 16,
-                    argb(1f, on ? 0xFFF6EA : Paper.INK_HEAD), false);
+            g.drawString(font, n, x + 1, ny + 1, PickStage.soft(), false);
+            g.drawString(font, PickStage.cut(font, Component.translatable(b.key()).getString(), w - 14), x + 14, ny + 1, on ? PickStage.acc() : PickStage.ink(), false);
+            g.fill(x, ny + 13, x + w, ny + 14, PickStage.soft());
             int ly = ny + Golden.S13 + Golden.S5;
             List<FormattedCharSequence> lines = jp.revati.skyabyss.client.ui.JpWrap.split(font, Component.literal(Component.translatable(b.key() + ".desc").getString()), w);
             int bottom = PickStage.center(i, 2, on)[1] + PickStage.cardH() / 2 - 4;
             for (int l = 0; l < lines.size() && ly + Golden.ROW <= bottom; l++) {
-                g.drawString(font, lines.get(l), x, Golden.textY(ly, Golden.ROW), argb(1f, on ? 0xFFF6EA : Paper.INK), false);
+                g.drawString(font, lines.get(l), x, Golden.textY(ly, Golden.ROW), PickStage.ink(), false);
                 ly += Golden.ROW;
             }
-            PickStage.undeal(g);
         }
-        PickStage.column(g);
-        int ry = PickStage.colY(44);
-        for (FormattedCharSequence line : jp.revati.skyabyss.client.ui.JpWrap.split(font, Component.translatable("gui.skyabyss.boon.help"), PickStage.RIGHT_W)) {
-            g.drawString(font, line, PickStage.RIGHT_X, ry, argb(1f, Paper.ON_BLACK_SOFT), false);
-            ry += Golden.ROW;
-        }
+        PickStage.para(g, font, Component.translatable("gui.skyabyss.boon.help"), PickStage.RIGHT_X, PickStage.colY(44), PickStage.RIGHT_W, 12, PickStage.GREY);
         fit.end(g);
     }
 

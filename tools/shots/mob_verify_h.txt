@@ -1,0 +1,100 @@
+# g
+world mob_verify_h flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 9.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_bone 0 - 40 9
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd tp @s 0 -60 0 0 0
+wait 10
+cmd difficulty easy
+cmd skyabyss facility mount demo
+wait 40
+cmd execute as @e[type=skyabyss:mount] at @s run summon minecraft:armor_stand ~ ~ ~ {Small:1b,ShowArms:0b,Tags:["rider"]}
+wait 2
+cmd execute as @e[tag=rider] at @s run ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 10
+camera 20.00 -57.4 4.00 31 6
+wait 6
+shot rd_horn_beast
+camera 16.60 -57.4 4.00 31 6
+wait 6
+shot rd_ash_deer
+camera 13.20 -57.4 4.00 31 6
+wait 6
+shot rd_great_lizard
+camera 9.80 -57.4 4.00 31 6
+wait 6
+shot rd_whale_calf
+camera 6.40 -57.4 4.00 31 6
+wait 6
+shot rd_shell_tortoise
+camera 3.00 -57.4 4.00 31 6
+wait 6
+shot rd_storm_chick
+camera -0.40 -57.4 4.00 31 6
+wait 6
+shot rd_ember_fox
+camera -3.80 -57.4 4.00 31 6
+wait 6
+shot rd_abyss_gecko
+camera -7.20 -57.4 4.00 31 6
+wait 6
+shot rd_star_lynx
+camera -9.40 -57.4 2.00 31 6
+wait 6
+shot rd_sky_ray
+camera -12.80 -57.4 2.00 31 6
+wait 6
+shot rd_carriage
+camera 22.17 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_horn_beast
+camera 18.77 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_ash_deer
+camera 15.37 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_great_lizard
+camera 11.97 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_whale_calf
+camera 8.57 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_shell_tortoise
+camera 5.17 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_storm_chick
+camera 1.77 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_ember_fox
+camera -1.63 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_abyss_gecko
+camera -5.03 -57.09 7.94 91.0 4
+wait 6
+shot rd_side_star_lynx
+camera -7.23 -57.09 5.94 91.0 4
+wait 6
+shot rd_side_sky_ray
+camera -10.63 -57.09 5.94 91.0 4
+wait 6
+shot rd_side_carriage
+quit

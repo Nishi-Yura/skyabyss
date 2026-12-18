@@ -1,0 +1,61 @@
+# 箱の NPC を撮る（attendants.txt 由来）: abyss_porter apothecary black_marketeer box_opener
+world shots flat
+size 1280 720
+timeout 900
+render 8
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamemode spectator
+cmd fill -16 -61 -10 16 -61 14 minecraft:polished_andesite destroy
+cmd kill @e[type=!minecraft:player,distance=..64]
+cmd summon skyabyss:attendant -4.5 -60 0.5 {NoAI:1b,Role:"abyss_porter",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant -1.5 -60 0.5 {NoAI:1b,Role:"apothecary",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 1.5 -60 0.5 {NoAI:1b,Role:"black_marketeer",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon skyabyss:attendant 4.5 -60 0.5 {NoAI:1b,Role:"box_opener",Variant:1,Rotation:[0f,0f],PersistenceRequired:1b}
+hud off
+camera minecraft:overworld 0 -57.6 9.5 180 10
+waitchunks
+wait 40
+shot all_front
+camera minecraft:overworld -4.5 -58.9 3.2 180 18
+wait 15
+shot abyss_porter_front
+camera minecraft:overworld -4.5 -58.9 -2.2 0 18
+wait 10
+shot abyss_porter_back
+camera minecraft:overworld -1.7999999999999998 -58.9 0.5 270 18
+wait 10
+shot abyss_porter_side
+camera minecraft:overworld -1.5 -58.9 3.2 180 18
+wait 15
+shot apothecary_front
+camera minecraft:overworld -1.5 -58.9 -2.2 0 18
+wait 10
+shot apothecary_back
+camera minecraft:overworld 1.2000000000000002 -58.9 0.5 270 18
+wait 10
+shot apothecary_side
+camera minecraft:overworld 1.5 -58.9 3.2 180 18
+wait 15
+shot black_marketeer_front
+camera minecraft:overworld 1.5 -58.9 -2.2 0 18
+wait 10
+shot black_marketeer_back
+camera minecraft:overworld 4.2 -58.9 0.5 270 18
+wait 10
+shot black_marketeer_side
+camera minecraft:overworld 4.5 -58.9 3.2 180 18
+wait 15
+shot box_opener_front
+camera minecraft:overworld 4.5 -58.9 -2.2 0 18
+wait 10
+shot box_opener_back
+camera minecraft:overworld 7.2 -58.9 0.5 270 18
+wait 10
+shot box_opener_side

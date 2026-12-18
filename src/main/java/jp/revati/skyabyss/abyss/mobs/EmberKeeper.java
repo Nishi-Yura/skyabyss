@@ -29,7 +29,7 @@ public class EmberKeeper extends AbyssMobB {
     private static final int FIRE_TICKS = 60;
 
     public EmberKeeper(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "telegraph", "heat", "hurt", "death");
+        super(type, level, ID, "telegraph", "heat", "hurt", "death", "notice", "fidget");
         this.xpReward = 8;
     }
 

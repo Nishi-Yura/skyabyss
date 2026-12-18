@@ -1,0 +1,145 @@
+# ダンジョンの主 16 体が戦いの中で出す技の形 (12/09)。登場を飛ばし (skyabyss_intro_done)、叩いて怒らせる。SKYABYSS_PROP_LOG=1 でログの [prop] を見る
+# SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/dungeon_fight_props_1209.txt
+# ダンジョンの主 16 体が戦いの中で出す技の形 (12/09)。SKYABYSS_PROP_LOG=1 でログの [prop] を見る
+# SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/dungeon_fight_props_1209.txt
+world dungeon_fight_props flat
+size 1280 720
+timeout 4000
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 240
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -30 -61 -30 30 -61 30 minecraft:smooth_basalt
+hud off
+fov 70
+cmd tp @s 0 -60 0 0 0
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd effect give @s minecraft:regeneration infinite 255 true
+camera minecraft:overworld 0.5 -50 -16 0 26
+waitchunks
+wait 30
+# ---- shell_octopus
+cmd summon skyabyss:shell_octopus 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:shell_octopus,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:shell_octopus,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:shell_octopus,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot shell_octopus
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- crystal_lizard
+cmd summon skyabyss:crystal_lizard 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:crystal_lizard,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:crystal_lizard,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:crystal_lizard,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot crystal_lizard
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- temple_keeper
+cmd summon skyabyss:temple_keeper 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:temple_keeper,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:temple_keeper,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:temple_keeper,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot temple_keeper
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- ice_lord
+cmd summon skyabyss:ice_lord 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:ice_lord,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:ice_lord,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:ice_lord,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot ice_lord
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- lava_wyrm
+cmd summon skyabyss:lava_wyrm 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot lava_wyrm
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- jelly_priestess
+cmd summon skyabyss:jelly_priestess 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:jelly_priestess,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:jelly_priestess,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:jelly_priestess,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot jelly_priestess
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- thunder_owl
+cmd summon skyabyss:thunder_owl 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:thunder_owl,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:thunder_owl,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:thunder_owl,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot thunder_owl
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- lava_toad
+cmd summon skyabyss:lava_toad 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:lava_toad,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_toad,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_toad,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot lava_toad
+cmd kill @e[type=!minecraft:player]
+wait 20
+# ---- bell_hermit
+cmd summon skyabyss:bell_hermit 0.5 -60 8.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:bell_hermit,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:bell_hermit,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:bell_hermit,limit=1] 1 minecraft:player_attack by @p
+wait 200
+shot bell_hermit
+cmd kill @e[type=!minecraft:player]
+wait 20
+cmd kill @e[type=!minecraft:player]

@@ -1,0 +1,100 @@
+{
+  "category": "main",
+  "chapter": "titan_whale",
+  "order": 13,
+  "giver": "skyabyss:guest_town_guide_whale",
+  "start_when": {
+    "type": "all",
+    "of": [
+      {
+        "type": "stage",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "type": "any",
+        "of": [
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "find_chaser"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "prepare"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "see_whale"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "board"
+          },
+          {
+            "type": "quest",
+            "quest": "main_song",
+            "is": "active",
+            "stage": "inscriptions"
+          }
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "arrive",
+      "xp": 5,
+      "objectives": [
+        {
+          "id": "arrive",
+          "type": "condition",
+          "if": {
+            "type": "in_town",
+            "town": "whale"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hill",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "reach",
+          "type": "signal",
+          "target": "poi:@nameless_hill",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "xp": 5,
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk",
+          "target": "skyabyss:guest_town_guide_whale",
+          "topic": "ch1m_g1"
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 5,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 15
+      }
+    ]
+  }
+}

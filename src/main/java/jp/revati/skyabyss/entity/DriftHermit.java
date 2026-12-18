@@ -68,7 +68,7 @@ public class DriftHermit extends GuardMob {
     private float heading = Float.NaN;
 
     public DriftHermit(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "drift_hermit", "spit", "hide", "hurt", "death");
+        super(type, level, "drift_hermit", "spit", "hide", "hurt", "death", "notice", "fidget");
         this.xpReward = 1;
     }
 

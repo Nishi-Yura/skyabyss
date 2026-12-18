@@ -1,0 +1,102 @@
+# 店 O3「吹き出しと品の札」の清書 (2026-12-01): 買う・売る・買い戻す と、場所の皮。町の人の前の素の画面に近い、昼の平らな世界で撮る
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_o3_shop.txt -PshotsName=o3_shop
+world o3_shop flat
+size 1920 1080
+timeout 600
+render 4
+clouds off
+guiscale 4
+
+cmd time set noon
+cmd weather clear
+cmd gamemode survival
+cmd skyabyss playtest skip opening
+cmd skyabyss cinematic stop
+cmd skyabyss level set @p 12
+cmd skyabyss job choose mage
+hud on
+camera 0 -60 8 180 0
+waitchunks
+chat clear
+wait 40
+cmd skyabyss facility coins 5000
+cmd give @s skyabyss:rock_shell_scrap 10
+wait 20
+
+# 買う: 4 枚目の札を選び、「1 つ買う」に乗せる
+cmd skyabyss cinematic stop
+cmd skyabyss facility shop smithy
+wait 10
+click 404 74
+hover 358 187
+wait 8
+shot o3_buy
+# 札に乗せる (台の左に詳しい札)
+hover 358 74
+wait 6
+shot o3_buy_hover
+# 1 つ買う (手持ちが減る)
+click 358 187
+wait 4
+shot o3_bought
+close
+wait 4
+
+# 売る
+cmd give @s minecraft:cobblestone 12
+cmd skyabyss facility shop smithy
+wait 10
+shoptab sell
+wait 4
+shot o3_sell
+close
+wait 4
+
+# 買い戻す (封切り師)
+cmd skyabyss facility act buyback
+wait 10
+shot o3_buyback
+close
+wait 4
+
+# 場所の皮 (12)
+cmd skyabyss facility shop smithy
+wait 10
+shopskin capital
+wait 2
+shot skin_capital
+shopskin whale_town
+wait 2
+shot skin_whale_town
+shopskin tide_port
+wait 2
+shot skin_tide_port
+shopskin storm_village
+wait 2
+shot skin_storm_village
+shopskin ember_village
+wait 2
+shot skin_ember_village
+shopskin whale_back
+wait 2
+shot skin_whale_back
+shopskin tide_back
+wait 2
+shot skin_tide_back
+shopskin storm_back
+wait 2
+shot skin_storm_back
+shopskin ember_back
+wait 2
+shot skin_ember_back
+shopskin abyss
+wait 2
+shot skin_abyss
+shopskin moon
+wait 2
+shot skin_moon
+shopskin cloud_sea
+wait 2
+shot skin_cloud_sea
+close
+wait 4

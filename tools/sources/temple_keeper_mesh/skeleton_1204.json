@@ -1,0 +1,150 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     20,
+     0
+    ]
+   },
+   {
+    "name": "robe",
+    "parent": "body",
+    "pivot": [
+     0,
+     20,
+     0
+    ]
+   },
+   {
+    "name": "tent0",
+    "parent": "robe",
+    "pivot": [
+     0,
+     3,
+     -7
+    ]
+   },
+   {
+    "name": "tent1",
+    "parent": "robe",
+    "pivot": [
+     8,
+     3,
+     0
+    ]
+   },
+   {
+    "name": "tent2",
+    "parent": "robe",
+    "pivot": [
+     0,
+     3,
+     7
+    ]
+   },
+   {
+    "name": "tent3",
+    "parent": "robe",
+    "pivot": [
+     -8,
+     3,
+     0
+    ]
+   },
+   {
+    "name": "torso",
+    "parent": "body",
+    "pivot": [
+     0,
+     24,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "torso",
+    "pivot": [
+     0,
+     41,
+     -1
+    ]
+   },
+   {
+    "name": "mask_l",
+    "parent": "head",
+    "pivot": [
+     1.6,
+     45.9,
+     -4.2
+    ]
+   },
+   {
+    "name": "mask_r",
+    "parent": "head",
+    "pivot": [
+     -1.6,
+     45.9,
+     -4.2
+    ]
+   },
+   {
+    "name": "arm_l",
+    "parent": "torso",
+    "pivot": [
+     9,
+     38,
+     0
+    ]
+   },
+   {
+    "name": "fore_l",
+    "parent": "arm_l",
+    "pivot": [
+     11,
+     28.5,
+     -2
+    ]
+   },
+   {
+    "name": "arm_r",
+    "parent": "torso",
+    "pivot": [
+     -9,
+     38,
+     0
+    ]
+   },
+   {
+    "name": "fore_r",
+    "parent": "arm_r",
+    "pivot": [
+     -11,
+     28.5,
+     -2
+    ]
+   },
+   {
+    "name": "socket_main",
+    "parent": "fore_r",
+    "pivot": [
+     -11.6,
+     12.45,
+     -4.92
+    ]
+   }
+  ]
+ }
+}

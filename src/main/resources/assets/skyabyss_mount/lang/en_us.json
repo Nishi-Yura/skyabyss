@@ -1,8 +1,9 @@
 {
   "entity.skyabyss.mount": "Mount",
+  "gui.skyabyss.mount.choose": "Use this look",
   "gui.skyabyss.mount.chosen": "In use",
-  "gui.skyabyss.mount.for_sale": "For sale (click to buy)",
-  "gui.skyabyss.mount.hint": "Stats carry over to any look. Click to raise one tier.",
+  "gui.skyabyss.mount.for_sale": "For sale",
+  "gui.skyabyss.mount.hint": "Stats carry over to any look. Use the tier buttons to raise one tier.",
   "gui.skyabyss.mount.locked": "Unlocks after %s hearts",
   "gui.skyabyss.mount.looks": "Looks",
   "gui.skyabyss.mount.max": "MAX",
@@ -80,5 +81,10 @@
   "message.skyabyss.mount.name_locked": "You can name your mount from bond II (20 km ridden)",
   "message.skyabyss.mount.named": "Named your mount \"%s\"",
   "message.skyabyss.mount.name_cleared": "Removed your mount's name",
-  "mount.skyabyss.stat.seats_now": "Seats %s"
+  "mount.skyabyss.stat.seats_now": "Seats %s",
+  "gui.skyabyss.mount.stats": "Stats",
+  "gui.skyabyss.mount.up": "Raise one tier",
+  "gui.skyabyss.mount.up_price": "Next tier: %s bell coins",
+  "gui.skyabyss.mount.owned_short": "Owned",
+  "gui.skyabyss.mount.chosen_short": "In use"
 }

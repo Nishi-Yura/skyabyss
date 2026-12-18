@@ -1,0 +1,142 @@
+<title>UI の組み方 世界を隠さない</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 今の A (ゲーム内) → 新しい 3 案 (絵 2 枚 + 部品の帯 + 選ぶ釦) → 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; text-wrap: balance; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.refs { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 28px; font-size: 14px; color: var(--soft); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .refs { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .pick:active { transform: none; } }
+.shots3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.shots3 img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 760px) { .shots3 { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>UI の組み方（世界を隠さない）</h1>
+    <p class="lead">「しっくりこない」を受けて調べ直しました。マイクラでよくできた RPG の UI（Arcadia RPG の店、Mojang の新しい会話の画面、場面そのものをメニューにするプラグイン）は、どれも<strong>店主や町を 3D のまま見せ、UI は小さく置いていました</strong>。前の案は画面全体を大きな額で覆い、場所を「絵で描いて」いたのがずれていたと考えます。この mod の会話の画面（店主が見えて、下に帯）はすでにこの形なので、店や帳もそれに揃えます。</p>
+    <p class="lead">下の絵の背景は、ゲームで町の人の前に立って撮った素の画面です（UI の部分はラフ）。見た目は場所で変えています（店 = 木組み、頼み = 骨、地図 = 石碑）。</p>
+  </header>
+
+  <section class="plan" id="plan-w1">
+    <h2><b>W1</b> 下の帯 <small>土台: Arcadia RPG の店・今の会話の画面</small></h2>
+    <div class="shots3"><img src="w1_shop.png" alt="W1 店"><img src="w1_quest.png" alt="W1 頼みの帳"><img src="w1_map.png" alt="W1 地図"></div>
+    <ul class="points">
+      <li>会話の画面と同じ下の帯を伸ばすだけ。会話から店に入っても、店主と町は消えない</li>
+      <li>店は帯の中に品の升を横一列（選んだ升は大きく金の縁）、右に名前・能力・値段、右端に「出る」「買う」。◀ ▶ で品を送れる</li>
+      <li>上の真ん中に店主の名前と台詞（世界の上にじか）</li>
+      <li>弱み: 帯の高さに限りがあるので、頼みの文や品が多い店は詰まる（帯を高くするか、頼みの帳だけ別の組み方にする）</li>
+    </ul>
+    <button class="pick" type="button" data-pick="W1" aria-pressed="false">W1 にする</button>
+  </section>
+
+  <section class="plan" id="plan-w2">
+    <h2><b>W2</b> 横の札 <small>土台: 原神・モンスターハンターの店・ゼルダ ティアキン</small></h2>
+    <div class="shots3"><img src="w2_shop.png" alt="W2 店"><img src="w2_quest.png" alt="W2 頼みの帳"><img src="w2_map.png" alt="W2 地図"></div>
+    <ul class="points">
+      <li>店主を画面の左に見せ、右に背の高い札を一枚（つまみ・品の行・釦）。選んだ行はその場で開いて能力を出す</li>
+      <li>文の長い頼みも縦に収まる。店主の名前と台詞は店主の頭の上</li>
+      <li>地図は左に大きく、右に同じ札（今いる所・地図に出す物・釦）</li>
+      <li>弱み: カメラを店主が左に来るように向ける必要がある（ゲームの中でカメラを動かす作業が要る）</li>
+    </ul>
+    <button class="pick" type="button" data-pick="W2" aria-pressed="false">W2 にする</button>
+  </section>
+
+  <section class="plan" id="plan-w3">
+    <h2><b>W3</b> 小さな箱 <small>土台: マイクラの村人の取引・チェストの画面</small></h2>
+    <div class="shots3"><img src="w3_shop.png" alt="W3 店"><img src="w3_quest.png" alt="W3 頼みの帳"><img src="w3_map.png" alt="W3 地図"></div>
+    <ul class="points">
+      <li>バニラの村人の取引と同じくらいの箱を真ん中の下に。店主の顔は箱の上に見える</li>
+      <li>店は村人と同じ「値段 → 品」の行。右に選んだ品の升と説明。題は箱の上のつまみ</li>
+      <li>いちばんマイクラ本家に近く、覚えることが少ない</li>
+      <li>弱み: 箱が小さいので、地図や長い頼みは窮屈。独自性は皮（木・骨・石）頼み</li>
+    </ul>
+    <button class="pick" type="button" data-pick="W3" aria-pressed="false">W3 にする</button>
+  </section>
+
+  <section class="plan">
+    <h2>調べたもの</h2>
+    <ul class="points">
+      <li>Arcadia RPG（統合版の RPG アドオン）の店: 店主と棚が 3D で見え、UI は下の小さな帯だけ</li>
+      <li>Mojang の会話の画面（1.21.6）: 板なしで、題・文・釦を世界の上に</li>
+      <li>CustomScreenMenu（サーバーのプラグイン）: 場面にカメラを置き、選択肢の字を物の上に浮かべる</li>
+      <li>Nova Studios の GUI パック・Mystic Glade の HUD・MCModels の CoreTools など: 額は作り込むが、大きさはバニラの箱くらい</li>
+      <li>基準の Bhyldir さんの動画は X のログインが要り、見られませんでした</li>
+    </ul>
+    <p class="cap">分析: docs/review/ui_rough_1201/DESIGN.md の 7 章</p>
+  </section>
+
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ選んでいません。上の「W1 にする」などの釦で選べます。</p>
+      <label for="note">直したい所・混ぜたい所（例: 「店は W1、頼みと地図は W2」）</label>
+      <textarea id="note" placeholder="自由に書いてください"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_1203";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。上の「W1 にする」などの釦で選べます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

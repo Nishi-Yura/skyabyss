@@ -1,0 +1,760 @@
+{
+  "npc": "skyabyss:guest_whale_bonecarver",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "gonji4_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_4",
+        "is": "active"
+      }
+    },
+    {
+      "node": "gonji3_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_3",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "gonji3_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_3",
+        "is": "active"
+      }
+    },
+    {
+      "node": "gonji2_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_2",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "gonji2_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_2",
+        "is": "active"
+      }
+    },
+    {
+      "node": "gonji1_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_1",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "gonji1_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_gonji_1",
+        "is": "active"
+      }
+    }
+  ],
+  "nodes": {
+    "gonji1_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji1_back_b": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji1_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "gonji1_back_a",
+          "kind": "quest",
+          "do": [
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_whale_bonecarver"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "goto": "gonji1_back_b",
+          "kind": "talk"
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "gonji1_wait": {
+      "face": "neutral"
+    },
+    "gonji1_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji2_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji2_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "gonji2_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:flint",
+              "count": 1,
+              "token": "side_gonji_wedge"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_whale_bonecarver"
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:flint",
+            "count": 1,
+            "token": "side_gonji_wedge"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:flint",
+                "count": 1,
+                "token": "side_gonji_wedge"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:flint",
+              "count": 1,
+              "token": "side_gonji_wedge",
+              "name": "item.skyabyss.side.gonji_wedge",
+              "lore": [
+                "item.skyabyss.side.gonji_wedge.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "gonji2_wait": {
+      "face": "neutral"
+    },
+    "gonji2_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji3_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji3_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "gonji3_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_rib"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_whale_bonecarver"
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:bone",
+            "count": 1,
+            "token": "side_gonji_rib"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:bone",
+                "count": 1,
+                "token": "side_gonji_rib"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_rib",
+              "name": "item.skyabyss.side.gonji_rib",
+              "lore": [
+                "item.skyabyss.side.gonji_rib.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "gonji3_wait": {
+      "face": "neutral"
+    },
+    "gonji3_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji4_lost": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "gonji4_wait": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "lost",
+          "goto": "gonji4_lost",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:bone",
+                "count": 1,
+                "token": "side_gonji_tongue"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_tongue",
+              "name": "item.skyabyss.side.gonji_tongue",
+              "lore": [
+                "item.skyabyss.side.gonji_tongue.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bye",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "gonji4_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    }
+  },
+  "add_options": {
+    "idle": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "gonji1_ask",
+          "goto": "gonji1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/whale_bone",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_1"
+            }
+          ]
+        },
+        {
+          "id": "gonji2_ask",
+          "goto": "gonji2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_2"
+            }
+          ]
+        },
+        {
+          "id": "gonji3_ask",
+          "goto": "gonji3_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_2",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_3",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_3"
+            }
+          ]
+        },
+        {
+          "id": "gonji4_ask",
+          "goto": "gonji4_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_3",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_4",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_4"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_tongue",
+              "name": "item.skyabyss.side.gonji_tongue",
+              "lore": [
+                "item.skyabyss.side.gonji_tongue.lore"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "hint": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "gonji1_ask",
+          "goto": "gonji1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/whale_bone",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_1"
+            }
+          ]
+        },
+        {
+          "id": "gonji2_ask",
+          "goto": "gonji2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_2"
+            }
+          ]
+        },
+        {
+          "id": "gonji3_ask",
+          "goto": "gonji3_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_2",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_3",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_3"
+            }
+          ]
+        },
+        {
+          "id": "gonji4_ask",
+          "goto": "gonji4_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_3",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_4",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_4"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_tongue",
+              "name": "item.skyabyss.side.gonji_tongue",
+              "lore": [
+                "item.skyabyss.side.gonji_tongue.lore"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "gonji1_ask",
+          "goto": "gonji1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/whale_bone",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_1"
+            }
+          ]
+        },
+        {
+          "id": "gonji2_ask",
+          "goto": "gonji2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_2"
+            }
+          ]
+        },
+        {
+          "id": "gonji3_ask",
+          "goto": "gonji3_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_2",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_3",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_3"
+            }
+          ]
+        },
+        {
+          "id": "gonji4_ask",
+          "goto": "gonji4_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 0
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_3",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_gonji_4",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_gonji_4"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:bone",
+              "count": 1,
+              "token": "side_gonji_tongue",
+              "name": "item.skyabyss.side.gonji_tongue",
+              "lore": [
+                "item.skyabyss.side.gonji_tongue.lore"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

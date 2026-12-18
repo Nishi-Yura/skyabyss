@@ -26,7 +26,7 @@ public class StormJelly extends LateFoe {
     public static final float SOFT_TAKEN = 1.3f;
 
     public StormJelly(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "storm_jelly", MobSounds.STRAY_WISP_AMBIENT, MobSounds.STRAY_WISP_HURT, MobSounds.STRAY_WISP_DEATH, "charge", "burst", "hurt", "death");
+        super(type, level, "storm_jelly", MobSounds.STRAY_WISP_AMBIENT, MobSounds.STRAY_WISP_HURT, MobSounds.STRAY_WISP_DEATH, "charge", "burst", "hurt", "death", "notice", "fidget");
         softTaken = SOFT_TAKEN;
     }
 

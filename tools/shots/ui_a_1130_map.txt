@@ -1,0 +1,46 @@
+# UI の A 鐘の譜面の清書 (2026-11-30): 旅の地図 (ふだん・行き先を選ぶ海図)
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_a_1130_map.txt -PshotsName=map_dump
+world map_dump continent
+size 1600 900
+timeout 900
+render 6
+clouds off
+guiscale 3
+wait 100
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamemode creative
+cmd tp @s -120 200 -760
+waitchunks
+wait 40
+hud on
+open travel_map
+wait 20
+mapscale 250
+wait 10
+hover 520 285
+wait 4
+shot a_map_near
+mapscale 2200
+wait 10
+hover 420 280
+wait 4
+shot a_map_far
+mapstyle parchment
+wait 6
+shot a_map_parchment
+mapstyle ink
+wait 6
+shot a_map_ink
+mapstyle slate
+wait 4
+close
+wait 4
+open travel_map_voyage_demo
+wait 20
+hover 470 120
+wait 4
+shot a_map_voyage
+close
+quit

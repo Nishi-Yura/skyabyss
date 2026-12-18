@@ -1,0 +1,197 @@
+# 2026-11-30 二〜四章の土地のメイン (docs/design/42 の 2 章) をゲームの中で確かめる: 町の人の頭の印・頼みの一覧・新しい会話・目的の帯と行き先の標
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/land_mains.txt -PshotsName=land_mains
+world land_mains continent
+size 1280 720
+timeout 2400
+guiscale 3
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s resistance 1800 4 true
+cmd effect give @s night_vision 1800 0 true
+hud on
+watch on
+# 島の道を済ませて渡ったことにする (島の道の間は序章のままで、町の人も立たない)
+cmd skyabyss island ready
+cmd skyabyss island cross
+wait 200
+cmd skyabyss cinematic stop
+close
+wait 100
+cmd skyabyss cinematic stop
+close
+
+# ---------------------------------------------------------------- 二章 汐守の港
+cmd skyabyss play chapter 2
+cmd skyabyss quest stage @s main_tide prepare
+cmd skyabyss play quest done main_song
+cmd gamemode adventure
+cmd spreadplayers 1330 165 0 3 false @s
+wait 200
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 1600
+cmd skyabyss town list
+wait 60
+cmd skyabyss quest list @s
+chat clear
+shot ch2_town
+open quests
+wait 20
+shot ch2_log
+close
+# 港のイサナ (はじめの話)
+cmd skyabyss dev isana goto
+wait 60
+cmd skyabyss dev talk "skyabyss:whale_chaser"
+wait 20
+shot ch2_isana
+cmd skyabyss dev talk say continue
+cmd skyabyss dev talk say continue
+cmd skyabyss dev talk say continue
+cmd skyabyss dev talk say leave
+close
+wait 40
+cmd skyabyss quest list @s
+cmd skyabyss quest track @s "ch2/harbor_light"
+wait 20
+chat clear
+shot ch2_strip_light
+# 灯台守 (塩の道を教える)
+cmd skyabyss quest stage @s "ch2/harbor_light" keeper
+cmd spreadplayers 1330 165 0 3 false @s
+wait 60
+cmd skyabyss dev talk "skyabyss:guest_tide_lightkeeper"
+wait 20
+shot ch2_keeper1
+cmd skyabyss dev talk say continue
+cmd skyabyss dev talk say continue
+wait 10
+shot ch2_keeper3
+cmd skyabyss dev talk say 0
+close
+wait 40
+# 渡し守 (舟を貸す)
+cmd skyabyss dev talk "skyabyss:guest_tide_ferryman"
+wait 20
+shot ch2_ferry1
+cmd skyabyss dev talk say continue
+cmd skyabyss dev talk say continue
+wait 10
+shot ch2_ferry3
+cmd skyabyss dev talk say 0
+close
+wait 40
+cmd skyabyss quest list @s
+cmd skyabyss quest track @s "ch2/torn_nets"
+wait 20
+chat clear
+shot ch2_strip_huts
+open quests
+wait 20
+shot ch2_log_after
+close
+
+# ---------------------------------------------------------------- 三章 風待の里
+cmd skyabyss play chapter 3
+cmd skyabyss quest stage @s main_thunder prepare
+cmd skyabyss play quest done main_tide
+cmd gamemode adventure
+cmd spreadplayers -1180 -95 0 3 false @s
+wait 200
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 1600
+cmd skyabyss town list
+wait 60
+cmd skyabyss quest list @s
+chat clear
+shot ch3_town
+cmd skyabyss dev talk "skyabyss:guest_storm_elder"
+wait 20
+shot ch3_elder1
+cmd skyabyss dev talk say continue
+wait 10
+shot ch3_elder2
+cmd skyabyss dev talk say continue
+wait 10
+shot ch3_elder3
+cmd skyabyss dev talk say 0
+close
+wait 40
+cmd skyabyss quest track @s "ch3/kite_village"
+wait 20
+chat clear
+shot ch3_strip_barrow
+open quests
+wait 20
+shot ch3_log
+close
+cmd skyabyss quest stage @s "ch3/kite_village" isana
+cmd skyabyss dev isana goto
+wait 60
+cmd skyabyss dev talk "skyabyss:whale_chaser"
+wait 20
+shot ch3_isana
+cmd skyabyss dev talk say leave
+close
+cmd skyabyss quest stage @s "ch3/ridge_hut" ask
+cmd spreadplayers -1180 -95 0 3 false @s
+wait 60
+cmd skyabyss dev talk "skyabyss:guest_storm_hutkeeper"
+wait 20
+shot ch3_hutkeeper
+cmd skyabyss dev talk say continue
+cmd skyabyss dev talk say 0
+close
+
+# ---------------------------------------------------------------- 四章 灰炉の村
+cmd skyabyss play chapter 4
+cmd skyabyss quest stage @s main_ember prepare
+cmd skyabyss play quest done main_thunder
+cmd gamemode adventure
+cmd spreadplayers -300 1105 0 3 false @s
+wait 200
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 1600
+cmd skyabyss town list
+wait 60
+cmd skyabyss quest list @s
+chat clear
+shot ch4_town
+open quests
+wait 20
+shot ch4_log
+close
+cmd skyabyss dev talk "skyabyss:guest_ember_survivor"
+wait 20
+shot ch4_survivor1
+cmd skyabyss dev talk say continue
+cmd skyabyss dev talk say continue
+wait 10
+shot ch4_survivor3
+cmd skyabyss dev talk say 0
+close
+wait 40
+cmd skyabyss dev talk "skyabyss:guest_ember_watch"
+wait 20
+shot ch4_watch1
+cmd skyabyss dev talk say continue
+wait 10
+shot ch4_watch2
+cmd skyabyss dev talk say 0
+close
+wait 40
+cmd skyabyss quest track @s "ch4/iron_camp"
+wait 20
+chat clear
+shot ch4_strip
+cmd skyabyss quest list @s
+echo done

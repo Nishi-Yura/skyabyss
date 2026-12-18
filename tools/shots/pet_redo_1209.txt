@@ -1,0 +1,96 @@
+# 乗り物 4 体（鯨の子・淵の守宮・星の山猫・空の鱏）の作り直しの確かめ（12/09）。並び・1 体ずつ前と斜め・夜の並び。
+# ./gradlew runShots -Pscript=tools/shots/pet_redo_1209.txt
+world pet_redo flat
+size 1280 720
+timeout 900
+render 6
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+camera minecraft:overworld 0 -60 2 180 8
+waitchunks
+wait 200
+cmd skyabyss cinematic stop
+hud on
+chat clear
+hud off
+cmd tp @s 0 -60 -2 0 0
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+wait 40
+shot row
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned 6.8 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s 6.8 -58.8 1.2 0 12
+wait 12
+shot whale_calf_front
+cmd tp @s 11.0 -58.8 2.0 42 14
+wait 12
+shot whale_calf_quarter
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -6.8 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -6.8 -59.2 2.4 0 10
+wait 12
+shot abyss_gecko_front
+cmd tp @s -3.4 -59.2 3.2 42 12
+wait 12
+shot abyss_gecko_quarter
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -10.2 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -10.2 -59.2 2.4 0 10
+wait 12
+shot star_lynx_front
+cmd tp @s -6.8 -59.2 3.2 42 12
+wait 12
+shot star_lynx_quarter
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -13.6 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -13.6 -58.4 3.0 0 4
+wait 12
+shot sky_ray_front
+cmd tp @s -10.4 -58.4 3.8 42 5
+wait 12
+shot sky_ray_quarter
+cmd kill @e[type=skyabyss:mount]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd tp @s 0 -59 -6 0 8
+cmd time set midnight
+wait 30
+shot row_night
+quit

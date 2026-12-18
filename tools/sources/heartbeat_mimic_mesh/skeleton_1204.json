@@ -1,0 +1,132 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     6,
+     0
+    ]
+   },
+   {
+    "name": "bulge_a",
+    "parent": "body",
+    "pivot": [
+     -3,
+     7,
+     0
+    ]
+   },
+   {
+    "name": "bulge_b",
+    "parent": "body",
+    "pivot": [
+     3,
+     7,
+     0
+    ]
+   },
+   {
+    "name": "bulge_c",
+    "parent": "body",
+    "pivot": [
+     0,
+     10.5,
+     1
+    ]
+   },
+   {
+    "name": "petal_t",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.6,
+     -4.6
+    ]
+   },
+   {
+    "name": "petal_b",
+    "parent": "body",
+    "pivot": [
+     0,
+     3.8,
+     -4.6
+    ]
+   },
+   {
+    "name": "petal_l",
+    "parent": "body",
+    "pivot": [
+     1.4,
+     5.2,
+     -4.6
+    ]
+   },
+   {
+    "name": "petal_r",
+    "parent": "body",
+    "pivot": [
+     -1.4,
+     5.2,
+     -4.6
+    ]
+   },
+   {
+    "name": "root_fl",
+    "parent": "body",
+    "pivot": [
+     2.4,
+     2.6,
+     -1.8
+    ]
+   },
+   {
+    "name": "root_fr",
+    "parent": "body",
+    "pivot": [
+     -2.4,
+     2.6,
+     -1.8
+    ]
+   },
+   {
+    "name": "root_bl",
+    "parent": "body",
+    "pivot": [
+     2.4,
+     2.6,
+     2
+    ]
+   },
+   {
+    "name": "root_br",
+    "parent": "body",
+    "pivot": [
+     -2.4,
+     2.6,
+     2
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "body",
+    "pivot": [
+     0,
+     5.2,
+     -4.9
+    ]
+   }
+  ]
+ }
+}

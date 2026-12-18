@@ -1,0 +1,66 @@
+# 武器・防具の持ち物の見た目が 3D の模型になったかを見る (2026-12-06)
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/gear_3d_icons.txt -PshotsName=gear_3d_icons
+world shots flat
+size 960 540
+timeout 2400
+render 6
+cmd time set noon
+cmd weather clear
+cmd gamemode survival
+camera 0 -60 8 180 0
+waitchunks
+hud on
+wait 300
+cmd skyabyss cinematic stop
+close
+cmd clear @s
+cmd item replace entity @s container.0 with skyabyss:abyss_lamp_sword
+cmd item replace entity @s container.1 with skyabyss:abyss_depth_bow
+cmd item replace entity @s container.2 with skyabyss:abyss_ember_dagger
+cmd item replace entity @s container.3 with skyabyss:abyss_ash_scythe
+cmd item replace entity @s container.4 with skyabyss:abyss_bell_staff
+cmd item replace entity @s container.5 with skyabyss:abyss_greatsword
+cmd item replace entity @s container.6 with skyabyss:abyss_whale_hammer
+cmd item replace entity @s container.7 with skyabyss:coral_shield
+cmd item replace entity @s container.8 with skyabyss:captain_pike
+cmd item replace entity @s container.9 with skyabyss:divine_bell_hammer
+cmd item replace entity @s container.10 with skyabyss:ember_greatsword
+cmd item replace entity @s container.11 with skyabyss:moon_full_hammer
+cmd item replace entity @s container.12 with skyabyss:abyss_ember_bow
+cmd item replace entity @s container.13 with skyabyss:abyss_ember_staff
+cmd item replace entity @s container.14 with skyabyss:abyss_storm_hammer
+cmd item replace entity @s container.15 with skyabyss:abyss_tide_hammer
+cmd item replace entity @s container.16 with skyabyss:abyss_ember_sword
+cmd item replace entity @s container.17 with skyabyss:moon_scale_hammer
+cmd item replace entity @s container.18 with skyabyss:abyss_diver_helmet
+cmd item replace entity @s container.19 with skyabyss:abyss_diver_chestplate
+cmd item replace entity @s container.20 with skyabyss:abyss_diver_leggings
+cmd item replace entity @s container.21 with skyabyss:abyss_diver_boots
+cmd item replace entity @s container.22 with skyabyss:stone_whale_helmet
+cmd item replace entity @s container.23 with skyabyss:stone_whale_chestplate
+cmd item replace entity @s container.24 with skyabyss:stone_whale_leggings
+cmd item replace entity @s container.25 with skyabyss:stone_whale_boots
+cmd item replace entity @s container.26 with skyabyss:tower_halo_helmet
+cmd item replace entity @s container.27 with skyabyss:tower_halo_chestplate
+cmd item replace entity @s container.28 with skyabyss:tower_halo_leggings
+cmd item replace entity @s container.29 with skyabyss:tower_halo_boots
+cmd item replace entity @s container.30 with skyabyss:wild_cloudknight_helmet
+cmd item replace entity @s container.31 with skyabyss:wild_cloudknight_chestplate
+cmd item replace entity @s container.32 with skyabyss:wild_cloudknight_leggings
+cmd item replace entity @s container.33 with skyabyss:wild_cloudknight_boots
+cmd item replace entity @s armor.head with skyabyss:tower_scale_helmet
+cmd item replace entity @s armor.chest with skyabyss:tower_scale_chestplate
+cmd item replace entity @s armor.legs with skyabyss:tower_scale_leggings
+cmd item replace entity @s armor.feet with skyabyss:tower_scale_boots
+wait 20
+chat clear
+open inventory
+wait 10
+hover 940 530
+wait 5
+shot inv
+hover slot 9
+wait 5
+shot inv_hover
+close
+quit

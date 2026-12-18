@@ -56,6 +56,16 @@ public final class SkillSelfTest {
     }
 
     static void run(MinecraftServer server, List<String> f) {
+        // ---------------------------------------------------------------- 技の属性の名札 (docs/design/59 の 3.1): 対応・色は粉と同じ・数字の種類の番号
+        check(f, SkillElement.of(Skill.THUNDER_BOLT) == SkillElement.THUNDER && SkillElement.of(Skill.EMBER_ORB) == SkillElement.EMBER
+                && SkillElement.of(Skill.FROST_TIDE) == SkillElement.TIDE && SkillElement.of(Skill.BLINK) == null, "mage skills carry thunder / ember / tide, blink none");
+        check(f, SkillElement.of(Skill.TITAN_CLEAVE) == SkillElement.ROCK && SkillElement.of(Skill.LUNGE) == SkillElement.WIND
+                && SkillElement.of(Skill.SKY_RAIN) == SkillElement.BONE && SkillElement.of(null) == null, "tree skills carry the tree's element");
+        for (jp.revati.skyabyss.item.extra.Element e : jp.revati.skyabyss.item.extra.Element.values()) {
+            check(f, SkillElement.byIndex(e.ordinal()).rgb() == jp.revati.skyabyss.item.extra.PowderArts.COLORS[e.ordinal()], "element " + e.id + " shares the powder colour");
+        }
+        check(f, jp.revati.skyabyss.combat.DamageNumbers.ELEMENT > jp.revati.skyabyss.combat.DamageNumbers.POWDER + jp.revati.skyabyss.item.extra.Element.values().length
+                && jp.revati.skyabyss.combat.DamageNumbers.ELEMENT + SkillElement.values().length <= Byte.MAX_VALUE, "element number kinds fit beside the powder kinds");
         // ---------------------------------------------------------------- 全技の表の整合 (前提・段・枠・アイコン・翻訳)
         java.util.Set<String> ids = new java.util.HashSet<>();
         for (Skill s : Skill.values()) {

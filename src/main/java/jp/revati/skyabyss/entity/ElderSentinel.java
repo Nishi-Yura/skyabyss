@@ -74,7 +74,7 @@ public class ElderSentinel extends GuardMob {
     private boolean holdAttacks;
 
     public ElderSentinel(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "elder_sentinel", "attack", "block", "rush", "stomp", "flute", "hurt", "death");
+        super(type, level, "elder_sentinel", "attack", "block", "rush", "stomp", "flute", "hurt", "death", "notice", "fidget");
         this.xpReward = 60;
     }
 

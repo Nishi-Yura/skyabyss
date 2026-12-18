@@ -1,0 +1,43 @@
+# 2026-12-17: storm heart front room -> walk south into the heart gate (start the route again first)
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/route_storm_gate_1217.txt -PshotsName=route_play_storm
+world route_play_storm normal
+size 1280 720
+timeout 3000
+guiscale 2
+render 10
+wait 100
+cmd skyabyss cinematic stop
+respawn
+cmd gamemode survival
+cmd skyabyss playtest board storm
+wait 400
+waitchunks
+cmd skyroute start
+wait 200
+cmd skyroute pass
+wait 160
+click 250 180
+wait 200
+cmd skyroute pass
+wait 160
+click 250 180
+wait 200
+cmd skyroute pass
+wait 160
+click 250 180
+wait 200
+waitchunks
+cmd skyroute status
+cmd data get entity @s Pos
+cmd tp @s ~ ~ ~ 0 0
+hud on
+shot g0_front
+walk on
+wait 140
+walk off
+wait 20
+cmd data get entity @s Pos
+shot g1_walked
+wait 200
+shot g2_sealed
+cmd skyroute status

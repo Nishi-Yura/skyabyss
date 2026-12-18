@@ -754,7 +754,8 @@ public final class NpcQuestSelfTest {
         next(a);
         check(stage(a, "main_song").equals("done"), "the main quest did not finish at the chaser: " + stage(a, "main_song"), failures);
         long gained = totalXp(a) - xpBeforeEnd;
-        check(gained >= 200, "the main quest reward xp was not given (" + gained + ")", failures);
+        // 報酬は 115 (2026-12-17 に 240 から一章の土地のメイン 5 本へ 125 を回した。gen_land_mains.REWARD_XP)
+        check(gained >= 100, "the main quest reward xp was not given (" + gained + ")", failures);
         check(Affinity.get(a, WC) >= 5, "the main quest affinity reward was not given", failures);
         pick(a, WC, "bye", failures);
         // やり直しても報酬は二度出ない

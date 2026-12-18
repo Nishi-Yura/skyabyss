@@ -3,6 +3,9 @@
 
   python -I tools/gen/abyss/gen_abyss_mobs_a_anims.py
 
+12/05〜 気づき notice・仕草 fidget・被弾 hurt は体ごとの手書き tools/models/mob/anims/abyss_<id>.py が上書きする。
+これを流し直したら、その 9 本も流し直す（for n in ...; do python -I tools/models/mob/anims/abyss_$n.py; done）。
+
 前は idle / walk の空の枠だけで、どの種も動かなかった (docs/review/mob_quality_2026-10-23.md)。ここで全種に
 待機・歩き (飛ぶ種は羽ばたき)・攻撃・被弾・倒れるを付け、予告のある種は予告の長さに合わせた構えを付ける:
   骨笛 call 1.5 秒 (WARN_CALL 30)、塩の抜け殻 crack 1.5 秒 (WARN_CRACK 30) と wake、潮だまりの手 grasp 1.5 秒で閉じる (WARN_RING 30)、

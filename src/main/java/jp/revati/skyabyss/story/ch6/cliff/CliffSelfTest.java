@@ -157,6 +157,25 @@ public final class CliffSelfTest {
             LightBody.learn(p);
             check(f, LightBody.learned(p), "learning light body did not stick");
             check(f, jp.revati.skyabyss.util.LifeKeep.KEYS.contains(LightBody.TAG), "light body is lost on death (LifeKeep)");
+            // 跳んだ知らせは着くまで一度 (続けて来た知らせは落ちた高さを戻さない)
+            p.fallDistance = 5;
+            LightBody.leap(p);
+            check(f, p.fallDistance == 0, "a leap did not reset the fall distance");
+            p.fallDistance = 5;
+            LightBody.leap(p);
+            check(f, p.fallDistance == 5, "a second leap before landing reset the fall distance again");
+            // 着いたのを見つける 2 つの口: 地面に立った tick と、落ちて着いた合図
+            p.setOnGround(true);
+            LightBody.onTick(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(p));
+            p.setOnGround(false);
+            LightBody.leap(p);
+            check(f, p.fallDistance == 0, "a leap after standing on the ground was refused");
+            p.fallDistance = 5;
+            LightBody.onFall(new net.neoforged.neoforge.event.entity.living.LivingFallEvent(p, 5f, 1f));
+            LightBody.leap(p);
+            check(f, p.fallDistance == 0, "a leap after a fall landing was refused");
+            LightBody.landed(p);
+            p.fallDistance = 0;
             LightBody.forget(p);
             check(f, !CliffPuzzles.mayCross(p), "a player without shards may cross the summit gate");
             // 頼みの通し: 会う → 月の溜まり → 欠片 3 → 門 → 主 → 約束

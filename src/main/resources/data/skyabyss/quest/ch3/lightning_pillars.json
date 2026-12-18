@@ -1,7 +1,7 @@
 {
   "category": "main",
-  "order": 31,
-  "giver": "skyabyss:storyteller",
+  "order": 33,
+  "giver": "skyabyss:guest_storm_elder",
   "chapter": "titan_storm",
   "start_when": {
     "type": "all",
@@ -13,17 +13,8 @@
       },
       {
         "type": "quest",
-        "quest": "main_thunder",
-        "is": "started"
-      },
-      {
-        "type": "not",
-        "of": {
-          "type": "quest",
-          "quest": "main_thunder",
-          "is": "active",
-          "stage": "rumor"
-        }
+        "quest": "ch3/ridge_hut",
+        "is": "done"
       }
     ]
   },
@@ -54,7 +45,7 @@
     }
   ],
   "reward": {
-    "xp": 180,
+    "xp": 140,
     "items": [],
     "affinity": {
       "skyabyss:storyteller": 3

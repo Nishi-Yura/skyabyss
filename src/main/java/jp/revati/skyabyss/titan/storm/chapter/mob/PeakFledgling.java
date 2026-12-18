@@ -78,7 +78,7 @@ public class PeakFledgling extends GroundFoe {
     private Telegraph pending;
 
     public PeakFledgling(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "peak_fledgling", "fly", "dive", "stagger", "hurt", "death");
+        super(type, level, "peak_fledgling", "fly", "dive", "stagger", "hurt", "death", "notice", "fidget");
         this.xpReward = 3;
         this.cooldown = 30;
     }

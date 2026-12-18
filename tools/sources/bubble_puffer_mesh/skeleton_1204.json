@@ -1,0 +1,65 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0,
+     180,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     6.5,
+     0
+    ]
+   },
+   {
+    "name": "spines",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.5,
+     0
+    ]
+   },
+   {
+    "name": "fin_r",
+    "parent": "body",
+    "pivot": [
+     -4.5,
+     5.25,
+     1
+    ]
+   },
+   {
+    "name": "fin_l",
+    "parent": "body",
+    "pivot": [
+     4.5,
+     5.25,
+     1
+    ]
+   },
+   {
+    "name": "tail",
+    "parent": "body",
+    "pivot": [
+     0,
+     6.5,
+     -6
+    ]
+   }
+  ]
+ }
+}

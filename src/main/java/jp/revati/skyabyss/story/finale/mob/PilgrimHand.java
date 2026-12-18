@@ -51,7 +51,7 @@ public class PilgrimHand extends CloudMob {
     private double angle;
 
     public PilgrimHand(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "slam", "rise", "scrape", "hurt", "death");
+        super(type, level, ID, "slam", "rise", "scrape", "hurt", "death", "notice", "fidget");
         this.xpReward = 120;
         setNoGravity(true);
         setPersistenceRequired();

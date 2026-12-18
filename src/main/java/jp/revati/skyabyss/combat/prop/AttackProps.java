@@ -52,7 +52,17 @@ public final class AttackProps {
             "pa_quake", "pa_whirl", "pa_ebb", "pa_brand", "pa_brand_burst", "pa_curse", "lg_whale_rise", "lg_whale_wave", "lg_whale_fall",
             "lg_tide_rise", "lg_tide_wave", "lg_storm_rise", "lg_storm_wave", "lg_ember_rise", "lg_ember_wave", "lg_moon_rise", "lg_moon_wave",
             "lg_moon_fall", "lg_light_rise", "lg_light_wave", "gx_smash", "gx_cleaver", "gx_forge", "gx_temper", "gx_ash", "gx_thunder", "gx_fire",
-            "gx_freeze", "gx_pierce", "gx_trap", "gx_shadow", "gx_lone", "gx_ward", "gx_tide", "gx_curse"};
+            "gx_freeze", "gx_pierce", "gx_trap", "gx_shadow", "gx_lone", "gx_ward", "gx_tide", "gx_curse",
+            // 心臓のボス専用の形 (12/09。共通の形を心臓が出すときに差し替える。heartKind。tools/models/skill_rough/d/heart_props.py → Blockbench)
+            "whale_rib", "whale_shell", "tide_coral", "tide_pearl", "storm_feather", "storm_bolt", "ember_vent", "ember_shard",
+            // 終章・月のボス専用の形 (12/09。tools/models/skill_rough/d/boss_props.py → Blockbench)
+            "founder_spire", "founder_moon", "lamp_wick", "lamp_drop", "pilgrim_gaze", "pilgrim_tear", "moon_sickle", "moon_orb",
+            "plume_quill", "bell_toll", "full_pillar", "mirror_shard", "core_moon",
+            // ダンジョンの主専用の形 1 組目 (12/09。tools/models/skill_rough/d/dungeon_props.py → Blockbench)
+            "forge_vent", "forge_slag", "ox_horn", "ox_anvil", "pit_pick", "pit_vertebra", "centi_leg", "centi_plate", "geode_cluster", "geode_chunk",
+            // ダンジョンの主専用の形 2 組目 (12/09。同じ dungeon_props.py)
+            "octo_column", "octo_ink", "lizard_crystal", "temple_coral", "ice_lord_spike", "ice_lord_icicle", "wyrm_pillar", "wyrm_fire",
+            "jelly_orb", "owl_talon", "owl_feather", "toad_bubble", "hermit_shell", "hermit_orb"};
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, SkyAbyss.MODID);
     public static final Map<String, DeferredHolder<EntityType<?>, EntityType<AttackProp>>> TYPES = new LinkedHashMap<>();
 
@@ -74,6 +84,7 @@ public final class AttackProps {
 
     @Nullable
     private static AttackProp make(ServerLevel level, String kind, @Nullable Entity owner) {
+        kind = heartKind(owner, kind);
         var holder = TYPES.get(kind);
         if (holder == null) {
             return null;
@@ -88,6 +99,73 @@ public final class AttackProps {
             p.setGroupId(g.groupId());
         }
         return p;
+    }
+
+    // 心臓のボスが出す共通の形を、その心臓の専用の形に替える (岩鯨 = 肋骨と殻、潮 = 珊瑚と真珠、嵐 = 羽根と雷、余燼 = 噴き口と欠片)
+    private static final Map<String, String> WHALE_KINDS = Map.of("bone_spike", "whale_rib", "crystal_spike", "whale_rib", "rock", "whale_shell", "bone_shard", "whale_shell");
+    private static final Map<String, String> TIDE_KINDS = Map.of("shell_spike", "tide_coral", "bone_spike", "tide_coral", "water_spout", "tide_coral",
+            "pearl", "tide_pearl", "coral_spear", "tide_pearl", "rock", "tide_pearl", "bone_shard", "tide_pearl");
+    private static final Map<String, String> STORM_KINDS = Map.of("crystal_spike", "storm_feather", "bone_spike", "storm_feather", "lightning", "storm_bolt",
+            "rock", "storm_feather", "bone_shard", "storm_feather");
+    private static final Map<String, String> EMBER_KINDS = Map.of("lava_pillar", "ember_vent", "bone_spike", "ember_vent", "fireball", "ember_shard",
+            "ash_ball", "ember_shard", "rock", "ember_shard", "bone_shard", "ember_shard");
+    // 専用の形 → 動き・粒の色を借りる共通の形 (client/look/BurnDraw.style・AttackPropRenderer.foeElement)
+    private static final Map<String, String> HEART_BASE = Map.of("whale_rib", "bone_spike", "whale_shell", "rock", "tide_coral", "shell_spike", "tide_pearl", "pearl",
+            "storm_feather", "crystal_spike", "storm_bolt", "lightning", "ember_vent", "lava_pillar", "ember_shard", "fireball");
+
+    // 終章・月のボスとダンジョンの主: 型の名前 (skyabyss:<id> の <id>) → (共通の形 → 専用の形)。戦いのログ tools/shots/dungeon_fight_props_1209.txt で出る形を確かめた組
+    private static final Map<String, Map<String, String>> BOSS_KINDS = Map.ofEntries(
+            Map.entry("founder", Map.of("light_pillar", "founder_spire", "tentacle", "founder_spire", "pearl", "founder_moon", "wind_blade", "founder_moon")),
+            Map.entry("lamp_eye", Map.of("light_pillar", "lamp_wick", "pearl", "lamp_drop")),
+            Map.entry("pilgrim_eye", Map.of("light_pillar", "pilgrim_gaze", "pearl", "pilgrim_tear")),
+            Map.entry("pilgrim_moon", Map.of("wind_blade", "moon_sickle", "pearl", "moon_orb")),
+            Map.entry("pilgrim_plume", Map.of("wind_blade", "plume_quill", "feather", "plume_quill")),
+            Map.entry("last_bellkeeper", Map.of("light_pillar", "bell_toll")),
+            Map.entry("full_keeper", Map.of("light_pillar", "full_pillar")),
+            Map.entry("mirror_bearer", Map.of("pearl", "mirror_shard")),
+            Map.entry("moon_core", Map.of("pearl", "core_moon")),
+            Map.entry("forge_giant", Map.of("lava_pillar", "forge_vent", "fireball", "forge_slag")),
+            Map.entry("ox_smith", Map.of("lava_pillar", "ox_horn", "fireball", "ox_anvil")),
+            Map.entry("pit_foreman", Map.of("bone_spike", "pit_pick", "bone_shard", "pit_vertebra")),
+            Map.entry("bone_centipede", Map.of("bone_spike", "centi_leg", "bone_shard", "centi_plate", "rock", "centi_plate")),
+            Map.entry("geode_golem", Map.of("crystal_spike", "geode_cluster", "rock", "geode_chunk")),
+            Map.entry("shell_octopus", Map.of("tentacle", "octo_column", "water_spout", "octo_column", "ink_blob", "octo_ink")),
+            Map.entry("crystal_lizard", Map.of("crystal_spike", "lizard_crystal", "lightning", "lizard_crystal")),
+            Map.entry("temple_keeper", Map.of("water_spout", "temple_coral")),
+            Map.entry("ice_lord", Map.of("ice_spike", "ice_lord_spike", "icicle", "ice_lord_icicle")),
+            Map.entry("lava_wyrm", Map.of("lava_pillar", "wyrm_pillar", "fireball", "wyrm_fire")),
+            Map.entry("jelly_priestess", Map.of("pearl", "jelly_orb")),
+            Map.entry("thunder_owl", Map.of("ice_spike", "owl_talon", "wind_blade", "owl_feather", "lightning", "owl_talon")),
+            Map.entry("lava_toad", Map.of("lava_pillar", "toad_bubble")),
+            Map.entry("bell_hermit", Map.of("shell_spike", "hermit_shell", "pearl", "hermit_orb")));
+    private static final Map<String, String> BOSS_BASE = Map.ofEntries(
+            Map.entry("founder_spire", "light_pillar"), Map.entry("founder_moon", "pearl"), Map.entry("lamp_wick", "light_pillar"),
+            Map.entry("lamp_drop", "pearl"), Map.entry("pilgrim_gaze", "light_pillar"), Map.entry("pilgrim_tear", "pearl"),
+            Map.entry("moon_sickle", "wind_blade"), Map.entry("moon_orb", "pearl"), Map.entry("plume_quill", "wind_blade"),
+            Map.entry("bell_toll", "light_pillar"), Map.entry("full_pillar", "light_pillar"), Map.entry("mirror_shard", "pearl"),
+            Map.entry("core_moon", "pearl"), Map.entry("forge_vent", "lava_pillar"), Map.entry("forge_slag", "fireball"),
+            Map.entry("ox_horn", "lava_pillar"), Map.entry("ox_anvil", "fireball"), Map.entry("pit_pick", "bone_spike"),
+            Map.entry("pit_vertebra", "bone_shard"), Map.entry("centi_leg", "bone_spike"), Map.entry("centi_plate", "bone_shard"),
+            Map.entry("geode_cluster", "crystal_spike"), Map.entry("geode_chunk", "rock"),
+            Map.entry("octo_column", "water_spout"), Map.entry("octo_ink", "ink_blob"), Map.entry("lizard_crystal", "crystal_spike"),
+            Map.entry("temple_coral", "water_spout"), Map.entry("ice_lord_spike", "ice_spike"), Map.entry("ice_lord_icicle", "icicle"),
+            Map.entry("wyrm_pillar", "lava_pillar"), Map.entry("wyrm_fire", "fireball"), Map.entry("jelly_orb", "pearl"),
+            Map.entry("owl_talon", "crystal_spike"), Map.entry("owl_feather", "wind_blade"), Map.entry("toad_bubble", "lava_pillar"),
+            Map.entry("hermit_shell", "shell_spike"), Map.entry("hermit_orb", "pearl"));
+
+    static String heartKind(@Nullable Entity owner, String kind) {
+        Map<String, String> m = owner instanceof jp.revati.skyabyss.entity.StoneWhaleHeart ? WHALE_KINDS
+                : owner instanceof jp.revati.skyabyss.titan.tide.heart.TideHeart ? TIDE_KINDS
+                : owner instanceof jp.revati.skyabyss.titan.storm.heart.StormHeart ? STORM_KINDS
+                : owner instanceof jp.revati.skyabyss.titan.ember.heart.EmberHeart ? EMBER_KINDS
+                : owner != null ? BOSS_KINDS.get(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(owner.getType()).getPath()) : null;
+        return m == null ? kind : m.getOrDefault(kind, kind);
+    }
+
+    // 心臓・ボス専用の形なら、元にした共通の形の名前。そのほかはそのまま
+    public static String baseKind(String kind) {
+        String b = HEART_BASE.get(kind);
+        return b != null ? b : BOSS_BASE.getOrDefault(kind, kind);
     }
 
     private static void spawn(ServerLevel level, AttackProp p) {
@@ -298,11 +376,12 @@ public final class AttackProps {
     private static final java.util.Set<String> ENEMY_D = java.util.Set.of("bone_spike", "tentacle", "crystal_spike", "lava_pillar", "ice_spike", "water_spout", "lightning", "shell_spike", "spore", "whirlwind", "light_pillar");
 
     static int extraBurn(String kind) {
+        kind = baseKind(kind);
         return kind.startsWith("my_") || kind.startsWith("pa_") || kind.startsWith("lg_") || kind.startsWith("gx_") || kind.startsWith("sk_") || ENEMY_D.contains(kind) ? afterburn(kind) : 0;
     }
 
     public static int afterburn(String kind) {
-        return AFTERBURN.getOrDefault(kind, 0);
+        return AFTERBURN.getOrDefault(baseKind(kind), 0);
     }
 
     public static void riseLater(ServerLevel level, String kind, @Nullable Entity owner, Vec3 at, float yaw, float size, int linger, int delay) {

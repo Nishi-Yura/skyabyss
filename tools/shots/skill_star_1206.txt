@@ -1,0 +1,132 @@
+# 12/06 星座: 小さな節の星の形・線 = 買える道・間隔 (六つの職の木)
+world shots flat
+size 1920 1080
+timeout 900
+render 6
+clouds off
+guiscale 3
+cmd time set noon
+cmd weather clear
+cmd gamemode survival
+cmd skyabyss level set @p 50
+hud on
+camera 0 -60 8 180 0
+waitchunks
+chat clear
+wait 20
+cmd skyabyss skill forget @p
+cmd skyabyss job reset
+cmd skyabyss job choose warrior
+cmd skyabyss skill node @p titan_cleave
+cmd skyabyss skill node @p str_1
+cmd skyabyss skill node @p cheap_titan_cleave
+cmd skyabyss skill node @p quick_titan_cleave
+cmd skyabyss skill node @p shield_rush
+cmd skyabyss skill node @p riposte
+cmd skyabyss skill node @p stone_stance
+cmd skyabyss skill node @p vit_2
+cmd skyabyss skill node @p quick_shield_rush
+cmd skyabyss skill node @p cheap_shield_rush
+# 線のつながっていない節は取れない: long_voice
+cmd skyabyss skill node @p long_voice
+wait 10
+open skills
+wait 40
+shot star_warrior
+close
+wait 4
+cmd skyabyss skill forget @p
+cmd skyabyss job reset
+cmd skyabyss job choose assassin
+cmd skyabyss skill node @p lunge
+cmd skyabyss skill node @p agi_1
+cmd skyabyss skill node @p cheap_lunge
+cmd skyabyss skill node @p quick_lunge
+cmd skyabyss skill node @p backstep
+cmd skyabyss skill node @p nimble
+cmd skyabyss skill node @p foresight
+cmd skyabyss skill node @p str_2
+cmd skyabyss skill node @p cheap_backstep
+cmd skyabyss skill node @p quick_backstep
+wait 10
+open skills
+wait 40
+shot star_assassin
+close
+wait 4
+cmd skyabyss skill forget @p
+cmd skyabyss job reset
+cmd skyabyss job choose mage
+cmd skyabyss skill node @p thunder_bolt
+cmd skyabyss skill node @p spi_1
+cmd skyabyss skill node @p cheap_thunder_bolt
+cmd skyabyss skill node @p quick_thunder_bolt
+cmd skyabyss skill node @p star_reading
+cmd skyabyss skill node @p blink
+cmd skyabyss skill node @p cheap_blink
+cmd skyabyss skill node @p agi_2
+cmd skyabyss skill node @p agi_3
+cmd skyabyss skill node @p spi_4
+wait 10
+open skills
+wait 40
+shot star_mage
+close
+wait 4
+cmd skyabyss skill forget @p
+cmd skyabyss job reset
+cmd skyabyss job choose shaman
+cmd skyabyss skill node @p ward_song
+cmd skyabyss skill node @p spi_1
+cmd skyabyss skill node @p cheap_ward_song
+cmd skyabyss skill node @p quick_ward_song
+cmd skyabyss skill node @p ebb_tide
+cmd skyabyss skill node @p calm_heart
+cmd skyabyss skill node @p ripple
+cmd skyabyss skill node @p vit_2
+cmd skyabyss skill node @p cheap_ebb_tide
+cmd skyabyss skill node @p quick_ebb_tide
+wait 10
+open skills
+wait 40
+shot star_shaman
+close
+wait 4
+cmd skyabyss skill forget @p
+cmd skyabyss job reset
+cmd skyabyss job choose smith
+cmd skyabyss skill node @p temper
+cmd skyabyss skill node @p str_1
+cmd skyabyss skill node @p cheap_temper
+cmd skyabyss skill node @p quick_temper
+cmd skyabyss skill node @p forge_stomp
+cmd skyabyss skill node @p ember_heart
+cmd skyabyss skill node @p forge_memory
+cmd skyabyss skill node @p spi_2
+cmd skyabyss skill node @p cheap_forge_stomp
+cmd skyabyss skill node @p quick_forge_stomp
+wait 10
+open skills
+wait 40
+shot star_smith
+close
+wait 4
+cmd skyabyss skill forget @p
+cmd skyabyss job reset
+cmd skyabyss job choose archer
+cmd skyabyss skill node @p cloud_pierce
+cmd skyabyss skill node @p agi_1
+cmd skyabyss skill node @p cheap_cloud_pierce
+cmd skyabyss skill node @p quick_cloud_pierce
+cmd skyabyss skill node @p bow_spirit
+cmd skyabyss skill node @p far_shot
+cmd skyabyss skill node @p hawk_eye
+cmd skyabyss skill node @p str_2
+cmd skyabyss skill node @p cheap_bow_spirit
+cmd skyabyss skill node @p quick_bow_spirit
+wait 10
+open skills
+wait 40
+shot star_archer
+close
+wait 4

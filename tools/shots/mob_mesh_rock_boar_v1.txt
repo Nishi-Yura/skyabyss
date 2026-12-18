@@ -1,0 +1,80 @@
+# rock_boar v1: lowpoly mesh check
+world mob_mesh_lords flat
+size 1280 720
+timeout 1800
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 -59 12.5 180 -6
+wait 10
+cmd summon skyabyss:rock_boar 0.5 -60 3.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon minecraft:zombie -3.5 -60 2.5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+camera 0.5 -59.62 12.5 180 -4
+wait 60
+shot v1_day_front
+camera 7.0 -59.62 10.0 135 -4
+wait 12
+shot v1_day_side
+camera -8.5 -59.62 3.5 270 -4
+wait 12
+shot v1_day_side2
+camera 0.5 -59.62 -5.5 0 -4
+wait 12
+shot v1_day_back
+camera 0.5 -58.35 8.31 180 6
+wait 10
+shot v1_day_head
+camera 0.5 -59.12 25.1 180 -2
+wait 10
+shot v1_mid
+cmd time set midnight
+camera 0.5 -59.62 12.5 180 -4
+wait 30
+shot v1_night_front
+cmd time set noon
+camera 7.0 -59.62 10.0 135 -4
+wait 10
+shot v1_idle0
+wait 15
+shot v1_idle1
+wait 15
+shot v1_idle2
+wait 15
+shot v1_idle3
+wait 15
+camera 7.0 -59.62 10.0 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] charge
+wait 6
+shot v1_anim_charge_6
+wait 6
+shot v1_anim_charge_12
+wait 8
+shot v1_anim_charge_20
+wait 40
+camera 7.0 -59.62 10.0 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] quake
+wait 6
+shot v1_anim_quake_6
+wait 6
+shot v1_anim_quake_12
+wait 8
+shot v1_anim_quake_20
+wait 40

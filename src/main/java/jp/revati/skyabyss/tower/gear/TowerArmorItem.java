@@ -71,6 +71,12 @@ public class TowerArmorItem extends ArmorItem implements ModGear, GeoItem {
     @Override
     public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
         consumer.accept(new GeoRenderProvider() {
+            // 品の見た目 (持ち物の枠・手・地面): 着た姿と同じ 3D の模型 (client/armor/ArmorItemRenderer)
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
+                return jp.revati.skyabyss.client.armor.ArmorItemRenderer.get();
+            }
+
             private TowerArmorRenderer renderer;
 
             @Override

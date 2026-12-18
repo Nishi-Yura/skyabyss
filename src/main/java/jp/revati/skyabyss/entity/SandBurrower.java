@@ -65,7 +65,7 @@ public class SandBurrower extends GroundFoe {
     private Boolean tideOverride;
 
     public SandBurrower(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "sand_burrower", "leap", "bite", "burrow", "hurt", "death");
+        super(type, level, "sand_burrower", "leap", "bite", "burrow", "hurt", "death", "notice", "fidget");
         this.xpReward = 3;
     }
 
@@ -90,6 +90,14 @@ public class SandBurrower extends GroundFoe {
 
     private void setBuried(boolean b) {
         entityData.set(BURIED, b);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide && isBuried() && getTags().contains("anim")) {
+            setBuried(false); // 撮影の台本で呼んだもの (地上の姿を撮る)
+        }
     }
 
     @Override

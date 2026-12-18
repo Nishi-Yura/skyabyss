@@ -1,0 +1,52 @@
+{
+  "category": "sub",
+  "order": 419,
+  "giver": "skyabyss:guest_tidefort_netmender",
+  "chapter": "titan_tide",
+  "min_stage": 1,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "tidewait_tree",
+          "type": "signal",
+          "target": "poi:@tidewait_tree",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:string",
+          "count": 1,
+          "token": "side_fusa_rope",
+          "name": "item.skyabyss.side.fusa_rope",
+          "lore": [
+            "item.skyabyss.side.fusa_rope.lore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_tidefort_netmender",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 5,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 40
+      }
+    ]
+  }
+}

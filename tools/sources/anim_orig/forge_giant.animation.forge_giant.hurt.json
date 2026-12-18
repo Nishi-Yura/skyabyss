@@ -1,0 +1,90 @@
+{
+ "loop": false,
+ "animation_length": 0.32,
+ "bones": {
+  "torso": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1200": {
+     "vector": [
+      -8,
+      0,
+      4
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3200": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  },
+  "head": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1200": {
+     "vector": [
+      -10,
+      0,
+      0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3200": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  },
+  "jaw": {
+   "rotation": {
+    "0.0000": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.1200": {
+     "vector": [
+      26,
+      0,
+      0
+     ],
+     "easing": "easeInOutSine"
+    },
+    "0.3200": {
+     "vector": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "easing": "easeInOutSine"
+    }
+   }
+  }
+ }
+}

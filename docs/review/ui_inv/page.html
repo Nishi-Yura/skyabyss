@@ -1,0 +1,120 @@
+<title>持ち物の組み方</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 今の A (ゲーム内) → 新しい 3 案 (絵 2 枚 + 部品の帯 + 選ぶ釦) → 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; text-wrap: balance; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.refs { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 28px; font-size: 14px; color: var(--soft); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .refs { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .pick:active { transform: none; } }
+.shots3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.shots3 img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 760px) { .shots3 { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.tbl { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14px; } th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--cu); font-weight: normal; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>持ち物の組み方</h1>
+    <p class="lead">頼みの帳は <strong>QC 地図と頼み</strong> に決めました。次の型は<strong>持ち物</strong>です。持ち物の画面を 15 作から見比べました（ウィッチャー 3・サイバーパンク・ゼルダ BotW と TotK・ゴースト・オブ・ツシマ・エルデンリング・ドラクエ XI・Hollow Knight・Stardew・Moonlighter ほか）。マイクラの升の数（袋 9×3・手もと 9・装備 4・逆手・作業台・装飾 3）はそのまま、技の枠 4 と人物の姿も入れて 4 案にしました。皮は場所で替わります（見本は岩鯨の背）。旅袋と封印の箱は上のつまみで行き来します。</p>
+  </header>
+  <section class="plan" id="plan-ia">
+    <h2><b>IA</b> 人物と装備の柱 <small>土台: ウィッチャー 3・サイバーパンク 2077</small></h2>
+    <div class="two"><img src="ia.png" alt="IA"></div>
+    <p class="lead">真ん中に人物と名前・体力とマナ・攻撃と守り。左の柱に装備 4 と逆手、右の柱に装飾 3 と技の枠 4、下に袋と手もと。何をどこに着けているかが体の横で分かる。</p>
+    <button class="pick" type="button" data-pick="IA" aria-pressed="false">IA にする</button>
+  </section>
+  <section class="plan" id="plan-ib">
+    <h2><b>IB</b> 格子と姿 <small>土台: ゼルダ BotW・TotK</small></h2>
+    <div class="two"><img src="ib.png" alt="IB"></div>
+    <p class="lead">左に袋・手もと・作業台の格子、右に人物を大きく、体の横に装備の升、右下に選んだ品の札。品の絵と人物が主役。</p>
+    <button class="pick" type="button" data-pick="IB" aria-pressed="false">IB にする</button>
+  </section>
+  <section class="plan" id="plan-ic">
+    <h2><b>IC</b> 帳と姿 <small>土台: ドラクエ XI・エルデンリング</small></h2>
+    <div class="two"><img src="ic.png" alt="IC"></div>
+    <p class="lead">左に装備の行（部位・品の名・能力の値）と攻撃・守り・体力、着け替えると差を ▲▼ で。真ん中に人物、右上に選んだ品、右下に袋。比べやすい。</p>
+    <button class="pick" type="button" data-pick="IC" aria-pressed="false">IC にする</button>
+  </section>
+  <section class="plan" id="plan-id">
+    <h2><b>ID</b> 小さな箱 <small>土台: Stardew Valley・マイクラのバニラ</small></h2>
+    <div class="two"><img src="id.png" alt="ID"></div>
+    <p class="lead">真ん中にバニラと同じ大きさの箱（装備・人物・作業台・袋）、左右に小さな札（名前と帯と能力 / 装飾と技）。世界がいちばん見え、マイクラに近い。</p>
+    <button class="pick" type="button" data-pick="ID" aria-pressed="false">ID にする</button>
+  </section>
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ選んでいません。上の「IA にする」などの釦で選べます。</p>
+      <label for="note">混ぜたい所・直したい所。次に進めてほしい画面（地図・技の木・職選び・預かり所など）も</label>
+      <textarea id="note" placeholder="自由に書いてください"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_inv";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。上の「IA にする」などの釦で選べます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

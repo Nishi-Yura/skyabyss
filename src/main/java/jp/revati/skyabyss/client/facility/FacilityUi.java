@@ -29,10 +29,8 @@ public final class FacilityUi {
     }
 
     // 値段の札 (骨の色の小さな札。中に銭と素材を描く)
+    // 数・札は箱で囲まない (鐘の譜面。docs/design/56 の 2.1)。呼び出しの場所だけ残す
     public static void tag(GuiGraphics g, int x, int y, int w, int h) {
-        g.fill(x, y, x + w, y + h, 0xFF2A2620);
-        g.renderOutline(x, y, w, h, 0xFF8A7440);
-        g.fill(x + 1, y + 1, x + w - 1, y + 2, 0xFF4A4436);
     }
 
     // 骨の枠 (半分の画素で描く)

@@ -27,7 +27,7 @@ public abstract class MoonMob extends AbyssMobB {
     }
 
     // 技でない動作 (軌道の線を出さない)
-    private static final java.util.Set<String> NOT_ATTACKS = java.util.Set.of("hurt", "roar", "kneel", "death", "idle", "walk", "spawn", "grow", "intro", "rest", "rise", "flinch");
+    private static final java.util.Set<String> NOT_ATTACKS = java.util.Set.of("hurt", "roar", "kneel", "death", "idle", "walk", "spawn", "grow", "intro", "rest", "rise", "flinch", "notice", "fidget");
 
     // 技の動作を始めたら、まわりの人に軌道の線の合図 (fx/OrbitCuePayload。月の主は床の予告を使わないので)
     @Override

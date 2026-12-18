@@ -1,0 +1,48 @@
+# 旅の地図 MC の上下の段 (皮の釦と縁取りの字) の確かめ。地図・空の海図・別の場所の皮
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_map_skin.txt -PshotsName=land_mains
+world land_mains continent
+size 1920 1080
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+hud on
+cmd spreadplayers -120 -760 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 100
+chat clear
+
+open travel_map
+wait 30
+hover 430 248
+wait 4
+shot map_close_hover
+close
+wait 4
+open travel_map_voyage_demo
+wait 30
+click 360 80
+wait 4
+hover 350 248
+wait 4
+shot voyage
+close
+wait 4
+shopskin cloud_sea
+open travel_map
+wait 30
+hover 385 248
+wait 4
+shot map_cloud_sea
+close
+shopskin -
+wait 4
+quit

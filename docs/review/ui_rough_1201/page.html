@@ -1,0 +1,165 @@
+<title>UI 作り直し 2 周目</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 一列の読み物: 今の A (ゲーム内) → 新しい 3 案 (絵 2 枚 + 部品の帯 + 選ぶ釦) → 決めの欄 */
+:root {
+  --bg: #12141c; --panel: #1b1f2b; --line: #2c3142; --fg: #ece6d6; --soft: #a9abb8;
+  --cu: #f2c47c; --cu-d: #c48a44; --teal: #8fe0d0;
+  --body: "M PLUS 1p", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --head: "DotGothic16", "M PLUS 1p", sans-serif;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 40px; }
+h1 { font: 28px/1.3 var(--head); color: var(--cu); margin: 0; text-wrap: balance; }
+h2 { font: 22px/1.3 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+h2 b { color: var(--cu); font-weight: normal; }
+h2 small { font: 13px var(--body); color: var(--soft); }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 70ch; }
+.lead strong { color: var(--fg); font-weight: 600; }
+section.plan { display: grid; gap: 14px; padding-top: 28px; border-top: 1px solid var(--line); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shots img, .parts img { width: 100%; display: block; image-rendering: pixelated; border: 1px solid var(--line); }
+.parts { display: grid; gap: 4px; }
+.cap { font-size: 13px; color: var(--soft); }
+ul.points { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+ul.points li::marker { color: var(--cu-d); }
+.pick { justify-self: start; font: 15px var(--head); padding: 8px 18px 10px; color: #2a1a10; background: var(--cu-d); border: 0; border-bottom: 3px solid #4c2c1a; cursor: pointer; }
+.pick:hover { background: var(--cu); }
+.pick:active { transform: translateY(1px); border-bottom-width: 2px; }
+.pick:focus-visible, button:focus-visible, textarea:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.pick[aria-pressed="true"] { background: var(--teal); color: #10261f; border-bottom-color: #1a4c46; }
+.pick[aria-pressed="true"]::after { content: " ✓ 選んだ"; }
+.box { background: var(--panel); border: 1px solid var(--line); padding: 18px; display: grid; gap: 12px; }
+label { font-size: 14px; color: var(--soft); }
+textarea { width: 100%; box-sizing: border-box; min-height: 96px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); font: 14px/1.6 var(--body); padding: 8px; }
+.status { font-size: 13px; color: var(--soft); min-height: 1.4em; }
+.save { justify-self: start; font: 14px var(--head); padding: 6px 16px 8px; background: #2f8076; color: #f4f0e6; border: 0; border-bottom: 3px solid #1a4c46; cursor: pointer; }
+.save:hover { background: #5fb8a8; color: #10261f; }
+.refs { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 28px; font-size: 14px; color: var(--soft); }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } .refs { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .pick:active { transform: none; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;600&display=swap">
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <h1>UI 作り直し 2 周目</h1>
+    <p class="lead">今の <strong>A 鐘の譜面</strong>（ゲームに入れたもの）と比べて選べるように、新しい 3 案を描きました。「もっといいの出せるはず」を受けて描き直しました。マイクラのサーバー向けに画素で描き込んだ GUI の水準を狙い、額・金具・紋章・釦を画素一つずつ陰影まで描いています。3 案とも同じ店と地図です。絵はマイクラの字で描いたラフで、ゲーム内の撮影ではありません。決まりは 1 周目と同じです。厚みと押した沈みを持つのは釦だけ、字は等倍、動きは表のとおり。</p>
+  </header>
+
+  <section class="plan" id="plan-A">
+    <h2><b>A</b> 鐘の譜面（今） <small>ゲームで撮影。比べるための基準</small></h2>
+    <div class="shots"><img src="A_ingame_shop.png" alt="A 鐘の譜面の店（ゲーム内）"><img src="A_ingame_map.png" alt="A 鐘の譜面の地図（ゲーム内）"></div>
+    <ul class="points">
+      <li>板なし・上下の銅の飾り罫・鐘の形の釦。独自で世界の色を守っている</li>
+      <li>弱み: マイクラの角ばった四角や 1 画素の明暗の縁からは離れている。画面ごとの組み方は昔のまま</li>
+    </ul>
+    <button class="pick" type="button" data-pick="A" aria-pressed="false">A のまま磨く</button>
+  </section>
+
+  <section class="plan" id="plan-H">
+    <h2><b>H</b> 鐘楼の木組み <small>土台: Ultimate Class Selection GUI・CoreTools・Stardew Valley</small></h2>
+    <div class="shots"><img src="H_shop.png" alt="H 案の店の画面"><img src="H_map.png" alt="H 案の地図の画面"></div>
+    <div class="parts"><img src="H_parts.png" alt="H 案の釦"><span class="cap">左から: 主の釦・押した主の釦・釦・押せない釦</span></div>
+    <ul class="points">
+      <li>丸太の柱（鉄の帯と鋲）と樫の梁（木目と節、端に銅の飾り）。奥はトウヒの板壁で、梁の下は影</li>
+      <li>題は梁から吊った板で、左右に鐘。中身は鋲で留めた紙の頁 2 枚（右下の角が折れる）</li>
+      <li>つまみは頁の上に挟んだ紙の札（厚みなし、選んだ札は赤い印）。選んだ行は赤い矢と赤い字</li>
+      <li>主の釦はマイクラ本家と同じ草の緑の艶、ほかは木。下 3 画素の厚みがあり、押すと沈む</li>
+      <li>3 案の中でいちばんマイクラらしく、明るい紙で読みやすい。弱み: 紙の頁は前に「紙の色は世界観に合わない」と言われた生成りに近い</li>
+    </ul>
+    <button class="pick" type="button" data-pick="H" aria-pressed="false">H にする</button>
+  </section>
+
+  <section class="plan" id="plan-G">
+    <h2><b>G</b> 骨と鐘の祭具 <small>土台: CoreTools・Hades</small></h2>
+    <div class="shots"><img src="G_shop.png" alt="G 案の店の画面"><img src="G_map.png" alt="G 案の地図の画面"></div>
+    <div class="parts"><img src="G_parts.png" alt="G 案の釦"><span class="cap">左から: 主の釦・押した主の釦・釦・押せない釦</span></div>
+    <ul class="points">
+      <li>巨神の骨をつないだ額。つなぎ目は丸く張り出す関節で、四隅に銅の角金具と鋲</li>
+      <li>題は骨の板で、左右に銅の鐘の紋章。内側は夜の布（端ほど暗い）</li>
+      <li>主の釦は碑文の青緑の艶、ほかは骨。区切りも細い骨</li>
+      <li>今の A の色（夜・銅・骨）を引き継ぎ、額を作り込んだ形。弱み: 骨の白が明るく、額が字より目立つ</li>
+    </ul>
+    <button class="pick" type="button" data-pick="G" aria-pressed="false">G にする</button>
+  </section>
+
+  <section class="plan" id="plan-I">
+    <h2><b>I</b> 淵の石碑 <small>土台: CoreTools・Blasphemous</small></h2>
+    <div class="shots"><img src="I_shop.png" alt="I 案の店の画面"><img src="I_map.png" alt="I 案の地図の画面"></div>
+    <div class="parts"><img src="I_parts.png" alt="I 案の釦"><span class="cap">左から: 主の釦・押した主の釦・釦・押せない釦</span></div>
+    <ul class="points">
+      <li>切り石を積んだ額（石ごとに陰影と目地、欠け）。上の縁に光る碑文、四隅に青緑の結晶、下の縁に苔</li>
+      <li>内側は暗い石板。区切りは光る割れ目</li>
+      <li>主の釦は結晶の青緑の艶、ほかは石。選んだ行は青緑</li>
+      <li>深淵・遺跡の重さが出る。弱み: 全体が暗く寒色で、町の店には少し重い</li>
+    </ul>
+    <button class="pick" type="button" data-pick="I" aria-pressed="false">I にする</button>
+  </section>
+
+  <section class="plan">
+    <h2>前の 3 案（D・E・F）について</h2>
+    <p class="lead">見直すと、どれも面がべた塗りで線が 1 画素だけの「プログラムで引いた四角」でした。題の板・端の飾り・紋章・角金具も無く、基準の作り込みに届いていませんでした。今回はマイクラのサーバー向けに売られている画素の GUI（Class Selection・CoreTools・LuxDialogues）を絵で見て、材料ごとに 3〜5 段の陰影、太い額、鋲・紋章・角金具まで描きました。E の「左に誰か・真ん中に升・右に選んだ物」の 3 列の組み方は、どの案とも混ぜられます（下の欄に書いてください）。</p>
+  </section>
+
+  <section class="plan">
+    <h2>参考にしたもの</h2>
+    <ol class="refs">
+      <li>Ultimate Class Selection GUI（MCModels）</li>
+      <li>CoreTools（MCModels）</li>
+      <li>LuxDialogues（MCModels）</li>
+      <li>Minecraft Bedrock の新しい UI（Create New World）</li>
+      <li>Minecraft Dungeons の持ち物</li>
+      <li>Minecraft Java 1.21.1 の GUI の絵</li>
+      <li>Terraria の持ち物・店</li>
+      <li>Core Keeper の持ち物・作業台</li>
+      <li>ドラゴンクエストビルダーズ 2</li>
+      <li>Stardew Valley の店</li>
+      <li>Hades の店・鏡</li>
+      <li>Slay the Spire の地図</li>
+      <li>Hollow Knight の持ち物（今の A の元）</li>
+    </ol>
+    <p class="cap">原則と分析: docs/review/ui_rough_1201/DESIGN.md</p>
+  </section>
+
+  <section class="plan">
+    <h2>決める</h2>
+    <div class="box">
+      <p class="status" id="pickState">まだ選んでいません。上の「H にする」などの釦で選べます。</p>
+      <label for="note">直したい所・混ぜたい所（例: 「H の額で、E の 3 列の組み方」「G の色で H の作り込み」）</label>
+      <textarea id="note" placeholder="自由に書いてください"></textarea>
+      <button class="save" type="button" id="save">書いたことを送る</button>
+      <p class="status" id="saveState"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const DOC = "choices/ui_1201b";
+  const btns = [...document.querySelectorAll(".pick")];
+  const pickState = document.getElementById("pickState");
+  const saveState = document.getElementById("saveState");
+  const note = document.getElementById("note");
+  let db = null, pick = "";
+  function show(p) {
+    pick = p || "";
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === pick)));
+    pickState.textContent = pick ? pick + " 案を選んでいます。" : "まだ選んでいません。上の「H にする」などの釦で選べます。";
+  }
+  async function write(fields) {
+    if (!db) { saveState.textContent = "送れません（サインインした claude.ai で開いてください）。"; return; }
+    try { await db.doc(DOC).set(Object.assign({ pick, note: note.value }, fields, { at: Date.now() })); saveState.textContent = "送りました。"; }
+    catch (e) { saveState.textContent = "送れませんでした: " + (e && e.code ? e.code : "エラー"); }
+  }
+  btns.forEach(b => b.addEventListener("click", () => { show(b.dataset.pick); write({}); }));
+  document.getElementById("save").addEventListener("click", () => write({}));
+  (async () => {
+    try { db = await window.claude?.use?.("db"); } catch (e) { db = null; }
+    if (!db) return;
+    try { const s = await db.doc(DOC).get(); const d = s && (s.data ? s.data() : s); if (d) { show(d.pick); if (d.note) note.value = d.note; } } catch (e) {}
+  })();
+})();
+</script>

@@ -47,7 +47,7 @@ public class RopeHanger extends AbyssMobB {
     private int cooldown;
 
     public RopeHanger(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "pull", "hurt", "death");
+        super(type, level, ID, "pull", "hurt", "death", "notice", "fidget");
         this.xpReward = 18;
         this.setNoGravity(true);
     }

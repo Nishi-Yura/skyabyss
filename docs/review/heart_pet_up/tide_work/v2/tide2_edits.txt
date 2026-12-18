@@ -1,0 +1,4 @@
+tide2_v7 -> tide2_hand8 (Blockbench, move_mesh_vertices, bb coords). v6 = stage 1 breaking: plates 0-4 stay (same seed/name), plates 5-7 (+ barn2-5) break off onto the shard ring at 0.8x (SHARD_SCALE)
+same as stage 1 (kept parts): core_eye front -z0.5 / crest tip (0.6,-0.2,0.9) / plate2 outer (0.3,0.5,0) / eye0 lid top (0,-0.3,-0.15)
+stage 2 only: core_eye_lid lower half (0,-0.35,-0.2) eye opening / crescent top tip bent in (1.0,-0.3,-0.6)
+broken edges: plate5 v31,v32 + v46,v47, plate6 v14,v23 + v44, plate7 v21,v22 + v24 pulled outward 0.7 (directions from outward.py)

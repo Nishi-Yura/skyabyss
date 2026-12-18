@@ -1,0 +1,89 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: ash_trail forms:ash_trail
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:ash_trail 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.14 99.44 2.55 140 12
+waitchunks
+wait 80
+chat clear
+shot ash_trail_day_front
+camera minecraft:overworld -3.38 99.09 -0.00 -90 6
+wait 20
+shot ash_trail_day_side
+camera minecraft:overworld 3.38 99.09 -0.00 90 6
+wait 20
+shot ash_trail_day_side2
+camera minecraft:overworld 2.14 99.44 -2.55 40 12
+wait 20
+shot ash_trail_day_back
+camera minecraft:overworld 0.89 98.93 1.94 150 8
+wait 20
+shot ash_trail_day_head
+camera minecraft:overworld -3.38 99.09 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 5
+shot ash_trail_attack_05
+wait 5
+shot ash_trail_attack_10
+wait 6
+shot ash_trail_attack_16
+wait 30
+cmd skyabyss dev anim @e[tag=anim] reveal
+wait 8
+shot ash_trail_reveal_08
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.14 99.44 2.55 140 12
+wait 40
+shot ash_trail_night_front
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd time set 6000
+cmd tp @e[type=!minecraft:player,distance=..40] 0 -300 0
+wait 10
+cmd summon skyabyss:ash_trail 0 100 0 {NoAI:1b,abyss_stage:1,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 2.14 99.44 2.55 140 12
+waitchunks
+wait 40
+shot ash_trail_form1_front
+camera minecraft:overworld -3.38 99.09 -0.00 -90 6
+wait 20
+shot ash_trail_form1_side
+cmd tp @e[type=!minecraft:player,distance=..40] 0 -300 0
+wait 10
+cmd summon skyabyss:ash_trail 0 100 0 {NoAI:1b,abyss_stage:2,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 2.14 99.44 2.55 140 12
+waitchunks
+wait 40
+shot ash_trail_form2_front
+camera minecraft:overworld -3.38 99.09 -0.00 -90 6
+wait 20
+shot ash_trail_form2_side
+cmd tp @e[type=!minecraft:player,distance=..40] 0 -300 0
+wait 10
+cmd summon skyabyss:ash_trail 0 100 0 {NoAI:1b,abyss_stage:3,abyss_y:100d,Rotation:[0f,0f],PersistenceRequired:1b}
+camera minecraft:overworld 2.14 99.44 2.55 140 12
+waitchunks
+wait 40
+shot ash_trail_form3_front
+camera minecraft:overworld -3.38 99.09 -0.00 -90 6
+wait 20
+shot ash_trail_form3_side
+quit

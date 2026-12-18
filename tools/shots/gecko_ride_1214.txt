@@ -1,0 +1,49 @@
+# 淵の守宮の手首を寄せた後の正面・斜めと、乗った姿（防具立てを乗せる）の確かめ（12/14）。
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/gecko_ride_1214.txt
+world pet_redo flat
+size 1280 720
+timeout 900
+render 6
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+camera minecraft:overworld 0 -60 2 180 8
+waitchunks
+wait 200
+cmd skyabyss cinematic stop
+hud on
+chat clear
+hud off
+cmd kill @e[type=skyabyss:mount]
+cmd kill @e[type=minecraft:armor_stand]
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+cmd execute positioned -6.8 -60 7 run tp @e[type=skyabyss:mount,distance=1.2..] 0 -200 0
+wait 40
+cmd tp @s -6.8 -59.2 2.4 0 10
+wait 12
+shot gecko_front
+cmd tp @s -3.4 -59.2 3.2 42 12
+wait 12
+shot gecko_quarter
+cmd tp @s -6.8 -59.0 6.0 180 0
+wait 5
+cmd ride @s mount @e[type=skyabyss:mount,limit=1,sort=nearest]
+wait 30
+perspective front
+wait 20
+shot gecko_ride_front
+perspective back
+wait 20
+shot gecko_ride_back
+quit

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import jp.revati.skyabyss.SkyAbyss;
+import jp.revati.skyabyss.client.lowpoly.LowPoly;
 import jp.revati.skyabyss.client.lowpoly.LowPolyGeoRenderer;
 import jp.revati.skyabyss.story.ch6.mob.CliffCreeper;
 import jp.revati.skyabyss.story.ch6.mob.DustCrawler;
@@ -29,6 +30,7 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 //   影抱き     影に潜っている間は描かない (床を走る影の粒だけ)
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
 public final class MoonMobRenderers {
+    private static final ResourceLocation DEBUG = ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "textures/lowpoly/debug.png");
     private static final String[] STAGE_SUFFIX = {"", "_s1", "_s2"};
     private static final String[] STITCHER_BODY = {"body", "arm_l", "arm_r"};
 
@@ -67,11 +69,20 @@ public final class MoonMobRenderers {
             this.name = name;
         }
 
+        // 段ごとの形 (LowPolyGeoRenderer.stageGeo。2026-12-02)
+        @Override
+        public ResourceLocation getModelResource(T mob) {
+            return LowPolyGeoRenderer.stageGeo(name, STAGE_SUFFIX[Math.max(0, Math.min(2, mob.stage() - 1))], super.getModelResource(mob));
+        }
+
         @Override
         public ResourceLocation getTextureResource(T mob) {
             ResourceLocation low = ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID,
                     "textures/lowpoly/" + name + STAGE_SUFFIX[Math.max(0, Math.min(2, mob.stage() - 1))] + ".png");
-            return low;
+            if (LowPoly.enabled) {
+                return LowPoly.debug ? DEBUG : low;
+            }
+            return LowPoly.cubeOr(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "textures/entity/" + name + ".png"), low);
         }
     }
 
@@ -83,7 +94,7 @@ public final class MoonMobRenderers {
         }
 
         Foe(EntityRendererProvider.Context ctx, String name, float shadow, float scale) {
-            super(ctx, new MoonMobRenderers.Model<>(name), e -> name, scale);
+            super(ctx, new MoonMobRenderers.Model<>(name), e -> jp.revati.skyabyss.client.lowpoly.LowPolyMeshes.stageName(name, STAGE_SUFFIX[Math.max(0, Math.min(2, e.stage() - 1))]), scale);
             this.shadowRadius = shadow;
             this.shadow = shadow;
         }

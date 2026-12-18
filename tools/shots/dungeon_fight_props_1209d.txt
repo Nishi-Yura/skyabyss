@@ -1,0 +1,65 @@
+# 熔岩の大蛇だけを戦わせる (12/09 再走)。技の条件はコードで確かめた:
+#  - 吐く息 (fireball → wyrm_fire): プレイヤーが 10 マス以内、かつ前の吐き息から 180 tick 以上
+#  - 跳びかかり (lava_pillar → wyrm_pillar): HP が 60% を切ると 1 度、30% で 2 度目
+# 召喚は 4.5 マス (吐き息の距離内)、まず 1 ダメージを 3 回 (吐き息を見る)、次に 300 を 2 回 (HP を 60% 未満へ落とし跳びかかりを出す)
+# SKYABYSS_PROP_LOG=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/dungeon_fight_props_1209d.txt
+world dungeon_fight_props flat
+size 1280 720
+timeout 2000
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 240
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -30 -61 -30 30 -61 30 minecraft:smooth_basalt
+hud off
+fov 70
+cmd tp @s 0 -60 0 0 0
+cmd gamemode survival
+cmd effect give @s minecraft:resistance infinite 255 true
+cmd effect give @s minecraft:regeneration infinite 255 true
+camera minecraft:overworld 0.5 -50 -16 0 26
+waitchunks
+wait 30
+
+# ---- lava_wyrm (1 回目)
+cmd summon skyabyss:lava_wyrm 0.5 -60 4.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 300 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 300 minecraft:player_attack by @p
+wait 300
+shot lava_wyrm
+cmd kill @e[type=!minecraft:player]
+wait 20
+
+# ---- lava_wyrm (2 回目)
+cmd summon skyabyss:lava_wyrm 0.5 -60 4.5 {skyabyss_intro_done:1b}
+wait 10
+cmd skyabyss cinematic stop
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 1 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 300 minecraft:player_attack by @p
+wait 200
+cmd damage @e[type=skyabyss:lava_wyrm,limit=1] 300 minecraft:player_attack by @p
+wait 300
+shot lava_wyrm
+cmd kill @e[type=!minecraft:player]
+wait 20
+cmd kill @e[type=!minecraft:player]

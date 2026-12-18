@@ -1,0 +1,64 @@
+{
+  "category": "sub",
+  "order": 420,
+  "giver": "skyabyss:guest_tidefort_netmender",
+  "chapter": "titan_tide",
+  "min_stage": 1,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "count": 5,
+          "targets": [
+            "skyabyss:reef_scuttler"
+          ]
+        },
+        {
+          "id": "sunk_tower",
+          "type": "signal",
+          "target": "poi:@sunk_tower",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:phantom_membrane",
+          "count": 1,
+          "token": "side_fusa_sail",
+          "name": "item.skyabyss.side.fusa_sail",
+          "lore": [
+            "item.skyabyss.side.fusa_sail.lore"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_tidefort_netmender",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 5,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 100
+      },
+      {
+        "item": "skyabyss:box_rare_2",
+        "count": 1
+      }
+    ]
+  }
+}

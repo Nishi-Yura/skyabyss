@@ -41,7 +41,7 @@ public class PastShadow extends AbyssMobB {
     private int mirrorCooldown;
 
     public PastShadow(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "mirror", "hurt", "death");
+        super(type, level, ID, "mirror", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

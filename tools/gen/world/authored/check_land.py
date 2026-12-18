@@ -50,24 +50,19 @@ def read_tile(land, tx, tz):
     p = OUT / land / f"{tx}_{tz}.bin"
     if not p.exists():
         return None
-    b = gzip.decompress(p.read_bytes())
-    n = struct.unpack(">i", b[8:12])[0]
-    head = json.loads(b[12:12 + n])
+    import alib
+    head, cols = alib.decode_tile(gzip.decompress(p.read_bytes()))  # SKYTILE1 / SKYTILE2 の両方
     pal = head["palette"]
     y0 = head["y0"]
     gnd = np.array([is_ground(s) for s in pal])
     air = np.array([s.endswith(":air") for s in pal])
     rock = np.array([any(w in s.split("[")[0] for w in OVER_ROCK) for s in pal])
     under = np.array([is_ground(s) or s.split("[")[0].endswith("_log") for s in pal])
-    p = 12 + n + 4
     ground = np.full((T, T), -10**6, dtype=np.int32)
     for c in range(T * T):
-        k = struct.unpack(">H", b[p:p + 2])[0]
-        p += 2
-        if k == 0xFFFF:
+        runs = cols[c]
+        if runs is None:
             continue
-        runs = np.frombuffer(b[p:p + 4 * k], dtype=">u2").reshape(k, 2)
-        p += 4 * k
         yy = y0
         last = y0 - 1
         below = y0 - 1

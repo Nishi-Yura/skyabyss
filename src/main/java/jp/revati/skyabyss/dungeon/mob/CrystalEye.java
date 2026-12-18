@@ -23,7 +23,7 @@ public class CrystalEye extends DungeonFloater {
 
     public CrystalEye(EntityType<? extends Monster> type, Level level) {
         super(type, level, "crystal_eye", () -> SoundEvents.AMETHYST_BLOCK_CHIME, () -> SoundEvents.AMETHYST_BLOCK_HIT, () -> SoundEvents.AMETHYST_BLOCK_BREAK,
-                2.2, 0.06, 5.0, 9.0, "gaze", "hurt", "death");
+                2.2, 0.06, 5.0, 9.0, "gaze", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -87,7 +87,7 @@ public class NoticeLogScreen extends Screen implements jp.revati.skyabyss.client
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float pt) {
         // 背景 (ぼかさない) と板と中身を描く。板は窓に合わせた変換 (画素ちょうど) の中で
         layout();
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
         fit.begin(g);
         LedgerStage.backdrop(g, fit, width, height, LedgerStage.HEAD_NONE, false);
         LedgerStage.indexHead(g, font, title);

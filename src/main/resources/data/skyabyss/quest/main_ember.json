@@ -17,6 +17,14 @@
           "type": "talk",
           "target": "skyabyss:whale_chaser",
           "topic": "ms_c_ember2"
+        },
+        {
+          "id": "town",
+          "type": "condition",
+          "if": {
+            "type": "in_town",
+            "town": "ember"
+          }
         }
       ],
       "xp": 80,
@@ -32,7 +40,8 @@
             "titan": "ember"
           }
         ]
-      }
+      },
+      "mode": "any"
     },
     {
       "id": "prepare",

@@ -35,8 +35,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 // 各系統を 1 tick に 1 つずつ順に流す (重いものは系統の中をさらに何 tick かに分ける)。
 // 1 tick にまとめて動かすと、サーバーのウォッチドッグ (max-tick-time=60000) に止められるため。
 // 重い段のあとは、サーバーが予定の時刻に追いつくまで次の段を待つ (下の onServerTick)。
-// 結果の行 (SELFTEST <名前> PASSED / FAILED) は各系統が書く。最後のまとめ (SELFTEST PASSED / FAILED) と
-// サーバーを止めるのは岩鯨の背の自己テスト (TitanBackSelfTest) の最後の段
+// 結果の行 (SELFTEST <名前> PASSED / FAILED) は各系統が書く。全部済むと「SELFTEST runner: all steps done」を書いてサーバーを止める
+// (落ちた段があっても終了コードは 0。まとめと終了コードは tools/dev/selftest_fresh.sh がログから数えて出す)
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class SelfTestRunner {
     // 一段: 前の段が終わってから waitBefore tick 待って、action を毎 tick 呼ぶ。true を返したら次の段へ
@@ -407,6 +407,10 @@ public final class SelfTestRunner {
         steps.add(Step.once("guild week", jp.revati.skyabyss.endgame.GuildWeekSelfTest::run));
         // イサナの章ごとの居場所 (港・火のそば・鯨見。story/IsanaPost)。SKYABYSS_SELFTEST_ONLY="isana post"
         steps.add(Step.once("isana post", jp.revati.skyabyss.story.IsanaPostSelfTest::run));
+        // 二つ目の天の鍵の欠片の引き合う演出 (story/FragmentPull。docs/design/14_beta.md の 3.8)。SKYABYSS_SELFTEST_ONLY="fragment pull"
+        steps.add(Step.once("fragment pull", jp.revati.skyabyss.story.FragmentPullSelfTest::run));
+        // 一章の土地のメイン 5 本 (鯨見の町・小石の野営・苔塚・北見の塔・鯨の鼻の洞。docs/design/42 の 2 章)。SKYABYSS_SELFTEST_ONLY="ch1 land"
+        steps.add(Step.once("ch1 land", jp.revati.skyabyss.story.Ch1LandSelfTest::run));
         // 五章からの物語の厚み (門のイサナ・月の問いと地上の答え・終章の見送りと結末のあと・雲の島のこだま)。SKYABYSS_SELFTEST_ONLY="story late"
         steps.add(Step.once("story late", jp.revati.skyabyss.story.StoryLateSelfTest::run));
         // 今日・今週 (クエストログの時計の頁。quest/Clocks)。SKYABYSS_SELFTEST_ONLY="clocks"
@@ -506,6 +510,8 @@ public final class SelfTestRunner {
         steps.addAll(jp.revati.skyabyss.combat.HexMarkSelfTest.steps());
         // 倒すまでの時間 (土地の敵を、その土地の目安のレベルの武器の満ちた一撃で)。SKYABYSS_SELFTEST_ONLY="ttk audit"
         steps.addAll(jp.revati.skyabyss.combat.TtkAuditSelfTest.steps());
+        // 敵のレベル (個体差・主の Lv。docs/design/44 の 8 章)。SKYABYSS_SELFTEST_ONLY="foe level"
+        steps.addAll(jp.revati.skyabyss.combat.FoeLevelSelfTest.steps());
         // 完全な RPG の決まり (採集・水汲み・倒れたときの既定)。docs/design/40。SKYABYSS_SELFTEST_ONLY="rpg rules"
         steps.addAll(jp.revati.skyabyss.rpg.rules.RpgRulesSelfTest.steps());
         // 正式版の前の直し: データの版の移し替え・置く品を持たせない・頁が寄る (upgrade/)。SKYABYSS_SELFTEST_ONLY="upgrade"

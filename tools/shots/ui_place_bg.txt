@@ -1,0 +1,41 @@
+# UI ラフの背景 (12/01): 巨神の背と深淵の店の前に店主を立たせた素の絵 (UI なし)
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_place_bg.txt -PshotsName=ui_place_bg
+world ui_place_bg flat
+size 1600 900
+timeout 1800
+render 10
+clouds off
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd time set noon
+cmd weather clear
+cmd gamemode creative
+cmd skyabyss dev arrive titan_back
+waitchunks
+wait 260
+chat clear
+cmd skyabyss cinematic stop
+close
+hud off
+cmd gamemode spectator
+cmd tp @s ~ ~ ~ 0 8
+wait 20
+cmd execute at @s run summon skyabyss:attendant ^ ^-1.6 ^3 {NoAI:1b,Role:"tool_merchant",Variant:1,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 40
+shot bg_titan
+cmd skyabyss abyss depth feature shop
+cmd title @a clear
+waitchunks
+wait 120
+cmd title @a clear
+cmd tp @s ~ ~1 ~ 0 8
+wait 20
+cmd execute at @s run summon skyabyss:attendant ^ ^-1.6 ^3 {NoAI:1b,Role:"tool_merchant",Variant:2,Rotation:[180f,0f],PersistenceRequired:1b}
+wait 40
+shot bg_abyss
+cmd time set 18000
+wait 10
+shot bg_abyss_night
+quit

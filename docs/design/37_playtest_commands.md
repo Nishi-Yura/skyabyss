@@ -30,7 +30,7 @@
 | 章の空 | `scar`・`check`・`here`・`list`・`eye`・`show`・`next`・`reset`・`moon`・`set`・`clear`・`chapter1` | （空の見え方・月・目の数の確認） | 2 | 試遊 | 章の空の確認用 |
 | 主線 | `quest` | list start stage next forget signal talk say（`dev` の下にも） | 2 | 試遊 | `play quest` で段階を決める |
 | 進み | `progress` | show grant revoke world | 2 | 試遊 | 巨神の心臓を止めた記録 |
-| 物語 | `story` | ready key scene reset | 2 | 試遊 | 根の外の `/story`（`ProgressCommands`。進みを見る）とは別 |
+| 物語 | `story` | ready key scene pull reset | 2 | 試遊 | 根の外の `/story`（`ProgressCommands`。進みを見る）とは別 |
 | 幕 | `dev arc` | status reset card aftermath | 開発 | 開発 | |
 | 伝承 | `lore` | list unlock lock reset book page drop | 2 | 試遊 | `play lore` で全部開く |
 | 成長 | `growth` | show set level addxp resetstats reset | 2 | 試遊 | 体力・攻撃の目安 |

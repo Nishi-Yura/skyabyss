@@ -30,7 +30,7 @@ public class MistAngler extends ContinentFoe {
     private int lastSway = -SWAY_EVERY / 2;
 
     public MistAngler(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "mist_angler", MobSounds.MIST_ANGLER_AMBIENT, MobSounds.MIST_ANGLER_HURT, MobSounds.MIST_ANGLER_DEATH, "net", "sway", "hurt", "death");
+        super(type, level, "mist_angler", MobSounds.MIST_ANGLER_AMBIENT, MobSounds.MIST_ANGLER_HURT, MobSounds.MIST_ANGLER_DEATH, "net", "sway", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

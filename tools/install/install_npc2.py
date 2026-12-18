@@ -144,7 +144,13 @@ def main(names):
     import cast_hamlet  # noqa: F401  (外れの集落の 16 人と霜の渡し守: 選んだ案を guest_<人> として足す)
     import cast_moon  # noqa: F401  (六章の人: 選んだ案を guest_moon_<人> として足す)
     names = names or [n for n in C.CAST if os.path.exists(os.path.join(SRC, n, n + "_mesh.json"))]
+    # 箱の模型に作り直した人 (tools/models/mob/box_models.txt の npc_<名>) へはメッシュを入れ直さない
+    box = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "mob", "box_models.txt")
+    boxed = set(open(box, encoding="utf-8").read().split()) if os.path.exists(box) else set()
     for n in names:
+        if "npc_" + n in boxed:
+            print("%s is a box model now (tools/models/mob); not installed" % n)
+            continue
         install(n, C.CAST[n].get("anim", "free"))
 
 

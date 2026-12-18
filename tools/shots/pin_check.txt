@@ -1,0 +1,74 @@
+# 2026-11-30 の声「最初の島で謎のピンが立つ」「メインクエスト一つしか選んでないのに、複数個ピンが立つ」の確かめ
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/pin_check.txt -PshotsName=pin_check
+world pin_check continent
+size 1280 720
+timeout 1800
+guiscale 3
+wait 200
+cmd skyabyss cinematic stop
+close
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s resistance 1800 4 true
+hud on
+watch on
+
+# 1. 島: 島の道の目的が帯にあるあいだに「雲の下の歌」(都の語り部を指す) を追跡しても、ピンは帯の目的の一本だけ
+cmd skyabyss job choose warrior
+close
+wait 40
+close
+cmd skyabyss quest start @s main_song
+cmd skyabyss quest track @s main_song
+waitchunks 300
+wait 100
+chat clear
+shot island_front
+look 90 5
+wait 10
+shot island_west
+look 180 5
+wait 10
+shot island_north
+look 270 5
+wait 10
+shot island_east
+
+# 2. 二章: 支度の段 (塩の道) と、選んだメイン (渡し場の灯) が同時に動いている。帯は選んだ方、ピンは一本
+cmd skyabyss island ready
+cmd skyabyss island cross
+wait 200
+cmd skyabyss cinematic stop
+close
+cmd skyabyss play chapter 2
+cmd skyabyss quest stage @s main_tide prepare
+cmd skyabyss play quest done main_song
+cmd skyabyss quest start @s "ch2/harbor_light"
+cmd skyabyss quest start @s "ch2/salt_road"
+cmd skyabyss quest track @s "ch2/harbor_light"
+cmd gamemode adventure
+cmd spreadplayers 1330 165 0 3 false @s
+wait 200
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+wait 600
+cmd skyabyss quest list @s
+chat clear
+look 0 5
+wait 10
+shot tide_south
+look 90 5
+wait 10
+shot tide_west
+look 180 5
+wait 10
+shot tide_north
+look 270 5
+wait 10
+shot tide_east
+echo done

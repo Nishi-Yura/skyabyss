@@ -147,8 +147,8 @@ public final class AshSmithSelfTest {
                 "/assets/skyabyss/textures/lowpoly/ash_smith_glow.png",
                 "/assets/skyabyss/textures/lowpoly/ash_smith_glow_white.png",
                 "/assets/skyabyss/animations/entity/ash_smith.animation.json",
-                "/assets/skyabyss/lowpoly/smith_hammer.json",
-                "/assets/skyabyss/lowpoly/smith_tongs.json",
+                "/assets/skyabyss/lowpoly/ash_smith__socket_main.json",
+                "/assets/skyabyss/lowpoly/ash_smith__socket_off.json",
                 "/assets/skyabyss/textures/gui/boss/ash_smith_frame.png",
                 "/assets/skyabyss/textures/gui/boss/ash_smith_notches.png",
                 "/assets/skyabyss/textures/gui/boss/ash_smith_icon.png"));
@@ -167,6 +167,12 @@ public final class AshSmithSelfTest {
         String geo = text("/assets/skyabyss/geo/entity/ash_smith_lowpoly.geo.json");
         for (String b : new String[] {"socket_main", "socket_off", "bellows_l", "bellows_r", "apron", "head", "arm_r", "arm_l", "forearm_r", "forearm_l"}) {
             check(java.util.regex.Pattern.compile("\"name\"\\s*:\\s*\"" + b + "\"").matcher(geo).find(), "bone missing: " + b, f);
+        }
+        // 大鎚と火箸は体とは別の持ち物の模型 (lowpoly/ash_smith__socket_*.json。LowPolyGeoRenderer の OwnWeaponLayer が受け口の骨に描く)
+        for (String b : new String[] {"socket_main", "socket_off"}) {
+            String w = text("/assets/skyabyss/lowpoly/ash_smith__" + b + ".json");
+            check(java.util.regex.Pattern.compile("\"socket\"\\s*:\\s*true").matcher(w).find()
+                    && java.util.regex.Pattern.compile("\"" + b + "\"\\s*:").matcher(w).find(), "the " + b + " weapon is not its own socket model", f);
         }
         // sounds.json に 7 つの音と字幕
         String sounds = text("/assets/skyabyss/sounds.json");

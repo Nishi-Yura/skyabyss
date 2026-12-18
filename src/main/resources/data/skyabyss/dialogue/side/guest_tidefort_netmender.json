@@ -1,0 +1,652 @@
+{
+  "npc": "skyabyss:guest_tidefort_netmender",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "fusa3_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_fusa_3",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "fusa3_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_fusa_3",
+        "is": "active"
+      }
+    },
+    {
+      "node": "fusa2_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_fusa_2",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "fusa2_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_fusa_2",
+        "is": "active"
+      }
+    },
+    {
+      "node": "fusa1_back",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_fusa_1",
+        "is": "active",
+        "stage": "back"
+      }
+    },
+    {
+      "node": "fusa1_wait",
+      "if": {
+        "type": "quest",
+        "quest": "town/side_fusa_1",
+        "is": "active"
+      }
+    }
+  ],
+  "nodes": {
+    "fusa1_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "fusa1_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "fusa1_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:paper",
+              "count": 1,
+              "token": "side_fusa_note"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_tidefort_netmender"
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:paper",
+            "count": 1,
+            "token": "side_fusa_note"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:paper",
+                "count": 1,
+                "token": "side_fusa_note"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:paper",
+              "count": 1,
+              "token": "side_fusa_note",
+              "name": "item.skyabyss.side.fusa_note",
+              "lore": [
+                "item.skyabyss.side.fusa_note.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "fusa1_wait": {
+      "face": "neutral"
+    },
+    "fusa1_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "fusa2_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "fusa2_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "fusa2_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:string",
+              "count": 1,
+              "token": "side_fusa_rope"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_tidefort_netmender"
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:string",
+            "count": 1,
+            "token": "side_fusa_rope"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:string",
+                "count": 1,
+                "token": "side_fusa_rope"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:string",
+              "count": 1,
+              "token": "side_fusa_rope",
+              "name": "item.skyabyss.side.fusa_rope",
+              "lore": [
+                "item.skyabyss.side.fusa_rope.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "fusa2_wait": {
+      "face": "neutral"
+    },
+    "fusa2_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "fusa3_back_a": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "fusa3_back_b": {
+      "face": "smile",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    },
+    "fusa3_back": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "a",
+          "goto": "fusa3_back_a",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:phantom_membrane",
+              "count": 1,
+              "token": "side_fusa_sail"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_tidefort_netmender"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:string",
+              "count": 1,
+              "token": "side_fusa_net",
+              "name": "item.skyabyss.side.fusa_net",
+              "lore": [
+                "item.skyabyss.side.fusa_net.lore"
+              ]
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:phantom_membrane",
+            "count": 1,
+            "token": "side_fusa_sail"
+          }
+        },
+        {
+          "id": "b",
+          "goto": "fusa3_back_b",
+          "kind": "give",
+          "do": [
+            {
+              "type": "take",
+              "item": "minecraft:phantom_membrane",
+              "count": 1,
+              "token": "side_fusa_sail"
+            },
+            {
+              "type": "signal",
+              "signal": "town_hand:guest_tidefort_netmender"
+            },
+            {
+              "type": "give",
+              "item": "minecraft:phantom_membrane",
+              "count": 1,
+              "token": "side_fusa_east",
+              "name": "item.skyabyss.side.fusa_east",
+              "lore": [
+                "item.skyabyss.side.fusa_east.lore"
+              ]
+            }
+          ],
+          "if": {
+            "type": "item",
+            "item": "minecraft:phantom_membrane",
+            "count": 1,
+            "token": "side_fusa_sail"
+          }
+        },
+        {
+          "id": "lost",
+          "goto": "@entry",
+          "kind": "talk",
+          "if": {
+            "type": "not",
+            "of": [
+              {
+                "type": "item",
+                "item": "minecraft:phantom_membrane",
+                "count": 1,
+                "token": "side_fusa_sail"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "give",
+              "item": "minecraft:phantom_membrane",
+              "count": 1,
+              "token": "side_fusa_sail",
+              "name": "item.skyabyss.side.fusa_sail",
+              "lore": [
+                "item.skyabyss.side.fusa_sail.lore"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "goto": "end",
+          "kind": "leave"
+        }
+      ]
+    },
+    "fusa3_wait": {
+      "face": "neutral"
+    },
+    "fusa3_ask": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end",
+          "kind": "talk"
+        }
+      ]
+    }
+  },
+  "add_options": {
+    "idle": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "fusa1_ask",
+          "goto": "fusa1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/hamlet_tidefort_netmender",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_1"
+            }
+          ]
+        },
+        {
+          "id": "fusa2_ask",
+          "goto": "fusa2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_2"
+            }
+          ]
+        },
+        {
+          "id": "fusa3_ask",
+          "goto": "fusa3_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_2",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_3",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_3"
+            }
+          ]
+        }
+      ]
+    },
+    "hint": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "fusa1_ask",
+          "goto": "fusa1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/hamlet_tidefort_netmender",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_1"
+            }
+          ]
+        },
+        {
+          "id": "fusa2_ask",
+          "goto": "fusa2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_2"
+            }
+          ]
+        },
+        {
+          "id": "fusa3_ask",
+          "goto": "fusa3_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_2",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_3",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_3"
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "before": "bye",
+      "options": [
+        {
+          "id": "fusa1_ask",
+          "goto": "fusa1_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/hamlet_tidefort_netmender",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_1",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_1"
+            }
+          ]
+        },
+        {
+          "id": "fusa2_ask",
+          "goto": "fusa2_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_1",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_2",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_2"
+            }
+          ]
+        },
+        {
+          "id": "fusa3_ask",
+          "goto": "fusa3_ask",
+          "kind": "quest",
+          "if": {
+            "type": "all",
+            "of": [
+              {
+                "type": "stage",
+                "min": 1
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_2",
+                "is": "done"
+              },
+              {
+                "type": "quest",
+                "quest": "town/side_fusa_3",
+                "is": "none"
+              }
+            ]
+          },
+          "do": [
+            {
+              "type": "quest_start",
+              "quest": "town/side_fusa_3"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,120 @@
+# 12/18 一章の土地のメイン 5 本 (3 回目): 会話 3 本を本物の相手で・小石の野営 → 苔塚 → 鯨の鼻の洞を段の順に
+# ch1_land_1218.txt で建てた世界を使う。play quest set は id の「/」を受けないので skyabyss quest stage @s "<id>" <段> を使う
+world ch1_land_1218b continent
+size 1280 720
+timeout 3000
+render 10
+guiscale 2
+clouds off
+wait 100
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd gamerule doDaylightCycle false
+cmd weather clear
+cmd gamemode creative
+cmd skyabyss play quest set main_song prepare
+cmd skyabyss townflag goto whale
+waitchunks 600
+wait 200
+cmd skyabyss quest list @s
+# 前の回に野営と塚の敵を出したので、出し直しの間 (8 分) が過ぎるまで待つ
+wait 3600
+
+# ---- 案内人 (whale_town の guide)
+echo == guide
+cmd skyabyss quest stage @s "ch1/whale_town" guide
+wait 30
+chat clear
+cmd skyabyss dev talk "skyabyss:guest_town_guide_whale"
+wait 100
+shot t_g1
+cmd skyabyss dev talk say continue
+wait 100
+shot t_g2
+cmd skyabyss dev talk say continue
+wait 100
+shot t_g3
+cmd skyabyss dev talk say 0
+wait 20
+close
+wait 40
+cmd skyabyss quest list @s
+
+# ---- イサナ (northwatch の ask。whale_town が済めば自分で始まる)
+echo == chaser
+cmd execute as @e[type=skyabyss:whale_chaser,limit=3] run data get entity @s Pos
+cmd execute at @e[type=skyabyss:whale_chaser,limit=1,sort=nearest] run tp @s ~ ~ ~2.5 180 10
+wait 20
+chat clear
+cmd skyabyss dev talk "skyabyss:whale_chaser"
+wait 100
+shot t_i1
+cmd skyabyss dev talk say continue
+wait 100
+shot t_i2
+cmd skyabyss dev talk say 0
+wait 20
+close
+wait 40
+cmd skyabyss quest list @s
+
+# ---- 小石の野営 → 苔塚 (段を手で進めず、着いて倒して読むだけ)
+echo == koishi
+cmd spreadplayers -16 -568 0 1 false @s
+wait 100
+cmd skyabyss quest list @s
+cmd execute as @e[type=skyabyss:bandit,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bandit_archer,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bandit_chief,x=-66,y=-64,z=-618,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+cmd skyabyss lore unlock @s roads/brothers_1
+wait 60
+cmd skyabyss quest list @s
+chat clear
+open questlog
+wait 30
+shot k3_after_log
+close
+echo == barrow
+cmd spreadplayers 140 -544 0 1 false @s
+wait 100
+cmd skyabyss quest list @s
+cmd execute if entity @e[type=skyabyss:bone_footman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute if entity @e[type=skyabyss:bone_standard,x=90,y=-64,z=-594,dx=100,dy=400,dz=100]
+cmd execute as @e[type=skyabyss:bone_footman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+cmd execute as @e[type=skyabyss:bone_bowman,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 20
+cmd skyabyss quest list @s
+cmd execute as @e[type=skyabyss:bone_standard,x=90,y=-64,z=-594,dx=100,dy=400,dz=100] run damage @s 1000 minecraft:player_attack by @p
+wait 40
+cmd skyabyss quest list @s
+chat clear
+open questlog
+wait 30
+shot b4_after_log
+close
+
+# ---- 職人 (whale_nostril の ask): 本物の荷車のそば。職人はイサナの話のあとに立つ
+echo == artisan
+cmd skyabyss lore unlock @s chapter1/whale_chaser
+cmd skyabyss play quest set main_song board
+cmd spreadplayers 296 -1092 0 1 false @s
+waitchunks 300
+wait 300
+cmd skyabyss quest list @s
+cmd execute as @e[type=skyabyss:artisan,limit=3] run data get entity @s Pos
+cmd execute at @e[type=skyabyss:artisan,limit=1,sort=nearest] run tp @s ~ ~ ~2.5 180 10
+wait 20
+chat clear
+cmd skyabyss dev talk "skyabyss:artisan"
+wait 100
+shot t_a1
+cmd skyabyss dev talk say continue
+wait 100
+shot t_a2
+cmd skyabyss dev talk say 0
+wait 20
+close
+wait 40
+cmd skyabyss quest list @s

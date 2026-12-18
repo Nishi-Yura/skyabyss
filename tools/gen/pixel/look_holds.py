@@ -52,7 +52,7 @@ def main():
             continue
         p = A / "models/item" / f"{i}.json"
         data = json.loads(p.read_text(encoding="utf-8"))
-        d = data["base"]["display"]
+        d = data.get("base", data)["display"]
         rot = tuple(round(v) for v in d["thirdperson_righthand"]["rotation"])
         if rot == tuple(RAISED_R):
             if settle(d):

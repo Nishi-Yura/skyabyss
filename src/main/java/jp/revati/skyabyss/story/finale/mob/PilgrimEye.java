@@ -60,7 +60,7 @@ public class PilgrimEye extends CloudMob {
     private boolean toldStare;
 
     public PilgrimEye(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death");
+        super(type, level, ID, "stare", "closed", "rain", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 220;
         setNoGravity(true);
         setPersistenceRequired();
@@ -77,6 +77,12 @@ public class PilgrimEye extends CloudMob {
 
     public int phase() {
         return phase;
+    }
+
+    // 瞼を閉じている間は気づき・仕草を流さない
+    @Override
+    protected boolean idleMovesBlocked() {
+        return closed() || super.idleMovesBlocked();
     }
 
     public boolean closed() {
@@ -141,6 +147,9 @@ public class PilgrimEye extends CloudMob {
             return;
         }
         BlockPos home = PilgrimSeat.mark("lord_spawn");
+        if (getTags().contains("anim")) {
+            return; // 撮影の台本で呼んだもの (主の間へ戻さない)
+        }
         if (Math.abs(getX() - (home.getX() + 0.5)) > 0.3 || Math.abs(getZ() - (home.getZ() + 0.5)) > 0.3 || Math.abs(getY() - (home.getY() + HOVER)) > 0.3) {
             setPos(home.getX() + 0.5, home.getY() + HOVER, home.getZ() + 0.5);
             setDeltaMovement(Vec3.ZERO);

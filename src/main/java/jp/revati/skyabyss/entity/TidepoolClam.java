@@ -66,7 +66,7 @@ public class TidepoolClam extends GroundFoe {
     private Telegraph pending;
 
     public TidepoolClam(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "tidepool_clam", "hurt");
+        super(type, level, "tidepool_clam", "hurt", "notice", "fidget");
         this.xpReward = 3;
     }
 
@@ -121,6 +121,8 @@ public class TidepoolClam extends GroundFoe {
         })));
         AnimationController<TidepoolClam> action = new AnimationController<>(this, "action", 0, state -> PlayState.STOP);
         action.triggerableAnim("hurt", RawAnimation.begin().thenPlay("animation.tidepool_clam.hurt"));
+        action.triggerableAnim("notice", RawAnimation.begin().thenPlay("animation.tidepool_clam.notice"));
+        action.triggerableAnim("fidget", RawAnimation.begin().thenPlay("animation.tidepool_clam.fidget"));
         // 撮影・開発用 (skyabyss dev anim): 状態を変えずに、開いた姿・挟む姿を見せる
         action.triggerableAnim("open", RawAnimation.begin().thenPlayAndHold("animation.tidepool_clam.open"));
         action.triggerableAnim("pinch", RawAnimation.begin().thenPlayAndHold("animation.tidepool_clam.pinch"));

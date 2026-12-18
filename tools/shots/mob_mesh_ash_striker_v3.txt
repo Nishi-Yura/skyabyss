@@ -1,0 +1,112 @@
+# ash_striker v3: lowpoly mesh check
+world mob_mesh_lords flat
+size 1280 720
+timeout 1800
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 41 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 41 12.5 180 -6
+wait 10
+cmd fill -24 39 -24 24 39 24 minecraft:grass_block
+wait 10
+cmd summon skyabyss:ash_striker 0.5 40 3.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon minecraft:zombie -3.5 40 2.5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+camera 0.5 40.88 11.5 180 -4
+wait 60
+shot v3_day_front
+camera 6.3 40.88 9.3 135 -4
+wait 12
+shot v3_day_side
+camera -7.5 40.88 3.5 270 -4
+wait 12
+shot v3_day_side2
+camera 0.5 40.88 -4.5 0 -4
+wait 12
+shot v3_day_back
+camera 0.5 -55.2 7.0 180 4
+wait 10
+shot v3_day_head
+camera 0.5 41.38 22.7 180 -2
+wait 10
+shot v3_mid
+cmd time set midnight
+camera 0.5 40.88 11.5 180 -4
+wait 30
+shot v3_night_front
+cmd time set noon
+camera 6.3 40.88 9.3 135 -4
+wait 10
+shot v3_idle0
+wait 15
+shot v3_idle1
+wait 15
+shot v3_idle2
+wait 15
+shot v3_idle3
+wait 15
+camera 6.3 40.88 9.3 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] notice
+wait 6
+shot v3_anim_notice_6
+wait 6
+shot v3_anim_notice_12
+wait 8
+shot v3_anim_notice_20
+wait 40
+camera 6.3 40.88 9.3 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] fidget
+wait 6
+shot v3_anim_fidget_6
+wait 6
+shot v3_anim_fidget_12
+wait 8
+shot v3_anim_fidget_20
+wait 40
+camera 6.3 40.88 9.3 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] slam
+wait 6
+shot v3_anim_slam_6
+wait 6
+shot v3_anim_slam_12
+wait 8
+shot v3_anim_slam_20
+wait 40
+camera 6.3 40.88 9.3 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] hurt
+wait 6
+shot v3_anim_hurt_6
+wait 6
+shot v3_anim_hurt_12
+wait 8
+shot v3_anim_hurt_20
+wait 40
+camera 6.3 40.88 9.3 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] death
+wait 6
+shot v3_anim_death_6
+wait 6
+shot v3_anim_death_12
+wait 8
+shot v3_anim_death_20
+wait 40

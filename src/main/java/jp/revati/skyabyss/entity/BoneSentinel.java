@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 // 骨の番兵: 鯨骨の鎧をまとった剣士。正面からの攻撃は骨の盾で受け、半分しか通らない (回り込めば効く)
 public class BoneSentinel extends GuardMob {
     public BoneSentinel(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_sentinel", "attack", "block", "hurt", "death");
+        super(type, level, "bone_sentinel", "attack", "block", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

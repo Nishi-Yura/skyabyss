@@ -65,7 +65,7 @@ public class PilgrimPlume extends CloudMob {
     private boolean toldJudge;
 
     public PilgrimPlume(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "beat", "rain", "mark", "judge", "call", "hurt", "death");
+        super(type, level, ID, "beat", "rain", "mark", "judge", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 200;
         setNoGravity(true);
         setPersistenceRequired();
@@ -124,6 +124,9 @@ public class PilgrimPlume extends CloudMob {
             return;
         }
         BlockPos home = PromiseIsle.mark("lord_spawn");
+        if (getTags().contains("anim")) {
+            return; // 撮影の台本で呼んだもの (主の間へ戻さない)
+        }
         if (Math.abs(getX() - (home.getX() + 0.5)) > 0.3 || Math.abs(getZ() - (home.getZ() + 0.5)) > 0.3 || Math.abs(getY() - (home.getY() + HOVER)) > 0.3) {
             setPos(home.getX() + 0.5, home.getY() + HOVER, home.getZ() + 0.5);
             setDeltaMovement(Vec3.ZERO);

@@ -1,0 +1,248 @@
+SELFTEST storm gear: skyabyss:raiju_claw: per second +0 15.00, +5 17.25, +10 19.50 (netherite+V 17.6)
+SELFTEST storm gear: skyabyss:warden_glaive: per second +0 15.00, +5 17.25, +10 19.50 (netherite+V 17.6)
+SELFTEST storm gear: bow: per second +0 12.73, +10 16.36 (vanilla bow 7.27)
+SELFTEST storm gear: thunder heart load: fresh +0 4.62, easiest +10/best affixes/full strength/aerial 1.33 (hit 3.59 / 2.60)
+SELFTEST storm gear: ember boss with storm +10: load 3.84 (9.8 plan 3.60)
+SELFTEST storm gear: thunder heart hit: storm +0 3.59 (air 3.38) vs tide +0 4.27 / tide +10 3.66; ember hit: storm +10 air 3.66 vs ember stage +0 3.60
+SELFTEST storm gear: heart: collection in 23.5 clears on average (12 6.4 says 13.9)
+SELFTEST storm gear PASSED (table, ids, levels, stats, curve, set/dash/bow/charm/feather/fruit, loot, forge, exchange)
+SELFTEST ember gear: skyabyss:ember_war_axe: per second +0 17.60, +5 20.24, +10 22.88 (stage 17.5 / 22.8)
+SELFTEST ember gear: skyabyss:smith_hammer: per second +0 17.73, +5 21.85, +10 24.70 (stage 17.5 / 22.8)
+SELFTEST ember gear: skyabyss:thrall_poker: per second +0 18.15, +5 20.87, +10 23.60 (stage 17.5 / 22.8)
+SELFTEST ember gear: ember heart load: fresh +0 4.54, easiest +10/best affixes/full strength/flushed 1.49 (hit 4.50 / 3.37)
+SELFTEST ember gear: ember heart hit: ember armor +0 4.50 vs tide armor +10 4.60
+SELFTEST ember gear: collection in 25.3 clears on average (13 6.4 says 13.8)
+SELFTEST ember gear PASSED (table, levels, stats, curve, set/axe/hammer/poker/mantle/charm/lantern/horn, loot, forge, exchange)
+SELFTEST ember lore: lore: 8 entries with text in both languages, inscriptions copy the signs, the ledger comes from ember pages
+SELFTEST ember lore: signs: 6 fit the sign width (widest line 87 / 90 px)
+SELFTEST ember lore: lines: 37 narration lines and 14 item names in both languages
+SELFTEST ember lore: sky key: three fragments do not form, a fourth before the ember heart does not form, the ember heart's fourth forms the key once
+SELFTEST ember lore: dawn: only after the ember heart, only at dawn on the surface, after 10 seconds there, once
+SELFTEST ember lore PASSED (8 lore entries, 6 signs, 37 lines, sky key link, dawn)
+SELFTEST storm lore: lore: 10 entries with text in both languages, inscriptions copy the signs, the ledger comes from storm pages
+SELFTEST storm lore: signs: 6 storm signs, 0 overflowing lines
+SELFTEST storm lore: quests: main_thunder end to end from lore and signals only (and the skip after a shared heart kill), rounds and weekly heart paid; shard paid, weathercock registered
+SELFTEST storm lore PASSED (10 lore entries, 6 signs, main quest and 2 board quests, 3 checks)
+SELFTEST storm_heart PASSED (9/9 moves ran to the end; 3/3 pairs ran to the end; collection in 24.5 clears on average; not made yet (skipped from the draw): 0; standing still: phase 2 out of reach, phases 1+3 deal 141.8 of 24 health (load 5.91), 2.3 hits to fall)
+SELFTEST storm_heart light PASSED (darkest floor block light 12)
+SELFTEST ember raid PASSED
+SELFTEST ember raid (rooms 2) PASSED
+SELFTEST storm PASSED (window, perch, gale column, one titan, record, leave, bind, back list)
+SELFTEST storm chapter PASSED (3 beats stage-2 only, 4 sites, quests/dialogue/lore/texts, burn line, low beasts, vane bearing, shadow showcase once, aftermath)
+SELFTEST storm chapter (sites) PASSED (placed within 150 blocks, built, vane arrow, tablet keys, pack barrel, arrival signals finish the quest)
+SELFTEST storm mobs PASSED (registry, stats, not saved, xp, drop table, storm cycle, dive line, stun, chain, ring to rod)
+SELFTEST storm raid note: circuits start unsolved 300/300
+SELFTEST storm raid note: SR3 counter at completion 4/4
+SELFTEST storm raid note: SR1 deco: 3929 blocks, 8 bright, 3 block entities
+SELFTEST storm raid note: SR2 deco: 1727 blocks, 12 bright, 1 block entities
+SELFTEST storm raid note: SR3 deco: 4343 blocks, 9 bright, 3 block entities
+SELFTEST storm raid note: SR4 deco: 3719 blocks, 14 bright, 3 block entities
+SELFTEST storm raid note: SR5 deco: 2693 blocks, 16 bright, 1 block entities
+SELFTEST storm raid note: SR6 deco: 5680 blocks, 14 bright, 3 block entities
+SELFTEST storm raid note: SRM deco: 4012 blocks, 7 bright, 2 block entities
+SELFTEST storm raid PASSED (registered, sealed cells, strike outcomes, feather haul + reset, 300 solvable circuits + solve + reset, charge chain + waves + elite + reset, pillar chase + beat tiles + eye advance + draw)
+SELFTEST storm_telegraph note: heart (areas 1p -> 6p / safe floor 1p -> 6p): summon 1->9/98%->85% blade 1->3/43%->31% chain 1->10/95%->78% wingbeat 1->2/29%->29% charge 3->7/81%->56% feather 1->9/97%->76% flash 1->4/90%->55% web 2->4/40%->31% barrage 3->27/98%->78% / worst safe floor with players at the edge 28%
+SELFTEST storm_telegraph note: web: 8/12 on the floor hurt, 0/12 jumping hurt
+SELFTEST storm_telegraph note: markers: summon, chain, feather, flash, blade, web, charge match their areas
+SELFTEST storm_telegraph note: claw warns 18 ticks, front hurt 20
+SELFTEST storm_telegraph note: pounce lands on the marker, flight path is safe
+SELFTEST storm_telegraph note: raiju (areas 1p -> 6p / floor covered 1p -> 6p): claw 1->4/4%->15% claw (angry) 1->4/4%->14% roar 6->12/8%->20% pounce (angry) 2->6/29%->32% pounce 1->4/4%->9% / worst safe floor fired from the edge 77%
+SELFTEST storm_telegraph note: room checks: keel radius 25.0 >= 0.8 x 30.0, nest radius 13.5 >= 0.8 x 9.0, ceilings 12 / 14
+SELFTEST storm_telegraph note: rooms: keel chamber radius 25 (half-disc sweep 38%, four fans 37%), nest radius 13.5 (pounce ring 35%, twelve roar circles 15%)
+SELFTEST storm_telegraph PASSED (heart (areas 1p -> 6p / safe floor 1p -> 6p): summon 1->9/98%->85% blade 1->3/43%->31% chain 1->10/95%->78% wingbeat 1->2/29%->29% charge 3->7/81%->56% feather 1->9/97%->76% flash 1->4/90%->55% web 2->4/40%->31% barrage 3->27/98%->78% / worst safe floor with players at the edge 28%; web: 8/12 on the floor hurt, 0/12 jumping hurt; markers: summon, chain, feather, fl
+SELFTEST ember skeleton PASSED (dimension and ash plain, back list and bound back, damage types not fire, heat API, room boxes, unique IDs, titan gate, titan board ember stands on the ash plain)
+SELFTEST ember surface: cube geo not in the jar (tools/sources/geo_cube); skipped the cube LOD counts
+SELFTEST ember surface: no standing ground at the test mouth front (4149.0, 60.0, -3992.0); checked the spawn fallback
+SELFTEST ember surface PASSED (night times, breath windows, one titan, carried state, ticket, record, mouth and breath fan, sleep height, landing at the mouth, mouth entity, boarding from the mouth, ash tiers, warm stone, model data)
+SELFTEST ember chapter PASSED (registration, data and lang, beats only at stage 3 and in order, sites once with a small xp budget, the rising changes no block of a player build and happens once, aftermath card then teller then end after the key)
+SELFTEST ember mobs: hits to down a +0 player: thrall 7.4 flared 5.5 roller 8.3
+SELFTEST ember mobs: +0 weapon hits to kill: thrall 6 (flushed 5), roller 3, moth 1
+SELFTEST ember mobs PASSED (registry and stats, eggs, not saved, xp, drop table, 03 strength, ash shell and flare, burn out, moth lure and heat, room cap, roller curl armor, bonk and dizzy, spark trail)
+SELFTEST ember heart (load): chamber chunks entity-ticking=true after 2 tick(s)
+SELFTEST ember heart telegraph note: room: usable radius 24.0, farthest telegraph reach 25.5, headroom 13
+SELFTEST ember heart telegraph note: heart (areas 1p -> 6p / safe floor 1p -> 6p): breath 2->4/87%->75% pulse 1->3/36%->34% orb 12->32/93%->80% floor 1->2/86%->73% gale 2->4/27%->28% pellet 5->9/94%->89% embers 12->12/88%->88% fading 2->3/29%->30% forge 4->4/22%->22%
+SELFTEST ember heart telegraph note: marker == hit: 63 player positions, 0 mismatches; widest single area 25% of the floor; heart size 9.0 x 12.6
+SELFTEST ember heart telegraph PASSED (room: usable radius 24.0, farthest telegraph reach 25.5, headroom 13; heart (areas 1p -> 6p / safe floor 1p -> 6p): breath 2->4/87%->75% pulse 1->3/36%->34% orb 12->32/93%->80% floor 1->2/86%->73% gale 2->4/27%->28% pellet 5->9/94%->89% embers 12->12/88%->88% fading 2->3/29%->30% forge 4->4/22%->22%; marker == hit: 63 player positions, 0 mismatches; widest si
+SELFTEST ember heart PASSED (frozen: thaw 2.5 s in an ember (two bursts 2.6 dmg), hit phase 3 for 49 s (normal 39 s); chamber: 6 sections x ~280 blocks, 1938 standable cells; sections: warn 2.0 s, sink 8 s, at most 2 at once, engulfed -18.0 / +40 heat; phases 66/33 + fury 15%, roar 3 s invulnerable, exposed x1.2, abandon after 3 s; 10/10 moves ran to the end; 9 pairs ran to the end, shortest warn 
+Raid: group 132c1a4c-1f81-4273-8df7-881420bed8f2 entered room WR4 (step 1, slot 1, origin 5120, 64, 4096)
+Raid: group 132c1a4c-1f81-4273-8df7-881420bed8f2 left room WR4 before it was complete (phase COUNTDOWN)
+SELFTEST trial route stone_whale: the party was carried to the heart front room at 4353, 104, 4139
+SELFTEST trial route: stone_whale back is not built here, checked the shape only
+Raid: group efc3f0b6-3951-4c45-8d6a-1f6513003764 entered room TR1 (step 1, slot 1, origin 5120, 64, 4096)
+Raid: group efc3f0b6-3951-4c45-8d6a-1f6513003764 left room TR1 before it was complete (phase COUNTDOWN)
+SELFTEST trial route tide_shell: the party was carried to the heart front room at 4350, 51, 4130
+SELFTEST trial route: tide_shell back is not built here, checked the shape only
+Raid: group 3300e67e-203d-40ef-b1cd-081aa9b38e37 entered room SR1 (step 1, slot 1, origin 5120, 64, 4096)
+Raid: group 3300e67e-203d-40ef-b1cd-081aa9b38e37 left room SR1 before it was complete (phase COUNTDOWN)
+Route of the thunder_wing: group 3300e67e-203d-40ef-b1cd-081aa9b38e37 carried to the heart front room at 4352, 119, 4067 x2
+SELFTEST trial route thunder_wing: the party was carried to the heart front room at 4352, 119, 4067
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room SR1 (step 1, slot 2, origin 6144, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000b002 entered room SR1 (step 1, slot 3, origin 7168, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000a001 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room SR5 (step 2, slot 2, origin 6240, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000a001 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room SR6 (step 3, slot 2, origin 6336, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000a001 cleared step 3 (front), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 left room SR6 before it was complete (phase COUNTDOWN)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000a001 carried to the heart front room at 4352, 119, 4067 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room SR1 (step 1, slot 4, origin 8192, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room SR1 (step 1, slot 5, origin 9216, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR4 (step 1, slot 6, origin 10240, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room SR1 (step 1, slot 7, origin 11264, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR5 (step 2, slot 6, origin 10336, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR3 (step 3, slot 6, origin 10432, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (front), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room SR3 before it was complete (phase COUNTDOWN)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 119, 4067 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR1 (step 1, slot 8, origin 12288, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room SR1 (step 1, slot 9, origin 13312, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR2 (step 2, slot 8, origin 12384, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR3 (step 3, slot 8, origin 12480, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (front), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room SR3 before it was complete (phase COUNTDOWN)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 119, 4067 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR4 (step 1, slot 10, origin 14336, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room SR1 (step 1, slot 11, origin 15360, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR5 (step 2, slot 10, origin 14432, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR3 (step 3, slot 10, origin 14528, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (front), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room SR3 before it was complete (phase COUNTDOWN)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 119, 4067 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR4 (step 1, slot 12, origin 16384, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room SR4 (step 1, slot 13, origin 17408, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR2 (step 2, slot 12, origin 16480, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR3 (step 3, slot 12, origin 16576, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (front), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room SR3 before it was complete (phase COUNTDOWN)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 119, 4067 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR1 (step 1, slot 14, origin 18432, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room SR4 (step 1, slot 15, origin 19456, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR5 (step 2, slot 14, origin 18528, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room SR6 (step 3, slot 14, origin 18624, 64, 4096)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (front), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room SR6 before it was complete (phase COUNTDOWN)
+Route of the thunder_wing: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 119, 4067 x1
+SELFTEST trial route thunder_wing: five replays walked, 0 with a mid-boss step
+Raid: group 64ea35b3-ab0b-4531-b985-e1ff89cc2eba entered room ER4 (step 1, slot 1, origin 5120, 64, 4096)
+Raid: group 64ea35b3-ab0b-4531-b985-e1ff89cc2eba left room ER4 before it was complete (phase COUNTDOWN)
+Route of the ember: group 64ea35b3-ab0b-4531-b985-e1ff89cc2eba carried to the heart front room at 4352, 51, 4064 x2
+SELFTEST trial route ember: the party was carried to the heart front room at 4352, 51, 4064
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room ER1 (step 1, slot 2, origin 6144, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000b002 entered room ER4 (step 1, slot 3, origin 7168, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000a001 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room ER5 (step 2, slot 2, origin 6240, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000a001 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room ER6 (step 3, slot 2, origin 6336, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000a001 cleared step 3 (south), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 left room ER6 before it was complete (phase COUNTDOWN)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000a001 carried to the heart front room at 4352, 51, 4064 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room ER4 (step 1, slot 4, origin 8192, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000a001 entered room ER4 (step 1, slot 5, origin 9216, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER4 (step 1, slot 6, origin 10240, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room ER1 (step 1, slot 7, origin 11264, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER2 (step 2, slot 6, origin 10336, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER3 (step 3, slot 6, origin 10432, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (south), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room ER3 before it was complete (phase COUNTDOWN)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 51, 4064 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER1 (step 1, slot 8, origin 12288, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room ER1 (step 1, slot 9, origin 13312, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER5 (step 2, slot 8, origin 12384, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER3 (step 3, slot 8, origin 12480, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (south), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room ER3 before it was complete (phase COUNTDOWN)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 51, 4064 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER4 (step 1, slot 10, origin 14336, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room ER1 (step 1, slot 11, origin 15360, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER5 (step 2, slot 10, origin 14432, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER6 (step 3, slot 10, origin 14528, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (south), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room ER6 before it was complete (phase COUNTDOWN)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 51, 4064 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER1 (step 1, slot 12, origin 16384, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room ER4 (step 1, slot 13, origin 17408, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER5 (step 2, slot 12, origin 16480, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER3 (step 3, slot 12, origin 16576, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (south), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room ER3 before it was complete (phase COUNTDOWN)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 51, 4064 x1
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER4 (step 1, slot 14, origin 18432, 64, 4096)
+Raid: group 7a0b1d00-0000-4000-8000-00000000d004 entered room ER4 (step 1, slot 15, origin 19456, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 1 (west), next 2
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER2 (step 2, slot 14, origin 18528, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 2 (east), next 3
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 entered room ER6 (step 3, slot 14, origin 18624, 64, 4096)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 cleared step 3 (south), next 4
+Raid: group 7a0b1d00-0000-4000-8000-00000000c003 left room ER6 before it was complete (phase COUNTDOWN)
+Route of the ember: group 7a0b1d00-0000-4000-8000-00000000c003 carried to the heart front room at 4352, 51, 4064 x1
+SELFTEST trial route ember: five replays walked, 0 with a mid-boss step
+SELFTEST trial route PASSED (shape for four titans; walked first runs and replays in 2 built back(s); long replays)
+SELFTEST raid solo: 28 rooms built, one player each
+SELFTEST raid solo: TR1 cleared alone in 0 s (0 resets)
+SELFTEST raid solo: TR4 cleared alone in 0 s (0 resets)
+SELFTEST raid solo: ER5 cleared alone in 1 s (0 resets)
+SELFTEST raid solo: TR5 cleared alone in 1 s (0 resets)
+SELFTEST raid solo: WR1 cleared alone in 2 s (0 resets)
+SELFTEST raid solo: WR4 cleared alone in 3 s (0 resets)
+SELFTEST raid solo: WR5 cleared alone in 3 s (0 resets)
+SELFTEST raid solo: TR6 cleared alone in 4 s (0 resets)
+SELFTEST raid solo: WR2 cleared alone in 7 s (0 resets)
+SELFTEST raid solo: ER4 cleared alone in 9 s (0 resets)
+SELFTEST raid solo: ER2 cleared alone in 10 s (0 resets)
+SELFTEST raid solo: SR2 cleared alone in 12 s (0 resets)
+SELFTEST raid solo: SR4 cleared alone in 12 s (0 resets)
+SELFTEST raid solo: ER1 cleared alone in 26 s (0 resets)
+SELFTEST raid solo: SR1 cleared alone in 35 s (0 resets)
+SELFTEST raid solo: TR7 cleared alone in 42 s (0 resets)
+SELFTEST raid solo: WRM cleared alone in 58 s (0 resets)
+SELFTEST raid solo: SR5 cleared alone in 64 s (0 resets)
+SELFTEST raid solo: TRM cleared alone in 64 s (0 resets)
+SELFTEST raid solo: WR3 cleared alone in 66 s (0 resets)
+SELFTEST raid solo: TR3 cleared alone in 69 s (0 resets)
+SELFTEST raid solo: WR6 cleared alone in 72 s (0 resets)
+SELFTEST raid solo: SR6 cleared alone in 100 s (0 resets)
+SELFTEST raid solo: SRM cleared alone in 102 s (0 resets)
+SELFTEST raid solo: SR3 cleared alone in 110 s (0 resets)
+SELFTEST raid solo: ER6 cleared alone in 117 s (0 resets)
+SELFTEST raid solo: ER3 cleared alone in 118 s (0 resets)
+SELFTEST raid solo: ERM cleared alone in 127 s (0 resets)
+SELFTEST raid solo PASSED (28 rooms incl. the four mid-boss arenas, each cleared by one player)
+Raid: group 8fc14100-5712-34d6-9f44-d642d950feab entered room WR4 (step 1, slot 1, origin 5120, 64, 4096)
+Raid: group 8fc14100-5712-34d6-9f44-d642d950feab entered room WR2 (step 2, slot 1, origin 5216, 64, 4096)
+Raid: group 8fc14100-5712-34d6-9f44-d642d950feab entered room WR6 (step 3, slot 1, origin 5312, 64, 4096)
+Raid: group ae1a766f-9786-35a1-83ef-fe8219c45af4 entered room TR1 (step 1, slot 1, origin 5120, 64, 4096)
+Raid: group ae1a766f-9786-35a1-83ef-fe8219c45af4 entered room TR6 (step 2, slot 1, origin 5216, 64, 4096)
+Raid: group ae1a766f-9786-35a1-83ef-fe8219c45af4 entered room TR7 (step 3, slot 1, origin 5312, 64, 4096)
+Raid: group cb769e69-43ab-39bf-ba5a-f8ba9d5fda1b entered room SR4 (step 1, slot 1, origin 5120, 64, 4096)
+Route of the thunder_wing: group cb769e69-43ab-39bf-ba5a-f8ba9d5fda1b cleared step 1 (west), next 2
+Raid: group cb769e69-43ab-39bf-ba5a-f8ba9d5fda1b entered room SR5 (step 2, slot 1, origin 5216, 64, 4096)
+Route of the thunder_wing: group cb769e69-43ab-39bf-ba5a-f8ba9d5fda1b cleared step 2 (east), next 3
+Raid: group cb769e69-43ab-39bf-ba5a-f8ba9d5fda1b entered room SR6 (step 3, slot 1, origin 5312, 64, 4096)
+Route of the thunder_wing: group cb769e69-43ab-39bf-ba5a-f8ba9d5fda1b cleared step 3 (front), next 4
+Route of the thunder_wing: group cb769e69-43ab-39bf-ba5a-f8ba9d5fda1b carried to the heart front room at 4352, 119, 4067 x1
+Raid: group 4acfb7fb-dfbe-3254-b4f7-8bdafb29c444 entered room ER4 (step 1, slot 1, origin 5120, 64, 4096)
+Route of the ember: group 4acfb7fb-dfbe-3254-b4f7-8bdafb29c444 cleared step 1 (west), next 2
+Raid: group 4acfb7fb-dfbe-3254-b4f7-8bdafb29c444 entered room ER5 (step 2, slot 1, origin 5216, 64, 4096)
+Route of the ember: group 4acfb7fb-dfbe-3254-b4f7-8bdafb29c444 cleared step 2 (east), next 3
+Raid: group 4acfb7fb-dfbe-3254-b4f7-8bdafb29c444 entered room ER3 (step 3, slot 1, origin 5312, 64, 4096)
+Route of the ember: group 4acfb7fb-dfbe-3254-b4f7-8bdafb29c444 cleared step 3 (south), next 4
+Route of the ember: group 4acfb7fb-dfbe-3254-b4f7-8bdafb29c444 carried to the heart front room at 4352, 51, 4064 x1
+SELFTEST route rooms PASSED (four titans: the arrival pad carries one player straight into room 1, then rooms 2-3, then the heart front room by the campfire (outside the arena); 16 rooms, all sealed)

@@ -238,7 +238,7 @@ public final class WildGearSelfTest {
         for (WildGearTypes.Weapon w : WildGearTable.WEAPONS) {
             String mesh = w.tier().meshTier;
             check(f, exists(a + "models/item/" + w.id() + ".json"), "item model missing: " + w.id());
-            check(f, java.util.Arrays.equals(pngSize(a + "textures/item/" + w.id() + ".png"), new int[]{32, 32}), "icon is not 32x32: " + w.id());
+            check(f, jp.revati.skyabyss.item.GearIcon.drawn3d(w.id()) || java.util.Arrays.equals(pngSize(a + "textures/item/" + w.id() + ".png"), new int[]{32, 32}), "icon is not 32x32: " + w.id());
             if (!exists(a + "lowpoly/items/" + w.id() + "/" + mesh + ".json")) {
                 missingMesh++;
                 f.add("low-poly mesh missing: " + w.id() + "/" + mesh);
@@ -258,7 +258,7 @@ public final class WildGearSelfTest {
                 check(f, exists(a + "lowpoly/armor/" + s.id() + "/" + piece + ".json") && exists(a + "lowpoly/armor/" + s.id() + "/" + piece + suffix + ".json"),
                         "armor mesh missing: " + id);
                 check(f, exists(a + "textures/lowpoly/armor/" + s.id() + "/" + piece + suffix + ".png"), "armor atlas missing: " + id);
-                check(f, java.util.Arrays.equals(pngSize(a + "textures/item/" + id + ".png"), new int[]{32, 32}), "icon is not 32x32: " + id);
+                check(f, jp.revati.skyabyss.item.GearIcon.drawn3d(id) || java.util.Arrays.equals(pngSize(a + "textures/item/" + id + ".png"), new int[]{32, 32}), "icon is not 32x32: " + id);
                 check(f, ja.containsKey("item.skyabyss." + id) && en.containsKey("item.skyabyss." + id), "name missing (ja/en): " + id);
             }
             check(f, ja.containsKey("item.skyabyss." + s.id() + ".desc") && en.containsKey("item.skyabyss." + s.id() + ".desc"), "set desc missing: " + s.id());

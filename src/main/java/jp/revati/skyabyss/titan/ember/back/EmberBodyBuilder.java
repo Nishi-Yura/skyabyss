@@ -138,7 +138,12 @@ public final class EmberBodyBuilder {
         int[] dimples = new int[1];
         for (int pass = 0; pass < 2; pass++) {
             for (Box b : DIMPLE_BOXES) {
-                s.then("dimples", () -> dimples[0] += holder[0].smoothDimples(b));
+                // 箱は 150 万マスほどあり、一手でやると 2 秒止まる。x の 2 列ずつに分ける (同じ順なので結果は同じ)
+                for (int x0 = b.minX(); x0 <= b.maxX(); x0 += DIMPLE_SLICE) {
+                    int from = x0;
+                    int to = Math.min(b.maxX(), x0 + DIMPLE_SLICE - 1);
+                    s.then("dimples", () -> dimples[0] += holder[0].smoothDimples(b, from, to));
+                }
             }
         }
         s.then("mark built", () -> {
@@ -171,8 +176,15 @@ public final class EmberBodyBuilder {
 
     // 箱一つ分 (smoothDimples の一回分。手順を tick に分けるとき用)
     int smoothDimples(Box b) {
+        return smoothDimples(b, b.minX(), b.maxX());
+    }
+
+    static final int DIMPLE_SLICE = 2;
+
+    // 箱の x = fromX..toX の列だけ
+    int smoothDimples(Box b, int fromX, int toX) {
         int filled = 0;
-        for (int x = b.minX(); x <= b.maxX(); x++) {
+        for (int x = fromX; x <= toX; x++) {
             for (int z = b.minZ(); z <= b.maxZ(); z++) {
                 for (int y = b.minY(); y <= b.maxY(); y++) {
                     BlockState s = kit.get(x, y, z);

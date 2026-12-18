@@ -1,0 +1,246 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: lamp_eater light_swarm ceiling_walker moon_scale moon_core mirror_bearer
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:lamp_eater 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.20 99.71 2.62 140 12
+waitchunks
+wait 80
+chat clear
+shot lamp_eater_day_front
+camera minecraft:overworld -3.48 99.35 -0.00 -90 6
+wait 20
+shot lamp_eater_day_side
+camera minecraft:overworld 3.48 99.35 -0.00 90 6
+wait 20
+shot lamp_eater_day_side2
+camera minecraft:overworld 2.20 99.71 -2.62 40 12
+wait 20
+shot lamp_eater_day_back
+camera minecraft:overworld 0.99 99.46 2.22 150 8
+wait 20
+shot lamp_eater_day_head
+camera minecraft:overworld -3.48 99.35 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] snuff
+wait 8
+shot lamp_eater_snuff_08
+wait 8
+shot lamp_eater_snuff_16
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.20 99.71 2.62 140 12
+wait 40
+shot lamp_eater_night_front
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:light_swarm 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.51 100.61 3.00 140 12
+waitchunks
+wait 80
+chat clear
+shot light_swarm_day_front
+camera minecraft:overworld -3.98 100.20 -0.00 -90 6
+wait 20
+shot light_swarm_day_side
+camera minecraft:overworld 3.98 100.20 -0.00 90 6
+wait 20
+shot light_swarm_day_side2
+camera minecraft:overworld 2.51 100.61 -3.00 40 12
+wait 20
+shot light_swarm_day_back
+camera minecraft:overworld 1.24 100.13 2.34 150 8
+wait 20
+shot light_swarm_day_head
+camera minecraft:overworld -3.98 100.20 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] dash
+wait 6
+shot light_swarm_dash_06
+wait 6
+shot light_swarm_dash_12
+wait 30
+cmd skyabyss dev anim @e[tag=anim] scatter
+wait 8
+shot light_swarm_scatter_08
+wait 8
+shot light_swarm_scatter_16
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.51 100.61 3.00 140 12
+wait 40
+shot light_swarm_night_front
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:ceiling_walker 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.83 100.32 3.37 140 12
+waitchunks
+wait 80
+chat clear
+shot ceiling_walker_day_front
+camera minecraft:overworld -4.48 99.85 -0.00 -90 6
+wait 20
+shot ceiling_walker_day_side
+camera minecraft:overworld 4.48 99.85 -0.00 90 6
+wait 20
+shot ceiling_walker_day_side2
+camera minecraft:overworld 2.83 100.32 -3.37 40 12
+wait 20
+shot ceiling_walker_day_back
+camera minecraft:overworld 1.19 100.11 2.36 150 8
+wait 20
+shot ceiling_walker_day_head
+camera minecraft:overworld -4.48 99.85 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] freeze
+wait 8
+shot ceiling_walker_freeze_08
+wait 8
+shot ceiling_walker_freeze_16
+wait 30
+cmd skyabyss dev anim @e[tag=anim] drop
+wait 6
+shot ceiling_walker_drop_06
+wait 6
+shot ceiling_walker_drop_12
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.83 100.32 3.37 140 12
+wait 40
+shot ceiling_walker_night_front
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:moon_scale 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 7.54 102.87 8.99 140 12
+waitchunks
+wait 80
+chat clear
+shot moon_scale_day_front
+camera minecraft:overworld -11.93 101.63 -0.00 -90 6
+wait 20
+shot moon_scale_day_side
+camera minecraft:overworld 11.93 101.63 -0.00 90 6
+wait 20
+shot moon_scale_day_side2
+camera minecraft:overworld 7.54 102.87 -8.99 40 12
+wait 20
+shot moon_scale_day_back
+camera minecraft:overworld 2.48 102.08 4.79 150 8
+wait 20
+shot moon_scale_day_head
+camera minecraft:overworld -11.93 101.63 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] slam
+wait 10
+shot moon_scale_slam_10
+wait 8
+shot moon_scale_slam_18
+wait 30
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 10
+shot moon_scale_sweep_10
+wait 8
+shot moon_scale_sweep_18
+wait 30
+cmd time set 18000
+camera minecraft:overworld 7.54 102.87 8.99 140 12
+wait 40
+shot moon_scale_night_front
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:moon_core 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 5.03 102.54 5.99 140 12
+waitchunks
+wait 80
+chat clear
+shot moon_core_day_front
+camera minecraft:overworld -7.96 101.72 -0.00 -90 6
+wait 20
+shot moon_core_day_side
+camera minecraft:overworld 7.96 101.72 -0.00 90 6
+wait 20
+shot moon_core_day_side2
+camera minecraft:overworld 5.03 102.54 -5.99 40 12
+wait 20
+shot moon_core_day_back
+camera minecraft:overworld 1.98 101.94 3.93 150 8
+wait 20
+shot moon_core_day_head
+camera minecraft:overworld -7.96 101.72 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 8
+shot moon_core_sweep_08
+wait 8
+shot moon_core_sweep_16
+wait 30
+cmd skyabyss dev anim @e[tag=anim] rewind
+wait 10
+shot moon_core_rewind_10
+wait 8
+shot moon_core_rewind_18
+wait 30
+cmd time set 18000
+camera minecraft:overworld 5.03 102.54 5.99 140 12
+wait 40
+shot moon_core_night_front
+cmd fill -6 99 -6 6 99 6 minecraft:calcite
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:mirror_bearer 0 100 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.83 100.22 3.37 140 12
+waitchunks
+wait 80
+chat clear
+shot mirror_bearer_day_front
+camera minecraft:overworld -4.48 99.75 -0.00 -90 6
+wait 20
+shot mirror_bearer_day_side
+camera minecraft:overworld 4.48 99.75 -0.00 90 6
+wait 20
+shot mirror_bearer_day_side2
+camera minecraft:overworld 2.83 100.22 -3.37 40 12
+wait 20
+shot mirror_bearer_day_back
+camera minecraft:overworld 1.19 99.31 1.46 150 8
+wait 20
+shot mirror_bearer_day_head
+camera minecraft:overworld -4.48 99.75 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] beam
+wait 8
+shot mirror_bearer_beam_08
+wait 8
+shot mirror_bearer_beam_16
+wait 30
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 8
+shot mirror_bearer_attack_08
+wait 6
+shot mirror_bearer_attack_14
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.83 100.22 3.37 140 12
+wait 40
+shot mirror_bearer_night_front
+quit

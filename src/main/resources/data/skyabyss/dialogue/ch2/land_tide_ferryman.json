@@ -1,0 +1,42 @@
+{
+  "npc": "skyabyss:guest_tide_ferryman",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch2m_f1",
+      "if": {
+        "type": "quest",
+        "quest": "ch2/torn_nets",
+        "is": "active",
+        "stage": "ask"
+      }
+    }
+  ],
+  "nodes": {
+    "ch2m_f1": {
+      "face": "grave",
+      "do": [
+        {
+          "type": "give",
+          "item": "skyabyss:skiff",
+          "count": 1
+        }
+      ],
+      "next": "ch2m_f1b"
+    },
+    "ch2m_f1b": {
+      "face": "neutral",
+      "next": "ch2m_f1c"
+    },
+    "ch2m_f1c": {
+      "face": "grave",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}

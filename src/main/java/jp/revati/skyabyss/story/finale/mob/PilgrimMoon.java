@@ -62,7 +62,7 @@ public class PilgrimMoon extends CloudMob {
     private boolean toldPull;
 
     public PilgrimMoon(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "pull", "sweep", "rewind", "fall", "call", "hurt", "death");
+        super(type, level, ID, "pull", "sweep", "rewind", "fall", "call", "hurt", "death", "notice", "fidget");
         this.xpReward = 300;
         setNoGravity(true);
         setPersistenceRequired();
@@ -126,6 +126,9 @@ public class PilgrimMoon extends CloudMob {
             return;
         }
         Vec3 f = floor();
+        if (getTags().contains("anim")) {
+            return; // 撮影の台本で呼んだもの (主の間へ戻さない)
+        }
         if (Math.abs(getX() - f.x) > 0.3 || Math.abs(getZ() - f.z) > 0.3 || Math.abs(getY() - (f.y + HOVER)) > 0.3) {
             setPos(f.x, f.y + HOVER, f.z);
             setDeltaMovement(Vec3.ZERO);

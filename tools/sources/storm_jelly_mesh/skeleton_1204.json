@@ -1,0 +1,87 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "bell",
+    "parent": "root",
+    "pivot": [
+     0,
+     40,
+     0
+    ]
+   },
+   {
+    "name": "core",
+    "parent": "bell",
+    "pivot": [
+     0,
+     40,
+     0
+    ]
+   },
+   {
+    "name": "t0",
+    "parent": "bell",
+    "pivot": [
+     2.7713,
+     36,
+     1.6
+    ]
+   },
+   {
+    "name": "t1",
+    "parent": "bell",
+    "pivot": [
+     0,
+     36,
+     3.2
+    ]
+   },
+   {
+    "name": "t2",
+    "parent": "bell",
+    "pivot": [
+     -2.7713,
+     36,
+     1.6
+    ]
+   },
+   {
+    "name": "t3",
+    "parent": "bell",
+    "pivot": [
+     -2.7713,
+     36,
+     -1.6
+    ]
+   },
+   {
+    "name": "t4",
+    "parent": "bell",
+    "pivot": [
+     0,
+     36,
+     -3.2
+    ]
+   },
+   {
+    "name": "t5",
+    "parent": "bell",
+    "pivot": [
+     2.7713,
+     36,
+     -1.6
+    ]
+   }
+  ]
+ }
+}

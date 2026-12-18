@@ -4,19 +4,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
-// 本の形の画面 (伝承の書・控え帳) の部品。鐘の銅の板 (docs/design/56 の 2.1) に生成りの頁を載せる。
-// 傾けない・丸めない・字と同じ画素の刻み。表紙は Plate.panel、しおりは Plate.tile。頁の上の字は墨の色
+// 本の形の画面 (伝承の書・控え帳) の部品。場所の皮 (PlaceSkin.forScreen()、docs/design/56 の 2.1) で描く。
+// 表紙 = 皮の箱、頁の区切り・のど = 面に彫った溝、しおり = 箱の上の縁から出る耳。字は皮の色 (ink・soft・acc) + 意味の紅
 public final class BookPlate {
-    // 頁の生成り (地・上の光・下の厚み・のどの折り目)
-    public static final int CREAM = 0xFFECE4D6;
-    public static final int CREAM_HI = 0xFFFFF6EA;
-    public static final int CREAM_LO = 0xFFC9BFAE;
-    public static final int CREAM_FOLD = 0xFFDDD3C2;
-    // 頁の上の字 (墨・薄い墨・暗い銅・見出しの銅)
-    public static final int INK = 0xFF181722;
-    public static final int FADED = 0xFF6E6468;
-    public static final int RUST = 0xFF83502A;
-    public static final int TITLE = 0xFF7A4A1C;
+    // 意味の紅 (失った・足りない)
+    public static final int RED = 0xFFD03A4A;
 
     // 印の種類
     public static final int MARK_KNOWN = 0, MARK_NEW = 1, MARK_LOCKED = 2, MARK_LOST = 3, MARK_CHANGED = 4;
@@ -24,94 +16,111 @@ public final class BookPlate {
     private BookPlate() {
     }
 
-    // 表紙 (石の板に銅の縁)
+    public static PlaceSkin skin() {
+        return PlaceSkin.forScreen();
+    }
+
+    // 字の色 (地の文・添え・差し色)。不透明の ARGB
+    public static int ink() {
+        return 0xFF000000 | skin().ink;
+    }
+
+    public static int soft() {
+        return 0xFF000000 | skin().soft;
+    }
+
+    public static int acc() {
+        return 0xFF000000 | skin().acc;
+    }
+
+    // 面に彫った線の暗い色 (区切りの細い線・帯の地)
+    public static int line() {
+        PlaceSkin sk = skin();
+        return 0xFF000000 | PlaceSkin.mix(sk.face, sk.edge, 0.55f);
+    }
+
+    // 表紙 (皮の箱)
     public static void cover(GuiGraphics g, int x, int y, int w, int h) {
-        Plate.panel(g, x, y, w, h, 0, Plate.GOLD);
+        skin().box(g, x, y, w, h, 23);
     }
 
-    // 生成りの頁を一枚。fold = のどの側 (-1 = 左の端、1 = 右の端、0 = なし) に一筋の折り目
+    // 頁は表紙の箱の面そのまま (見開きの区切りは spine・divider の溝)
     public static void page(GuiGraphics g, int x, int y, int w, int h, int fold) {
-        int o = Plate.pal().outline;
-        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, o);
-        g.fill(x, y, x + w, y + h, CREAM);
-        g.fill(x, y, x + w, y + 1, CREAM_HI);
-        // 下の端に 2 画素の紙の厚み
-        g.fill(x, y + h - 2, x + w, y + h - 1, CREAM_FOLD);
-        g.fill(x, y + h - 1, x + w, y + h, CREAM_LO);
-        if (fold < 0) {
-            g.fill(x, y + 1, x + 1, y + h - 2, CREAM_LO);
-            g.fill(x + 1, y + 1, x + 2, y + h - 2, CREAM_FOLD);
-        } else if (fold > 0) {
-            g.fill(x + w - 1, y + 1, x + w, y + h - 2, CREAM_LO);
-            g.fill(x + w - 2, y + 1, x + w - 1, y + h - 2, CREAM_FOLD);
-        }
     }
 
-    // 見開きの のど (二枚の頁のあいだの石に、真ん中の暗い線)
+    // 見開きの のど (縦の溝。暗い線と、その右の明るい線)
     public static void spine(GuiGraphics g, int x, int y, int w, int h) {
-        Plate.Pal p = Plate.pal();
-        g.fill(x, y, x + w, y + h, p.slabLo);
-        g.fill(x + w / 2 - 1, y, x + w / 2 + 1, y + h, p.outline);
+        vGroove(g, x + w / 2 - 1, y + 2, h - 4);
     }
 
-    // 見出しの下の線: 暗い銅の線と、左寄り (0.31) の菱
+    // 見出しの下の線: 溝と、左寄り (0.31) の差し色の菱
     public static void rule(GuiGraphics g, int x, int y, int w) {
-        g.fill(x, y, x + w, y + 1, RUST);
-        Plate.pip(g, x + Math.round(w * 0.31f) - 2, y - 2, Plate.pal().f, 1f);
+        PlaceSkin sk = skin();
+        sk.groove(g, x, y, w);
+        sk.gem(g, x + Math.round(w * 0.31f), y, 2, sk.acc);
     }
 
-    // 一枚の頁を縦に分ける線 (上の端に銅の菱、下の端に薄い菱)
+    // 一枚の頁を縦に分ける線 (縦の溝。上の端に差し色の菱、下の端に添えの菱)
     public static void divider(GuiGraphics g, int x, int y0, int y1) {
-        g.fill(x, y0, x + 1, y1, RUST);
-        Plate.pip(g, x - 2, y0 - 2, Plate.pal().f, 1f);
-        Plate.pip(g, x - 2, y1 - 3, 0xA9A29A, 1f);
+        PlaceSkin sk = skin();
+        vGroove(g, x, y0, y1 - y0);
+        sk.gem(g, x, y0, 2, sk.acc);
+        sk.gem(g, x, y1 - 1, 1, sk.soft);
     }
 
-    // しおり (つまみ)。選んだものは灯った升、ほかは升。locked = まだ何もない (字を暗く)
+    private static void vGroove(GuiGraphics g, int x, int y, int h) {
+        PlaceSkin sk = skin();
+        PlaceSkin.vl(g, x, y, h, PlaceSkin.mix(sk.face, sk.edge, 0.55f));
+        PlaceSkin.vl(g, x + 1, y, h, PlaceSkin.mix(sk.face, 0xFFFFFF, 0.1f));
+    }
+
+    // しおり (表紙の箱の上の縁から出る耳。幅は決まった w)。選んだ耳は箱の面とつながり、ほかは一段暗い。
+    // locked = まだ何もない (字を添えの色に)。字は等倍、入らなければ「…」で切る
     public static void tab(GuiGraphics g, Font font, int x, int y, int w, int h, Component label, boolean on, boolean hover, boolean locked) {
-        int state = on ? Plate.ON : hover ? Plate.HOVER : Plate.REST;
-        Plate.tile(g, x, y - (on ? 1 : 0), w, h + (on ? 1 : 0), state, Plate.GOLD);
-        int rgb = locked && !on ? Plate.pal().dim : Plate.tileInk(state, Plate.GOLD);
-        int tw = Math.min(font.width(label), w - 4);
-        FitText.draw(g, font, label, x + (w - tw) / 2, y + (h - 9) / 2 + 1, w - 4, 0xFF000000 | rgb, false);
+        PlaceSkin sk = skin();
+        int bottom = y + h;
+        int top = on ? y - 1 : y + 1;
+        int f = on ? sk.face : PlaceSkin.mix(sk.face, 0, hover ? 0.1f : 0.22f);
+        PlaceSkin.rounded(g, x, top, w, bottom - top + 3, 3, sk.edge);
+        PlaceSkin.rounded(g, x + 1, top + 1, w - 2, bottom - top + 2, 2, sk.rim);
+        PlaceSkin.rect(g, x + 2, top + 2, w - 4, bottom - top + 1, f);
+        PlaceSkin.hl(g, x + 3, top + 2, w - 6, PlaceSkin.mix(f, 0xFFFFFF, 0.25f));
+        if (on) {
+            PlaceSkin.rect(g, x + 2, bottom, w - 4, 4, sk.face);
+        }
+        int rgb = on ? sk.acc : locked ? sk.soft : hover ? sk.ink : PlaceSkin.mix(sk.ink, f, 0.25f);
+        int tw = Math.min(font.width(label), w - 6);
+        FitText.draw(g, font, label, x + (w - tw) / 2, top + (bottom - top - 8) / 2 + 1, w - 6, 0xFF000000 | rgb, false);
     }
 
-    // 選んだ行 (淡い銅の帯と、左の 2 画素の銅の筋)。alpha = 乗せただけのときは薄く
+    // 選んだ行・乗せた行: 差し色のうすい地と、左の小さな三角 (選んだ行だけ)
     public static void row(GuiGraphics g, int x, int y, int w, int h, boolean selected) {
-        g.fill(x, y, x + w, y + h, selected ? 0x58C48A44 : 0x28C48A44);
-        g.fill(x, y, x + 2, y + h, selected ? 0xFFC48A44 : 0x80C48A44);
+        PlaceSkin sk = skin();
+        g.fill(x, y, x + w, y + h, (selected ? 0x30000000 : 0x18000000) | sk.acc);
+        if (selected) {
+            sk.choiceMark(g, x - 4, y + (h - 5) / 2);
+        }
     }
 
     // 菱の印 (8 角の枠の中、芯は x + 3, y + 4)
     public static void mark(GuiGraphics g, int x, int y, int kind) {
-        Plate.Pal p = Plate.pal();
-        int px = x + 1;
-        int py = y + 2;
+        PlaceSkin sk = skin();
+        int cx = x + 3;
+        int cy = y + 4;
         switch (kind) {
             case MARK_LOCKED -> {
-                int c = 0xFF8A8494;
-                g.fill(px + 2, py, px + 3, py + 1, c);
-                g.fill(px + 1, py + 1, px + 2, py + 2, c);
-                g.fill(px + 3, py + 1, px + 4, py + 2, c);
-                g.fill(px, py + 2, px + 1, py + 3, c);
-                g.fill(px + 4, py + 2, px + 5, py + 3, c);
-                g.fill(px + 1, py + 3, px + 2, py + 4, c);
-                g.fill(px + 3, py + 3, px + 4, py + 4, c);
-                g.fill(px + 2, py + 4, px + 3, py + 5, c);
+                // 中の抜けた菱 (まだ読めない)
+                int c = PlaceSkin.mix(sk.soft, sk.face, 0.35f);
+                for (int dy = -2; dy <= 2; dy++) {
+                    int half = 2 - Math.abs(dy);
+                    PlaceSkin.rect(g, cx - half, cy + dy, 1, 1, c);
+                    PlaceSkin.rect(g, cx + half, cy + dy, 1, 1, c);
+                }
             }
-            case MARK_NEW -> {
-                Plate.pip(g, px, py, p.fHi, 1f);
-                g.fill(px + 2, py + 1, px + 3, py + 2, 0xFFFFF6EA);
-            }
-            case MARK_LOST -> {
-                Plate.pip(g, px, py, p.slab, 1f);
-                g.fill(px + 2, py + 2, px + 3, py + 3, CREAM);
-            }
-            case MARK_CHANGED -> {
-                Plate.pip(g, px, py, p.f, 1f);
-                g.fill(px + 2, py + 2, px + 3, py + 3, 0xFFFFF6EA);
-            }
-            default -> Plate.pip(g, px, py, p.fLo, 1f);
+            case MARK_NEW -> sk.gem(g, cx, cy, 2, sk.acc);
+            case MARK_LOST -> sk.gem(g, cx, cy, 2, RED & 0xFFFFFF);
+            case MARK_CHANGED -> sk.gem(g, cx, cy, 1, sk.acc);
+            default -> sk.gem(g, cx, cy, 1, sk.soft);
         }
     }
 
@@ -123,41 +132,42 @@ public final class BookPlate {
         }
     }
 
-    // 伏せ字の墨の帯 (石の色のまっすぐな帯)
+    // 伏せ字の帯 (面に彫った暗い帯)
     public static void inkBar(GuiGraphics g, int x, int y, int w) {
-        Plate.Pal p = Plate.pal();
-        g.fill(x, y, x + w, y + 5, p.slab);
-        g.fill(x, y, x + w, y + 1, p.slabHi);
+        PlaceSkin sk = skin();
+        PlaceSkin.rect(g, x, y, w, 5, PlaceSkin.mix(sk.face, sk.edge, 0.55f));
+        PlaceSkin.hl(g, x, y + 4, w, PlaceSkin.mix(sk.face, 0xFFFFFF, 0.1f));
     }
 
-    // 頁の上の帯 (暗い銅の地に、上の端の銅の線。字は生成り)
+    // 頁の上の帯 (札の面に縁。字は地の文の色)
     public static void band(GuiGraphics g, int x, int y, int w, int h) {
-        Plate.Pal p = Plate.pal();
-        g.fill(x, y, x + w, y + h, p.fLo);
-        g.fill(x, y, x + w, y + 1, p.f);
-        g.fill(x, y + h - 1, x + w, y + h, p.fDeep);
+        PlaceSkin sk = skin();
+        PlaceSkin.rounded(g, x, y, w, h, 2, sk.cardEdge);
+        PlaceSkin.rounded(g, x + 1, y + 1, w - 2, h - 2, 1, sk.card);
     }
 
-    // 頁の上の細い帯 (高さ 5。石の溝に銅の塗り、塗りの上の一行が光)
+    // 頁の上の細い帯 (高さ 5。彫った溝に差し色の塗り、塗りの上の一行が光)
     public static void bar(GuiGraphics g, int x, int y, int w, float frac) {
-        Plate.Pal p = Plate.pal();
-        g.fill(x, y, x + w, y + 5, p.slab);
-        g.fill(x + 1, y + 1, x + w - 1, y + 4, p.well);
+        PlaceSkin sk = skin();
+        PlaceSkin.rect(g, x, y, w, 5, sk.edge);
+        PlaceSkin.rect(g, x + 1, y + 1, w - 2, 3, PlaceSkin.mix(sk.face, sk.edge, 0.55f));
         int fill = Math.round((w - 2) * frac);
         if (fill > 0) {
-            g.fill(x + 1, y + 1, x + 1 + fill, y + 4, p.f);
-            g.fill(x + 1, y + 1, x + 1 + fill, y + 2, p.fHi);
+            PlaceSkin.rect(g, x + 1, y + 1, fill, 3, sk.acc);
+            PlaceSkin.hl(g, x + 1, y + 1, fill, PlaceSkin.mix(sk.acc, 0xFFFFFF, 0.35f));
         }
     }
 
-    // しおり紐 (頁の下から垂れる銅の紐。下の端は燕尾)
+    // しおり紐 (表紙の下から垂れる差し色の紐。下の端は燕尾)
     public static void ribbon(GuiGraphics g, int x, int y0, int y1) {
-        Plate.Pal p = Plate.pal();
-        g.fill(x, y0, x + 5, y1 - 2, p.f);
-        g.fill(x, y0, x + 1, y1 - 2, p.fHi);
-        g.fill(x + 4, y0, x + 5, y1 - 2, p.fLo);
-        g.fill(x, y1 - 2, x + 2, y1, p.f);
-        g.fill(x + 3, y1 - 2, x + 5, y1, p.fLo);
-        g.fill(x, y1 - 2, x + 1, y1, p.fHi);
+        PlaceSkin sk = skin();
+        int hi = PlaceSkin.mix(sk.acc, 0xFFFFFF, 0.3f);
+        int lo = PlaceSkin.mix(sk.acc, sk.edge, 0.4f);
+        PlaceSkin.rect(g, x, y0, 5, y1 - 2 - y0, sk.acc);
+        PlaceSkin.vl(g, x, y0, y1 - 2 - y0, hi);
+        PlaceSkin.vl(g, x + 4, y0, y1 - 2 - y0, lo);
+        PlaceSkin.rect(g, x, y1 - 2, 2, 2, sk.acc);
+        PlaceSkin.rect(g, x + 3, y1 - 2, 2, 2, lo);
+        PlaceSkin.vl(g, x, y1 - 2, 2, hi);
     }
 }

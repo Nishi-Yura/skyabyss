@@ -1,0 +1,108 @@
+{
+ "animation_length": 0.3,
+ "bones": {
+  "body": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "0.08": [
+     6,
+     0,
+     5
+    ],
+    "0.30": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sw_rag0": {
+   "rotation": [
+    "math.sin(query.anim_time * 60 + 0) * 10",
+    0,
+    "math.sin(query.anim_time * 49 + 70) * 4"
+   ]
+  },
+  "sw_rag1": {
+   "rotation": [
+    "math.sin(query.anim_time * 74 + 71) * 10",
+    0,
+    "math.sin(query.anim_time * 62 + 141) * 4"
+   ]
+  },
+  "sw_rag10": {
+   "rotation": [
+    "math.sin(query.anim_time * 68 + 142) * 10",
+    0,
+    "math.sin(query.anim_time * 56 + 212) * 4"
+   ]
+  },
+  "sw_rag11": {
+   "rotation": [
+    "math.sin(query.anim_time * 62 + 213) * 10",
+    0,
+    "math.sin(query.anim_time * 51 + 283) * 4"
+   ]
+  },
+  "sw_rag2": {
+   "rotation": [
+    "math.sin(query.anim_time * 76 + 284) * 10",
+    0,
+    "math.sin(query.anim_time * 63 + 354) * 4"
+   ]
+  },
+  "sw_rag3": {
+   "rotation": [
+    "math.sin(query.anim_time * 70 + 355) * 10",
+    0,
+    "math.sin(query.anim_time * 58 + 65) * 4"
+   ]
+  },
+  "sw_rag4": {
+   "rotation": [
+    "math.sin(query.anim_time * 64 + 66) * 10",
+    0,
+    "math.sin(query.anim_time * 53 + 136) * 4"
+   ]
+  },
+  "sw_rag5": {
+   "rotation": [
+    "math.sin(query.anim_time * 78 + 137) * 10",
+    0,
+    "math.sin(query.anim_time * 65 + 207) * 4"
+   ]
+  },
+  "sw_rag6": {
+   "rotation": [
+    "math.sin(query.anim_time * 72 + 208) * 10",
+    0,
+    "math.sin(query.anim_time * 60 + 278) * 4"
+   ]
+  },
+  "sw_rag7": {
+   "rotation": [
+    "math.sin(query.anim_time * 66 + 279) * 10",
+    0,
+    "math.sin(query.anim_time * 55 + 349) * 4"
+   ]
+  },
+  "sw_rag8": {
+   "rotation": [
+    "math.sin(query.anim_time * 60 + 350) * 10",
+    0,
+    "math.sin(query.anim_time * 49 + 60) * 4"
+   ]
+  },
+  "sw_rag9": {
+   "rotation": [
+    "math.sin(query.anim_time * 74 + 61) * 10",
+    0,
+    "math.sin(query.anim_time * 62 + 131) * 4"
+   ]
+  }
+ }
+}

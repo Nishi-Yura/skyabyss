@@ -174,7 +174,7 @@ public class TideBeckoner extends TideMob {
     private boolean holdAttacks;
 
     public TideBeckoner(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "tide_beckoner", "slam_raise", "slam_strike", "slam_stuck", "slam_pull", "beckon", "breath", "burrow", "emerge", "roar");
+        super(type, level, "tide_beckoner", "slam_raise", "slam_strike", "slam_stuck", "slam_pull", "beckon", "breath", "burrow", "emerge", "roar", "notice", "fidget");
         this.xpReward = 0;
         setPersistenceRequired();
     }

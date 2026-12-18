@@ -1,0 +1,126 @@
+world mob_mesh_lords flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+cmd fill -8 99 -8 8 99 8 minecraft:calcite
+camera 0.5 101 8.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 4.04 103.75 4.04 135 24.2
+cmd summon skyabyss:tower_eye 0.5 101 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+shot tower_eye_idle_a
+wait 100
+shot tower_eye_idle_b
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] stare
+wait 8
+shot tower_eye_stare_8
+wait 16
+shot tower_eye_stare_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] closed
+wait 8
+shot tower_eye_closed_8
+wait 16
+shot tower_eye_closed_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] rain
+wait 8
+shot tower_eye_rain_8
+wait 16
+shot tower_eye_rain_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] call
+wait 8
+shot tower_eye_call_8
+wait 16
+shot tower_eye_call_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] hurt
+wait 8
+shot tower_eye_hurt_8
+wait 16
+shot tower_eye_hurt_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] death
+wait 8
+shot tower_eye_death_8
+wait 16
+shot tower_eye_death_24
+wait 30
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 5.45 105.15 5.45 135 24.2
+cmd summon skyabyss:tower_moon 0.5 101 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+wait 40
+shot tower_moon_idle_a
+wait 100
+shot tower_moon_idle_b
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] pull
+wait 8
+shot tower_moon_pull_8
+wait 16
+shot tower_moon_pull_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] sweep
+wait 8
+shot tower_moon_sweep_8
+wait 16
+shot tower_moon_sweep_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] rewind
+wait 8
+shot tower_moon_rewind_8
+wait 16
+shot tower_moon_rewind_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] fall
+wait 8
+shot tower_moon_fall_8
+wait 16
+shot tower_moon_fall_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] call
+wait 8
+shot tower_moon_call_8
+wait 16
+shot tower_moon_call_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] hurt
+wait 8
+shot tower_moon_hurt_8
+wait 16
+shot tower_moon_hurt_24
+wait 30
+wait 30
+cmd skyabyss dev anim @e[type=!minecraft:player] death
+wait 8
+shot tower_moon_death_8
+wait 16
+shot tower_moon_death_24
+wait 30

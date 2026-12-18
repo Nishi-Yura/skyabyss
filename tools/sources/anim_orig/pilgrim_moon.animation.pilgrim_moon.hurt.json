@@ -1,0 +1,59 @@
+{
+ "animation_length": 0.22,
+ "bones": {
+  "moon": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "0.06": [
+     0,
+     0,
+     10
+    ],
+    "0.22": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sw_cgear0": {
+   "rotation": [
+    0,
+    0,
+    "query.anim_time * 60"
+   ]
+  },
+  "sw_cgear1": {
+   "rotation": [
+    0,
+    0,
+    "query.anim_time * -80"
+   ]
+  },
+  "sw_hand0": {
+   "rotation": [
+    0,
+    0,
+    "query.anim_time * 8"
+   ]
+  },
+  "sw_hand1": {
+   "rotation": [
+    0,
+    0,
+    "query.anim_time * 40"
+   ]
+  },
+  "sw_hand2": {
+   "rotation": [
+    0,
+    0,
+    "query.anim_time * 160"
+   ]
+  }
+ }
+}

@@ -36,7 +36,7 @@ public class CircuitStake extends CloudMob {
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10));
 
     public CircuitStake(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "pulse", "hurt", "death");
+        super(type, level, ID, "pulse", "hurt", "death", "notice", "fidget");
         this.xpReward = 0;
     }
 

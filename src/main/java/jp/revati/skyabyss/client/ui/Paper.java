@@ -215,10 +215,12 @@ public final class Paper {
         return font.width(label) <= w - slant(h) - 10;
     }
 
-    // 紙を描いて、字をずらす量 {dx, dy} を返す。stripe = 0 なら筋なし
+    // 選べる行 (会話の選択肢など): 地は塗らず、選んでいる (body が灯った色) か乗せているときだけ左の小さな印。字をずらす量 {dx, dy} を返す
     public static int[] slip(GuiGraphics g, int x, int y, int w, int h, int body, int stripe, int state) {
         boolean pink = (body & 0xFFFFFF) == 0xE45A9C || (body & 0xFFFFFF) == 0xF89CD2 || (body & 0xFFFFFF) == 0xF2C47C || (body & 0xFFFFFF) == 0xC48A44 || (body & 0xFFFFFF) == 0xA8743A || (body & 0xFFFFFF) == 0xCC4A8A;
-        Plate.tile(g, x, y, w, h, state == FLAT ? Plate.FLAT : pink ? Plate.ON : state == HOVER ? Plate.HOVER : Plate.REST, Plate.GOLD);
+        if (state != FLAT && (pink || state == HOVER)) {
+            Plate.mark(g, x - 5, y + Math.min(h, 13) / 2);
+        }
         return new int[] {0, 0};
     }
 
@@ -261,7 +263,9 @@ public final class Paper {
     public static void stage(GuiGraphics g, UiFit fit, int width, int height, String name, float[][] peaks, int[][] dm) {
         // 舞台の大きさの板を一枚 (窓の端までは敷かない。後ろの景色はぼかして見せる)。peaks・dm は切り絵のときの引数で、使わない
         Plate.openFade(g);
-        Plate.panel(g, 0, 0, STAGE_W, STAGE_H, 0, Plate.GOLD);
+        // 飾り罫の形: 集まり = 骨、選ぶ・祠 = 碑、ほか = 鐘 (docs/design/56 の 2.1)
+        Plate.Motif m = "party".equals(name) ? Plate.Motif.BONE : "pick".equals(name) || "trial".equals(name) ? Plate.Motif.STELE : Plate.Motif.BELL;
+        Plate.panel(g, 0, 0, STAGE_W, STAGE_H, 0, m);
     }
 
     // 紙一枚 (点の並びは論理の座標)。under が 0 でなければ、その色の影を (ux, uy) ずらして下に。
@@ -354,14 +358,26 @@ public final class Paper {
 
         public Tag build() {
             Tag t = new Tag(x, y, w, h, text, onPress, primary);
+            t.skinned = skinned;
             t.setTooltip(tooltip);
             return t;
         }
+
+        private boolean skinned;
     }
 
-    // 切り絵の札の釦 (Button の代わりに使う)。主の釦は桃色、ほかは生成り。押せないときは灰
+    // 場所の皮の釦 (帳・集まりの型の画面。Paper.tag と同じ書き方)
+    public static TagBuilder skinTag(Component text, net.minecraft.client.gui.components.Button.OnPress onPress) {
+        TagBuilder b = new TagBuilder(text, onPress);
+        b.skinned = true;
+        return b;
+    }
+
+    // 切り絵の札の釦 (Button の代わりに使う)。主の釦は桃色、ほかは生成り。押せないときは灰。
+    // skinned なら場所の皮の札 (乗せると縁が選びの色、主の釦と乗せた釦は字が差し色、押すと 1 画素沈む、押せないときは窪みに添えの字)
     public static class Tag extends net.minecraft.client.gui.components.Button {
         private final boolean primary;
+        boolean skinned;
 
         public Tag(int x, int y, int w, int h, Component text, OnPress onPress, boolean primary) {
             super(x, y, w, h, text, onPress, DEFAULT_NARRATION);
@@ -370,7 +386,23 @@ public final class Paper {
 
         @Override
         protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            button(g, Minecraft.getInstance().font, getX(), getY(), width, height, getMessage(), primary, state(active, isHoveredOrFocused(), isHovered()));
+            if (!skinned) {
+                button(g, Minecraft.getInstance().font, getX(), getY(), width, height, getMessage(), primary, state(active, isHoveredOrFocused(), isHovered()));
+                return;
+            }
+            PlaceSkin sk = PlaceSkin.forScreen();
+            boolean over = active && isHoveredOrFocused();
+            int dy = over && isHovered() && Minecraft.getInstance().mouseHandler.isLeftPressed() ? 1 : 0;
+            int x = getX();
+            int y = getY() + dy;
+            if (!active) {
+                g.fill(x, y, x + width, y + height, 0xFF000000 | PlaceSkin.mix(sk.face, sk.edge, 0.55f));
+                g.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xFF000000 | PlaceSkin.mix(sk.face, sk.edge, 0.3f));
+            } else {
+                sk.card(g, x, y, width, height, over, false,81 + (x * 7 + getY()) % 13);
+            }
+            int c = !active ? sk.soft : over || primary ? sk.acc : sk.ink;
+            FitText.drawCentered(g, Minecraft.getInstance().font, getMessage(), x + width / 2, y + (height - 8) / 2 + 1, width - 6, 0xFF000000 | c, false);
         }
     }
 }

@@ -151,8 +151,10 @@ public final class TowerFight {
         m.addTag(TowerWorld.TAG);
         m.addTag(TowerWorld.TAG + "_" + run.id);
         m.setShielded(true);
-        m.setFloor(m.getMaxHealth() * floorFrac(0));
         level.addFreshEntity(m);
+        // 入る人のレベルに合わせた硬さ (combat/LevelScale): 想定の Lv は雲海の Lv。底 (setFloor) は掛けたあとの体力で決める
+        jp.revati.skyabyss.combat.LevelScale.apply(m, jp.revati.skyabyss.story.finale.mob.CloudMob.CLOUD_LEVEL, run.present());
+        m.setFloor(m.getMaxHealth() * floorFrac(0));
         // 登場: 裂け目の前に結晶のように育ち、名前の札と顔のアップ (combat/BossEmerge)
         jp.revati.skyabyss.combat.BossEmerge.stage(m, "grow", 56, "tower_master");
         // 硬さ 2.0: 四人で 15〜20 分 (54 の 2.3)。隙の決まりが入って 0.3 倍で削り切る形でなくなったぶん (47 の 2.6)

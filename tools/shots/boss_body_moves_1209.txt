@@ -1,0 +1,42 @@
+# 質素なボスの技のアニメに付いてくる動きを足した (tools/gen/anim/boss_body_moves.py) 確かめ: 技の途中の姿
+# ./gradlew runShots -Pscript=tools/shots/boss_body_moves_1209.txt
+world boss_moves flat
+size 960 540
+timeout 2400
+render 6
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -57 14.5 180 8
+waitchunks 300
+wait 40
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd fill 55 99 -5 66 99 6 minecraft:smooth_stone
+camera 60.5 103 12.5 180 5
+waitchunks 200
+cmd summon skyabyss:pilgrim_hand 60.5 100 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b,NoAI:1b}
+wait 40
+cmd skyabyss dev anim @e[type=skyabyss:pilgrim_hand] slam
+wait 34
+cmd skyabyss dev anim @e[type=skyabyss:pilgrim_hand] rise
+wait 8
+shot hand_rise_mid
+wait 6
+shot hand_rise_late
+cmd fill 85 99 -5 96 99 6 minecraft:smooth_stone
+camera 90.5 102 8.5 180 0
+waitchunks 200
+cmd summon skyabyss:lamp_eye 90.5 100 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b,NoAI:1b,Tags:["anim"]}
+wait 40
+cmd skyabyss dev anim @e[type=skyabyss:lamp_eye] rain
+wait 9
+shot eye_rain

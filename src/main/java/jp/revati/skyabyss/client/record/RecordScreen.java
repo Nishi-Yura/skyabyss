@@ -30,14 +30,23 @@ import net.neoforged.neoforge.network.PacketDistributor;
 // 中身はサーバーが組んだもの (RecordSnapshot) をそのまま描く。開いているあいだ 1 秒ごとに最新を頼み、
 // 値が変わった行には銅の印を 10 秒付ける
 public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui.TextBounded {
-    // 墨の色 (伝承の書と同じ)
-    static final int INK = BookPlate.INK;
-    static final int FADED = BookPlate.FADED;
-    static final int TEAL = BookPlate.RUST;
-    static final int TITLE = BookPlate.TITLE;
-    static final int AMBER = 0xFFA06A0E;
-    static final int LOST = 0xFF8A2A3C;
-    static final int PAPER = 0xFFECE4D6;
+    // 字の色 (伝承の書と同じく場所の皮から。開くときと描くたびに取る: skinColors)。目を引く値は差し色、失ったものは意味の紅
+    static int INK = 0xFFF2E8D4;
+    static int FADED = 0xFFB8A68A;
+    static int TEAL = 0xFFE8B868;
+    static int TITLE = 0xFFE8B868;
+    static int AMBER = 0xFFE8B868;
+    static final int LOST = BookPlate.RED;
+    static int PAPER = 0xFFF2E8D4;
+
+    static void skinColors() {
+        INK = BookPlate.ink();
+        FADED = BookPlate.soft();
+        TEAL = BookPlate.acc();
+        TITLE = BookPlate.acc();
+        AMBER = BookPlate.acc();
+        PAPER = BookPlate.ink();
+    }
 
     static final int BW = 304;
     static final int BH = 192;
@@ -127,6 +136,7 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
 
     @Override
     protected void init() {
+        skinColors();
         fit.fit(width, height, BW, 26 + BH + 8, 2.5f);
         left = 0;
         top = 26;
@@ -328,11 +338,13 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
+        // ぼかしは掛けず、世界を少し沈めるだけ (docs/design/56 の 2.1)
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override
     public void render(GuiGraphics g, int screenX, int screenY, float partialTick) {
+        skinColors();
         renderBackground(g, screenX, screenY, partialTick);
         int mouseX = (int) Math.floor(fit.x(screenX));
         int mouseY = (int) Math.floor(fit.y(screenY));
@@ -452,11 +464,11 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
             int x1 = chipX(i + 1, n) - 1;
             boolean on = c.id().equals(current);
             boolean hover = !on && mouseX >= x0 && mouseX < x1 && mouseY >= y && mouseY < y + CHIP_H;
-            g.fill(x0, y, x1, y + CHIP_H, on ? 0x50C48A44 : hover ? 0x30000000 : 0x18000000);
+            g.fill(x0, y, x1, y + CHIP_H, (on ? 0x40000000 : hover ? 0x24000000 : 0x10000000) | (TEAL & 0xFFFFFF));
             if (on) {
                 g.fill(x0, y + CHIP_H - 1, x1, y + CHIP_H, TEAL);
             }
-            int color = on ? TITLE : c.mark() == RecordSnapshot.MARK_LOCKED ? FADED : hover ? INK : 0xFF6E6468;
+            int color = on ? TITLE : c.mark() == RecordSnapshot.MARK_LOCKED ? FADED : hover ? INK : FADED;
             FormattedCharSequence label = c.title().getVisualOrderText();
             if (font.width(label) > x1 - x0 - 3) {
                 jp.revati.skyabyss.client.ui.Marquee.draw(g, font, label, x0 + 2, y + 2, x1 - x0 - 3, color, false);
@@ -501,7 +513,7 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
         boolean inside = mouseY >= Math.max(y, top + listTop()) && mouseY < Math.min(y + rowHeight(r), top + LIST_BOTTOM);
         if (r.kind() == Kind.HEADER) {
             g.drawString(font, r.label(), x, y + 3, TEAL, false);
-            g.fill(x + font.width(r.label()) + 4, y + 7, left + LX + LW - 2, y + 8, 0x40C48A44);
+            g.fill(x + font.width(r.label()) + 4, y + 7, left + LX + LW - 2, y + 8, BookPlate.line());
             return hover;
         }
         boolean rowHover = inside && mouseX >= x - 2 && mouseX < x + LW;
@@ -538,7 +550,7 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
             jp.revati.skyabyss.client.ui.Marquee.draw(g, font, r.label(), x, y + 2, LW - vw - 8, INK, false);
             jp.revati.skyabyss.client.ui.Marquee.draw(g, font, value, x + LW - 4 - vw, y + 2, vw, valueColor, false);
             if (bar > 0) {
-                g.fill(x, y + 11, x + LW - 4, y + 12, 0x30000000);
+                g.fill(x, y + 11, x + LW - 4, y + 12, BookPlate.line());
                 g.fill(x, y + 11, x + Math.round((LW - 4) * Mth.clamp(r.bar(), 0f, 1f)), y + 12, TEAL);
             }
         }
@@ -594,8 +606,8 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
                 case RecordSnapshot.ACTION_RECORDS -> "skyabyss_record.gui.open";
                 default -> "skyabyss_record.gui.choose";
             });
-            jp.revati.skyabyss.client.ui.Plate.button(g, font, bx, by, 80, 14, label, true,
-                    hover ? jp.revati.skyabyss.client.ui.Plate.HOVER : jp.revati.skyabyss.client.ui.Plate.REST, jp.revati.skyabyss.client.ui.Plate.GOLD);
+            BookPlate.skin().button(g, font, bx, by, 80, 14, label, true, hover,
+                    hover && net.minecraft.client.Minecraft.getInstance().mouseHandler.isLeftPressed(), 61);
         }
     }
 

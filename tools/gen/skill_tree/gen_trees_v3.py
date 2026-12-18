@@ -519,6 +519,9 @@ class Builder:
             assert self.stat_max(self.spec["main"], arch) >= 24, (self.job, arch, self.stat_max(self.spec["main"], arch))
 
     def write(self):
+        # 線は星座に描く線だけ (trim_links.py: 親 1 本 + ときどき足す線)
+        import trim_links
+        trim_links.link(self.nodes)
         lines = ['{', '  "archetypes": %s,' % json.dumps(self.spec["archs"]), '  "nodes": [']
         for i, nd in enumerate(self.nodes):
             lines.append("    " + json.dumps(nd, ensure_ascii=False) + ("," if i < len(self.nodes) - 1 else ""))

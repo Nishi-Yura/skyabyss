@@ -30,7 +30,7 @@ public class AshTrail extends AbyssMobB {
     private int shownUntil;
 
     public AshTrail(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "attack", "reveal", "hurt", "death");
+        super(type, level, ID, "attack", "reveal", "hurt", "death", "notice", "fidget");
         this.xpReward = 2;
     }
 

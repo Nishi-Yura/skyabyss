@@ -52,7 +52,7 @@ public class CoralThrall extends TideMob {
     private int wakeLeft;
 
     public CoralThrall(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "coral_thrall", "attack", "wake");
+        super(type, level, "coral_thrall", "attack", "wake", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

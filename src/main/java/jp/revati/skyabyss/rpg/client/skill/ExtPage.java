@@ -6,7 +6,8 @@ import java.util.function.Consumer;
 
 import jp.revati.skyabyss.client.ui.FitText;
 import jp.revati.skyabyss.client.ui.Golden;
-import jp.revati.skyabyss.client.ui.Paper;
+import jp.revati.skyabyss.client.inventory.GearPanel;
+import jp.revati.skyabyss.client.ui.PlaceSkin;
 import jp.revati.skyabyss.client.ui.ScrollPanel;
 import jp.revati.skyabyss.rpg.aspect.Aspect;
 import jp.revati.skyabyss.rpg.aspect.Aspects;
@@ -162,7 +163,11 @@ final class ExtPage {
         // 題: 2 倍の「名残の祭壇」(入らなければ 1 倍)。開くと左から入る
         long now0 = net.minecraft.Util.getMillis();
         float ta = SkillStage.out((now0 - shownAt) / 240f);
-        SkillStage.big(g, font, Component.translatable("gui.skyabyss.aspect.altar"), lx + Math.round((1f - ta) * -12f), lb.y() + 2, lw, SkillStage.fade(Paper.ON_BLACK_HI, ta));
+        PlaceSkin sk = SkillScreen.skin;
+        if (ta > 0.05f) {
+            // 祭壇の側は板を敷かない (世界の上にじかに書く字)
+            PlaceSkin.outlined(g, font, Component.translatable("gui.skyabyss.aspect.altar"), lx + Math.round((1f - ta) * -12f), lb.y() + 2, sk.ink);
+        }
         int cx = lb.cx();
         int cy = lb.y() + 2 + 18 + 4 + ALTAR_RAD + 2;
         long now = net.minecraft.Util.getMillis();
@@ -181,7 +186,7 @@ final class ExtPage {
             float as = 0.6f + 0.4f * ap;
             g.pose().scale(as, as, 1f);
             g.pose().translate(-cx, -cy, 0);
-            altar(g, cx, cy, job);
+            altar(g, sk, cx, cy, job);
             g.pose().popPose();
         }
         for (int i = 0; i < Aspects.MAX_SLOTS; i++) {
@@ -205,11 +210,10 @@ final class ExtPage {
             g.pose().translate(-(sx + SLOT / 2f), -(sy + SLOT / 2f), 0);
             try {
             if (!isOpen) {
-                // 閉じた枠: 生成りの台紙を少し沈めた升に、開く Lv を墨で
-                g.fill(sx, sy, sx + SLOT, sy + SLOT, 0xFFB8AEA4);
-                g.fill(sx + 1, sy + 1, sx + SLOT - 1, sy + SLOT - 1, 0xFF0C0E15);
+                // 閉じた枠: 台に深く彫った窪みに、開く Lv を添えの字で
+                well(g, sk, sx, sy, SLOT, false, true);
                 String need = i < 4 ? String.valueOf(new int[] {20, 30, 40, 50}[i]) : "転";
-                g.drawString(font, need, sx + (SLOT - font.width(need)) / 2 + 1, sy + 7, Paper.INK_SOFT, false);
+                g.drawString(font, need, sx + (SLOT - font.width(need)) / 2 + 1, sy + 8, 0xFF000000 | sk.soft, false);
                 if (hover) {
                     tip = List.of(i < 4 ? Component.translatable("gui.skyabyss.aspect.slot_locked", new int[] {20, 30, 40, 50}[i]).withColor(SOFT)
                             : Component.translatable("gui.skyabyss.aspect.slot_locked_rebirth").withColor(SOFT));
@@ -217,16 +221,16 @@ final class ExtPage {
                 continue;
             }
             if (a == null) {
-                // 空きの枠: 台紙を切り抜いた黒い升と、真ん中の灰の菱
-                g.fill(sx, sy, sx + SLOT, sy + SLOT, hover ? Paper.BLACK : Paper.BLACK_LO);
-                diamond(g, sx + SLOT / 2, sy + SLOT / 2, 2, hover ? Paper.GREY : Paper.GREY_LO);
+                // 空きの枠: 台に彫った窪み (縁は差し色の細い線) と、真ん中の小さな菱
+                well(g, sk, sx, sy, SLOT, hover, false);
+                diamond(g, sx + SLOT / 2, sy + SLOT / 2 + 1, 2, 0xFF000000 | (hover ? sk.acc : GearPanel.mixRgb(sk.soft, sk.face, 0.4f)));
                 if (hover) {
                     tip = List.of(Component.translatable("gui.skyabyss.aspect.empty").withColor(SOFT),
                             Component.translatable("gui.skyabyss.aspect.empty_hint").withColor(DIM));
                 }
             } else {
                 int lv = Aspects.level(d, a);
-                paperTile(g, font, sx, sy, SLOT, a, lv, hover, false, true, i);
+                skinTile(g, sk, sx, sy, SLOT, a, lv, hover, false, i);
                 if (hover) {
                     tip = new ArrayList<>(tip(d, a));
                     tip.add(Component.translatable("gui.skyabyss.aspect.click_remove").withColor(PALE));
@@ -258,15 +262,19 @@ final class ExtPage {
         int wRowW = font.width(wl) + 6 + open * 9;
         int wx = cx - wRowW / 2;
         if (open > 0) {
-            g.drawString(font, wl, wx, sy0, 0xFF000000 | Paper.ON_BLACK_SOFT, false);
-            SkillStage.pips(g, wx + font.width(wl) + 6, sy0 + 1, open, used, 3, true);
+            PlaceSkin.outlined(g, font, wl, wx, sy0, sk.soft);
+            for (int i = 0; i < open; i++) {
+                int px = wx + font.width(wl) + 6 + i * 9 + 3;
+                diamond(g, px, sy0 + 4, 4, 0xFF0C0A08);
+                diamond(g, px, sy0 + 4, 3, 0xFF000000 | (i < used ? sk.acc : GearPanel.mixRgb(sk.face, sk.edge, 0.3f)));
+            }
         }
         // レジェンドまで: 字と、8 つ目で必ず出る目盛り (進んだ分が桃色)
         if (sy0 + 12 + 10 <= lb.bottom() + 2) {
             int left = Math.max(0, Aspects.PITY - d.aspectPity);
             Component pl = Component.translatable("gui.skyabyss.aspect.pity", left);
             int pw = font.width(pl);
-            g.drawString(font, pl, cx - pw / 2, sy0 + 12, 0xFF000000 | Paper.ON_BLACK_DIM, false);
+            PlaceSkin.outlined(g, font, pl, cx - pw / 2, sy0 + 12, sk.soft);
         }
 
         // ---- 右: 棚
@@ -275,15 +283,20 @@ final class ExtPage {
         int rw = rb.w() - 2 * Golden.S5;
         Component count = Component.translatable("gui.skyabyss.aspect.collected", owned, total);
         int cw = font.width(count);
-        g.drawString(font, count, rx + rw - cw, Golden.textY(rb.y() + 2, Golden.ROW), Paper.ON_BLACK_SOFT, false);
+        g.drawString(font, count, rx + rw - cw, Golden.textY(rb.y() + 2, Golden.ROW), 0xFF000000 | sk.soft, false);
         FitText.draw(g, font, Component.translatable("gui.skyabyss.aspect.title").append(job == null ? Component.empty()
-                : Component.literal("・").append(Component.translatable(job.nameKey()))), rx, Golden.textY(rb.y() + 2, Golden.ROW), rw - cw - Golden.S8, Paper.ON_BLACK_PINK, false);
+                : Component.literal("・").append(Component.translatable(job.nameKey()))), rx, Golden.textY(rb.y() + 2, Golden.ROW), rw - cw - Golden.S8, 0xFF000000 | sk.acc, false);
         int vy = rb.y() + 2 + Golden.ROW + 3;
-        // 集めた割合の帯 (見出しの下の線をそのまま目盛りに)
-        g.fill(rx, vy - 3, rx + rw, vy - 1, Paper.EDGE);
+        // 集めた割合の帯 (見出しの下の溝をそのまま目盛りに。溝は面に彫り、進んだ分を差し色で)
+        g.fill(rx, vy - 4, rx + rw, vy - 1, 0xFF000000 | sk.edge);
+        g.fill(rx, vy - 1, rx + rw, vy, 0xFF000000 | GearPanel.mixRgb(sk.face, 0xFFFFFF, 0.12f));
         if (total > 0) {
             float ga = SkillStage.out((now0 - shownAt - 100) / 400f);
-            g.fill(rx, vy - 3, rx + Math.round(rw * ga * owned / (float) total), vy - 1, Paper.PINK);
+            int fw = Math.round((rw - 2) * ga * owned / (float) total);
+            if (fw > 0) {
+                g.fill(rx + 1, vy - 3, rx + 1 + fw, vy - 2, 0xFF000000 | GearPanel.mixRgb(sk.acc, 0xFFFFFF, 0.3f));
+                g.fill(rx + 1, vy - 2, rx + 1 + fw, vy - 1, 0xFF000000 | sk.acc);
+            }
         }
         shelf.setViewport(rx, vy, rw, rb.bottom() - 3 - vy);
         int groupH = GROUP_HEAD + 2 * (TILE + PIPS + 1) + GROUP_GAP;
@@ -315,14 +328,17 @@ final class ExtPage {
                 }
                 // 段の見出し: 小さな玉・名前・数・細い線
                 // 段の見出し: 菱 (どの祠でも = 灰、祠ごと = 桃色)・名前・数・点線
-                diamond(g, tx0 + 2, y + 5, 2, grp.isEmpty() ? Paper.GREY : Paper.PINK);
+                diamond(g, tx0 + 2, y + 4, 3, 0xFF000000 | sk.edge);
+                diamond(g, tx0 + 2, y + 4, 2, 0xFF000000 | (grp.isEmpty() ? sk.soft : sk.acc));
                 Component n = groupName(grp);
                 String c = have + " / " + list.size();
-                g.drawString(font, n, tx0 + 8, y + 1, have > 0 ? Paper.ON_BLACK : Paper.ON_BLACK_SOFT, false);
-                int nw = font.width(n);
-                g.drawString(font, c, tx0 + rowW - font.width(c), y + 1, have > 0 ? Paper.ON_BLACK_PINK : Paper.ON_BLACK_DIM, false);
-                for (int lx2 = tx0 + 8 + nw + 4; lx2 < tx0 + rowW - font.width(c) - 4; lx2 += 4) {
-                    g.fill(lx2, y + 5, lx2 + 2, y + 6, Paper.GREY_LO);
+                int cw2 = font.width(c);
+                FitText.draw(g, font, n, tx0 + 8, y + 1, rowW - 8 - cw2 - 6, 0xFF000000 | (have > 0 ? sk.ink : sk.soft), false);
+                int nw = Math.min(font.width(n), rowW - 8 - cw2 - 6);
+                g.drawString(font, c, tx0 + rowW - cw2, y + 1, 0xFF000000 | (have > 0 ? sk.acc : sk.soft), false);
+                int dot = GearPanel.mixRgb(sk.face, sk.edge, 0.45f);
+                for (int lx2 = tx0 + 8 + nw + 4; lx2 < tx0 + rowW - cw2 - 4; lx2 += 4) {
+                    g.fill(lx2, y + 5, lx2 + 2, y + 6, 0xFF000000 | dot);
                 }
                 int ty = y + GROUP_HEAD;
                 int[] col = new int[2];
@@ -334,14 +350,13 @@ final class ExtPage {
                     int lv = Aspects.level(d, a);
                     boolean hover = inView && in(mx, my, tx, tyy, TILE, TILE);
                     if (lv <= 0) {
-                        // まだ見つけていない品: 黒い紙を少し沈めた升と、真ん中の小さな菱 (「？」は並ぶとうるさい)
-                        g.fill(tx + 1, tyy + 1, tx + TILE - 1, tyy + TILE - 1, hover ? Paper.EDGE : Paper.BLACK_LO);
-                        diamond(g, tx + TILE / 2, tyy + TILE / 2, hover ? 2 : 1, hover ? Paper.GREY : Paper.GREY_LO);
+                        // まだ見つけていない品: 棚の面に彫った窪みと、真ん中の小さな菱 (「？」は並ぶとうるさい)
+                        unknownWell(g, sk, tx, tyy, TILE, hover);
                     } else {
-                        paperTile(g, font, tx, tyy, TILE, a, lv, hover, worn.contains(a.id()), false, i + col[row]);
+                        skinTile(g, sk, tx, tyy, TILE, a, lv, hover, worn.contains(a.id()), i + col[row]);
                     }
                     if (lv > 0) {
-                        paperPips(g, tx, tyy + TILE + 1, TILE, lv);
+                        skinPips(g, sk, tx, tyy + TILE + 1, TILE, lv);
                     }
                     if (hover) {
                         tip = new ArrayList<>(tip(d, a));
@@ -358,9 +373,9 @@ final class ExtPage {
             }
         }
         shelf.end(g);
-        shelf.drawBar(g, 0xFF2A2834, Paper.PINK);
+        shelf.drawBar(g, 0xFF000000 | GearPanel.mixRgb(sk.face, sk.edge, 0.5f), 0xFF000000 | sk.acc);
         if (job == null) {
-            FitText.draw(g, font, Component.translatable("gui.skyabyss.aspect.no_job"), rx, vy + 4, rw, Paper.ON_BLACK_SOFT, false);
+            FitText.draw(g, font, Component.translatable("gui.skyabyss.aspect.no_job"), rx, vy + 4, rw, 0xFF000000 | sk.soft, false);
         }
         if (tip != null) {
             g.renderComponentTooltip(font, tip, mx, my);
@@ -374,74 +389,113 @@ final class ExtPage {
     private static final float[] ALTAR_R = {1.00f, 0.95f, 1.04f, 0.97f, 1.02f};
     private static final float[] ALTAR_TURN = {-2f, 3f, -1f, 2f, -3f};
 
-    private void altar(GuiGraphics g, int cx, int cy, Job job) {
+    // 祭壇 (場所の皮。docs/design/56 の 2.2): 皮の外の線・縁・面で組んだ五角の台 (下へずらした外の線の影つき)、
+    // 面に彫った一回り小さな五角の溝、真ん中から枠へ伸びる点線、真ん中の差し色の菱に職の木の絵
+    private void altar(GuiGraphics g, PlaceSkin sk, int cx, int cy, Job job) {
         int rad = ALTAR_RAD;
-        int pad = rad + 6;
-        Paper.draw(g, "aspect_altar", "", cx - pad, cy - pad, 2 * pad + 1, 2 * pad + 1, s -> {
-            float[] pts = new float[10];
-            for (int i = 0; i < 5; i++) {
-                double a = Math.toRadians(-90 + 72 * i + ALTAR_TURN[i]);
-                pts[i * 2] = pad + (float) Math.cos(a) * rad * ALTAR_R[i];
-                pts[i * 2 + 1] = pad + (float) Math.sin(a) * rad * ALTAR_R[i];
-            }
-            s.layer(pts, 0xFF232A3C, Paper.PINK_LO, 3, 4);
-        });
+        int groove = GearPanel.mixRgb(sk.face, sk.edge, 0.4f);
+        pentagon(g, cx, cy + 3, rad + 3, sk.edge);
+        pentagon(g, cx, cy, rad + 3, sk.edge);
+        pentagon(g, cx, cy, rad + 2, sk.rim);
+        pentagon(g, cx, cy, rad, sk.face);
+        pentagon(g, cx, cy, rad - 7, groove);
+        pentagon(g, cx, cy, rad - 8, GearPanel.mixRgb(sk.face, 0xFFFFFF, 0.06f));
         for (int i = 0; i < Aspects.MAX_SLOTS; i++) {
             double a = Math.toRadians(-90 + 72 * i);
-            for (int t = 12; t < RING - SLOT / 2 - 1; t += 3) {
+            for (int t = 13; t < RING - SLOT / 2 - 1; t += 3) {
                 int px = cx + (int) Math.round(Math.cos(a) * t);
                 int py = cy + (int) Math.round(Math.sin(a) * t);
-                g.fill(px, py, px + 1, py + 1, Paper.PINK_LO);
+                g.fill(px, py, px + 1, py + 1, 0xFF000000 | groove);
             }
         }
-        diamond(g, cx + 1, cy + 1, 10, Paper.PINK_LO);
-        diamond(g, cx, cy, 10, Paper.PINK);
-        diamond(g, cx, cy, 8, Paper.BLACK_LO);
+        diamond(g, cx, cy + 1, 11, 0xFF000000 | sk.edge);
+        diamond(g, cx, cy, 11, 0xFF000000 | sk.edge);
+        diamond(g, cx, cy, 10, 0xFF000000 | sk.acc);
+        diamond(g, cx, cy, 8, 0xFF000000 | GearPanel.mixRgb(sk.face, sk.edge, 0.55f));
         if (job != null && job.tree != null) {
             SkillHud.drawIcon(g, job.tree.iconIndex(), cx - 6, cy - 6, 12);
         } else {
-            diamond(g, cx, cy, 3, Paper.PINK_HI);
+            diamond(g, cx, cy, 3, 0xFF000000 | sk.acc);
         }
     }
 
-    // 切り絵の品の札 (名残のページ): 少し傾けた紙の札に技の絵。稀さは右上の菱 (レア = 灰、エピック = 桃色、レジェンド = 大きな明るい桃色)。
-    // 持っていなければ暗い札に「？」。付けている品は持ち上げて (影を濃い桃色に) 上の端に桃色の菱を留める。
-    // onCream なら祭壇の台紙の上 (札の地は黒)、でなければ黒い紙の上 (札の地は生成り)。
-    // 試練の板 (TrialBoardScreen) も SkillScreenAccess.aspectTile からこれを使う
-    static void paperTile(GuiGraphics g, Font font, int x, int y, int s, Aspect a, int lv, boolean hover, boolean worn, boolean onCream, int seq) {
-        boolean known = lv > 0;
-        int body = !known ? (onCream ? 0xFF0A0C12 : Paper.GREY_LO) : onCream ? Paper.BLACK_LO : hover ? 0xFF2E3750 : 0xFF232A3C;
-        int under = worn ? Paper.PINK_LO : onCream ? 0xFF0A0C12 : Paper.BLACK_LO;
-        int off = worn ? 3 : 1;
-        float tilt = 0f;
-        int lift = hover && known ? 1 : 0;
-        String name = "aspect_tile_" + s + "_" + Integer.toHexString(body) + "_" + Integer.toHexString(under) + "_" + off + "_" + tilt;
-        Paper.draw(g, name, "", x - 4, y - 4 - lift, s + 9, s + 9,
-                sh -> sh.layer(Paper.rotRect(s / 2f + 4, s / 2f + 4, s, s, tilt), body, under, off, off));
-        if (!known) {
-            g.drawString(font, "?", x + (s - font.width("?")) / 2 + 1, y + (s - 8) / 2 + 1, onCream ? Paper.INK_SOFT : Paper.ON_BLACK_SOFT, false);
-            return;
+    // 五角 (角は手で少しずつずらす) を行ごとに塗る。rgb は不透明で
+    private static void pentagon(GuiGraphics g, int cx, int cy, int rad, int rgb) {
+        float[] xs = new float[5];
+        float[] ys = new float[5];
+        float top = Float.MAX_VALUE;
+        float bot = -Float.MAX_VALUE;
+        for (int i = 0; i < 5; i++) {
+            double a = Math.toRadians(-90 + 72 * i + ALTAR_TURN[i]);
+            xs[i] = cx + (float) Math.cos(a) * rad * ALTAR_R[i];
+            ys[i] = cy + (float) Math.sin(a) * rad * ALTAR_R[i];
+            top = Math.min(top, ys[i]);
+            bot = Math.max(bot, ys[i]);
         }
+        int c = 0xFF000000 | rgb;
+        for (int y = (int) Math.floor(top); y <= (int) Math.ceil(bot); y++) {
+            float yc = y + 0.5f;
+            float lo = Float.MAX_VALUE;
+            float hi = -Float.MAX_VALUE;
+            for (int i = 0; i < 5; i++) {
+                float x1 = xs[i], y1 = ys[i], x2 = xs[(i + 1) % 5], y2 = ys[(i + 1) % 5];
+                if ((yc >= y1 && yc < y2) || (yc >= y2 && yc < y1)) {
+                    float x = x1 + (yc - y1) / (y2 - y1) * (x2 - x1);
+                    lo = Math.min(lo, x);
+                    hi = Math.max(hi, x);
+                }
+            }
+            if (hi > lo) {
+                g.fill(Math.round(lo), y, Math.round(hi), y + 1, c);
+            }
+        }
+    }
+
+    // まだ見つけていない品 (棚・祠の板の報い): 窪みと小さな菱 (「？」は並ぶとうるさい)
+    static void unknownWell(GuiGraphics g, PlaceSkin sk, int x, int y, int s, boolean hover) {
+        well(g, sk, x + 1, y + 1, s - 2, hover, false);
+        diamond(g, x + s / 2, y + s / 2 + 1, hover ? 2 : 1, 0xFF000000 | (hover ? sk.soft : GearPanel.mixRgb(sk.soft, sk.face, 0.55f)));
+    }
+
+    // 面に彫った窪み (枠・まだ見つけていない品)。deep = 閉じた枠 (一段暗い)。hover なら縁に差し色
+    private static void well(GuiGraphics g, PlaceSkin sk, int x, int y, int s, boolean hover, boolean deep) {
+        int outer = hover ? sk.acc : GearPanel.mixRgb(sk.face, sk.edge, 0.55f);
+        int in = GearPanel.mixRgb(sk.face, sk.edge, deep ? 0.6f : 0.3f);
+        g.fill(x, y, x + s, y + s, 0xFF000000 | outer);
+        g.fill(x + 1, y + 1, x + s - 1, y + s - 1, 0xFF000000 | in);
+        g.fill(x + 1, y + 1, x + s - 1, y + 2, 0xFF000000 | GearPanel.mixRgb(in, sk.edge, 0.5f));
+        g.fill(x + 1, y + s - 1, x + s - 1, y + s, 0xFF000000 | GearPanel.mixRgb(sk.face, 0xFFFFFF, 0.12f));
+    }
+
+    // 品の札 (場所の皮。名残のページ): 皮の札に技の絵。稀さは右上の菱 (レア = 添えの色、エピック = 差し色、レジェンド = 大きな選びの色)。
+    // 付けている品は札の縁を選びの色にして持ち上げ (下に外の線の影)、上の端に差し色の菱を留める
+    static void skinTile(GuiGraphics g, PlaceSkin sk, int x, int y, int s, Aspect a, int lv, boolean hover, boolean worn, int seq) {
+        int lift = worn ? 2 : hover ? 1 : 0;
+        if (lift > 0) {
+            PlaceSkin.rounded(g, x, y + 1, s, s, 3, 0xFF000000 | sk.edge);
+        }
+        sk.card(g, x, y - lift, s, s, worn, hover, 61 + seq);
         int icon = s - 4;
         net.minecraft.world.entity.player.Player me = Minecraft.getInstance().player;
         SkillHud.drawIcon(g, jp.revati.skyabyss.rpg.skill.SkillChanges.icon(me, a.skill()), x + 2, y + 2 - lift, icon);
         SkillHud.changeFrame(g, me, a.skill(), x + 2, y + 2 - lift, icon);
         int r = a.rarity() == Aspect.LEGENDARY ? 3 : 2;
-        int rc = a.rarity() == Aspect.LEGENDARY ? Paper.PINK_HI : a.rarity() == Aspect.RARE ? Paper.GREY : Paper.PINK;
-        diamond(g, x + s - 1, y + 1 - lift, r + 1, Paper.BLACK_LO);
-        diamond(g, x + s - 1, y + 1 - lift, r, rc);
+        int rc = a.rarity() == Aspect.LEGENDARY ? sk.choiceAcc : a.rarity() == Aspect.RARE ? sk.soft : sk.acc;
+        diamond(g, x + s - 2, y + 1 - lift, r + 1, 0xFF000000 | sk.edge);
+        diamond(g, x + s - 2, y + 1 - lift, r, 0xFF000000 | rc);
         if (worn) {
-            diamond(g, x + s / 2, y - 2 - lift, 3, Paper.BLACK_LO);
-            diamond(g, x + s / 2, y - 2 - lift, 2, Paper.PINK_HI);
+            diamond(g, x + s / 2, y - 2 - lift, 3, 0xFF000000 | sk.edge);
+            diamond(g, x + s / 2, y - 2 - lift, 2, 0xFF000000 | sk.acc);
         }
     }
 
-    // Lv の点 (5 つ。持っている Lv だけ桃色)
-    static void paperPips(GuiGraphics g, int x, int y, int w, int lv) {
+    // Lv の点 (5 つ。持っている Lv だけ差し色、残りは面に彫った溝)
+    static void skinPips(GuiGraphics g, PlaceSkin sk, int x, int y, int w, int lv) {
         int step = 4;
         int x0 = x + (w - (Aspects.MAX_LEVEL * step - 1)) / 2;
+        int off = GearPanel.mixRgb(sk.face, sk.edge, 0.5f);
         for (int i = 0; i < Aspects.MAX_LEVEL; i++) {
-            g.fill(x0 + i * step, y, x0 + i * step + 3, y + 2, i < lv ? Paper.PINK : Paper.GREY_LO);
+            g.fill(x0 + i * step, y + 1, x0 + i * step + 3, y + 3, 0xFF000000 | (i < lv ? sk.acc : off));
         }
     }
 

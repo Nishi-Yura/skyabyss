@@ -1,0 +1,49 @@
+{
+  "category": "sub",
+  "order": 425,
+  "giver": "skyabyss:guest_camp_mapmaker",
+  "chapter": "titan_ember",
+  "min_stage": 3,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "kill",
+          "type": "kill",
+          "count": 4,
+          "targets": [
+            "skyabyss:basalt_scorpion"
+          ]
+        },
+        {
+          "id": "sulfur_mine",
+          "type": "signal",
+          "target": "poi:@sulfur_mine",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "give",
+          "item": "minecraft:paper",
+          "count": 1,
+          "token": "side_seki_copy",
+          "name": "item.skyabyss.side.seki_copy",
+          "lore": [
+            "item.skyabyss.side.seki_copy.lore"
+          ]
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 30,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 50
+      }
+    ]
+  }
+}

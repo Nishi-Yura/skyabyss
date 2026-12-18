@@ -1,0 +1,80 @@
+# 骨の王 v2 攻撃（STYLE.md 案 B）のゲーム内の確かめ 2026-12-03
+world mob_box_king_shadow flat
+size 1280 720
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 9.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd skyabyss abyss boss king_shadow 0 - 40 9
+camera 8.5 -58.5 9.0 130 -10
+wait 40
+cmd gamemode survival
+cmd effect give @p minecraft:resistance 120 255 true
+cmd effect give @p minecraft:regeneration 120 255 true
+cmd data merge entity @e[type=!minecraft:player,limit=1,sort=nearest] {NoAI:0b}
+wait 10
+shot a00
+wait 3
+shot a01
+wait 3
+shot a02
+wait 3
+shot a03
+wait 3
+shot a04
+wait 3
+shot a05
+wait 3
+shot a06
+wait 3
+shot a07
+wait 3
+shot a08
+wait 3
+shot a09
+wait 3
+shot a10
+wait 3
+shot a11
+wait 3
+shot a12
+wait 3
+shot a13
+wait 3
+shot a14
+wait 3
+shot a15
+wait 3
+shot a16
+wait 3
+shot a17
+wait 3
+shot a18
+wait 3
+shot a19
+wait 3
+shot a20
+wait 3
+shot a21
+wait 3
+shot a22
+wait 3
+shot a23
+wait 3
+cmd gamemode spectator

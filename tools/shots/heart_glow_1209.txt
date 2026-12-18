@@ -1,0 +1,48 @@
+# 心臓の光る層を弱めた（12/09「めっちゃ光エフェクトやめて、目が痛い」）確かめ: 夜に 4 体の心臓の段 1 と余燼の段 2 を正面から
+# ./gradlew runShots -Pscript=tools/shots/heart_glow_1209.txt
+world heart_glow flat
+size 960 540
+timeout 2400
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set midnight
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -57 17.5 180 2
+waitchunks 300
+wait 60
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd summon skyabyss:stone_whale_heart 0.5 -60 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b,NoAI:1b}
+cmd summon skyabyss:tide_heart 40.5 -60 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b,NoAI:1b}
+cmd summon skyabyss:thunder_wing_heart 80.5 -60 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b,NoAI:1b}
+cmd summon skyabyss:ember_heart 120.5 -60 0.5 {Rotation:[0f,0f],PersistenceRequired:1b,Invulnerable:1b}
+wait 10
+cmd skyabyss cinematic stop
+wait 100
+camera 0.5 -57 17.5 180 2
+wait 20
+shot whale_p1
+camera 40.5 -57 17.5 180 2
+wait 20
+shot tide_p1
+camera 80.5 -57 17.5 180 2
+wait 20
+shot storm_p1
+camera 120.5 -57 17.5 180 2
+wait 20
+shot ember_p1
+cmd attribute @e[type=skyabyss:ember_heart,limit=1] minecraft:generic.max_health base set 1000
+wait 5
+cmd data merge entity @e[type=skyabyss:ember_heart,limit=1] {Health:500f}
+wait 160
+camera 120.5 -57 17.5 180 2
+wait 20
+shot ember_p2

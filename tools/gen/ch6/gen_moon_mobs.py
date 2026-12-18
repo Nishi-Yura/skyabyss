@@ -666,9 +666,17 @@ def stage_atlases(mob, atlas, glow, tex):
         g.save(os.path.join(tex, "%s_%s_glowmask.png" % (mob, tag)))
 
 
+BOX_MODELS = set(l.strip() for l in open(os.path.join(ROOT, "tools", "models", "mob", "box_models.txt"), encoding="utf-8") if l.strip())
+
+
 def install(only=()):
     for mob, opt in CHOICE.items():
         if only and mob not in only:
+            continue
+        # 箱の模型に作り直した敵 (tools/models/mob/box_models.txt) は模型・絵・段の絵・動きを上書きしない
+        # (正本は tools/models/mob/<id>_final.py と tools/sources/mob_box/。段の絵もそこから作る)
+        if mob in BOX_MODELS:
+            print("skip (box model):", mob)
             continue
         stem = "%s_%s" % (mob, opt)
         d = os.path.join(ROUGH, mob, opt)

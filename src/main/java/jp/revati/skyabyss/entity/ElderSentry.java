@@ -87,7 +87,7 @@ public class ElderSentry extends GroundFoe {
     private final List<Vec3> hornSpots = new ArrayList<>();
 
     public ElderSentry(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "elder_sentry", "attack", "charge", "whistle", "stomp", "hurt", "death");
+        super(type, level, "elder_sentry", "attack", "charge", "whistle", "stomp", "hurt", "death", "notice", "fidget");
         this.xpReward = 10;
     }
 

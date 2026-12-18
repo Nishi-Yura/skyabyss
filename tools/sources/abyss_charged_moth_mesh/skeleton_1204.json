@@ -1,0 +1,60 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     2.2,
+     0
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "body",
+    "pivot": [
+     0,
+     2.3,
+     -2.6
+    ]
+   },
+   {
+    "name": "wing_l",
+    "parent": "body",
+    "pivot": [
+     -0.8,
+     2.8,
+     -0.4
+    ]
+   },
+   {
+    "name": "wing_r",
+    "parent": "body",
+    "pivot": [
+     0.8,
+     2.8,
+     -0.4
+    ]
+   },
+   {
+    "name": "abd",
+    "parent": "body",
+    "pivot": [
+     0,
+     1.9,
+     1.6
+    ]
+   }
+  ]
+ }
+}

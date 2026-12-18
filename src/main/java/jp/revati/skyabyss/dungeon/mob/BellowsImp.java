@@ -27,7 +27,7 @@ public class BellowsImp extends ContinentFoe {
 
     public BellowsImp(EntityType<? extends Monster> type, Level level) {
         super(type, level, "bellows_imp", () -> SoundEvents.PIGLIN_AMBIENT, () -> SoundEvents.PIGLIN_HURT, () -> SoundEvents.PIGLIN_DEATH,
-                "breath", "poke", "hurt", "death");
+                "breath", "poke", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

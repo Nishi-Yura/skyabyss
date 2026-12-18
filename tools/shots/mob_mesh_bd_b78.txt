@@ -1,0 +1,34 @@
+# 層の主・歪んだ王の見た目 (docs/design/15 の 9.7)。各型の待機と技の溜め (予告の終わり近く)、王は周 0・1・2。音なし・日本語。
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/abyss_boss_models.txt -PshotsName=abyss_boss_models
+#   → python tools/sheets/abyss_boss_models_sheet.py (docs/review/abyss_boss_models/)
+world mob_mesh_bd_b78 flat
+size 1280 720
+timeout 4000
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -59 9.5 180 -6
+waitchunks 300
+wait 200
+# ---- lord_rib 周 0
+camera 0.5 -59 9.5 180 -6
+wait 10
+cmd skyabyss abyss boss lord_rib 0 - 40 9
+camera 7.2 -58.5 7.2 135 -4
+wait 50
+shot lord_rib_c0_idle
+cmd skyabyss abyss bossdo snuff 50
+wait 42
+shot lord_rib_c0_snuff
+cmd skyabyss abyss bossdo attack 50
+wait 10
+shot lord_rib_c0_attack

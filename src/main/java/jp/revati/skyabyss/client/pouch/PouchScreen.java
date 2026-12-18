@@ -14,7 +14,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import jp.revati.skyabyss.client.ui.Paper;
 
 // 旅袋の画面 (docs/design/22 の 9 章 A つまみ・56 の 4 章)。持ち物 / 旅袋 / 封印の箱 のつまみの二つ目。持ち物と同じ組み方 (client/inventory/GearPanel) で、
 //   左の板: ページの栞 (大事な物・巨神の素材・土地の素材・細工)
@@ -23,10 +22,8 @@ import jp.revati.skyabyss.client.ui.Paper;
 //   右の板: 重ねた品の説明 (名前・数・使い方)、心臓の遺物の釦
 // 枠の並び (pouch/PouchLayout) は幅 176 の升目のまま、真ん中の板に置く
 public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements jp.revati.skyabyss.client.ui.TextBounded {
-    private static final int TEXT = 0xFF000000 | Golden.TEXT;
-    private static final int DIM = 0xFF000000 | Paper.ON_BLACK_SOFT;
-    private static final int GOLD = 0xFF000000 | Paper.ON_BLACK_PINK;
-    private static final int OK = 0xFF000000 | Paper.ON_BLACK_HI;
+    // 皮 (色・面の材料) は自分の立つ場所で替わる (client/ui/PlaceSkin.here。持ち物 ID と同じ箱とつまみ)
+    private jp.revati.skyabyss.client.ui.PlaceSkin skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
     static final int CORE_H = PouchLayout.H;
     private static final Golden.Box LEFT = GearPanel.left(CORE_H);
     private static final Golden.Box RIGHT = GearPanel.right(CORE_H);
@@ -56,7 +53,36 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
             menu.slots.get(i).x = at[0] + DX;
             menu.slots.get(i).y = at[1] + DY;
         }
-        GearPanel.addTabs(this::addRenderableWidget, () -> leftPos, () -> topPos, 1);
+        skin = jp.revati.skyabyss.client.ui.PlaceSkin.here();
+        GearPanel.addTabs(this::addRenderableWidget, () -> leftPos, () -> topPos, 1, () -> skin);
+    }
+
+    // 撮影用: 皮を替える (client/dev/ShotRunner の shopskin)
+    public void showSkin(String key) {
+        skin = jp.revati.skyabyss.client.ui.PlaceSkin.of(key);
+    }
+
+    private int ink() {
+        return 0xFF000000 | skin.ink;
+    }
+
+    private int soft() {
+        return 0xFF000000 | skin.soft;
+    }
+
+    private int acc() {
+        return 0xFF000000 | skin.acc;
+    }
+
+    private int ok() {
+        return 0xFF000000 | skin.choiceAcc;
+    }
+
+    // 世界は見せたまま、少しだけ沈める (持ち物 ID と同じ)
+    @Override
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        g.fill(0, 0, width, height, 0x40080A10);
+        renderBg(g, partialTick, mouseX, mouseY);
     }
 
     // ---------------------------------------------------------------- 描く
@@ -98,7 +124,7 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
         int y = topPos;
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
-        GearPanel.panels(g, CORE_H);
+        GearPanel.panels(g, CORE_H, skin);
         g.pose().popPose();
         if (minecraft == null || minecraft.player == null) {
             return;
@@ -134,8 +160,8 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
             frame(g, sx, sy, usable ? 2 : n > 0 ? 1 : 0);
             if (usable && QuickCard.isPinned(e.id())) {
                 // 札に置いた印 (角の金の点)
-                g.fill(sx - 1, sy - 1, sx + 2, sy, GOLD);
-                g.fill(sx - 1, sy - 1, sx, sy + 2, GOLD);
+                g.fill(sx - 1, sy - 1, sx + 2, sy, acc());
+                g.fill(sx - 1, sy - 1, sx, sy + 2, acc());
             }
             if (n <= 0) {
                 if (seen(e)) {
@@ -143,17 +169,17 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
                     g.renderItem(new ItemStack(e.item()), sx, sy);
                     g.fill(sx, sy, sx + 16, sy + 16, 0xC80F121A);
                 } else {
-                    g.drawString(font, "?", sx + 8 - font.width("?") / 2, sy + 4, 0xFF000000 | Paper.ON_BLACK_DIM, false);
+                    g.drawString(font, "?", sx + 8 - font.width("?") / 2, sy + 4, soft(), false);
                 }
             }
         }
     }
 
     // 品の枠 (16 角の品の左上から)。state 0 空 / 1 持っている (空色の縁) / 2 使える道具 (金の縁)
-    private static void frame(GuiGraphics g, int x, int y, int state) {
-        Golden.slot(g, x - 1, y - 1, 18);
+    private void frame(GuiGraphics g, int x, int y, int state) {
+        GearPanel.slot(g, skin, x - 1, y - 1);
         if (state > 0) {
-            Paper.edge(g, x - 1, y - 1, x + 17, y + 17, state == 2 ? GOLD : 0xFF3A4054);
+            GearPanel.slotEdge(g, x - 1, y - 1, state == 2 ? skin.acc : GearPanel.mixRgb(skin.face, skin.ink, 0.35f));
         }
     }
 
@@ -181,14 +207,14 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
             if (label.page() != menu.page()) {
                 continue;
             }
-            g.drawString(font, Component.translatable("skyabyss_pouch.category." + label.category().id), label.x() + DX, label.y() + DY, Paper.ON_BLACK_HI, false);
+            g.drawString(font, Component.translatable("skyabyss_pouch.category." + label.category().id), label.x() + DX, label.y() + DY, acc(), false);
         }
         if (menu.page() == PouchConfig.Page.PARTS) {
-            g.drawString(font, Component.translatable("skyabyss_pouch.category.parts"), PouchLayout.X0 + DX, PouchLayout.TOP + DY, Paper.ON_BLACK_HI, false);
+            g.drawString(font, Component.translatable("skyabyss_pouch.category.parts"), PouchLayout.X0 + DX, PouchLayout.TOP + DY, acc(), false);
         }
         if (menu.spareCount() > 0 && menu.page() == PouchConfig.Page.KEEP) {
             int[] at = menu.layout().spareLabel();
-            g.drawString(font, Component.translatable("skyabyss_pouch.category.spare"), at[0] + DX, at[1] + DY, Paper.ON_BLACK_HI, false);
+            g.drawString(font, Component.translatable("skyabyss_pouch.category.spare"), at[0] + DX, at[1] + DY, acc(), false);
         }
         renderInfo(g);
     }
@@ -214,21 +240,21 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
         PouchData d = Pouch.data(minecraft.player);
         int n = d.count(e.id());
         if (!seen(e)) {
-            g.drawString(font, Component.translatable("skyabyss_pouch.screen.unknown"), INFO_X, y1, DIM, false);
-            wrap(g, Component.translatable("skyabyss_pouch.screen.unknown_hint"), y2, 4, DIM);
+            g.drawString(font, Component.translatable("skyabyss_pouch.screen.unknown"), INFO_X, y1, soft(), false);
+            wrap(g, Component.translatable("skyabyss_pouch.screen.unknown_hint"), y2, 4, soft());
             return;
         }
         Component count = Component.translatable("skyabyss_pouch.screen.count", n, e.limit());
-        int y = wrap(g, e.item().getDescription(), y1, 3, n > 0 ? GOLD : DIM);
-        g.drawString(font, count, INFO_X, y, n > 0 ? TEXT : DIM, false);
+        int y = wrap(g, e.item().getDescription(), y1, 3, n > 0 ? acc() : soft());
+        g.drawString(font, count, INFO_X, y, n > 0 ? ink() : soft(), false);
         y += Golden.ROW;
         Component hint;
-        int color = DIM;
+        int color = soft();
         if (n <= 0) {
             hint = Component.translatable("skyabyss_pouch.screen.missing");
         } else if (e.item() instanceof PouchUsable) {
             hint = Component.translatable("skyabyss_pouch.screen.use_key", PouchClient.USE_KEY.getTranslatedKeyMessage());
-            color = OK;
+            color = ok();
         } else if (e.withdrawable() && menu.withdrawAllowed()) {
             hint = Component.translatable("skyabyss_pouch.screen.withdraw_on");
         } else {
@@ -236,7 +262,7 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
         }
         y = wrap(g, hint, y, 4, color);
         if (n > 0 && e.item() instanceof PouchUsable) {
-            wrap(g, Component.translatable(QuickCard.isPinned(e.id()) ? "skyabyss_pouch.screen.unpin" : "skyabyss_pouch.screen.pin"), y, 2, DIM);
+            wrap(g, Component.translatable(QuickCard.isPinned(e.id()) ? "skyabyss_pouch.screen.unpin" : "skyabyss_pouch.screen.pin"), y, 2, soft());
         }
     }
 
@@ -251,7 +277,7 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
     }
 
     private void drawWrapped(GuiGraphics g, Component line, int y) {
-        wrap(g, line, y, 9, DIM);
+        wrap(g, line, y, 9, soft());
     }
 
     private PouchEntries.Entry hoveredEntry() {
@@ -322,15 +348,13 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
             boolean on = p == menu.page();
             Golden.Box b = bookmark(p);
             Golden.Box at = new Golden.Box(x + b.x(), y + b.y(), b.w(), b.h());
-            if (on) {
-                Golden.selected(g, at);
-            } else if (at.contains(mouseX, mouseY)) {
-                g.fill(at.x(), at.y(), at.right(), at.bottom(), 0x18FFFFFF);
+            if (on || at.contains(mouseX, mouseY)) {
+                skin.card(g, at.x(), at.y(), at.w(), at.h(), on, !on, 71 + p.ordinal());
             }
             g.renderItem(new ItemStack(bookmarkIcon(p)), at.x() + 5, at.y() + 2);
-            g.drawString(font, Component.translatable("skyabyss_pouch.page." + p.id), at.x() + 26, Golden.textY(at.y(), at.h()), on ? Paper.ON_BLACK_PINK : Paper.ON_BLACK_SOFT, false);
+            g.drawString(font, Component.translatable("skyabyss_pouch.page." + p.id), at.x() + 26, Golden.textY(at.y(), at.h()), on ? acc() : soft(), false);
             if (pageFresh(p)) {
-                g.fill(at.right() - 6, at.y() + 9, at.right() - 3, at.y() + 12, 0xFF000000 | Paper.ON_BLACK_HI);
+                g.fill(at.right() - 6, at.y() + 9, at.right() - 3, at.y() + 12, ok());
             }
         }
     }

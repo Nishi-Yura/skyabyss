@@ -3,7 +3,6 @@ package jp.revati.skyabyss.titan.dungeon;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.zip.GZIPInputStream;
 
 import jp.revati.skyabyss.SkyAbyss;
 import net.minecraft.core.BlockPos;
@@ -45,7 +44,7 @@ public final class WhaleShape {
             if (raw == null) {
                 throw new IllegalStateException("whale.bin is missing");
             }
-            DataInputStream in = new DataInputStream(new GZIPInputStream(raw, 1 << 16));
+            DataInputStream in = new DataInputStream(jp.revati.skyabyss.util.Packed.open(raw));
             byte[] magic = new byte[4];
             in.readFully(magic);
             if (!new String(magic, java.nio.charset.StandardCharsets.US_ASCII).equals("TBT1")) {

@@ -423,8 +423,15 @@ public final class Ch2GroundSelfTest {
                 Quests.forceStage(p, "main_tide");
             }
             Quests.poll(p, false);
-            // 支度の段は一本ずつ順に: 噂のあとは塩の道だけ。メインは「支度」の段で待つ
-            check(QuestLog.of(p).entry(Ch2Ground.Q_SALT) != null, Ch2Ground.Q_SALT + " did not start after Isana's sea rumor");
+            // 土地のメイン (docs/design/42 の 2 章): 噂のあとは「渡し場の灯」、済むと塩の道
+            check(QuestLog.of(p).entry("ch2/harbor_light") != null && QuestLog.of(p).entry(Ch2Ground.Q_SALT) == null,
+                    "ch2/harbor_light should start after Isana's sea rumor and come before the salt road");
+            finish(p, "ch2/harbor_light");
+            Quests.poll(p, false);
+            // 支度の段は一本ずつ順に: 渡し場の灯のあとは塩の道だけ。メインは「支度」の段で待つ
+            check(QuestLog.of(p).entry(Ch2Ground.Q_SALT) != null, Ch2Ground.Q_SALT + " did not start after the ferry light");
+            // 網干し小屋 (渡し守が舟を貸す。跡地への道の途中) は塩の道と同時に開く
+            check(QuestLog.of(p).entry("ch2/torn_nets") != null, "ch2/torn_nets did not open with the salt road");
             check(QuestLog.of(p).entry(Ch2Ground.Q_BOAT) == null, Ch2Ground.Q_BOAT + " should wait for the salt road");
             check("prepare".equals(stageId(p, "main_tide")), "main_tide should wait on the prepare stage (" + stageId(p, "main_tide") + ")");
             // 塩の道: 標 5 (人ごとに一度ずつ) → 蔵の刻み + 番人
@@ -504,5 +511,11 @@ public final class Ch2GroundSelfTest {
             return e != null && e.done ? "done" : "";
         }
         return def.stages().get(e.stage).id();
+    }
+    // 土地のメインを段ごとに進めて終える (中身は gen_land_mains.py と ch2 の頼みのデータ)
+    private static void finish(net.minecraft.server.level.ServerPlayer p, String id) {
+        for (int i = 0; i < 12 && QuestLog.of(p).entry(id) != null && !QuestLog.of(p).entry(id).done; i++) {
+            Quests.forceStage(p, id);
+        }
     }
 }

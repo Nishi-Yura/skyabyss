@@ -386,6 +386,7 @@ public final class TitanLoot {
             }
             if (fragment) {
                 Notice.unlock(player, "message.skyabyss.fragment_received");
+                jp.revati.skyabyss.story.FragmentPull.received(player);   // 二つ目なら引き合う演出 (14 の 3.8)
             }
             Notice.gainLog(player, "message.skyabyss.boss_reward");
             Notice.gainItems(player, items, rewardLine(items));

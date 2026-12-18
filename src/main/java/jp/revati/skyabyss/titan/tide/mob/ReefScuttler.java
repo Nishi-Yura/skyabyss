@@ -59,7 +59,7 @@ public class ReefScuttler extends TideMob {
     }
 
     public ReefScuttler(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "reef_scuttler", "attack");
+        super(type, level, "reef_scuttler", "attack", "notice", "fidget");
         this.xpReward = 3;
     }
 

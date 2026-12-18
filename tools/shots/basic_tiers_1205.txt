@@ -1,0 +1,48 @@
+# 通常攻撃の段の形を並べて撮る (2026-12-05): 色が職ごとに一つで、段が上がるほど豪華になるかを見る
+# bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/basic_tiers_1205.txt -PshotsName=basic_tiers
+world basic_tiers flat
+size 1280 720
+timeout 1200
+render 6
+clouds off
+guiscale 2
+cmd time set noon
+cmd gamerule doWeatherCycle false
+cmd weather clear
+cmd gamemode spectator
+cmd gamerule doMobLoot false
+camera 0.5 -60 0.5 0 0
+hud off
+cmd skyabyss cinematic stop
+waitchunks
+chat clear
+wait 400
+fov 60
+# 呪術師の呪印 段 0〜4 (左から右へ。本番の大きさ 1)
+cmd kill @e[type=!player]
+wait 10
+cmd skyabyss dev prop sk_hex_0 rise 6.5 -60 8.5 300 1
+cmd skyabyss dev prop sk_hex_1 rise 3.5 -60 8.5 300 1
+cmd skyabyss dev prop sk_hex_2 rise 0.5 -60 8.5 300 1
+cmd skyabyss dev prop sk_hex_3 rise -2.5 -60 8.5 300 1
+cmd skyabyss dev prop sk_hex_4 rise -5.5 -60 8.5 300 1
+camera 0.5 -59.6 -2.5 0 2
+wait 30
+shot hex_tiers
+camera 0.5 -60 3.5 0 25
+wait 10
+shot hex_tiers_top
+# 魔法使いの魔弾 段 0〜4 (本番の大きさ 1.5)
+cmd kill @e[type=!player]
+wait 10
+cmd skyabyss dev prop sk_bolt_0 rise 4.5 -59 4.5 300 1.5
+cmd skyabyss dev prop sk_bolt_1 rise 2.5 -59 4.5 300 1.5
+cmd skyabyss dev prop sk_bolt_2 rise 0.5 -59 4.5 300 1.5
+cmd skyabyss dev prop sk_bolt_3 rise -1.5 -59 4.5 300 1.5
+cmd skyabyss dev prop sk_bolt_4 rise -3.5 -59 4.5 300 1.5
+camera 0.5 -60.6 0.5 0 0
+wait 30
+shot bolt_tiers
+camera 4.5 -60.6 2.5 50 0
+wait 10
+shot bolt_tiers_side

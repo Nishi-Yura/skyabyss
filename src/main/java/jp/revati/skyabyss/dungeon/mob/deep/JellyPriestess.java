@@ -29,7 +29,7 @@ public class JellyPriestess extends DungeonBoss {
 
     public JellyPriestess(EntityType<? extends Monster> type, Level level) {
         super(type, level, "jelly_priestess", () -> SoundEvents.CONDUIT_AMBIENT, () -> SoundEvents.SLIME_HURT, () -> SoundEvents.CONDUIT_DEACTIVATE,
-                "lash", "rain", "pulse", "intro", "scream", "hurt", "death");
+                "lash", "rain", "pulse", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -1,0 +1,72 @@
+# circuit_stake h1205: lowpoly mesh check
+world mob_mesh_lords flat
+size 1280 720
+timeout 1800
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 41 12.5 180 -6
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 41 12.5 180 -6
+wait 10
+cmd fill -24 39 -24 24 39 24 minecraft:grass_block
+wait 10
+cmd summon skyabyss:circuit_stake 0.5 40 3.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}
+cmd summon minecraft:zombie -3.5 40 2.5 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}
+camera 0.5 40.88 14.5 180 -4
+wait 60
+shot h1205_day_front
+camera 8.4 40.88 11.4 135 -4
+wait 12
+shot h1205_day_side
+camera -10.5 40.88 3.5 270 -4
+wait 12
+shot h1205_day_side2
+camera 0.5 40.88 -7.5 0 -4
+wait 12
+shot h1205_day_back
+camera 0.5 -55.2 7.0 180 4
+wait 10
+shot h1205_day_head
+camera 0.5 41.38 29.9 180 -2
+wait 10
+shot h1205_mid
+cmd time set midnight
+camera 0.5 40.88 14.5 180 -4
+wait 30
+shot h1205_night_front
+cmd time set noon
+camera 8.4 40.88 11.4 135 -4
+wait 10
+shot h1205_idle0
+wait 15
+shot h1205_idle1
+wait 15
+shot h1205_idle2
+wait 15
+shot h1205_idle3
+wait 15
+camera 8.4 40.88 11.4 135 -4
+wait 20
+cmd skyabyss dev anim @e[type=!minecraft:player,type=!minecraft:zombie] hurt
+wait 6
+shot h1205_anim_hurt_6
+wait 6
+shot h1205_anim_hurt_12
+wait 8
+shot h1205_anim_hurt_20
+wait 40

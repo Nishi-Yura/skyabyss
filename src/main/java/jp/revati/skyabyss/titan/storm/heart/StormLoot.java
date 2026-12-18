@@ -228,6 +228,7 @@ public final class StormLoot {
             hooks(player);
             if (fragment) {
                 Notice.unlock(player, "message.skyabyss.fragment_received");
+                jp.revati.skyabyss.story.FragmentPull.received(player);   // 二つ目なら引き合う演出 (14 の 3.8)
             }
             Notice.narrate(player, "message.skyabyss.storm_heart.reward");
             Notice.gainItems(player, items, TitanLoot.rewardLine(items));

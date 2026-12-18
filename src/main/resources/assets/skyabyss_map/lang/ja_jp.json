@@ -45,11 +45,16 @@
   "gui.skyabyss.map.layer.foes": "名のある敵",
   "gui.skyabyss.map.layer.circuits": "巡り路・旗",
   "gui.skyabyss.map.layer.fishing": "釣り場",
-  "gui.skyabyss.map.layer.roads": "道",
   "gui.skyabyss.map.layer.pins": "ピン",
   "gui.skyabyss.map.layer_hide": "クリックで「%s」を隠す",
   "gui.skyabyss.map.layer_show": "クリックで「%s」を出す",
   "map.skyabyss.mark.pin": "ピン",
   "map.skyabyss.mark.pin_remove": "ホイール押し・Shift＋クリックで外す",
-  "map.skyabyss.mark.pin_mate": "%s のピン"
+  "map.skyabyss.mark.pin_mate": "%s のピン",
+  "gui.skyabyss.map.found": "見つけた %s%%",
+  "gui.skyabyss.map.picked": "選んだ印",
+  "gui.skyabyss.map.pick_hint": "地図の印に指を置く",
+  "gui.skyabyss.map.offshore": "海の上",
+  "gui.skyabyss.map.hint_pin": "Shift + 左: ピン",
+  "gui.skyabyss.map.hint_zoom": "ホイール: 寄せる・引く"
 }

@@ -1,0 +1,41 @@
+# ダンジョンの主専用の攻撃の形 2 組目 14 種 (12/09。combat/prop/AttackProps.BOSS_KINDS の第 2 陣)
+# ./gradlew runShots -Pscript=tools/shots/dungeon_props_1209b.txt
+world dungeon_props_b flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set 18000
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd fill -26 -61 -14 26 -61 14 minecraft:smooth_basalt
+hud off
+fov 60
+cmd kill @e[type=!minecraft:player]
+camera minecraft:overworld 0.5 -51 18 180 26
+waitchunks
+wait 30
+cmd skyabyss dev prop octo_column rise -21 -60 -4 200
+cmd skyabyss dev prop lizard_crystal rise -15 -60 -4 200
+cmd skyabyss dev prop temple_coral rise -9 -60 -4 200
+cmd skyabyss dev prop ice_lord_spike rise -3 -60 -4 200
+cmd skyabyss dev prop wyrm_pillar rise 3 -60 -4 200
+cmd skyabyss dev prop owl_talon rise 9 -60 -4 200
+cmd skyabyss dev prop toad_bubble rise 15 -60 -4 200
+cmd skyabyss dev prop hermit_shell rise 21 -60 -4 200
+cmd skyabyss dev prop octo_ink fall -18 -60 5 6 10 200
+cmd skyabyss dev prop ice_lord_icicle fall -12 -60 5 6 10 200
+cmd skyabyss dev prop wyrm_fire fall -6 -60 5 6 10 200
+cmd skyabyss dev prop jelly_orb fall 0 -60 5 6 10 200
+cmd skyabyss dev prop owl_feather fall 6 -60 5 6 10 200
+cmd skyabyss dev prop hermit_orb fall 12 -60 5 6 10 200
+wait 6
+shot falling
+wait 18
+shot settled

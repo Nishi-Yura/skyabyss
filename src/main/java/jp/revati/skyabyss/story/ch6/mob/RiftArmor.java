@@ -22,7 +22,7 @@ public class RiftArmor extends RiftMob {
     public static final double DMG = 9;
 
     public RiftArmor(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "swing", "hurt", "death");
+        super(type, level, ID, "swing", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

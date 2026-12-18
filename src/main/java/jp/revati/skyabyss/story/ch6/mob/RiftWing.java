@@ -33,7 +33,7 @@ public class RiftWing extends RiftMob {
     private int diving;
 
     public RiftWing(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "dive", "hurt", "death");
+        super(type, level, ID, "dive", "hurt", "death", "notice", "fidget");
         this.xpReward = 12;
         setNoGravity(true);
     }

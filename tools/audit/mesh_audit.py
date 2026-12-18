@@ -16,7 +16,8 @@
            (手前の面が抜けていて中が見えている所。骨ごとに数える)
 関節 (親子の骨):
   detach       子の面が親の体積にまったく埋まっていない (休めの姿勢、またはアニメの最大回転で親から離れる)
-  shallow      子の面のうち親に付け根に近い 200 点のうち埋まっている点が 5% 未満 / 埋まりが max(0.15, 子の大きさの 2.5%) より浅い (回転で隙間ができやすい)
+  shallow      子の面のうち親に付け根に近い 200 点のうち埋まっている点が 5% 未満 / 埋まりが max(0.15, 子の大きさの 2.5%) より浅い (回転で隙間ができやすい)。
+               埋まりは「付け根の 200 点」と「支点から max(3, 大きさの 25%) 以内の点」の深いほう
   (pivot-out   子の回転軸が親の体積の外。情報として出すだけで、失敗にはしない。関節の玉 (mesh_close.joint_ball) は pivot が中心なので回しても形が変わらない)
 アニメの回転幅は animations/**.animation.json から読む (数値のキーフレームと molang の式を標本化)。
 
@@ -58,7 +59,14 @@ GEO_LIMIT = 0.002    # キューブ geo の光線 2000 本のうち裏面が先�
 HINGE_ONLY = set()
 # 浮いて回る飾り (メッシュ名, 骨): 宙の粒・輪・籠の中の目・頭の上の印・杭の冠。親から離れて動くのが形なので付け根を見ない (issue #16)
 FLOATERS = {("light_swarm", "ring_t"), ("moon_core", "ring_b"), ("stray_wisp", "mote_a"), ("stray_wisp", "mote_b"), ("lamp_eye", "eye"),
-            ("tower_eye", "eye"), ("tower_master", "sigil"), ("circuit_stake", "crown")}
+            ("tower_eye", "eye"), ("tower_master", "sigil"), ("circuit_stake", "crown"), ("crystal_eye", "ring")}  # 目のまわりを回る浮く結晶の輪
+FLOATERS |= {("fallen_plume", "quills"), ("full_keeper", "sw_orbring0"), ("full_keeper", "sw_orbring1")}  # 羽のまわりを回る羽根の矢・満月の珠のまわりを回る銀の輪
+# 骨の王: 背の肋の扇と浮く腕は設定どおり離れて浮く（12/04）
+FLOATERS |= {("king_bone_c%d" % c, n) for c in range(3) for n in ["arm_l", "arm_r"] + ["sw_rib%d" % i for i in range(10)]}
+FLOATERS |= {("king_salt_c%d" % c, n) for c in range(3) for n in ["arm_l", "arm_r", "fore_l", "fore_r", "crown"]}  # 浮く手と頭の上を回る晶の冠
+# 岩鯨の心臓: 殻の板・継ぎ目の光・鉢の板は肉のまわりに浮いて開く殻（支点は心臓の中心、12/06）
+FLOATERS |= {("stone_whale_heart_p%d" % s, n) for s in (1, 2, 3) for n in ["plate_%d" % i for i in range(8)] + ["seam_%d" % i for i in range(8)] + ["crack_%d" % i for i in range(8)] + ["bowl_%d" % i for i in range(8)] + ["bowl_seam_%d" % i for i in range(8)]}
+FLOATERS |= {("ember_heart_p%d" % s, n) for s in (1, 2, 3) for n in ("crust", "drips", "ash_shell")}  # 心臓を包む殻の板と垂れる熔岩（板の根は心臓に沈むが、殻の形は付け根の 200 点の深さで測れない）
 SEE_LIMIT = 0.002    # 裏面透けの画素が全体の 0.2% を超えたらゲートの失敗 (重なった面の z 競合の数画素は許す)
 
 
@@ -430,6 +438,8 @@ def anim_ranges(mesh_name):
     """メッシュ名 -> {骨: [(min,max)*3]}。対応する animation.json が無ければ空。"""
     base = re.sub(r"_(far|mid)$", "", re.sub(r"_p[123]$", "", mesh_name))
     cands = [mesh_name, base, base.replace("_heart", "_heart")]
+    if mesh_name.startswith("abyss_") and re.search(r"_s[23]$", mesh_name):
+        cands.append(mesh_name[:-1] + "1")  # 深淵の敵は段 1〜3 で段 1 のアニメを共有する
     out = {}
     for sub in ("entity", "gear", "armor"):
         for cn in cands:
@@ -529,6 +539,13 @@ def joint_check(bones, mesh_name):
         buried = inside(cs)
         frac0 = float(buried.mean())
         depth0 = float(depth_in(cs[buried], None, None, psamp).max()) if buried.any() else 0.0
+        # 付け根の 200 点だけだと深さは 200 番目の距離を超えない（大きな部品が親に沿うと実際より浅く出る）。
+        # 回転で隙間が開くのは支点のまわりなので、支点から max(3, 部品の大きさの 25%) 以内の埋まった点の深さも見る
+        near = cs_full[np.linalg.norm(cs_full - b.pivot, axis=1) < max(3.0, 0.25 * ext)]
+        if len(near):
+            nb = inside(near)
+            if nb.any():
+                depth0 = max(depth0, float(depth_in(near[nb], None, None, psamp).max()))
         rng = rng_all.get(n)
         worst = None
         if rng:

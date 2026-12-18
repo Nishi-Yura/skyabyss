@@ -172,6 +172,7 @@ public final class BurnDraw {
     }
 
     public static int style(String kind) {
+        kind = jp.revati.skyabyss.combat.prop.AttackProps.baseKind(kind);
         if (kind.startsWith("area_")) {
             // 主の範囲攻撃の一区画 (AreaFx): 敵の棘と同じ動き
             return STYLE_FOESPIKE;

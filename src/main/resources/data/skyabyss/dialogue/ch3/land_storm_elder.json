@@ -1,0 +1,35 @@
+{
+  "npc": "skyabyss:guest_storm_elder",
+  "extends": true,
+  "entries_first": true,
+  "entries": [
+    {
+      "node": "ch3m_e1",
+      "if": {
+        "type": "quest",
+        "quest": "ch3/kite_village",
+        "is": "active",
+        "stage": "elder"
+      }
+    }
+  ],
+  "nodes": {
+    "ch3m_e1": {
+      "face": "grave",
+      "next": "ch3m_e2"
+    },
+    "ch3m_e2": {
+      "face": "grave",
+      "next": "ch3m_e3"
+    },
+    "ch3m_e3": {
+      "face": "neutral",
+      "options": [
+        {
+          "id": "ok",
+          "goto": "end"
+        }
+      ]
+    }
+  }
+}

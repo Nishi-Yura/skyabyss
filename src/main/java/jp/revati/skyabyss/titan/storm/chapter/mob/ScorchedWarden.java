@@ -79,7 +79,7 @@ public class ScorchedWarden extends FeatherWarden {
     private Vec3 leapTo = Vec3.ZERO;
 
     public ScorchedWarden(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "scorched_warden", "attack", "struck", "ring", "leap", "crouch", "dive", "stunned");
+        super(type, level, "scorched_warden", "attack", "struck", "ring", "leap", "crouch", "dive", "stunned", "notice", "fidget");
         this.xpReward = 10;
     }
 

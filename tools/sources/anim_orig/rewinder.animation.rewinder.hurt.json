@@ -1,0 +1,38 @@
+{
+ "animation_length": 0.22,
+ "bones": {
+  "body": {
+   "rotation": {
+    "0.00": [
+     0,
+     0,
+     0
+    ],
+    "0.06": [
+     0,
+     0,
+     10
+    ],
+    "0.22": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "sw_gear0": {
+   "rotation": [
+    0,
+    0,
+    "query.anim_time * -70"
+   ]
+  },
+  "sw_gear1": {
+   "rotation": [
+    0,
+    0,
+    "query.anim_time * 95"
+   ]
+  }
+ }
+}

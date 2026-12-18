@@ -92,15 +92,17 @@ def staff_hold(ctx, p, s, grip_y, v_g, lean=0.0):
     return _display(L, U * c + F * sn, (0, grip_y), s, v_g)
 
 
-def bow_hold(ctx, p, s, grip, v_g, yaw=0.0):
-    """弓: 縦に立てて、弦が手前 (射手の側)・腹が前。yaw 度だけ腹を内側 (左) へ向ける (一人称で弓の横姿が見えるように)。"""
+def bow_hold(ctx, p, s, grip, v_g, yaw=0.0, roll=0.0):
+    """弓: 縦に立てて、弦が手前 (射手の側)・腹が前。yaw 度だけ腹を内側 (左) へ向ける (一人称で弓の横姿が見えるように)。
+    roll 度だけ、前の軸まわりに上の端を内側 (一人称では画面の中ほど) へ倒す (バニラの弓のように斜めに持つ)。"""
     if ctx == "tp":
         F, U = _axes(p)
     else:
         F, U = _unit((0, 0, -1)), _unit((0, 1, 0))
     L = np.cross(F, U)
     c, sn = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
-    return _display(F * c - L * sn, U, grip, s, v_g)
+    R = Rot.from_rotvec(np.radians(roll) * F).as_matrix()
+    return _display(R @ (F * c - L * sn), R @ U, grip, s, v_g)
 
 
 # 槍は休んでいるとき、穂先を水平から TP_PITCH / FP_PITCH 度だけ起こす (縦から 40 度ほど。横すぎたので起こした)
@@ -112,6 +114,8 @@ def _fwd(p, tps, fps, gy, pitch=FP_PITCH, tp_pitch=TP_PITCH):
 
 
 BOW_GRIP = (5.0, 8.2)
+# 弓の一人称: 30 度倒し、握りを画面の下の端より上へ (2026-12-06「弓の 1 人称での位置がおかしい」: 縦に立ったまま握りが画面の下に沈んでいた。4 案を撮って A)
+BOW_FP_ROLL, BOW_FP_Y = 30.0, 4.5
 
 # 武器ごとの持ち方: (三人称, 一人称)。右手の値
 HELD = {
@@ -143,9 +147,9 @@ HELD = {
 BOWS = ("thunder_wing_bow", "abyss_storm_bow", "whale_bow", "tide_bow", "ember_bow", "shrine_bow", "abyss_whale_bow", "abyss_tide_bow",
         "abyss_ember_bow", "abyss_depth_bow", "whale_rib_longbow", "tide_coral_bow", "storm_gale_bow", "ember_flare_bow", "moon_waning_bow", "moon_starfall_bow")
 for _bow in BOWS:
-    HELD[_bow] = (bow_hold("tp", 18, 1.2, BOW_GRIP, (0, 0, 1.0)), bow_hold("fp", 0, 0.7, BOW_GRIP, (0.2, 1.4, 0.0), 30))
+    HELD[_bow] = (bow_hold("tp", 18, 1.2, BOW_GRIP, (0, 0, 1.0)), bow_hold("fp", 0, 0.7, BOW_GRIP, (0.2, BOW_FP_Y, 0.0), 30, BOW_FP_ROLL))
     for _n in range(3):
-        HELD[f"{_bow}_pulling_{_n}"] = (bow_hold("tp", 90, 1.2, BOW_GRIP, (0, 0, 1.0)), bow_hold("fp", 0, 0.7, BOW_GRIP, (-0.4, 1.4, 0.0), 20))
+        HELD[f"{_bow}_pulling_{_n}"] = (bow_hold("tp", 90, 1.2, BOW_GRIP, (0, 0, 1.0)), bow_hold("fp", 0, 0.7, BOW_GRIP, (-0.4, BOW_FP_Y, 0.0), 20, BOW_FP_ROLL))
 
 
 SOLVED = {"captain_pike", "tide_shell_trident", "coral_harpoon", "warden_glaive", "thrall_poker", "abyss_bell_staff", *BOWS,
@@ -158,7 +162,7 @@ def left_of(d, item=None):
     鏡に映した武器は、刃の面 (斜めの対称面) についても映したものと同じ形なので、モデルを z 軸まわりに -90 度回した値になる。
     つまり左手は rotation の z だけ -90 する (バニラの [0,-90,55] / [0,90,-55] のように対にしない)。"""
     m = copy.deepcopy(d)
-    if item in SOLVED:
+    if item in SOLVED or (item and "bow" in item):
         m["rotation"] = [d["rotation"][0], -d["rotation"][1], -d["rotation"][2]]
         return m
     m["rotation"] = [d["rotation"][0], d["rotation"][1], d["rotation"][2] - 90]
@@ -167,6 +171,7 @@ def left_of(d, item=None):
 
 # 鉤や腕が片側へ張り出した呪術師の杖。そのまま持つと張り出し (鉤と鈴) が体の外 (一人称では画面の右の外) を向く。
 # 羊飼いの杖のように張り出しを前へ向ける: 一人称・三人称とも y を 90 度回す (右手 +90、左手 -90)。11-13
+# 2026-12-06: 手で組んだ呪術師の品 (鈴杖・香炉・トーテム) は全部この向き (ファイルの終わりで足す。ユーザー「前の方が正しい。他の物も」)
 # 祠の鈴杖は install_starter_weapons.py が同じ値を書く
 HEAD_FORWARD = ("shrine_bell_staff", "ember_censer_bell_staff", "tide_surf_bell_staff", "whale_deep_bell_staff",
                 "whale_bell_staff", "wild_calming_censer", "wild_mourning_bell_staff", "storm_thunder_bell_staff", "ember_censer")
@@ -230,33 +235,37 @@ def shield_display(name, current):
 
 def main():
     check = "--check" in sys.argv
+    only = {a for a in sys.argv[1:] if not a.startswith("--")}   # 名前を挙げたら、その品 (と弓の引きの段) だけ書く
+
+    def picked(n):
+        return not only or n in only or n.rsplit("_pulling_", 1)[0] in only
     bad = []
-    for name in (n for n in (*HEAD_FORWARD, *FP_LIFT) if n not in HELD):
+    for name in (n for n in (*HEAD_FORWARD, *FP_LIFT) if n not in HELD and picked(n)):
         path = MODELS / f"{name}.json"
         data = json.loads(path.read_text(encoding="utf-8"))
-        new = adjust_fp(name, data["base"]["display"])
-        if new != data["base"]["display"]:
+        new = adjust_fp(name, data.get("base", data)["display"])
+        if new != data.get("base", data)["display"]:
             bad.append(name)
             if not check:
-                data["base"]["display"] = new
+                data.get("base", data)["display"] = new
                 path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    for name in SHIELD_FP:
+    for name in (n for n in SHIELD_FP if picked(n)):
         path = MODELS / f"{name}.json"
         data = json.loads(path.read_text(encoding="utf-8"))
-        new = shield_display(name, data["base"]["display"])
-        if new != data["base"]["display"]:
+        new = shield_display(name, data.get("base", data)["display"])
+        if new != data.get("base", data)["display"]:
             bad.append(name)
             if not check:
-                data["base"]["display"] = new
+                data.get("base", data)["display"] = new
                 path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    for item in HELD:
+    for item in (n for n in HELD if picked(n)):
         path = MODELS / f"{item}.json"
         data = json.loads(path.read_text(encoding="utf-8"))
-        new = display_for(item, data["base"]["display"])
-        if new != data["base"]["display"]:
+        new = display_for(item, data.get("base", data)["display"])
+        if new != data.get("base", data)["display"]:
             bad.append(item)
             if not check:
-                data["base"]["display"] = new
+                data.get("base", data)["display"] = new
                 path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(("differs: " if check else "updated: ") + ", ".join(bad) if bad else "ok (nothing to change)")
     if check and bad:
@@ -304,6 +313,16 @@ for _w in _wild.WEAPONS:
         for _n in range(3):
             if f"{_like}_pulling_{_n}" in HELD:
                 HELD[f"{_w['id']}_pulling_{_n}"] = HELD[f"{_like}_pulling_{_n}"]
+
+# 手で組んだ x32 の弓で、上の表にないもの (神器・塔・深淵の追加など) も同じ持ち方
+_m = json.loads((ROOT / "tools/models/x32/manifest.json").read_text(encoding="utf-8"))
+for _id, _r in _m.items():
+    if _r["kind"] in ("bow", "longbow") and _id not in HELD:
+        HELD[_id] = HELD["thunder_wing_bow"]
+        for _n in range(3):
+            HELD[f"{_id}_pulling_{_n}"] = HELD["thunder_wing_bow_pulling_0"]
+HEAD_FORWARD = HEAD_FORWARD + tuple(sorted(_id for _id, _r in _m.items()
+                                           if _r["kind"] in ("bell", "censer", "totem") and _id not in HEAD_FORWARD))
 
 
 if __name__ == "__main__":

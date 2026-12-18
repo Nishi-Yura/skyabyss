@@ -152,6 +152,11 @@ public final class MusicDirector {
         return out;
     }
 
+    // 心臓 (か心臓の番人) のボスの帯が出ているか。順路の目的の帯が「心臓を止めよう」に変わる合図
+    public static boolean heartBarShown(Minecraft mc) {
+        return "heart".equals(bossTrack(mc));
+    }
+
     // 巨神の心臓 4 つと、深淵の心臓の番人
     static boolean isHeart(String key) {
         return key.endsWith("_heart") || key.endsWith("heart_warden");

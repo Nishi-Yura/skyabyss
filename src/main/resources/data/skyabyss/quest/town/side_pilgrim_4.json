@@ -1,0 +1,71 @@
+{
+  "category": "sub",
+  "order": 413,
+  "giver": "skyabyss:guest_camp_pilgrim",
+  "chapter": "titan_whale",
+  "min_stage": 0,
+  "stages": [
+    {
+      "id": "go",
+      "objectives": [
+        {
+          "id": "carry",
+          "type": "condition",
+          "if": {
+            "type": "item",
+            "item": "minecraft:gold_nugget",
+            "count": 1,
+            "token": "side_pilgrim_bell"
+          }
+        },
+        {
+          "id": "cityview_tree",
+          "type": "signal",
+          "target": "poi:@cityview_tree",
+          "party": false
+        }
+      ],
+      "do": [
+        {
+          "type": "take",
+          "item": "minecraft:gold_nugget",
+          "count": 1,
+          "token": "side_pilgrim_bell"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_camp_pilgrim",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 2,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 80
+      },
+      {
+        "item": "minecraft:paper",
+        "count": 1,
+        "token": "side_pilgrim_tag",
+        "name": "item.skyabyss.side.pilgrim_tag",
+        "lore": [
+          "item.skyabyss.side.pilgrim_tag.lore"
+        ]
+      },
+      {
+        "item": "skyabyss:box_rare_1",
+        "count": 1
+      }
+    ]
+  }
+}

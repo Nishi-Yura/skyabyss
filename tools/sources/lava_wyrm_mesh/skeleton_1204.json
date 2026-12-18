@@ -1,0 +1,114 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "body",
+    "parent": "root",
+    "pivot": [
+     0,
+     6,
+     2
+    ]
+   },
+   {
+    "name": "neck",
+    "parent": "body",
+    "pivot": [
+     0,
+     10,
+     -13
+    ]
+   },
+   {
+    "name": "neck2",
+    "parent": "neck",
+    "pivot": [
+     0,
+     28,
+     -15
+    ]
+   },
+   {
+    "name": "head",
+    "parent": "neck2",
+    "pivot": [
+     0,
+     46,
+     -16
+    ]
+   },
+   {
+    "name": "jaw",
+    "parent": "head",
+    "pivot": [
+     0,
+     44.5,
+     -18
+    ]
+   },
+   {
+    "name": "frill_l",
+    "parent": "neck2",
+    "pivot": [
+     3,
+     38.5,
+     -12.5
+    ]
+   },
+   {
+    "name": "frill_r",
+    "parent": "neck2",
+    "pivot": [
+     -3,
+     38.5,
+     -12.5
+    ]
+   },
+   {
+    "name": "seg1",
+    "parent": "body",
+    "pivot": [
+     11.9081,
+     8.7985,
+     8.199
+    ]
+   },
+   {
+    "name": "seg2",
+    "parent": "seg1",
+    "pivot": [
+     -6.3562,
+     6.3608,
+     12.3724
+    ]
+   },
+   {
+    "name": "seg3",
+    "parent": "seg2",
+    "pivot": [
+     -8.8779,
+     6.7223,
+     -4.3326
+    ]
+   },
+   {
+    "name": "seg4",
+    "parent": "seg3",
+    "pivot": [
+     4.2181,
+     7.6585,
+     -6.8834
+    ]
+   }
+  ]
+ }
+}

@@ -94,7 +94,7 @@ public class FounderBoss extends CloudMob {
 
     public FounderBoss(EntityType<? extends Monster> type, Level level) {
         super(type, level, ID, "thrust", "sweep", "dash", "listen", "counter", "sing", "spin", "leap", "moon", "beat", "lid", "split", "call",
-                "kneel", "hurt", "death");
+                "kneel", "hurt", "death", "notice", "fidget");
         this.xpReward = 400;
         setPersistenceRequired();
     }

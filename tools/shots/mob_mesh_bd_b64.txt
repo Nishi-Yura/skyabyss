@@ -1,0 +1,96 @@
+# 箱の模型を撮る（tools/models/mob/mob_shots.py が書いた）: thunder_wolf tide_beckoner
+world shots flat
+size 1280 720
+timeout 1500
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 40
+cmd skyabyss cinematic stop
+close
+cmd weather clear
+cmd gamemode spectator
+cmd fill -30 -61 -30 30 -61 30 minecraft:calcite destroy
+fov 50
+hud off
+chat clear
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:thunder_wolf 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 2.89 -59.76 3.45 140 12
+waitchunks
+wait 80
+chat clear
+shot thunder_wolf_day_front
+camera minecraft:overworld -4.57 -60.24 -0.00 -90 6
+wait 20
+shot thunder_wolf_day_side
+camera minecraft:overworld 4.57 -60.24 -0.00 90 6
+wait 20
+shot thunder_wolf_day_side2
+camera minecraft:overworld 2.89 -59.76 -3.45 40 12
+wait 20
+shot thunder_wolf_day_back
+camera minecraft:overworld 1.19 -60.19 2.86 150 8
+wait 20
+shot thunder_wolf_day_head
+camera minecraft:overworld -4.57 -60.24 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] bite
+wait 6
+shot thunder_wolf_bite_06
+wait 6
+shot thunder_wolf_bite_12
+wait 4
+shot thunder_wolf_bite_16
+wait 30
+cmd skyabyss dev anim @e[tag=anim] howl
+wait 12
+shot thunder_wolf_howl_12
+wait 30
+cmd time set 18000
+camera minecraft:overworld 2.89 -59.76 3.45 140 12
+wait 40
+shot thunder_wolf_night_front
+cmd kill @e[type=!minecraft:player,distance=..60]
+cmd summon skyabyss:tide_beckoner 0 -60 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b,Tags:["anim"]}
+cmd time set 6000
+camera minecraft:overworld 12.57 -54.86 14.99 140 12
+waitchunks
+wait 80
+chat clear
+shot tide_beckoner_day_front
+camera minecraft:overworld -19.89 -56.93 -0.00 -90 6
+wait 20
+shot tide_beckoner_day_side
+camera minecraft:overworld 19.89 -56.93 -0.00 90 6
+wait 20
+shot tide_beckoner_day_side2
+camera minecraft:overworld 12.57 -54.86 -14.99 40 12
+wait 20
+shot tide_beckoner_day_back
+camera minecraft:overworld 2.97 -57.38 7.55 150 8
+wait 20
+shot tide_beckoner_day_head
+camera minecraft:overworld -19.89 -56.93 -0.00 -90 6
+wait 20
+cmd skyabyss dev anim @e[tag=anim] slam_raise
+wait 6
+shot tide_beckoner_slam_raise_06
+wait 6
+shot tide_beckoner_slam_raise_12
+wait 8
+shot tide_beckoner_slam_raise_20
+wait 30
+cmd skyabyss dev anim @e[tag=anim] beckon
+wait 8
+shot tide_beckoner_beckon_08
+wait 8
+shot tide_beckoner_beckon_16
+wait 30
+cmd time set 18000
+camera minecraft:overworld 12.57 -54.86 14.99 140 12
+wait 40
+shot tide_beckoner_night_front
+quit

@@ -42,7 +42,7 @@ public class ShadowStitcher extends MoonMob {
     private int flinch;
 
     public ShadowStitcher(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "reach", "attack", "exposed", "hurt", "death");
+        super(type, level, ID, "reach", "attack", "exposed", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

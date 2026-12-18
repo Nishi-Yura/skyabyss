@@ -1,0 +1,51 @@
+{
+ "c0": {
+  "bones": [
+   {
+    "name": "root",
+    "parent": null,
+    "pivot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "cage",
+    "parent": "root",
+    "pivot": [
+     0,
+     22,
+     0
+    ]
+   },
+   {
+    "name": "eye",
+    "parent": "cage",
+    "pivot": [
+     0,
+     22,
+     0
+    ]
+   },
+   {
+    "name": "shutter_l",
+    "parent": "cage",
+    "pivot": [
+     0,
+     22,
+     0
+    ]
+   },
+   {
+    "name": "shutter_r",
+    "parent": "cage",
+    "pivot": [
+     0,
+     22,
+     0
+    ]
+   }
+  ]
+ }
+}

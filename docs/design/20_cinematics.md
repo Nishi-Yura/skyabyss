@@ -229,6 +229,5 @@
   - 渡るとき: 順路の部屋から次へ運ばれるとき・深淵の門・月の門。目の前に開いて画面を覆い（`fx/RiftPayload.LEAD` = 26 tick）、覆った中で運ばれ、まぶたが閉じるように細くなって新しい場所が見える。運ぶ側はその間だけ待つ（試験の偽の人だけなら待たない）。
 - **光線と溜め**（`client/combat/AttackLightFx`）: 溜めが GATHER の技は、予告のあいだ光の筋が体の外から技の元へ吸い込まれ、元が明るくなる。運びが BEAM の技は放つと芯の白い光の帯（6 tick 満ちて 8 tick で薄れる。床から出る範囲の模型の上を通す）。振り回しは元から先端への帯と通った跡の弧。
 - **当たりの輪**: 心臓・領域の技と心臓のあとの主の技が当たった瞬間、床を走って広がる二重の輪と、床が一瞬明るむ光。
-- **核の光**（`client/fx/CoreGlowFx`）: 崩れている間（崩しゲージが割れて傷が大きく通る時）だけ、心臓の核の骨を追うにじみと回る十字の光の筋が出る。ふだんは光らない。殻の外までにじむ（ブロックの壁の向こうでは描かない）。確かめは `tools/shots/light_fx_room.txt`（天井の低い閉じた部屋。`/skyabyss dev force <心臓> BREAK` で崩す）。
 - **軌道の線**: 月の主（技の動作の始まりを `fx/OrbitCuePayload` で知らせる）と塔の主（予告から）の足もとに、三本の輪が向きを違えて回る。弧の進む先が明るく、放つ瞬間に外へ散る。
 - 撮影: `python -I tools/gen/shots/gen_light_fx_shots.py` → `./gradlew runShots -Pscript=tools/shots/light_fx.txt` → `python -I tools/sheets/light_fx_sheet.py`（`docs/review/light_fx/final.png`）。台本の `rift pass|world|freeze|clear` と `lightring` で単独に出せる。

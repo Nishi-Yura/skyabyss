@@ -31,6 +31,8 @@ rot, S, loop, once, kf, bone, wjson, ev = M.rot, M.S, M.loop, M.once, M.kf, M.bo
 hurt_bones, death_bones, strip_empty_bones = M.hurt_bones, M.death_bones, M.strip_empty_bones
 
 A = os.path.join(ROOT, "src", "main", "resources", "assets", "skyabyss")
+_BOXLIST = os.path.join(ROOT, "tools", "models", "mob", "box_models.txt")
+BOX_MODELS = set(l.strip() for l in open(_BOXLIST, encoding="utf-8")) if os.path.exists(_BOXLIST) else set()
 AF = os.path.join(ROOT, "src", "main", "resources", "assets", "skyabyss_finale")
 ROUGH = os.path.join(ROOT, "docs", "review", "cloud_roughs")
 
@@ -676,8 +678,49 @@ def circuit_stake():
 
 ANIMS["circuit_stake"] = circuit_stake
 # 塔の側の目と落ちる月 (2026-11-02 に自前の形。骨は灯守の目・巡礼者の月と同じ名前なので、動きはそのまま借りる)
-ANIMS["tower_eye"] = lamp_eye
-ANIMS["tower_moon"] = pilgrim_moon
+# クリップの頭は借りた種の名前のままだと Java (animation.tower_eye.*) から引けないので付け替える (12/05)
+def _renamed(fn, old, new):
+    return lambda: {k.replace("animation." + old + ".", "animation." + new + ".", 1): v for k, v in fn().items()}
+
+
+def _tower_eye():
+    # 待機 180 秒・歩き 18 秒の輪 (揺れの 22/30/40・60/80°/秒がちょうど何周かで戻る。8 秒・4 秒だと継ぎ目で跳んだ。12/05)
+    d = _renamed(lamp_eye, "lamp_eye", "tower_eye")()
+    d["animation.tower_eye.idle"]["animation_length"] = 180.0
+    d["animation.tower_eye.walk"]["animation_length"] = 18.0
+    return d
+
+
+ANIMS["tower_eye"] = _tower_eye
+def _spin_by_age(d):
+    """月の Y・時計の Z の回転を体の年齢 (query.life_time) で回す (12/05)。待機は年齢×速さ、ほかの動きの回転のキーは
+    「年齢×速さ + もとの角度」にするので、待機と動きを行き来しても、輪の継ぎ目でも向きが跳ばない。tools/models/mob/anims/tower_moon.py も使う"""
+    spin = {"moon": (1, 5), "clock": (2, -40)}
+    for cid, a in d.items():
+        for bone, (ax, rate) in spin.items():
+            r = a.get("bones", {}).get(bone, {}).get("rotation")
+            if r is None:
+                continue
+            age = "query.life_time * %g" % rate
+            if isinstance(r, list):
+                r[ax] = age
+                continue
+            for k in r.values():
+                v = k["vector"] if isinstance(k, dict) else k
+                if isinstance(v[ax], (int, float)):
+                    v[ax] = "%s %s %g" % (age, "-" if v[ax] < 0 else "+", abs(v[ax]))
+    return d
+
+
+def _tower_moon():
+    # 待機・歩きは 72 秒の輪 (揺れの 20/25/30°/秒がちょうど何周かで戻る)。月と時計の回転は年齢で回す (_spin_by_age)
+    d = _renamed(pilgrim_moon, "pilgrim_moon", "tower_moon")()
+    for c in ("idle", "walk"):
+        d["animation.tower_moon." + c]["animation_length"] = 72.0
+    return _spin_by_age(d)
+
+
+ANIMS["tower_moon"] = _tower_moon
 
 # 段の割れ目の色 (無ければ朝の光)
 CRACK = {"circuit_stake": (198, 160, 255, 255)}
@@ -713,6 +756,8 @@ def stage_atlases(mob, atlas, glow, tex):
 def install(only=()):
     for mob, opt in CHOICE.items():
         if only and mob not in only:
+            continue
+        if mob in BOX_MODELS:  # 箱の模型に作り直した敵（tools/models/mob/box_models.txt）は絵も段の絵も入れ直さない
             continue
         stem = "%s_%s" % (mob, opt)
         d = os.path.join(ROUGH, mob, opt)

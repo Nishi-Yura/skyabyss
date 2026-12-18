@@ -1,0 +1,49 @@
+{
+  "category": "sub",
+  "order": 426,
+  "giver": "skyabyss:guest_camp_mapmaker",
+  "chapter": "titan_ember",
+  "min_stage": 3,
+  "start_when": {
+    "type": "quest",
+    "quest": "town/side_seki_2",
+    "is": "done"
+  },
+  "stages": [
+    {
+      "id": "fort",
+      "objectives": [
+        {
+          "id": "furnaceguard_fort",
+          "type": "signal",
+          "target": "poi:@furnaceguard_fort",
+          "party": false
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "objectives": [
+        {
+          "id": "hand",
+          "type": "signal",
+          "target": "town_hand:guest_camp_mapmaker",
+          "party": false
+        }
+      ]
+    }
+  ],
+  "reward": {
+    "xp": 30,
+    "items": [
+      {
+        "item": "skyabyss:bell_coin",
+        "count": 140
+      },
+      {
+        "item": "skyabyss:box_rare_3",
+        "count": 1
+      }
+    ]
+  }
+}

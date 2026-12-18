@@ -1,0 +1,38 @@
+# UI ラフの背景 (12/01): 町の人の前で画面を閉じた素の絵 (店主が立っている所)。land_mains の世界を使う
+# SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_world_bg.txt -PshotsName=land_mains
+world land_mains continent
+size 1600 900
+timeout 900
+guiscale 4
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd gamemode adventure
+cmd time set noon
+cmd weather clear
+cmd effect give @s night_vision 1800 0 true
+hud off
+cmd spreadplayers 1330 165 0 3 false @s
+wait 100
+waitchunks 400
+cmd skyabyss cinematic stop
+close
+cmd skyabyss dev talk "skyabyss:guest_tide_lightkeeper"
+wait 20
+close
+wait 6
+shot bg_keeper
+cmd spreadplayers -1180 -95 0 3 false @s
+wait 60
+waitchunks 400
+cmd skyabyss dev talk "skyabyss:guest_storm_hutkeeper"
+wait 20
+close
+wait 6
+shot bg_hutkeeper
+cmd skyabyss dev talk "skyabyss:guest_storm_elder"
+wait 20
+close
+wait 6
+shot bg_elder
+quit

@@ -37,6 +37,11 @@ public final class TownClient {
                 ObjectiveStrip.targets = id -> {
                     // 町の頼みの行き先と、頼みの「頼んだ人・土地」(クエスト/giver。town/RegionErrandSpots)
                     BlockPos p = id.startsWith("town/") || id.endsWith("/giver") ? spot(id) : null;
+                    if (p == null && (id.startsWith("ch2/") || id.startsWith("ch3/") || id.startsWith("ch4/"))) {
+                        // 二〜四章の土地の頼み (docs/design/42 の 2 章): 章の地上の標 (塩の道の標など) が先、無ければ名のある場所と町の人
+                        BlockPos site = previous == null ? null : previous.apply(id);
+                        return site != null ? site : spot(id);
+                    }
                     return p != null || previous == null ? p : previous.apply(id);
                 };
             });

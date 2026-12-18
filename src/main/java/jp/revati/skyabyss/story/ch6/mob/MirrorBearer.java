@@ -34,7 +34,7 @@ public class MirrorBearer extends MoonMob {
     private Vec3 beamDir = Vec3.ZERO;
 
     public MirrorBearer(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "aim", "beam", "attack", "hide", "unhide", "hurt", "death");
+        super(type, level, ID, "aim", "beam", "attack", "hide", "unhide", "hurt", "death", "notice", "fidget");
         this.xpReward = 14;
     }
 

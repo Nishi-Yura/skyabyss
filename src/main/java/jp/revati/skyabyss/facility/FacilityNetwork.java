@@ -78,13 +78,19 @@ public final class FacilityNetwork {
     }
 
     // sold = 売った品の控え (SoldLog。「買い戻す」つまみ。coins = 買い戻す値)
-    public record ShopView(String shop, String title, int coins, List<GoodView> goods, List<SellView> sells, List<SellView> sold) implements CustomPacketPayload {
+    // place = 場所の皮 (facility/ShopPlace。client/ui/PlaceSkin のキー)、npc = 店主の実体の番号 (-1 = なし。名前と吹き出しの向きに使う)
+    public record ShopView(String shop, String title, int coins, List<GoodView> goods, List<SellView> sells, List<SellView> sold, String place, int npc)
+            implements CustomPacketPayload {
         public ShopView(String shop, String title, int coins, List<GoodView> goods, List<SellView> sells) {
-            this(shop, title, coins, goods, sells, List.of());
+            this(shop, title, coins, goods, sells, List.of(), "capital", -1);
         }
 
         public ShopView withSold(List<SellView> sold) {
-            return new ShopView(shop, title, coins, goods, sells, sold);
+            return new ShopView(shop, title, coins, goods, sells, sold, place, npc);
+        }
+
+        public ShopView withPlace(String place, int npc) {
+            return new ShopView(shop, title, coins, goods, sells, sold, place, npc);
         }
 
         public static final Type<ShopView> TYPE = typeOf("shop_view");
@@ -122,6 +128,8 @@ public final class FacilityNetwork {
                         buf.writeVarInt(s.coins());
                         buf.writeVarInt(s.have());
                     }
+                    buf.writeUtf(p.place);
+                    buf.writeVarInt(p.npc + 1);
                 },
                 buf -> {
                     String shop = buf.readUtf();
@@ -152,7 +160,9 @@ public final class FacilityNetwork {
                     for (int i = 0; i < o; i++) {
                         sold.add(new SellView(buf.readVarInt(), ItemStack.OPTIONAL_STREAM_CODEC.decode(buf), buf.readVarInt(), buf.readVarInt()));
                     }
-                    return new ShopView(shop, title, coins, goods, sells, sold);
+                    String place = buf.readUtf();
+                    int npc = buf.readVarInt() - 1;
+                    return new ShopView(shop, title, coins, goods, sells, sold, place, npc);
                 });
 
         @Override

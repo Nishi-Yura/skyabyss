@@ -38,7 +38,7 @@ public class MistBird extends CloudMob {
     private int diving;
 
     public MistBird(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "dive", "hurt", "death");
+        super(type, level, ID, "dive", "hurt", "death", "notice", "fidget");
         this.xpReward = 12;
         setNoGravity(true);
     }
@@ -67,8 +67,8 @@ public class MistBird extends CloudMob {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level().isClientSide || diving > 0) {
-            return;
+        if (level().isClientSide || diving > 0 || getTags().contains("anim")) {
+            return; // 撮影の台本で呼んだものは動かさない
         }
         // 漂う: 獲物 (いなければ自分) の足もとの地面から HOVER の高さ、獲物のまわり 6 を回る
         LivingEntity tg = getTarget();

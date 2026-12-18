@@ -90,7 +90,7 @@ public class TownGuideScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Paper.dim(g, width, height);
+        jp.revati.skyabyss.client.ui.PickStage.dim(g, width, height);
     }
 
     @Override
@@ -173,7 +173,7 @@ public class TownGuideScreen extends Screen {
         if (shown != null) {
             // 乗せた行 (なければ案内中の行) のひとことを、右の欄の手引きの下に
             int dy = hy + 6;
-            jp.revati.skyabyss.client.ui.Plate.rule(g, LedgerStage.INDEX_X - 4, dy - 4, LedgerStage.INDEX_W + 8);
+            LedgerStage.skin().groove(g, LedgerStage.INDEX_X - 4, dy - 4, LedgerStage.INDEX_W + 8);
             g.drawString(font, Component.translatable("gui.skyabyss.town_guide.place." + shown.id()), LedgerStage.INDEX_X + 2, dy + 2, FacilityUi.GOLD, false);
             dy += 15;
             for (net.minecraft.util.FormattedCharSequence l : font.split(Component.translatable("gui.skyabyss.town_guide.place." + shown.id() + ".desc"), LedgerStage.INDEX_W - 4)) {
@@ -194,7 +194,7 @@ public class TownGuideScreen extends Screen {
 
     private void button(GuiGraphics g, int x, int y, Component label, int mx, int my) {
         boolean hover = mx >= x && mx < x + BTN_W && my >= y && my < y + BTN_H;
-        Paper.button(g, font, x, y, BTN_W, BTN_H, label, false, Paper.state(true, hover));
+        LedgerStage.skin().button(g, font, x, y, BTN_W, BTN_H, label, true, hover, false, 9);
     }
 
     @Override

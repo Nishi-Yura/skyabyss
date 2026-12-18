@@ -30,7 +30,7 @@ public class PushStone extends MoonMob {
     static final int CHARGE = 20;
 
     public PushStone(EntityType<? extends Monster> type, Level level) {
-        super(type, level, ID, "charge", "push", "hurt", "death");
+        super(type, level, ID, "charge", "push", "hurt", "death", "notice", "fidget");
         this.xpReward = 12;
         setNoGravity(true);
     }

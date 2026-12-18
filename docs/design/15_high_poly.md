@@ -233,6 +233,8 @@ gear の作り（`tools/rough/hp_gear.py`、取り込み `tools/install/install_
 
 手に持つときも、GUI（インベントリ）以外は立体を使う（`neoforge:separate_transforms` の base = 立体、gui = 32x32 の平面）。立体は低ポリメッシュ（4.6.2）。一人称・三人称・ほかのプレイヤーから見た姿・地面・頭・額縁の全部が同じ立体になる。
 
+一人称の決まり（持ち方の表は `tools/lib/weapon_display.py`）: 弓はすべて同じ持ち方で、上の端を画面の内側へ 30 度倒し、握りを画面の下の端より上に置く（構えも引きの 3 段も）。引いている間は、引きの模型の弦の頂点（握りの高さ）にバニラの矢の絵をつがえて描く（`WeaponItemRenderer.drawArrow`。矢を持っていなくても描く）。呪術師の品（鈴杖・香炉・トーテム）は一人称・三人称とも頭を前へ向ける（`HEAD_FORWARD`。y を 90 度）。魔法使いの杖は頭を横へ見せる。
+
 | 武器 | 種類 | 持ち方（三人称） | 振りの動き |
 | --- | --- | --- | --- |
 | 鯨骨の大剣 | 大剣 | バニラの剣と同じ向き、大きめ（1.2 倍） | 両手で頭の上まで振りかぶり、斜めに断ち下ろす。体を前へ倒す |
@@ -272,7 +274,7 @@ gear の作り（`tools/rough/hp_gear.py`、取り込み `tools/install/install_
 
 仕組み（コードは `client/weapon/WeaponItemRenderer`。メッシュの読み込みと焼きは 9 章の `LowPolyMeshes`・`LowPolyMesh` をそのまま使う）:
 
-- item モデル（`models/item/<id>.json`）の base は `builtin/entity`（display と粒子の絵だけ）、gui は 32x32 の平面（`perspectives`）。base のときだけ `IClientItemExtensions#getCustomRenderer`（`BlockEntityWithoutLevelRenderer`）が呼ばれてメッシュを描く。振りの動き・構え・弓の反動の拡張と同じ拡張に同居。盾は構えを変えず（バニラの盾の構え、構え中は `coral_shield_blocking` の display）メッシュだけ差し替える
+- item モデル（`models/item/<id>.json`）は `builtin/entity`（display と粒子の絵だけ）。持ち物の欄（gui）も平らな絵を持たず、どの視点も `IClientItemExtensions#getCustomRenderer`（`BlockEntityWithoutLevelRenderer`）がメッシュを描く。欄では模型の外接箱を測って欄いっぱいに収める（`client/item/GearFit`）。振りの動き・構え・弓の反動の拡張と同じ拡張に同居。盾は構えを変えず（バニラの盾の構え、構え中は `coral_shield_blocking` の display）メッシュだけ差し替える
 - 置き方: item モデルの原点は block の角で、メッシュは x = 0, z = 0 が中心なので +0.5 ブロック（元の item モデルの 8）。`LowPolyMesh` は geo 向けに x を反転して焼くので、描くとき `scale(-1, 1, 1)` で戻す。元のボクセルは盾以外すべて z 軸まわり -45 度（中心 8,8,8）に傾けていて、display はその前提の値なので、メッシュ（刃を立てて作ってある）も同じだけ傾ける（盾は傾けない）。y の高さと握りは元のまま
 - アセット: `lowpoly/items/<id>/<段>[_pullN].json`、`textures/lowpoly/items/<id>/<段>[_pullN][_plus5|_plus10]_atlas.png`（光る画像は `..._atlas_glow.png` = `*_glowmask.png` の白い画素にアトラスの色を載せたもの）。入れ方は `python tools/install/install_lowpoly_weapons.py`（入力 `docs/review/lowpoly_roughs/weapons_final/<id>/`。何度でも流せる）。base の書き換えと、元のボクセルの `models/item_voxel/` への退避も同じスクリプト
 - 弓の引き: 一人称は自分、三人称は `RenderLivingEvent` の間だけ入れる生き物（`WeaponItemRenderer.holder`）から取る（モデルを替えずに段だけ変える）
@@ -628,6 +630,6 @@ gear の作り（`tools/rough/hp_gear.py`、取り込み `tools/install/install_
 - **重さ**: CPU 側の時間は、体のモブ 1 体あたり約 0.1〜0.25 ms（GPU）。CPU の描き方では大蛇 1 体で約 5 ms。
 - **切り替え**: `SplatGpu.enabled`（GPU / CPU）。台本では `splat gpu|cpu`。撮影の台本は `tools/shots/splat_pilot.txt`（大蛇・姿勢・GPU/CPU の重さ）、`splat_fight.txt`（戦闘中・被弾・倒れ）、`splat_all_sample.txt`・`splat_all_sample2.txt`（敵・NPC・防具・一人称の武器・落ちた品・持ち物の画面）、`splat_gui_helm.txt`（持ち物の画面の兜）。
 - **無くしたもの**: 光の重ね描きの層（光る点が自分で光る）、点の模型での武器の輝き（foil）と神器の脈打つ光（x32 の立方体の模型には残る。4.6.2）、元のキューブへの切り替え、骨ごとの箱のデバッグ表示。
-- **持ち物の欄の絵と模型**: 欄の絵 (`textures/item/<id>.png`、32x32) は模型に合わせる (模型が正しい)。比べの一覧は `python -I tools/gen/splat/icon_vs_model.py` → `docs/review/icon_vs_model/sheet_NN.png` (左が欄の絵、右が点の模型)。ずれていた品は `python -I tools/gen/splat/icon_from_model.py <id> ...` (または `--list`) が、メッシュを少し斜め上からの正面で描いて 32x32 に縮め、上と左の縁を明るく・下と右の縁を暗くして縁取りを付けて描き直す。基本の向きで欄の半分も埋まらない品は、斜めの向きから欄をよく埋める向きを選び、目で選んだ向きは `VIEW_OF` に書く（杖は武器と同じ斜め、細い羽は斜め、離れた肩当ては斜め上から）。欄で白っぽい品が紫に見えるのは、輝き（foil）の品のエンチャントの光 (`--dry` で前後の比べだけ)。描き直した品の一覧は `MISMATCH`。
+- **持ち物の欄の見た目**: 武器・防具は欄でも 3D の模型をそのまま描く（2026-12-06）。品の絵（`textures/item/<id>.png`）は持たない。武器は `WeaponItemRenderer`、防具は `ArmorItemRenderer`（各防具の `GeoRenderProvider#getGeoItemRenderer`。着た姿と同じ模型を、その部位だけ立ち姿で少し斜めから）。どちらも `GearFit` が欄いっぱいに収める。新しい武器・防具の item モデルは `python -I tools/dev/gear_3d_icons.py --apply` で 3D の形に直し、品の絵を消す。装身具（`models/item_flat` のある品）は平らな絵のまま。
 - **見直し**: `python -I tools/gen/splat/audit_auto.py` が全部の模型を自動変換と同じやり方で点にして、一覧 `docs/review/splat_audit/sheet_NN.png` と数字 `audit.csv`（点の数・透明で捨てた割合・真っ黒の割合・光る割合・絵が無い）を書く（約 40 分）。疑わしいものの近くの絵は `tools/shots/splat_audit.txt`。
 - **未確認**: シェーダー Mod（Iris など）との相性。点は独自のシェーダーで直に描くので、影の描画などに映らないおそれがある。
