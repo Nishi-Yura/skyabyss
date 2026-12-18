@@ -553,7 +553,7 @@ Lore.state(player).has("chapter1/heart_stilled");         // 記されている�
 
 ## 未決
 
-[00](00_decisions_needed.md) の 27。
+なし。
 
 ---
 

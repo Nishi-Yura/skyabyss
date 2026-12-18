@@ -8,6 +8,20 @@ from sitelib import REPO, T, page, sec
 def changelog():
     # 版ごとの主な変更（試遊の確かめ順と docs/review の記録から）。古い版は要点だけ残す。
     ver = [
+        ("v1.1.8", "2026-12-18", [
+            ("敵・ボス・王・NPC の体をすべて低ポリの模型に作り直し、気づき・仕草・被弾の動きを手で付けました。敵の武器は別の模型になりました。巨神の心臓 12 体とペット・乗り物 11 体も作り直し、ボスには専用の技の形 45 種が入りました。",
+             "Every foe, boss, king and NPC is rebuilt as a low-poly model with hand-made notice, idle and hit animations, and foes hold their weapons as separate models. The 12 titan hearts and 11 pets and mounts are rebuilt too, and bosses get 45 signature attack shapes."),
+            ("敵にレベルと個体差が付き、頭の上の帯は銅の札に、ボスバーには Lv の札が出ます。群れの頭は少し強く、塔・月の再戦・深淵の層の主もレベルを合わせます。",
+             "Foes have levels and individual variation; the bar above their heads is a copper plate and the boss bar shows a level tag. Pack leaders are a little stronger, and the tower, moon rematches and abyss layer lords scale to your level."),
+            ("クエストを見直しました。二〜四章のメインは土地の中で終わり、一章には土地のメインが 5 本、土地ごとのサイドの頼みが 5 つの連なりで 17 本入りました。「倒そう」の敵は近くに先に出るので待ちません（昼だけ出る敵は昼に出ます）。地図のピンは帯の目的と追っているサイドの頼みだけです。",
+             "Quests are reworked: chapter 2-4 main quests stay inside their land, chapter 1 gets five land quests, and 17 side quests in five chains are added across the lands. Foes for slaying objectives now appear nearby first, so there is no waiting (day-only foes appear in the day). The map shows only the band's objective and the tracked side quest."),
+            ("武器と防具は持ち物の欄でも 3D の模型で見えます。弓は 1 人称で斜めに構えて矢をつがえます。技の属性の名札が付き、傷の数字は属性の色と記号で出ます。技の木の星座は描いた線だけで買えます。",
+             "Weapons and armor show as 3D models in inventory slots. Bows are held at a slant in first person and nock an arrow when drawn. Skills get element tags and damage numbers show the element's colour and mark. The skill tree constellation is bought along its drawn lines only."),
+            ("巨神の背: 余燼の煙突の根元にアーチを開け、心臓の帯が出ると目的が「心臓を止めよう」になります。天の鍵の二つ目の欠片を受け取ると引き合う演出が出ます。",
+             "Titan backs: an arch opens at the foot of the ember chimney, and the objective becomes \"Stop the heart\" once the heart bar appears. Receiving the second sky key shard plays a pull-together scene."),
+            ("サーバーが止まる重い所を直し、jar を軽くしました。大陸の場所を動かしたので、前の世界は開いたときに地上を作り直します（クエスト・持ち物・見つけた場所はそのまま）。",
+             "Server freezes from heavy spots are fixed and the jar is lighter. Some continent places moved, so older worlds rebuild the overworld when opened (quests, items and found places stay)."),
+        ]),
         ("v1.1.7", "2026-11-30", [
             ("野と旅の防具 12 組と古兵・深淵潜りの防具を組み直し、角ばった兜の形を変え、無地だった脚・靴・胴に飾りを足しました。ヒロイック・エピックの武器 6 品にも飾りが付きました。",
              "Twelve wild and travel armor sets plus the old soldier and delver sets are rebuilt; boxy helmets get new shapes and plain legs, boots and chests get decorations. Six heroic and epic weapons get decorations too."),
