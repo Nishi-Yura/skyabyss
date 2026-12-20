@@ -1,0 +1,49 @@
+# 12/21 足した BGM 4 曲 (dungeon・tower・cloudsea・finale) と効果音 (心臓の番人・逃げる獣・画面・ブロック) をクライアントで鳴らす。
+# ./gradlew runShots -Pscript=tools/shots/sound_check_1221.txt (読み込みの失敗・例外がログに出ないか)
+world shots flat
+size 960 540
+timeout 300
+render 8
+cmd time set noon
+cmd gamemode creative
+wait 40
+music master 0.01
+music set dungeon
+wait 80
+music
+music set tower
+wait 80
+music
+music set cloudsea
+wait 80
+music
+music set finale
+wait 80
+music
+music auto
+cmd playsound skyabyss:heart_warden_ambient master @p
+wait 20
+cmd playsound skyabyss:heart_warden_death master @p
+wait 20
+cmd playsound skyabyss:rare_beast_hurt master @p
+wait 20
+cmd playsound skyabyss:ui_open master @p
+wait 10
+cmd playsound skyabyss:ui_slot master @p
+wait 10
+cmd playsound skyabyss:se.copper_step master @p
+wait 10
+cmd playsound skyabyss:se.moss_break master @p
+wait 10
+cmd playsound skyabyss:se.ambient_basalt_deltas_loop master @p
+wait 20
+open soul
+wait 30
+close
+wait 20
+open wheel
+wait 30
+close
+wait 20
+cmd summon skyabyss:bell_hare ~3 ~ ~
+wait 60

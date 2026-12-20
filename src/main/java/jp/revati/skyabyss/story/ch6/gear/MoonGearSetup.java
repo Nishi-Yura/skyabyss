@@ -47,7 +47,7 @@ public final class MoonGearSetup {
                     ArmorItem.Type.BOOTS, MoonGear.ARMOR_DEFENSE[3],
                     ArmorItem.Type.BODY, 11)),
             16,
-            SoundEvents.ARMOR_EQUIP_CHAIN,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_CHAIN,
             () -> Ingredient.of(SHARD.get()),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "moon_walker"))),
             MoonGear.ARMOR_TOUGHNESS,

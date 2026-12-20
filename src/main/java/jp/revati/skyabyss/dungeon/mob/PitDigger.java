@@ -24,7 +24,7 @@ public class PitDigger extends ContinentFoe {
     public static final double START_RANGE = 3.0;
 
     public PitDigger(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "pit_digger", () -> SoundEvents.SKELETON_AMBIENT, () -> SoundEvents.SKELETON_HURT, () -> SoundEvents.SKELETON_DEATH,
+        super(type, level, "pit_digger", () -> jp.revati.skyabyss.registry.SeSounds.SKELETON_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SKELETON_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SKELETON_DEATH.get(),
                 "swing", "hurt", "death", "notice", "fidget");
     }
 
@@ -52,7 +52,7 @@ public class PitDigger extends ContinentFoe {
         Vec3 f = forward();
         Telegraph.in(server(), TelegraphShape.line(getX(), getZ(), Telegraph.angleOf(f), LENGTH, HALF_WIDTH))
                 .floor(getY()).warn(WARN).danger().owner(this).target(target)
-                .startSound(SoundEvents.SKELETON_STEP, 0.8f, 0.6f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.SKELETON_STEP.get(), 0.8f, 0.6f)
                 .victims(this::canHit)
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage());

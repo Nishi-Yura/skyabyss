@@ -3,9 +3,7 @@
     "subtitle": "subtitles.skyabyss_moon.crawler_dig",
     "sounds": [
       {
-        "name": "minecraft:block.sand.break",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/crawler_dig_1",
         "volume": 0.6
       }
     ]
@@ -14,9 +12,7 @@
     "subtitle": "subtitles.skyabyss_moon.crawler_burst",
     "sounds": [
       {
-        "name": "minecraft:block.suspicious_sand.break",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/crawler_burst_1",
         "volume": 1.0
       }
     ]
@@ -25,9 +21,11 @@
     "subtitle": "subtitles.skyabyss_moon.crawler_bite",
     "sounds": [
       {
-        "name": "minecraft:entity.silverfish.hurt",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/crawler_bite_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/moon/crawler_bite_2",
         "volume": 0.9
       }
     ]
@@ -36,9 +34,7 @@
     "subtitle": "subtitles.skyabyss_moon.hare_hop",
     "sounds": [
       {
-        "name": "minecraft:entity.rabbit.jump",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/hare_hop_1",
         "volume": 0.7
       }
     ]
@@ -47,9 +43,7 @@
     "subtitle": "subtitles.skyabyss_moon.hare_slam",
     "sounds": [
       {
-        "name": "minecraft:block.basalt.break",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/hare_slam_1",
         "volume": 1.2
       }
     ]
@@ -58,9 +52,11 @@
     "subtitle": "subtitles.skyabyss_moon.hare_idle",
     "sounds": [
       {
-        "name": "minecraft:entity.rabbit.ambient",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/hare_idle_1",
+        "volume": 0.5
+      },
+      {
+        "name": "skyabyss:se/moon/hare_idle_2",
         "volume": 0.5
       }
     ]
@@ -69,9 +65,7 @@
     "subtitle": "subtitles.skyabyss_moon.stitcher_whisper",
     "sounds": [
       {
-        "name": "minecraft:entity.allay.ambient_without_item",
-        "type": "event",
-        "pitch": 0.4,
+        "name": "skyabyss:se/moon/stitcher_whisper_1",
         "volume": 0.5
       }
     ]
@@ -80,9 +74,11 @@
     "subtitle": "subtitles.skyabyss_moon.stitcher_reach",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.swoop",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/stitcher_reach_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/moon/stitcher_reach_2",
         "volume": 0.9
       }
     ]
@@ -91,9 +87,15 @@
     "subtitle": "subtitles.skyabyss_moon.stitcher_exposed",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_cluster.break",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/stitcher_exposed_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/moon/stitcher_exposed_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/moon/stitcher_exposed_3",
         "volume": 1.0
       }
     ]
@@ -102,9 +104,11 @@
     "subtitle": "subtitles.skyabyss_moon.embracer_hum",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.ambient",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/embracer_hum_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/moon/embracer_hum_2",
         "volume": 0.8
       }
     ]
@@ -113,9 +117,7 @@
     "subtitle": "subtitles.skyabyss_moon.embracer_sink",
     "sounds": [
       {
-        "name": "minecraft:block.sculk.spread",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/embracer_sink_1",
         "volume": 1.2
       }
     ]
@@ -124,9 +126,11 @@
     "subtitle": "subtitles.skyabyss_moon.embracer_grab",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.attack_impact",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/embracer_grab_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/moon/embracer_grab_2",
         "volume": 1.0
       }
     ]
@@ -135,9 +139,7 @@
     "subtitle": "subtitles.skyabyss_moon.embracer_throw",
     "sounds": [
       {
-        "name": "minecraft:entity.wither.shoot",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/embracer_throw_1",
         "volume": 0.8
       }
     ]
@@ -146,9 +148,7 @@
     "subtitle": "subtitles.skyabyss_moon.embracer_wave",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.sonic_charge",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/embracer_wave_1",
         "volume": 1.0
       }
     ]
@@ -157,9 +157,7 @@
     "subtitle": "subtitles.skyabyss_moon.embracer_frozen",
     "sounds": [
       {
-        "name": "minecraft:block.glass.break",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/embracer_frozen_1",
         "volume": 1.2
       }
     ]
@@ -168,9 +166,7 @@
     "subtitle": "subtitles.skyabyss_moon.embracer_roar",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.roar",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/embracer_roar_1",
         "volume": 1.2
       }
     ]
@@ -179,9 +175,7 @@
     "subtitle": "subtitles.skyabyss_moon.star_lamp_place",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/star_lamp_place_1",
         "volume": 1.0
       }
     ]
@@ -190,9 +184,7 @@
     "subtitle": "subtitles.skyabyss_moon.star_lamp_fade",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.resonate",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/star_lamp_fade_1",
         "volume": 0.7
       }
     ]
@@ -201,9 +193,7 @@
     "subtitle": "subtitles.skyabyss_moon.shadow_bridge_fade",
     "sounds": [
       {
-        "name": "minecraft:block.sculk_vein.break",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/shadow_bridge_fade_1",
         "volume": 0.8
       }
     ]
@@ -212,9 +202,7 @@
     "subtitle": "subtitles.skyabyss_moon.mirror_turn",
     "sounds": [
       {
-        "name": "minecraft:block.grindstone.use",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/mirror_turn_1",
         "volume": 0.7
       }
     ]
@@ -223,9 +211,7 @@
     "subtitle": "subtitles.skyabyss_moon.mirror_align",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/moon/mirror_align_1",
         "volume": 0.9
       }
     ]
@@ -234,9 +220,7 @@
     "subtitle": "subtitles.skyabyss_moon.leaper_jump",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.long_jump",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/leaper_jump_1",
         "volume": 0.9
       }
     ]
@@ -245,9 +229,7 @@
     "subtitle": "subtitles.skyabyss_moon.leaper_land",
     "sounds": [
       {
-        "name": "minecraft:block.basalt.break",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/leaper_land_1",
         "volume": 1.1
       }
     ]
@@ -256,9 +238,7 @@
     "subtitle": "subtitles.skyabyss_moon.stone_charge",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/stone_charge_1",
         "volume": 0.8
       }
     ]
@@ -267,9 +247,7 @@
     "subtitle": "subtitles.skyabyss_moon.stone_push",
     "sounds": [
       {
-        "name": "minecraft:entity.breeze.wind_burst",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/stone_push_1",
         "volume": 1.2
       }
     ]
@@ -278,9 +256,7 @@
     "subtitle": "subtitles.skyabyss_moon.creeper_lift",
     "sounds": [
       {
-        "name": "minecraft:block.stone.break",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/creeper_lift_1",
         "volume": 0.8
       }
     ]
@@ -289,9 +265,7 @@
     "subtitle": "subtitles.skyabyss_moon.creeper_rock",
     "sounds": [
       {
-        "name": "minecraft:block.deepslate.break",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/creeper_rock_1",
         "volume": 1.3
       }
     ]
@@ -300,9 +274,7 @@
     "subtitle": "subtitles.skyabyss_moon.scale_creak",
     "sounds": [
       {
-        "name": "minecraft:block.chain.step",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/scale_creak_1",
         "volume": 0.7
       }
     ]
@@ -311,9 +283,7 @@
     "subtitle": "subtitles.skyabyss_moon.scale_throw",
     "sounds": [
       {
-        "name": "minecraft:entity.iron_golem.attack",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/scale_throw_1",
         "volume": 1.0
       }
     ]
@@ -322,9 +292,7 @@
     "subtitle": "subtitles.skyabyss_moon.scale_weight",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.land",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/scale_weight_1",
         "volume": 0.9
       }
     ]
@@ -333,9 +301,7 @@
     "subtitle": "subtitles.skyabyss_moon.scale_tilt",
     "sounds": [
       {
-        "name": "minecraft:block.grindstone.use",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/scale_tilt_1",
         "volume": 1.0
       }
     ]
@@ -344,9 +310,7 @@
     "subtitle": "subtitles.skyabyss_moon.scale_slam",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.attack_impact",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/scale_slam_1",
         "volume": 1.2
       }
     ]
@@ -355,9 +319,11 @@
     "subtitle": "subtitles.skyabyss_moon.scale_sweep",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/scale_sweep_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/moon/scale_sweep_2",
         "volume": 1.0
       }
     ]
@@ -366,9 +332,11 @@
     "subtitle": "subtitles.skyabyss_moon.scale_topple",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.destroy",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/scale_topple_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/moon/scale_topple_2",
         "volume": 1.0
       }
     ]
@@ -377,9 +345,7 @@
     "subtitle": "subtitles.skyabyss_moon.scale_roar",
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.roar",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/scale_roar_1",
         "volume": 1.2
       }
     ]
@@ -388,9 +354,7 @@
     "subtitle": "subtitles.skyabyss_moon.ledge_shake",
     "sounds": [
       {
-        "name": "minecraft:block.suspicious_gravel.break",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/ledge_shake_1",
         "volume": 0.7
       }
     ]
@@ -399,9 +363,7 @@
     "subtitle": "subtitles.skyabyss_moon.ledge_fall",
     "sounds": [
       {
-        "name": "minecraft:block.tuff.break",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/ledge_fall_1",
         "volume": 1.0
       }
     ]
@@ -410,9 +372,7 @@
     "subtitle": "subtitles.skyabyss_moon.ledge_back",
     "sounds": [
       {
-        "name": "minecraft:block.tuff.place",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/moon/ledge_back_1",
         "volume": 0.6
       }
     ]
@@ -421,9 +381,7 @@
     "subtitle": "subtitles.skyabyss_moon.plate_move",
     "sounds": [
       {
-        "name": "minecraft:block.piston.contract",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/plate_move_1",
         "volume": 0.7
       }
     ]
@@ -432,9 +390,7 @@
     "subtitle": "subtitles.skyabyss_moon.weight_set",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.place",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/weight_set_1",
         "volume": 0.6
       }
     ]
@@ -443,9 +399,7 @@
     "subtitle": "subtitles.skyabyss_moon.light_body",
     "sounds": [
       {
-        "name": "minecraft:entity.breeze.jump",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/light_body_1",
         "volume": 0.8
       }
     ]
@@ -454,9 +408,7 @@
     "subtitle": "subtitles.skyabyss_moon.tide_bright",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.resonate",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/moon/tide_bright_1",
         "volume": 0.6
       }
     ]
@@ -465,9 +417,7 @@
     "subtitle": "subtitles.skyabyss_moon.tide_dim",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.deplete",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/tide_dim_1",
         "volume": 0.5
       }
     ]
@@ -476,9 +426,7 @@
     "subtitle": "subtitles.skyabyss_moon.tide_turn",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_cluster.step",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/moon/tide_turn_1",
         "volume": 0.6
       }
     ]
@@ -487,9 +435,7 @@
     "subtitle": "subtitles.skyabyss_moon.moment_stop",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/moon/moment_stop_1",
         "volume": 1.0
       }
     ]
@@ -498,9 +444,7 @@
     "subtitle": "subtitles.skyabyss_moon.light_tell",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.ambient",
-        "type": "event",
-        "pitch": 1.8,
+        "name": "skyabyss:se/moon/light_tell_1",
         "volume": 0.7
       }
     ]
@@ -509,9 +453,7 @@
     "subtitle": "subtitles.skyabyss_moon.light_impact",
     "sounds": [
       {
-        "name": "minecraft:entity.firework_rocket.blast",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/light_impact_1",
         "volume": 0.9
       }
     ]
@@ -520,9 +462,7 @@
     "subtitle": "subtitles.skyabyss_moon.swarm_tell",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/moon/swarm_tell_1",
         "volume": 0.8
       }
     ]
@@ -531,9 +471,7 @@
     "subtitle": "subtitles.skyabyss_moon.swarm_dash",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.swoop",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/swarm_dash_1",
         "volume": 0.9
       }
     ]
@@ -542,9 +480,7 @@
     "subtitle": "subtitles.skyabyss_moon.strider_fold",
     "sounds": [
       {
-        "name": "minecraft:block.glass.place",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/strider_fold_1",
         "volume": 0.8
       }
     ]
@@ -553,9 +489,7 @@
     "subtitle": "subtitles.skyabyss_moon.strider_stomp",
     "sounds": [
       {
-        "name": "minecraft:block.basalt.break",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/strider_stomp_1",
         "volume": 1.2
       }
     ]
@@ -564,9 +498,7 @@
     "subtitle": "subtitles.skyabyss_moon.bearer_aim",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/moon/bearer_aim_1",
         "volume": 0.7
       }
     ]
@@ -575,9 +507,7 @@
     "subtitle": "subtitles.skyabyss_moon.bearer_beam",
     "sounds": [
       {
-        "name": "minecraft:entity.guardian.attack",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/bearer_beam_1",
         "volume": 1.0
       }
     ]
@@ -586,9 +516,7 @@
     "subtitle": "subtitles.skyabyss_moon.bearer_break",
     "sounds": [
       {
-        "name": "minecraft:block.glass.break",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/moon/bearer_break_1",
         "volume": 0.9
       }
     ]
@@ -597,9 +525,7 @@
     "subtitle": "subtitles.skyabyss_moon.bearer_hide",
     "sounds": [
       {
-        "name": "minecraft:entity.turtle.egg_crack",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/bearer_hide_1",
         "volume": 0.7
       }
     ]
@@ -608,9 +534,7 @@
     "subtitle": "subtitles.skyabyss_moon.keeper_charge",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/keeper_charge_1",
         "volume": 1.2
       }
     ]
@@ -619,9 +543,7 @@
     "subtitle": "subtitles.skyabyss_moon.keeper_release",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.sonic_boom",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/keeper_release_1",
         "volume": 1.2
       }
     ]
@@ -630,9 +552,7 @@
     "subtitle": "subtitles.skyabyss_moon.keeper_kneel",
     "sounds": [
       {
-        "name": "minecraft:block.glass.break",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/keeper_kneel_1",
         "volume": 1.3
       }
     ]
@@ -641,9 +561,11 @@
     "subtitle": "subtitles.skyabyss_moon.keeper_sweep",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/keeper_sweep_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/moon/keeper_sweep_2",
         "volume": 1.0
       }
     ]
@@ -652,9 +574,7 @@
     "subtitle": "subtitles.skyabyss_moon.keeper_orb",
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.shoot",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/moon/keeper_orb_1",
         "volume": 0.8
       }
     ]
@@ -663,9 +583,7 @@
     "subtitle": "subtitles.skyabyss_moon.keeper_roar",
     "sounds": [
       {
-        "name": "minecraft:block.bell.use",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/keeper_roar_1",
         "volume": 1.4
       }
     ]
@@ -674,9 +592,7 @@
     "subtitle": "subtitles.skyabyss_moon.wing_tell",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.ambient",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/wing_tell_1",
         "volume": 0.7
       }
     ]
@@ -685,9 +601,7 @@
     "subtitle": "subtitles.skyabyss_moon.wing_dive",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.swoop",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/wing_dive_1",
         "volume": 1.0
       }
     ]
@@ -696,9 +610,7 @@
     "subtitle": "subtitles.skyabyss_moon.armor_guard",
     "sounds": [
       {
-        "name": "minecraft:item.shield.block",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/armor_guard_1",
         "volume": 0.8
       }
     ]
@@ -707,9 +619,7 @@
     "subtitle": "subtitles.skyabyss_moon.serpent_tell",
     "sounds": [
       {
-        "name": "minecraft:block.suspicious_sand.step",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/serpent_tell_1",
         "volume": 0.9
       }
     ]
@@ -718,9 +628,7 @@
     "subtitle": "subtitles.skyabyss_moon.serpent_spit",
     "sounds": [
       {
-        "name": "minecraft:entity.llama.spit",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/serpent_spit_1",
         "volume": 1.0
       }
     ]
@@ -729,9 +637,7 @@
     "subtitle": "subtitles.skyabyss_moon.serpent_sink",
     "sounds": [
       {
-        "name": "minecraft:block.sand.break",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/serpent_sink_1",
         "volume": 1.0
       }
     ]
@@ -740,9 +646,7 @@
     "subtitle": "subtitles.skyabyss_moon.blade_tell",
     "sounds": [
       {
-        "name": "minecraft:item.trident.return",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/blade_tell_1",
         "volume": 0.9
       }
     ]
@@ -751,9 +655,11 @@
     "subtitle": "subtitles.skyabyss_moon.blade_slash",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/blade_slash_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/moon/blade_slash_2",
         "volume": 1.2
       }
     ]
@@ -762,9 +668,11 @@
     "subtitle": "subtitles.skyabyss_moon.blade_thrust",
     "sounds": [
       {
-        "name": "minecraft:item.trident.throw",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/blade_thrust_1",
+        "volume": 1.1
+      },
+      {
+        "name": "skyabyss:se/moon/blade_thrust_2",
         "volume": 1.1
       }
     ]
@@ -773,9 +681,7 @@
     "subtitle": "subtitles.skyabyss_moon.blade_wave",
     "sounds": [
       {
-        "name": "minecraft:entity.breeze.shoot",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/moon/blade_wave_1",
         "volume": 1.0
       }
     ]
@@ -784,9 +690,15 @@
     "subtitle": "subtitles.skyabyss_moon.blade_stagger",
     "sounds": [
       {
-        "name": "minecraft:block.glass.break",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/blade_stagger_1",
+        "volume": 1.3
+      },
+      {
+        "name": "skyabyss:se/moon/blade_stagger_2",
+        "volume": 1.3
+      },
+      {
+        "name": "skyabyss:se/moon/blade_stagger_3",
         "volume": 1.3
       }
     ]
@@ -795,9 +707,7 @@
     "subtitle": "subtitles.skyabyss_moon.blade_roar",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/blade_roar_1",
         "volume": 1.4
       }
     ]
@@ -806,9 +716,7 @@
     "subtitle": "subtitles.skyabyss_moon.blade_echo_fade",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.resonate",
-        "type": "event",
-        "pitch": 1.8,
+        "name": "skyabyss:se/moon/blade_echo_fade_1",
         "volume": 0.8
       }
     ]
@@ -817,9 +725,7 @@
     "subtitle": "subtitles.skyabyss_moon.echo_record",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event",
-        "pitch": 1.8,
+        "name": "skyabyss:se/moon/echo_record_1",
         "volume": 0.8
       }
     ]
@@ -828,9 +734,7 @@
     "subtitle": "subtitles.skyabyss_moon.echo_tick",
     "sounds": [
       {
-        "name": "minecraft:block.note_block.hat",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/echo_tick_1",
         "volume": 0.4
       }
     ]
@@ -839,9 +743,7 @@
     "subtitle": "subtitles.skyabyss_moon.echo_stored",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/echo_stored_1",
         "volume": 1.0
       }
     ]
@@ -850,9 +752,7 @@
     "subtitle": "subtitles.skyabyss_moon.echo_release",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/moon/echo_release_1",
         "volume": 0.9
       }
     ]
@@ -861,9 +761,7 @@
     "subtitle": "subtitles.skyabyss_moon.echo_fade",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_cluster.break",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/moon/echo_fade_1",
         "volume": 0.7
       }
     ]
@@ -872,9 +770,7 @@
     "subtitle": "subtitles.skyabyss_moon.plate_on",
     "sounds": [
       {
-        "name": "minecraft:block.stone_pressure_plate.click_on",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/plate_on_1",
         "volume": 0.8
       }
     ]
@@ -883,9 +779,7 @@
     "subtitle": "subtitles.skyabyss_moon.door_open",
     "sounds": [
       {
-        "name": "minecraft:block.iron_door.open",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/door_open_1",
         "volume": 1.0
       }
     ]
@@ -894,9 +788,7 @@
     "subtitle": "subtitles.skyabyss_moon.door_close",
     "sounds": [
       {
-        "name": "minecraft:block.iron_door.close",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/moon/door_close_1",
         "volume": 1.0
       }
     ]
@@ -905,9 +797,7 @@
     "subtitle": "subtitles.skyabyss_moon.remnant_mark",
     "sounds": [
       {
-        "name": "minecraft:particle.soul_escape",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/moon/remnant_mark_1",
         "volume": 1.0
       }
     ]
@@ -916,9 +806,7 @@
     "subtitle": "subtitles.skyabyss_moon.remnant_rise",
     "sounds": [
       {
-        "name": "minecraft:entity.vex.charge",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/remnant_rise_1",
         "volume": 1.0
       }
     ]
@@ -927,9 +815,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_tell",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.ambient",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/core_tell_1",
         "volume": 1.2
       }
     ]
@@ -938,9 +824,11 @@
     "subtitle": "subtitles.skyabyss_moon.core_sweep",
     "sounds": [
       {
-        "name": "minecraft:entity.breeze.wind_burst",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/core_sweep_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/moon/core_sweep_2",
         "volume": 1.2
       }
     ]
@@ -949,9 +837,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_block",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.hit",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/core_block_1",
         "volume": 1.0
       }
     ]
@@ -960,9 +846,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_clock",
     "sounds": [
       {
-        "name": "minecraft:block.note_block.basedrum",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/core_clock_1",
         "volume": 1.0
       }
     ]
@@ -971,9 +855,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_rewind",
     "sounds": [
       {
-        "name": "minecraft:block.portal.travel",
-        "type": "event",
-        "pitch": 2.0,
+        "name": "skyabyss:se/moon/core_rewind_1",
         "volume": 0.6
       }
     ]
@@ -982,9 +864,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_break",
     "sounds": [
       {
-        "name": "minecraft:block.glass.break",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/core_break_1",
         "volume": 1.5
       }
     ]
@@ -993,9 +873,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_shatter",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_cluster.break",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/core_shatter_1",
         "volume": 1.5
       }
     ]
@@ -1004,9 +882,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_drop_tell",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.deactivate",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/moon/core_drop_tell_1",
         "volume": 1.4
       }
     ]
@@ -1015,9 +891,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_drop",
     "sounds": [
       {
-        "name": "minecraft:entity.generic.explode",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/moon/core_drop_1",
         "volume": 1.4
       }
     ]
@@ -1026,9 +900,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_allies",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.resonate",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/moon/core_allies_1",
         "volume": 1.2
       }
     ]
@@ -1037,9 +909,7 @@
     "subtitle": "subtitles.skyabyss_moon.core_roar",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 0.4,
+        "name": "skyabyss:se/moon/core_roar_1",
         "volume": 1.6
       }
     ]
@@ -1048,7 +918,10 @@
     "subtitle": "subtitles.skyabyss_moon.dust_crawler_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/dust_crawler_ambient"
+        "name": "skyabyss:se/moon/dust_crawler_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/dust_crawler_ambient_2"
       }
     ]
   },
@@ -1056,7 +929,13 @@
     "subtitle": "subtitles.skyabyss_moon.dust_crawler_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/dust_crawler_hurt"
+        "name": "skyabyss:se/moon/dust_crawler_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/dust_crawler_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/dust_crawler_hurt_3"
       }
     ]
   },
@@ -1064,7 +943,10 @@
     "subtitle": "subtitles.skyabyss_moon.dust_crawler_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/dust_crawler_death"
+        "name": "skyabyss:se/moon/dust_crawler_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/dust_crawler_death_2"
       }
     ]
   },
@@ -1072,7 +954,10 @@
     "subtitle": "subtitles.skyabyss_moon.shell_hare_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/shell_hare_ambient"
+        "name": "skyabyss:se/moon/shell_hare_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shell_hare_ambient_2"
       }
     ]
   },
@@ -1080,7 +965,13 @@
     "subtitle": "subtitles.skyabyss_moon.shell_hare_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/shell_hare_hurt"
+        "name": "skyabyss:se/moon/shell_hare_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shell_hare_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/shell_hare_hurt_3"
       }
     ]
   },
@@ -1088,7 +979,10 @@
     "subtitle": "subtitles.skyabyss_moon.shell_hare_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/shell_hare_death"
+        "name": "skyabyss:se/moon/shell_hare_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shell_hare_death_2"
       }
     ]
   },
@@ -1096,7 +990,10 @@
     "subtitle": "subtitles.skyabyss_moon.moon_leaper_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_leaper_ambient"
+        "name": "skyabyss:se/moon/moon_leaper_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_leaper_ambient_2"
       }
     ]
   },
@@ -1104,7 +1001,13 @@
     "subtitle": "subtitles.skyabyss_moon.moon_leaper_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_leaper_hurt"
+        "name": "skyabyss:se/moon/moon_leaper_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_leaper_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_leaper_hurt_3"
       }
     ]
   },
@@ -1112,7 +1015,10 @@
     "subtitle": "subtitles.skyabyss_moon.moon_leaper_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_leaper_death"
+        "name": "skyabyss:se/moon/moon_leaper_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_leaper_death_2"
       }
     ]
   },
@@ -1120,7 +1026,10 @@
     "subtitle": "subtitles.skyabyss_moon.cliff_creeper_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/cliff_creeper_ambient"
+        "name": "skyabyss:se/moon/cliff_creeper_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/cliff_creeper_ambient_2"
       }
     ]
   },
@@ -1128,7 +1037,13 @@
     "subtitle": "subtitles.skyabyss_moon.cliff_creeper_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/cliff_creeper_hurt"
+        "name": "skyabyss:se/moon/cliff_creeper_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/cliff_creeper_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/cliff_creeper_hurt_3"
       }
     ]
   },
@@ -1136,7 +1051,10 @@
     "subtitle": "subtitles.skyabyss_moon.cliff_creeper_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/cliff_creeper_death"
+        "name": "skyabyss:se/moon/cliff_creeper_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/cliff_creeper_death_2"
       }
     ]
   },
@@ -1144,7 +1062,10 @@
     "subtitle": "subtitles.skyabyss_moon.push_stone_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/push_stone_ambient"
+        "name": "skyabyss:se/moon/push_stone_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/push_stone_ambient_2"
       }
     ]
   },
@@ -1152,7 +1073,13 @@
     "subtitle": "subtitles.skyabyss_moon.push_stone_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/push_stone_hurt"
+        "name": "skyabyss:se/moon/push_stone_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/push_stone_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/push_stone_hurt_3"
       }
     ]
   },
@@ -1160,7 +1087,10 @@
     "subtitle": "subtitles.skyabyss_moon.push_stone_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/push_stone_death"
+        "name": "skyabyss:se/moon/push_stone_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/push_stone_death_2"
       }
     ]
   },
@@ -1168,7 +1098,10 @@
     "subtitle": "subtitles.skyabyss_moon.shadow_stitcher_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/shadow_stitcher_ambient"
+        "name": "skyabyss:se/moon/shadow_stitcher_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_stitcher_ambient_2"
       }
     ]
   },
@@ -1176,7 +1109,13 @@
     "subtitle": "subtitles.skyabyss_moon.shadow_stitcher_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/shadow_stitcher_hurt"
+        "name": "skyabyss:se/moon/shadow_stitcher_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_stitcher_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_stitcher_hurt_3"
       }
     ]
   },
@@ -1184,7 +1123,10 @@
     "subtitle": "subtitles.skyabyss_moon.shadow_stitcher_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/shadow_stitcher_death"
+        "name": "skyabyss:se/moon/shadow_stitcher_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_stitcher_death_2"
       }
     ]
   },
@@ -1192,7 +1134,10 @@
     "subtitle": "subtitles.skyabyss_moon.shadow_embracer_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/shadow_embracer_ambient"
+        "name": "skyabyss:se/moon/shadow_embracer_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_embracer_ambient_2"
       }
     ]
   },
@@ -1200,7 +1145,13 @@
     "subtitle": "subtitles.skyabyss_moon.shadow_embracer_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/shadow_embracer_hurt"
+        "name": "skyabyss:se/moon/shadow_embracer_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_embracer_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_embracer_hurt_3"
       }
     ]
   },
@@ -1208,7 +1159,10 @@
     "subtitle": "subtitles.skyabyss_moon.shadow_embracer_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/shadow_embracer_death"
+        "name": "skyabyss:se/moon/shadow_embracer_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shadow_embracer_death_2"
       }
     ]
   },
@@ -1216,7 +1170,10 @@
     "subtitle": "subtitles.skyabyss_moon.light_swarm_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/light_swarm_ambient"
+        "name": "skyabyss:se/moon/light_swarm_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/light_swarm_ambient_2"
       }
     ]
   },
@@ -1224,7 +1181,13 @@
     "subtitle": "subtitles.skyabyss_moon.light_swarm_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/light_swarm_hurt"
+        "name": "skyabyss:se/moon/light_swarm_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/light_swarm_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/light_swarm_hurt_3"
       }
     ]
   },
@@ -1232,7 +1195,10 @@
     "subtitle": "subtitles.skyabyss_moon.light_swarm_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/light_swarm_death"
+        "name": "skyabyss:se/moon/light_swarm_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/light_swarm_death_2"
       }
     ]
   },
@@ -1240,7 +1206,10 @@
     "subtitle": "subtitles.skyabyss_moon.shade_strider_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/shade_strider_ambient"
+        "name": "skyabyss:se/moon/shade_strider_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shade_strider_ambient_2"
       }
     ]
   },
@@ -1248,7 +1217,13 @@
     "subtitle": "subtitles.skyabyss_moon.shade_strider_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/shade_strider_hurt"
+        "name": "skyabyss:se/moon/shade_strider_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shade_strider_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/shade_strider_hurt_3"
       }
     ]
   },
@@ -1256,7 +1231,10 @@
     "subtitle": "subtitles.skyabyss_moon.shade_strider_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/shade_strider_death"
+        "name": "skyabyss:se/moon/shade_strider_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/shade_strider_death_2"
       }
     ]
   },
@@ -1264,7 +1242,10 @@
     "subtitle": "subtitles.skyabyss_moon.mirror_bearer_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/mirror_bearer_ambient"
+        "name": "skyabyss:se/moon/mirror_bearer_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/mirror_bearer_ambient_2"
       }
     ]
   },
@@ -1272,7 +1253,13 @@
     "subtitle": "subtitles.skyabyss_moon.mirror_bearer_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/mirror_bearer_hurt"
+        "name": "skyabyss:se/moon/mirror_bearer_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/mirror_bearer_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/mirror_bearer_hurt_3"
       }
     ]
   },
@@ -1280,7 +1267,10 @@
     "subtitle": "subtitles.skyabyss_moon.mirror_bearer_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/mirror_bearer_death"
+        "name": "skyabyss:se/moon/mirror_bearer_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/mirror_bearer_death_2"
       }
     ]
   },
@@ -1288,7 +1278,10 @@
     "subtitle": "subtitles.skyabyss_moon.full_keeper_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/full_keeper_ambient"
+        "name": "skyabyss:se/moon/full_keeper_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/full_keeper_ambient_2"
       }
     ]
   },
@@ -1296,7 +1289,13 @@
     "subtitle": "subtitles.skyabyss_moon.full_keeper_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/full_keeper_hurt"
+        "name": "skyabyss:se/moon/full_keeper_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/full_keeper_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/full_keeper_hurt_3"
       }
     ]
   },
@@ -1304,7 +1303,10 @@
     "subtitle": "subtitles.skyabyss_moon.full_keeper_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/full_keeper_death"
+        "name": "skyabyss:se/moon/full_keeper_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/full_keeper_death_2"
       }
     ]
   },
@@ -1312,7 +1314,10 @@
     "subtitle": "subtitles.skyabyss_moon.rift_wing_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_wing_ambient"
+        "name": "skyabyss:se/moon/rift_wing_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_wing_ambient_2"
       }
     ]
   },
@@ -1320,7 +1325,13 @@
     "subtitle": "subtitles.skyabyss_moon.rift_wing_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_wing_hurt"
+        "name": "skyabyss:se/moon/rift_wing_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_wing_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_wing_hurt_3"
       }
     ]
   },
@@ -1328,7 +1339,10 @@
     "subtitle": "subtitles.skyabyss_moon.rift_wing_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_wing_death"
+        "name": "skyabyss:se/moon/rift_wing_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_wing_death_2"
       }
     ]
   },
@@ -1336,7 +1350,10 @@
     "subtitle": "subtitles.skyabyss_moon.rift_armor_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_armor_ambient"
+        "name": "skyabyss:se/moon/rift_armor_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_armor_ambient_2"
       }
     ]
   },
@@ -1344,7 +1361,13 @@
     "subtitle": "subtitles.skyabyss_moon.rift_armor_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_armor_hurt"
+        "name": "skyabyss:se/moon/rift_armor_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_armor_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_armor_hurt_3"
       }
     ]
   },
@@ -1352,7 +1375,10 @@
     "subtitle": "subtitles.skyabyss_moon.rift_armor_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_armor_death"
+        "name": "skyabyss:se/moon/rift_armor_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_armor_death_2"
       }
     ]
   },
@@ -1360,7 +1386,10 @@
     "subtitle": "subtitles.skyabyss_moon.rift_serpent_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_serpent_ambient"
+        "name": "skyabyss:se/moon/rift_serpent_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_serpent_ambient_2"
       }
     ]
   },
@@ -1368,7 +1397,13 @@
     "subtitle": "subtitles.skyabyss_moon.rift_serpent_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_serpent_hurt"
+        "name": "skyabyss:se/moon/rift_serpent_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_serpent_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_serpent_hurt_3"
       }
     ]
   },
@@ -1376,7 +1411,10 @@
     "subtitle": "subtitles.skyabyss_moon.rift_serpent_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/rift_serpent_death"
+        "name": "skyabyss:se/moon/rift_serpent_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/rift_serpent_death_2"
       }
     ]
   },
@@ -1384,7 +1422,10 @@
     "subtitle": "subtitles.skyabyss_moon.moon_scale_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_scale_ambient"
+        "name": "skyabyss:se/moon/moon_scale_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_scale_ambient_2"
       }
     ]
   },
@@ -1392,7 +1433,13 @@
     "subtitle": "subtitles.skyabyss_moon.moon_scale_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_scale_hurt"
+        "name": "skyabyss:se/moon/moon_scale_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_scale_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_scale_hurt_3"
       }
     ]
   },
@@ -1400,7 +1447,10 @@
     "subtitle": "subtitles.skyabyss_moon.moon_scale_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_scale_death"
+        "name": "skyabyss:se/moon/moon_scale_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_scale_death_2"
       }
     ]
   },
@@ -1408,7 +1458,10 @@
     "subtitle": "subtitles.skyabyss_moon.waning_blade_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/waning_blade_ambient"
+        "name": "skyabyss:se/moon/waning_blade_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/waning_blade_ambient_2"
       }
     ]
   },
@@ -1416,7 +1469,13 @@
     "subtitle": "subtitles.skyabyss_moon.waning_blade_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/waning_blade_hurt"
+        "name": "skyabyss:se/moon/waning_blade_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/waning_blade_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/waning_blade_hurt_3"
       }
     ]
   },
@@ -1424,7 +1483,10 @@
     "subtitle": "subtitles.skyabyss_moon.waning_blade_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/waning_blade_death"
+        "name": "skyabyss:se/moon/waning_blade_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/waning_blade_death_2"
       }
     ]
   },
@@ -1432,7 +1494,10 @@
     "subtitle": "subtitles.skyabyss_moon.moon_core_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_core_ambient"
+        "name": "skyabyss:se/moon/moon_core_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_core_ambient_2"
       }
     ]
   },
@@ -1440,7 +1505,13 @@
     "subtitle": "subtitles.skyabyss_moon.moon_core_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_core_hurt"
+        "name": "skyabyss:se/moon/moon_core_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_core_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_core_hurt_3"
       }
     ]
   },
@@ -1448,7 +1519,10 @@
     "subtitle": "subtitles.skyabyss_moon.moon_core_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/moon_core_death"
+        "name": "skyabyss:se/moon/moon_core_death_1"
+      },
+      {
+        "name": "skyabyss:se/moon/moon_core_death_2"
       }
     ]
   }

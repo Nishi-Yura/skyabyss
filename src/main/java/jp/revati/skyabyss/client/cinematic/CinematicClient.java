@@ -97,6 +97,12 @@ public final class CinematicClient {
         return run != null || pending != null;
     }
 
+    // 今の場面の名前 (待っている間も)。無ければ null
+    @Nullable
+    public static String sceneId() {
+        return run != null ? run.scene.id() : pending != null ? pending.scene() : null;
+    }
+
     // 開幕の場面 (opening) が開幕の演出を受け持つか (OpeningOverlay は自分では描かない)
     public static boolean takesOverOpening() {
         if (!Config.CINEMATIC_SCENES.get()) {

@@ -250,7 +250,7 @@ public final class TreeVariants {
             SkillEvents.mark(next, p.bonus, now, p.ticks, owner);
             PASSING.put(next.getUUID(), new Pass(p.owner, now + p.ticks, p.bonus, p.ticks));
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), next.getX(), next.getY() + next.getBbHeight() + 0.3, next.getZ(), 10, 0.3, 0.2, 0.3, 0.01);
-            level.playSound(null, next.getX(), next.getY(), next.getZ(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 0.6f, 1.6f);
+            level.playSound(null, next.getX(), next.getY(), next.getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_CAST_SPELL.get(), SoundSource.PLAYERS, 0.6f, 1.6f);
         }
     }
 
@@ -266,7 +266,7 @@ public final class TreeVariants {
                 }
             });
         }
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 1.0f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -306,7 +306,7 @@ public final class TreeVariants {
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), player.getX(), player.getY() + 0.2, player.getZ(), 10, radius * 0.4, 0.1, radius * 0.4, 0.0);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 0.2, player.getZ(), 6, radius * 0.4, 0.1, radius * 0.4, 0.01);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.7f, 0.4f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.PLAYERS, 0.7f, 0.4f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -393,7 +393,7 @@ public final class TreeVariants {
         LivingEntity target = JobActions.aimed(player, SkillRules.BOLT_RANGE, stop);
         Vec3 from = player.getEyePosition().add(player.getLookAngle().scale(0.6)).subtract(0, 0.25, 0);
         JobActions.line(level, from, stop[0], r == 3 ? jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW) : jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), r == 3 ? 0.35 : 0.5);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.5f, r == 3 ? 1.2f : 1.9f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.PLAYERS, 0.5f, r == 3 ? 1.2f : 1.9f);
         if (target != null) {
             float dmg = JobActions.spell(player, SkillRules.boltMultiplier(rank));
             if (r == 3) {
@@ -458,7 +458,7 @@ public final class TreeVariants {
             SkillEffects.slow(e, SkillRules.FROST_SLOW * (SkillActions.isLarge(e) ? 0.5 : 1.0), SkillRules.frostTicks(rank));
             Gauges.chill(e, SkillRules.frostTicks(rank));
         }
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 0.8f, 0.9f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.PLAYER_HURT_FREEZE.get(), SoundSource.PLAYERS, 0.8f, 0.9f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -478,7 +478,7 @@ public final class TreeVariants {
                 }
             }
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 1, at.z, 24, 0.6, 0.6, 0.6, 0.15);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 0.8f, 1.3f);
+            level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.FIREWORK_ROCKET_BLAST.get(), SoundSource.PLAYERS, 0.8f, 1.3f);
         });
     }
 
@@ -523,7 +523,7 @@ public final class TreeVariants {
                     // 雲から落ちた雷の形 (稲妻の技の地の形)
                     jp.revati.skyabyss.combat.prop.AttackProps.rise(level, "ss_thunder_bolt", player, e.position(), level.random.nextFloat() * 360f, 0.8f,
                             6 + jp.revati.skyabyss.combat.prop.AttackProps.afterburn("ss_thunder_bolt"));
-                    level.playSound(null, e.getX(), e.getY(), e.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.4f, 1.6f);
+                    level.playSound(null, e.getX(), e.getY(), e.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.PLAYERS, 0.4f, 1.6f);
                 }
             });
         }
@@ -561,7 +561,7 @@ public final class TreeVariants {
                 JobActions.ring(level, c, radius, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), (int) (radius * 9));
             });
         }
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.8f, 0.6f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.GLASS_BREAK.get(), SoundSource.PLAYERS, 0.8f, 0.6f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }

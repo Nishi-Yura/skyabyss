@@ -51,13 +51,13 @@ public final class FxSupport {
         c.at(1, x -> {
             FxDraw.add(x, Prim.ring(base, 1.0, WARD_RADIUS).color(FOAM).width(0.35).life(9).ease(Ease.OUT));
             FxDraw.add(x, Prim.ring(base, 0.5, WARD_RADIUS).color(SEA).width(0.25).life(12).ease(Ease.OUT).alpha(0.8f));
-            SkillFx.sound(x, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, base, 0.7f, 0.8f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_AMBIENT.get(), base, 0.7f, 0.8f);
         });
         c.at(8, x -> {
             SkillFx.flash(x, base.add(0, 1.0, 0));
             FxDraw.add(x, Prim.shell(base.add(0, 0.8, 0), 1.0, WARD_RADIUS, 2.0).color(SEA).life(10).ease(Ease.OUT).width(0.4));
             SkillFx.burst(x, SkillFx.rune(), base.add(0, 1.2, 0), 4, 0.8, 0.05);
-            SkillFx.sound(x, SoundEvents.NOTE_BLOCK_CHIME.value(), base, 0.7f, 1.4f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), base, 0.7f, 1.4f);
         });
         c.lasts(20);
     }
@@ -69,7 +69,7 @@ public final class FxSupport {
         Vec3 f = c.feet();
         c.at(0, x -> FxDraw.add(x, Prim.fan(f, dir, EBB_HALF, 0.5, EBB_RANGE).color(SEA).alpha(0.45f).life(10).ease(Ease.OUT)));
         c.at(1, x -> {
-            SkillFx.sound(x, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, f, 0.5f, 1.1f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_AMBIENT.get(), f, 0.5f, 1.1f);
         });
         c.at(6, x -> {
             Vec3 pull = f.add(x.fwd.scale(2.0));
@@ -77,7 +77,7 @@ public final class FxSupport {
             FxDraw.add(x, Prim.ring(f, EBB_RANGE, 1.5).color(FOAM).width(0.35).life(8).ease(Ease.IN2).glow(0.3));
             FxDraw.add(x, Prim.disc(pull, 0.5, 2.0).color(SEA).life(14).alpha(0.6f));
             SkillFx.hitSpark(x, pull, SEA);
-            SkillFx.sound(x, SoundEvents.PLAYER_SPLASH, pull, 0.6f, 1.2f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_SPLASH.get(), pull, 0.6f, 1.2f);
         });
         c.lasts(20);
     }
@@ -98,7 +98,7 @@ public final class FxSupport {
             FxDraw.add(x, Prim.ring(f, 1.0, CYCLE_RADIUS).color(GOLD_WHITE).width(0.4).life(10).ease(Ease.OUT).glow(0.4));
             FxDraw.add(x, Prim.shell(waist, 0.8, CYCLE_RADIUS, 1.6).color(GOLD).life(8).width(0.25));
             SkillFx.burst(x, SkillFx.rune(), f.add(0, 1.0, 0), 6, 1.5, 0.06);
-            SkillFx.sound(x, SoundEvents.AMETHYST_BLOCK_CHIME, f, 0.8f, 1.2f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), f, 0.8f, 1.2f);
         });
         c.at(16, x -> FxDraw.add(x, Prim.ring(x.feet(), CYCLE_RADIUS - 1.0, CYCLE_RADIUS).color(GOLD).width(0.2).life(10).alpha(0.7f)));
         c.lasts(24);

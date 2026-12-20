@@ -196,7 +196,7 @@ public final class EmberChainPath extends EmberRoom {
         Telegraph.in(ctx.level(), new TelegraphShape.Line(ctx.origin().getX() - 1, zc, Telegraph.angleOf(1, 0), 3, 0.5)).floor(ctx.origin().getY() + DECK + 1)
                 .warn(PLANK_WARN).danger().onHit((lvl, p) -> {
                 }).start();
-        ctx.level().playSound(null, ctx.local(0, DECK, z), SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.7f, 0.7f);
+        ctx.level().playSound(null, ctx.local(0, DECK, z), jp.revati.skyabyss.registry.SeSounds.CHAIN_BREAK.get(), SoundSource.BLOCKS, 0.7f, 0.7f);
         particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), ctx.origin().getX() + 0.5, ctx.origin().getY() + DECK + 1.2, zc, 6, 0.8, 0.02);
     }
 
@@ -204,7 +204,7 @@ public final class EmberChainPath extends EmberRoom {
         int z = SPANS[s][0] - j;
         setRow(ctx, z, AIR);
         particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), ctx.origin().getX() + 0.5, ctx.origin().getY() + DECK + 0.5, ctx.origin().getZ() + z + 0.5, 4, 0.8, 0.1);
-        ctx.level().playSound(null, ctx.local(0, DECK, z), SoundEvents.CHAIN_FALL, SoundSource.BLOCKS, 0.8f, 0.8f);
+        ctx.level().playSound(null, ctx.local(0, DECK, z), jp.revati.skyabyss.registry.SeSounds.CHAIN_FALL.get(), SoundSource.BLOCKS, 0.8f, 0.8f);
     }
 
     @Override
@@ -261,7 +261,7 @@ public final class EmberChainPath extends EmberRoom {
                 for (int j = 0; j < len; j++) {
                     if (dt - 1 == (long) j * REBUILD_GAP) {
                         setRow(ctx, SPANS[s][0] - j, PLANK);
-                        ctx.level().playSound(null, ctx.local(0, DECK, SPANS[s][0] - j), SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 0.6f, 1.1f);
+                        ctx.level().playSound(null, ctx.local(0, DECK, SPANS[s][0] - j), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.BLOCKS, 0.6f, 1.1f);
                     }
                 }
                 if (dt - 1 >= (long) (len - 1) * REBUILD_GAP) {
@@ -281,7 +281,7 @@ public final class EmberChainPath extends EmberRoom {
                 }
                 falls++;
                 moveTo(p, ctx.origin().getX() + 0.5, fy + DECK + 1, ctx.origin().getZ() + ISLANDS[pick][0] - 0.5);
-                ctx.level().playSound(null, p.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.PLAYERS, 0.8f, 0.8f);
+                ctx.level().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.LAVA_EXTINGUISH.get(), SoundSource.PLAYERS, 0.8f, 0.8f);
             }
         }
         // 渡り終えた人数

@@ -8,7 +8,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-// モブの鳴き声・足音・攻撃音 (見た目と材質に合わせた音)。音源は tools/gen/sound/gen_mob_sounds.py で合成している
+// モブの鳴き声・足音・攻撃音 (見た目と材質に合わせた音)。音源は tools/gen/lumina (lumina-sfx) で合成している
 public final class MobSounds {
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, SkyAbyss.MODID);
 
@@ -35,7 +35,7 @@ public final class MobSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> STONE_WHALE_HEART_AMBIENT = register("stone_whale_heart_ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> STONE_WHALE_HEART_HURT = register("stone_whale_heart_hurt");
     public static final DeferredHolder<SoundEvent, SoundEvent> STONE_WHALE_HEART_DEATH = register("stone_whale_heart_death");
-    // 三つの心臓の倒れる声 (tools/gen/sound/gen_mob_voices.py。素材は voices/<心臓>_death.ogg)。登録だけで使わない (倒した一撃は被弾の音。02 の 5.3)
+    // 三つの心臓の倒れる声 (tools/gen/lumina (lumina-sfx)。素材は voices/<心臓>_death.ogg)。登録だけで使わない (倒した一撃は被弾の音。02 の 5.3)
     public static final DeferredHolder<SoundEvent, SoundEvent> EMBER_HEART_VOICE_DEATH = register("ember_heart_voice_death");
     public static final DeferredHolder<SoundEvent, SoundEvent> STORM_HEART_VOICE_DEATH = register("storm_heart_voice_death");
     public static final DeferredHolder<SoundEvent, SoundEvent> TIDE_HEART_VOICE_DEATH = register("tide_heart_voice_death");
@@ -206,6 +206,23 @@ public final class MobSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> ASH_LIZARD_DEATH = register("ash_lizard_death");
     public static final DeferredHolder<SoundEvent, SoundEvent> ASH_LIZARD_BREATH = register("ash_lizard_breath");
     public static final DeferredHolder<SoundEvent, SoundEvent> ASH_LIZARD_SWEEP = register("ash_lizard_sweep");
+
+    public static final DeferredHolder<SoundEvent, SoundEvent> HEART_WARDEN_AMBIENT = register("heart_warden_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HEART_WARDEN_HURT = register("heart_warden_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HEART_WARDEN_DEATH = register("heart_warden_death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> HEART_WARDEN_STEP = register("heart_warden_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RARE_BEAST_AMBIENT = register("rare_beast_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RARE_BEAST_HURT = register("rare_beast_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RARE_BEAST_DEATH = register("rare_beast_death");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RARE_BEAST_STEP = register("rare_beast_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_OPEN = register("ui_open");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_CLOSE = register("ui_close");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_CLICK = register("ui_click");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_CONFIRM = register("ui_confirm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_CANCEL = register("ui_cancel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_TAB = register("ui_tab");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_WHEEL = register("ui_wheel");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UI_SLOT = register("ui_slot");
 
     private MobSounds() {
     }

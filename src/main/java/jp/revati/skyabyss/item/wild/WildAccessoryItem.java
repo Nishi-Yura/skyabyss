@@ -122,7 +122,7 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
                 case CHARM_HEAL -> {
                     player.heal((float) f.p(0));
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1, player.getZ(), 14, 0.4, 0.6, 0.4, 0.02);
-                    WildGearEvents.sound(level, player, SoundEvents.HONEY_DRINK, 1.2f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.HONEY_DRINK.get(), 1.2f);
                 }
                 case CHARM_FOG -> {
                     for (LivingEntity e : WildGearEvents.foes(level, player, player.position(), f.p(0))) {
@@ -133,7 +133,7 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
                         }
                     }
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 0.6, player.getZ(), 24, f.p(0) * 0.4, 0.4, f.p(0) * 0.4, 0.02);
-                    WildGearEvents.sound(level, player, SoundEvents.BELL_BLOCK, 0.7f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), 0.7f);
                 }
                 case CHARM_CLEANSE -> {
                     for (MobEffectInstance e : List.copyOf(player.getActiveEffects())) {
@@ -144,7 +144,7 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
                     player.clearFire();
                     player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, f.ticks(0), 0, true, true));
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 1, player.getZ(), 24, 0.5, 0.8, 0.5, 0.02);
-                    WildGearEvents.sound(level, player, SoundEvents.BOOK_PAGE_TURN, 0.8f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 0.8f);
                 }
                 case CHARM_RALLY -> {
                     for (Player ally : WildGearEvents.withSelf(level, player, f.p(0))) {
@@ -152,7 +152,7 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), ally.getX(), ally.getY() + 2.2, ally.getZ(), 6, 0.2, 0.2, 0.2, 0.01);
                     }
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 1.5, player.getZ(), 10, 0.2, 0.5, 0.2, 0.04);
-                    WildGearEvents.sound(level, player, SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(0).value(), 1.0f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.GOAT_HORN.get(), 1.0f);
                 }
                 case CHARM_LIGHT -> {
                     for (Player ally : WildGearEvents.withSelf(level, player, f.p(0))) {
@@ -162,12 +162,12 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
                         WildGearEvents.mark(level, e, f.p(1), f.ticks(2), now);
                     }
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1.5, player.getZ(), 24, 1.5, 0.8, 1.5, 0.02);
-                    WildGearEvents.sound(level, player, SoundEvents.FIRECHARGE_USE, 1.6f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), 1.6f);
                 }
                 case CHARM_HEART -> {
                     player.heal((float) (player.getMaxHealth() * f.p(0)));
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1.2, player.getZ(), 8, 0.4, 0.5, 0.4, 0.02);
-                    WildGearEvents.sound(level, player, SoundEvents.WARDEN_HEARTBEAT, 1.0f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), 1.0f);
                 }
                 case CHARM_BLINK -> blink(level, player, f.p(0));
                 case CHARM_STOP -> {
@@ -180,7 +180,7 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
                         }
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), e.getX(), e.getY(0.6), e.getZ(), 10, 0.3, 0.4, 0.3, 0.02);
                     }
-                    WildGearEvents.sound(level, player, SoundEvents.BEACON_DEACTIVATE, 1.4f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(), 1.4f);
                 }
                 case CHARM_HYMN -> {
                     for (Player ally : WildGearEvents.withSelf(level, player, f.p(0))) {
@@ -188,7 +188,7 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
                         WildGearEvents.buff(ally, WildGearEvents.HYMN, WildGearEvents.HYMN_AMT, f.p(2), now + f.ticks(3));
                     }
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 2.4, player.getZ(), 24, 2.0, 0.3, 2.0, 0.02);
-                    WildGearEvents.sound(level, player, SoundEvents.BELL_RESONATE, 1.6f);
+                    WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), 1.6f);
                 }
                 default -> {
                 }
@@ -215,6 +215,6 @@ public class WildAccessoryItem extends Item implements WildGear, Accessory {
         player.teleportTo(to.x, to.y, to.z);
         player.fallDistance = 0;
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), to.x, to.y + 1, to.z, 20, 0.3, 0.6, 0.3, 0.05);
-        WildGearEvents.sound(level, player, SoundEvents.ENDERMAN_TELEPORT, 1.4f);
+        WildGearEvents.sound(level, player, jp.revati.skyabyss.registry.SeSounds.ENDERMAN_TELEPORT.get(), 1.4f);
     }
 }

@@ -132,7 +132,7 @@ public final class KeystoneEffects {
         if (direct instanceof AbstractArrow arrow && has(attacker, SkillKeystone.LONE_STRING) && headshot(victim, arrow.getY())) {
             m *= LONE_HEAD;
             if (attacker instanceof ServerPlayer sp) {
-                sp.playNotifySound(SoundEvents.ARROW_HIT_PLAYER, SoundSource.PLAYERS, 0.6f, 1.6f);
+                sp.playNotifySound(jp.revati.skyabyss.registry.SeSounds.ARROW_HIT_PLAYER.get(), SoundSource.PLAYERS, 0.6f, 1.6f);
             }
         }
         Skill dealing = SkillActions.dealing();
@@ -170,7 +170,7 @@ public final class KeystoneEffects {
         }
         float dmg = (float) Math.min(SUN_CAP, dead.getMaxHealth() * share);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), dead.getX(), dead.getY() + dead.getBbHeight() * 0.5, dead.getZ(), 24, SUN_RANGE * 0.3, 0.3, SUN_RANGE * 0.3, 0.08);
-        level.playSound(null, dead.getX(), dead.getY(), dead.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.7f, 1.3f);
+        level.playSound(null, dead.getX(), dead.getY(), dead.getZ(), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.PLAYERS, 0.7f, 1.3f);
         bursting = true;
         try {
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, dead.getBoundingBox().inflate(SUN_RANGE),
@@ -196,7 +196,7 @@ public final class KeystoneEffects {
                 float dmg = (float) (storm * (STORM_BASE + STORM_PER_LEVEL * Growth.get(player).level));
                 target.hurt(level.damageSources().indirectMagic(player, player), dmg);
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 24, 0.2, 1.5, 0.2, 0.05);
-                level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.5f, 1.4f);
+                level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.PLAYERS, 0.5f, 1.4f);
             }
         }
     }

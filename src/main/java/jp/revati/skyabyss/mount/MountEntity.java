@@ -330,7 +330,7 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
             Vec3 v = getDeltaMovement();
             setDeltaMovement(v.x, Math.max(v.y, 0) + FLAP * (0.5 + 0.5 * k) * (0.6 + getAttributeValue(Attributes.JUMP_STRENGTH)), v.z);
         }
-        playSound(SoundEvents.PHANTOM_FLAP, 0.5f, 1.2f);
+        playSound(jp.revati.skyabyss.registry.SeSounds.PHANTOM_FLAP.get(), 0.5f, 1.2f);
     }
 
     // 描画用: 歩いた距離 (部分 tick で補間)
@@ -439,17 +439,17 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.GOAT_HURT;
+        return jp.revati.skyabyss.registry.SeSounds.GOAT_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.GOAT_DEATH;
+        return jp.revati.skyabyss.registry.SeSounds.GOAT_DEATH.get();
     }
 
     @Override
     protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
-        playSound(SoundEvents.GOAT_STEP, 0.15f, 1.0f);
+        playSound(jp.revati.skyabyss.registry.SeSounds.GOAT_STEP.get(), 0.15f, 1.0f);
     }
 
     // ---------------------------------------------------------------- GeckoLib

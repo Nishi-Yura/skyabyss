@@ -97,7 +97,7 @@ public final class TideHeartSelfTest {
             paths.add("/assets/skyabyss/textures/gui/boss/tide_heart_icon_p" + n + ".png");
         }
         for (String s : List.of("beat", "roar", "breath", "shell", "whirl", "flood", "spear", "bubble", "pearl", "ebb", "wave", "rain", "death")) {
-            paths.add("/assets/skyabyss/sounds/tide_heart/" + s + ".ogg");
+            paths.add("/assets/skyabyss/sounds/se/main/tide_heart_" + s + "_1.ogg");
         }
         for (String p : paths) {
             try (InputStream in = TideHeartSelfTest.class.getResourceAsStream(p)) {

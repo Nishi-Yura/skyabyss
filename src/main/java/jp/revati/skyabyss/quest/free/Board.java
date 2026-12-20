@@ -172,7 +172,7 @@ public final class Board {
             }
         }
         if (!handed.isEmpty()) {
-            player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_WORK_CARTOGRAPHER, SoundSource.PLAYERS, 0.8f, 1.1f);
+            player.level().playSound(null, player.blockPosition(), jp.revati.skyabyss.registry.SeSounds.VILLAGER_WORK_CARTOGRAPHER.get(), SoundSource.PLAYERS, 0.8f, 1.1f);
         }
         SESSIONS.put(player.getUUID(), new Session(pos.immutable(), player.level().dimension().location().toString(), npc));
         send(player, npc);
@@ -200,7 +200,7 @@ public final class Board {
             ok = Quests.start(player, questId, s.pos());
         }
         if (ok) {
-            player.level().playSound(null, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.0f);
+            player.level().playSound(null, player.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
             // 品を納める頼みごとは、もう足りていればその場で
             Quests.turnIn(player, null);
         }

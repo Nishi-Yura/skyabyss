@@ -263,9 +263,9 @@ public final class TideMoonRoom extends RaidRoom {
     private void turn(RaidCtx ctx, int k, int by) {
         phase[k] = (phase[k] + by) % PHASES;
         drawDial(ctx, k);
-        ctx.level().playSound(null, origin.offset(dialX(k), 2, dialZ(k)), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.4f, 0.6f + 0.2f * phase[k]);
+        ctx.level().playSound(null, origin.offset(dialX(k), 2, dialZ(k)), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.4f, 0.6f + 0.2f * phase[k]);
         if (phase[k] == correct(k)) {
-            ctx.level().playSound(null, origin.offset(dialX(k), 2, dialZ(k)), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.2f, 1.4f);
+            ctx.level().playSound(null, origin.offset(dialX(k), 2, dialZ(k)), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.2f, 1.4f);
         }
         for (int i = 0; i < DIALS; i++) {
             if (phase[i] != correct(i)) {
@@ -273,7 +273,7 @@ public final class TideMoonRoom extends RaidRoom {
             }
         }
         done = true;
-        ctx.level().playSound(null, origin.above(2), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.6f, 1.0f);
+        ctx.level().playSound(null, origin.above(2), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.6f, 1.0f);
         ctx.say(Component.translatable("message.skyabyss.raid.TR6.aligned"));
     }
 

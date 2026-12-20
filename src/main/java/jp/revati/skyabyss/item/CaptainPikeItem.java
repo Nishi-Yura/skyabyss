@@ -98,8 +98,8 @@ public class CaptainPikeItem extends SwordItem implements ModGear {
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                 target.getX(), target.getY() + 0.2, target.getZ(), 24, radius * 0.4, 0.6, radius * 0.4, 0.2);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY() + 0.2, target.getZ(), 12, radius * 0.3, 0.1, radius * 0.3, 0.05);
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.BONE_BLOCK_BREAK, SoundSource.PLAYERS, 1.4f, 0.5f);
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.PLAYERS, 0.8f, 0.7f);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1.4f, 0.5f);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_FANGS_ATTACK.get(), SoundSource.PLAYERS, 0.8f, 0.7f);
     }
 
     private static DamageSource source(LivingEntity attacker) {

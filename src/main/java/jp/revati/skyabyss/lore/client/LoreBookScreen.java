@@ -154,7 +154,7 @@ public class LoreBookScreen extends Screen implements jp.revati.skyabyss.client.
                 }
             }
             if (sound && minecraft != null) {
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0f, 0.7f));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.0f, 0.7f));
             }
         }
         rebuildLines();

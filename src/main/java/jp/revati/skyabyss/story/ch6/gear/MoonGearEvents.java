@@ -123,7 +123,7 @@ public final class MoonGearEvents {
             p.getPersistentData().remove(TEAR);
             event.setCanceled(true);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1, p.getZ(), 20, 0.5, 0.8, 0.5, 0.08);
-            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.0f, 1.5f);
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.PLAYERS, 1.0f, 1.5f);
             return;
         }
         double m = takenFactor(target, source);
@@ -172,7 +172,7 @@ public final class MoonGearEvents {
             }
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY(0.5), target.getZ(), 1, 0, 0, 0, 0);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY(0.2), target.getZ(), 24, 1.2, 0.1, 1.2, 0.05);
-            level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 0.6f);
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.6f);
             return 1 + MoonGear.FULL_HAMMER_BLOW;
         }
         if (hand.getItem() == MoonGearSetup.NEW_STAFF.get()) {
@@ -279,7 +279,7 @@ public final class MoonGearEvents {
             target.hurt(player.damageSources().indirectMagic(target, player), e.damage());
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY(0.6), target.getZ(),
                     e.arrow() ? 10 : 1, 0.2, 0.3, 0.2, 0.05);
-            level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.9f, e.arrow() ? 1.6f : 0.8f);
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), SoundSource.PLAYERS, 0.9f, e.arrow() ? 1.6f : 0.8f);
         }
     }
 
@@ -312,7 +312,7 @@ public final class MoonGearEvents {
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), pos.x, pos.y + 0.3, pos.z, 20, 0.8, 0.2, 0.8, 0.05);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), pos.x, pos.y + 3, pos.z, 12, 0.1, 1.5, 0.1, 0.0);
-        level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.0f, 1.2f);
+        level.playSound(null, pos.x, pos.y, pos.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.PLAYERS, 1.0f, 1.2f);
         return hit;
     }
 

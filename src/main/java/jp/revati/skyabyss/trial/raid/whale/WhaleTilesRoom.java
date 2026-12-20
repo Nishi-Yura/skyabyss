@@ -265,13 +265,13 @@ public final class WhaleTilesRoom extends RaidRoom {
         strikes++;
         drawTile(ctx, c, r);
         BlockPos p = tileCenter(ctx, c, r);
-        ctx.level().playSound(null, p, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.0f, 0.6f + 0.1f * ((c + r) % 4));
+        ctx.level().playSound(null, p, jp.revati.skyabyss.registry.SeSounds.STONE_PLACE.get(), SoundSource.BLOCKS, 1.0f, 0.6f + 0.1f * ((c + r) % 4));
         ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5, 4, 0.5, 0.05, 0.5, 0.02);
         if (allSolved()) {
             solved = true;
             solvedAt = ctx.now();
             WhaleDecor.exitLamps(ctx, true);
-            ctx.level().playSound(null, ctx.origin(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 2.0f, 0.5f);
+            ctx.level().playSound(null, ctx.origin(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 2.0f, 0.5f);
         }
     }
 

@@ -153,7 +153,7 @@ public final class DivineSecondEvents {
                 e.push(d.x * 1.0, 0.3, d.z * 1.0);
                 e.hurtMarked = true;
             }
-            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.2f, 0.8f);
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.PLAYERS, 1.2f, 0.8f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1, p.getZ(), 24, 1.5, 0.6, 1.5, 0);
         }
         if (full(p, DivineGear.MISTWALKER) && pd.getLong(MIST_CD) <= now) {

@@ -69,7 +69,7 @@ public final class FxFrontline {
             // 太く明るい三日月 (幅 0.9、芯は濃く、縁は柔らかい)。頭が振り抜き、尾が遅れる
             FxDraw.add(x, Prim.arc(eye, x.fwd, up, CLEAVE_ARC_R, 1.2, -0.9).color(BONE).width(0.9).life(8).ease(Ease.OUT).glow(0.35).trail(0.6));
             FxDraw.add(x, Prim.arc(eye, x.fwd, up, CLEAVE_ARC_R - 0.3, 1.1, -0.7).color(TEAL).width(0.3).life(8).ease(Ease.OUT).alpha(0.9f).trail(0.6));
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, eye, 0.6f, 0.6f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), eye, 0.6f, 0.6f);
         });
         c.at(5, x -> {
             Vec3 f = x.feet();
@@ -79,11 +79,11 @@ public final class FxFrontline {
             FxDraw.add(x, Prim.disc(hit, 0.2, 0.9).color(WHITE).life(4).alpha(0.8f));
             SkillFx.hitSpark(x, hit, BONE);
             SkillFx.kick(x, 1.0f);
-            SkillFx.sound(x, SoundEvents.ANVIL_LAND, f, 0.45f, 0.55f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), f, 0.45f, 0.55f);
         });
         c.at(6, x -> {
             FxDraw.add(x, Prim.ring(x.feet(), CLEAVE_RANGE - 0.3, CLEAVE_RANGE + 0.2).color(TEAL).width(0.16).life(14));
-            SkillFx.sound(x, SoundEvents.STONE_BREAK, x.feet(), 0.7f, 0.7f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), x.feet(), 0.7f, 0.7f);
         });
         c.lasts(22);
     }
@@ -108,7 +108,7 @@ public final class FxFrontline {
             FxDraw.add(x, Prim.ring(base, 3.5, 6.0).color(STONE).width(0.6).life(9).ease(Ease.OUT).glow(0.3));
             SkillFx.hitSpark(x, base.add(0, 0.6, 0), TEAL);
             SkillFx.kick(x, 0.9f);
-            SkillFx.sound(x, SoundEvents.ANVIL_LAND, base, 0.5f, 0.5f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), base, 0.5f, 0.5f);
         });
         c.at(5, x -> {
             FxDraw.add(x, Prim.ring(base, 4.5, ROCK_CALL_RADIUS).color(TEAL).width(0.45).life(10).ease(Ease.OUT).glow(0.3));
@@ -127,7 +127,7 @@ public final class FxFrontline {
         c.at(1, x -> {
             FxDraw.add(x, Prim.arc(waist, flat, flatZ, CLEAVE_ARC_R + 0.6, 0, Math.PI * 2).color(SEA).width(0.34).life(12).ease(Ease.LINEAR).trail(0.22).glow(0.5));
             FxDraw.add(x, Prim.arc(waist, flat, flatZ, CLEAVE_ARC_R + 0.5, 0, Math.PI * 2).color(FOAM).width(0.1).life(12).ease(Ease.LINEAR).trail(0.14).alpha(0.9f));
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, x.feet(), 0.6f, 0.7f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), x.feet(), 0.6f, 0.7f);
         });
         c.at(8, x -> {
             Vec3 f = x.feet();
@@ -137,7 +137,7 @@ public final class FxFrontline {
             FxDraw.add(x, Prim.disc(f, 0.5, SWEEP_RADIUS).color(SEA).life(22).alpha(0.3f));
             SkillFx.hitSpark(x, f.add(0, 1.0, 0), SEA);
             SkillFx.kick(x, 0.8f);
-            SkillFx.sound(x, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, f, 0.4f, 0.8f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_SPLASH_HIGH_SPEED.get(), f, 0.4f, 0.8f);
         });
         c.lasts(22);
     }
@@ -164,7 +164,7 @@ public final class FxFrontline {
                 Vec3 g = from.lerp(to, k / 4.0);
                 FxDraw.add(x, Prim.beam(g.subtract(0, 1.0, 0), 3.2).color(k == 1 ? WHITE : GREEN).width(2.6 + 0.4 * (3 - k)).life(12).ease(Ease.OUT).glow(0.8).alpha(0.95f - 0.1f * k));
             }
-            SkillFx.sound(x, SoundEvents.ENDER_DRAGON_FLAP, from, 0.35f, 1.7f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ENDER_DRAGON_FLAP.get(), from, 0.35f, 1.7f);
         });
         c.at(6, x -> {
             Vec3 f = x.feet();
@@ -174,7 +174,7 @@ public final class FxFrontline {
             FxDraw.add(x, Prim.fan(arrive, dir, 0.9, 0.5, 3.2).color(WHITE).alpha(0.6f).life(10).ease(Ease.OUT));
             FxDraw.add(x, Prim.ring(arrive, 0.5, 2.5).color(GREEN).width(0.2).life(10));
             SkillFx.hitSpark(x, to, WHITE);
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_STRONG, to, 0.5f, 1.3f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_STRONG.get(), to, 0.5f, 1.3f);
         });
         c.lasts(14);
     }
@@ -189,7 +189,7 @@ public final class FxFrontline {
             // 残像: 出た所に影の柱 (半透明) と、地面に白い滑りの筋
             FxDraw.add(x, Prim.beam(start, 2.0).color(FOAM).width(0.8).life(14).alpha(0.5f).glow(0.3));
             FxDraw.add(x, Prim.ring(start, 0.6, 1.6).color(GREEN).width(0.4).life(8).alpha(0.8f));
-            SkillFx.sound(x, SoundEvents.ENDER_DRAGON_FLAP, start, 0.3f, 1.8f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ENDER_DRAGON_FLAP.get(), start, 0.3f, 1.8f);
         });
         c.at(1, x -> {
             // 後ろへ滑る白い筋 (地面の高さ、太く)
@@ -213,7 +213,7 @@ public final class FxFrontline {
         c.at(0, x -> SkillFx.burst(x, SkillFx.rune(), x.hand(), 3, 0.1, 0.02));
         c.at(1, x -> {
             FxDraw.add(x, Prim.arc(cen, x.right, up, 2.0, 2.6, -0.6).color(WHITE).width(0.6).life(8).ease(Ease.OUT).glow(0.5).trail(0.5));
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, cen, 0.5f, 1.6f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), cen, 0.5f, 1.6f);
         });
         c.at(3, x -> {
             FxDraw.add(x, Prim.arc(cen, x.right, up, 2.0, 0.6, 3.8).color(GREEN).width(0.6).life(8).ease(Ease.OUT).glow(0.5).trail(0.5));
@@ -225,7 +225,7 @@ public final class FxFrontline {
             FxDraw.add(x, Prim.arc(cen, x.right, up, 2.0, 2.6, -0.6).color(WHITE).width(0.14).life(10).ease(Ease.OUT).alpha(0.9f));
             FxDraw.add(x, Prim.shell(f.add(0, 1.0, 0), 0.5, REND_RANGE, 2.0).color(GREEN).life(10).ease(Ease.OUT).width(0.3));
             SkillFx.kick(x, 0.6f);
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, cen, 0.5f, 1.8f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), cen, 0.5f, 1.8f);
         });
         c.lasts(22);
     }
@@ -245,12 +245,12 @@ public final class FxFrontline {
                 FxDraw.add(x, Prim.beam(p, 2.4).color(EMBER).width(0.45).life(16).ease(Ease.OUT3).glow(0.6));
             });
         }
-        c.at(1, x -> SkillFx.sound(x, SoundEvents.ANVIL_USE, x.hand(), 0.35f, 1.4f));
+        c.at(1, x -> SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ANVIL_USE.get(), x.hand(), 0.35f, 1.4f));
         c.at(6, x -> {
             SkillFx.flash(x, f.add(0, 1.0, 0));
             FxDraw.add(x, Prim.ring(f, 0.5, 2.5).color(CINDER).width(0.3).life(10));
             FxDraw.add(x, Prim.shell(f.add(0, 1.0, 0), 0.5, 1.6, 1.6).color(EMBER).life(8).width(0.3));
-            SkillFx.sound(x, SoundEvents.FIRECHARGE_USE, f, 0.4f, 1.3f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), f, 0.4f, 1.3f);
         });
         c.at(10, x -> FxDraw.add(x, Prim.disc(f, 0.8, 1.6).color(EMBER).life(26).alpha(0.5f)));
         c.lasts(40);
@@ -272,8 +272,8 @@ public final class FxFrontline {
             FxDraw.add(x, Prim.shell(center.add(0, 0.8, 0), 0.3, 1.5, 1.6).color(ASH).life(10).width(0.2));
             SkillFx.hitSpark(x, center.add(0, 0.5, 0), EMBER);
             SkillFx.kick(x, 1.0f);
-            SkillFx.sound(x, SoundEvents.ANVIL_LAND, center, 0.5f, 0.7f);
-            SkillFx.sound(x, SoundEvents.FIRECHARGE_USE, center, 0.4f, 0.7f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), center, 0.5f, 0.7f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), center, 0.4f, 0.7f);
         });
         c.at(12, x -> FxDraw.add(x, Prim.disc(center, 1.0, HAMMER_RADIUS).color(ASH).life(24).alpha(0.3f)));
         c.lasts(40);
@@ -293,8 +293,8 @@ public final class FxFrontline {
             FxDraw.add(x, Prim.disc(base, 0.3, ASH_RADIUS).color(ASH).life(30).alpha(0.4f));
             SkillFx.hitSpark(x, base.add(0, 2.5, 0), ASH);
             SkillFx.kick(x, 0.7f);
-            SkillFx.sound(x, SoundEvents.FIRE_EXTINGUISH, base, 0.5f, 0.6f);
-            SkillFx.sound(x, SoundEvents.ENDER_DRAGON_FLAP, base, 0.35f, 0.6f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), base, 0.5f, 0.6f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ENDER_DRAGON_FLAP.get(), base, 0.35f, 0.6f);
         });
         c.at(12, x -> FxDraw.add(x, Prim.ring(base, 2.0, 3.5).color(ASH).width(0.2).life(20).alpha(0.5f)));
         c.lasts(40);

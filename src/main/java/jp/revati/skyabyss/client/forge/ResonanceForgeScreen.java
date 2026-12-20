@@ -468,7 +468,7 @@ public class ResonanceForgeScreen extends AbstractContainerScreen<ResonanceForge
     private void playClick() {
         if (minecraft != null) {
             minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                    net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1f));
+                    jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK, 1f));
         }
     }
 

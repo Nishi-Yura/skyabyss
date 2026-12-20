@@ -341,8 +341,8 @@ public final class StaffBolts {
         // 杖の先に小さな光の輪と火花 (大きな光の粒は目の前で画面を覆うので使わない)
         ring(level, at, dir, 0.22, 8, look.ring(), shot * 15);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y, at.z, 3, 0.06, 0.06, 0.06, 0.03);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.55f, PITCH[shot] + 0.2f);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, PITCH[shot]);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 0.55f, PITCH[shot] + 0.2f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 0.8f, PITCH[shot]);
     }
 
     static void flightFx(ServerLevel level, Vec3 from, Vec3 to, Vec3 dir, int beat, Look look, int tier) {
@@ -460,8 +460,8 @@ public final class StaffBolts {
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y, at.z, 6, 0.15, 0.15, 0.15, 0.12);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y, at.z, 8, 0.25, 0.25, 0.25, 0);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 0.8f, PITCH[shot] - 0.05f);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6f, 2.0f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.PLAYERS, 0.8f, PITCH[shot] - 0.05f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 0.6f, 2.0f);
     }
 
     static void fizzleFx(ServerLevel level, Vec3 at, boolean wall, Look look) {
@@ -469,7 +469,7 @@ public final class StaffBolts {
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y, at.z, 3, 0.08, 0.08, 0.08, 0);
         if (wall) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y, at.z, 4, 0.1, 0.1, 0.1, 0.1);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_STEP, SoundSource.PLAYERS, 0.6f, 1.6f);
+            level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_STEP.get(), SoundSource.PLAYERS, 0.6f, 1.6f);
         }
     }
 

@@ -145,7 +145,7 @@ public final class StormShowcase {
     }
 
     private static void heartbeat(ServerPlayer player, float volume) {
-        player.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, volume, 0.6f);
+        player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, volume, 0.6f);
     }
 
     static boolean running(UUID id) {

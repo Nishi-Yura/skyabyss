@@ -69,7 +69,7 @@ public final class PingClient {
         ACTIVE.add(new Active(show, tick + show.ttl()));
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != null && show.dimension().equals(mc.level.dimension().location().toString())) {
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(show.enemy() ? SoundEvents.NOTE_BLOCK_BASS.value() : SoundEvents.EXPERIENCE_ORB_PICKUP,
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(show.enemy() ? jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value() : jp.revati.skyabyss.registry.SeSounds.EXPERIENCE_ORB_PICKUP.get(),
                     show.enemy() ? 0.7f : 1.5f, 0.7f));
         }
     }

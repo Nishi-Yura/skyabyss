@@ -108,7 +108,7 @@ public final class StormHeartBattle {
         public void seal(ServerLevel level, UUID group) {
             StormHeartArena.seal(level, group);
             for (ServerPlayer p : Groups.online(level, group)) {
-                p.playNotifySound(SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1f, 0.5f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_CLOSE.get(), SoundSource.BLOCKS, 1f, 0.5f);
             }
         }
 
@@ -435,7 +435,7 @@ public final class StormHeartBattle {
         Vec3 c = StormHeartArena.center();
         for (ServerPlayer p : Groups.online(level, group)) {
             if (p.distanceToSqr(c) < 48 * 48) {
-                p.playNotifySound(SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 3f, 0.9f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.BLOCKS, 3f, 0.9f);
             }
         }
         SkyAbyss.LOGGER.info("The heart of the thunder wing was defeated by {} participant(s) (group {})", ids.size(), group);

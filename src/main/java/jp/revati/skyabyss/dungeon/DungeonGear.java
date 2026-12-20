@@ -187,7 +187,7 @@ public final class DungeonGear {
         }
         if (stage(after) > stage(before) && !(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
             jp.revati.skyabyss.notice.Notice.gain(p, "message.skyabyss.dungeon.trinket_grew", found.getHoverName(), roman(stage(after)));
-            p.playNotifySound(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
         }
     }
 

@@ -59,7 +59,7 @@ public final class WildGearSetup {
                             ArmorItem.Type.BOOTS, a.defense()[3],
                             ArmorItem.Type.BODY, a.defense()[1])),
                     12,
-                    a.role().equals("heavy") ? SoundEvents.ARMOR_EQUIP_IRON : a.role().equals("mystic") ? SoundEvents.ARMOR_EQUIP_LEATHER : SoundEvents.ARMOR_EQUIP_CHAIN,
+                    a.role().equals("heavy") ? jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_IRON : a.role().equals("mystic") ? jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_LEATHER : jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_CHAIN,
                     () -> Ingredient.EMPTY,
                     List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, a.id()))),
                     (float) a.toughness(),

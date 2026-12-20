@@ -356,7 +356,7 @@ public class AshThrall extends EmberMob {
                     if (mob.level() instanceof ServerLevel server) {
                         Vec3 f = Vec3.directionFromRotation(0, mob.getYRot()).scale(2.0);
                         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), mob.getX() + f.x, mob.getY() + 0.2, mob.getZ() + f.z, 3, 0.3, 0.1, 0.3, 0);
-                        server.playSound(null, mob.getX(), mob.getY(), mob.getZ(), net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,
+                        server.playSound(null, mob.getX(), mob.getY(), mob.getZ(), jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(),
                                 SoundSource.HOSTILE, 0.8f, 0.6f + mob.getRandom().nextFloat() * 0.15f);
                     }
                 }

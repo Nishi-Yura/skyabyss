@@ -114,7 +114,7 @@ public final class TideHeartBattle {
             TideHeartArena.seal(level);
             for (ServerPlayer p : Groups.online(level, group)) {
                 if (p.distanceToSqr(TideHeartArena.heartHome()) < 48 * 48) {
-                    p.playNotifySound(SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 2f, 0.5f);
+                    p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_CLOSE.get(), SoundSource.BLOCKS, 2f, 0.5f);
                 }
             }
         }
@@ -423,7 +423,7 @@ public final class TideHeartBattle {
         Vec3 c = TideHeartArena.heartHome();
         for (ServerPlayer p : Groups.online(level, group)) {
             if (p.distanceToSqr(c) < 48 * 48) {
-                p.playNotifySound(SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 3f, 0.9f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.BLOCKS, 3f, 0.9f);
             }
         }
         SkyAbyss.LOGGER.info("The heart of the tide shell was defeated by {} participant(s)", ids.size());

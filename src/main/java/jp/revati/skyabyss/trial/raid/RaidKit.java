@@ -236,7 +236,7 @@ public final class RaidKit {
         }
         if (!gate.isEmpty()) {
             BlockPos c = gate.get(gate.size() / 2);
-            level.playSound(null, c, open ? net.minecraft.sounds.SoundEvents.IRON_DOOR_OPEN : net.minecraft.sounds.SoundEvents.IRON_DOOR_CLOSE,
+            level.playSound(null, c, open ? jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get() : jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_CLOSE.get(),
                     net.minecraft.sounds.SoundSource.BLOCKS, 1f, 0.6f);
         }
     }

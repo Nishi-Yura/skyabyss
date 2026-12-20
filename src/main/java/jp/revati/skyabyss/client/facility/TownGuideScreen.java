@@ -225,7 +225,7 @@ public class TownGuideScreen extends Screen {
                     int lh = l.head ? HEAD_H : ROW_H;
                     if (!l.head && mx < right && my >= y && my < y + lh) {
                         TownGuideClient.pick(l.entry.id());
-                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.4f, 0.8f));
+                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), 1.4f, 0.8f));
                         onClose();
                         return true;
                     }
@@ -237,7 +237,7 @@ public class TownGuideScreen extends Screen {
     }
 
     private static void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
     }
 
     @Override

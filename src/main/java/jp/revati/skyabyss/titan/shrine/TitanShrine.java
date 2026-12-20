@@ -625,7 +625,7 @@ public final class TitanShrine {
             }
             if (st[1] != sec) {
                 st[1] = sec;
-                level.playSound(null, ShrineBuild.padOf(c, titan), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.8f, sec == 1 ? 1.4f : 0.9f);
+                level.playSound(null, ShrineBuild.padOf(c, titan), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 0.8f, sec == 1 ? 1.4f : 0.9f);
             }
         }
     }

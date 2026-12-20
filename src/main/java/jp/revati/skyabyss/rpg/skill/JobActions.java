@@ -144,7 +144,7 @@ public final class JobActions {
         LivingEntity target = aimed(player, SkillRules.BOLT_RANGE, stop);
         Vec3 from = player.getEyePosition().add(player.getLookAngle().scale(0.6)).subtract(0, 0.25, 0);
         line(level, from, stop[0], jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 0.5);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.5f, 1.7f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.PLAYERS, 0.5f, 1.7f);
         if (target != null) {
             float dmg = spell(player, SkillRules.boltMultiplier(rank));
             SkillActions.hit(player, target, dmg, Skill.THUNDER_BOLT);
@@ -193,7 +193,7 @@ public final class JobActions {
             orb.bed = r == 2;
             ORBS.add(orb);
         }
-        player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8f, 1.1f);
+        player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.8f, 1.1f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -227,7 +227,7 @@ public final class JobActions {
         Vec3 c = o.pos;
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x, c.y, c.z, 1, 0, 0, 0, 0);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y, c.z, 24, 0.8, 0.5, 0.8, 0.06);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.6f, 1.4f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.6f, 1.4f);
         double r = SkillRules.ORB_RADIUS + o.radiusBonus;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r), e -> SkillActions.isFoe(owner, e))) {
             if (e.distanceToSqr(c) - e.getBbWidth() <= r * r) {
@@ -290,8 +290,8 @@ public final class JobActions {
         for (double rr = 1.5; rr <= r; rr += 1.5) {
             ring(level, center, rr, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), (int) (rr * 8));
         }
-        level.playSound(null, center.x, center.y, center.z, SoundEvents.PLAYER_HURT_FREEZE, SoundSource.PLAYERS, 0.8f, 0.8f);
-        level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.6f, 0.7f);
+        level.playSound(null, center.x, center.y, center.z, jp.revati.skyabyss.registry.SeSounds.PLAYER_HURT_FREEZE.get(), SoundSource.PLAYERS, 0.8f, 0.8f);
+        level.playSound(null, center.x, center.y, center.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.PLAYERS, 0.6f, 0.7f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -322,12 +322,12 @@ public final class JobActions {
             return "message.skyabyss.skill.blink_blocked";
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), start.x, start.y + 1, start.z, 24, 0.3, 0.6, 0.3, 0.05);
-        level.playSound(null, start.x, start.y, start.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6f, 1.5f);
+        level.playSound(null, start.x, start.y, start.z, jp.revati.skyabyss.registry.SeSounds.ENDERMAN_TELEPORT.get(), SoundSource.PLAYERS, 0.6f, 1.5f);
         player.moveTo(dest.x, dest.y, dest.z, player.getYRot(), player.getXRot());
         player.teleportTo(dest.x, dest.y, dest.z);
         player.resetFallDistance();
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), dest.x, dest.y + 1, dest.z, 16, 0.3, 0.6, 0.3, 0.03);
-        level.playSound(null, dest.x, dest.y, dest.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6f, 1.8f);
+        level.playSound(null, dest.x, dest.y, dest.z, jp.revati.skyabyss.registry.SeSounds.ENDERMAN_TELEPORT.get(), SoundSource.PLAYERS, 0.6f, 1.8f);
         SkillActions.fxTarget = dest;
         return null;
     }
@@ -348,8 +348,8 @@ public final class JobActions {
             ring(level, player.position(), rr, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), (int) (rr * 9));
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), player.getX(), player.getY() + 0.2, player.getZ(), 8, 0.6, 0.1, 0.6, 0.0);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.5f, 0.6f);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.7f, 0.7f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.PLAYERS, 0.5f, 0.6f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.7f, 0.7f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -365,7 +365,7 @@ public final class JobActions {
             m.setTarget(null);
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 1, player.getZ(), 20, 0.5, 0.6, 0.5, 0.02);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.PLAYERS, 0.7f, 1.2f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ILLUSIONER_MIRROR_MOVE.get(), SoundSource.PLAYERS, 0.7f, 1.2f);
         return null;
     }
 
@@ -413,7 +413,7 @@ public final class JobActions {
         Gauges.onCurse(player, target, rank, ticks);
         line(level, player.getEyePosition().subtract(0, 0.3, 0), stop[0], jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 0.6);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY() + target.getBbHeight() + 0.3, target.getZ(), 8, 0.3, 0.2, 0.3, 0.01);
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 0.7f, 1.3f);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_CAST_SPELL.get(), SoundSource.PLAYERS, 0.7f, 1.3f);
         SkillActions.fxTarget = stop[0];
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
@@ -428,7 +428,7 @@ public final class JobActions {
         double radius = SkillRules.LAMP_RADIUS + Gauges.lampRadius(player);
         SkillEffects.zone(SkillEffects.ZoneKind.LAMP, player, at, radius, SkillRules.lampTicks(rank) + Gauges.lampTicks(player), rank);
         lampPulse(player, at, rank, radius);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.0f, 0.8f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1.0f, 0.8f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }

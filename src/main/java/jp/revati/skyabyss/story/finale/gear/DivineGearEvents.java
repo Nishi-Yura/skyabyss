@@ -91,7 +91,7 @@ public final class DivineGearEvents {
     static void onUseItem(PlayerInteractEvent.RightClickItem event) {
         if (event.getEntity() instanceof ServerPlayer p && p.isShiftKeyDown() && DivineGear.isCore(event.getItemStack())) {
             if (DivineGear.breakCore(p, event.getItemStack())) {
-                p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1.0f, 0.8f);
+                p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.PLAYERS, 1.0f, 0.8f);
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.SUCCESS);
             }

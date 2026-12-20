@@ -667,7 +667,7 @@ public class TideBeckoner extends TideMob {
                             burrowAt.y + 0.1, burrowAt.z + Math.sin(a) * r, 1, 0, 0, 0, 0);
                 }
                 if (actionTick % 6 == 0) {
-                    server.playSound(null, burrowAt.x, burrowAt.y, burrowAt.z, net.minecraft.sounds.SoundEvents.SAND_BREAK, SoundSource.HOSTILE, 1.5f, 0.6f);
+                    server.playSound(null, burrowAt.x, burrowAt.y, burrowAt.z, jp.revati.skyabyss.registry.SeSounds.SAND_BREAK.get(), SoundSource.HOSTILE, 1.5f, 0.6f);
                 }
             }
             return;
@@ -721,7 +721,7 @@ public class TideBeckoner extends TideMob {
             double fy = gy;
             tg(server, TelegraphShape.circle(gx, gz, GEYSER_RADIUS), gy, warn, D).prop(PropFx.rise("water_spout"))
                     .onImpact(s -> {
-                        s.playSound(null, fx, fy, fz, net.minecraft.sounds.SoundEvents.SAND_BREAK, SoundSource.HOSTILE, 1.6f, 0.7f);
+                        s.playSound(null, fx, fy, fz, jp.revati.skyabyss.registry.SeSounds.SAND_BREAK.get(), SoundSource.HOSTILE, 1.6f, 0.7f);
                     })
                     .onHit((s, p) -> {
                         p.hurt(attackSource(), GEYSER_DAMAGE);

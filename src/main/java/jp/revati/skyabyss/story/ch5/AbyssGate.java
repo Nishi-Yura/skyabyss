@@ -175,9 +175,9 @@ public final class AbyssGate {
             }
         }
         if (loud) {
-            level.playSound(null, gate, SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 2.5f, 0.5f);
-            level.playSound(null, gate, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.AMBIENT, 1f, 0.5f);
-            level.playSound(null, gate, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.5f, 0.5f);
+            level.playSound(null, gate, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 2.5f, 0.5f);
+            level.playSound(null, gate, jp.revati.skyabyss.registry.SeSounds.SCULK_SHRIEKER_SHRIEK.get(), SoundSource.AMBIENT, 1f, 0.5f);
+            level.playSound(null, gate, jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get(), SoundSource.BLOCKS, 1.5f, 0.5f);
         }
     }
 
@@ -311,7 +311,7 @@ public final class AbyssGate {
         BlockPos heart = AbyssBuild.mark("heart");
         if (heart != null && server.getTickCount() % 40 == 2 && WardenArena.current(abyss) == null && WardenArena.cleared(server) && abyss.isLoaded(heart)) {
             abyss.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), heart.getX() + 0.5, heart.getY() + 0.4, heart.getZ() + 0.5, 6, 0.25, 0.2, 0.25, 0.02);
-            abyss.playSound(null, heart, SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 1.5f, 0.7f);
+            abyss.playSound(null, heart, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 1.5f, 0.7f);
         }
     }
 
@@ -344,7 +344,7 @@ public final class AbyssGate {
         }
         MinecraftServer server = p.getServer();
         Notice.narrate(p, "message.skyabyss.abyss.heart_1");
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 2f, 0.6f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 2f, 0.6f);
         later(server, HEART_LINE_GAP, () -> Notice.narrate(p, "message.skyabyss.abyss.heart_2"));
         later(server, HEART_LINE_GAP * 2, () -> {
             Notice.narrate(p, "message.skyabyss.abyss.heart_3");

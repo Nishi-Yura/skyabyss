@@ -231,7 +231,7 @@ public final class FacilityActions {
         Notice.hint(player, "message.skyabyss.inn.rested");
         // 倒れたあとの弱りは宿で休むと消える (combat/DeathWeakness)
         jp.revati.skyabyss.combat.DeathWeakness.rest(player);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BELL_RESONATE, SoundSource.NEUTRAL, 0.3f, 1.6f);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.NEUTRAL, 0.3f, 1.6f);
         return true;
     }
 

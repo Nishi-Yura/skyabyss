@@ -26,7 +26,7 @@ public class BellowsImp extends ContinentFoe {
     private int move;
 
     public BellowsImp(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bellows_imp", () -> SoundEvents.PIGLIN_AMBIENT, () -> SoundEvents.PIGLIN_HURT, () -> SoundEvents.PIGLIN_DEATH,
+        super(type, level, "bellows_imp", () -> jp.revati.skyabyss.registry.SeSounds.PIGLIN_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.PIGLIN_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.PIGLIN_DEATH.get(),
                 "breath", "poke", "hurt", "death", "notice", "fidget");
     }
 
@@ -67,7 +67,7 @@ public class BellowsImp extends ContinentFoe {
         begin(target, "breath");
         Telegraph.in(server(), TelegraphShape.cone(getX(), getZ(), Telegraph.angleOf(f), BREATH_RANGE, Math.toRadians(32))).prop(PropFx.shots("fireball", 3).size(0.6f))
                 .floor(getY()).warn(WARN).active(20).repeatEvery(10).danger().owner(this).target(target)
-                .startSound(SoundEvents.FIRECHARGE_USE, 0.8f, 0.7f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), 0.8f, 0.7f)
                 .victims(this::canHit)
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage() * 0.7f);

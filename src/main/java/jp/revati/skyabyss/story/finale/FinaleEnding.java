@@ -214,7 +214,7 @@ public final class FinaleEnding {
         for (int i = 0; i < n; i++) {
             jp.revati.skyabyss.story.ch1.Tasks.later(i * 30, () -> {
                 if (!p.hasDisconnected()) {
-                    p.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.AMBIENT, 1.0f, pitch);
+                    p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.AMBIENT, 1.0f, pitch);
                 }
             });
         }

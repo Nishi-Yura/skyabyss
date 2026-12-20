@@ -27,7 +27,7 @@ public final class EmberBackSetup {
     // 燠の灯 (吊り灯。光 12。燠の殻から鍛冶場で誂える。00 の 126)
     public static final DeferredBlock<CinderLampBlock> CINDER_LAMP = BLOCKS.register("cinder_lamp",
             () -> new CinderLampBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).forceSolidOn().strength(3.5f)
-                    .requiresCorrectToolForDrops().sound(SoundType.LANTERN).noOcclusion().lightLevel(s -> CinderLampBlock.LIGHT)
+                    .requiresCorrectToolForDrops().sound(jp.revati.skyabyss.registry.ModSoundTypes.LANTERN).noOcclusion().lightLevel(s -> CinderLampBlock.LIGHT)
                     .pushReaction(PushReaction.DESTROY)));
     public static final DeferredItem<BlockItem> CINDER_LAMP_ITEM = ITEMS.registerSimpleBlockItem(CINDER_LAMP);
 

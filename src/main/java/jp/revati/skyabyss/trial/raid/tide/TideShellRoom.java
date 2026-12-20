@@ -109,7 +109,7 @@ public final class TideShellRoom extends RaidRoom {
                 if (state[i] == Shell.OPEN) {
                     setTop(ctx, i, Shell.CLOSED);
                     state[i] = Shell.CLOSED;
-                    ctx.level().playSound(null, ctx.origin().offset(cx[i], 2, cz[i]), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.8f, 0.6f);
+                    ctx.level().playSound(null, ctx.origin().offset(cx[i], 2, cz[i]), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.8f, 0.6f);
                 }
             }
             first = -1;
@@ -154,7 +154,7 @@ public final class TideShellRoom extends RaidRoom {
             state[i] = Shell.MATCHED;
             first = -1;
             ServerLevel level = ctx.level();
-            level.playSound(null, ctx.origin().above(2), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, TONE_PITCH[tone[i]]);
+            level.playSound(null, ctx.origin().above(2), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.4f, TONE_PITCH[tone[i]]);
             for (int k = 0; k < 2; k++) {
                 int s = k == 0 ? i : -1;
                 if (s >= 0) {
@@ -177,11 +177,11 @@ public final class TideShellRoom extends RaidRoom {
         double y = ctx.origin().getY() + 3.2;
         double z = ctx.origin().getZ() + cz[i] + 0.5;
         SoundEvent inst = switch (t) {
-            case 0 -> SoundEvents.NOTE_BLOCK_BELL.value();
-            case 1 -> SoundEvents.NOTE_BLOCK_CHIME.value();
-            case 2 -> SoundEvents.NOTE_BLOCK_FLUTE.value();
-            case 3 -> SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
-            default -> SoundEvents.NOTE_BLOCK_HARP.value();
+            case 0 -> jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value();
+            case 1 -> jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value();
+            case 2 -> jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_FLUTE.value();
+            case 3 -> jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_XYLOPHONE.value();
+            default -> jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_HARP.value();
         };
         level.playSound(null, x, y, z, inst, SoundSource.PLAYERS, 2.0f, TONE_PITCH[t]);
         float[] rgb = TONE_RGB[t];

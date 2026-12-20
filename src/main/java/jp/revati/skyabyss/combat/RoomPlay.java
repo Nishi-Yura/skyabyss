@@ -49,11 +49,11 @@ public final class RoomPlay {
     }
 
     public enum Theme {
-        BONE(Blocks.CRACKED_DEEPSLATE_BRICKS, Blocks.BONE_BLOCK, Blocks.BONE_BLOCK, SoundEvents.SKELETON_HURT, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE)),
-        TIDE(Blocks.PRISMARINE_BRICKS, Blocks.SEA_LANTERN, Blocks.DARK_PRISMARINE, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE)),
-        STORM(Blocks.WAXED_WEATHERED_COPPER, Blocks.WAXED_OXIDIZED_COPPER, Blocks.WAXED_EXPOSED_CUT_COPPER, SoundEvents.LIGHTNING_BOLT_IMPACT,
+        BONE(Blocks.CRACKED_DEEPSLATE_BRICKS, Blocks.BONE_BLOCK, Blocks.BONE_BLOCK, jp.revati.skyabyss.registry.SeSounds.SKELETON_HURT.get(), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE)),
+        TIDE(Blocks.PRISMARINE_BRICKS, Blocks.SEA_LANTERN, Blocks.DARK_PRISMARINE, jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_AMBIENT.get(), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE)),
+        STORM(Blocks.WAXED_WEATHERED_COPPER, Blocks.WAXED_OXIDIZED_COPPER, Blocks.WAXED_EXPOSED_CUT_COPPER, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(),
                 jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW)),
-        EMBER(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, Blocks.SHROOMLIGHT, Blocks.BLACKSTONE, SoundEvents.BLAZE_SHOOT, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW));
+        EMBER(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, Blocks.SHROOMLIGHT, Blocks.BLACKSTONE, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW));
 
         public final Block ring;
         public final Block accent;
@@ -591,7 +591,7 @@ public final class RoomPlay {
         t.standing = 0;
         t.telegraph = Telegraph.in(level, TelegraphShape.circle(cx, cz, TRAP_R)).floor(floor).reach(2.5).jumpClear(0).warn(WARN_TICKS).danger()
                 .victims(p -> p.isAlive() && !p.isSpectator() && group.equals(Groups.keyOf(p)))
-                .startSound(kind == Kind.CRUMBLE ? SoundEvents.DEEPSLATE_BREAK : SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, 1.6f, 0.7f)
+                .startSound(kind == Kind.CRUMBLE ? jp.revati.skyabyss.registry.SeSounds.DEEPSLATE_BREAK.get() : jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_INSIDE.get(), 1.6f, 0.7f)
                 .onHit((lv, p) -> hitPlayer(lv, p, kind))
                 .onImpact(lv -> impact(lv, group, theme, kind, cx, cz, floor, floorState, t, now)).start();
     }
@@ -612,7 +612,7 @@ public final class RoomPlay {
     private static void impact(ServerLevel level, UUID group, Theme theme, Kind kind, double cx, double cz, double floor, BlockState floorState,
             Trap t, long started) {
         LOG.add(new Event(t.at.toShortString(), t.index, kind, started, started + WARN_TICKS));
-        level.playSound(null, cx, floor, cz, kind == Kind.CRUMBLE ? SoundEvents.GENERIC_EXPLODE.value() : theme.sound, SoundSource.HOSTILE, 1.2f,
+        level.playSound(null, cx, floor, cz, kind == Kind.CRUMBLE ? jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value() : theme.sound, SoundSource.HOSTILE, 1.2f,
                 kind == Kind.CRUMBLE ? 0.9f : 1.2f);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), cx, floor + 0.2, cz, 24, 1.1, 0.2, 1.1, 0.12);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), cx, floor + 0.5, cz, 24, 1.0, 0.6, 1.0, 0.05);

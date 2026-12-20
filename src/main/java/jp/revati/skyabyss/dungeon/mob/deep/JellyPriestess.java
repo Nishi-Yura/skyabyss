@@ -28,7 +28,7 @@ public class JellyPriestess extends DungeonBoss {
     private int lastPulse = -140;
 
     public JellyPriestess(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "jelly_priestess", () -> SoundEvents.CONDUIT_AMBIENT, () -> SoundEvents.SLIME_HURT, () -> SoundEvents.CONDUIT_DEACTIVATE,
+        super(type, level, "jelly_priestess", () -> jp.revati.skyabyss.registry.SeSounds.CONDUIT_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SLIME_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.CONDUIT_DEACTIVATE.get(),
                 "lash", "rain", "pulse", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 

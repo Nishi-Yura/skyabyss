@@ -132,7 +132,7 @@ public final class RiftArena {
                 }
             }
         }
-        level.playSound(null, c, SoundEvents.DEEPSLATE_BREAK, SoundSource.BLOCKS, 3.0f, 0.5f);
+        level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.DEEPSLATE_BREAK.get(), SoundSource.BLOCKS, 3.0f, 0.5f);
     }
 
     static void mend(ServerLevel level) {

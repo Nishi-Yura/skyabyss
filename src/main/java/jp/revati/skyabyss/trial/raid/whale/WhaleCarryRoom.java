@@ -175,7 +175,7 @@ public final class WhaleCarryRoom extends RaidRoom {
                     has = false;
                     held[idx] = 0;
                     jp.revati.skyabyss.notice.Notice.bar(p, net.minecraft.network.chat.Component.translatable("message.skyabyss.raid.WR1.cooled"));
-                    level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 1f, 0.6f);
+                    level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1f, 0.6f);
                 } else if (held[idx] % 20 == 0) {
                     jp.revati.skyabyss.notice.Notice.bar(p, net.minecraft.network.chat.Component.translatable("message.skyabyss.raid.WR1.cooling", (left + 19) / 20)
                             .withColor(left <= 100 ? 0xE0605A : 0x9FD8E8));
@@ -388,7 +388,7 @@ public final class WhaleCarryRoom extends RaidRoom {
 
     private void returned(RaidCtx ctx, int idx) {
         spawnOrb(ctx, idx);
-        ctx.level().playSound(null, home[idx], SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 0.7f);
+        ctx.level().playSound(null, home[idx], jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 0.7f);
     }
 
     private void place(RaidCtx ctx, int idx) {
@@ -401,7 +401,7 @@ public final class WhaleCarryRoom extends RaidRoom {
         if (count >= ORBS) {
             WhaleDecor.exitLamps(ctx, true);
         }
-        ctx.level().playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2f, 0.6f + 0.2f * count);
+        ctx.level().playSound(null, at, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1.2f, 0.6f + 0.2f * count);
         ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.2, at.getZ() + 0.5, 20, 0.3, 0.4, 0.3, 0.04);
     }
 
@@ -449,7 +449,7 @@ public final class WhaleCarryRoom extends RaidRoom {
                 for (ServerPlayer p : ctx.players()) {
                     jp.revati.skyabyss.notice.Notice.bar(p, net.minecraft.network.chat.Component.translatable("message.skyabyss.raid.WR1.thief"));
                 }
-                level.playSound(null, at, SoundEvents.SKELETON_AMBIENT, SoundSource.HOSTILE, 1.2f, 1.5f);
+                level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.SKELETON_AMBIENT.get(), SoundSource.HOSTILE, 1.2f, 1.5f);
             }
         }
         if (thief == null) {
@@ -523,7 +523,7 @@ public final class WhaleCarryRoom extends RaidRoom {
                     stolenTicks = 0;
                     thief.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
                     jp.revati.skyabyss.notice.Notice.bar(best, net.minecraft.network.chat.Component.translatable("message.skyabyss.raid.WR1.stolen"));
-                    level.playSound(null, best.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.HOSTILE, 1f, 0.5f);
+                    level.playSound(null, best.blockPosition(), jp.revati.skyabyss.registry.SeSounds.ITEM_PICKUP.get(), SoundSource.HOSTILE, 1f, 0.5f);
                     break;
                 }
             }

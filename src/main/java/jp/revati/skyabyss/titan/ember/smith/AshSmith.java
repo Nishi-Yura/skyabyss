@@ -728,7 +728,7 @@ public class AshSmith extends EmberMob {
             steamSide = AshSmithArena.steamSide(trough, shift);
             coldSlams = COLD_SLAMS;
             entityData.set(COLD, true);
-            server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.HOSTILE, 3f, 0.7f);
+            server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_EXTINGUISH_FIRE.get(), SoundSource.HOSTILE, 3f, 0.7f);
             sound(server, EmberSmithSetup.BLAST.get(), 2f, 0.5f);
             warn(server, fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), trough.getX() + 0.5, trough.getY() + 2.0, trough.getZ() + 0.5, 24, 1.4, 0.8, 1.4, 0.1);
         }
@@ -785,7 +785,7 @@ public class AshSmith extends EmberMob {
         sparks.add(new Spark(new Vec3(x, y, z), index * SPARK_GAP));
         tg(server, TelegraphShape.circle(x, z, SPARK_RADIUS), SPARK_WARN + index * SPARK_GAP, D).prop(PropFx.toss("fireball").size(0.6f))
                 .onImpact(s -> {
-                    s.playSound(null, x, y, z, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 1.5f, 0.8f);
+                    s.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.HOSTILE, 1.5f, 0.8f);
                 })
                 .onHit((s, p) -> hurtPlayer(p, attackSource(), SPARK_DAMAGE, "spark"))
                 .start();
@@ -802,7 +802,7 @@ public class AshSmith extends EmberMob {
         if (actionTick == RAGE_TICKS / 2) {
             AshSmithArena.buildFurnace(server, true, shift);
             server.playSound(null, AshSmithArena.FURNACE_DOOR.minX() + shift.getX(), AshSmithArena.FLOOR + shift.getY() + 2, AshSmithArena.FURNACE_DOOR.minZ() + shift.getZ(),
-                    SoundEvents.IRON_DOOR_OPEN, SoundSource.HOSTILE, 3f, 0.5f);
+                    jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get(), SoundSource.HOSTILE, 3f, 0.5f);
             for (Vec3 at : AshSmithArena.furnaceSpawns(shift)) {
                 AshThrall thrall = EmberMobSetup.ASH_THRALL.get().create(server);
                 if (thrall == null) {

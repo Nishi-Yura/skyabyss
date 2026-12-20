@@ -1,45 +1,58 @@
 # -*- coding: utf-8 -*-
-"""はじまりの島 (island、土地 1)。ト長調 6/8 (8 分音符 = 192)。朝の目覚め: ティンホイッスル、ギター、ハープ、薄い弦、振り物。
-形: A 8 (笛) → A2 8 (笛 + ハープ) → B 8 (フルートと弦。短調の陰り) → A2' 8 (笛 + クラリネットの合わせ) → 戻り 2 (C | D)
+"""はじまりの島 (island、土地 1)。ト長調 6/8 (8 分音符 = 192)。朝の目覚め (12/21 書き直し)。
+形: 夜明け 2 (ハープだけ) → A 8 (笛とギター、まだ薄い) → B 6 (6 小節の句。フルートと弦がホ短調へ陰る)
+→ A' 8 (笛にクラリネットの長い対旋律、振り物) → 余韻 4 (Cmaj7 から笛のこだまだけ残して夜明けへ戻る)
 拍は 8 分音符で数える (一小節 6)
 """
-from arrange import HAND_TO, Song
+from arrange import Song
 
 BPM, BAR = 192, 6
-A, A2, B, A3, TURN, BARS = 0, 8, 16, 24, 32, 34
+DAWN, A, B, A2, TAG, BARS = 0, 2, 10, 16, 24, 28
 
-A_CH = "G | Em | C | D | G | Em | Am | D"
-A2_CH = "G | Bm | C | G/B | Am | D/F# | Em C | D"
-B_CH = "Em | C | G | D | Em | C | Am | D7"
-TURN_CH = "C | D"
-A_MEL = ("D5:3 B4:2 G4:1 | E5:3 D5:2 B4:1 | C5:2 E5:1 G5:3 | F#5:4 E5:1 D5:1 | "
-         "D5:3 B4:2 D5:1 | G5:3 E5:2 B4:1 | A4:2 C5:1 E5:2 D5:1 | F#4:3 A4:3")
-A2_MEL = ("G4:2 B4:1 D5:3 | D5:2 F#5:1 B5:3 | A5:2 G5:1 E5:3 | D5:3 B4:3 | "
-          "C5:2 E5:1 A5:3 | F#5:2 E5:1 D5:3 | E5:3 G5:3 | A5:3 F#5:3")
-B_MEL = ("B5:4 A5:1 G5:1 | E5:3 G5:3 | D5:2 E5:1 D5:2 B4:1 | A4:6 | "
-         "E5:2 F#5:1 G5:3 | G5:2 A5:1 G5:2 E5:1 | C5:2 E5:1 A5:3 | F#5:3 C5:2 A4:1")
-TURN_MEL = "E5:2 D5:1 C5:3 | A4:3 B4:1 C5:2"
+DAWN_CH = "G | Cmaj7"
+A_CH = "G | D/F# | Em | C | G/B | Am7 | Dsus4 D | G"
+B_CH = "Em | Bm | C | G | Am | D"
+A2_CH = "G | D/F# | Em | C | Am | Bm | C D | G"
+TAG_CH = "Cmaj7 | Bm7 | Am7 | Dsus4 D"
+A_MEL = ("D4:2 G4:1 B4:2 D5:1 | A4:3 F#4:2 D4:1 | E4:2 G4:1 B4:2 G4:1 | E4:3 r:3 | "
+         "D4:2 G4:1 B4:2 D5:1 | E5:2 C5:1 A4:2 C5:1 | D5:3 C5:2 A4:1 | G4:6")
+B_MEL = "B4:3 E5:3 | F#5:2 D5:1 B4:3 | E5:2 G5:1 E5:2 C5:1 | D5:6 | C5:2 E5:1 A5:2 E5:1 | F#5:3 A5:3"
+A2_MEL = ("D4:2 G4:1 B4:2 D5:1 | A4:3 F#4:2 D4:1 | E4:2 G4:1 B4:2 G4:1 | E4:3 G4:3 | "
+          "C5:2 A4:1 E5:2 C5:1 | D5:2 B4:1 F#4:3 | E4:2 G4:1 A4:2 F#4:1 | G4:6")
+COUNTER = "B3:6 | A3:6 | G3:6 | G3:6 | A3:6 | B3:6 | C4:3 A3:3 | B3:6"
+ECHO = "r:3 B4:3 | A4:3 F#4:3 | E4:3 C5:3 | A4:6"
 
-CHORD_PLAN = [(A_CH, A), (A2_CH, A2), (B_CH, B), (A2_CH, A3), (TURN_CH, TURN)]
-MELODY_GROUPS = ("melody", "second")
-LEVELS = {"melody": -7, "second": -12, "guitar": -11, "harp": -13, "pad": -16, "bass": -13, "shaker": -25, "hand": -20}
+CHORD_PLAN = [(DAWN_CH, DAWN), (A_CH, A), (B_CH, B), (A2_CH, A2), (TAG_CH, TAG)]
+MELODY_GROUPS = ("melody", "flute", "counter")
+LEVELS = {"melody": -7, "flute": -9, "counter": -13, "guitar": -12, "harp": -13, "pad": -17, "bass": -15, "shaker": -25}
 
 
 def build(mute=()):
     s = Song(BPM, BAR, BARS, seed=21)
-    gp = [0, 2, 3, 4, 3, 2]
-    for prog, bar0, mel, role, oct_, vel in ((A_CH, A, A_MEL, "whistle", 0, 0.7), (A2_CH, A2, A2_MEL, "whistle", 0, 0.72),
-                                            (B_CH, B, B_MEL, "flute", 0, 0.72), (A2_CH, A3, A2_MEL, "whistle", 0, 0.76),
-                                            (TURN_CH, TURN, TURN_MEL, "whistle", 0, 0.68)):
-        s.line(role, mel, bar0, "melody", pan=0.1, vel=vel, octave=oct_)
-        s.arp("guitar", prog, bar0, "guitar", gp, step=1, vel=0.55, center=59, pan=-0.35, wet=0.25)
-        s.bassline("bass", prog, bar0, "bass", ((0, "R", 0.5), (3, "5", 0.5)), vel=0.55, low=(40, 52))
-        s.pad("strings", prog, bar0, "pad", vel=0.3 if bar0 < B else 0.45, center=60)
-    s.arp("harp", A2_CH, A2, "harp", [None, None, None, 4, 3, 2], step=1, vel=0.45, center=67, pan=0.4, wet=0.45, ring=2)
-    s.arp("harp", B_CH, B, "harp", [0, 2, 4, 5, 4, 2], step=1, vel=0.5, center=64, count=5, pan=0.4, wet=0.45, ring=2)
-    s.line("strings_fast", B_MEL, B, "second", pan=-0.2, vel=0.45, octave=-1)
-    s.line("clarinet", A2_MEL, A3, "second", pan=-0.25, vel=0.5, octave=-1)
-    s.perc("shaker", A2, 24, [(0, 0.35), (2, 0.2), (3, 0.3), (5, 0.2)], "shaker", pan=0.45)
-    s.perc("hand", B, 16, [(0, 0.45), (3, 0.3)], "hand", pan=-0.2, bend=HAND_TO["G"])
-    s.gliss("harp", BARS * BAR - 2.5, "D4", "G", 9, beats=2.5)
+    s.phrase_bars = 2
+    s.dyn = [(0, -5), (DAWN, -5), (A, -3), (B, -2), (A2, 0), (TAG, -3), (BARS, -5)]
+    roll = [0, 2, 3, 4, 3, 2]
+    strum = [0, 2, 3, 1, 3, 2]
+    # 夜明け: ハープだけ
+    s.arp("harp", DAWN_CH, DAWN, "harp", roll, step=1, vel=0.45, center=64, pan=0.3, wet=0.5, ring=2.4)
+    # A: 笛とギター (弦はまだ入らない)
+    s.line("whistle", A_MEL, A, "melody", pan=0.15, vel=0.66, octave=1)
+    s.arp("guitar", A_CH, A, "guitar", strum, step=1, vel=0.55, center=59, pan=-0.3, wet=0.25, ring=1.4)
+    s.bassline("contrabass", A_CH, A, "bass", ((0, "R", 0.9),), vel=0.4, low=(38, 50), wet=0.25)
+    # B: 6 小節の句。フルートと弦が陰る
+    s.line("flute", B_MEL, B, "flute", pan=-0.1, vel=0.66)
+    s.pad("strings", B_CH, B, "pad", vel=0.42, center=59)
+    s.arp("harp", B_CH, B, "harp", roll, step=1, vel=0.45, center=64, pan=0.3, wet=0.5, ring=2.4)
+    s.bassline("contrabass", B_CH, B, "bass", ((0, "R", 1.0),), vel=0.42, low=(38, 50), wet=0.25)
+    # A': 笛にクラリネットの長い対旋律、振り物
+    s.line("whistle", A2_MEL, A2, "melody", pan=0.15, vel=0.72, octave=1)
+    s.line("clarinet", COUNTER, A2, "counter", pan=-0.25, vel=0.45, octave=1, legato=1.0)
+    s.arp("guitar", A2_CH, A2, "guitar", strum, step=1, vel=0.6, center=59, pan=-0.3, wet=0.25, ring=1.4)
+    s.pad("strings", A2_CH, A2, "pad", vel=0.36, center=59)
+    s.bassline("contrabass", A2_CH, A2, "bass", ((0, "R", 0.5), (3, "5", 0.5)), vel=0.45, low=(38, 50), wet=0.2)
+    s.perc("shaker", A2, 8, [(0, 0.3), (2, 0.18), (3, 0.25), (5, 0.18)], "shaker", pan=0.4)
+    # 余韻: 笛のこだまとハープだけ
+    s.line("whistle", ECHO, TAG, "melody", pan=0.3, vel=0.5, octave=1)
+    s.arp("harp", TAG_CH, TAG, "harp", roll, step=1, vel=0.42, center=64, pan=0.3, wet=0.55, ring=2.4)
+    s.pad("strings", TAG_CH, TAG, "pad", vel=0.3, center=59)
     return s.render(LEVELS, mute)

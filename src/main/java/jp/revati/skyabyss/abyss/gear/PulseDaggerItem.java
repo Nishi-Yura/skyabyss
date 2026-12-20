@@ -62,7 +62,7 @@ public class PulseDaggerItem extends AbyssGearWeaponItem {
         attacker.heal(AbyssGear.DAGGER_HEAL);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), target.getX(), target.getY(0.6), target.getZ(), 4, 0.2, 0.2, 0.2, 0.1);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY(0.5), target.getZ(), 6, 0.3, 0.3, 0.3, 0.02);
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.0f, 1.3f);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.PLAYERS, 1.0f, 1.3f);
     }
 
     // 攻撃の粒は mod の abyss の粒だけ (docs/design/59 の 2 章)

@@ -96,7 +96,7 @@ public final class EbbFlowDomain extends HeartDomain {
     // ---- 流れ
     @Override
     protected void onDeclare(ServerLevel level) {
-        level.playSound(null, cx, floorY + 3, cz, SoundEvents.AMBIENT_UNDERWATER_ENTER, SoundSource.HOSTILE, 3f, 0.7f);
+        level.playSound(null, cx, floorY + 3, cz, jp.revati.skyabyss.registry.SeSounds.AMBIENT_UNDERWATER_ENTER.get(), SoundSource.HOSTILE, 3f, 0.7f);
     }
 
     @Override
@@ -127,7 +127,7 @@ public final class EbbFlowDomain extends HeartDomain {
             // 満ちる 20 tick + 満ちたまま。引くのは TideHeartArena が DRAIN で
             TideHeartArena.startFlood(level, Math.max(1, length - 20));
         }
-        level.playSound(null, cx, floorY + 2, cz, SoundEvents.AMBIENT_UNDERWATER_LOOP_ADDITIONS_RARE, SoundSource.HOSTILE, 3f, 0.6f);
+        level.playSound(null, cx, floorY + 2, cz, jp.revati.skyabyss.registry.SeSounds.AMBIENT_UNDERWATER_LOOP_ADDITIONS_RARE.get(), SoundSource.HOSTILE, 3f, 0.6f);
         announce(level, "message.skyabyss.domain.ebb_flow.flood");
     }
 
@@ -137,7 +137,7 @@ public final class EbbFlowDomain extends HeartDomain {
         tideLength = fast(EBB_TICKS);
         ebbs++;
         lastWave = -1;
-        level.playSound(null, cx, floorY + 2, cz, SoundEvents.AMBIENT_UNDERWATER_EXIT, SoundSource.HOSTILE, 3f, 0.8f);
+        level.playSound(null, cx, floorY + 2, cz, jp.revati.skyabyss.registry.SeSounds.AMBIENT_UNDERWATER_EXIT.get(), SoundSource.HOSTILE, 3f, 0.8f);
         announce(level, "message.skyabyss.domain.ebb_flow.ebb");
         for (Node n : nodes) {
             n.flash = 12;
@@ -211,7 +211,7 @@ public final class EbbFlowDomain extends HeartDomain {
         double z = at.z;
         tg(level, TelegraphShape.circle(x, z, WHIRL_RADIUS), warn).look(jp.revati.skyabyss.combat.AttackLook.DOMAIN_TIDE_WHIRL)
                 .onImpact(s -> {
-                    s.playSound(null, x, floorY, z, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE, SoundSource.HOSTILE, 1.6f, 0.8f);
+                    s.playSound(null, x, floorY, z, jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_WHIRLPOOL_INSIDE.get(), SoundSource.HOSTILE, 1.6f, 0.8f);
                 })
                 .onHit((s, p) -> {
                     striker.accept(p, damage);
@@ -231,7 +231,7 @@ public final class EbbFlowDomain extends HeartDomain {
         BossCue.send(heart, "tide", "ebb_spray", SPRAY_WARN);
         tg(level, TelegraphShape.circle(x, z, SPRAY_RADIUS), SPRAY_WARN).look(jp.revati.skyabyss.combat.AttackLook.DOMAIN_SHELL_SLAM)
                 .onImpact(s -> {
-                    s.playSound(null, x, floorY + 2, z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 1.6f, 0.9f);
+                    s.playSound(null, x, floorY + 2, z, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.HOSTILE, 1.6f, 0.9f);
                 })
                 .onHit((s, p) -> striker.accept(p, SPRAY_DAMAGE))
                 .start();
@@ -247,7 +247,7 @@ public final class EbbFlowDomain extends HeartDomain {
         int active = (int) Math.ceil((radius - r0) / 0.55);
         tg(level, TelegraphShape.wave(cx, cz, r0, radius, 0.7, gaps, gapHalf), WAVE_WARN).look(jp.revati.skyabyss.combat.AttackLook.DOMAIN_TIDE_WAVE)
                 .active(active).jumpClear(0.9)
-                .onImpact(s -> s.playSound(null, cx, floorY, cz, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2.2f, 0.6f))
+                .onImpact(s -> s.playSound(null, cx, floorY, cz, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.HOSTILE, 2.2f, 0.6f))
                 .onHit((s, p) -> {
                     striker.accept(p, WAVE_DAMAGE);
                     Vec3 out = new Vec3(p.getX() - cx, 0, p.getZ() - cz);
@@ -279,7 +279,7 @@ public final class EbbFlowDomain extends HeartDomain {
     @Override
     protected void onEnd(ServerLevel level, boolean shattered) {
         drain(level);
-        level.playSound(null, cx, floorY + 2, cz, shattered ? SoundEvents.GENERIC_EXPLODE.value() : SoundEvents.AMBIENT_UNDERWATER_EXIT,
+        level.playSound(null, cx, floorY + 2, cz, shattered ? jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value() : jp.revati.skyabyss.registry.SeSounds.AMBIENT_UNDERWATER_EXIT.get(),
                 SoundSource.HOSTILE, shattered ? 1.6f : 2.5f, shattered ? 0.9f : 0.7f);
     }
 
@@ -315,14 +315,14 @@ public final class EbbFlowDomain extends HeartDomain {
         }
         if (flood) {
             tell(level, "message.skyabyss.domain.ebb_flow.hint");
-            tone(level, node.pos, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, 1.2f, 0.6f);
+            tone(level, node.pos, jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_BUBBLE_POP.get(), 1.2f, 0.6f);
             return true;
         }
         node.done = true;
         node.flash = 14;
         node.flashRgb = 0x66E08A;
         burst(level, node, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), 30, 0.6, 0.2);
-        tone(level, node.pos, SoundEvents.BUCKET_EMPTY, 1.6f, 0.7f + 0.15f * solvedCount());
+        tone(level, node.pos, jp.revati.skyabyss.registry.SeSounds.BUCKET_EMPTY.get(), 1.6f, 0.7f + 0.15f * solvedCount());
         tell(level, "message.skyabyss.domain.ebb_flow.step", solvedCount(), NODES);
         return true;
     }

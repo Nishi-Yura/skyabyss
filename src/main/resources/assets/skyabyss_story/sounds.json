@@ -3,7 +3,7 @@
     "subtitle": "subtitles.skyabyss_story.key_form",
     "sounds": [
       {
-        "name": "skyabyss_story:key_form",
+        "name": "skyabyss:se/story/key_form_1",
         "stream": false
       }
     ]
@@ -12,7 +12,7 @@
     "subtitle": "subtitles.skyabyss_story.deep_beat",
     "sounds": [
       {
-        "name": "skyabyss_story:deep_beat",
+        "name": "skyabyss:se/story/deep_beat_1",
         "stream": false
       }
     ]

@@ -59,12 +59,43 @@ class Song:
         self.loop = int(round(self.sec(bars * bar) * S.SR))
         self.mix = S.Mix(self.loop / S.SR + 9.0)
         self.rng = np.random.default_rng(seed)
+        # 演奏の揺れ (12/21。どの曲にも効く): 区切りの強弱 (dyn: [(小節, dB)] を線でつなぐ。頭と終わりは同じ値に)、
+        # 4 小節の句の山 (phrase_depth)、拍の位置の強さ、組ごとの少しの遅れ・早まり
+        self.dyn = []
+        self.phrase_depth = 0.14
+        self.phrase_bars = 4
 
     def sec(self, beat):
         return beat * self.spb
 
-    def _put(self, y, beat, pan, wet, group, jitter=0.006):
-        self.mix.add(y, max(0.0, humanize(self.sec(beat), jitter)), pan, 1.0, wet, group)
+    def gain_at(self, beat):
+        g = 1.0
+        if self.dyn:
+            bar = beat / self.bar
+            pts = sorted(self.dyn)
+            db = pts[0][1] if bar <= pts[0][0] else pts[-1][1]
+            for (b0, d0), (b1, d1) in zip(pts, pts[1:]):
+                if b0 <= bar <= b1:
+                    db = d0 + (d1 - d0) * (bar - b0) / max(1e-9, b1 - b0)
+                    break
+            g *= 10 ** (db / 20)
+        ph = ((beat / self.bar) % self.phrase_bars) / self.phrase_bars
+        g *= 1.0 + self.phrase_depth * (np.sin(np.pi * ph) - 0.5)
+        frac = beat % self.bar
+        if frac < 0.04:
+            g *= 1.06
+        elif abs(frac % 1.0 - 0.5) < 0.04:
+            g *= 0.9
+        return g
+
+    @staticmethod
+    def lag(group):
+        # 組ごとの決まった遅れ・早まり (-8〜+8 ms)。皆がぴったり同じ時に鳴らない
+        return ((sum(map(ord, group)) * 7) % 17 - 8) / 1000.0
+
+    def _put(self, y, beat, pan, wet, group, jitter=0.009):
+        t = humanize(self.sec(beat), jitter) + self.lag(group)
+        self.mix.add(y * self.gain_at(beat), max(0.0, t), pan, 1.0, wet, group)
 
     # ------------------------------------------------------------ 旋律
     def line(self, role, text, bar0, group, pan=0.0, wet=0.35, vel=0.75, octave=0, legato=0.95, accent=0.06):
@@ -78,11 +109,41 @@ class Song:
 
     # ------------------------------------------------------------ 和音を伸ばす (敷き)
     def pad(self, role, prog_text, bar0, group, vel=0.5, center=57, count=4, spread=0.6, wet=0.45, overlap=1.04):
-        for at, length, name in progression(prog_text, self.bar, bar0):
-            vs = voicing(name, center, count)
+        """和音を伸ばす。声部は前の和音にいちばん近い並びを選び (声の運び)、続く同じ音は弾き直さずに伸ばす。
+        弦・合唱・金管は音の頭を少しふくらませる (いっせいに同じ強さで立ち上がらない)"""
+        prog = progression(prog_text, self.bar, bar0)
+        prev = None
+        held = {}  # 音 -> (始まり, 長さ, 声部の番号)
+        notes = []
+        for at, length, name in prog:
+            cands = [voicing(name, c, count) for c in range(center - 5, center + 6)]
+            if prev is None:
+                vs = min(cands, key=lambda v: abs(sum(v) / len(v) - center))
+            else:
+                vs = min(cands, key=lambda v: sum(abs(a - b) for a, b in zip(v, prev)) + 0.3 * abs(sum(v) / len(v) - center))
+            prev = vs
+            for p in list(held):
+                if p not in vs:
+                    notes.append((p,) + held.pop(p))
             for i, p in enumerate(vs):
-                pan = -spread + 2 * spread * i / max(1, count - 1)
-                self._put(play(role, p, self.sec(length) * overlap, vel), at, pan, wet, group, 0.002)
+                if p in held:
+                    st, ln, k = held[p]
+                    held[p] = (st, ln + length, k)
+                else:
+                    held[p] = (at, length, i)
+        for p, v in held.items():
+            notes.append((p,) + v)
+        swell = role in ("strings", "oohs", "choir", "brass", "horn", "tremolo", "viola", "cello", "violin", "accordion")
+        for p, at, length, i in notes:
+            pan = -spread + 2 * spread * i / max(1, count - 1)
+            y = play(role, p, self.sec(length) * overlap, vel)
+            if swell:
+                n = len(y)
+                a = min(n, int(min(0.45 * self.sec(length), 1.6) * S.SR))
+                env = np.ones(n)
+                env[:a] = np.linspace(0.62, 1.0, a)
+                y = y * (env if y.ndim == 1 else env[:, None])
+            self._put(y, at, pan, wet, group, 0.004)
 
     # ------------------------------------------------------------ 分散和音
     def arp(self, role, prog_text, bar0, group, pattern, step=0.5, vel=0.6, center=57, count=4, low=(43, 55), pan=0.0,

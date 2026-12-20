@@ -424,7 +424,7 @@ public final class SkillActions {
                 Vec3 p = origin.add(dir.scale(0.8 + i * 0.35)).add(0, 0.3, 0);
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.x, p.y, p.z, 2, 0.05, 0.1, 0.05, 0.04);
             }
-            level.playSound(null, origin.x, origin.y, origin.z, net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM, net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 1.4f);
+            level.playSound(null, origin.x, origin.y, origin.z, jp.revati.skyabyss.registry.SeSounds.WARDEN_SONIC_BOOM.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 1.4f);
         });
     }
 
@@ -1308,7 +1308,7 @@ public final class SkillActions {
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + k * 0.4, at.z, 3, 0.15, 0.05, 0.15, 0.02);
             }
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 0.3, at.z, 14, 0.8, 0.3, 0.8, 0.0);
-            level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_IMPACT, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.5f);
+            level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.5f);
         });
     }
 

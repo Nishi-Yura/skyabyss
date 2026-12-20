@@ -51,7 +51,7 @@ public final class MoonNear {
         }
         long t = p.level().getDayTime() % 24000L;
         Notice.narrate(p, t >= 13000 && t <= 23000 ? "message.skyabyss.moon_near.seen" : "message.skyabyss.moon_near.seen_day");
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.AMBIENT, 1.0f, 0.5f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.AMBIENT, 1.0f, 0.5f);
         Quests.signal(p, SIGNAL);
     }
 }

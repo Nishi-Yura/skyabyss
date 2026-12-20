@@ -119,8 +119,8 @@ public final class CardFeed {
             show(head, title, accent, icon, () -> new NoticeToast(Minecraft.getInstance().font, head, title, accent));
             Minecraft mc = Minecraft.getInstance();
             mc.getSoundManager().play(challenge
-                    ? net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 0.7f)
-                    : net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, 1.25f, 0.9f));
+                    ? net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), 1.0f, 0.7f)
+                    : net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), 1.25f, 0.9f));
         });
     }
 

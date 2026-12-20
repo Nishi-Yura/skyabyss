@@ -135,12 +135,12 @@ public class TidePearl extends Entity implements ItemSupplier, jp.revati.skyabys
         }
         lockedAt = tickCount;
         burst = h.pearlBurst(server, getX(), getZ());
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.4f, 1.3f);
+        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.HOSTILE, 1.4f, 1.3f);
     }
 
 
     private void pop(ServerLevel server) {
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.2f, 1.6f);
+        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.HOSTILE, 1.2f, 1.6f);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + 0.3, getZ(), 12, 0.3, 0.3, 0.3, 0.05);
         discard();
     }

@@ -3,7 +3,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_beat",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:beat"
+        "name": "skyabyss:se/storm_heart/beat_1"
       }
     ]
   },
@@ -11,7 +11,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_roar",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:roar"
+        "name": "skyabyss:se/storm_heart/roar_1"
       }
     ]
   },
@@ -19,7 +19,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_summon",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:summon"
+        "name": "skyabyss:se/storm_heart/summon_1"
       }
     ]
   },
@@ -27,7 +27,10 @@
     "subtitle": "subtitles.skyabyss.storm_heart_strike",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:strike"
+        "name": "skyabyss:se/storm_heart/strike_1"
+      },
+      {
+        "name": "skyabyss:se/storm_heart/strike_2"
       }
     ]
   },
@@ -35,7 +38,10 @@
     "subtitle": "subtitles.skyabyss.storm_heart_blade",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:blade"
+        "name": "skyabyss:se/storm_heart/blade_1"
+      },
+      {
+        "name": "skyabyss:se/storm_heart/blade_2"
       }
     ]
   },
@@ -43,7 +49,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_chain",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:chain"
+        "name": "skyabyss:se/storm_heart/chain_1"
       }
     ]
   },
@@ -51,7 +57,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_split",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:split"
+        "name": "skyabyss:se/storm_heart/split_1"
       }
     ]
   },
@@ -59,7 +65,10 @@
     "subtitle": "subtitles.skyabyss.storm_heart_flap",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:wingbeat"
+        "name": "skyabyss:se/storm_heart/wingbeat_1"
+      },
+      {
+        "name": "skyabyss:se/storm_heart/wingbeat_2"
       }
     ]
   },
@@ -67,7 +76,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_floor",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:charge"
+        "name": "skyabyss:se/storm_heart/charge_1"
       }
     ]
   },
@@ -75,7 +84,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_feathers",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:feather"
+        "name": "skyabyss:se/storm_heart/feather_1"
       }
     ]
   },
@@ -83,7 +92,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_flash",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:flash"
+        "name": "skyabyss:se/storm_heart/flash_1"
       }
     ]
   },
@@ -91,7 +100,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_web",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:web"
+        "name": "skyabyss:se/storm_heart/web_1"
       }
     ]
   },
@@ -99,7 +108,7 @@
     "subtitle": "subtitles.skyabyss.storm_heart_barrage",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:barrage"
+        "name": "skyabyss:se/storm_heart/barrage_1"
       }
     ]
   },
@@ -107,7 +116,10 @@
     "subtitle": "subtitles.skyabyss.storm_heart_death",
     "sounds": [
       {
-        "name": "skyabyss_storm_heart:death"
+        "name": "skyabyss:se/storm_heart/death_1"
+      },
+      {
+        "name": "skyabyss:se/storm_heart/death_2"
       }
     ]
   }

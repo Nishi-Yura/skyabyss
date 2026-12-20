@@ -270,7 +270,7 @@ public final class TideCoralRoadRoom extends RaidRoom {
             }
             crushes++;
             ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1, p.getZ() - 0.5, 12, 0.4, 0.6, 0.2, 0);
-            ctx.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 1.2f, 0.5f);
+            ctx.level().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1.2f, 0.5f);
             if (ctx.now() - lastCrushSay > 100) {
                 lastCrushSay = ctx.now();
                 ctx.say(net.minecraft.network.chat.Component.translatable("message.skyabyss.raid.TR4.crushed"));
@@ -325,7 +325,7 @@ public final class TideCoralRoadRoom extends RaidRoom {
                 if (shown[r][l] != before) {
                     boolean grew = shown[r][l] > before;
                     int x = columnX(r, l, Math.max(shown[r][l], before) - 1);
-                    level.playSound(null, origin.offset(x, 2, ROW_Z[r]), grew ? SoundEvents.AMETHYST_BLOCK_PLACE : SoundEvents.AMETHYST_BLOCK_BREAK,
+                    level.playSound(null, origin.offset(x, 2, ROW_Z[r]), grew ? jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_PLACE.get() : jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_BREAK.get(),
                             SoundSource.BLOCKS, 1.0f, grew ? 0.8f : 1.2f);
                 }
                 // 予告の絨毯: 伸びる順に、まだ塞がっていない柱に

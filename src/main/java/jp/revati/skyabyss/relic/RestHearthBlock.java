@@ -50,7 +50,7 @@ public class RestHearthBlock extends Block {
             return;
         }
         if (random.nextInt(10) == 0) {
-            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.CAMPFIRE_CRACKLE,
+            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, jp.revati.skyabyss.registry.SeSounds.CAMPFIRE_CRACKLE.get(),
                     SoundSource.BLOCKS, 0.5f + random.nextFloat(), random.nextFloat() * 0.7f + 0.6f, false);
         }
         if (random.nextInt(5) == 0) {

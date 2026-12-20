@@ -283,7 +283,7 @@ public final class NoticeClient {
             return;
         }
         lastChime = now;
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, pitch, volume));
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), pitch, volume));
     }
 
     // 開発用 (/skyabyss_hud demo): その列が空いているか (空いたら見本をまた出す)
@@ -675,11 +675,11 @@ public final class NoticeClient {
         }
         if (cardSounds < 1) {
             cardSounds = 1;
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.6f, 0.8f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), 0.6f, 0.8f));
         }
         if (cardSounds < 2 && age > 900) {
             cardSounds = 2;
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BELL_BLOCK, 0.5f, 0.55f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), 0.5f, 0.55f));
         }
         // レターボックス: 画面の高さの 11%。出入りは札の濃さ a に合わせてなめらかに
         int bar = (int) (gh * 0.11f * smooth(a));

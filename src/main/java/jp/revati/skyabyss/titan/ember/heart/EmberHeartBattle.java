@@ -107,7 +107,7 @@ public final class EmberHeartBattle {
         @Override
         public void seal(ServerLevel level, UUID group) {
             EmberHeartArena.seal(level, group);
-            EmberBackTrials.soundTo(level, group, EmberHeartArena.heartHome(), SoundEvents.IRON_DOOR_CLOSE, 2f, 0.4f);
+            EmberBackTrials.soundTo(level, group, EmberHeartArena.heartHome(), jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_CLOSE.get(), 2f, 0.4f);
         }
 
         @Override
@@ -301,7 +301,7 @@ public final class EmberHeartBattle {
         BlockPos hub = jp.revati.skyabyss.trial.RouteSeals.safeFeet(jp.revati.skyabyss.progress.Titans.EMBER);
         player.fallDistance = 0;
         player.teleportTo(level, hub.getX() + 0.5, hub.getY(), hub.getZ() + 0.5, EmberBackLayout.ARRIVAL_YAW, 0f);
-        player.playNotifySound(SoundEvents.BEACON_DEACTIVATE, net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.2f);
+        player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(), net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, 1.2f);
     }
 
     // 撃破のあと (部屋の持ち主が倒したグループのとき): 中央の台に光の柱 (立つと広間へ)
@@ -405,7 +405,7 @@ public final class EmberHeartBattle {
         for (ServerPlayer player : Groups.online(level, group)) {
             Notice.unlock(player, EmberIds.LANG_HEART + "defeated");
         }
-        EmberBackTrials.soundTo(level, group, EmberHeartArena.heartHome(), SoundEvents.BEACON_DEACTIVATE, 3f, 0.6f);
+        EmberBackTrials.soundTo(level, group, EmberHeartArena.heartHome(), jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(), 3f, 0.6f);
         SkyAbyss.LOGGER.info("The heart of the embers was stilled by {} participant(s) of group {}", ids.size(), group);
         jp.revati.skyabyss.titan.end.TitanEnd.onHeartStopped(level, jp.revati.skyabyss.progress.Titans.EMBER, ids);
     }

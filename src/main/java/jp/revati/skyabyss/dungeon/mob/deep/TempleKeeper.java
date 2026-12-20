@@ -52,7 +52,7 @@ public class TempleKeeper extends DungeonBoss {
     private int lastGaze = -300;
 
     public TempleKeeper(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "temple_keeper", () -> SoundEvents.DROWNED_AMBIENT, () -> SoundEvents.DROWNED_HURT, () -> SoundEvents.DROWNED_DEATH,
+        super(type, level, "temple_keeper", () -> jp.revati.skyabyss.registry.SeSounds.DROWNED_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.DROWNED_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.DROWNED_DEATH.get(),
                 "thrust", "pierce", "whirl", "flood", "gaze", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
@@ -77,7 +77,7 @@ public class TempleKeeper extends DungeonBoss {
                     .floor(getY()).warn(FLOOD_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2f, 0.6f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.HOSTILE, 2f, 0.6f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 1.1f);
@@ -97,7 +97,7 @@ public class TempleKeeper extends DungeonBoss {
                     .floor(getY()).warn(GAZE_WARN).active(GAZE_ACTIVE).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 2f, 0.5f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.HOSTILE, 2f, 0.5f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 1.2f);

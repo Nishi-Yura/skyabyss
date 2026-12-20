@@ -64,7 +64,7 @@ public class CoralHarpoonItem extends TideWeaponItem {
                 target.getX(), target.getY() + 0.2, target.getZ(), 24, 0.35, 0.2, 0.35, 0.1);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                 target.getX(), target.getY() + 0.4, target.getZ(), 14, 0.3, 0.3, 0.3, 0.1);
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.CORAL_BLOCK_PLACE, SoundSource.PLAYERS, 1.2f, 0.7f);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.CORAL_BLOCK_PLACE.get(), SoundSource.PLAYERS, 1.2f, 0.7f);
     }
 
     // 攻撃の粒は mod の water の粒だけ (docs/design/59 の 2 章)

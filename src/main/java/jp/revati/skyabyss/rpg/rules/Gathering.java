@@ -136,7 +136,7 @@ public final class Gathering {
         event.setCanceled(true);
         event.getItemStack().shrink(1);
         jp.revati.skyabyss.quest.Quests.give(player, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
-        level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1f, 1f);
+        level.playSound(null, hit.getBlockPos(), jp.revati.skyabyss.registry.SeSounds.BUCKET_FILL.get(), SoundSource.PLAYERS, 1f, 1f);
     }
 
     @SubscribeEvent

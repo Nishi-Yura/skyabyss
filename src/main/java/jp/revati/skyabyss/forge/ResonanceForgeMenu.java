@@ -381,8 +381,8 @@ public class ResonanceForgeMenu extends AbstractContainerMenu {
 
     private void inscribeEffects(boolean big) {
         access.execute((world, pos) -> {
-            world.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0f, big ? 0.8f : 1.5f);
-            world.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.7f, 1.2f);
+            world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.0f, big ? 0.8f : 1.5f);
+            world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.SMITHING_TABLE_USE.get(), SoundSource.BLOCKS, 0.7f, 1.2f);
             if (world instanceof ServerLevel server) {
                 server.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, big ? 24 : 12, 0.25, 0.3, 0.25, 0.5);
             }
@@ -412,7 +412,7 @@ public class ResonanceForgeMenu extends AbstractContainerMenu {
         out.remove(jp.revati.skyabyss.pouch.PouchSetup.LOAN.get());
         material.setItem(0, out);
         material.setChanged();
-        sp.playNotifySound(net.minecraft.sounds.SoundEvents.BUNDLE_REMOVE_ONE, net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.0f);
+        sp.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BUNDLE_REMOVE_ONE.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.0f);
         return true;
     }
 
@@ -435,11 +435,11 @@ public class ResonanceForgeMenu extends AbstractContainerMenu {
         access.execute((world, pos) -> {
             if (enhanced) {
                 float pitch = 0.7f + level * 0.08f;
-                world.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.2f, pitch);
-                world.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.8f, 1.1f);
+                world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.2f, pitch);
+                world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.SMITHING_TABLE_USE.get(), SoundSource.BLOCKS, 0.8f, 1.1f);
             } else {
-                world.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 1f, 0.8f);
-                world.playSound(null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 1f, 0.9f);
+                world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.GRINDSTONE_USE.get(), SoundSource.BLOCKS, 1f, 0.8f);
+                world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.BLOCKS, 1f, 0.9f);
             }
             if (world instanceof ServerLevel server) {
                 server.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW),
@@ -451,10 +451,10 @@ public class ResonanceForgeMenu extends AbstractContainerMenu {
     private void reforgeEffects(boolean confirmed) {
         access.execute((world, pos) -> {
             if (confirmed) {
-                world.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.2f, 0.9f);
-                world.playSound(null, pos, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.6f, 1.3f);
+                world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.2f, 0.9f);
+                world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.SMITHING_TABLE_USE.get(), SoundSource.BLOCKS, 0.6f, 1.3f);
             } else {
-                world.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1f, 1.4f);
+                world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1f, 1.4f);
             }
             if (world instanceof ServerLevel server) {
                 server.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW),
@@ -465,8 +465,8 @@ public class ResonanceForgeMenu extends AbstractContainerMenu {
 
     private void exchangeEffects() {
         access.execute((world, pos) -> {
-            world.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.4f, 0.6f);
-            world.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.6f, 1.2f);
+            world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.4f, 0.6f);
+            world.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.BLOCKS, 0.6f, 1.2f);
             if (world instanceof ServerLevel server) {
                 server.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 24, 0.3, 0.5, 0.3, 0.05);
             }

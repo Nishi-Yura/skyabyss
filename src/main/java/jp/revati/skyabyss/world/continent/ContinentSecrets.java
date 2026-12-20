@@ -117,7 +117,7 @@ public final class ContinentSecrets {
         int region = ContinentMap.get().region(s.x(), s.z());
         jp.revati.skyabyss.rpg.Growth.addXp(p, 2 * ContinentPois.discoverXp(region),
                 "growth.skyabyss.reason.secret");
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 1.2f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
         if (found.size() == all().size()) {
             jp.revati.skyabyss.facility.Coins.give(p, ALL_COINS);
             Notice.unlock(p, "message.skyabyss.secret.all", ALL_COINS);
@@ -177,7 +177,7 @@ public final class ContinentSecrets {
 
     // かすかな鈴の音と光の粒 (その人にだけ)
     static void hint(ServerPlayer p, BlockPos at) {
-        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(net.minecraft.core.Holder.direct(SoundEvents.AMETHYST_BLOCK_CHIME), SoundSource.AMBIENT,
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(net.minecraft.core.Holder.direct(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get()), SoundSource.AMBIENT,
                 at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 0.45f, 1.5f, p.getRandom().nextLong()));
         p.serverLevel().sendParticles(p, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), true, at.getX() + 0.5, at.getY() + 1.6, at.getZ() + 0.5, 3, 0.3, 0.4, 0.3, 0.01);
     }

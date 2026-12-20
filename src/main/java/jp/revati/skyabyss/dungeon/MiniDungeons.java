@@ -148,7 +148,7 @@ public final class MiniDungeons {
         if (best != null) {
             HOME.put(p.getUUID(), new Home(d, best));
         }
-        p.level().playSound(null, p.blockPosition(), SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.PLAYERS, 0.8f, 1.4f);
+        p.level().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.RESPAWN_ANCHOR_SET_SPAWN.get(), SoundSource.PLAYERS, 0.8f, 1.4f);
         DungeonRun run = Dungeons.enter(p, d);
         if (run != null) {
             // 一緒に入った人も同じ門へ戻る
@@ -218,7 +218,7 @@ public final class MiniDungeons {
         for (ServerPlayer p : who) {
             if (Dungeons.real(p)) {
                 Notice.place(p, Component.translatable("message.skyabyss.dungeon.clear_title"), Component.translatable(run.dungeon.nameKey()));
-                p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 1f, 1f);
+                p.playNotifySound(jp.revati.skyabyss.registry.CueSounds.DUNGEON_CLEAR.get(), SoundSource.MASTER, 0.9f, 1.1f);
                 Notice.hint(p, "message.skyabyss.dungeon.exit_hint");
             }
             jp.revati.skyabyss.quest.Quests.signal(p, "mini:" + run.dungeon.id);

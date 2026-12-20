@@ -92,12 +92,12 @@ public class TrainingDummy extends Mob {
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return SoundEvents.GRASS_HIT;
+        return jp.revati.skyabyss.registry.SeSounds.GRASS_HIT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.GRASS_BREAK;
+        return jp.revati.skyabyss.registry.SeSounds.GRASS_BREAK.get();
     }
 
     @Override

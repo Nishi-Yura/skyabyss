@@ -219,7 +219,7 @@ public final class CloudMobsSetup {
         return ITEMS.register(name, () -> new DeferredSpawnEggItem(type, bg, fg, new Item.Properties()));
     }
 
-    // 声 (環境音・被弾・倒れる)。素材は tools/gen/sound/gen_mob_voices.py。名前は <種>_ambient / _hurt / _death。AbyssMobB が MobVoices で引く
+    // 声 (環境音・被弾・倒れる)。素材は tools/gen/lumina (lumina-sfx)。名前は <種>_ambient / _hurt / _death。AbyssMobB が MobVoices で引く
     static {
         for (String id : List.of("bell_mourner", "mist_bird", "last_bellkeeper", "net_caster", "lamp_moth", "lamp_eye", "ash_striker",
                 "backfire", "rewinder", "fallen_plume", "plume_warden", "pilgrim_plume", "pilgrim_hand", "pilgrim_eye", "pilgrim_moon",

@@ -59,7 +59,7 @@ public final class TowerGearSetup {
             MATERIAL.put(set, MATERIALS.register(set, () -> new ArmorMaterial(
                     new EnumMap<>(Map.of(ArmorItem.Type.HELMET, def[0], ArmorItem.Type.CHESTPLATE, def[1], ArmorItem.Type.LEGGINGS, def[2],
                             ArmorItem.Type.BOOTS, def[3], ArmorItem.Type.BODY, def[1])),
-                    16, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(SHARD.get()),
+                    16, jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_NETHERITE, () -> Ingredient.of(SHARD.get()),
                     List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, set))), tough, 0.05f)));
             List<DeferredItem<Item>> pieces = new ArrayList<>();
             for (int k = 0; k < 4; k++) {

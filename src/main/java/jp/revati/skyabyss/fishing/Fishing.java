@@ -97,7 +97,7 @@ public final class Fishing {
             Notice.hint(p, "message.skyabyss.fishing.caught", name, cm);
         }
         if (s.rarity() == 'R' || s.rarity() == 'L') {
-            p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7f, s.rarity() == 'L' ? 0.8f : 1.3f);
+            p.playNotifySound(jp.revati.skyabyss.registry.CueSounds.FISH_RARE.get(), SoundSource.PLAYERS, 0.9f, s.rarity() == 'L' ? 0.85f : 1.0f);
         }
         Week.get(p.server).enter(p, s, size);
         if (codexCount(p) >= Fish.ALL.size() && !p.getPersistentData().getBoolean(DONE)) {

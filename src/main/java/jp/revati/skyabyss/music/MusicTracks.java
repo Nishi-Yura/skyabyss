@@ -16,7 +16,12 @@ public final class MusicTracks {
             "title", "island", "capital", "meadow",
             "town_whale", "town_tide", "town_storm", "town_ember",
             "field_whale", "field_tide", "field_storm", "field_ember",
-            "back", "boss", "heart", "abyss", "moon");
+            "back", "boss", "heart", "abyss", "moon",
+            "dungeon", "tower", "cloudsea", "finale", "slumber", "tale", "epilogue", "awe",
+            // 夜の曲 (昼の曲の和音と旋律を借りる。tools/gen/music/night.py)
+            "meadow_night", "capital_night", "island_night", "field_whale_night", "field_tide_night", "field_storm_night", "field_ember_night", "town_whale_night", "town_tide_night", "town_storm_night", "town_ember_night");
+    // 曲の代わりに鳴る短い合図 (音楽の音量で鳴る): ボスを倒した、倒れた
+    public static final List<String> STINGERS = List.of("boss_clear", "player_fall");
 
     // 地上の土地の番号 (ContinentMap。gen_continent.py の REGION_IDS: meadow, start, whale, tide, storm, ember) → 曲
     public static final String[] REGION_TRACKS = {"meadow", "island", "field_whale", "field_tide", "field_storm", "field_ember"};
@@ -27,6 +32,9 @@ public final class MusicTracks {
         for (String id : ALL) {
             SOUNDS.register("music." + id, () -> SoundEvent.createVariableRangeEvent(location(id)));
         }
+        for (String id : STINGERS) {
+            SOUNDS.register(id, () -> SoundEvent.createVariableRangeEvent(stinger(id)));
+        }
     }
 
     private MusicTracks() {
@@ -34,6 +42,10 @@ public final class MusicTracks {
 
     public static ResourceLocation location(String id) {
         return ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "music." + id);
+    }
+
+    public static ResourceLocation stinger(String id) {
+        return ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, id);
     }
 
     // 地上の場所 (ContinentAreas の "capital"・"town:<町>"・"region:<番号>") → 曲。分からなければ null

@@ -260,7 +260,7 @@ public final class WorldEvents {
         for (ServerPlayer p : level.players()) {
             if (eligible(p)) {
                 Notice.alert(p, "message.skyabyss.world_event.begin", where, boss);
-                p.playNotifySound(SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 0.6f, 0.9f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.RAID_HORN.value(), SoundSource.HOSTILE, 0.6f, 0.9f);
             }
         }
         return current;
@@ -349,7 +349,7 @@ public final class WorldEvents {
         for (ServerPlayer p : level.players()) {
             if (p.distanceToSqr(m) < BAR_RANGE * BAR_RANGE) {
                 Notice.alert(p, "message.skyabyss.world_event.appear", name);
-                p.playNotifySound(SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.0f, 0.7f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 1.0f, 0.7f);
             }
         }
         return m;

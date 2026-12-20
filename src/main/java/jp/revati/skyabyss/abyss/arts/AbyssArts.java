@@ -170,7 +170,7 @@ public final class AbyssArts {
         sd.artPoints += cost;
         SkillManager.sync(p);
         p.syncData(DATA.get());
-        p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7f, 1.2f);
+        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 0.7f, 1.2f);
         Notice.alert(p, "message.skyabyss.art.ranked", Component.translatable(a.nameKey()), rank + 1);
         return Result.RANKED;
     }
@@ -236,7 +236,7 @@ public final class AbyssArts {
         }
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, AbyssArt.LIGHT_NIGHT_VISION_TICKS, 0, false, false));
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y, c.z, 14, 0.3, 0.3, 0.3, 0.02);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.4f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 0.9f, 1.4f);
         Notice.bar(p, Component.translatable("message.skyabyss.art.light_placed"));
     }
 
@@ -244,7 +244,7 @@ public final class AbyssArts {
     private static void weight(ServerPlayer p, int r) {
         long now = p.level().getGameTime();
         RELIEF.put(p.getUUID(), new Relief(now + AbyssArt.WEIGHT_LIFE_SECONDS[r] * 20L, AbyssArt.WEIGHT_RELIEF[r]));
-        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 0.7f);
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 0.7f);
         ((ServerLevel) p.level()).sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY() + 0.2, p.getZ(), 16, 0.4, 0.1, 0.4, 0.02);
         Notice.bar(p, Component.translatable("message.skyabyss.art.weight_on", (int) Math.round(AbyssArt.WEIGHT_RELIEF[r] * 100)));
     }
@@ -266,7 +266,7 @@ public final class AbyssArts {
         }
         if (heard > 0) {
             float vol = (float) Mth.clamp(1 - nearest / AbyssArt.HEAR_RADIUS, 0.3, 1.0);
-            p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, vol, 1f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.PLAYERS, vol, 1f);
         }
         int healed = 0;
         for (ServerPlayer ally : java.util.List.copyOf(level.players())) {
@@ -275,7 +275,7 @@ public final class AbyssArts {
                 healed++;
             }
         }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.6f, 0.6f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 0.6f, 0.6f);
         Notice.bar(p, Component.translatable("message.skyabyss.art.heartbeat", heard, healed));
     }
 

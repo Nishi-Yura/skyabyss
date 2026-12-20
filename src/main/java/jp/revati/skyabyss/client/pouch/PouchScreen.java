@@ -369,7 +369,7 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
             if (tab != menu.page()) {
                 menu.setPage(tab);
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, tab.ordinal());
-                minecraft.player.playSound(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, 0.6f, 1.1f);
+                minecraft.player.playSound(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 0.6f, 1.1f);
             }
             return true;
         }
@@ -378,7 +378,7 @@ public class PouchScreen extends AbstractContainerScreen<PouchMenu> implements j
             PouchEntries.Entry e = menu.entryAt(hoveredSlot.index);
             if (e != null && e.item() instanceof PouchUsable && Pouch.data(minecraft.player).count(e.id()) > 0) {
                 boolean on = QuickCard.togglePin(e.id());
-                minecraft.player.playSound(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 0.5f, on ? 1.2f : 0.9f);
+                minecraft.player.playSound(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 0.5f, on ? 1.2f : 0.9f);
                 return true;
             }
         }

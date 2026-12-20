@@ -206,8 +206,8 @@ public final class MythicAwakening {
             Notice.narrate(p, "message.skyabyss.awaken.true_name", s.getHoverName(), Component.translatable("item.skyabyss." + id + ".true_name"));
         }
         ServerLevel level = p.serverLevel();
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 0.6f + 0.15f * stage);
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.6f, 1.2f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.6f + 0.15f * stage);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.PLAYERS, 0.6f, 1.2f);
         Vector3f c = color(s.getItem());
         if (c != null) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1.2, p.getZ(), 24, 0.5, 0.8, 0.5, 0);

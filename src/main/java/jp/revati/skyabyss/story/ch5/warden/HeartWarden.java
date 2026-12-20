@@ -229,7 +229,7 @@ public class HeartWarden extends Monster implements GeoEntity {
         }
         // 鼓動の音 (位置が分かる)
         if (life % 40 == 0) {
-            level.playSound(null, at, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2.5f, 0.55f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.HOSTILE, 2.5f, 0.55f);
         }
         updateBar(level);
         updatePhase(level);
@@ -378,7 +378,7 @@ public class HeartWarden extends Monster implements GeoEntity {
         waveAt = life;
         BlockPos heart = AbyssBuild.mark("heart");
         for (int k = 0; k < 3; k++) {
-            level.playSound(null, heart == null ? blockPosition() : heart, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3f, 0.4f);
+            level.playSound(null, heart == null ? blockPosition() : heart, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 3f, 0.4f);
         }
         AbyssBeacons.allOut(level);
         AbyssLight.clear();
@@ -523,7 +523,7 @@ public class HeartWarden extends Monster implements GeoEntity {
     }
 
     private void boom(ServerLevel level, double x, double y, double z, double r) {
-        level.playSound(null, x, y, z, SoundEvents.WARDEN_ATTACK_IMPACT, SoundSource.HOSTILE, 1.6f, 0.6f);
+        level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.WARDEN_ATTACK_IMPACT.get(), SoundSource.HOSTILE, 1.6f, 0.6f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), x, y + 0.3, z, (int) (8 + r * 4), r * 0.4, 0.2, r * 0.4, 0.02);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), x, y + 0.2, z, (int) (6 + r * 3), r * 0.4, 0.1, r * 0.4, 0.01);
     }
@@ -565,7 +565,7 @@ public class HeartWarden extends Monster implements GeoEntity {
             jp.revati.skyabyss.combat.prop.AttackProps.riseLater(level, "bone_spike", this, new net.minecraft.world.phys.Vec3(x, y, z), k * 53f, 0.75f + k * 0.04f, 14, 20 + k * 4);
             Telegraph.in(level, TelegraphShape.circle(x, z, 1.8)).floor(y).warn(20 + k * 4).danger().owner(this)
                     .onImpact(lvl -> {
-                        lvl.playSound(null, x, y, z, SoundEvents.BONE_BLOCK_BREAK, SoundSource.HOSTILE, 1.4f, 0.5f);
+                        lvl.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.5f);
                     }).onHit(hit(0.9)).start();
         }
         getNavigation().stop();
@@ -578,10 +578,10 @@ public class HeartWarden extends Monster implements GeoEntity {
         double z = getZ();
         double y = getY();
         Telegraph.in(level, TelegraphShape.ring(x, z, 2, 5.5)).prop(PropFx.ring("tentacle", 8).size(0.7f)).floor(y).warn(24).danger().owner(this)
-                .onImpact(lvl -> lvl.playSound(null, x, y, z, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3f, 0.4f)).onHit(hit(1.0)).start();
+                .onImpact(lvl -> lvl.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.HOSTILE, 3f, 0.4f)).onHit(hit(1.0)).start();
         Telegraph.in(level, TelegraphShape.ring(x, z, 5.5, 9.5)).prop(PropFx.ring("tentacle", 12).size(0.8f)).floor(y).warn(38).danger().owner(this)
                 .onImpact(lvl -> {
-                    lvl.playSound(null, x, y, z, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3f, 0.3f);
+                    lvl.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.HOSTILE, 3f, 0.3f);
                 }).onHit(hit(1.0)).start();
         getNavigation().stop();
         playAction("pulse");
@@ -763,5 +763,31 @@ public class HeartWarden extends Monster implements GeoEntity {
     // 攻撃の粒は mod の abyss の粒だけ (docs/design/59 の 2 章)
     private static net.minecraft.core.particles.SimpleParticleType fx(jp.revati.skyabyss.fx.FxParticles.Kind kind) {
         return jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, kind);
+    }
+
+    // 声と足音 (tools/gen/lumina の heart_warden_*。バニラの汎用の声を使わない)
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return jp.revati.skyabyss.registry.MobSounds.HEART_WARDEN_AMBIENT.get();
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 200;
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source) {
+        return jp.revati.skyabyss.registry.MobSounds.HEART_WARDEN_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return jp.revati.skyabyss.registry.MobSounds.HEART_WARDEN_DEATH.get();
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        this.playSound(jp.revati.skyabyss.registry.MobSounds.HEART_WARDEN_STEP.get(), 0.7f, 1.0f);
     }
 }

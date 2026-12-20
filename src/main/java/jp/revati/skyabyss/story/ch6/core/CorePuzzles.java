@@ -66,12 +66,12 @@ public final class CorePuzzles {
             BlockPos to = MoonCore.mark("gate_front");
             p.removeTag(CoreArena.TAG);
             p.teleportTo(level, to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 0f, 0f);
-            level.playSound(null, to, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.2f, 1.4f);
+            level.playSound(null, to, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.BLOCKS, 1.2f, 1.4f);
             return;
         }
         if (!open(p)) {
             Notice.narrate(p, "message.skyabyss.moon.core_gate.sealed");
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1f, 0.5f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), SoundSource.BLOCKS, 1f, 0.5f);
             return;
         }
         if (stage(p) < 0) {
@@ -80,10 +80,10 @@ public final class CorePuzzles {
         if (stage(p) == stageIndex("gather")) {
             Quests.signal(p, GATHER);
             Notice.narrate(p, "message.skyabyss.moon.core_gate.gather");
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5f, 0.7f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.5f, 0.7f);
             return;
         }
-        level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.2f, 1.2f);
+        level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.BLOCKS, 1.2f, 1.2f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1, p.getZ(), 24, 0.4, 1.2, 0.4, 0.05);
         BlockPos to = MoonCore.mark("arena_entry");
         BlockPos c = MoonCore.mark("arena_center");

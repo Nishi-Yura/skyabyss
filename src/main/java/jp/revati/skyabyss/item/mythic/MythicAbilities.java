@@ -260,7 +260,7 @@ public final class MythicAbilities {
         }
         p.setHealth(p.getHealth() - cost);
         p.serverLevel().sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1.2, p.getZ(), 12, 0.3, 0.4, 0.3, 0);
-        p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.SOUL_ESCAPE.value(), SoundSource.PLAYERS, 0.8f, 1.2f);
+        p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.SOUL_ESCAPE.value(), SoundSource.PLAYERS, 0.8f, 1.2f);
         if (propReady(p, "life_lamp", p.serverLevel().getGameTime(), 30)) {
             prop(p.serverLevel(), p, "life_lamp", ahead(p, 1.0), 1.0f, 20);
         }
@@ -285,7 +285,7 @@ public final class MythicAbilities {
                     SkillActions.perform(p, skill, rank);
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1, p.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
                     prop(level, p, "rewind", p.position(), 1.3f, 16);
-                    level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.PLAYERS, 0.6f, 1.6f);
+                    level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.ILLUSIONER_MIRROR_MOVE.get(), SoundSource.PLAYERS, 0.6f, 1.6f);
                 } finally {
                     echoScale = 1;
                     s.echoing = false;
@@ -310,7 +310,7 @@ public final class MythicAbilities {
                         }
                     });
                 }
-                level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 0.9f, 1.4f);
+                level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.PHANTOM_FLAP.get(), SoundSource.PLAYERS, 0.9f, 1.4f);
             }
         }
     }
@@ -570,7 +570,7 @@ public final class MythicAbilities {
                     SkillData d = SkillManager.get(p);
                     d.cooldowns.clear();
                     SkillManager.sync(p);
-                    p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1.0f, 0.6f);
+                    p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.EXPERIENCE_ORB_PICKUP.get(), SoundSource.PLAYERS, 1.0f, 0.6f);
                     p.serverLevel().sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1, p.getZ(), 20, 0.4, 0.6, 0.4, 0);
                     prop(p.serverLevel(), p, "chase_mark", p.position(), 0.8f, 16);
                 }
@@ -692,7 +692,7 @@ public final class MythicAbilities {
         SkillEffects.later(level, 8, () -> {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 0.5, at.z, 1, 0, 0, 0, 0);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), at.x, at.y + 0.2, at.z, 10 + hands * 6, 1.4, 0.1, 1.4, 0.05);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 0.5f);
+            level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.5f);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(3, 2, 3), q -> SkillActions.isFoe(p, q))) {
                 extra(level, p, e, dmg);
             }
@@ -708,8 +708,8 @@ public final class MythicAbilities {
             double a = i / 36.0 * Math.PI * 2;
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + Math.cos(a) * BELL_RADIUS, at.getY() + 0.3, at.getZ() + Math.sin(a) * BELL_RADIUS, 1, 0, 0, 0, 0);
         }
-        level.playSound(null, at.getX(), at.getY(), at.getZ(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 2.0f, 0.5f);
-        level.playSound(null, at.getX(), at.getY(), at.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.2f, 0.7f);
+        level.playSound(null, at.getX(), at.getY(), at.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.PLAYERS, 2.0f, 0.5f);
+        level.playSound(null, at.getX(), at.getY(), at.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.7f);
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, at.getBoundingBox().inflate(BELL_RADIUS), q -> SkillActions.isFoe(p, q) || q == at)) {
             extra(level, p, e, dmg);
             if (SkillActions.isLarge(e)) {
@@ -737,7 +737,7 @@ public final class MythicAbilities {
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 0.2, p.getZ(), 24, PULL_RADIUS * 0.5, 0.1, PULL_RADIUS * 0.5, 0);
         prop(level, p, "pull", p.position(), (float) (PULL_RADIUS * 0.45), 16);
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1.6f, 0.5f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.PLAYERS, 1.6f, 0.5f);
     }
 
     // 新しい月: 狙った所へ小さな月が落ちる (まわり 4 に攻撃力の 250%)
@@ -748,7 +748,7 @@ public final class MythicAbilities {
         SkillEffects.later(level, 10, () -> {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 0.5, at.z, 24, MOON_RADIUS * 0.5, 0.3, MOON_RADIUS * 0.5, 0.06);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 0.3, at.z, 24, MOON_RADIUS * 0.5, 0.1, MOON_RADIUS * 0.5, 0);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, 0.6f);
+            level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.4f, 0.6f);
             for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(MOON_RADIUS, 2, MOON_RADIUS), q -> SkillActions.isFoe(p, q))) {
                 extra(level, p, e, dmg);
             }
@@ -767,7 +767,7 @@ public final class MythicAbilities {
             }
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), e.getX(), e.getY() + e.getBbHeight() + 0.4, e.getZ(), 2, 0.2, 0.1, 0.2, 0);
         }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.0f, 1.6f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.PLAYERS, 1.0f, 1.6f);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 0.3, p.getZ(), 24, KEEPER_RADIUS * 0.4, 0.1, KEEPER_RADIUS * 0.4, 0);
         prop(level, p, "silence", ahead(p, 1.5), 1.3f, 18);
     }
@@ -788,7 +788,7 @@ public final class MythicAbilities {
         } finally {
             inner = false;
         }
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.0f, 1.6f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 1.0f, 1.6f);
         prop(level, p, "clap", ahead(p, 1.2), 1.2f, 20);
     }
 

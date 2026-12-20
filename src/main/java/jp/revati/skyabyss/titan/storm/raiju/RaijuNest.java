@@ -195,7 +195,7 @@ public final class RaijuNest {
             if (SHOWN.getOrDefault(site.rod(i), false) != g) {
                 show(site, i, g);
                 if (!g) {
-                    level.playSound(null, top, net.minecraft.sounds.SoundEvents.COPPER_BULB_TURN_ON, SoundSource.BLOCKS, 1.2f, 1.2f);
+                    level.playSound(null, top, jp.revati.skyabyss.registry.SeSounds.COPPER_BULB_TURN_ON.get(), SoundSource.BLOCKS, 1.2f, 1.2f);
                 }
             }
             if (!g && level.getGameTime() % 20 == i * 3 % 20) {

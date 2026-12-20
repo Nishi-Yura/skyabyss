@@ -190,7 +190,7 @@ public final class EmberApprentices extends EmberRoom {
         nextMove = t + 50;
         moveIndex = 0;
         particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), m.getX(), m.getY() + 1, m.getZ(), 20, 0.6, 0.2);
-        ctx.level().playSound(null, m.blockPosition(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.2f, 0.5f);
+        ctx.level().playSound(null, m.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.HOSTILE, 1.2f, 0.5f);
         bar(ctx, Component.translatable("raid.skyabyss.ER6.enter", i + 1, COUNT));
         if (bossFollows && i + 1 == count()) {
             bar(ctx, Component.translatable("raid.skyabyss.ER6.last", i + 1));
@@ -237,7 +237,7 @@ public final class EmberApprentices extends EmberRoom {
             case SLAM -> {
                 Vec3 o = m.position();
                 Telegraph.in(ctx.level(), new TelegraphShape.Line(o.x, o.z, Telegraph.angleOf(d.x, d.z), 7, 1.5)).floor(fy).warn(MOVE_WARN).danger()
-                        .onImpact(l -> l.playSound(null, m.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.2f, 0.7f))
+                        .onImpact(l -> l.playSound(null, m.blockPosition(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.2f, 0.7f))
                         .onHit((l, p) -> {
                             if (gen == generation) {
                                 hurt(ctx, p, m, SLAM_DAMAGE);
@@ -262,7 +262,7 @@ public final class EmberApprentices extends EmberRoom {
             case BREATH -> {
                 Telegraph.in(ctx.level(), new TelegraphShape.Cone(m.getX(), m.getZ(), Telegraph.angleOf(d.x, d.z), 9, Math.toRadians(32))).prop(PropFx.shots("fireball", 3).size(0.6f)).floor(fy)
                         .warn(MOVE_WARN + 8).danger()
-                        .onImpact(l -> l.playSound(null, m.blockPosition(), SoundEvents.BLAZE_BURN, SoundSource.HOSTILE, 1.2f, 0.6f))
+                        .onImpact(l -> l.playSound(null, m.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BLAZE_BURN.get(), SoundSource.HOSTILE, 1.2f, 0.6f))
                         .onHit((l, p) -> {
                             if (gen == generation) {
                                 hurt(ctx, p, m, BREATH_DAMAGE);
@@ -275,7 +275,7 @@ public final class EmberApprentices extends EmberRoom {
                 double z = m.getZ();
                 Telegraph.in(ctx.level(), new TelegraphShape.Circle(x, z, 4.5)).prop(PropFx.rise("lava_pillar")).floor(fy).warn(MOVE_WARN + 4).danger()
                         .onImpact(l -> {
-                            l.playSound(null, m.blockPosition(), SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 1.4f, 0.6f);
+                            l.playSound(null, m.blockPosition(), jp.revati.skyabyss.registry.SeSounds.LAVA_EXTINGUISH.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
                         })
                         .onHit((l, p) -> {
                             if (gen == generation) {
@@ -311,7 +311,7 @@ public final class EmberApprentices extends EmberRoom {
             current = null;
             defeated++;
             lamps(ctx);
-            ctx.level().playSound(null, ctx.local(0, 2, 0), SoundEvents.ANVIL_DESTROY, SoundSource.HOSTILE, 1f, 0.7f);
+            ctx.level().playSound(null, ctx.local(0, 2, 0), jp.revati.skyabyss.registry.SeSounds.ANVIL_DESTROY.get(), SoundSource.HOSTILE, 1f, 0.7f);
             if (defeated >= count()) {
                 done = true;
                 if (!bossFollows) {

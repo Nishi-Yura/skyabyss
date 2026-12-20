@@ -296,19 +296,19 @@ public final class LordMoves {
 
     static SoundEvent windSound(int li) {
         return switch (li) {
-            case 0 -> SoundEvents.SKELETON_AMBIENT;
-            case 1 -> SoundEvents.ELDER_GUARDIAN_AMBIENT;
-            case 2 -> SoundEvents.BEACON_POWER_SELECT;
-            default -> SoundEvents.BLAZE_AMBIENT;
+            case 0 -> jp.revati.skyabyss.registry.SeSounds.SKELETON_AMBIENT.get();
+            case 1 -> jp.revati.skyabyss.registry.SeSounds.ELDER_GUARDIAN_AMBIENT.get();
+            case 2 -> jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get();
+            default -> jp.revati.skyabyss.registry.SeSounds.BLAZE_AMBIENT.get();
         };
     }
 
     static SoundEvent hitSound(int li) {
         return switch (li) {
-            case 0 -> SoundEvents.BONE_BLOCK_BREAK;
-            case 1 -> SoundEvents.AMETHYST_BLOCK_BREAK;
-            case 2 -> SoundEvents.LIGHTNING_BOLT_IMPACT;
-            default -> SoundEvents.FIRECHARGE_USE;
+            case 0 -> jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get();
+            case 1 -> jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_BREAK.get();
+            case 2 -> jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get();
+            default -> jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get();
         };
     }
 

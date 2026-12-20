@@ -197,7 +197,7 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
         int n = Math.max(2, rows.size());
         int hot = hotCard(mouseX, mouseY, rows.size());
         if (hot != lastHot && hot >= 0) {
-            minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
+            minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
         }
         lastHot = hot;
         float[] deals = new float[rows.size()];

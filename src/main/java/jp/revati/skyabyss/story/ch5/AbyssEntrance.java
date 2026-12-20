@@ -117,8 +117,8 @@ public final class AbyssEntrance {
             }
         }
         if (loud) {
-            level.playSound(null, door, SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 2f, 0.6f);
-            level.playSound(null, door, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1f, 0.5f);
+            level.playSound(null, door, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 2f, 0.6f);
+            level.playSound(null, door, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.BLOCKS, 1f, 0.5f);
         }
     }
 
@@ -179,7 +179,7 @@ public final class AbyssEntrance {
             }
             if (once(p, "skyabyss_ch5_threshold")) {
                 Notice.narrate(p, "message.skyabyss.ch5.threshold");
-                p.serverLevel().playSound(null, gate, SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 1.5f, 0.5f);
+                p.serverLevel().playSound(null, gate, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 1.5f, 0.5f);
             }
         }
     }

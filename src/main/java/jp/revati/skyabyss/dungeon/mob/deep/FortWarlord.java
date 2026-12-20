@@ -41,7 +41,7 @@ public class FortWarlord extends DungeonBoss {
     private int lastCombo = -200;
 
     public FortWarlord(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "fort_warlord", () -> SoundEvents.VINDICATOR_AMBIENT, () -> SoundEvents.VINDICATOR_HURT, () -> SoundEvents.VINDICATOR_DEATH,
+        super(type, level, "fort_warlord", () -> jp.revati.skyabyss.registry.SeSounds.VINDICATOR_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.VINDICATOR_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.VINDICATOR_DEATH.get(),
                 "sweep", "combo", "leap", "charge", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
@@ -68,7 +68,7 @@ public class FortWarlord extends DungeonBoss {
                     .victims(this::canHit)
                     .onImpact(server -> {
                         teleportTo(at.x, at.y, at.z);
-                        server.playSound(null, at.x, at.y, at.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.4f, 0.6f);
+                        server.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
                     })
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 1.2f))
                     .start();
@@ -143,7 +143,7 @@ public class FortWarlord extends DungeonBoss {
                     .floor(getY()).warn(COMBO_HIT3 - COMBO_HIT2).danger().owner(this).target(t)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.4f, 0.5f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.4f, 0.5f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 1.3f);

@@ -25,7 +25,7 @@ public class EmberWarAxeItem extends EmberWeaponItem {
             EmberGearEvents.smolder(target, EmberGear.WAR_AXE_SMOLDER_TICKS);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), target.getX(), target.getY(0.6), target.getZ(), 3, 0.25, 0.25, 0.25, 0.0);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY(0.5), target.getZ(), 10, 0.3, 0.4, 0.3, 0.02);
-            level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.35f, 1.5f);
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.35f, 1.5f);
         }
         return super.hurtEnemy(stack, target, attacker);
     }

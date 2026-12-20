@@ -228,7 +228,7 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
     }
 
     private void click() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.2f, 0.6f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.2f, 0.6f));
     }
 
     private static int rowHeight(Row r) {
@@ -678,7 +678,7 @@ public class RecordScreen extends Screen implements jp.revati.skyabyss.client.ui
     }
 
     private void press(Row row) {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK, 1f));
         if (row.action() == RecordSnapshot.ACTION_CLAIM) {
             PacketDistributor.sendToServer(new RecordNetwork.Claim());
         } else if (row.action() == RecordSnapshot.ACTION_RECALL_FRAGMENT || row.action() == RecordSnapshot.ACTION_RECALL_KEY) {

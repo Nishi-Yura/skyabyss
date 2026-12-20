@@ -89,7 +89,7 @@ public final class BowSpirits {
         }
         FLOCKS.put(player.getUUID(), f);
         player.swing(InteractionHand.MAIN_HAND, true);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ALLAY_ITEM_GIVEN, SoundSource.PLAYERS, 0.9f, 0.7f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ALLAY_ITEM_GIVEN.get(), SoundSource.PLAYERS, 0.9f, 0.7f);
         return null;
     }
 
@@ -145,7 +145,7 @@ public final class BowSpirits {
         int flight = Math.max(2, (int) Math.round(from.distanceTo(to) / 1.6));
         AttackProps.fly(level, "bow_spirit_fly", owner, from, to, flight, 0.8f);
         float dmg = SkillActions.attackDamage(owner) * (float) SkillRules.spiritShot(f.rank);
-        level.playSound(null, from.x, from.y, from.z, SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 0.5f, 1.6f);
+        level.playSound(null, from.x, from.y, from.z, jp.revati.skyabyss.registry.SeSounds.ARROW_SHOOT.get(), SoundSource.PLAYERS, 0.5f, 1.6f);
         SkillEffects.later(level, flight, () -> {
             if (target.isAlive() && owner.isAlive() && target.level() == level) {
                 SkillActions.hit(owner, target, dmg, Skill.BOW_SPIRIT);

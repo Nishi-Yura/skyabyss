@@ -324,7 +324,7 @@ public class AbyssMob extends GuardMob {
     }
 
     private void callPickers(ServerLevel server) {
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_FLUTE, SoundSource.HOSTILE, 2.0f, 0.6f);
+        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_FLUTE, SoundSource.HOSTILE, 2.0f, 0.6f);
         int near = server.getEntities(this, new AABB(blockPosition()).inflate(16),
                 e -> e instanceof AbyssMob m && m.kind == AbyssMobKind.BONE_PICKER).size();
         int n = Math.max(0, Math.min(2, 6 - near));
@@ -352,7 +352,7 @@ public class AbyssMob extends GuardMob {
         } else if (p != null && AbyssMobStats.ambushWakes(p.distanceTo(this))) {
             warn = AbyssMobStats.WARN_CRACK;
             playAction("crack");
-            server.playSound(null, getX(), getY(), getZ(), SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 1.4f, 0.6f);
+            server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.DEEPSLATE_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
         }
     }
 
@@ -362,7 +362,7 @@ public class AbyssMob extends GuardMob {
         }
         awake = true;
         playAction("wake");
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 2.0f, 0.5f);
+        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.DEEPSLATE_BREAK.get(), SoundSource.HOSTILE, 2.0f, 0.5f);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), getY() + 1, getZ(), 12, 0.3, 0.6, 0.3, 0.05);
     }
 
@@ -377,7 +377,7 @@ public class AbyssMob extends GuardMob {
                     p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, AbyssMobStats.SNARE_TICKS, AbyssMobStats.SNARE_SLOW_AMP));
                     p.hurt(attackSource(), (float) dmg);
                 }
-                server.playSound(null, getX(), getY(), getZ(), SoundEvents.SLIME_BLOCK_PLACE, SoundSource.HOSTILE, 2.0f, 0.6f);
+                server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SLIME_BLOCK_PLACE.get(), SoundSource.HOSTILE, 2.0f, 0.6f);
             }
         } else if (--cool <= 0) {
             warn = AbyssMobStats.WARN_RING;
@@ -426,7 +426,7 @@ public class AbyssMob extends GuardMob {
                     }
                 }
                 server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), divePoint.x, divePoint.y + 0.5, divePoint.z, 24, 0.6, 1.0, 0.6, 0.3);
-                server.playSound(null, divePoint.x, divePoint.y, divePoint.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 1.6f, 1.3f);
+                server.playSound(null, divePoint.x, divePoint.y, divePoint.z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), SoundSource.HOSTILE, 1.6f, 1.3f);
             }
         } else if (--cool <= 0 && p != null && p.distanceTo(this) <= 16) {
             divePoint = p.position();
@@ -470,7 +470,7 @@ public class AbyssMob extends GuardMob {
                     diveStage = 2;
                     diveLeft = 40;
                     playAction("dive");
-                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.PHANTOM_SWOOP, SoundSource.HOSTILE, 1.4f, 0.9f);
+                    server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.PHANTOM_SWOOP.get(), SoundSource.HOSTILE, 1.4f, 0.9f);
                 }
             }
             return;

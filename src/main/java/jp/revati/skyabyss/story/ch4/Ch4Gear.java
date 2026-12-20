@@ -93,7 +93,7 @@ public final class Ch4Gear {
                     ArmorItem.Type.BOOTS, ARMOR_DEFENSE[3],
                     ArmorItem.Type.BODY, 7)),
             9,
-            SoundEvents.ARMOR_EQUIP_LEATHER,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_LEATHER,
             () -> Ingredient.of(Ch4Setup.SOOT_IRON.get()),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "ash_walking"))),
             ARMOR_TOUGHNESS,

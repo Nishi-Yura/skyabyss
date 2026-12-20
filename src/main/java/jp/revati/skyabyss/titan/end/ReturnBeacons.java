@@ -217,12 +217,12 @@ public final class ReturnBeacons {
         }
         SkyAbyss.LOGGER.info("{} returned to the hub of the {} back", player.getGameProfile().getName(), titan);
         Notice.narrate(player, "message.skyabyss.return_beacon.leaving");
-        back.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.4f);
+        back.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.PLAYERS, 1.0f, 1.4f);
         player.stopRiding();
         player.teleportTo(back, hub.getX() + 0.5, hub.getY(), hub.getZ() + 0.5, player.getYRot(), player.getXRot());
         player.setDeltaMovement(Vec3.ZERO);
         player.fallDistance = 0;
-        back.playSound(null, hub.getX() + 0.5, hub.getY(), hub.getZ() + 0.5, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.6f);
+        back.playSound(null, hub.getX() + 0.5, hub.getY(), hub.getZ() + 0.5, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.PLAYERS, 1.0f, 1.6f);
         return true;
     }
 

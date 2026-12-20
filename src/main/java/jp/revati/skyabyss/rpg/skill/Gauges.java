@@ -478,7 +478,7 @@ public final class Gauges {
                     }
                     burst(player.serverLevel(), target, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 20);
                     prop(player.serverLevel(), player, "gx_shadow", target.position(), Math.max(0.7f, target.getBbWidth() * 0.9f), 14);
-                    player.serverLevel().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.PLAYERS, 0.8f, 1.4f);
+                    player.serverLevel().playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.ILLUSIONER_CAST_SPELL.get(), SoundSource.PLAYERS, 0.8f, 1.4f);
                 }
             }
             case TRAP -> {
@@ -526,7 +526,7 @@ public final class Gauges {
             }
             burst(player.serverLevel(), target, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 24);
             prop(player.serverLevel(), player, "gx_curse", target.position(), Math.max(0.7f, target.getBbWidth() * 0.9f), 16);
-            player.serverLevel().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.PLAYERS, 0.9f, 0.8f);
+            player.serverLevel().playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_PREPARE_ATTACK.get(), SoundSource.PLAYERS, 0.9f, 0.8f);
             // まわりの一体へ印が一つ移る
             LivingEntity next = null;
             for (LivingEntity e : target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(CURSE_SPREAD),
@@ -564,7 +564,7 @@ public final class Gauges {
         State s = STATES.get(player.getUUID());
         if (s != null && s.kind == Kind.LONE && full(player)) {
             set(player, 0);
-            player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 1.0f, 0.7f);
+            player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_CRIT.get(), SoundSource.PLAYERS, 1.0f, 0.7f);
             prop(player.serverLevel(), player, "gx_lone", ahead(player, 1.6), 1.0f, 12);
             send(player, false);
             return LONE_STRIKE;
@@ -590,7 +590,7 @@ public final class Gauges {
                 set(player, 0);
                 burst(player.serverLevel(), player, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 30);
                 prop(player.serverLevel(), player, "gx_temper", ahead(player, 1.2), 1.0f, 16);
-                player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.7f, 1.4f);
+                player.serverLevel().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_USE.get(), SoundSource.PLAYERS, 0.7f, 1.4f);
             }
         }
         send(player, false);
@@ -734,7 +734,7 @@ public final class Gauges {
             SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.position(), r, (int) (r * 8), 0.1);
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 0.3, player.getZ(), 2, 0.6, 0.1, 0.6, 0);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0f, 0.5f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.PLAYERS, 1.0f, 0.5f);
         prop(level, player, "gx_smash", player.position(), (float) (SMASH_RADIUS * 0.6), 16);
     }
 
@@ -765,7 +765,7 @@ public final class Gauges {
         } finally {
             busy = false;
         }
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0f, 0.6f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.PLAYERS, 1.0f, 0.6f);
     }
 
     // 灰の層を燃やす (火花散らし): まわりの灰かぶりの敵へ、層の数だけの傷
@@ -810,7 +810,7 @@ public final class Gauges {
         } finally {
             busy = false;
         }
-        level.playSound(null, from.getX(), from.getY(), from.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, 0.4f, 1.8f);
+        level.playSound(null, from.getX(), from.getY(), from.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), SoundSource.PLAYERS, 0.4f, 1.8f);
     }
 
     // 凍え (潮): 冷えた敵に技が当たると凍る。大きな相手は鈍りが強まるだけ
@@ -827,7 +827,7 @@ public final class Gauges {
         }
         burst(player.serverLevel(), target, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), 20);
         prop(player.serverLevel(), player, "gx_freeze", target.position(), Math.max(0.6f, target.getBbWidth() * 0.8f), (int) Math.min(60, FREEZE_TICKS));
-        player.serverLevel().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.GLASS_PLACE, SoundSource.PLAYERS, 0.8f, 1.6f);
+        player.serverLevel().playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.GLASS_PLACE.get(), SoundSource.PLAYERS, 0.8f, 1.6f);
     }
 
     public static boolean frozen(LivingEntity e) {
@@ -878,7 +878,7 @@ public final class Gauges {
                         e -> SkillActions.isFoe(player, e))) {
                     SkillActions.hit(player, e, amount, Skill.BONE_TRAP);
                 }
-                level.playSound(null, z.center.x, z.center.y, z.center.z, SoundEvents.BONE_BLOCK_BREAK, SoundSource.PLAYERS, 1.0f, 0.6f);
+                level.playSound(null, z.center.x, z.center.y, z.center.z, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1.0f, 0.6f);
             }
         } finally {
             busy = false;
@@ -942,7 +942,7 @@ public final class Gauges {
             SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.position(), r, (int) (r * 10), 0.2);
             SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.position(), r, (int) (r * 6), 0.5);
         }
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.2f, 0.6f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.PLAYERS, 1.2f, 0.6f);
         // 満ち潮の形: 四方へ外向きに砕ける大波
         for (int k = 0; k < 4; k++) {
             double a = k * Math.PI / 2 + Math.toRadians(player.getYRot());

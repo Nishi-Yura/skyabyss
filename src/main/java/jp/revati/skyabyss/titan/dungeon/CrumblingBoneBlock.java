@@ -80,7 +80,7 @@ public class CrumblingBoneBlock extends Block {
         if (!level.isClientSide && state.getBlock() instanceof CrumblingBoneBlock block && state.getValue(STAGE) == Stage.SOLID) {
             level.setBlock(pos, state.setValue(STAGE, Stage.CRACKING), Block.UPDATE_CLIENTS);
             level.scheduleTick(pos, block, CRACK_TICKS);
-            level.playSound(null, pos, SoundEvents.BONE_BLOCK_HIT, SoundSource.BLOCKS, 1.2f, 0.6f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_HIT.get(), SoundSource.BLOCKS, 1.2f, 0.6f);
         }
     }
 
@@ -110,7 +110,7 @@ public class CrumblingBoneBlock extends Block {
             case CRACKING -> {
                 level.setBlock(pos, state.setValue(STAGE, Stage.GONE), Block.UPDATE_CLIENTS);
                 level.scheduleTick(pos, this, RESTORE_TICKS);
-                level.playSound(null, pos, SoundEvents.BONE_BLOCK_BREAK, SoundSource.BLOCKS, 1.4f, 0.7f);
+                level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.BLOCKS, 1.4f, 0.7f);
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                         pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 24, 0.3, 0.3, 0.3, 0.1);
             }
@@ -121,7 +121,7 @@ public class CrumblingBoneBlock extends Block {
                     return;
                 }
                 level.setBlock(pos, state.setValue(STAGE, Stage.SOLID), Block.UPDATE_CLIENTS);
-                level.playSound(null, pos, SoundEvents.BONE_BLOCK_PLACE, SoundSource.BLOCKS, 0.8f, 0.8f);
+                level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_PLACE.get(), SoundSource.BLOCKS, 0.8f, 0.8f);
             }
             default -> {
             }

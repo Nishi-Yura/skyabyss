@@ -65,7 +65,7 @@ public class ThrallPokerItem extends EmberWeaponItem {
                 EmberGearEvents.brittle(target, attacker);
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                         target.getX(), target.getY(0.5), target.getZ(), 24, 0.35, 0.5, 0.35, 0.1);
-                level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.TUFF_BREAK, SoundSource.PLAYERS, 1.0f, 0.7f);
+                level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.TUFF_BREAK.get(), SoundSource.PLAYERS, 1.0f, 0.7f);
             }
         }
         return super.hurtEnemy(stack, target, attacker);

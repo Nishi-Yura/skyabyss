@@ -339,7 +339,7 @@ public final class WatcherClient {
         String path = sound.getLocation().getPath();
         if (source == SoundSource.MUSIC
                 || source == SoundSource.NEUTRAL && (path.endsWith(".ambient") || path.contains("parrot"))
-                || source == SoundSource.AMBIENT && !SkyAbyss.MODID.equals(sound.getLocation().getNamespace())) {
+                || source == SoundSource.AMBIENT && (!SkyAbyss.MODID.equals(sound.getLocation().getNamespace()) || path.startsWith("se."))) {
             event.setSound(null);
         }
     }

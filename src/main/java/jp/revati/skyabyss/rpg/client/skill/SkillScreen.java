@@ -623,7 +623,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
     }
 
     private void click() {
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.0f, 0.5f));
+        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.0f, 0.5f));
     }
 
     // ---------------------------------------------------------------- 位置
@@ -2531,7 +2531,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         takenTree = tree;
         takenAt.values().removeIf(t0 -> now - t0 > TAKE_MS);
         if (hoverNode != lastHoverNode && hoverNode != null) {
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.1f));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 2.0f, 0.1f));
         }
         lastHoverNode = hoverNode;
         if (selectedNode != lastSelNode) {

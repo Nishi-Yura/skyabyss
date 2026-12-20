@@ -3,9 +3,7 @@
     "subtitle": "subtitles.skyabyss_finale.stake_pulse",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/stake_pulse_1",
         "volume": 0.6
       }
     ]
@@ -14,9 +12,11 @@
     "subtitle": "subtitles.skyabyss_finale.stake_hit",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.hit",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/stake_hit_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/finale/stake_hit_2",
         "volume": 0.7
       }
     ]
@@ -25,9 +25,7 @@
     "subtitle": "subtitles.skyabyss_finale.stake_break",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_cluster.break",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/finale/stake_break_1",
         "volume": 0.5
       }
     ]
@@ -36,9 +34,11 @@
     "subtitle": "subtitles.skyabyss_finale.mourner_idle",
     "sounds": [
       {
-        "name": "minecraft:entity.allay.ambient_without_item",
-        "type": "event",
-        "pitch": 0.4,
+        "name": "skyabyss:se/finale/mourner_idle_1",
+        "volume": 0.4
+      },
+      {
+        "name": "skyabyss:se/finale/mourner_idle_2",
         "volume": 0.4
       }
     ]
@@ -47,9 +47,7 @@
     "subtitle": "subtitles.skyabyss_finale.mourner_tell",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/finale/mourner_tell_1",
         "volume": 0.7
       }
     ]
@@ -58,9 +56,7 @@
     "subtitle": "subtitles.skyabyss_finale.mourner_ring",
     "sounds": [
       {
-        "name": "minecraft:block.bell.use",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/finale/mourner_ring_1",
         "volume": 1.2
       }
     ]
@@ -69,9 +65,11 @@
     "subtitle": "subtitles.skyabyss_finale.mourner_strike",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.land",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/finale/mourner_strike_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/finale/mourner_strike_2",
         "volume": 0.6
       }
     ]
@@ -80,9 +78,7 @@
     "subtitle": "subtitles.skyabyss_finale.bird_cry",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.ambient",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/bird_cry_1",
         "volume": 0.6
       }
     ]
@@ -91,9 +87,7 @@
     "subtitle": "subtitles.skyabyss_finale.bird_tell",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.flap",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/bird_tell_1",
         "volume": 0.9
       }
     ]
@@ -102,9 +96,7 @@
     "subtitle": "subtitles.skyabyss_finale.bird_dive",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.swoop",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/bird_dive_1",
         "volume": 1.0
       }
     ]
@@ -113,9 +105,7 @@
     "subtitle": "subtitles.skyabyss_finale.keeper_slam_tell",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/keeper_slam_tell_1",
         "volume": 1.2
       }
     ]
@@ -124,9 +114,7 @@
     "subtitle": "subtitles.skyabyss_finale.keeper_slam",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.attack_impact",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/keeper_slam_1",
         "volume": 1.3
       }
     ]
@@ -135,9 +123,7 @@
     "subtitle": "subtitles.skyabyss_finale.keeper_wave_tell",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/keeper_wave_tell_1",
         "volume": 1.0
       }
     ]
@@ -146,9 +132,7 @@
     "subtitle": "subtitles.skyabyss_finale.keeper_wave",
     "sounds": [
       {
-        "name": "minecraft:block.bell.use",
-        "type": "event",
-        "pitch": 0.4,
+        "name": "skyabyss:se/finale/keeper_wave_1",
         "volume": 1.6
       }
     ]
@@ -157,9 +141,7 @@
     "subtitle": "subtitles.skyabyss_finale.keeper_silence",
     "sounds": [
       {
-        "name": "minecraft:block.sculk_shrieker.shriek",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/finale/keeper_silence_1",
         "volume": 0.6
       }
     ]
@@ -168,9 +150,7 @@
     "subtitle": "subtitles.skyabyss_finale.keeper_call",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/finale/keeper_call_1",
         "volume": 1.4
       }
     ]
@@ -179,9 +159,7 @@
     "subtitle": "subtitles.skyabyss_finale.keeper_roar",
     "sounds": [
       {
-        "name": "minecraft:block.bell.use",
-        "type": "event",
-        "pitch": 0.3,
+        "name": "skyabyss:se/finale/keeper_roar_1",
         "volume": 1.8
       }
     ]
@@ -190,9 +168,11 @@
     "subtitle": "subtitles.skyabyss_finale.beam_caught",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/beam_caught_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/finale/beam_caught_2",
         "volume": 0.8
       }
     ]
@@ -201,9 +181,7 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_lit",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/finale/lamp_lit_1",
         "volume": 0.9
       }
     ]
@@ -212,9 +190,7 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_out",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.deplete",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/finale/lamp_out_1",
         "volume": 0.6
       }
     ]
@@ -223,9 +199,7 @@
     "subtitle": "subtitles.skyabyss_finale.caster_tell",
     "sounds": [
       {
-        "name": "minecraft:entity.fishing_bobber.throw",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/caster_tell_1",
         "volume": 1.0
       }
     ]
@@ -234,9 +208,7 @@
     "subtitle": "subtitles.skyabyss_finale.caster_cast",
     "sounds": [
       {
-        "name": "minecraft:entity.fishing_bobber.splash",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/caster_cast_1",
         "volume": 1.2
       }
     ]
@@ -245,9 +217,11 @@
     "subtitle": "subtitles.skyabyss_finale.caster_idle",
     "sounds": [
       {
-        "name": "minecraft:entity.drowned.ambient",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/caster_idle_1",
+        "volume": 0.5
+      },
+      {
+        "name": "skyabyss:se/finale/caster_idle_2",
         "volume": 0.5
       }
     ]
@@ -256,9 +230,7 @@
     "subtitle": "subtitles.skyabyss_finale.moth_flare",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 1.8,
+        "name": "skyabyss:se/finale/moth_flare_1",
         "volume": 1.0
       }
     ]
@@ -267,9 +239,7 @@
     "subtitle": "subtitles.skyabyss_finale.moth_mark",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "pitch": 1.8,
+        "name": "skyabyss:se/finale/moth_mark_1",
         "volume": 0.8
       }
     ]
@@ -278,9 +248,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_stare",
     "sounds": [
       {
-        "name": "minecraft:entity.elder_guardian.curse",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/finale/eye_stare_1",
         "volume": 0.9
       }
     ]
@@ -289,9 +257,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_beam",
     "sounds": [
       {
-        "name": "minecraft:entity.guardian.attack",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/finale/eye_beam_1",
         "volume": 1.4
       }
     ]
@@ -300,9 +266,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_close",
     "sounds": [
       {
-        "name": "minecraft:block.iron_door.close",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/eye_close_1",
         "volume": 1.2
       }
     ]
@@ -311,9 +275,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_rain_tell",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/finale/eye_rain_tell_1",
         "volume": 1.0
       }
     ]
@@ -322,9 +284,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_rain",
     "sounds": [
       {
-        "name": "minecraft:entity.firework_rocket.blast",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/eye_rain_1",
         "volume": 0.9
       }
     ]
@@ -333,9 +293,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_call",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.set_spawn",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/eye_call_1",
         "volume": 1.2
       }
     ]
@@ -344,9 +302,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_roar",
     "sounds": [
       {
-        "name": "minecraft:entity.elder_guardian.ambient",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/eye_roar_1",
         "volume": 1.6
       }
     ]
@@ -355,9 +311,7 @@
     "subtitle": "subtitles.skyabyss_finale.rewind_tick",
     "sounds": [
       {
-        "name": "minecraft:block.note_block.hat",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/rewind_tick_1",
         "volume": 0.5
       }
     ]
@@ -366,9 +320,7 @@
     "subtitle": "subtitles.skyabyss_finale.rewind_back",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/rewind_back_1",
         "volume": 0.7
       }
     ]
@@ -377,9 +329,7 @@
     "subtitle": "subtitles.skyabyss_finale.forge_lit",
     "sounds": [
       {
-        "name": "minecraft:block.blastfurnace.fire_crackle",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/finale/forge_lit_1",
         "volume": 1.6
       }
     ]
@@ -388,9 +338,7 @@
     "subtitle": "subtitles.skyabyss_finale.echo_mark",
     "sounds": [
       {
-        "name": "minecraft:block.fire.ambient",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/echo_mark_1",
         "volume": 0.8
       }
     ]
@@ -399,9 +347,7 @@
     "subtitle": "subtitles.skyabyss_finale.echo_burst",
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.shoot",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/echo_burst_1",
         "volume": 1.2
       }
     ]
@@ -410,9 +356,7 @@
     "subtitle": "subtitles.skyabyss_finale.striker_tell",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.use",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/striker_tell_1",
         "volume": 0.7
       }
     ]
@@ -421,9 +365,7 @@
     "subtitle": "subtitles.skyabyss_finale.striker_slam",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.land",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/striker_slam_1",
         "volume": 1.2
       }
     ]
@@ -432,9 +374,7 @@
     "subtitle": "subtitles.skyabyss_finale.backfire_tell",
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.ambient",
-        "type": "event",
-        "pitch": 1.3,
+        "name": "skyabyss:se/finale/backfire_tell_1",
         "volume": 0.7
       }
     ]
@@ -443,9 +383,7 @@
     "subtitle": "subtitles.skyabyss_finale.backfire_throw",
     "sounds": [
       {
-        "name": "minecraft:item.firecharge.use",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/finale/backfire_throw_1",
         "volume": 1.0
       }
     ]
@@ -454,9 +392,7 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_slam_tell",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.use",
-        "type": "event",
-        "pitch": 0.4,
+        "name": "skyabyss:se/finale/rewinder_slam_tell_1",
         "volume": 1.2
       }
     ]
@@ -465,9 +401,7 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_slam",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.attack_impact",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/rewinder_slam_1",
         "volume": 1.4
       }
     ]
@@ -476,9 +410,11 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_sweep",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/rewinder_sweep_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/finale/rewinder_sweep_2",
         "volume": 1.2
       }
     ]
@@ -487,9 +423,15 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_prints",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/finale/rewinder_prints_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/finale/rewinder_prints_2",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/finale/rewinder_prints_3",
         "volume": 1.2
       }
     ]
@@ -498,9 +440,7 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_call",
     "sounds": [
       {
-        "name": "minecraft:block.anvil.land",
-        "type": "event",
-        "pitch": 0.4,
+        "name": "skyabyss:se/finale/rewinder_call_1",
         "volume": 1.4
       }
     ]
@@ -509,9 +449,7 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_roar",
     "sounds": [
       {
-        "name": "minecraft:entity.ravager.roar",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/finale/rewinder_roar_1",
         "volume": 1.6
       }
     ]
@@ -520,9 +458,7 @@
     "subtitle": "subtitles.skyabyss_finale.self_join",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.set_spawn",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/self_join_1",
         "volume": 1.4
       }
     ]
@@ -531,9 +467,7 @@
     "subtitle": "subtitles.skyabyss_finale.self_shield",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/finale/self_shield_1",
         "volume": 1.8
       }
     ]
@@ -542,9 +476,7 @@
     "subtitle": "subtitles.skyabyss_finale.self_taunt",
     "sounds": [
       {
-        "name": "minecraft:item.goat_horn.sound.1",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/finale/self_taunt_1",
         "volume": 1.3
       }
     ]
@@ -553,9 +485,7 @@
     "subtitle": "subtitles.skyabyss_finale.self_raise",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/finale/self_raise_1",
         "volume": 1.5
       }
     ]
@@ -564,9 +494,7 @@
     "subtitle": "subtitles.skyabyss_finale.plume_tell",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.chime",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/plume_tell_1",
         "volume": 1.4
       }
     ]
@@ -575,9 +503,7 @@
     "subtitle": "subtitles.skyabyss_finale.plume_volley",
     "sounds": [
       {
-        "name": "minecraft:entity.arrow.shoot",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/finale/plume_volley_1",
         "volume": 1.3
       }
     ]
@@ -586,9 +512,7 @@
     "subtitle": "subtitles.skyabyss_finale.warden_tell",
     "sounds": [
       {
-        "name": "minecraft:item.armor.equip_gold",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/warden_tell_1",
         "volume": 0.7
       }
     ]
@@ -597,9 +521,7 @@
     "subtitle": "subtitles.skyabyss_finale.warden_charge",
     "sounds": [
       {
-        "name": "minecraft:entity.horse.gallop",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/warden_charge_1",
         "volume": 0.8
       }
     ]
@@ -608,9 +530,11 @@
     "subtitle": "subtitles.skyabyss_finale.warden_hit",
     "sounds": [
       {
-        "name": "minecraft:item.shield.block",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/warden_hit_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/finale/warden_hit_2",
         "volume": 0.8
       }
     ]
@@ -619,9 +543,7 @@
     "subtitle": "subtitles.skyabyss_finale.wing_beat_tell",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.flap",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/wing_beat_tell_1",
         "volume": 0.5
       }
     ]
@@ -630,9 +552,11 @@
     "subtitle": "subtitles.skyabyss_finale.wing_beat",
     "sounds": [
       {
-        "name": "minecraft:entity.ender_dragon.flap",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/wing_beat_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/finale/wing_beat_2",
         "volume": 1.0
       }
     ]
@@ -641,9 +565,7 @@
     "subtitle": "subtitles.skyabyss_finale.wing_rain_tell",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.resonate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/wing_rain_tell_1",
         "volume": 1.2
       }
     ]
@@ -652,9 +574,7 @@
     "subtitle": "subtitles.skyabyss_finale.wing_rain",
     "sounds": [
       {
-        "name": "minecraft:entity.arrow.hit",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/wing_rain_1",
         "volume": 0.8
       }
     ]
@@ -663,9 +583,7 @@
     "subtitle": "subtitles.skyabyss_finale.wing_mark",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/wing_mark_1",
         "volume": 1.6
       }
     ]
@@ -674,9 +592,11 @@
     "subtitle": "subtitles.skyabyss_finale.wing_plunge",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.attack_impact",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/finale/wing_plunge_1",
+        "volume": 1.6
+      },
+      {
+        "name": "skyabyss:se/finale/wing_plunge_2",
         "volume": 1.6
       }
     ]
@@ -685,9 +605,7 @@
     "subtitle": "subtitles.skyabyss_finale.wing_judge_tell",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/wing_judge_tell_1",
         "volume": 0.6
       }
     ]
@@ -696,9 +614,11 @@
     "subtitle": "subtitles.skyabyss_finale.wing_judge",
     "sounds": [
       {
-        "name": "minecraft:item.totem.use",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/wing_judge_1",
+        "volume": 1.4
+      },
+      {
+        "name": "skyabyss:se/finale/wing_judge_2",
         "volume": 1.4
       }
     ]
@@ -707,9 +627,7 @@
     "subtitle": "subtitles.skyabyss_finale.wing_call",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.ambient",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/wing_call_1",
         "volume": 0.6
       }
     ]
@@ -718,9 +636,7 @@
     "subtitle": "subtitles.skyabyss_finale.wing_roar",
     "sounds": [
       {
-        "name": "minecraft:entity.ender_dragon.growl",
-        "type": "event",
-        "pitch": 0.5,
+        "name": "skyabyss:se/finale/wing_roar_1",
         "volume": 1.4
       }
     ]
@@ -729,9 +645,11 @@
     "subtitle": "subtitles.skyabyss_finale.seat_touch",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/seat_touch_1",
+        "volume": 0.4
+      },
+      {
+        "name": "skyabyss:se/finale/seat_touch_2",
         "volume": 0.4
       }
     ]
@@ -740,9 +658,7 @@
     "subtitle": "subtitles.skyabyss_finale.hand_rise",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.emerge",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/hand_rise_1",
         "volume": 1.4
       }
     ]
@@ -751,9 +667,7 @@
     "subtitle": "subtitles.skyabyss_finale.hand_slam_tell",
     "sounds": [
       {
-        "name": "minecraft:entity.phantom.flap",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/finale/hand_slam_tell_1",
         "volume": 0.4
       }
     ]
@@ -762,9 +676,7 @@
     "subtitle": "subtitles.skyabyss_finale.hand_slam",
     "sounds": [
       {
-        "name": "minecraft:entity.warden.attack_impact",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/hand_slam_1",
         "volume": 0.7
       }
     ]
@@ -773,9 +685,7 @@
     "subtitle": "subtitles.skyabyss_finale.hand_scrape_tell",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/hand_scrape_tell_1",
         "volume": 0.5
       }
     ]
@@ -784,9 +694,11 @@
     "subtitle": "subtitles.skyabyss_finale.hand_scrape",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/hand_scrape_1",
+        "volume": 0.5
+      },
+      {
+        "name": "skyabyss:se/finale/hand_scrape_2",
         "volume": 0.5
       }
     ]
@@ -795,9 +707,7 @@
     "subtitle": "subtitles.skyabyss_finale.eye_open",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/eye_open_1",
         "volume": 0.5
       }
     ]
@@ -806,9 +716,7 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_stare",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.ambient",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/pilgrim_stare_1",
         "volume": 0.6
       }
     ]
@@ -817,9 +725,7 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_beam",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.power_select",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/pilgrim_beam_1",
         "volume": 0.6
       }
     ]
@@ -828,9 +734,7 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_close",
     "sounds": [
       {
-        "name": "minecraft:block.wool.place",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/pilgrim_close_1",
         "volume": 0.6
       }
     ]
@@ -839,9 +743,7 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_rain_tell",
     "sounds": [
       {
-        "name": "minecraft:block.amethyst_block.resonate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/pilgrim_rain_tell_1",
         "volume": 0.8
       }
     ]
@@ -850,9 +752,7 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_rain",
     "sounds": [
       {
-        "name": "minecraft:entity.arrow.hit",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/pilgrim_rain_1",
         "volume": 0.6
       }
     ]
@@ -861,9 +761,7 @@
     "subtitle": "subtitles.skyabyss_finale.moon_pull_tell",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.charge",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/moon_pull_tell_1",
         "volume": 0.6
       }
     ]
@@ -872,9 +770,11 @@
     "subtitle": "subtitles.skyabyss_finale.moon_pull",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.deplete",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/moon_pull_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/finale/moon_pull_2",
         "volume": 0.7
       }
     ]
@@ -883,9 +783,11 @@
     "subtitle": "subtitles.skyabyss_finale.moon_sweep",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/moon_sweep_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/finale/moon_sweep_2",
         "volume": 0.6
       }
     ]
@@ -894,9 +796,7 @@
     "subtitle": "subtitles.skyabyss_finale.moon_rewind",
     "sounds": [
       {
-        "name": "minecraft:block.respawn_anchor.ambient",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/moon_rewind_1",
         "volume": 1.4
       }
     ]
@@ -905,9 +805,7 @@
     "subtitle": "subtitles.skyabyss_finale.moon_fall_tell",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.activate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/moon_fall_tell_1",
         "volume": 0.4
       }
     ]
@@ -916,9 +814,7 @@
     "subtitle": "subtitles.skyabyss_finale.moon_fall",
     "sounds": [
       {
-        "name": "minecraft:item.totem.use",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/finale/moon_fall_1",
         "volume": 0.8
       }
     ]
@@ -927,9 +823,7 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_roar",
     "sounds": [
       {
-        "name": "minecraft:entity.ender_dragon.growl",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/finale/pilgrim_roar_1",
         "volume": 0.6
       }
     ]
@@ -938,9 +832,7 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_fade",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.deactivate",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/finale/pilgrim_fade_1",
         "volume": 0.5
       }
     ]
@@ -949,7 +841,10 @@
     "subtitle": "subtitles.skyabyss_finale.bell_mourner_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/bell_mourner_ambient"
+        "name": "skyabyss:se/finale/bell_mourner_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/bell_mourner_ambient_2"
       }
     ]
   },
@@ -957,7 +852,13 @@
     "subtitle": "subtitles.skyabyss_finale.bell_mourner_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/bell_mourner_hurt"
+        "name": "skyabyss:se/finale/bell_mourner_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/bell_mourner_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/bell_mourner_hurt_3"
       }
     ]
   },
@@ -965,7 +866,10 @@
     "subtitle": "subtitles.skyabyss_finale.bell_mourner_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/bell_mourner_death"
+        "name": "skyabyss:se/finale/bell_mourner_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/bell_mourner_death_2"
       }
     ]
   },
@@ -973,7 +877,10 @@
     "subtitle": "subtitles.skyabyss_finale.mist_bird_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/mist_bird_ambient"
+        "name": "skyabyss:se/finale/mist_bird_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/mist_bird_ambient_2"
       }
     ]
   },
@@ -981,7 +888,13 @@
     "subtitle": "subtitles.skyabyss_finale.mist_bird_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/mist_bird_hurt"
+        "name": "skyabyss:se/finale/mist_bird_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/mist_bird_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/mist_bird_hurt_3"
       }
     ]
   },
@@ -989,7 +902,10 @@
     "subtitle": "subtitles.skyabyss_finale.mist_bird_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/mist_bird_death"
+        "name": "skyabyss:se/finale/mist_bird_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/mist_bird_death_2"
       }
     ]
   },
@@ -997,7 +913,10 @@
     "subtitle": "subtitles.skyabyss_finale.last_bellkeeper_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/last_bellkeeper_ambient"
+        "name": "skyabyss:se/finale/last_bellkeeper_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/last_bellkeeper_ambient_2"
       }
     ]
   },
@@ -1005,7 +924,13 @@
     "subtitle": "subtitles.skyabyss_finale.last_bellkeeper_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/last_bellkeeper_hurt"
+        "name": "skyabyss:se/finale/last_bellkeeper_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/last_bellkeeper_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/last_bellkeeper_hurt_3"
       }
     ]
   },
@@ -1013,7 +938,10 @@
     "subtitle": "subtitles.skyabyss_finale.last_bellkeeper_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/last_bellkeeper_death"
+        "name": "skyabyss:se/finale/last_bellkeeper_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/last_bellkeeper_death_2"
       }
     ]
   },
@@ -1021,7 +949,10 @@
     "subtitle": "subtitles.skyabyss_finale.net_caster_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/net_caster_ambient"
+        "name": "skyabyss:se/finale/net_caster_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/net_caster_ambient_2"
       }
     ]
   },
@@ -1029,7 +960,13 @@
     "subtitle": "subtitles.skyabyss_finale.net_caster_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/net_caster_hurt"
+        "name": "skyabyss:se/finale/net_caster_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/net_caster_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/net_caster_hurt_3"
       }
     ]
   },
@@ -1037,7 +974,10 @@
     "subtitle": "subtitles.skyabyss_finale.net_caster_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/net_caster_death"
+        "name": "skyabyss:se/finale/net_caster_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/net_caster_death_2"
       }
     ]
   },
@@ -1045,7 +985,10 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_moth_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/lamp_moth_ambient"
+        "name": "skyabyss:se/finale/lamp_moth_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_moth_ambient_2"
       }
     ]
   },
@@ -1053,7 +996,13 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_moth_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/lamp_moth_hurt"
+        "name": "skyabyss:se/finale/lamp_moth_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_moth_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_moth_hurt_3"
       }
     ]
   },
@@ -1061,7 +1010,10 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_moth_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/lamp_moth_death"
+        "name": "skyabyss:se/finale/lamp_moth_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_moth_death_2"
       }
     ]
   },
@@ -1069,7 +1021,10 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_eye_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/lamp_eye_ambient"
+        "name": "skyabyss:se/finale/lamp_eye_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_eye_ambient_2"
       }
     ]
   },
@@ -1077,7 +1032,13 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_eye_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/lamp_eye_hurt"
+        "name": "skyabyss:se/finale/lamp_eye_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_eye_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_eye_hurt_3"
       }
     ]
   },
@@ -1085,7 +1046,10 @@
     "subtitle": "subtitles.skyabyss_finale.lamp_eye_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/lamp_eye_death"
+        "name": "skyabyss:se/finale/lamp_eye_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/lamp_eye_death_2"
       }
     ]
   },
@@ -1093,7 +1057,10 @@
     "subtitle": "subtitles.skyabyss_finale.ash_striker_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/ash_striker_ambient"
+        "name": "skyabyss:se/finale/ash_striker_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/ash_striker_ambient_2"
       }
     ]
   },
@@ -1101,7 +1068,13 @@
     "subtitle": "subtitles.skyabyss_finale.ash_striker_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/ash_striker_hurt"
+        "name": "skyabyss:se/finale/ash_striker_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/ash_striker_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/ash_striker_hurt_3"
       }
     ]
   },
@@ -1109,7 +1082,10 @@
     "subtitle": "subtitles.skyabyss_finale.ash_striker_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/ash_striker_death"
+        "name": "skyabyss:se/finale/ash_striker_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/ash_striker_death_2"
       }
     ]
   },
@@ -1117,7 +1093,10 @@
     "subtitle": "subtitles.skyabyss_finale.backfire_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/backfire_ambient"
+        "name": "skyabyss:se/finale/backfire_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/backfire_ambient_2"
       }
     ]
   },
@@ -1125,7 +1104,13 @@
     "subtitle": "subtitles.skyabyss_finale.backfire_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/backfire_hurt"
+        "name": "skyabyss:se/finale/backfire_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/backfire_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/backfire_hurt_3"
       }
     ]
   },
@@ -1133,7 +1118,10 @@
     "subtitle": "subtitles.skyabyss_finale.backfire_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/backfire_death"
+        "name": "skyabyss:se/finale/backfire_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/backfire_death_2"
       }
     ]
   },
@@ -1141,7 +1129,10 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/rewinder_ambient"
+        "name": "skyabyss:se/finale/rewinder_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/rewinder_ambient_2"
       }
     ]
   },
@@ -1149,7 +1140,13 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/rewinder_hurt"
+        "name": "skyabyss:se/finale/rewinder_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/rewinder_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/rewinder_hurt_3"
       }
     ]
   },
@@ -1157,7 +1154,10 @@
     "subtitle": "subtitles.skyabyss_finale.rewinder_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/rewinder_death"
+        "name": "skyabyss:se/finale/rewinder_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/rewinder_death_2"
       }
     ]
   },
@@ -1165,7 +1165,10 @@
     "subtitle": "subtitles.skyabyss_finale.fallen_plume_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/fallen_plume_ambient"
+        "name": "skyabyss:se/finale/fallen_plume_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/fallen_plume_ambient_2"
       }
     ]
   },
@@ -1173,7 +1176,13 @@
     "subtitle": "subtitles.skyabyss_finale.fallen_plume_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/fallen_plume_hurt"
+        "name": "skyabyss:se/finale/fallen_plume_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/fallen_plume_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/fallen_plume_hurt_3"
       }
     ]
   },
@@ -1181,7 +1190,10 @@
     "subtitle": "subtitles.skyabyss_finale.fallen_plume_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/fallen_plume_death"
+        "name": "skyabyss:se/finale/fallen_plume_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/fallen_plume_death_2"
       }
     ]
   },
@@ -1189,7 +1201,10 @@
     "subtitle": "subtitles.skyabyss_finale.plume_warden_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/plume_warden_ambient"
+        "name": "skyabyss:se/finale/plume_warden_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/plume_warden_ambient_2"
       }
     ]
   },
@@ -1197,7 +1212,13 @@
     "subtitle": "subtitles.skyabyss_finale.plume_warden_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/plume_warden_hurt"
+        "name": "skyabyss:se/finale/plume_warden_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/plume_warden_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/plume_warden_hurt_3"
       }
     ]
   },
@@ -1205,7 +1226,10 @@
     "subtitle": "subtitles.skyabyss_finale.plume_warden_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/plume_warden_death"
+        "name": "skyabyss:se/finale/plume_warden_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/plume_warden_death_2"
       }
     ]
   },
@@ -1213,7 +1237,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_plume_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_plume_ambient"
+        "name": "skyabyss:se/finale/pilgrim_plume_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_plume_ambient_2"
       }
     ]
   },
@@ -1221,7 +1248,13 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_plume_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_plume_hurt"
+        "name": "skyabyss:se/finale/pilgrim_plume_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_plume_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_plume_hurt_3"
       }
     ]
   },
@@ -1229,7 +1262,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_plume_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_plume_death"
+        "name": "skyabyss:se/finale/pilgrim_plume_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_plume_death_2"
       }
     ]
   },
@@ -1237,7 +1273,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_hand_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_hand_ambient"
+        "name": "skyabyss:se/finale/pilgrim_hand_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_hand_ambient_2"
       }
     ]
   },
@@ -1245,7 +1284,13 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_hand_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_hand_hurt"
+        "name": "skyabyss:se/finale/pilgrim_hand_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_hand_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_hand_hurt_3"
       }
     ]
   },
@@ -1253,7 +1298,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_hand_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_hand_death"
+        "name": "skyabyss:se/finale/pilgrim_hand_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_hand_death_2"
       }
     ]
   },
@@ -1261,7 +1309,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_eye_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_eye_ambient"
+        "name": "skyabyss:se/finale/pilgrim_eye_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_eye_ambient_2"
       }
     ]
   },
@@ -1269,7 +1320,13 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_eye_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_eye_hurt"
+        "name": "skyabyss:se/finale/pilgrim_eye_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_eye_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_eye_hurt_3"
       }
     ]
   },
@@ -1277,7 +1334,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_eye_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_eye_death"
+        "name": "skyabyss:se/finale/pilgrim_eye_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_eye_death_2"
       }
     ]
   },
@@ -1285,7 +1345,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_moon_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_moon_ambient"
+        "name": "skyabyss:se/finale/pilgrim_moon_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_moon_ambient_2"
       }
     ]
   },
@@ -1293,7 +1356,13 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_moon_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_moon_hurt"
+        "name": "skyabyss:se/finale/pilgrim_moon_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_moon_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_moon_hurt_3"
       }
     ]
   },
@@ -1301,7 +1370,10 @@
     "subtitle": "subtitles.skyabyss_finale.pilgrim_moon_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/pilgrim_moon_death"
+        "name": "skyabyss:se/finale/pilgrim_moon_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/pilgrim_moon_death_2"
       }
     ]
   },
@@ -1309,7 +1381,10 @@
     "subtitle": "subtitles.skyabyss_finale.founder_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/founder_ambient"
+        "name": "skyabyss:se/finale/founder_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/finale/founder_ambient_2"
       }
     ]
   },
@@ -1317,7 +1392,13 @@
     "subtitle": "subtitles.skyabyss_finale.founder_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/founder_hurt"
+        "name": "skyabyss:se/finale/founder_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/finale/founder_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/finale/founder_hurt_3"
       }
     ]
   },
@@ -1325,7 +1406,10 @@
     "subtitle": "subtitles.skyabyss_finale.founder_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/founder_death"
+        "name": "skyabyss:se/finale/founder_death_1"
+      },
+      {
+        "name": "skyabyss:se/finale/founder_death_2"
       }
     ]
   }

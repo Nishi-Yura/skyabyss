@@ -42,7 +42,7 @@ public class ThunderWolf extends PackBeast {
                 .victims(this::canHit)
                 .onImpact(server -> {
                     // 雷は技の形 (prop lightning)。雷鳴だけ鳴らす
-                    server.playSound(null, x, y, z, net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_IMPACT, net.minecraft.sounds.SoundSource.HOSTILE, 1.4f, 1.1f);
+                    server.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), net.minecraft.sounds.SoundSource.HOSTILE, 1.4f, 1.1f);
                 })
                 .onHit((server, player) -> player.hurt(attackSource(), damage() * 1.3f))
                 .start();

@@ -44,7 +44,7 @@ public final class HeartKeepsakes {
                 new ItemStack(ModItems.RESONANCE_SHARD_TIDE_SHELL.get(), 1));
         if (FirstRun.grantKeepsake(player, TIDE_SUMMIT, items)) {
             Notice.unlock(player, "message.skyabyss.tide.keepsake_given");
-            ((ServerLevel) player.level()).playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.4f, 1.2f);
+            ((ServerLevel) player.level()).playSound(null, player.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.4f, 1.2f);
         } else {
             Notice.bar(player, ModText.hint("message.skyabyss.tide.keepsake_taken"));
         }

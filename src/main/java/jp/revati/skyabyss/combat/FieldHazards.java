@@ -101,7 +101,7 @@ public final class FieldHazards {
             return;
         }
         cue.send("field_rain", RAIN_WARN);
-        level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.HOSTILE, 2.0f, 0.5f);
+        level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.HOSTILE, 2.0f, 0.5f);
         rainSpots.clear();
         for (ServerPlayer p : ps) {
             rainSpots.add(p.position());
@@ -119,7 +119,7 @@ public final class FieldHazards {
             jp.revati.skyabyss.combat.prop.AttackProps.fall(level, jp.revati.skyabyss.combat.prop.AttackProps.fallKind(b), mob, c, RAIN_WARN, 14, 12f, 1.3f, 14);
             Telegraph.in(level, TelegraphShape.circle(x, z, RAIN_RADIUS)).floor(y).warn(RAIN_WARN).danger().owner(mob).victims(canHit::test)
                     .onImpact(s -> {
-                        s.playSound(null, x, y, z, SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.4f, 0.7f);
+                        s.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.7f);
                     })
                     .onHit((s, player) -> {
                         player.hurt(source.get(), damage.get() * 0.8f);
@@ -145,7 +145,7 @@ public final class FieldHazards {
 
     void sweep(ServerLevel level) {
         cue.send("field_sweep", SWEEP_WARN);
-        level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 1.6f, 0.8f);
+        level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), jp.revati.skyabyss.registry.SeSounds.WARDEN_SONIC_CHARGE.get(), SoundSource.HOSTILE, 1.6f, 0.8f);
         double base = mob.getRandom().nextDouble() * Math.PI * 2;
         double span = Math.toRadians(100);
         net.minecraft.core.particles.SimpleParticleType opt = jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD);
@@ -159,7 +159,7 @@ public final class FieldHazards {
                     .active(SWEEP_ACTIVE).danger().owner(mob).victims(canHit::test)
                     .onImpact(s -> {
                         if (first) {
-                            s.playSound(null, cx, cy, cz, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.4f, 1.2f);
+                            s.playSound(null, cx, cy, cz, jp.revati.skyabyss.registry.SeSounds.WARDEN_SONIC_BOOM.get(), SoundSource.HOSTILE, 1.4f, 1.2f);
                         }
                     })
                     .onHit((s, player) -> {
@@ -175,7 +175,7 @@ public final class FieldHazards {
     // 崩れの環: 主のまわりの、内 RING_IN から外 RING_OUT までの輪。足もとが割れて噴き上がる
     void ring(ServerLevel level) {
         cue.send("field_ring", RING_WARN);
-        level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.4f, 0.7f);
+        level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 1.4f, 0.7f);
         net.minecraft.core.particles.SimpleParticleType opt = jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD);
         double cx = mob.getX();
         double cz = mob.getZ();
@@ -189,7 +189,7 @@ public final class FieldHazards {
                         jp.revati.skyabyss.combat.prop.AttackProps.rise(s, spike, mob, new Vec3(cx + Math.cos(a) * r, cy, cz + Math.sin(a) * r),
                                 (float) Math.toDegrees(a), 0.8f + (k % 3) * 0.15f, 16);
                     }
-                    s.playSound(null, cx, cy, cz, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 0.6f);
+                    s.playSound(null, cx, cy, cz, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 0.6f);
                 })
                 .onHit((s, player) -> {
                     player.hurt(source.get(), damage.get());

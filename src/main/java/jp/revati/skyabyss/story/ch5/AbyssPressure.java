@@ -143,7 +143,7 @@ public final class AbyssPressure {
         }
         if (s.voice >= 40 && p.getRandom().nextInt(5) == 0) {
             p.serverLevel().playSound(null, p.getX() + p.getRandom().nextGaussian() * 6, p.getY(), p.getZ() + p.getRandom().nextGaussian() * 6,
-                    SoundEvents.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 0.6f, 0.5f + p.getRandom().nextFloat() * 0.3f);
+                    jp.revati.skyabyss.registry.SeSounds.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 0.6f, 0.5f + p.getRandom().nextFloat() * 0.3f);
         }
         if (s.voice >= 70) {
             p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, true, false, false));

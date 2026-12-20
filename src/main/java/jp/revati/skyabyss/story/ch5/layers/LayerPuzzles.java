@@ -162,7 +162,7 @@ public final class LayerPuzzles {
             if (st.hasProperty(CampfireBlock.LIT) && st.getValue(CampfireBlock.LIT) != on) {
                 level.setBlock(b, st.setValue(CampfireBlock.LIT, on), Block.UPDATE_ALL);
                 if (on) {
-                    level.playSound(null, b, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.6f, 0.7f);
+                    level.playSound(null, b, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 0.6f, 0.7f);
                 }
             }
             if (on) {
@@ -172,7 +172,7 @@ public final class LayerPuzzles {
         if (lit == 3 && d.setOpen("door_bone")) {
             AbyssMarks.clearBox(level, "door_bone", null);
             BlockPos at = AbyssBuild.mark("puzzle_bone");
-            level.playSound(null, at, SoundEvents.BONE_BLOCK_BREAK, SoundSource.BLOCKS, 2f, 0.5f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.BLOCKS, 2f, 0.5f);
             near(level, at, 24, "message.skyabyss.abyss_v2.door_bone_open");
         }
     }
@@ -191,7 +191,7 @@ public final class LayerPuzzles {
         if (AbyssLight.lampAt(level, c) >= HIDDEN_LIGHT) {
             d.setOpen("hid_bone");
             AbyssMarks.clearBox(level, "hid_bone", null);
-            level.playSound(null, c, SoundEvents.DEEPSLATE_BRICKS_BREAK, SoundSource.BLOCKS, 1.5f, 0.6f);
+            level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.DEEPSLATE_BRICKS_BREAK.get(), SoundSource.BLOCKS, 1.5f, 0.6f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.getX() + 0.5, c.getY() + 0.5, c.getZ() + 0.5, 24, 1, 1, 1, 0.02);
             near(level, c, 16, "message.skyabyss.abyss_v2.hidden_open");
         }
@@ -225,7 +225,7 @@ public final class LayerPuzzles {
         STEPPED.entrySet().removeIf(e -> {
             if (now - e.getValue() < BRITTLE_DELAY) {
                 if (now - e.getValue() == 2) {
-                    level.playSound(null, e.getKey(), SoundEvents.CALCITE_HIT, SoundSource.BLOCKS, 1f, 0.6f);
+                    level.playSound(null, e.getKey(), jp.revati.skyabyss.registry.SeSounds.CALCITE_HIT.get(), SoundSource.BLOCKS, 1f, 0.6f);
                 }
                 return false;
             }
@@ -236,7 +236,7 @@ public final class LayerPuzzles {
                     level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 3, 0.3, 0.1, 0.3, 0.01);
                 }
             }
-            level.playSound(null, e.getKey(), SoundEvents.CALCITE_BREAK, SoundSource.BLOCKS, 1.4f, 0.5f);
+            level.playSound(null, e.getKey(), jp.revati.skyabyss.registry.SeSounds.CALCITE_BREAK.get(), SoundSource.BLOCKS, 1.4f, 0.5f);
             return true;
         });
     }
@@ -280,7 +280,7 @@ public final class LayerPuzzles {
             if (until != null && until > now) {
                 level.sendParticles(p, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), true, door.getX() + 0.5, door.getY() + 0.4, door.getZ() + 0.5, 1, 0.4, 0.5, 0.4, 0);
                 if (now % 20 == 0) {
-                    p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 1.2f, 1f);
+                    p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 1.2f, 1f);
                 }
             }
         }
@@ -296,7 +296,7 @@ public final class LayerPuzzles {
         }
         AbyssMarks.clearBox(level, key, null);
         BlockPos at = AbyssBuild.mark(key);
-        level.playSound(null, at, SoundEvents.COPPER_DOOR_OPEN, SoundSource.BLOCKS, 1.4f, 0.7f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.COPPER_DOOR_OPEN.get(), SoundSource.BLOCKS, 1.4f, 0.7f);
         if (k == DOOR_TRUE) {
             Notice.narrate(p, "message.skyabyss.abyss_v2.door_true");
             return true;
@@ -344,7 +344,7 @@ public final class LayerPuzzles {
                 // 鼓動の術を使った人 (40 秒) には、拍の前に心臓の音 (20 と 10 tick 前)
                 Long heard = HEARD.get(p.getUUID());
                 if (heard != null && now - heard < 800 && (phase == HALL_BEAT - HALL_WARN - 20 || phase == HALL_BEAT - HALL_WARN - 10)) {
-                    p.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 1.4f, 1.2f);
+                    p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 1.4f, 1.2f);
                 }
             }
         }
@@ -470,7 +470,7 @@ public final class LayerPuzzles {
         if (ok == 3) {
             d.setOpen("seal_ash");
             AbyssMarks.clearBox(level, "seal_ash", null);
-            level.playSound(null, seal, SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, SoundSource.BLOCKS, 2f, 0.6f);
+            level.playSound(null, seal, jp.revati.skyabyss.registry.SeSounds.RESPAWN_ANCHOR_SET_SPAWN.get(), SoundSource.BLOCKS, 2f, 0.6f);
             near(level, seal, 24, "message.skyabyss.abyss_v2.seal_open");
         }
     }

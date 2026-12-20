@@ -480,7 +480,7 @@ public final class EmberHeartArena {
                 }
                 if (timer[k] % 8 == 0) {
                     Vec3 c = sectorCenter(k);
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.BASALT_BREAK, SoundSource.HOSTILE, 1.4f, 0.6f + 0.1f * ((CRACK_TICKS - timer[k]) / 8));
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.BASALT_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.6f + 0.1f * ((CRACK_TICKS - timer[k]) / 8));
                 }
                 if (timer[k] <= 0) {
                     sink(level, k, heart);
@@ -535,7 +535,7 @@ public final class EmberHeartArena {
             level.setBlock(b, LAVA, 2 | 16);
         }
         Vec3 c = sectorCenter(k);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 2.0f, 0.5f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.LAVA_EXTINGUISH.get(), SoundSource.HOSTILE, 2.0f, 0.5f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), c.x, SURFACE + 0.5, c.z, 24, 4, 0.3, 4, 0);
         // 沈んだとき、その扇に立っていた人は呑まれる
         for (ServerPlayer player : players(level)) {
@@ -552,7 +552,7 @@ public final class EmberHeartArena {
         state[k] = 0;
         timer[k] = 0;
         Vec3 c = sectorCenter(k);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.LAVA_EXTINGUISH, SoundSource.HOSTILE, 1.4f, 1.1f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.LAVA_EXTINGUISH.get(), SoundSource.HOSTILE, 1.4f, 1.1f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x, SURFACE + 0.5, c.z, 24, 4, 0.2, 4, 0.02);
     }
 
@@ -591,7 +591,7 @@ public final class EmberHeartArena {
         player.hurtMarked = true;
         player.hurt(source(level, EmberIds.ENGULFED, by), ENGULF_DAMAGE);
         EmberHeat.add(player, ENGULF_HEAT, EmberHeat.Reason.ENGULFED);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_HURT_ON_FIRE, SoundSource.PLAYERS, 1.2f, 0.8f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.PLAYER_HURT_ON_FIRE.get(), SoundSource.PLAYERS, 1.2f, 0.8f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), player.getX(), player.getY() + 0.5, player.getZ(), 14, 0.4, 0.4, 0.4, 0);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 0.5, player.getZ(), 16, 0.4, 0.6, 0.4, 0.02);
     }

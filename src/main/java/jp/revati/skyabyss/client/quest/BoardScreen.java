@@ -52,7 +52,7 @@ public class BoardScreen extends Screen implements jp.revati.skyabyss.client.ui.
         } else if (mc.screen == null || mc.screen instanceof jp.revati.skyabyss.client.npc.DialogueScreen) {
             // NPC が代わりに見せるときは、会話の画面と入れ替える
             mc.setScreen(new BoardScreen(payload));
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 0.9f, 0.6f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 0.9f, 0.6f));
         }
     }
 

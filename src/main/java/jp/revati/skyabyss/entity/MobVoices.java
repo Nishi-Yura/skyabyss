@@ -12,7 +12,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 
 // 敵の声の表 (環境音・被弾・倒れる)。種の名前 (レジストリの path。例 dust_crawler) から三つの音を引く。
-// 音は各 Setup が登録し、素材は tools/gen/sound/gen_mob_voices.py で合成している。表にない種は素の音 (バニラ) のまま。
+// 音は各 Setup が登録し、素材は tools/gen/lumina (lumina-sfx) で合成している。表にない種は素の音 (バニラ) のまま。
 public final class MobVoices {
     public record Voice(Supplier<SoundEvent> ambient, Supplier<SoundEvent> hurt, Supplier<SoundEvent> death) {
     }

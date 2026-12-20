@@ -126,7 +126,7 @@ public class EmberAshPellet extends Entity implements ItemSupplier, jp.revati.sk
     }
 
     private void pop(ServerLevel server) {
-        server.playSound(null, getX(), getY(), getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 0.9f, 1.5f);
+        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.HOSTILE, 0.9f, 1.5f);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), getY() + 0.3, getZ(), 14, 0.3, 0.3, 0.3, 0.05);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + 0.3, getZ(), 6, 0.2, 0.2, 0.2, 0.03);
         discard();

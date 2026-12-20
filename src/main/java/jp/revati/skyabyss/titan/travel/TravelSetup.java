@@ -48,7 +48,7 @@ public final class TravelSetup {
     // 巨神の碑。触れると、巨神での移動の行き先に加わる
     public static final DeferredBlock<TitanWaymarkBlock> TITAN_WAYMARK = BLOCKS.register("titan_waymark",
             () -> new TitanWaymarkBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(2.5f, 1200f)
-                    .sound(SoundType.DEEPSLATE_BRICKS).lightLevel(state -> 6).noOcclusion()));
+                    .sound(jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE_BRICKS).lightLevel(state -> 6).noOcclusion()));
     public static final DeferredItem<BlockItem> TITAN_WAYMARK_ITEM = ITEMS.registerSimpleBlockItem(TITAN_WAYMARK);
 
     public static final DeferredHolder<SoundEvent, SoundEvent> CALL_SOUND = sound("titan_call");

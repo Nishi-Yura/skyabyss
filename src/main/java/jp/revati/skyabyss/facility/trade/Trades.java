@@ -484,8 +484,8 @@ public final class Trades {
         TradeService.refresh(buyer);
         recent(seller.getUUID(), "message.skyabyss.trade.note_sold");
         recent(applicantId, "message.skyabyss.trade.note_accepted");
-        seller.level().playSound(null, seller.getX(), seller.getY(), seller.getZ(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.6f, 1.3f);
-        buyer.level().playSound(null, buyer.getX(), buyer.getY(), buyer.getZ(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.6f, 1.3f);
+        seller.level().playSound(null, seller.getX(), seller.getY(), seller.getZ(), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.PLAYERS, 0.6f, 1.3f);
+        buyer.level().playSound(null, buyer.getX(), buyer.getY(), buyer.getZ(), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.PLAYERS, 0.6f, 1.3f);
         for (TradeData.Application other : l.apps.values()) {
             if (!other.applicant.equals(applicantId)) {
                 tell(server, other.applicant, "message.skyabyss.trade.note_taken", l.sellerName, "#" + l.id);

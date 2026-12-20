@@ -91,11 +91,11 @@ public final class CircuitLand {
                     got++;
                     run.pointProgress.set(i, got);
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), at.getX() + 0.5, at.getY() + 0.1, at.getZ() + 0.5, 8, 0.3, 0.1, 0.3, 0);
-                    level.playSound(null, at, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.PLAYERS, 0.8f, 0.8f);
+                    level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.ROOTED_DIRT_BREAK.get(), SoundSource.PLAYERS, 0.8f, 0.8f);
                     if (got >= DIG_STEPS) {
                         run.progress++;
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), at.getX() + 0.5, at.getY() + 0.6, at.getZ() + 0.5, 20, 0.3, 0.3, 0.3, 0.05);
-                        level.playSound(null, at, SoundEvents.BONE_BLOCK_BREAK, SoundSource.PLAYERS, 1f, 0.9f);
+                        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1f, 0.9f);
                         for (ServerPlayer q : ps) {
                             Notice.gain(q, "message.skyabyss.circuit.dug", run.progress, run.need);
                         }
@@ -191,7 +191,7 @@ public final class CircuitLand {
                     if (Circuits.flat(stake, p.getX(), p.getZ()) < TIDE_TOUCH) {
                         run.phase = 2;
                         run.holder = p.getUUID();
-                        level.playSound(null, stake, SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 0.8f, 1.4f);
+                        level.playSound(null, stake, jp.revati.skyabyss.registry.SeSounds.CONDUIT_ACTIVATE.get(), SoundSource.PLAYERS, 0.8f, 1.4f);
                         for (ServerPlayer q : ps) {
                             Notice.gain(q, "message.skyabyss.circuit.tide_mark", p.getDisplayName());
                         }
@@ -263,10 +263,10 @@ public final class CircuitLand {
             }
             run.pointProgress.set(i, n + 1);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 16 + 8 * n, 0.4, 0.5, 0.4, 0.2);
-            level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.3f, 0.8f + 0.3f * n);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.3f, 0.8f + 0.3f * n);
             if (n + 1 >= CRYSTAL_HITS) {
                 level.setBlock(at, Blocks.SEA_LANTERN.defaultBlockState(), 3);
-                level.playSound(null, at, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.BLOCKS, 0.5f, 1.7f);
+                level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), SoundSource.BLOCKS, 0.5f, 1.7f);
                 run.progress++;
                 for (ServerPlayer p : Circuits.online(level, run)) {
                     Notice.gain(p, "message.skyabyss.circuit.charged", run.progress, run.need);
@@ -353,10 +353,10 @@ public final class CircuitLand {
         float dmg = (float) Circuits.stakeDamage(run);
         Vec3 push = new Vec3(Math.cos(angle), 0, Math.sin(angle)).scale(0.9);
         Telegraph.in(level, TelegraphShape.line(sx, sz, angle, len, 1.8)).prop(PropFx.shots("wind_blade", 2)).floor(fire.getY()).warn(WIND_WARN).danger()
-                .startSound(SoundEvents.ELYTRA_FLYING, 0.5f, 0.6f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.ELYTRA_FLYING.get(), 0.5f, 0.6f)
                 .victims(p -> run.members.contains(p.getUUID()))
                 .onImpact(server -> {
-                    server.playSound(null, fire, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 0.6f, 0.5f);
+                    server.playSound(null, fire, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.HOSTILE, 0.6f, 0.5f);
                 })
                 .onHit((server, player) -> {
                     player.hurt(level.damageSources().generic(), dmg);

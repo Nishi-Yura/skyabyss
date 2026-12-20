@@ -209,7 +209,7 @@ public final class EmberBackTrials {
                     if (!r.name().equals("hub")) {
                         Notice.bar(player, ModText.progress("message.skyabyss.checkpoint",
                                 Component.translatable("checkpoint.skyabyss.ember_" + r.name())));
-                        player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 0.8f);
+                        player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1f, 0.8f);
                     }
                 }
                 return;

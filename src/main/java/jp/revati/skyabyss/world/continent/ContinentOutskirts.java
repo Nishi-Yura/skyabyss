@@ -190,7 +190,7 @@ public final class ContinentOutskirts {
         p.getPersistentData().putBoolean(FERRIED, true);
         p.teleportTo(over, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 180f, 0f);
         jp.revati.skyabyss.notice.Notice.place(p, Component.translatable("message.skyabyss.ferry.title"), Component.translatable("message.skyabyss.ferry.sub"));
-        over.playSound(null, at, net.minecraft.sounds.SoundEvents.BELL_RESONATE, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.2f);
+        over.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 1.2f);
     }
 
     // 祠のそばにいる人の傷を癒やす (再生 I を 3 秒ずつ)。船着き場の先の人を渡す

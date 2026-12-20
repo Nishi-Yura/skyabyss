@@ -175,7 +175,7 @@ public final class LayerFights {
             }
         }
         run.nextAt = now + 40;
-        level.playSound(null, at, SoundEvents.SKELETON_HORSE_AMBIENT, SoundSource.HOSTILE, 1.2f, 0.6f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.SKELETON_HORSE_AMBIENT.get(), SoundSource.HOSTILE, 1.2f, 0.6f);
     }
 
     // ---------------------------------------------------------------- 縄張りの主
@@ -212,7 +212,7 @@ public final class LayerFights {
         float dmg = (run.name.endsWith("ash") ? 7f : 6f) * (1f + 0.2f * phase);
         int li = run.name.endsWith("ash") ? 3 : 1;
         int warn;
-        level.playSound(null, boss.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 0.9f, 1.3f);
+        level.playSound(null, boss.blockPosition(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 0.9f, 1.3f);
         LordMoves.element(level, li, bx, y + 1, bz, 12, 0.6);
         Telegraph.Hit hit = (lvl, p) -> {
             p.hurt(lvl.damageSources().mobAttack(boss), dmg);
@@ -230,7 +230,7 @@ public final class LayerFights {
                         .onImpact(lvl -> {
                             LordAnim.strike(boss, "attack_elite_slam");
                             LordMoves.element(lvl, li, bx, y + 0.3, bz, 30, 2);
-                            lvl.playSound(null, bx, y, bz, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.7f, 1.2f);
+                            lvl.playSound(null, bx, y, bz, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.7f, 1.2f);
                         }).onHit(hit).start();
             }
             case 1 -> {

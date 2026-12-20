@@ -22,7 +22,8 @@ import synth as S  # noqa: E402
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 REVIEW = os.path.join(ROOT, "docs", "review", "music")
 TRACKS = ["capital", "meadow", "island", "town_whale", "town_tide", "town_storm", "town_ember", "field_whale",
-          "field_tide", "field_storm", "field_ember", "back", "boss", "heart", "abyss", "moon", "title"]
+          "field_tide", "field_storm", "field_ember", "back", "boss", "heart", "abyss", "moon", "title",
+          "dungeon", "tower", "cloudsea", "finale"]
 
 
 def one(tid):

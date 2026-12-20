@@ -199,7 +199,7 @@ public final class TitanEnd {
             if (p.isSpectator()) {
                 continue;
             }
-            back.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.AMBIENT, 1.4f, 0.5f);
+            back.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.AMBIENT, 1.4f, 0.5f);
             back.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY() + 0.2, p.getZ(), 6, 3, 0.1, 3, 0.002);
             Notice.narrate(p, "message.skyabyss.titan_end.tremble." + titan);
         }
@@ -248,7 +248,7 @@ public final class TitanEnd {
             if (!(p instanceof FakePlayer)) {
                 PacketDistributor.sendToPlayer(p, first ? FADE_FIRST : FADE_AGAIN);
             }
-            back.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMBIENT_CAVE.value(), SoundSource.AMBIENT, 1.0f, 0.6f);
+            back.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.AMBIENT_CAVE.value(), SoundSource.AMBIENT, 1.0f, 0.6f);
         }
     }
 
@@ -342,7 +342,7 @@ public final class TitanEnd {
         } else if (Titans.THUNDER_WING.equals(titan)) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 1.0, at.z, 12, 1.0, 0.8, 1.0, 0.1);
         }
-        SoundEvent sound = SoundEvents.BREEZE_WIND_CHARGE_BURST.value();
+        SoundEvent sound = jp.revati.skyabyss.registry.SeSounds.BREEZE_WIND_CHARGE_BURST.value();
         level.playSound(null, at.x, at.y, at.z, sound, SoundSource.PLAYERS, 1.2f, 0.7f);
     }
 

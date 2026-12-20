@@ -5,31 +5,31 @@
       "id": "p1",
       "motion": "still",
       "hold": 3.0,
-      "sound": "minecraft:block.chain.break"
+      "sound": "skyabyss:se.chain_break"
     },
     {
       "id": "p2",
       "motion": "still",
       "hold": 3.0,
-      "sound": "minecraft:entity.warden.heartbeat"
+      "sound": "skyabyss:se.warden_heartbeat"
     },
     {
       "id": "p3",
       "motion": "left",
       "hold": 3.0,
-      "sound": "minecraft:block.glass.break"
+      "sound": "skyabyss:se.glass_break"
     },
     {
       "id": "p4",
       "motion": "down",
       "hold": 3.0,
-      "sound": "minecraft:entity.elder_guardian.ambient"
+      "sound": "skyabyss:se.elder_guardian_ambient"
     },
     {
       "id": "p5",
       "motion": "still",
       "hold": 3.0,
-      "sound": "minecraft:block.bell.resonate"
+      "sound": "skyabyss:se.bell_resonate"
     }
   ]
 }

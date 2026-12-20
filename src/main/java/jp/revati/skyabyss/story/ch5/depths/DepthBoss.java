@@ -368,7 +368,7 @@ public final class DepthBoss {
         BossLook.windup(king, m.ordinal() + 1, f.total);
         decals(level, king, f, f.total);
         for (ServerPlayer p : party) {
-            level.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 0.6f, 0.6f);
+            level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.HOSTILE, 0.6f, 0.6f);
         }
     }
 
@@ -560,7 +560,7 @@ public final class DepthBoss {
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + 0.8, c.z, 1, 0, 0, 0, 0);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + 0.6, c.z, (int) (8 + r * 2), r * 0.4, 0.3, r * 0.4, 0.06);
-        level.playSound(null, BlockPos.containing(c), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 1.2f, 0.6f);
+        level.playSound(null, BlockPos.containing(c), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.HOSTILE, 1.2f, 0.6f);
     }
 
     // ---------------------------------------------------------------- 当たり
@@ -584,7 +584,7 @@ public final class DepthBoss {
                         hurt(level, king, p, dmg);
                     }
                 }
-                level.playSound(null, BlockPos.containing(f.center), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.0f, 0.5f);
+                level.playSound(null, BlockPos.containing(f.center), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.0f, 0.5f);
                 endMove(king, f);
             }
             case CHARGE -> {
@@ -592,7 +592,7 @@ public final class DepthBoss {
                 f.dashHit = false;
                 freeze(king, false);
                 f.active = null;
-                level.playSound(null, BlockPos.containing(f.center), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 0.8f, 1.2f);
+                level.playSound(null, BlockPos.containing(f.center), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 0.8f, 1.2f);
                 flourish(level, king, f.center, 1.6);
             }
             case SUMMON -> {
@@ -629,7 +629,7 @@ public final class DepthBoss {
                         }
                     }
                 }
-                level.playSound(null, BlockPos.containing(f.center), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 0.7f, 0.7f);
+                level.playSound(null, BlockPos.containing(f.center), jp.revati.skyabyss.registry.SeSounds.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 0.7f, 0.7f);
                 endMove(king, f);
             }
             case SWEEP -> {
@@ -641,7 +641,7 @@ public final class DepthBoss {
                         hurt(level, king, p, dmg * 0.9);
                     }
                 }
-                level.playSound(null, BlockPos.containing(f.center), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 0.8f, 0.8f);
+                level.playSound(null, BlockPos.containing(f.center), jp.revati.skyabyss.registry.SeSounds.WARDEN_SONIC_BOOM.get(), SoundSource.HOSTILE, 0.8f, 0.8f);
                 endMove(king, f);
             }
         }

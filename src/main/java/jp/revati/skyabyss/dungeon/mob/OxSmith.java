@@ -42,7 +42,7 @@ public class OxSmith extends DungeonBoss {
     private int lastBash = -100;
 
     public OxSmith(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "ox_smith", () -> SoundEvents.RAVAGER_AMBIENT, () -> SoundEvents.RAVAGER_HURT, () -> SoundEvents.RAVAGER_DEATH,
+        super(type, level, "ox_smith", () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_DEATH.get(),
                 "grab", "bash", "slam", "hurl", "breath", "hurt", "death", "notice", "fidget");
     }
 
@@ -81,7 +81,7 @@ public class OxSmith extends DungeonBoss {
                     .floor(getY()).warn(SLAM_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.4f, 0.5f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.4f, 0.5f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 1.2f);
@@ -133,7 +133,7 @@ public class OxSmith extends DungeonBoss {
             Vec3 toSource = from.subtract(position()).multiply(1, 0, 1).normalize();
             if (look.dot(toSource) > 0.5) {
                 amount *= FRONT_TAKEN;
-                level().playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_PLACE, SoundSource.HOSTILE, 0.6f, 1.4f);
+                level().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_PLACE.get(), SoundSource.HOSTILE, 0.6f, 1.4f);
                 ((net.minecraft.server.level.ServerLevel) level()).sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX() + look.x * 1.4, getY() + 1.6, getZ() + look.z * 1.4, 4,
                         0.3, 0.3, 0.3, 0.02);
             }

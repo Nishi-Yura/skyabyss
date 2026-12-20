@@ -30,17 +30,17 @@ public final class CliffBlocks {
 
     // 崩れる棚: 乗ると 1 秒震えて落ち、しばらくして戻る (CrumblingLedgeBlock)
     public static final DeferredBlock<CrumblingLedgeBlock> CRUMBLING_LEDGE = BLOCKS.register("crumbling_ledge",
-            () -> new CrumblingLedgeBlock(fixed(MapColor.STONE, SoundType.TUFF).noOcclusion().isViewBlocking((s, l, p) -> false)
+            () -> new CrumblingLedgeBlock(fixed(MapColor.STONE, jp.revati.skyabyss.registry.ModSoundTypes.TUFF).noOcclusion().isViewBlocking((s, l, p) -> false)
                     .isSuffocating((s, l, p) -> false)));
     // 天秤の皿 (二枚。CliffBalance が上げ下げする)
     public static final DeferredBlock<BalancePlateBlock> BALANCE_PLATE = BLOCKS.register("balance_plate",
-            () -> new BalancePlateBlock(fixed(MapColor.COLOR_BLACK, SoundType.POLISHED_DEEPSLATE)));
+            () -> new BalancePlateBlock(fixed(MapColor.COLOR_BLACK, jp.revati.skyabyss.registry.ModSoundTypes.POLISHED_DEEPSLATE)));
     // 月の錘 (西の皿に載せると重くなる。右クリックで取り戻す)
     public static final DeferredBlock<MoonWeightBlock> MOON_WEIGHT = BLOCKS.register("moon_weight",
-            () -> new MoonWeightBlock(fixed(MapColor.STONE, SoundType.DEEPSLATE).noOcclusion()));
+            () -> new MoonWeightBlock(fixed(MapColor.STONE, jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE).noOcclusion()));
     // 錘の山 (道の脇。右クリックで錘を一つ持つ)
     public static final DeferredBlock<WeightPileBlock> WEIGHT_PILE = BLOCKS.register("weight_pile",
-            () -> new WeightPileBlock(fixed(MapColor.STONE, SoundType.DEEPSLATE).noOcclusion()));
+            () -> new WeightPileBlock(fixed(MapColor.STONE, jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE).noOcclusion()));
 
     // 錘 (持ち物。西の皿の上で右クリックすると載せる。崖から離れると山へ戻る)
     public static final DeferredItem<MoonWeightItem> MOON_WEIGHT_ITEM = ITEMS.register("moon_weight",

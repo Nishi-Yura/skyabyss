@@ -218,7 +218,7 @@ public final class EyeAdvance extends RaidRoom {
         gusts.removeIf(Telegraph::isDone);
         gusts.add(Telegraph.in(level, TelegraphShape.circle(c.x, c.z, HX + 1.0))
                 .floor(ctx.origin().getY() + 1).warn(WARN).active(GUST).harmless()
-                .startSound(SoundEvents.ELDER_GUARDIAN_AMBIENT, 0.8f, 0.5f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.ELDER_GUARDIAN_AMBIENT.get(), 0.8f, 0.5f)
                 .victims(p -> false)
                 .start());
         ctx.say(Component.translatable("message.skyabyss.raid.SR6.gust"));
@@ -252,7 +252,7 @@ public final class EyeAdvance extends RaidRoom {
             }
         }
         if (blow && age % 10 == 0) {
-            level.playSound(null, BlockPos.containing(c), SoundEvents.ELYTRA_FLYING, SoundSource.AMBIENT, 1.2f, 0.6f);
+            level.playSound(null, BlockPos.containing(c), jp.revati.skyabyss.registry.SeSounds.ELYTRA_FLYING.get(), SoundSource.AMBIENT, 1.2f, 0.6f);
         }
         if (!blow) {
             return;

@@ -22,7 +22,7 @@ public class CaveJelly extends DungeonFloater {
     public static final double START_RANGE = 3.0;
 
     public CaveJelly(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "cave_jelly", () -> SoundEvents.SQUID_AMBIENT, () -> SoundEvents.SQUID_HURT, () -> SoundEvents.SQUID_DEATH,
+        super(type, level, "cave_jelly", () -> jp.revati.skyabyss.registry.SeSounds.SQUID_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SQUID_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SQUID_DEATH.get(),
                 0.6, 0.05, 0.0, START_RANGE - 0.8, "pulse", "hurt", "death", "notice", "fidget");
     }
 
@@ -43,7 +43,7 @@ public class CaveJelly extends DungeonFloater {
         double floor = target.getY();
         Telegraph.in(server(), TelegraphShape.circle(getX(), getZ(), RADIUS)).prop(PropFx.ring("lightning", 6).size(0.45f))
                 .floor(floor).warn(WARN).danger().owner(this).target(target)
-                .startSound(SoundEvents.SQUID_SQUIRT, 0.8f, 1.4f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.SQUID_SQUIRT.get(), 0.8f, 1.4f)
                 .victims(this::canHit)
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage());

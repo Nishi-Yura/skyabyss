@@ -44,7 +44,7 @@ public class TideTridentItem extends TideWeaponItem {
             if (attacker.level() instanceof ServerLevel level) {
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY(0.5), target.getZ(), 16, 0.35, 0.3, 0.35, 0.2);
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY(0.6), target.getZ(), 6, 0.25, 0.25, 0.25, 0.05);
-                level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 0.8f, 1.2f);
+                level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.TRIDENT_HIT.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
             }
         }
         return super.hurtEnemy(stack, target, attacker);

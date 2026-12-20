@@ -121,7 +121,7 @@ public final class ChapterOmens {
                 if (now >= at) {
                     BELL_AT.put(p.getUUID(), now + 1800 + level.random.nextInt(1200));
                     if (at != 0) {
-                        p.playNotifySound(SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, 0.6f, 0.5f);
+                        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.AMBIENT, 0.6f, 0.5f);
                     }
                 }
             }

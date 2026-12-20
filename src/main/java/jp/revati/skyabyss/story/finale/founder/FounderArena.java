@@ -123,7 +123,7 @@ public final class FounderArena {
         jp.revati.skyabyss.combat.BossEmerge.stage(e, "king", 56, "founder");
         e.playAction("call");
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 24, 0.6, 1.2, 0.6, 0.04);
-        level.playSound(null, at, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.0f, 0.5f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
         for (ServerPlayer p : present(level)) {
             Notice.narrate(p, "message.skyabyss.founder.appear");
         }
@@ -191,7 +191,7 @@ public final class FounderArena {
                 if (!p.isCreative()) {
                     p.setHealth(Math.max(1f, p.getHealth() - p.getMaxHealth() * FALL_COST));
                 }
-                level.playSound(null, p.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8f, 1.4f);
+                level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 1.4f);
                 Notice.hint(p, "message.skyabyss.founder.fell");
             }
         }
@@ -216,7 +216,7 @@ public final class FounderArena {
         }
         if (event.getPos().equals(mark("return"))) {
             event.setCanceled(true);
-            p.serverLevel().playSound(null, event.getPos(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1f, 0.7f);
+            p.serverLevel().playSound(null, event.getPos(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1f, 0.7f);
             FinaleWorld.leave(p);
         }
     }

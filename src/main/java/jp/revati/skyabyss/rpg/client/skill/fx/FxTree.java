@@ -48,7 +48,7 @@ public final class FxTree {
         c.at(0, x -> {
             FxDraw.add(x, Prim.fan(f, dir, half, 0.4, SkillRules.BASH_RANGE).color(STONE).life(7).ease(Ease.OUT).alpha(0.75f).glow(0.3));
             FxDraw.add(x, Prim.fan(f, dir, half * 0.6, 0.3, SkillRules.BASH_RANGE - 0.6).color(TEAL).life(6).ease(Ease.OUT).alpha(0.6f));
-            SkillFx.sound(x, SoundEvents.SHIELD_BLOCK, f, 0.7f, 0.8f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), f, 0.7f, 0.8f);
         });
         c.at(2, x -> {
             Vec3 hit = x.feet().add(x.fwd.scale(1.6)).add(0, 0.8, 0);
@@ -56,7 +56,7 @@ public final class FxTree {
             SkillFx.hitSpark(x, hit, STONE);
             FxDraw.add(x, Prim.ring(x.feet().add(x.fwd.scale(1.4)), 0.3, 1.6).color(STONE).width(0.3).life(8).ease(Ease.OUT));
             SkillFx.kick(x, 1.2f);
-            SkillFx.sound(x, SoundEvents.ANVIL_PLACE, hit, 0.4f, 0.7f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ANVIL_PLACE.get(), hit, 0.4f, 0.7f);
         });
         c.lasts(14);
     }
@@ -72,7 +72,7 @@ public final class FxTree {
         c.at(3, x -> {
             FxDraw.add(x, Prim.arc(eye, x.fwd, up, 2.4, 1.3, -0.8).color(BONE).width(1.1).life(9).ease(Ease.OUT).glow(0.4).trail(0.7));
             FxDraw.add(x, Prim.arc(eye, x.fwd, up, 2.1, 1.2, -0.7).color(STONE).width(0.35).life(9).ease(Ease.OUT).alpha(0.9f).trail(0.6));
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, eye, 0.7f, 0.5f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), eye, 0.7f, 0.5f);
         });
         c.at(6, x -> {
             Vec3 hit = x.target != null ? x.target : x.feet().add(x.fwd.scale(2.2)).add(0, 0.8, 0);
@@ -82,7 +82,7 @@ public final class FxTree {
             FxDraw.add(x, Prim.ring(g, 0.4, 2.2).color(BONE).width(0.4).life(10).ease(Ease.OUT).glow(0.3));
             FxDraw.add(x, Prim.disc(g, 0.2, 1.4).color(STONE).life(14).alpha(0.4f));
             SkillFx.kick(x, 1.8f);
-            SkillFx.sound(x, SoundEvents.ANVIL_LAND, g, 0.6f, 0.5f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), g, 0.6f, 0.5f);
         });
         c.lasts(22);
     }
@@ -94,7 +94,7 @@ public final class FxTree {
         Vec3 flatZ = new Vec3(0, 0, 1);
         c.at(0, x -> {
             FxDraw.add(x, Prim.arc(waist, flat, flatZ, SkillRules.SPIN_RADIUS, 0, Math.PI * 2).color(BONE).width(0.4).life(10).ease(Ease.LINEAR).trail(0.25).glow(0.4));
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, waist, 0.6f, 1.1f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), waist, 0.6f, 1.1f);
         });
         c.at(2, x -> {
             Vec3 w = x.waist();
@@ -119,7 +119,7 @@ public final class FxTree {
         c.at(0, x -> {
             FxDraw.add(x, Prim.arc(cen, x.right, up, 1.1, 2.2, -0.3).color(WHITE).width(0.35).life(6).ease(Ease.OUT).glow(0.5).trail(0.5));
             SkillFx.hitSpark(x, cen, WHITE);
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, cen, 0.4f, 1.9f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), cen, 0.4f, 1.9f);
         });
         c.at(SkillRules.FANG_GAP, x -> {
             Vec3 cen2 = x.origin.add(x.fwd.scale(1.8));
@@ -127,7 +127,7 @@ public final class FxTree {
             SkillFx.flash(x, cen2);
             SkillFx.hitSpark(x, cen2, GREEN);
             SkillFx.kick(x, 0.5f);
-            SkillFx.sound(x, SoundEvents.PLAYER_ATTACK_SWEEP, cen2, 0.4f, 2.0f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), cen2, 0.4f, 2.0f);
         });
         c.lasts(14);
     }
@@ -138,7 +138,7 @@ public final class FxTree {
         c.at(0, x -> {
             FxDraw.add(x, Prim.ring(f, 0.3, SkillRules.SPARK_RADIUS).color(EMBER).width(0.4).life(9).ease(Ease.OUT).glow(0.6));
             FxDraw.add(x, Prim.disc(f, 0.2, SkillRules.SPARK_RADIUS).color(0x3A1408).alpha(0.45f).life(14).ease(Ease.SMOOTH));
-            SkillFx.sound(x, SoundEvents.ANVIL_LAND, f, 0.5f, 1.5f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), f, 0.5f, 1.5f);
         });
         c.at(1, x -> {
             for (int i = 0; i < 7; i++) {
@@ -149,7 +149,7 @@ public final class FxTree {
             }
             SkillFx.flash(x, f.add(0, 0.8, 0));
             SkillFx.kick(x, 1.0f);
-            SkillFx.sound(x, SoundEvents.FIRE_EXTINGUISH, f, 0.5f, 1.4f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), f, 0.5f, 1.4f);
         });
         c.lasts(16);
     }
@@ -161,7 +161,7 @@ public final class FxTree {
             Vec3 end = x.target != null ? x.target : x.aim(SkillRules.SNARE_RANGE);
             FxDraw.add(x, Prim.line(from, end).color(BONE).width(0.3).life(7).ease(Ease.LINEAR).glow(0.7).trail(0.3));
             SkillFx.burst(x, SkillFx.rune(), from, 2, 0.1, 0.02);
-            SkillFx.sound(x, SoundEvents.ARROW_SHOOT, from, 0.6f, 1.2f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ARROW_SHOOT.get(), from, 0.6f, 1.2f);
         });
         c.at(2, x -> {
             Vec3 end = x.target != null ? x.target : x.aim(SkillRules.SNARE_RANGE);
@@ -170,7 +170,7 @@ public final class FxTree {
             SkillFx.hitSpark(x, end, BONE);
             FxDraw.add(x, Prim.ring(g, 0.3, 1.3).color(BONE).width(0.3).life(12).ease(Ease.OUT).glow(0.3));
             FxDraw.add(x, Prim.shell(g, 0.4, 1.0, 0.8).color(STONE).width(0.2).life(14).ease(Ease.OUT).alpha(0.7f));
-            SkillFx.sound(x, SoundEvents.ARROW_HIT, end, 0.6f, 0.8f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.ARROW_HIT.get(), end, 0.6f, 0.8f);
         });
         c.lasts(16);
     }
@@ -181,7 +181,7 @@ public final class FxTree {
         c.at(0, x -> {
             FxDraw.add(x, Prim.shell(f.add(0, 1.4, 0), 0.4, SkillRules.DUST_RADIUS, 2.4).color(STAR).width(0.3).life(12).ease(Ease.OUT).alpha(0.6f).glow(0.4));
             SkillFx.burst(x, SkillFx.rune(), x.hand(), 4, 0.2, 0.03);
-            SkillFx.sound(x, SoundEvents.AMETHYST_BLOCK_CHIME, f, 0.8f, 1.2f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), f, 0.8f, 1.2f);
         });
         for (int k = 0; k < 3; k++) {
             int wave = k;

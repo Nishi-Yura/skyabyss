@@ -748,7 +748,7 @@ public class GuildScreen extends Screen {
                 if (mx >= r[0] && mx < r[0] + r[2] && my >= r[1] && my < r[1] + r[3]) {
                     hitActions.get(i).run();
                     Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                            net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
+                            jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
                     return true;
                 }
             }

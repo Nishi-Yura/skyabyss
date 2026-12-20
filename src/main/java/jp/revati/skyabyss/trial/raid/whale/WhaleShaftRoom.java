@@ -226,11 +226,11 @@ public final class WhaleShaftRoom extends RaidRoom {
             if (ph != shown[f]) {
                 BlockPos mid = ledgeCells(ctx, f, 1).get(0);
                 if (ph == 1) {
-                    level.playSound(null, mid, SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, 1.4f, 0.5f);
+                    level.playSound(null, mid, jp.revati.skyabyss.registry.SeSounds.SLIME_SQUISH.get(), SoundSource.BLOCKS, 1.4f, 0.5f);
                 } else if (ph == 2) {
-                    level.playSound(null, mid, SoundEvents.HONEY_BLOCK_BREAK, SoundSource.BLOCKS, 1.3f, 0.5f);
+                    level.playSound(null, mid, jp.revati.skyabyss.registry.SeSounds.HONEY_BLOCK_BREAK.get(), SoundSource.BLOCKS, 1.3f, 0.5f);
                 } else {
-                    level.playSound(null, mid, SoundEvents.BONE_BLOCK_PLACE, SoundSource.BLOCKS, 1.0f, 0.8f);
+                    level.playSound(null, mid, jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_PLACE.get(), SoundSource.BLOCKS, 1.0f, 0.8f);
                 }
                 setLedges(ctx, f, ph);
             }
@@ -249,7 +249,7 @@ public final class WhaleShaftRoom extends RaidRoom {
             if (knobReady[f] != 0 && now >= knobReady[f]) {
                 knobReady[f] = 0;
                 placeKnob(ctx, f, false);
-                level.playSound(null, knob(ctx, f), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.7f, 1.2f);
+                level.playSound(null, knob(ctx, f), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.7f, 1.2f);
             }
         }
         // 胃液の層
@@ -308,7 +308,7 @@ public final class WhaleShaftRoom extends RaidRoom {
             for (int i = 0; i < shots; i++) {
                 ServerPlayer p = climbers.get(i);
                 geysers.add(new double[] {p.getX(), Math.floor(p.getY()), p.getZ(), now + GEYSER_WARN});
-                level.playSound(null, p.blockPosition(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.HOSTILE, 1.4f, 0.6f);
+                level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_AMBIENT.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
             }
         }
         DustParticleOptions warn = new DustParticleOptions(new Vector3f(0.9f, 0.1f, 0.08f), 1.1f);
@@ -324,7 +324,7 @@ public final class WhaleShaftRoom extends RaidRoom {
                 continue;
             }
             it.remove();
-            level.playSound(null, BlockPos.containing(g[0], g[1], g[2]), SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.HOSTILE, 1.3f, 0.5f);
+            level.playSound(null, BlockPos.containing(g[0], g[1], g[2]), jp.revati.skyabyss.registry.SeSounds.GENERIC_EXTINGUISH_FIRE.get(), SoundSource.HOSTILE, 1.3f, 0.5f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), g[0], g[1] + 0.5, g[2], 24, 0.5, 1.5, 0.5, 0.1);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), g[0], g[1] + 1.5, g[2], 24, 0.6, 1.4, 0.6, 0.02);
             BlockPos o = ctx.origin();
@@ -390,14 +390,14 @@ public final class WhaleShaftRoom extends RaidRoom {
         long now = ctx.now();
         BlockPos k = knob(ctx, f);
         if (now < knobReady[f]) {
-            ctx.level().playSound(null, k, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.8f, 0.5f);
+            ctx.level().playSound(null, k, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.8f, 0.5f);
             return false;
         }
         holdUntil[f] = now + HOLD;
         knobReady[f] = now + COOLDOWN;
         placeKnob(ctx, f, true);
         ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), k.getX() + 0.5, k.getY() + 1.5, k.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.05);
-        ctx.level().playSound(null, k, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), SoundSource.BLOCKS, 1.0f, 0.5f + 0.12f * f);
+        ctx.level().playSound(null, k, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASEDRUM.value(), SoundSource.BLOCKS, 1.0f, 0.5f + 0.12f * f);
         return true;
     }
 

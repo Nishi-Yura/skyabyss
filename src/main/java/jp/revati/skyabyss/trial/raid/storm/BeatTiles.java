@@ -211,7 +211,7 @@ public final class BeatTiles extends RaidRoom {
             case INPUT -> {
                 int t = phaseAge - 1;
                 if (t % BEAT == 0 && t / BEAT < len() + 1) {
-                    level.playSound(null, ctx.origin().above(), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.BLOCKS, 0.7f, 1.2f);
+                    level.playSound(null, ctx.origin().above(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_HAT.value(), SoundSource.BLOCKS, 0.7f, 1.2f);
                 }
                 // 乗って待っていた板は、拍が来れば数える
                 if (next < len() && t >= next * BEAT - GRACE && occ[seq[next]]) {
@@ -261,7 +261,7 @@ public final class BeatTiles extends RaidRoom {
         next++;
         if (next >= len()) {
             paintAll(ctx, HIT);
-            ctx.level().playSound(null, ctx.origin().above(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.5f, 1.0f);
+            ctx.level().playSound(null, ctx.origin().above(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.5f, 1.0f);
             ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), ctx.origin().getX() + 0.5, ctx.origin().getY() + 2, ctx.origin().getZ() + 0.5, 24, 4.0, 1.0, 4.0, 0.1);
             enter(Phase.PASS);
         }
@@ -269,7 +269,7 @@ public final class BeatTiles extends RaidRoom {
 
     private void fail(RaidCtx ctx) {
         ServerLevel level = ctx.level();
-        level.playSound(null, ctx.origin().above(), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 1.4f, 0.5f);
+        level.playSound(null, ctx.origin().above(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 1.4f, 0.5f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), ctx.origin().getX() + 0.5, ctx.origin().getY() + 1.5, ctx.origin().getZ() + 0.5, 24, 4.0, 0.5, 4.0, 0.02);
         paintAll(ctx, DIM);
         ctx.say(Component.translatable("message.skyabyss.raid.SR5.miss"));
@@ -281,7 +281,7 @@ public final class BeatTiles extends RaidRoom {
         int cz = tileC(tile / N);
         BlockPos at = ctx.origin().offset(cx, 1, cz);
         float pitch = 0.6f + 0.15f * tile;
-        level.playSound(null, at, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, vol * 1.3f, pitch);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, vol * 1.3f, pitch);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 0.3, at.getZ() + 0.5, 14, 0.8, 0.2, 0.8, 0.05);
     }
 

@@ -12,10 +12,10 @@
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
+      "sound": "skyabyss:se.ambient_cave",
       "tick_delay": 3000
     },
-    "ambient_sound": "minecraft:ambient.soul_sand_valley.loop"
+    "ambient_sound": "skyabyss:se.ambient_soul_sand_valley_loop"
   },
   "spawn_costs": {},
   "spawners": {

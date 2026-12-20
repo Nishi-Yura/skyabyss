@@ -254,7 +254,7 @@ public final class TownQuests {
         Quests.give(player, new ItemStack(jp.revati.skyabyss.item.outfit.MaterialGear.GLINT_SHARD.get()));
         Lore.unlock(player, WELL_LORE, true);
         Notice.hint(player, "message.skyabyss.town.well.found");
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 0.8f, 0.7f);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 0.8f, 0.7f);
         SkyAbyss.LOGGER.info("[town] {} took the old well treasure", player.getGameProfile().getName());
         return true;
     }

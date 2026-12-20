@@ -70,7 +70,7 @@ public class TideHourglassItem extends Item {
         if (player instanceof ServerPlayer sp) {
             Reading r = read(sp.server.overworld().getDayTime());
             Notice.bar(sp, message(r));
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SAND_STEP, SoundSource.PLAYERS, 0.6f, 1.4f);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.SAND_STEP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
             player.getCooldowns().addCooldown(this, Ch2Gear.HOURGLASS_COOLDOWN);
             Quests.signal(sp, Ch2Gear.SIGNAL_TIDE_READ);
         }

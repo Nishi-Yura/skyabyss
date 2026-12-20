@@ -26,7 +26,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 // 深淵の敵 A の登録 (docs/design/36 の 4・4.1): 9 種の型・スポーンエッグ・素材 3 つ・経験値 (推奨の段は AbyssScaling.ABYSS_LEVEL)。
-// 素材の見た目は tools/gen/abyss/gen_abyss_mobs_a.py。数字は AbyssScaling。声 (環境音・被弾・倒れる) は skyabyss_abyss_a の音 (tools/gen/sound/gen_mob_voices.py)。
+// 素材の見た目は tools/gen/abyss/gen_abyss_mobs_a.py。数字は AbyssScaling。声 (環境音・被弾・倒れる) は skyabyss_abyss_a の音 (tools/gen/lumina (lumina-sfx))。
 public final class AbyssMobsA {
     public static final String SOUND_NS = "skyabyss_abyss_a";
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, SkyAbyss.MODID);

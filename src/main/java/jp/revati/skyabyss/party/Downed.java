@@ -197,7 +197,7 @@ public final class Downed {
         GroupBossRoom.noteDown(player.getUUID());
         jp.revati.skyabyss.rebirth.RebirthFx.burst(player, false);
         if (player.level() instanceof ServerLevel level) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_HURT, SoundSource.PLAYERS, 1f, 0.6f);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.PLAYER_HURT.get(), SoundSource.PLAYERS, 1f, 0.6f);
         }
         Notice.bar(player, ModText.deny("message.skyabyss.revive.down_self", DOWN_TICKS / 20));
         Component name = player.getName();
@@ -258,7 +258,7 @@ public final class Downed {
         ReentryRules.guard(victim, false);
         jp.revati.skyabyss.rebirth.RebirthFx.burst(victim, true);
         if (victim.level() instanceof ServerLevel level) {
-            level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.2f, 1.4f);
+            level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.PLAYERS, 1.2f, 1.4f);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), victim.getX(), victim.getY() + 1.0, victim.getZ(), 8, 0.4, 0.5, 0.4, 0.02);
         }
         Notice.bar(victim, ModText.battle("message.skyabyss.revive.up_self", reviver == null ? Component.empty() : reviver.getName()));

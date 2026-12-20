@@ -116,7 +116,7 @@ public final class WorldEventFight {
         }
         for (ServerPlayer p : nearby(level, e.spot)) {
             Notice.alert(p, "message.skyabyss.world_event.herald");
-            p.playNotifySound(SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 0.8f, 1.2f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.RAID_HORN.value(), SoundSource.HOSTILE, 0.8f, 1.2f);
         }
         return e.herald.size();
     }
@@ -183,7 +183,7 @@ public final class WorldEventFight {
             Vec3 at = g == null ? new Vec3(x + 0.5, boss.getY(), z + 0.5) : new Vec3(g.getX() + 0.5, g.getY(), g.getZ() + 0.5);
             e.seals.add(new Seal(at));
         }
-        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2f, 0.6f);
+        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.HOSTILE, 2f, 0.6f);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), boss.getX(), boss.getY() + boss.getBbHeight() * 0.6, boss.getZ(), 24, 2.0, 1.5, 2.0, 0.05);
         for (ServerPlayer p : nearby(level, e.spot)) {
             Notice.alert(p, "message.skyabyss.world_event.seal", boss.getDisplayName());
@@ -199,10 +199,10 @@ public final class WorldEventFight {
                     if (p.isAlive() && !p.isSpectator() && Math.hypot(p.getX() - s.pos.x, p.getZ() - s.pos.z) <= SEAL_RADIUS && Math.abs(p.getY() - s.pos.y) < 4) {
                         s.fill = Math.min(1f, s.fill + FILL);
                         if (s.full()) {
-                            level.playSound(null, s.pos.x, s.pos.y, s.pos.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 2f, 1.2f);
+                            level.playSound(null, s.pos.x, s.pos.y, s.pos.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 2f, 1.2f);
                             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), s.pos.x, s.pos.y + 1, s.pos.z, 24, 1.2, 1.0, 1.2, 0.2);
                         } else {
-                            level.playSound(null, s.pos.x, s.pos.y, s.pos.z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2f, 0.8f + s.fill);
+                            level.playSound(null, s.pos.x, s.pos.y, s.pos.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1.2f, 0.8f + s.fill);
                         }
                     }
                 }
@@ -242,7 +242,7 @@ public final class WorldEventFight {
     static void endSeal(ServerLevel level, WorldEvents.Event e, Mob boss, boolean solved) {
         e.seals.clear();
         e.sealsDone++;
-        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 2.5f, 0.5f);
+        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), jp.revati.skyabyss.registry.SeSounds.GLASS_BREAK.get(), SoundSource.HOSTILE, 2.5f, 0.5f);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), boss.getX(), boss.getY() + 1, boss.getZ(), 1, 0, 0, 0, 0);
         if (solved) {
             // 膝をつく: 隙を開け、崩しのゲージを満たしきる
@@ -271,7 +271,7 @@ public final class WorldEventFight {
         }
         e.enraged = true;
         WorldEvents.modifier(boss.getAttribute(Attributes.MOVEMENT_SPEED), RAGE_SPEED, 0.3);
-        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5f, 0.5f);
+        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.5f);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), boss.getX(), boss.getY() + boss.getBbHeight(), boss.getZ(), 12, 1.2, 0.5, 1.2, 0);
         for (ServerPlayer p : nearby(level, e.spot)) {
             Notice.warn(p, "message.skyabyss.world_event.rage", boss.getDisplayName());
@@ -373,14 +373,14 @@ public final class WorldEventFight {
                     Telegraph.in(level, TelegraphShape.circle(s.x, s.z, 2.6)).prop(PropFx.fall("rock"))
                             .floor(y).warn(warn).danger().owner(boss)
                             .onImpact(server -> {
-                                server.playSound(null, s.x, y, s.z, SoundEvents.DRIPSTONE_BLOCK_BREAK, SoundSource.HOSTILE, 1.4f, 0.6f);
+                                server.playSound(null, s.x, y, s.z, jp.revati.skyabyss.registry.SeSounds.DRIPSTONE_BLOCK_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
                             })
                             .onHit((server, player) -> player.hurt(src, dmg))
                             .start();
                 }
             }
         }
-        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.HOSTILE, 1.6f, 0.6f);
+        level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_PREPARE_ATTACK.get(), SoundSource.HOSTILE, 1.6f, 0.6f);
     }
 
     static List<ServerPlayer> nearby(ServerLevel level, BlockPos spot) {

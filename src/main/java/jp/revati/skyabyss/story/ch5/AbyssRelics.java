@@ -177,7 +177,7 @@ public final class AbyssRelics {
             p.addEffect(new MobEffectInstance(MobEffects.JUMP, 260, 0, true, false, false));
         }
         if (bonus(p, Bonus.FOOTSTEPS) && !p.serverLevel().getEntitiesOfClass(AbyssMob.class, p.getBoundingBox().inflate(10)).isEmpty()) {
-            p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.5f, 1.4f);
+            p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 0.5f, 1.4f);
         }
     }
 }

@@ -196,7 +196,7 @@ public final class RareBeasts {
             ACTIVE.put(p.getUUID(), b.getUUID());
             Notice.hint(p, "message.skyabyss.beast.appear." + k.id);
             if (k == RareBeast.Kind.HARE) {
-                level.playSound(null, b.getX(), b.getY(), b.getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.8f, 2.0f);
+                level.playSound(null, b.getX(), b.getY(), b.getZ(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.8f, 2.0f);
             }
             SkyAbyss.LOGGER.info("Rare beast {} appeared for {} at {} {} {}", k.id, p.getGameProfile().getName(), x, y, z);
             return b;
@@ -260,7 +260,7 @@ public final class RareBeasts {
         CompoundTag c = tag(p, CAUGHT);
         c.putInt(k.id, c.getInt(k.id) + 1);
         Notice.unlock(p, "message.skyabyss.beast.caught", type(k).getDescription(), k.coins);
-        p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7f, 1.2f);
+        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 0.7f, 1.2f);
     }
 
     @SubscribeEvent

@@ -205,7 +205,7 @@ public final class Ch2Ground {
         }
         for (ChapterSites.Site s : ChapterSites.sites(level.getServer(), STAKES)) {
             if (s.built() && Math.abs(s.pos().getX() - event.getPos().getX()) <= 4 && Math.abs(s.pos().getZ() - event.getPos().getZ()) <= 4) {
-                level.playSound(null, event.getPos(), SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.6f, 1.2f);
+                level.playSound(null, event.getPos(), jp.revati.skyabyss.registry.SeSounds.WOOD_HIT.get(), SoundSource.BLOCKS, 0.6f, 1.2f);
                 readStakes(player);
                 event.setCanceled(true);
                 return;

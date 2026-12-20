@@ -185,7 +185,7 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
             fleeTicks = 0;
             retarget = 0;
             digTicks = DIG_EVERY / 2;
-            playSound(SoundEvents.RABBIT_JUMP, 0.8f, 1.4f);
+            playSound(jp.revati.skyabyss.registry.SeSounds.RABBIT_JUMP.get(), 0.8f, 1.4f);
             if (ACTS.contains(kind)) {
                 triggerAnim("action", "notice");
             }
@@ -259,7 +259,7 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
             jumpFromGround();
         }
         if (fleeTicks % 7 == 0) {
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.7f, 1.9f + random.nextFloat() * 0.1f);
+            level.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), SoundSource.NEUTRAL, 0.7f, 1.9f + random.nextFloat() * 0.1f);
         }
     }
 
@@ -270,7 +270,7 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
             retarget = 20;
         }
         if (fleeTicks % 6 == 0 && onGround()) {
-            playSound(SoundEvents.STONE_STEP, 0.6f, 0.7f);
+            playSound(jp.revati.skyabyss.registry.SeSounds.STONE_STEP.get(), 0.6f, 0.7f);
         }
     }
 
@@ -356,7 +356,7 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
                 digTicks = 0;
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), g.x, y + 0.2, g.z, 6, 0.4, 0.1, 0.4, 0.01);
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), g.x, y + 0.2, g.z, 10, 0.4, 0.2, 0.4, 0.02);
-                level.playSound(null, g.x, y, g.z, SoundEvents.GRAVEL_BREAK, SoundSource.NEUTRAL, 1f, 0.7f);
+                level.playSound(null, g.x, y, g.z, jp.revati.skyabyss.registry.SeSounds.GRAVEL_BREAK.get(), SoundSource.NEUTRAL, 1f, 0.7f);
             }
             return;
         }
@@ -370,7 +370,7 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
         if (++digTicks >= DIG_EVERY && onGround()) {
             setState(SPECIAL);
             digTicks = 0;
-            level.playSound(null, getX(), getY(), getZ(), SoundEvents.GRAVEL_BREAK, SoundSource.NEUTRAL, 1f, 0.8f);
+            level.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GRAVEL_BREAK.get(), SoundSource.NEUTRAL, 1f, 0.8f);
             return;
         }
         if (retarget-- <= 0 || getNavigation().isDone()) {
@@ -456,5 +456,31 @@ public class RareBeast extends PathfinderMob implements GeoEntity {
 
     static String nameOf(Kind k) {
         return SkyAbyss.MODID + ":" + k.id;
+    }
+
+    // 声と足音 (tools/gen/lumina の rare_beast_*。バニラの汎用の声を使わない)
+    @Override
+    protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+        return jp.revati.skyabyss.registry.MobSounds.RARE_BEAST_AMBIENT.get();
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 120;
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getHurtSound(DamageSource source) {
+        return jp.revati.skyabyss.registry.MobSounds.RARE_BEAST_HURT.get();
+    }
+
+    @Override
+    protected net.minecraft.sounds.SoundEvent getDeathSound() {
+        return jp.revati.skyabyss.registry.MobSounds.RARE_BEAST_DEATH.get();
+    }
+
+    @Override
+    protected void playStepSound(BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        this.playSound(jp.revati.skyabyss.registry.MobSounds.RARE_BEAST_STEP.get(), 0.35f, 1.0f);
     }
 }

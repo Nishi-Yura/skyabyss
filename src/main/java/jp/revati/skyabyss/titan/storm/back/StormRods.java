@@ -140,10 +140,10 @@ public final class StormRods {
         boolean wasFull = r.full();
         r.charge = Math.min(r.full, r.charge + n);
         Vec3 tip = r.tip();
-        level.playSound(null, tip.x, tip.y, tip.z, SoundEvents.COPPER_HIT,
+        level.playSound(null, tip.x, tip.y, tip.z, jp.revati.skyabyss.registry.SeSounds.COPPER_HIT.get(),
                 SoundSource.BLOCKS, 1.5f, 0.8f + 0.2f * r.charge);
         if (!wasFull && r.full()) {
-            level.playSound(null, tip.x, tip.y, tip.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 2f, 1.4f);
+            level.playSound(null, tip.x, tip.y, tip.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 2f, 1.4f);
             StormFx.burst(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), tip, 40, 0.6);
         }
         return r.charge;

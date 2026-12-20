@@ -313,7 +313,7 @@ public final class FeatherCarry extends RaidRoom {
             StormRoomDeco.exitLit(ctx, true);
         }
         BlockPos at = ctx.origin().offset(PERCH_X, 3, PERCH_Z[k]);
-        ctx.level().playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2f, 0.6f + 0.2f * count);
+        ctx.level().playSound(null, at, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1.2f, 0.6f + 0.2f * count);
         ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.4, at.getZ() + 0.5, 24, 0.3, 0.5, 0.3, 0.08);
     }
 
@@ -337,7 +337,7 @@ public final class FeatherCarry extends RaidRoom {
         pending = true;
         Telegraph.in(level, TelegraphShape.circle(cx, cz, STRIKE_R)).prop(PropFx.rise("lightning"))
                 .floor(carrier.getY()).warn(WARN).danger().target(carrier)
-                .startSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.6f, 1.6f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), 0.6f, 1.6f)
                 .victims(p -> false)
                 .onImpact(lvl -> {
                     if (gen != generation) {

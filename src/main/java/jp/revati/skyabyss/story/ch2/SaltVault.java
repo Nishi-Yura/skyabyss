@@ -685,7 +685,7 @@ public final class SaltVault {
             return false;
         }
         level.setBlock(at, Blocks.AIR.defaultBlockState(), 3);
-        level.playSound(null, at, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.8f, 0.7f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BARREL_CLOSE.get(), SoundSource.BLOCKS, 0.8f, 0.7f);
         ItemStack stack = token();
         if (p instanceof net.minecraft.server.level.ServerPlayer gainTo) {
             jp.revati.skyabyss.notice.GainFeed.note(gainTo, stack);
@@ -723,7 +723,7 @@ public final class SaltVault {
         BlockPos s = v.shelf(best);
         removeOne(p);
         level.setBlock(s, Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP), 3);
-        level.playSound(null, s, SoundEvents.BARREL_CLOSE, SoundSource.BLOCKS, 0.9f, 1.0f);
+        level.playSound(null, s, jp.revati.skyabyss.registry.SeSounds.BARREL_CLOSE.get(), SoundSource.BLOCKS, 0.9f, 1.0f);
         Notice.hint(p, "message.skyabyss.ch2.vault.shelf");
         if (onShelf(level, v) >= BARRELS) {
             openDoor(level, v);
@@ -749,7 +749,7 @@ public final class SaltVault {
         }
         dropTokens(p);
         ServerLevel level = p.serverLevel();
-        level.playSound(null, p.blockPosition(), SoundEvents.WOOD_BREAK, SoundSource.PLAYERS, 1.0f, 0.8f);
+        level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WOOD_BREAK.get(), SoundSource.PLAYERS, 1.0f, 0.8f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY() + 1, p.getZ(), 24, 0.5, 0.4, 0.5, 0.02);
         Notice.hint(p, "message.skyabyss.ch2.vault.broke");
     }
@@ -762,8 +762,8 @@ public final class SaltVault {
                 level.setBlock(at, Blocks.AIR.defaultBlockState(), 3);
             }
         }
-        level.playSound(null, centre, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0f, 0.6f);
-        level.playSound(null, centre, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 1.0f, 0.8f);
+        level.playSound(null, centre, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.BLOCKS, 1.0f, 0.6f);
+        level.playSound(null, centre, jp.revati.skyabyss.registry.SeSounds.SAND_BREAK.get(), SoundSource.BLOCKS, 1.0f, 0.8f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), centre.getX() + 0.5, centre.getY() + 0.5, centre.getZ() + 0.5, 24, 0.4, 1.0, 1.0, 0.02);
         for (ServerPlayer p : Players.snapshot(level.players())) {
             if (p.distanceToSqr(centre.getX() + 0.5, centre.getY(), centre.getZ() + 0.5) < 32 * 32) {

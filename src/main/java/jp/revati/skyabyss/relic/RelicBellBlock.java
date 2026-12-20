@@ -58,7 +58,7 @@ public class RelicBellBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide) {
-            level.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2f, 1f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.BLOCKS, 2f, 1f);
             pulse(level, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

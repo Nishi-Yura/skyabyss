@@ -24,7 +24,7 @@ public class DrownedSailor extends ContinentFoe {
     public static final double MAX_RANGE = 15;
 
     public DrownedSailor(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "drowned_sailor", () -> SoundEvents.DROWNED_AMBIENT, () -> SoundEvents.DROWNED_HURT, () -> SoundEvents.DROWNED_DEATH,
+        super(type, level, "drowned_sailor", () -> jp.revati.skyabyss.registry.SeSounds.DROWNED_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.DROWNED_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.DROWNED_DEATH.get(),
                 "throw", "hurt", "death", "notice", "fidget");
     }
 
@@ -52,10 +52,10 @@ public class DrownedSailor extends ContinentFoe {
         double length = Math.min(MAX_RANGE + 1, distance + 3);
         Telegraph.in(server(), TelegraphShape.line(getX(), getZ(), Telegraph.angleOf(f), length, HALF_WIDTH)).prop(PropFx.shots("coral_spear", 1))
                 .floor(target.getY()).warn(WARN).danger().owner(this).target(target)
-                .startSound(SoundEvents.TRIDENT_RIPTIDE_1.value(), 0.7f, 1.2f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.TRIDENT_RIPTIDE_1.value(), 0.7f, 1.2f)
                 .victims(this::clearShot)
                 .onImpact(server -> {
-                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.TRIDENT_THROW.value(), net.minecraft.sounds.SoundSource.HOSTILE, 1f, 0.9f);
+                    server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.TRIDENT_THROW.value(), net.minecraft.sounds.SoundSource.HOSTILE, 1f, 0.9f);
                 })
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage());

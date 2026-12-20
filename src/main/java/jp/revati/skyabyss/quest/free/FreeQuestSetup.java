@@ -19,7 +19,7 @@ public final class FreeQuestSetup {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SkyAbyss.MODID);
 
     public static final DeferredBlock<MessageBoardBlock> MESSAGE_BOARD = BLOCKS.register("message_board",
-            () -> new MessageBoardBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(SoundType.WOOD)
+            () -> new MessageBoardBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f).sound(jp.revati.skyabyss.registry.ModSoundTypes.WOOD)
                     .noOcclusion().ignitedByLava()));
     public static final DeferredItem<BlockItem> MESSAGE_BOARD_ITEM = ITEMS.registerSimpleBlockItem(MESSAGE_BOARD);
 

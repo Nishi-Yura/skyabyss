@@ -32,7 +32,9 @@ public class SkyAbyss {
         modEventBus.addListener(this::commonSetup);
         ModSounds.register(modEventBus);
         jp.revati.skyabyss.music.MusicTracks.register(modEventBus);
+        jp.revati.skyabyss.registry.CueSounds.register(modEventBus);
         MobSounds.register(modEventBus);
+        jp.revati.skyabyss.registry.SeSounds.register(modEventBus);
         ModEffects.register(modEventBus);
         ModDataComponents.register(modEventBus);
         ModBlocks.register(modEventBus);

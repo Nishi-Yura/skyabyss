@@ -372,7 +372,7 @@ public final class TowerDesk {
         java.util.Set<String> wagers = WAGERS.getOrDefault(p.getUUID(), new LinkedHashSet<>());
         WAGERS.remove(p.getUUID());
         for (ServerPlayer m : go) {
-            m.level().playSound(null, m.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.2f, 0.7f);
+            m.level().playSound(null, m.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.7f);
         }
         return Towers.start(p.server, go, false, wagers) != null;
     }

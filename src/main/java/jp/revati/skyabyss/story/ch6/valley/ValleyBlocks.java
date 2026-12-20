@@ -30,27 +30,27 @@ public final class ValleyBlocks {
 
     // 影の橋: 暗がりにだけある黒い硝子の足場。星灯りの中では消える (ShadowBridgeBlock)
     public static final DeferredBlock<ShadowBridgeBlock> SHADOW_BRIDGE = BLOCKS.register("shadow_bridge",
-            () -> new ShadowBridgeBlock(fixed(MapColor.COLOR_BLACK, SoundType.AMETHYST).noOcclusion()
+            () -> new ShadowBridgeBlock(fixed(MapColor.COLOR_BLACK, jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST).noOcclusion()
                     .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
     // 欠片の台 (探す場所に一つずつ。右クリックで星の欠片)
     public static final DeferredBlock<StarPedestalBlock> STAR_PEDESTAL = BLOCKS.register("star_pedestal",
-            () -> new StarPedestalBlock(fixed(MapColor.COLOR_BLACK, SoundType.DEEPSLATE_BRICKS).noOcclusion().lightLevel(s -> 9)));
+            () -> new StarPedestalBlock(fixed(MapColor.COLOR_BLACK, jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE_BRICKS).noOcclusion().lightLevel(s -> 9)));
     // 鏡の石 (鏡の窪の縁に三つ。右クリックで回す)
     public static final DeferredBlock<MirrorStoneBlock> MIRROR_STONE = BLOCKS.register("mirror_stone",
-            () -> new MirrorStoneBlock(fixed(MapColor.QUARTZ, SoundType.CALCITE).noOcclusion().lightLevel(s -> 4)));
+            () -> new MirrorStoneBlock(fixed(MapColor.QUARTZ, jp.revati.skyabyss.registry.ModSoundTypes.CALCITE).noOcclusion().lightLevel(s -> 4)));
     // 星の門 (台地の北の根元と、台地の上の帰り口)
     public static final DeferredBlock<StarGateBlock> STAR_GATE = BLOCKS.register("star_gate",
-            () -> new StarGateBlock(fixed(MapColor.COLOR_BLUE, SoundType.AMETHYST).noOcclusion().lightLevel(s -> s.getValue(StarGateBlock.CORE) ? 12 : 6)));
+            () -> new StarGateBlock(fixed(MapColor.COLOR_BLUE, jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST).noOcclusion().lightLevel(s -> s.getValue(StarGateBlock.CORE) ? 12 : 6)));
     // 灯りの台 (主の間のまわりに六つ。星の灯を持って右クリックで灯る)
     public static final DeferredBlock<LampPostBlock> LAMP_POST = BLOCKS.register("lamp_post",
-            () -> new LampPostBlock(fixed(MapColor.COLOR_BLACK, SoundType.DEEPSLATE_BRICKS).noOcclusion().lightLevel(s -> s.getValue(LampPostBlock.LIT) ? 14 : 2)));
+            () -> new LampPostBlock(fixed(MapColor.COLOR_BLACK, jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE_BRICKS).noOcclusion().lightLevel(s -> s.getValue(LampPostBlock.LIT) ? 14 : 2)));
     // 星の溜まり (野営。星術を覚える所 = 星の灯をもらう)
     public static final DeferredBlock<StarPoolBlock> STAR_POOL = BLOCKS.register("star_pool",
-            () -> new StarPoolBlock(fixed(MapColor.COLOR_PURPLE, SoundType.AMETHYST).noOcclusion().lightLevel(s -> 10)));
+            () -> new StarPoolBlock(fixed(MapColor.COLOR_PURPLE, jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST).noOcclusion().lightLevel(s -> 10)));
     // 星の印 (星の灯で置く。足もとの小さな光の結晶。当たりはなく、時間で消える)
     public static final DeferredBlock<StarMarkBlock> STAR_MARK = BLOCKS.register("star_mark",
             () -> new StarMarkBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noCollission().instabreak().noLootTable()
-                    .sound(SoundType.AMETHYST_CLUSTER).lightLevel(s -> 13).replaceable().pushReaction(PushReaction.DESTROY)));
+                    .sound(jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST_CLUSTER).lightLevel(s -> 13).replaceable().pushReaction(PushReaction.DESTROY)));
 
     // 星の灯 (星術「星灯り」。手に持って右クリックで足もとに星の印。同時に 2 つ・30 秒)
     public static final DeferredItem<StarLampItem> STAR_LAMP = ITEMS.register("star_lamp", () -> new StarLampItem(new Item.Properties().stacksTo(1)));

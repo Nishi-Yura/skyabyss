@@ -77,7 +77,7 @@ public final class MaterialGear {
             if (hit.getType() != HitResult.Type.BLOCK || !level.getFluidState(hit.getBlockPos()).is(FluidTags.WATER)) {
                 return InteractionResultHolder.pass(stack);
             }
-            level.playSound(player, hit.getBlockPos(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1f, 0.9f);
+            level.playSound(player, hit.getBlockPos(), jp.revati.skyabyss.registry.SeSounds.BOTTLE_FILL.get(), SoundSource.PLAYERS, 1f, 0.9f);
             if (!level.isClientSide) {
                 stack.consume(1, player);
                 jp.revati.skyabyss.quest.Quests.give((net.minecraft.server.level.ServerPlayer) player, new ItemStack(WATER_SKIN_FULL.get()));

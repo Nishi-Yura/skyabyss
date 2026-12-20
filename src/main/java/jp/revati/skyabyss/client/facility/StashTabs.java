@@ -136,7 +136,7 @@ public final class StashTabs {
         if (to == page || holding(cs)) {
             return;
         }
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK, 1.0f));
         PacketDistributor.sendToServer(new StashPages.Turn(to));
     }
 }

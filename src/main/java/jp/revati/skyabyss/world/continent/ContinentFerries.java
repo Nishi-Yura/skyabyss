@@ -140,7 +140,7 @@ public final class ContinentFerries {
                 p.getPersistentData().putLong(ARRIVED, over.getGameTime());
                 p.teleportTo(over, to.getX() + 0.5, to.getY(), to.getZ() + 0.5, p.getYRot(), 0f);
                 jp.revati.skyabyss.notice.Notice.place(p, Component.translatable(arrivalName(from.index)), Component.translatable(crossedKey(from.index)));
-                over.playSound(null, to, SoundEvents.BOAT_PADDLE_WATER, SoundSource.PLAYERS, 0.8f, 1f);
+                over.playSound(null, to, jp.revati.skyabyss.registry.SeSounds.BOAT_PADDLE_WATER.get(), SoundSource.PLAYERS, 0.8f, 1f);
                 return true;
             }
         }

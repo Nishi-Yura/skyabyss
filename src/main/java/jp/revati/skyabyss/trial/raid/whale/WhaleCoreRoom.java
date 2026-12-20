@@ -206,7 +206,7 @@ public final class WhaleCoreRoom extends RaidRoom {
                 lastHurtFx = now;
                 ServerLevel level = ctx.level();
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), core.x, core.y + 1.5, core.z, 8, 0.8, 0.8, 0.8, 0.1);
-                level.playSound(null, BlockPos.containing(core), SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.2f, 0.6f);
+                level.playSound(null, BlockPos.containing(core), jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.HOSTILE, 1.2f, 0.6f);
             }
         } else if (hp > 0 && hp < CORE_MAX && waveOut && captain == null) {
             hp = Math.min(CORE_MAX, hp + REGEN_DPS / 20.0);
@@ -229,9 +229,9 @@ public final class WhaleCoreRoom extends RaidRoom {
                 Vec3 p = from.add(dir.scale(i / (double) n));
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.x, p.y, p.z, 1, 0, 0, 0, 0);
             }
-            level.playSound(null, from.x, from.y, from.z, SoundEvents.SKELETON_SHOOT, SoundSource.HOSTILE, 0.8f, 0.9f);
+            level.playSound(null, from.x, from.y, from.z, jp.revati.skyabyss.registry.SeSounds.SKELETON_SHOOT.get(), SoundSource.HOSTILE, 0.8f, 0.9f);
         } else {
-            level.playSound(null, hit.x, hit.y, hit.z, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, SoundSource.HOSTILE, 0.7f, 1.2f);
+            level.playSound(null, hit.x, hit.y, hit.z, jp.revati.skyabyss.registry.SeSounds.ZOMBIE_ATTACK_WOODEN_DOOR.get(), SoundSource.HOSTILE, 0.7f, 1.2f);
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                 hit.x, hit.y, hit.z, 10, 0.5, 0.5, 0.5, 0.1);

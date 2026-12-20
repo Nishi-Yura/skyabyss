@@ -51,7 +51,7 @@ public class MoonMemoryStoneBlock extends Block {
         if (!level.isClientSide && player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
             MoonMemories.onStone(sp, state.getValue(SECTION));
             sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 12, 0.2, 0.4, 0.2, 0.02);
-            sl.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0f, 0.7f);
+            sl.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.0f, 0.7f);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

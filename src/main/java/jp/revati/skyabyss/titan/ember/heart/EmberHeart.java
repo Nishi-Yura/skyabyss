@@ -253,7 +253,7 @@ public class EmberHeart extends HeartBoss {
         this.setNoGravity(true);
         this.setPersistenceRequired();
         this.pursuit = new jp.revati.skyabyss.combat.HeartPursuit(this,
-                new jp.revati.skyabyss.combat.HeartPursuit.Theme("ember", PULSE_DAMAGE, fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), SoundEvents.BLAZE_SHOOT, 1.2f),
+                new jp.revati.skyabyss.combat.HeartPursuit.Theme("ember", PULSE_DAMAGE, fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), 1.2f),
                 this::canReach, this::strike,
                 () -> level() instanceof ServerLevel s ? reachable(s, 40) : List.<ServerPlayer>of(),
                 () -> isBound() ? new Vec3(EmberHeartArena.CX + 0.5, getY(), EmberHeartArena.CZ + 0.5) : position(),
@@ -770,7 +770,7 @@ public class EmberHeart extends HeartBoss {
             // 押し返す輪 (傷はない)。広がる範囲は、始めの 1.1 秒だけ床に描く
             tg(server, TelegraphShape.wave(getX(), getZ(), 2.5, 18, 1.0, new double[0], 0), ROAR_WARN, H).look(jp.revati.skyabyss.combat.AttackLook.EMBER_ROAR)
                     .active((int) Math.ceil((18 - 2.5) / 0.8))
-                    .onImpact(s -> sound(s, SoundEvents.GENERIC_EXPLODE.value(), 1.2f, 0.6f))
+                    .onImpact(s -> sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), 1.2f, 0.6f))
                     .onHit((s, player) -> {
                         Vec3 to = player.position().subtract(position()).multiply(1, 0, 1);
                         player.knockback(0.9, -to.x, -to.z);
@@ -786,7 +786,7 @@ public class EmberHeart extends HeartBoss {
             enrageRoar = false;
             entityData.set(DATA_ENRAGED, true);
             bossBar.setColor(BossEvent.BossBarColor.RED);
-            sound(server, SoundEvents.BLAZE_SHOOT, 3f, 0.5f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), 3f, 0.5f);
             sound(server, EmberHeartSetup.BEAT.get(), 3f, 1.3f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), coreY(), getZ(), 24, 1.8, 1.6, 1.8, 0);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), coreY(), getZ(), 24, 1.8, 1.6, 1.8, 0.15);
@@ -799,7 +799,7 @@ public class EmberHeart extends HeartBoss {
             entityData.set(DATA_ROARING, false);
             int next = Math.min(PHASE_COUNT - 1, getPhase() + 1);
             entityData.set(DATA_PHASE, next);
-            sound(server, SoundEvents.BEACON_ACTIVATE, 2.5f, next == 2 ? 0.7f : 1.4f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), 2.5f, next == 2 ? 0.7f : 1.4f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), coreY(), getZ(), 24, 1.8, 1.6, 1.8, 0.1);
             if (next == 1) {
                 floorTimer = 80;
@@ -986,7 +986,7 @@ public class EmberHeart extends HeartBoss {
                 tg(server, TelegraphShape.line(getX() + dx * 0.5, getZ() + dz * 0.5, angle, BREATH_LENGTH, BREATH_HALF_WIDTH), BREATH_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.EMBER_BREATH).target(aim)
                         .onImpact(s -> {
                             if (lead) {
-                                sound(s, SoundEvents.BLAZE_SHOOT, 2f, 0.6f);
+                                sound(s, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), 2f, 0.6f);
                             }
                             double fy = floorY();
                         })
@@ -1019,7 +1019,7 @@ public class EmberHeart extends HeartBoss {
                         .active(active).jumpClear(0.9)
                         .onImpact(s -> {
                             if (lead) {
-                                sound(s, SoundEvents.GENERIC_EXPLODE.value(), 1.0f, 1.3f);
+                                sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), 1.0f, 1.3f);
                             }
                         })
                         .onHit((s, player) -> {
@@ -1141,7 +1141,7 @@ public class EmberHeart extends HeartBoss {
             double[] gaps = laneGaps();
             tg(server, TelegraphShape.circle(getX(), getZ(), GALE_RADIUS), GALE_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.EMBER_GALE)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.GENERIC_EXPLODE.value(), 1.6f, 0.7f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), 1.6f, 0.7f);
                     })
                     .onHit((s, player) -> {
                         Vec3 out = player.position().subtract(position()).multiply(1, 0, 1);
@@ -1406,7 +1406,7 @@ public class EmberHeart extends HeartBoss {
             double[] gaps = laneGaps();
             tg(server, TelegraphShape.circle(getX(), getZ(), FADING_RADIUS), FADING_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.EMBER_FADING)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.WARDEN_HEARTBEAT, 3f, 0.5f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), 3f, 0.5f);
                     })
                     .onHit((s, player) -> {
                         Vec3 out = player.position().subtract(position()).multiply(1, 0, 1);
@@ -1447,7 +1447,7 @@ public class EmberHeart extends HeartBoss {
     // 一打目は狙っている人の向き、回る向きは毎回ちがう。傷 34 (扇) / 30 (中央)
     private void tickForge(ServerLevel server) {
         if (actionTicks == 1) {
-            sound(server, SoundEvents.ANVIL_PLACE, 2.5f, 0.5f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.ANVIL_PLACE.get(), 2.5f, 0.5f);
             sound(server, EmberHeartSetup.PULSE.get(), 2f, 0.7f);
             double base = Telegraph.angleOf(forward(attackYaw));
             double turn = (random.nextBoolean() ? 1 : -1) * Math.PI * 2 / 3;
@@ -1458,7 +1458,7 @@ public class EmberHeart extends HeartBoss {
                 boolean lead = i == 0;
                 tg(server, TelegraphShape.cone(getX(), getZ(), angle, FORGE_RANGE, FORGE_HALF), FORGE_WARN + i * FORGE_STEP, D).look(jp.revati.skyabyss.combat.AttackLook.EMBER_FORGE)
                         .onImpact(s -> {
-                            s.playSound(null, getX(), floorY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, lead ? 2.5f : 2.0f, 0.5f);
+                            s.playSound(null, getX(), floorY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, lead ? 2.5f : 2.0f, 0.5f);
                             double fy = floorY();
                         })
                         .onHit((s, player) -> {
@@ -1470,7 +1470,7 @@ public class EmberHeart extends HeartBoss {
             }
             tg(server, TelegraphShape.circle(getX(), getZ(), FORGE_CORE_RADIUS), FORGE_CORE_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.EMBER_FORGE_CORE)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.ANVIL_LAND, 3f, 0.4f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), 3f, 0.4f);
                     })
                     .onHit((s, player) -> {
                         Vec3 out = player.position().subtract(position()).multiply(1, 0, 1);
@@ -1543,7 +1543,7 @@ public class EmberHeart extends HeartBoss {
     // 玉が落ちた: 爆ぜて、4 秒燃える床になる (一秒ごとの燃え立ちにも 1 秒の予告の円が出る)
     private void impactOrb(ServerLevel server, double x, double z) {
         double fy = floorY();
-        server.playSound(null, x, fy, z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 1.5f);
+        server.playSound(null, x, fy, z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 1.5f);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, fy + 0.4, z, 24, 1.0, 0.2, 1.0, 0.1);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), x, fy + 0.6, z, 14, 0.8, 0.2, 0.8, 0);
         blazes.add(new Blaze(x, z, tickCount + 80));
@@ -1645,14 +1645,14 @@ public class EmberHeart extends HeartBoss {
     public boolean hurt(DamageSource source, float amount) {
         if (isRoaring()) {
             if (level() instanceof ServerLevel server) {
-                server.playSound(null, getX(), getY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.5f, 0.6f);
+                server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), SoundSource.HOSTILE, 1.5f, 0.6f);
                 server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), coreY(), getZ(), 6, 0.8, 0.8, 0.8, 0);
             }
             return false;
         }
         if (domain != null && domain.invulnerable()) {
             if (level() instanceof ServerLevel server) {
-                server.playSound(null, getX(), getY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.5f, 0.6f);
+                server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), SoundSource.HOSTILE, 1.5f, 0.6f);
                 server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), coreY(), getZ(), 6, 0.8, 0.8, 0.8, 0);
             }
             return false;
@@ -1822,8 +1822,8 @@ public class EmberHeart extends HeartBoss {
     protected void introEffects(ServerLevel server, int tick) {
         double cy = coreY();
         if (tick == 0) {
-            sound(server, SoundEvents.FIRE_AMBIENT, 2f, 0.6f);
-            sound(server, SoundEvents.LAVA_AMBIENT, 2f, 0.7f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.FIRE_AMBIENT.get(), 2f, 0.6f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.LAVA_AMBIENT.get(), 2f, 0.7f);
         }
         int[] thumps = {12, 24, 34, 42, 48};
         for (int k = 0; k < thumps.length; k++) {
@@ -1839,8 +1839,8 @@ public class EmberHeart extends HeartBoss {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy - 0.5, getZ(), 3, 0.8, 0.5, 0.8, 0.02);
         }
         if (tick == 50) {
-            sound(server, SoundEvents.FIRECHARGE_USE, 3f, 0.6f);
-            sound(server, SoundEvents.LAVA_POP, 3f, 0.6f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), 3f, 0.6f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.LAVA_POP.get(), 3f, 0.6f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), cy, getZ(), 24, 1.0, 1.0, 1.0, 0);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 1.2, 1.2, 1.2, 0.12);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), cy, getZ(), 24, 1.6, 1.4, 1.6, 0.05);
@@ -1850,7 +1850,7 @@ public class EmberHeart extends HeartBoss {
             sound(server, EmberHeartSetup.ROAR.get(), 3f, 1.1f);
         }
         if (tick == 76) {
-            sound(server, SoundEvents.FIRE_AMBIENT, 2f, 0.9f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.FIRE_AMBIENT.get(), 2f, 0.9f);
         }
     }
 
@@ -1865,7 +1865,7 @@ public class EmberHeart extends HeartBoss {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), cy, getZ(), 3, 1.2, 1.2, 1.2, 0.01);
         }
         if (tick == 36 || tick == 60) {
-            sound(server, SoundEvents.FIRE_EXTINGUISH, 2f, 0.8f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), 2f, 0.8f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy, getZ(), 20, 1.2, 1.0, 1.2, 0.03);
         }
         if (tick >= 56 && tick <= 86 && tick % 3 == 0) {
@@ -1873,15 +1873,15 @@ public class EmberHeart extends HeartBoss {
                     getX() + Mth.nextDouble(random, -1.5, 1.5), cy - 0.5, getZ() + Mth.nextDouble(random, -1.5, 1.5), 8, 0.4, 0.3, 0.4, 0.1);
         }
         if (tick == 56) {
-            sound(server, SoundEvents.BASALT_BREAK, 2.5f, 0.6f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BASALT_BREAK.get(), 2.5f, 0.6f);
         }
         if (tick == 74) {
-            sound(server, SoundEvents.LAVA_POP, 3f, 0.8f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.LAVA_POP.get(), 3f, 0.8f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 0.8, 0.8, 0.8, 0.1);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), cy, getZ(), 20, 0.8, 0.8, 0.8, 0);
         }
         if (tick == 88) {
-            sound(server, SoundEvents.FIRE_EXTINGUISH, 3f, 0.6f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), 3f, 0.6f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), cy, getZ(), 24, 2.0, 1.8, 2.0, 0.05);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy, getZ(), 24, 1.5, 1.2, 1.5, 0.04);
         }
@@ -1913,7 +1913,7 @@ public class EmberHeart extends HeartBoss {
         return MobSounds.EMBER_HEART_HURT.get();
     }
 
-    // 倒れるときの声 (tools/gen/sound/gen_mob_voices.py)。die() が鳴らす死の音とは別に重なる
+    // 倒れるときの声 (tools/gen/lumina (lumina-sfx))。die() が鳴らす死の音とは別に重なる
     @Override
     protected SoundEvent getDeathSound() {
         return MobSounds.EMBER_HEART_HURT.get();

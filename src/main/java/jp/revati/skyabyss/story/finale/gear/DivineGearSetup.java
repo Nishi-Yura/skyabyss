@@ -57,7 +57,7 @@ public final class DivineGearSetup {
             var mat = MATERIALS.register(set, () -> new net.minecraft.world.item.ArmorMaterial(
                     new java.util.EnumMap<>(java.util.Map.of(TYPES[0], def[0], TYPES[1], def[1], TYPES[2], def[2], TYPES[3], def[3],
                             net.minecraft.world.item.ArmorItem.Type.BODY, def[1])),
-                    16, net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_NETHERITE, () -> net.minecraft.world.item.crafting.Ingredient.of(SHARD.get()),
+                    16, jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_NETHERITE, () -> net.minecraft.world.item.crafting.Ingredient.of(SHARD.get()),
                     java.util.List.of(new net.minecraft.world.item.ArmorMaterial.Layer(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, set))),
                     tough, 0.05f));
             java.util.List<DeferredItem<Item>> pieces = new java.util.ArrayList<>();

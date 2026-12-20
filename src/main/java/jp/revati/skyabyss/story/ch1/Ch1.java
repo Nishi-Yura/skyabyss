@@ -76,7 +76,7 @@ public final class Ch1 {
     @SubscribeEvent
     static void onRegister(RegisterEvent event) {
         event.register(Registries.BLOCK, helper -> helper.register(SONG_STONE_ID, new SongStoneBlock(BlockBehaviour.Properties.of()
-                .mapColor(MapColor.COLOR_GRAY).strength(3.0f, 3600000.0f).noLootTable().sound(SoundType.DEEPSLATE_BRICKS)
+                .mapColor(MapColor.COLOR_GRAY).strength(3.0f, 3600000.0f).noLootTable().sound(jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE_BRICKS)
                 .lightLevel(state -> state.getValue(SongStoneBlock.LIT) ? 9 : 0))));
     }
 

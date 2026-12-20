@@ -695,7 +695,7 @@ public class QuestLogScreen extends Screen {
         selected = rows.isEmpty() ? null : rows.get(0);
         noteScroll = 0;
         clockAsk = 0;
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0f, 0.5f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.0f, 0.5f));
     }
 
     private void select(String id) {
@@ -703,7 +703,7 @@ public class QuestLogScreen extends Screen {
             selected = id;
             noteScroll = 0;
             reveal();
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.2f, 0.4f));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.2f, 0.4f));
         }
     }
 
@@ -724,7 +724,7 @@ public class QuestLogScreen extends Screen {
         if (mt >= 0) {
             mapTab = mt;
             noteScroll = 0;
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0f, 0.5f));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.0f, 0.5f));
             return true;
         }
         int r = rowAt(mx, my);
@@ -736,7 +736,7 @@ public class QuestLogScreen extends Screen {
             for (int i = 0; i < 2; i++) {
                 int[] b = button(i, font);
                 if (in(mx, my, b[0], b[1], b[2], BTN_H)) {
-                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
                     if (i == 0) {
                         jp.revati.skyabyss.client.map.MapClient.open();
                     } else {

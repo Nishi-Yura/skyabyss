@@ -465,7 +465,7 @@ public final class SecretArts {
                         hit(p, e, weapon(p) * 0.4 * k, s);
                     }
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), c.x, c.y + 0.3, c.z, 10, 1, 0.2, 1, 0.1);
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.6f, 0.8f);
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.PLAYERS, 0.6f, 0.8f);
                 });
             }
             case ASH_VEIL -> {

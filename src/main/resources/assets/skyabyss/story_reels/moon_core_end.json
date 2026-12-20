@@ -5,13 +5,13 @@
       "id": "p1",
       "motion": "still",
       "hold": 2.6,
-      "sound": "minecraft:block.glass.break"
+      "sound": "skyabyss:se.glass_break"
     },
     {
       "id": "p2",
       "motion": "up",
       "hold": 2.6,
-      "sound": "minecraft:block.amethyst_block.resonate"
+      "sound": "skyabyss:se.amethyst_block_resonate"
     },
     {
       "id": "p3",
@@ -22,13 +22,13 @@
       "id": "p4",
       "motion": "left",
       "hold": 2.6,
-      "sound": "minecraft:entity.phantom.flap"
+      "sound": "skyabyss:se.phantom_flap"
     },
     {
       "id": "p5",
       "motion": "down",
       "hold": 2.6,
-      "sound": "minecraft:block.bell.use"
+      "sound": "skyabyss:se.bell_block"
     }
   ]
 }

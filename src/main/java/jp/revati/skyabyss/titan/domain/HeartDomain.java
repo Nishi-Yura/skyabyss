@@ -374,8 +374,8 @@ public abstract class HeartDomain {
         send(level, DomainPayload.progress(id, percent(), 0));
         level.playSound(null, cx, floorY + 3, cz, sting, SoundSource.MASTER, 2.5f, 1.25f);
         for (ServerPlayer p : inRoom()) {
-            p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1.2f);
-            p.playNotifySound(SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 0.7f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.7f);
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), cx, floorY + 3, cz, 24, radius * 0.4, 1.5, radius * 0.4, 0.15);
         tell(level, "message.skyabyss.domain.round_clear", round, rounds);
@@ -419,7 +419,7 @@ public abstract class HeartDomain {
         send(level, DomainPayload.end(id, shattered));
         if (shattered) {
             for (ServerPlayer p : inRoom()) {
-                p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0f, 1.0f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 1.0f, 1.0f);
             }
         }
         onEnd(level, shattered);
@@ -728,10 +728,10 @@ public abstract class HeartDomain {
         lastTell = key;
         for (ServerPlayer p : inRoom()) {
             if (mood == 1) {
-                p.playNotifySound(SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.9f, 1.3f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.EXPERIENCE_ORB_PICKUP.get(), SoundSource.PLAYERS, 0.9f, 1.3f);
             } else if (mood == 2) {
-                p.playNotifySound(SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.0f, 0.55f);
-                p.playNotifySound(SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.6f, 1.0f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.0f, 0.55f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.VILLAGER_NO.get(), SoundSource.PLAYERS, 0.6f, 1.0f);
             }
         }
     }

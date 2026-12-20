@@ -184,7 +184,7 @@ public final class WhaleBonesRoom extends RaidRoom {
                     litUntil[i] = 0;
                 }
                 ServerLevel level = ctx.level();
-                level.playSound(null, ctx.origin().above(2), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.5f, 0.8f);
+                level.playSound(null, ctx.origin().above(2), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.5f, 0.8f);
             }
         }
     }
@@ -192,7 +192,7 @@ public final class WhaleBonesRoom extends RaidRoom {
     private void wrong(RaidCtx ctx) {
         mistakes++;
         ServerLevel level = ctx.level();
-        level.playSound(null, ctx.origin().above(2), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.2f, 0.5f);
+        level.playSound(null, ctx.origin().above(2), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 1.2f, 0.5f);
         ctx.say(net.minecraft.network.chat.Component.translatable("message.skyabyss.raid.WR2.wrong"));
         beginListen(ctx, RESUME_DELAY);
     }
@@ -202,7 +202,7 @@ public final class WhaleBonesRoom extends RaidRoom {
         litUntil[bone] = ctx.now() + ticks;
         BlockPos top = ctx.origin().offset(CORNER[bone][0], 5, CORNER[bone][1]);
         ServerLevel level = ctx.level();
-        level.playSound(null, top, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1.6f, PITCH[bone]);
+        level.playSound(null, top, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1.6f, PITCH[bone]);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), top.getX() + 1.0, top.getY() + 0.8, top.getZ() + 1.0, 3, 0.3, 0.2, 0.3, 0.5);
     }
 

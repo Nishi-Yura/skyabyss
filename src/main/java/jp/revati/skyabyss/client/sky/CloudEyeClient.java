@@ -400,7 +400,7 @@ public final class CloudEyeClient {
         String path = s.getLocation().getPath();
         if (source == SoundSource.MUSIC
                 || source == SoundSource.NEUTRAL && (path.endsWith(".ambient") || path.contains("parrot"))
-                || source == SoundSource.AMBIENT && !SkyAbyss.MODID.equals(s.getLocation().getNamespace())
+                || source == SoundSource.AMBIENT && (!SkyAbyss.MODID.equals(s.getLocation().getNamespace()) || path.startsWith("se."))
                 || source == SoundSource.WEATHER && eye != null && eye.met) {
             event.setSound(null);
         }
