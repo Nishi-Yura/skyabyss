@@ -53,3 +53,4 @@ docs/review/previews/
 
 # BGM の楽器の音源 (第三者のデータ。tools/sources/soundfont/README.md の場所から落とす)
 tools/sources/soundfont/*.sf2
+docs/review/music/
