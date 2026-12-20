@@ -280,7 +280,7 @@ public final class AbyssGuide {
         for (Component c : lines) {
             Notice.send(p, Notice.Kind.HINT, c);
         }
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 1.1f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), SoundSource.PLAYERS, 0.8f, 1.1f);
     }
 
     @SubscribeEvent

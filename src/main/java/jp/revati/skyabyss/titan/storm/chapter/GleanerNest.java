@@ -367,7 +367,7 @@ public final class GleanerNest {
     // 巣の底を開く: 雷拾いがそばにいれば開かない。いなければ人ごとに一度、空石 5。取れたら true
     public static boolean openNest(ServerPlayer p, ServerLevel level, BlockPos at) {
         boolean guarded = !level.getEntitiesOfClass(LightningGleaner.class, new AABB(at).inflate(GUARD, 3, GUARD), b -> b.getTags().contains(NEST_TAG)).isEmpty();
-        level.playSound(null, at, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.7f, 1.3f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BARREL_OPEN.get(), SoundSource.BLOCKS, 0.7f, 1.3f);
         if (SiteTreasure.claimed(p, TREASURE)) {
             Notice.narrate(p, "message.skyabyss.ch3g.nest.empty");
             return false;

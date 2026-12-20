@@ -90,7 +90,7 @@ public final class AbyssFinds {
                 if (m != null && (m.equals(at) || m.above().equals(at) || m.east().equals(at))) {
                     event.setCanceled(true);
                     if (find(p, "grave", layer, i)) {
-                        p.serverLevel().playSound(null, m, SoundEvents.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 1f, 0.7f);
+                        p.serverLevel().playSound(null, m, jp.revati.skyabyss.registry.SeSounds.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 1f, 0.7f);
                     }
                     return;
                 }

@@ -139,6 +139,6 @@ public final class FishOrders {
             jp.revati.skyabyss.endgame.RegionPoints.add(p, land, o.weekly() ? WEEK_FAME : FAME);
         }
         Notice.gain(p, o.weekly() ? "message.skyabyss.fish_order.weekly_paid" : "message.skyabyss.fish_order.daily_paid", name(o), o.count(), o.pay());
-        p.playNotifySound(SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.6f, 1.2f);
+        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.VILLAGER_YES.get(), SoundSource.NEUTRAL, 0.6f, 1.2f);
     }
 }

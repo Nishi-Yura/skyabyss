@@ -214,7 +214,7 @@ public final class BossEmerge {
                     }
                 }
                 if ("thread".equals(r.style()) && age % 8 == 0) {
-                    level.playSound(null, x, y, z, SoundEvents.SPIDER_AMBIENT, SoundSource.HOSTILE, 1.4f, 0.5f);
+                    level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.SPIDER_AMBIENT.get(), SoundSource.HOSTILE, 1.4f, 0.5f);
                 }
             }
             case "sky" -> {
@@ -222,7 +222,7 @@ public final class BossEmerge {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, y + le.getBbHeight() * 2.2 * (1 - p) + 1, z, 16, w, 1.0, w, 0.2);
                 }
                 if (age % 15 == 0) {
-                    level.playSound(null, x, y, z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 0.8f, 1.4f);
+                    level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 0.8f, 1.4f);
                 }
             }
             case "grow" -> {
@@ -231,7 +231,7 @@ public final class BossEmerge {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), x, y + 0.4, z, 8, w, 0.4, w, 0.02);
                 }
                 if (age % 6 == 0) {
-                    level.playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.HOSTILE, 2.0f, 0.5f + p);
+                    level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.HOSTILE, 2.0f, 0.5f + p);
                 }
             }
             case "unfold" -> {
@@ -239,7 +239,7 @@ public final class BossEmerge {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), x, y + 0.5 + p * le.getBbHeight(), z, 18, w, 0.3, w, 0.02);
                 }
                 if (age % 7 == 0) {
-                    level.playSound(null, x, y, z, SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 2.5f, 0.6f);
+                    level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), SoundSource.HOSTILE, 2.5f, 0.6f);
                 }
             }
             default -> {
@@ -276,7 +276,7 @@ public final class BossEmerge {
                     // 地の下の鼓動: 三度、土が輪に跳ねる
                     if (age == Math.round(r.ticks() * 0.15f) || age == Math.round(r.ticks() * 0.3f) || age == Math.round(r.ticks() * 0.45f)) {
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, y, z, 24, w * 1.2, 0.3, w * 1.2, 0.25);
-                        level.playSound(null, x, y, z, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2.5f, 0.6f);
+                        level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.HOSTILE, 2.5f, 0.6f);
                     }
                 }
                 case "lord_salt" -> {
@@ -293,21 +293,21 @@ public final class BossEmerge {
                 }
             }
             if (age % 10 == 0) {
-                level.playSound(null, x, y, z, SoundEvents.WARDEN_DIG, SoundSource.HOSTILE, 1.6f + p, 0.5f);
+                level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.WARDEN_DIG.get(), SoundSource.HOSTILE, 1.6f + p, 0.5f);
             }
             if ("lord_rib".equals(r.style()) && (age == Math.round(r.ticks() * 0.15f) || age == Math.round(r.ticks() * 0.42f) || age == Math.round(r.ticks() * 0.68f))) {
                 // 這い上がる一段ごとに骨が鳴る
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, y + 0.4, z, 24, w, 0.4, w, 0.2);
-                level.playSound(null, x, y, z, SoundEvents.SKELETON_STEP, SoundSource.HOSTILE, 2.5f, 0.5f);
+                level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.SKELETON_STEP.get(), SoundSource.HOSTILE, 2.5f, 0.5f);
             }
         } else if (age == burst) {
             // 抜けきる: 床が割れて噴く
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, y + 0.6, z, 24, w * 1.1, 0.8, w * 1.1, 0.3);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), x, y + 0.4, z, 3, w * 0.6, 0.2, w * 0.6, 0);
-            level.playSound(null, x, y, z, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 2.5f, "king".equals(r.style()) ? 0.5f : 0.7f);
+            level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.WARDEN_EMERGE.get(), SoundSource.HOSTILE, 2.5f, "king".equals(r.style()) ? 0.5f : 0.7f);
             switch (r.style()) {
-                case "sky" -> level.playSound(null, x, y, z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 1.6f, 1.2f);
-                case "grow" -> level.playSound(null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 2.5f, 0.6f);
+                case "sky" -> level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), SoundSource.HOSTILE, 1.6f, 1.2f);
+                case "grow" -> level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.HOSTILE, 2.5f, 0.6f);
                 case "erupt" -> {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), x, y + 0.5, z, 24, w, 0.5, w, 0.3);
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, y + 0.5, z, 24, w, 1.0, w, 0.08);

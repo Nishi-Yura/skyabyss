@@ -155,7 +155,7 @@ public final class FinaleWorld {
             // 体力の 2 割 (防具では減らない。倒れはしない)
             p.setHealth(Math.max(1f, p.getHealth() - p.getMaxHealth() * FALL_COST));
         }
-        p.serverLevel().playSound(null, back, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6f, 0.7f);
+        p.serverLevel().playSound(null, back, jp.revati.skyabyss.registry.SeSounds.ENDERMAN_TELEPORT.get(), SoundSource.PLAYERS, 0.6f, 0.7f);
         Notice.hint(p, "message.skyabyss.cloudsea.fell");
         return true;
     }
@@ -169,7 +169,7 @@ public final class FinaleWorld {
         BlockPos pos = event.getPos();
         if (pos.equals(arrival().mark("return"))) {
             event.setCanceled(true);
-            p.serverLevel().playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1f, 0.7f);
+            p.serverLevel().playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1f, 0.7f);
             leave(p);
         } else if (pos.equals(arrival().mark("gate"))) {
             event.setCanceled(true);
@@ -178,8 +178,8 @@ public final class FinaleWorld {
     }
 
     public static void ringGate(ServerPlayer p, BlockPos pos) {
-        p.serverLevel().playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 1.4f, 0.8f);
-        p.serverLevel().playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);
+        p.serverLevel().playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.BLOCKS, 1.4f, 0.8f);
+        p.serverLevel().playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.BLOCKS, 1.0f, 0.8f);
         Quests.signal(p, GATE_SIGNAL);
         Notice.hint(p, "message.skyabyss.cloudsea.gate");
     }

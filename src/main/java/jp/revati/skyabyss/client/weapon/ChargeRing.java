@@ -71,7 +71,7 @@ public final class ChargeRing {
         missAge = 0;
         active = true;
         if (Config.CHARGE_SOUND.get()) {
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.SHIELD_BLOCK, 1.7f, 0.22f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), 1.7f, 0.22f));
         }
     }
 
@@ -95,7 +95,7 @@ public final class ChargeRing {
         if (active && f >= 1f && last < 1f && flashAge < 0) {
             flashAge = 0;
             if (Config.CHARGE_SOUND.get()) {
-                mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.9f, 0.3f));
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), 1.9f, 0.3f));
             }
         } else if (flashAge >= 0 && ++flashAge > FLASH) {
             flashAge = -1;

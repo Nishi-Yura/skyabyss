@@ -84,8 +84,8 @@ public class TideChimeCharmItem extends Item implements ModGear, Accessory {
             }
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 1, player.getZ(), 24, 1.2, 0.6, 1.2, 0.05);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CONDUIT_ACTIVATE, SoundSource.PLAYERS, 1.2f, 1.4f);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8f, 1.6f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.CONDUIT_ACTIVATE.get(), SoundSource.PLAYERS, 1.2f, 1.4f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 1.6f);
         player.getCooldowns().addCooldown(this, TideGear.CHARM_COOLDOWN);
         return true;
     }

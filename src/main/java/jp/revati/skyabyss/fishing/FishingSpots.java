@@ -224,7 +224,7 @@ public final class FishingSpots {
         if (!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
             Notice.unlock(p, "message.skyabyss.fishing.spot_found",
                     s.place() == null ? Component.translatable("message.skyabyss.fishing.spot_shore") : Component.translatable(s.place()));
-            p.playNotifySound(SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.PLAYERS, 0.8f, 1.2f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.FISHING_BOBBER_SPLASH.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
         }
     }
 

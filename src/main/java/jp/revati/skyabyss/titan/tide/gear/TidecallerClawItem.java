@@ -84,8 +84,8 @@ public class TidecallerClawItem extends TideWeaponItem {
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.x, p.y + 0.15, p.z, 4, 0.25, 0.05, 0.25, 0.1);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.x, p.y + 0.1, p.z, 1, 0.2, 0.05, 0.2, 0.05);
         }
-        level.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.0f, 0.7f);
-        level.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), SoundEvents.TRIDENT_RIPTIDE_1, SoundSource.PLAYERS, 0.6f, 1.3f);
+        level.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.PLAYERS, 1.0f, 0.7f);
+        level.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), jp.revati.skyabyss.registry.SeSounds.TRIDENT_RIPTIDE_1, SoundSource.PLAYERS, 0.6f, 1.3f);
     }
 
     // 攻撃の粒は mod の water の粒だけ (docs/design/59 の 2 章)

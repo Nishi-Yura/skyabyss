@@ -254,7 +254,7 @@ public final class ContinentPois {
                 net.minecraft.network.chat.Component.translatable("message.skyabyss.poi.discovered", foundCount(p), all().stream().filter(Poi::site).count()));
         int region = ContinentMap.get().region(poi.x(), poi.z());
         jp.revati.skyabyss.rpg.Growth.addXp(p, discoverXp(region), "growth.skyabyss.reason.discovery");
-        p.serverLevel().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.4f, 1.6f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.4f, 1.6f);
         // 旅帳と土地の名声 (endgame/RegionFame)
         jp.revati.skyabyss.endgame.RegionFame.discovered(p, region);
         return true;

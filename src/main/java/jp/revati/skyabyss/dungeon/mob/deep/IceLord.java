@@ -49,7 +49,7 @@ public class IceLord extends DungeonBoss {
     private int lastCharge = -200;
 
     public IceLord(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "ice_lord", () -> SoundEvents.POLAR_BEAR_AMBIENT, () -> SoundEvents.POLAR_BEAR_HURT, () -> SoundEvents.POLAR_BEAR_DEATH,
+        super(type, level, "ice_lord", () -> jp.revati.skyabyss.registry.SeSounds.POLAR_BEAR_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.POLAR_BEAR_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.POLAR_BEAR_DEATH.get(),
                 "swipe", "maul", "roar", "slam", "charge", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
@@ -75,7 +75,7 @@ public class IceLord extends DungeonBoss {
             lastIcicles = tickCount;
             begin(target, "roar");
             cue("ice_lord", "icicles", ICICLE_WARN);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.POLAR_BEAR_WARNING, SoundSource.HOSTILE, 2f, 0.7f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.POLAR_BEAR_WARNING.get(), SoundSource.HOSTILE, 2f, 0.7f);
             List<Vec3> spots = new ArrayList<>();
             for (ServerPlayer p : server().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(28), this::canHit)) {
                 spots.add(p.position());
@@ -90,7 +90,7 @@ public class IceLord extends DungeonBoss {
                         .floor(getY()).warn(ICICLE_WARN).danger().owner(this).target(target)
                         .victims(this::canHit)
                         .onImpact(server -> {
-                            server.playSound(null, s.x, getY(), s.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.2f, 0.7f);
+                            server.playSound(null, s.x, getY(), s.z, jp.revati.skyabyss.registry.SeSounds.GLASS_BREAK.get(), SoundSource.HOSTILE, 1.2f, 0.7f);
                         })
                         .onHit((server, player) -> {
                             player.hurt(attackSource(), damage() * 0.9f);
@@ -130,7 +130,7 @@ public class IceLord extends DungeonBoss {
                         .victims(this::canHit)
                         .onImpact(server -> {
                             jp.revati.skyabyss.combat.prop.AttackProps.rise(server, "ice_spike", this, new Vec3(c.x, getY(), c.z), random.nextFloat() * 360f, 0.75f, 16);
-                            server.playSound(null, c.x, getY(), c.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.2f, 0.5f);
+                            server.playSound(null, c.x, getY(), c.z, jp.revati.skyabyss.registry.SeSounds.GLASS_BREAK.get(), SoundSource.HOSTILE, 1.2f, 0.5f);
                         })
                         .onHit((server, player) -> {
                             player.hurt(attackSource(), damage() * 1.0f);

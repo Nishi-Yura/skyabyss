@@ -3397,5 +3397,13 @@
   "entity.skyabyss.prop_ss_mu_cloud": "Skill shape: ss_mu_cloud",
   "entity.skyabyss.prop_ss_mu_frozen": "Skill shape: ss_mu_frozen",
   "gui.skyabyss.job_choice.starter": "Starting weapon",
-  "gui.skyabyss.job_choice.first_named": "First skill: %s"
+  "gui.skyabyss.job_choice.first_named": "First skill: %s",
+  "subtitles.skyabyss.heart_warden_ambient": "Heart Warden breathes in the dark",
+  "subtitles.skyabyss.heart_warden_hurt": "Heart Warden hurts",
+  "subtitles.skyabyss.heart_warden_death": "Heart Warden collapses",
+  "subtitles.skyabyss.heart_warden_step": "Heavy footsteps",
+  "subtitles.skyabyss.rare_beast_ambient": "Fleeing beast calls",
+  "subtitles.skyabyss.rare_beast_hurt": "Fleeing beast hurts",
+  "subtitles.skyabyss.rare_beast_death": "Fleeing beast falls",
+  "subtitles.skyabyss.rare_beast_step": "Light footsteps"
 }

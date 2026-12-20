@@ -100,7 +100,7 @@ public final class AbyssBeacons {
         show(level, i, true);
         BlockPos p = pos(i);
         if (p != null) {
-            level.playSound(null, p, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1f, 0.6f);
+            level.playSound(null, p, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 1f, 0.6f);
         }
     }
 
@@ -109,7 +109,7 @@ public final class AbyssBeacons {
             show(level, i, false);
             BlockPos p = pos(i);
             if (p != null) {
-                level.playSound(null, p, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1f, 0.5f);
+                level.playSound(null, p, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), SoundSource.BLOCKS, 1f, 0.5f);
             }
         }
     }

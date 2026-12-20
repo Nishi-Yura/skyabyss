@@ -27,24 +27,24 @@ public final class RiftBlocks {
     // 下弦の鏡 (覚えているあいだと待つあいだは光る)
     public static final DeferredBlock<EchoMirrorBlock> ECHO_MIRROR = BLOCKS.register("echo_mirror",
             () -> new EchoMirrorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0f, 3600000.0f).noLootTable()
-                    .sound(SoundType.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion()
+                    .sound(jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion()
                     .lightLevel(s -> s.getValue(EchoMirrorBlock.MODE) == EchoMirrorBlock.Mode.IDLE ? 4 : 11)));
 
     // 残像の板 (踏まれると光る)
     public static final DeferredBlock<EchoPlateBlock> ECHO_PLATE = BLOCKS.register("echo_plate",
             () -> new EchoPlateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0f, 3600000.0f).noLootTable()
-                    .sound(SoundType.METAL).pushReaction(PushReaction.BLOCK).noOcclusion().noCollission()
+                    .sound(jp.revati.skyabyss.registry.ModSoundTypes.METAL).pushReaction(PushReaction.BLOCK).noOcclusion().noCollission()
                     .lightLevel(s -> s.getValue(EchoPlateBlock.PRESSED) ? 9 : 2)));
 
     // 月の暦 (クリア後の位相の挑戦の入口。着く所の南。story/ch6/MoonTrial)
     public static final DeferredBlock<jp.revati.skyabyss.story.ch6.MoonCalendarBlock> MOON_CALENDAR = BLOCKS.register("moon_calendar",
             () -> new jp.revati.skyabyss.story.ch6.MoonCalendarBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0f, 3600000.0f)
-                    .noLootTable().sound(SoundType.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion().lightLevel(s -> 9)));
+                    .noLootTable().sound(jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion().lightLevel(s -> 9)));
 
     // 記憶の石 (前の自分の記憶の断片。区画ごとに一つ。story/ch6/MoonMemories)
     public static final DeferredBlock<jp.revati.skyabyss.story.ch6.MoonMemoryStoneBlock> MEMORY_STONE = BLOCKS.register("moon_memory_stone",
             () -> new jp.revati.skyabyss.story.ch6.MoonMemoryStoneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0f, 3600000.0f)
-                    .noLootTable().sound(SoundType.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion().lightLevel(s -> 7)));
+                    .noLootTable().sound(jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion().lightLevel(s -> 7)));
 
     public static final DeferredHolder<EntityType<?>, EntityType<EchoShade>> ECHO_SHADE = ENTITIES.register(EchoShade.ID,
             () -> EntityType.Builder.<EchoShade>of(EchoShade::new, MobCategory.MISC).sized(0.6f, 1.8f).clientTrackingRange(10).updateInterval(1)

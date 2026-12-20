@@ -120,7 +120,7 @@ public final class StormHeartSelfTest {
         }
         for (String s : List.of("beat", "roar", "summon", "strike", "blade", "chain", "split", "wingbeat", "charge", "feather", "flash",
                 "web", "barrage", "death")) {
-            paths.add("/assets/skyabyss_storm_heart/sounds/" + s + ".ogg");
+            paths.add("/assets/skyabyss/sounds/se/storm_heart/" + s + "_1.ogg");
         }
         for (String p : paths) {
             try (InputStream in = StormHeartSelfTest.class.getResourceAsStream(p)) {

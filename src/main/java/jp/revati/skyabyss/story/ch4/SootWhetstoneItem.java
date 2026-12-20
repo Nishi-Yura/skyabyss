@@ -30,7 +30,7 @@ public class SootWhetstoneItem extends Item {
         }
         if (player instanceof ServerPlayer sp) {
             Ch4Gear.applyWhetstone(sp);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.8f, 0.9f);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.GRINDSTONE_USE.get(), SoundSource.PLAYERS, 0.8f, 0.9f);
             player.getCooldowns().addCooldown(this, 40);
             if (!player.isCreative()) {
                 stack.shrink(1);

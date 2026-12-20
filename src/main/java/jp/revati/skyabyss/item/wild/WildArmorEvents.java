@@ -193,7 +193,7 @@ public final class WildArmorEvents {
             for (LivingEntity e : foes(level, p, shock.p(0))) {
                 WildGearEvents.proc(level, p, e, (float) shock.p(1), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE));
             }
-            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.GENERIC_SMALL_FALL, SoundSource.PLAYERS, 1.0f, 0.6f);
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_SMALL_FALL.get(), SoundSource.PLAYERS, 1.0f, 0.6f);
         }
         if (source.getEntity() instanceof LivingEntity a && a != p) {
             // 打たれるとマナ (塩の涙の耳飾り)
@@ -263,7 +263,7 @@ public final class WildArmorEvents {
         p.hurtMarked = true;
         ServerLevel level = p.serverLevel();
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY() + 1.6, p.getZ(), 16, 0.2, 0.6, 0.2, 0.02);
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 1.0f, 0.7f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.LEASH_KNOT_BREAK.get(), SoundSource.PLAYERS, 1.0f, 0.7f);
     }
 
     @SubscribeEvent
@@ -278,7 +278,7 @@ public final class WildArmorEvents {
         if (f != null && p.getHealth() < p.getMaxHealth() * f.p(0) && p.getPersistentData().getLong(LAST_STAND) <= now) {
             p.getPersistentData().putLong(LAST_STAND, now + f.ticks(2));
             p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, f.ticks(1), 1, true, true));
-            p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1.0f, 0.6f);
+            p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1.0f, 0.6f);
         }
     }
 
@@ -320,7 +320,7 @@ public final class WildArmorEvents {
                 e.push(d.x, 0.35, d.z);
                 e.hurtMarked = true;
             }
-            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.8f, 0.5f);
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.PLAYERS, 0.8f, 0.5f);
         }
         Fx horn = find(fx, Kind.HORN);
         if (horn != null && p.getPersistentData().getLong(HORN) <= now) {
@@ -328,7 +328,7 @@ public final class WildArmorEvents {
             for (Player ally : WildGearEvents.withSelf(level, p, horn.p(0))) {
                 ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, horn.ticks(1), 0, true, true));
             }
-            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(0).value(), SoundSource.PLAYERS, 1.0f, 0.8f);
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.GOAT_HORN.get(), SoundSource.PLAYERS, 1.0f, 0.8f);
         }
     }
 

@@ -174,7 +174,7 @@ public class RecordsScreen extends Screen {
                     page = i;
                     rows.setScroll(0);
                     Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-                            net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
+                            jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.2f, 0.4f));
                     return true;
                 }
             }

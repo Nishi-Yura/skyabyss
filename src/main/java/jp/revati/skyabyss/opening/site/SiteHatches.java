@@ -149,7 +149,7 @@ public final class SiteHatches {
             }
         }
         level.setBlock(pos, st.setValue(TrapDoorBlock.OPEN, false), Block.UPDATE_ALL);
-        level.playSound(null, pos, SoundEvents.WOODEN_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.8f, 1f);
+        level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.WOODEN_TRAPDOOR_CLOSE.get(), SoundSource.BLOCKS, 0.8f, 1f);
         return true;
     }
 

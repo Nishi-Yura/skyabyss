@@ -215,8 +215,8 @@ public final class EmberValves extends EmberRoom {
         moves++;
         draw(ctx);
         BlockPos w = ctx.local(VX[i], 3, VALVE_Z);
-        ctx.level().playSound(null, w, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1f, 0.6f + 0.1f * needle[i]);
-        ctx.level().playSound(null, w, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.6f, 0.8f);
+        ctx.level().playSound(null, w, jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.BLOCKS, 1f, 0.6f + 0.1f * needle[i]);
+        ctx.level().playSound(null, w, jp.revati.skyabyss.registry.SeSounds.LAVA_POP.get(), SoundSource.BLOCKS, 0.6f, 0.8f);
         particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), w.getX() + 0.5, w.getY() + 1, w.getZ() + 0.5, 6, 0.3, 0.02);
         if (equal()) {
             done = true;
@@ -224,7 +224,7 @@ public final class EmberValves extends EmberRoom {
             for (int k = 0; k < 4; k++) {
                 particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), ctx.origin().getX() + VX[k] + 0.5, ctx.origin().getY() + needle[k] + 1.5, ctx.origin().getZ() - HZ + 1.5, 8, 0.4, 0.1);
             }
-            ctx.level().playSound(null, ctx.local(0, 2, -HZ), SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.5f, 0.7f);
+            ctx.level().playSound(null, ctx.local(0, 2, -HZ), jp.revati.skyabyss.registry.SeSounds.BLASTFURNACE_FIRE_CRACKLE.get(), SoundSource.BLOCKS, 1.5f, 0.7f);
             bar(ctx, Component.translatable("raid.skyabyss.ER5.done"));
         }
     }

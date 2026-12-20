@@ -117,7 +117,7 @@ public final class AbyssMarks {
         }
         BlockPos m = AbyssBuild.mark("mark_" + key);
         if (m != null) {
-            level.playSound(null, m, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1f, 0.8f);
+            level.playSound(null, m, jp.revati.skyabyss.registry.SeSounds.RESPAWN_ANCHOR_CHARGE.get(), SoundSource.BLOCKS, 1f, 0.8f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), m.getX() + 0.5, m.getY() + 1.1, m.getZ() + 0.5, 20, 0.3, 0.3, 0.3, 0.02);
         }
         openShortcut(level, layer, i);
@@ -178,7 +178,7 @@ public final class AbyssMarks {
         if (first) {
             BlockPos a = AbyssBuild.mark(key + "_a");
             if (a != null) {
-                level.playSound(null, a, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.2f, 0.7f);
+                level.playSound(null, a, jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get(), SoundSource.BLOCKS, 1.2f, 0.7f);
             }
         }
     }
@@ -269,10 +269,10 @@ public final class AbyssMarks {
         }
         if (!canPassGate(p, layer)) {
             closedHint(p, layer);
-            p.serverLevel().playSound(null, g, SoundEvents.STONE_BUTTON_CLICK_OFF, SoundSource.BLOCKS, 0.8f, 0.6f);
+            p.serverLevel().playSound(null, g, jp.revati.skyabyss.registry.SeSounds.STONE_BUTTON_CLICK_OFF.get(), SoundSource.BLOCKS, 0.8f, 0.6f);
             return false;
         }
-        p.serverLevel().playSound(null, g, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 1f, 0.7f);
+        p.serverLevel().playSound(null, g, jp.revati.skyabyss.registry.SeSounds.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.BLOCKS, 1f, 0.7f);
         go(p, "gate_" + layer + "_in", "message.skyabyss.abyss_v2.gate_open");
         return true;
     }
@@ -396,9 +396,9 @@ public final class AbyssMarks {
                 }
             }
         }
-        level.playSound(null, g, open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 1.4f, 0.6f);
+        level.playSound(null, g, open ? jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get() : jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_CLOSE.get(), SoundSource.BLOCKS, 1.4f, 0.6f);
         if (open) {
-            level.playSound(null, g, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1f, 0.7f);
+            level.playSound(null, g, jp.revati.skyabyss.registry.SeSounds.RESPAWN_ANCHOR_CHARGE.get(), SoundSource.BLOCKS, 1f, 0.7f);
         }
     }
 

@@ -106,7 +106,7 @@ public final class Ch2Gear {
                     ArmorItem.Type.BOOTS, ARMOR_DEFENSE[3],
                     ArmorItem.Type.BODY, 7)),
             9,
-            SoundEvents.ARMOR_EQUIP_TURTLE,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_TURTLE,
             () -> Ingredient.of(Ch2Gear.SALT_CRYSTAL.get()),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "tide_wader"))),
             ARMOR_TOUGHNESS,
@@ -260,7 +260,7 @@ public final class Ch2Gear {
         if (player.level() instanceof ServerLevel level) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 14, 0.3, 0.3, 0.3, 0.02);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 6, 0.25, 0.25, 0.25, 0.05);
-            level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 0.5f, 1.6f);
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), SoundSource.PLAYERS, 0.5f, 1.6f);
         }
     }
 

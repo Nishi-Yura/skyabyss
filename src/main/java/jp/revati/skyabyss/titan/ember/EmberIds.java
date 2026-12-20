@@ -99,7 +99,7 @@ public final class EmberIds {
             "ember_cinder_blade", "ember_ash_knife", "ember_kiln_staff", "ember_flare_bow", "ember_censer_bell_staff");
     // 天の鍵の欠片は共通の ModItems.SKY_KEY_FRAGMENT (四つ目)。天の鍵は story.SkyKey がそろえる (14 の 4章)
 
-    // ================================================================ 音 (SoundEvent の名前。assets/skyabyss/sounds.json の鍵も同じ。音の絵は tools/gen/sound/gen_ember_sounds.py → A)
+    // ================================================================ 音 (SoundEvent の名前。assets/skyabyss/sounds.json の鍵も同じ。音の絵は tools/gen/lumina (lumina-sfx) → A)
     // 0 骨組み (熱)
     public static final String SOUND_HEAT_WARN = "ember_heat_warn";         // 熱 85 を超えた (一度)
     public static final String SOUND_SCORCH = "ember_scorch";               // 焦げの傷

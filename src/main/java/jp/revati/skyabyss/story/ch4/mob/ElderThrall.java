@@ -326,7 +326,7 @@ public class ElderThrall extends AshThrall {
                         .target(t).startSound(Ch4Setup.ELDER_RAKE.get(), 1.2f, 1.0f)
                         .victims(mob::canHit)
                         .onImpact(lvl -> {
-                            lvl.playSound(null, cx, mob.getY(), cz, net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.2f, 0.5f);
+                            lvl.playSound(null, cx, mob.getY(), cz, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), SoundSource.HOSTILE, 1.2f, 0.5f);
                         })
                         .onHit((lvl, player) -> player.hurt(mob.attackSource(), RAKE_DAMAGE))
                         .start();

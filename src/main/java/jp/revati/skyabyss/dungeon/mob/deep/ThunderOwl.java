@@ -26,7 +26,7 @@ public class ThunderOwl extends DungeonBoss {
     private int lastStrike = -80;
 
     public ThunderOwl(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "thunder_owl", () -> SoundEvents.PARROT_AMBIENT, () -> SoundEvents.PARROT_HURT, () -> SoundEvents.PARROT_DEATH,
+        super(type, level, "thunder_owl", () -> jp.revati.skyabyss.registry.SeSounds.PARROT_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.PARROT_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.PARROT_DEATH.get(),
                 "dive", "gust", "strike", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
@@ -89,7 +89,7 @@ public class ThunderOwl extends DungeonBoss {
             move = STRIKE;
             lastStrike = tickCount;
             volley(target, "strike", STRIKE_WARN, 2, 2.2, 1.0f, Blocks.PACKED_ICE.defaultBlockState());
-            server().playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, net.minecraft.sounds.SoundSource.HOSTILE, 1.0f, 1.4f);
+            server().playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), net.minecraft.sounds.SoundSource.HOSTILE, 1.0f, 1.4f);
             return;
         }
         // 羽ばたきの風は 7.5 まで: 届かない所の獲物には撃たない (撃つと空振りのあいだ飛びかかりが遅れていた)

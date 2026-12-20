@@ -63,7 +63,7 @@ public final class RiftPuzzles {
         give(p, new ItemStack(ValleyBlocks.STAR_LAMP.get()), StarLampItem.carries(p));
         give(p, new ItemStack(FieldBlocks.MOON_HOURGLASS.get()), MoonHourglassItem.carries(p));
         Notice.narrate(p, "message.skyabyss.moon.pool.rift");
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.2f, 0.8f);
+        level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.2f, 0.8f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 24, 0.6, 1.2, 0.6, 0.08);
         Quests.signal(p, POOL);
     }
@@ -87,7 +87,7 @@ public final class RiftPuzzles {
         if (site == null) {
             return;
         }
-        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.5f, 0.6f);
+        level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.5f, 0.6f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 24, 0.3, 1.2, 0.3, 0.04);
         Notice.narrate(p, "message.skyabyss.moon.rift_shard." + site);
         Quests.signal(p, SHARD + site);
@@ -103,10 +103,10 @@ public final class RiftPuzzles {
         boolean down = pos.getY() > MoonRift.mark("arena_entry").getY() + 6;
         if (down && !mayCross(p)) {
             Notice.hint(p, stage(p) < stageIndex("shards") ? "message.skyabyss.moon.rift_gate.sealed" : "message.skyabyss.moon.rift_gate.need_shards");
-            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1f, 0.5f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), SoundSource.BLOCKS, 1f, 0.5f);
             return;
         }
-        level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.2f, 1.4f);
+        level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.BLOCKS, 1.2f, 1.4f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1, p.getZ(), 24, 0.4, 0.8, 0.4, 0.05);
         if (down) {
             BlockPos to = MoonRift.mark("arena_entry");

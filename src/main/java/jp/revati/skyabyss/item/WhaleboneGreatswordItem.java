@@ -42,7 +42,7 @@ public class WhaleboneGreatswordItem extends SwordItem implements ModGear {
         if (attacker.level() instanceof ServerLevel level) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                     target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ(), 14, 0.3, 0.3, 0.3, 0.1);
-            level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.BONE_BLOCK_BREAK, SoundSource.PLAYERS, 1f, 0.6f);
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1f, 0.6f);
         }
         return super.hurtEnemy(stack, target, attacker);
     }

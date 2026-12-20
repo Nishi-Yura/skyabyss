@@ -22,7 +22,7 @@ public class CrystalEye extends DungeonFloater {
     public static final double MAX_RANGE = 14;
 
     public CrystalEye(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "crystal_eye", () -> SoundEvents.AMETHYST_BLOCK_CHIME, () -> SoundEvents.AMETHYST_BLOCK_HIT, () -> SoundEvents.AMETHYST_BLOCK_BREAK,
+        super(type, level, "crystal_eye", () -> jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), () -> jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), () -> jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_BREAK.get(),
                 2.2, 0.06, 5.0, 9.0, "gaze", "hurt", "death", "notice", "fidget");
     }
 
@@ -43,10 +43,10 @@ public class CrystalEye extends DungeonFloater {
         Vec3 at = target.position();
         Telegraph.in(server(), TelegraphShape.circle(at.x, at.z, RADIUS)).prop(PropFx.rise("lightning"))
                 .floor(at.y).warn(WARN).danger().owner(this).target(target)
-                .startSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1f, 1.4f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), 1f, 1.4f)
                 .victims(this::canHit)
                 .onImpact(server -> {
-                    server.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 0.8f, 1.4f);
+                    server.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.HOSTILE, 0.8f, 1.4f);
                 })
                 .onHit((server, player) -> player.hurt(attackSource(), damage() * 1.2f))
                 .start();

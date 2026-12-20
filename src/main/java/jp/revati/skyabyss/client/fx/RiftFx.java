@@ -152,8 +152,8 @@ public final class RiftFx {
         flat = flat.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : flat.normalize();
         Vec3 at = eye.add(flat.scale(3.2)).add(0, 0.1, 0);
         RIFTS.add(new Rift(themeId, now(0), at, 3.4, 1.15, 0, true));
-        mc.level.playLocalSound(at.x, at.y, at.z, SoundEvents.PORTAL_TRIGGER, SoundSource.AMBIENT, 0.28f, 1.5f, false);
-        mc.level.playLocalSound(at.x, at.y, at.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.AMBIENT, 0.9f, 0.5f, false);
+        mc.level.playLocalSound(at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.PORTAL_TRIGGER.get(), SoundSource.AMBIENT, 0.28f, 1.5f, false);
+        mc.level.playLocalSound(at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.AMBIENT, 0.9f, 0.5f, false);
     }
 
     // 領域の宣言: 部屋の中心の上に、宣言の長さだけ開く (DomainClient の START から)

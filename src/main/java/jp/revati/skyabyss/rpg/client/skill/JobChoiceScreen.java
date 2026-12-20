@@ -138,11 +138,11 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         if (!armed) {
             armed = true;
             armedTicks = ARM_TICKS;
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.4f, 0.6f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.4f, 0.6f));
             return;
         }
         PacketDistributor.sendToServer(new JobChoosePayload(picked.id));
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.6f, 0.5f));
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), 1.6f, 0.5f));
         decidedAt = clock();
         armed = false;
         liftV[picked.ordinal()] += 0.2f;
@@ -156,7 +156,7 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         pick(j);
         liftV[i] += 0.12f;
         // 板の絵柄では、職ごとに高さの違う小さな澄んだ音
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 0.8f + i * 0.09f, 0.55f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), 0.8f + i * 0.09f, 0.55f));
     }
 
     @Override
@@ -337,7 +337,7 @@ public class JobChoiceScreen extends Screen implements jp.revati.skyabyss.client
         int mouseY = (int) Math.floor(fit.y(screenY));
         int hover = decidedAt > 0 ? -1 : cardAt(mouseX, mouseY);
         if (hover != lastHover && hover >= 0) {
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
         }
         lastHover = hover;
         stepLift(hover);

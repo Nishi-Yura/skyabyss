@@ -115,7 +115,7 @@ public final class AbyssSurvivors {
         boolean first = LayerData.get(p.server).set(p.getUUID(), "read:journal_" + key);
         Notice.narrate(p, "message.skyabyss.abyss_v2.journal." + key + "_1");
         LayerFights.later(p.server, 70, () -> Notice.narrate(p, "message.skyabyss.abyss_v2.journal." + key + "_2"));
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 0.9f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), SoundSource.PLAYERS, 1f, 0.9f);
         Quests.signalWithParty(p.serverLevel(), List.of(p), "abyss_journal_" + key);
         return first;
     }

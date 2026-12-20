@@ -366,13 +366,13 @@ public final class WildGearEvents {
                     if (count(pd, w, (int) f.p(0))) {
                         proc(level, player, target, (float) (attack * f.p(1)), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD));
                         target.igniteForTicks(f.ticks(2));
-                        sound(level, target, SoundEvents.EVOKER_FANGS_ATTACK, 0.8f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.EVOKER_FANGS_ATTACK.get(), 0.8f);
                     }
                 }
                 case EVERY_N_QUAKE -> {
                     if (count(pd, w, (int) f.p(0))) {
                         area(level, player, target.position(), f.p(2), (float) (attack * f.p(1)), target, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE));
-                        sound(level, target, SoundEvents.ANVIL_LAND, 0.5f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), 0.5f);
                     }
                 }
                 case EVERY_N_ASHRAIN -> {
@@ -397,7 +397,7 @@ public final class WildGearEvents {
                             proc(level, player, e, (float) (attack * f.p(1)), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW));
                             e.igniteForTicks(f.ticks(3));
                         }
-                        sound(level, target, SoundEvents.FIREWORK_ROCKET_BLAST, 1.0f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.FIREWORK_ROCKET_BLAST.get(), 1.0f);
                     }
                 }
                 case HEAT_STACK -> {
@@ -406,7 +406,7 @@ public final class WildGearEvents {
                         n = 0;
                         area(level, player, target.position(), f.p(2), (float) (attack * f.p(1)), null, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW));
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY(0.5), target.getZ(), 1, 0, 0, 0, 0);
-                        sound(level, target, SoundEvents.FIRECHARGE_USE, 1.0f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), 1.0f);
                     } else {
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY(0.6), player.getZ(), n * 2, 0.3, 0.3, 0.3, 0.01);
                     }
@@ -446,7 +446,7 @@ public final class WildGearEvents {
                         n = 0;
                         area(level, player, target.position(), f.p(2), (float) (attack * f.p(1)), null, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW));
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY() + 2, target.getZ(), 24, 2, 1, 2, 0.05);
-                        sound(level, target, SoundEvents.AMETHYST_CLUSTER_BREAK, 1.2f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), 1.2f);
                     }
                     pd.putInt(STARS, n);
                 }
@@ -473,7 +473,7 @@ public final class WildGearEvents {
                             n = 0;
                             next(pd, 1.0, now);
                             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 2.1, player.getZ(), 3, 0.3, 0.1, 0.3, 0.0);
-                            sound(level, player, SoundEvents.WARDEN_HEARTBEAT, 1.0f);
+                            sound(level, player, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), 1.0f);
                         }
                         pd.putInt(BEATS, n);
                     }
@@ -522,7 +522,7 @@ public final class WildGearEvents {
                     if (player.fallDistance > 1.0f && !player.onGround()) {
                         m *= 1 + f.p(0);
                         area(level, player, target.position(), f.p(2), (float) (attack * f.p(1)), target, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE));
-                        sound(level, target, SoundEvents.MACE_SMASH_GROUND_HEAVY, 1.0f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.MACE_SMASH_GROUND_HEAVY.get(), 1.0f);
                     }
                 }
                 case TEAM_HEAL_ON_HIT -> {
@@ -560,7 +560,7 @@ public final class WildGearEvents {
                         for (Player ally : withSelf(level, player, f.p(1))) {
                             ally.heal((float) f.p(3));
                         }
-                        sound(level, player, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 2.0f);
+                        sound(level, player, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASEDRUM.value(), 2.0f);
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 2.2, player.getZ(), 8, 1.0, 0.3, 1.0, 0.5);
                     }
                 }
@@ -577,7 +577,7 @@ public final class WildGearEvents {
                         for (Player ally : withSelf(level, player, f.p(1))) {
                             ally.heal((float) f.p(4));
                         }
-                        sound(level, player, SoundEvents.BELL_RESONATE, 0.6f);
+                        sound(level, player, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), 0.6f);
                     }
                 }
                 case STAR_FRUIT -> {
@@ -587,7 +587,7 @@ public final class WildGearEvents {
                             buff(ally, BUFF, BUFF_AMT, f.p(2), now + f.ticks(3));
                             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), ally.getX(), ally.getY() + 2, ally.getZ(), 6, 0.3, 0.2, 0.3, 0.02);
                         }
-                        sound(level, player, SoundEvents.AMETHYST_BLOCK_CHIME, 1.4f);
+                        sound(level, player, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), 1.4f);
                     }
                 }
                 case HYMN -> {
@@ -596,7 +596,7 @@ public final class WildGearEvents {
                             buff(ally, HYMN, HYMN_AMT, f.p(1), now + f.ticks(2));
                             effect(ally, MobEffects.REGENERATION, f.ticks(2), 1);
                         }
-                        sound(level, player, SoundEvents.BELL_BLOCK, 1.6f);
+                        sound(level, player, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), 1.6f);
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 2.5, player.getZ(), 20, 1.5, 0.3, 1.5, 0.02);
                     }
                 }
@@ -703,7 +703,7 @@ public final class WildGearEvents {
                         }
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY(0.5), target.getZ(), 1, 0, 0, 0, 0);
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), target.getX(), target.getY(0.5), target.getZ(), 10, 0.6, 0.4, 0.6, 0.1);
-                        sound(level, target, SoundEvents.FIRECHARGE_USE, 0.9f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), 0.9f);
                     }
                 }
                 case HANG -> {
@@ -754,7 +754,7 @@ public final class WildGearEvents {
                 }
             }
         }
-        sound(level, p, SoundEvents.BEACON_POWER_SELECT, 1.6f);
+        sound(level, p, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), 1.6f);
     }
 
     // 分かれる矢 (元の矢と同じ種類・同じ傷の share)
@@ -800,7 +800,7 @@ public final class WildGearEvents {
                 }
                 case KILL_BLAST -> {
                     area(level, player, dead.position(), f.p(1), (float) (attack * f.p(0)), dead, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE));
-                    sound(level, dead, SoundEvents.GENERIC_EXPLODE.value(), 0.6f);
+                    sound(level, dead, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), 0.6f);
                 }
                 case MOVE_RAMP -> {
                     player.getPersistentData().putLong(MOVE_KILL, now + 60);
@@ -963,12 +963,12 @@ public final class WildGearEvents {
                         proc(level, player, target, d.damage(), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW));
                         target.igniteForTicks(80);
                         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), target.getX(), target.getY(0.6), target.getZ(), 4, 0.2, 0.2, 0.2, 0.05);
-                        sound(level, target, SoundEvents.FIRECHARGE_USE, 1.6f);
+                        sound(level, target, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), 1.6f);
                     }
                     case LOOK_MIRROR -> {
                         if (d.damage() > 0) {
                             proc(level, player, target, d.damage(), jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW));
-                            sound(level, target, SoundEvents.AMETHYST_BLOCK_HIT, 1.4f);
+                            sound(level, target, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), 1.4f);
                         }
                     }
                     default -> proc(level, player, target, d.damage(), d.look() == LOOK_VENOM ? jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW) : jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD));
@@ -1125,7 +1125,7 @@ public final class WildGearEvents {
             mob.setTarget(null);
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), target.getX(), target.getY(1.0), target.getZ(), 14, 0.2, 0.3, 0.2, 0.02);
-        sound(level, target, SoundEvents.CANDLE_EXTINGUISH, 1.0f);
+        sound(level, target, jp.revati.skyabyss.registry.SeSounds.CANDLE_EXTINGUISH.get(), 1.0f);
     }
 
     static void dot(ServerLevel level, Player player, LivingEntity target, float total, int ticks) {
@@ -1194,7 +1194,7 @@ public final class WildGearEvents {
                 }
             }
         }
-        sound(level, player, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 1.3f);
+        sound(level, player, jp.revati.skyabyss.registry.SeSounds.BREEZE_WIND_CHARGE_BURST.value(), 1.3f);
     }
 
     static void cone(ServerLevel level, Player player, double range, float damage) {
@@ -1209,7 +1209,7 @@ public final class WildGearEvents {
             Vec3 at = player.getEyePosition().add(dir.scale(i));
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y - 0.3, at.z, 4, 0.3 * i * 0.3, 0.2, 0.3 * i * 0.3, 0.02);
         }
-        sound(level, player, SoundEvents.BLAZE_SHOOT, 1.4f);
+        sound(level, player, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), 1.4f);
     }
 
     // 相手の後ろへ続く直線の敵 n 体に damage (貫くたび +step)
@@ -1292,7 +1292,7 @@ public final class WildGearEvents {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + i * 0.6, at.z, 3, 0.08, 0.2, 0.08, 0.02);
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 1, at.z, 1, 0, 0, 0, 0);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35f, 1.6f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35f, 1.6f);
     }
 
     static void pull(Player player, LivingEntity target, double blocks, boolean boss) {

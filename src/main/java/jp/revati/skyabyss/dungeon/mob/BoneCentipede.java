@@ -69,7 +69,7 @@ public class BoneCentipede extends DungeonBoss {
     private boolean chained;
 
     public BoneCentipede(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_centipede", () -> SoundEvents.SILVERFISH_AMBIENT, () -> SoundEvents.SILVERFISH_HURT, () -> SoundEvents.RAVAGER_DEATH,
+        super(type, level, "bone_centipede", () -> jp.revati.skyabyss.registry.SeSounds.SILVERFISH_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SILVERFISH_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_DEATH.get(),
                 "bite", "combo", "sweep", "spit", "burrow", "emerge", "erupt", "roar", "scream", "intro", "hurt", "death", "notice", "fidget");
         body.reserveIds(this::setId);
     }
@@ -184,7 +184,7 @@ public class BoneCentipede extends DungeonBoss {
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 0.8f))
                     .start();
         }
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.SKELETON_SHOOT, SoundSource.HOSTILE, 1.6f, 0.5f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SKELETON_SHOOT.get(), SoundSource.HOSTILE, 1.6f, 0.5f);
     }
 
     // 潜る (床へ潜り、掘り穴か人の足もとから出て突進する)
@@ -195,7 +195,7 @@ public class BoneCentipede extends DungeonBoss {
         erupt = holes.isEmpty() || random.nextFloat() < (phase2 ? 0.55f : 0.35f);
         begin(target, "burrow");
         cue("bone_centipede", "burrow", BURROW_DOWN + BURROW_HIDDEN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 2f, 0.5f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ROOTED_DIRT_BREAK.get(), SoundSource.HOSTILE, 2f, 0.5f);
     }
 
     // つっかえたら潜って出直す (地を蹴って移る代わり)
@@ -214,7 +214,7 @@ public class BoneCentipede extends DungeonBoss {
         lastRocks = tickCount;
         begin(target, "roar");
         cue("bone_centipede", "rocks", ROCKS_WARN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2f, 0.6f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 2f, 0.6f);
         java.util.List<Vec3> spots = new java.util.ArrayList<>();
         for (ServerPlayer p : server().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(28), this::canHit)) {
             spots.add(p.position());
@@ -229,7 +229,7 @@ public class BoneCentipede extends DungeonBoss {
                     .floor(getY()).warn(ROCKS_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, s.x, getY(), s.z, SoundEvents.DRIPSTONE_BLOCK_BREAK, SoundSource.HOSTILE, 1.4f, 0.6f);
+                        server.playSound(null, s.x, getY(), s.z, jp.revati.skyabyss.registry.SeSounds.DRIPSTONE_BLOCK_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
                     })
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 0.9f))
                     .start();
@@ -250,7 +250,7 @@ public class BoneCentipede extends DungeonBoss {
         Telegraph.in(server(), TelegraphShape.cone(getX(), getZ(), Telegraph.angleOf(f), BITE_RANGE, Math.toRadians(55)))
                 .floor(getY()).warn(warn).danger().owner(this).target(target)
                 .victims(this::canHit)
-                .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 1.6f, 0.6f))
+                .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_FANGS_ATTACK.get(), SoundSource.HOSTILE, 1.6f, 0.6f))
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage() * dmg);
                     player.knockback(0.7, -f.x, -f.z);
@@ -266,7 +266,7 @@ public class BoneCentipede extends DungeonBoss {
                 .floor(getY()).warn(warn).danger().owner(this).target(target)
                 .victims(this::canHit)
                 .onImpact(server -> {
-                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.3f, 0.55f);
+                    server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.3f, 0.55f);
                 })
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage() * dmg);
@@ -338,7 +338,7 @@ public class BoneCentipede extends DungeonBoss {
             setInvisible(false);
             setInvulnerable(false);
             server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), getY() + 1, getZ(), 24, 1.4, 0.8, 1.4, 0.15);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.4f, 1.3f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.WARDEN_EMERGE.get(), SoundSource.HOSTILE, 1.4f, 1.3f);
             // 床を割って出る: まわりに骨の棘が突き出る
             for (int k = 0; k < 6; k++) {
                 double a = k * Math.PI / 3 + 0.2;
@@ -349,7 +349,7 @@ public class BoneCentipede extends DungeonBoss {
                 move = ERUPT;
                 playAction("erupt");
                 cue("bone_centipede", "erupt", ERUPT_SLAM);
-                server().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.2f, 0.5f);
+                server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 2.2f, 0.5f);
                 if (target != null && target.isAlive()) {
                     lockYawToward(target);
                     slamLine(target, ERUPT_SLAM, 13, 1.4f);
@@ -357,7 +357,7 @@ public class BoneCentipede extends DungeonBoss {
             } else if (!holes.isEmpty() && target != null && target.isAlive()) {
                 // 掘り穴から人へ突進 (RegionBoss.charge: 帯の予告のあと走る)
                 cue("bone_centipede", "charge", CHARGE_WARN);
-                charge(target, CHARGE, "emerge", CHARGE_WARN, CHARGE_LENGTH, 1.6, 0.9, () -> SoundEvents.RAVAGER_ROAR);
+                charge(target, CHARGE, "emerge", CHARGE_WARN, CHARGE_LENGTH, 1.6, 0.9, () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get());
             } else {
                 playAction("emerge");
             }

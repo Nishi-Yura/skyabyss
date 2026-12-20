@@ -72,8 +72,8 @@ public final class TownCellar {
             }
         }
         if (loud) {
-            level.playSound(null, gap, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1f, 0.6f);
-            level.playSound(null, gap, SoundEvents.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 1f, 0.5f);
+            level.playSound(null, gap, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.BLOCKS, 1f, 0.6f);
+            level.playSound(null, gap, jp.revati.skyabyss.registry.SeSounds.SOUL_ESCAPE.value(), SoundSource.AMBIENT, 1f, 0.5f);
         }
         return true;
     }

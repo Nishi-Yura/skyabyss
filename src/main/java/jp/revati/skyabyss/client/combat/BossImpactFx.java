@@ -30,21 +30,21 @@ public final class BossImpactFx {
         String path = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
         if (path.startsWith("tower_")) {
             AttackFx.burst(level, d, FxParticles.Element.MOON, 1f);
-            level.playLocalSound(cx, y0, cz, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 1.2f, 0.6f, false);
+            level.playLocalSound(cx, y0, cz, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.HOSTILE, 1.2f, 0.6f, false);
             return true;
         }
         switch (PaperCutLayer.style(le)) {
             case KING -> {
                 AttackFx.burst(level, d, FxParticles.Element.PAPER, 1f);
-                level.playLocalSound(cx, y0, cz, SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 1.0f, 0.6f, false);
+                level.playLocalSound(cx, y0, cz, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.HOSTILE, 1.0f, 0.6f, false);
             }
             case WARDEN -> {
                 AttackFx.burst(level, d, FxParticles.Element.ABYSS, 1f);
-                level.playLocalSound(cx, y0, cz, SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 1.0f, 0.7f, false);
+                level.playLocalSound(cx, y0, cz, jp.revati.skyabyss.registry.SeSounds.CHAIN_BREAK.get(), SoundSource.HOSTILE, 1.0f, 0.7f, false);
             }
             case FOUNDER -> {
                 AttackFx.burst(level, d, FxParticles.Element.PAPER, 1f);
-                level.playLocalSound(cx, y0, cz, SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 0.8f, 1.3f, false);
+                level.playLocalSound(cx, y0, cz, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.HOSTILE, 0.8f, 1.3f, false);
             }
             case LORD -> AttackFx.burst(level, d, FxParticles.Element.ABYSS, 1f);
             case MOON -> AttackFx.burst(level, d, FxParticles.Element.MOON, 1f);

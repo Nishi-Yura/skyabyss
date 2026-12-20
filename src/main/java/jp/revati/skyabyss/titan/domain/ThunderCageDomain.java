@@ -50,7 +50,7 @@ public final class ThunderCageDomain extends HeartDomain {
 
     @Override
     protected void onDeclare(ServerLevel level) {
-        level.playSound(null, cx, floorY + 4, cz, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 4f, 0.9f);
+        level.playSound(null, cx, floorY + 4, cz, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), SoundSource.HOSTILE, 4f, 0.9f);
     }
 
     @Override
@@ -112,7 +112,7 @@ public final class ThunderCageDomain extends HeartDomain {
                     .reach(REACH)
                     .onImpact(s -> {
                         if (sounds) {
-                            s.playSound(null, cx, floorY + 3, cz, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.6f, 1.4f);
+                            s.playSound(null, cx, floorY + 3, cz, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.HOSTILE, 1.6f, 1.4f);
                         }
                     })
                     .onHit((s, p) -> striker.accept(p, DAMAGE))
@@ -129,7 +129,7 @@ public final class ThunderCageDomain extends HeartDomain {
 
     @Override
     protected void onEnd(ServerLevel level, boolean shattered) {
-        level.playSound(null, cx, floorY + 3, cz, shattered ? SoundEvents.LIGHTNING_BOLT_IMPACT : SoundEvents.BEACON_DEACTIVATE,
+        level.playSound(null, cx, floorY + 3, cz, shattered ? jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get() : jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(),
                 SoundSource.HOSTILE, 3f, shattered ? 1.2f : 1.4f);
         if (shattered) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), cx, floorY + 3, cz, 24, 3, 1.5, 3, 0.4);
@@ -231,7 +231,7 @@ public final class ThunderCageDomain extends HeartDomain {
         if (chargeStart < 0) {
             if (t >= readyAt) {
                 chargeStart = t;
-                tone(level, n.pos, SoundEvents.BEACON_POWER_SELECT, 3.0f, 1.8f);
+                tone(level, n.pos, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), 3.0f, 1.8f);
                 tell(level, "message.skyabyss.domain.thunder_cage.charging");
             }
             return;
@@ -242,13 +242,13 @@ public final class ThunderCageDomain extends HeartDomain {
             ring(level, n.pos, ROD_RADIUS, k > chargeTicks() - TELE_WARN ? jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW) : jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 12);
         }
         if (k % 20 == 0) {
-            tone(level, n.pos, SoundEvents.LIGHTNING_BOLT_THUNDER, 0.5f + k / 200f, 1.8f);
+            tone(level, n.pos, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), 0.5f + k / 200f, 1.8f);
         }
         if (k == chargeTicks() - TELE_WARN) {
             double x = n.pos.x;
             double z = n.pos.z;
             pending = tg(level, TelegraphShape.circle(x, z, ROD_RADIUS), TELE_WARN).look(jp.revati.skyabyss.combat.AttackLook.DOMAIN_THUNDER_ROD)
-                    .onImpact(s -> s.playSound(null, x, floorY + 1, z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 2.5f, 1.2f))
+                    .onImpact(s -> s.playSound(null, x, floorY + 1, z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.HOSTILE, 2.5f, 1.2f))
                     .onHit((s, p) -> striker.accept(p, ROD_DAMAGE))
                     .start();
         }
@@ -280,11 +280,11 @@ public final class ThunderCageDomain extends HeartDomain {
             chargeStart = -1;
             stage++;
             readyAt = ticks() + fast(GAP);
-            tone(level, node.pos, SoundEvents.LIGHTNING_BOLT_THUNDER, 1.6f, 1.4f);
+            tone(level, node.pos, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), 1.6f, 1.4f);
             burst(level, node, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 40, 0.6, 0.5);
             tell(level, "message.skyabyss.domain.thunder_cage.grounded", stage, NODES);
         } else {
-            tone(level, node.pos, SoundEvents.NOTE_BLOCK_HAT.value(), 1.0f, 0.8f);
+            tone(level, node.pos, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_HAT.value(), 1.0f, 0.8f);
             tell(level, "message.skyabyss.domain.thunder_cage.idle");
         }
         return true;

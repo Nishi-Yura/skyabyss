@@ -135,8 +135,8 @@ public final class SongStones {
         float pitch = 0.62f + 0.1f * Math.max(1, n);
         for (int i = 0; i < Math.max(1, n); i++) {
             Tasks.later(i * 5, () -> {
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.4f, pitch);
-                level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.5f, pitch * 0.5f);
+                level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.4f, pitch);
+                level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value(), SoundSource.BLOCKS, 0.5f, pitch * 0.5f);
             });
         }
     }

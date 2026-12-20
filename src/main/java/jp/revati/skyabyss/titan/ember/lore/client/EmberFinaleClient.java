@@ -28,8 +28,8 @@ public final class EmberFinaleClient {
         if (mc.level == null) {
             return;
         }
-        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.getOptional(EmberIds.id(EmberIds.SOUND_WORLD_TURN)).orElse(SoundEvents.WARDEN_HEARTBEAT);
-        float pitch = sound == SoundEvents.WARDEN_HEARTBEAT ? 0.5f : 1.0f;
+        SoundEvent sound = BuiltInRegistries.SOUND_EVENT.getOptional(EmberIds.id(EmberIds.SOUND_WORLD_TURN)).orElse(jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get());
+        float pitch = sound == jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get() ? 0.5f : 1.0f;
         mc.getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, 0.9f));
         shakeUntil = mc.level.getGameTime() + SHAKE_TICKS;
     }

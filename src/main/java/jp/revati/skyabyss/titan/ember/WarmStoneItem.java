@@ -65,7 +65,7 @@ public class WarmStoneItem extends Item {
         EmberTitanEntity.RequestResult r = titan.request(sp);
         switch (r) {
             case OK -> {
-                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.5f, 0.6f);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.5f, 0.6f);
                 Notice.narrate(sp, EmberIds.LANG_SURFACE + "stone.asked");
                 for (ServerPlayer other : Players.snapshot(server.players())) {
                     if (other != sp && holds(other)) {

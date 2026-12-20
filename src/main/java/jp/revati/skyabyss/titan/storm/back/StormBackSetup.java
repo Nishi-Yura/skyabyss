@@ -17,7 +17,7 @@ public final class StormBackSetup {
 
     public static final DeferredBlock<StormBlocks.Mirror> MIRROR = BLOCKS.register("feather_mirror",
             () -> new StormBlocks.Mirror(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(-1.0f, 3600000.0f)
-                    .noLootTable().noOcclusion().sound(SoundType.COPPER).lightLevel(s -> 4)));
+                    .noLootTable().noOcclusion().sound(jp.revati.skyabyss.registry.ModSoundTypes.COPPER).lightLevel(s -> 4)));
 
     // 避雷の柱 (台・段の電球・軸・先の針)。壊せない。見た目は データを直接直す（生成スクリプトはない） の専用モデル
     private static BlockBehaviour.Properties fixed(MapColor color, SoundType sound) {
@@ -25,13 +25,13 @@ public final class StormBackSetup {
     }
 
     public static final DeferredBlock<StormBlocks.RodPost> ROD_BASE = BLOCKS.register("storm_rod",
-            () -> new StormBlocks.RodPost(fixed(MapColor.COLOR_ORANGE, SoundType.COPPER), Shapes.or(Block.box(0, 0, 0, 16, 8, 16), Block.box(2, 8, 2, 14, 12, 14), Block.box(5, 12, 5, 11, 16, 11))));
+            () -> new StormBlocks.RodPost(fixed(MapColor.COLOR_ORANGE, jp.revati.skyabyss.registry.ModSoundTypes.COPPER), Shapes.or(Block.box(0, 0, 0, 16, 8, 16), Block.box(2, 8, 2, 14, 12, 14), Block.box(5, 12, 5, 11, 16, 11))));
     public static final DeferredBlock<StormBlocks.RodBulb> ROD_BULB = BLOCKS.register("storm_rod_bulb",
-            () -> new StormBlocks.RodBulb(fixed(MapColor.COLOR_ORANGE, SoundType.COPPER).lightLevel(s -> s.getValue(StormBlocks.RodBulb.LIT) ? 12 : 0)));
+            () -> new StormBlocks.RodBulb(fixed(MapColor.COLOR_ORANGE, jp.revati.skyabyss.registry.ModSoundTypes.COPPER).lightLevel(s -> s.getValue(StormBlocks.RodBulb.LIT) ? 12 : 0)));
     public static final DeferredBlock<StormBlocks.RodPost> ROD_SHAFT = BLOCKS.register("storm_rod_shaft",
-            () -> new StormBlocks.RodPost(fixed(MapColor.COLOR_ORANGE, SoundType.COPPER).lightLevel(s -> 3), Block.box(5, 0, 5, 11, 16, 11)));
+            () -> new StormBlocks.RodPost(fixed(MapColor.COLOR_ORANGE, jp.revati.skyabyss.registry.ModSoundTypes.COPPER).lightLevel(s -> 3), Block.box(5, 0, 5, 11, 16, 11)));
     public static final DeferredBlock<StormBlocks.RodPost> ROD_TIP = BLOCKS.register("storm_rod_tip",
-            () -> new StormBlocks.RodPost(fixed(MapColor.COLOR_ORANGE, SoundType.COPPER).lightLevel(s -> 6), Block.box(6, 0, 6, 10, 16, 10)));
+            () -> new StormBlocks.RodPost(fixed(MapColor.COLOR_ORANGE, jp.revati.skyabyss.registry.ModSoundTypes.COPPER).lightLevel(s -> 6), Block.box(6, 0, 6, 10, 16, 10)));
 
     private StormBackSetup() {
     }

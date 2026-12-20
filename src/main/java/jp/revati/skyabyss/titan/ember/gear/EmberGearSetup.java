@@ -53,7 +53,7 @@ public final class EmberGearSetup {
                     ArmorItem.Type.BOOTS, EmberGear.ARMOR_DEFENSE[3],
                     ArmorItem.Type.BODY, 9)),
             15,
-            SoundEvents.ARMOR_EQUIP_NETHERITE,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_NETHERITE,
             () -> Ingredient.of(SHARD.get()),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "ember"))),
             EmberGear.ARMOR_TOUGHNESS,

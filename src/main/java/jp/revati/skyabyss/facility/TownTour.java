@@ -88,7 +88,7 @@ public final class TownTour {
             jp.revati.skyabyss.mount.MountService.giveWhistle(p);
             Notice.hint(p, "message.skyabyss.tour.whistle");
         }
-        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4f, 1.4f);
+        p.level().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.4f, 1.4f);
         int next = s + 1;
         setStep(p, next);
         if (next >= DONE) {

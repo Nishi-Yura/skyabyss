@@ -16,7 +16,8 @@ public final class MusicTracks {
             "title", "island", "capital", "meadow",
             "town_whale", "town_tide", "town_storm", "town_ember",
             "field_whale", "field_tide", "field_storm", "field_ember",
-            "back", "boss", "heart", "abyss", "moon");
+            "back", "boss", "heart", "abyss", "moon",
+            "dungeon", "tower", "cloudsea", "finale");
 
     // 地上の土地の番号 (ContinentMap。gen_continent.py の REGION_IDS: meadow, start, whale, tide, storm, ember) → 曲
     public static final String[] REGION_TRACKS = {"meadow", "island", "field_whale", "field_tide", "field_storm", "field_ember"};

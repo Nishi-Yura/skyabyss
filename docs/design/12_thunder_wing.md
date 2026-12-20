@@ -728,7 +728,7 @@ ID は `chapter1/*`。自動で記すものは条件が項目の JSON（`data/sk
 | 鉤槍・杖 | 別モデル | 鉤槍 48 箱（骨の柄・銅の鉤・石突き、約 2.5 ブロック）、杖 21 箱 | `geo/gear/` |
 | 雷獣 | A 狼型 | 頭を 1.2 倍、脚は関節の段つき。骨 `root, body, chest, head, jaw, mane, tail, tail_2, tail_3, leg_fl, leg_fl_lo, leg_fr, leg_fr_lo, leg_bl, leg_bl_lo, leg_br, leg_br_lo`。アニメ 16（長さは Java の技の時間と同じ） | `tools/install/install_raiju.py`（元 `tools/rough/thunder_raiju.py`） |
 
-- 音: 巨神 9（`tools/gen/sound/gen_storm_sounds.py`）、敵 18（`tools/gen/mobs/gen_storm_mob_assets.py`）、雷獣 10（`tools/gen/sound/gen_raiju_sounds.py`）、心臓 14（`tools/gen/sound/gen_storm_heart_sounds.py`）。バー `tools/gen/world/gen_storm_heart_bar.py`。
+- 音: 巨神 9（`tools/gen/lumina/`（lumina-sfx））、敵 18（`tools/gen/mobs/gen_storm_mob_assets.py`）、雷獣 10（`tools/gen/lumina/`（lumina-sfx））、心臓 14（`tools/gen/lumina/`（lumina-sfx））。バー `tools/gen/world/gen_storm_heart_bar.py`。
 - 光る画素はどのモデルも 0 でない。
 
 ---

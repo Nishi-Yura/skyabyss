@@ -3,7 +3,10 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_ambient",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/coral_thrall_ambient"
+        "name": "skyabyss:se/main/coral_thrall_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/coral_thrall_ambient_2"
       }
     ]
   },
@@ -11,7 +14,13 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_hurt",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/coral_thrall_hurt"
+        "name": "skyabyss:se/main/coral_thrall_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/coral_thrall_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/coral_thrall_hurt_3"
       }
     ]
   },
@@ -19,7 +28,10 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_death",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/coral_thrall_death"
+        "name": "skyabyss:se/main/coral_thrall_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/coral_thrall_death_2"
       }
     ]
   },
@@ -27,7 +39,10 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_thrust",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/coral_thrall_thrust"
+        "name": "skyabyss:se/main/coral_thrall_thrust_1"
+      },
+      {
+        "name": "skyabyss:se/main/coral_thrall_thrust_2"
       }
     ]
   },
@@ -35,7 +50,7 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_petrify",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/coral_thrall_petrify"
+        "name": "skyabyss:se/main/coral_thrall_petrify_1"
       }
     ]
   },
@@ -43,7 +58,7 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_wake",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/coral_thrall_wake"
+        "name": "skyabyss:se/main/coral_thrall_wake_1"
       }
     ]
   },
@@ -51,7 +66,7 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_stone_tap",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/coral_thrall_stone_tap"
+        "name": "skyabyss:se/main/coral_thrall_stone_tap_1"
       }
     ]
   },
@@ -59,7 +74,10 @@
     "subtitle": "subtitles.skyabyss.reef_scuttler_ambient",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/reef_scuttler_ambient"
+        "name": "skyabyss:se/main/reef_scuttler_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/reef_scuttler_ambient_2"
       }
     ]
   },
@@ -67,7 +85,13 @@
     "subtitle": "subtitles.skyabyss.reef_scuttler_hurt",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/reef_scuttler_hurt"
+        "name": "skyabyss:se/main/reef_scuttler_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/reef_scuttler_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/reef_scuttler_hurt_3"
       }
     ]
   },
@@ -75,14 +99,23 @@
     "subtitle": "subtitles.skyabyss.reef_scuttler_death",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/reef_scuttler_death"
+        "name": "skyabyss:se/main/reef_scuttler_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/reef_scuttler_death_2"
       }
     ]
   },
   "reef_scuttler_step": {
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/reef_scuttler_step"
+        "name": "skyabyss:se/main/reef_scuttler_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/reef_scuttler_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/reef_scuttler_step_3"
       }
     ]
   },
@@ -90,7 +123,7 @@
     "subtitle": "subtitles.skyabyss.reef_scuttler_flip",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/reef_scuttler_flip"
+        "name": "skyabyss:se/main/reef_scuttler_flip_1"
       }
     ]
   },
@@ -98,7 +131,10 @@
     "subtitle": "subtitles.skyabyss.bubble_puffer_ambient",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/bubble_puffer_ambient"
+        "name": "skyabyss:se/main/bubble_puffer_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/bubble_puffer_ambient_2"
       }
     ]
   },
@@ -106,7 +142,13 @@
     "subtitle": "subtitles.skyabyss.bubble_puffer_hurt",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/bubble_puffer_hurt"
+        "name": "skyabyss:se/main/bubble_puffer_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/bubble_puffer_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/bubble_puffer_hurt_3"
       }
     ]
   },
@@ -114,7 +156,10 @@
     "subtitle": "subtitles.skyabyss.bubble_puffer_death",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/bubble_puffer_death"
+        "name": "skyabyss:se/main/bubble_puffer_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/bubble_puffer_death_2"
       }
     ]
   },
@@ -122,7 +167,7 @@
     "subtitle": "subtitles.skyabyss.bubble_puffer_shoot",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/bubble_puffer_shoot"
+        "name": "skyabyss:se/main/bubble_puffer_shoot_1"
       }
     ]
   },
@@ -130,7 +175,7 @@
     "subtitle": "subtitles.skyabyss.bubble_puffer_inflate",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/bubble_puffer_inflate"
+        "name": "skyabyss:se/main/bubble_puffer_inflate_1"
       }
     ]
   },
@@ -138,7 +183,7 @@
     "subtitle": "subtitles.skyabyss.bubble_puffer_deflate",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/bubble_puffer_deflate"
+        "name": "skyabyss:se/main/bubble_puffer_deflate_1"
       }
     ]
   },
@@ -146,7 +191,7 @@
     "subtitle": "subtitles.skyabyss.bubble_pop",
     "sounds": [
       {
-        "name": "skyabyss:tide_mobs/bubble_pop"
+        "name": "skyabyss:se/main/bubble_pop_1"
       }
     ]
   },
@@ -154,7 +199,7 @@
     "subtitle": "subtitles.skyabyss.sky_wingbeat",
     "sounds": [
       {
-        "name": "skyabyss:sky/wingbeat"
+        "name": "skyabyss:se/main/sky_wingbeat_1"
       }
     ]
   },
@@ -162,7 +207,7 @@
     "subtitle": "subtitles.skyabyss.sky_drone",
     "sounds": [
       {
-        "name": "skyabyss:sky/drone",
+        "name": "skyabyss:se/main/sky_drone_1",
         "stream": true
       }
     ]
@@ -171,7 +216,7 @@
     "subtitle": "subtitles.skyabyss.sky_call",
     "sounds": [
       {
-        "name": "skyabyss:sky/call"
+        "name": "skyabyss:se/main/sky_call_1"
       }
     ]
   },
@@ -179,7 +224,7 @@
     "subtitle": "subtitles.skyabyss.watcher_presence",
     "sounds": [
       {
-        "name": "skyabyss:prologue/watcher_presence"
+        "name": "skyabyss:se/main/watcher_presence_1"
       }
     ]
   },
@@ -187,7 +232,7 @@
     "subtitle": "subtitles.skyabyss.watcher_fade",
     "sounds": [
       {
-        "name": "skyabyss:prologue/watcher_fade"
+        "name": "skyabyss:se/main/watcher_fade_1"
       }
     ]
   },
@@ -195,7 +240,7 @@
     "subtitle": "subtitles.skyabyss.titan_song",
     "sounds": [
       {
-        "name": "skyabyss:titan/song",
+        "name": "skyabyss:se/main/titan_song_1",
         "attenuation_distance": 16
       }
     ]
@@ -204,7 +249,7 @@
     "subtitle": "subtitles.skyabyss.titan_wind",
     "sounds": [
       {
-        "name": "skyabyss:titan/wind",
+        "name": "skyabyss:se/main/titan_wind_1",
         "stream": true
       }
     ]
@@ -213,7 +258,7 @@
     "subtitle": "subtitles.skyabyss.titan_chain",
     "sounds": [
       {
-        "name": "skyabyss:titan/chain"
+        "name": "skyabyss:se/main/titan_chain_1"
       }
     ]
   },
@@ -221,11 +266,7 @@
     "subtitle": "subtitles.skyabyss.resonance",
     "sounds": [
       {
-        "name": "minecraft:block/bell/resonate"
-      },
-      {
-        "name": "minecraft:block/amethyst/resonate1",
-        "volume": 0.8
+        "name": "skyabyss:se/main/resonance_1"
       }
     ]
   },
@@ -233,7 +274,7 @@
     "subtitle": "subtitles.skyabyss.growth_level_up",
     "sounds": [
       {
-        "name": "skyabyss:rpg/level_up"
+        "name": "skyabyss:se/main/growth_level_up_1"
       }
     ]
   },
@@ -241,7 +282,7 @@
     "subtitle": "subtitles.skyabyss.skill_cleave",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/cleave"
+        "name": "skyabyss:se/main/skill_cleave_1"
       }
     ]
   },
@@ -249,7 +290,7 @@
     "subtitle": "subtitles.skyabyss.skill_riposte",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/riposte"
+        "name": "skyabyss:se/main/skill_riposte_1"
       }
     ]
   },
@@ -257,7 +298,7 @@
     "subtitle": "subtitles.skyabyss.skill_lunge",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/lunge"
+        "name": "skyabyss:se/main/skill_lunge_1"
       }
     ]
   },
@@ -265,7 +306,7 @@
     "subtitle": "subtitles.skyabyss.skill_sweep",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/sweep"
+        "name": "skyabyss:se/main/skill_sweep_1"
       }
     ]
   },
@@ -273,7 +314,7 @@
     "subtitle": "subtitles.skyabyss.skill_pierce",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/pierce"
+        "name": "skyabyss:se/main/skill_pierce_1"
       }
     ]
   },
@@ -281,7 +322,7 @@
     "subtitle": "subtitles.skyabyss.skill_backstep",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/backstep"
+        "name": "skyabyss:se/main/skill_backstep_1"
       }
     ]
   },
@@ -289,7 +330,7 @@
     "subtitle": "subtitles.skyabyss.skill_mark",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/mark"
+        "name": "skyabyss:se/main/skill_mark_1"
       }
     ]
   },
@@ -297,7 +338,7 @@
     "subtitle": "subtitles.skyabyss.skill_rain",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/rain"
+        "name": "skyabyss:se/main/skill_rain_1"
       }
     ]
   },
@@ -305,7 +346,7 @@
     "subtitle": "subtitles.skyabyss.skill_learn",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/learn"
+        "name": "skyabyss:se/main/skill_learn_1"
       }
     ]
   },
@@ -313,7 +354,7 @@
     "subtitle": "subtitles.skyabyss.skill_fail",
     "sounds": [
       {
-        "name": "skyabyss:rpg/skill/fail"
+        "name": "skyabyss:se/main/skill_fail_1"
       }
     ]
   },
@@ -321,7 +362,7 @@
     "subtitle": "subtitles.skyabyss.peak_scrape",
     "sounds": [
       {
-        "name": "skyabyss:sky_ch1/peak_scrape",
+        "name": "skyabyss:se/main/peak_scrape_1",
         "attenuation_distance": 320
       }
     ]
@@ -330,7 +371,7 @@
     "subtitle": "subtitles.skyabyss.sky_eye_presence",
     "sounds": [
       {
-        "name": "skyabyss:sky_ch1/eye_presence",
+        "name": "skyabyss:se/main/sky_eye_presence_1",
         "stream": true
       }
     ]
@@ -339,7 +380,7 @@
     "subtitle": "subtitles.skyabyss.titan_call",
     "sounds": [
       {
-        "name": "skyabyss:titan/travel/call"
+        "name": "skyabyss:se/main/titan_call_1"
       }
     ]
   },
@@ -347,7 +388,7 @@
     "subtitle": "subtitles.skyabyss.titan_depart",
     "sounds": [
       {
-        "name": "skyabyss:titan/travel/depart"
+        "name": "skyabyss:se/main/titan_depart_1"
       }
     ]
   },
@@ -355,7 +396,7 @@
     "subtitle": "subtitles.skyabyss.titan_veil",
     "sounds": [
       {
-        "name": "skyabyss:titan/travel/veil"
+        "name": "skyabyss:se/main/titan_veil_1"
       }
     ]
   },
@@ -363,7 +404,7 @@
     "subtitle": "subtitles.skyabyss.titan_waymark",
     "sounds": [
       {
-        "name": "skyabyss:titan/travel/waymark"
+        "name": "skyabyss:se/main/titan_waymark_1"
       }
     ]
   },
@@ -371,7 +412,7 @@
     "subtitle": "subtitles.skyabyss.tide_song",
     "sounds": [
       {
-        "name": "skyabyss:tide/song",
+        "name": "skyabyss:se/main/tide_song_1",
         "attenuation_distance": 16
       }
     ]
@@ -380,7 +421,7 @@
     "subtitle": "subtitles.skyabyss.tide_surf",
     "sounds": [
       {
-        "name": "skyabyss:tide/surf"
+        "name": "skyabyss:se/main/tide_surf_1"
       }
     ]
   },
@@ -388,7 +429,7 @@
     "subtitle": "subtitles.skyabyss.tide_gate",
     "sounds": [
       {
-        "name": "skyabyss:tide/gate"
+        "name": "skyabyss:se/main/tide_gate_1"
       }
     ]
   },
@@ -396,7 +437,7 @@
     "subtitle": "subtitles.skyabyss.tide_step",
     "sounds": [
       {
-        "name": "skyabyss:tide/step"
+        "name": "skyabyss:se/main/tide_step_1"
       }
     ]
   },
@@ -404,7 +445,7 @@
     "subtitle": "subtitles.skyabyss.tide_back_waves",
     "sounds": [
       {
-        "name": "skyabyss:tide/back_waves",
+        "name": "skyabyss:se/main/tide_back_waves_1",
         "stream": true
       }
     ]
@@ -413,7 +454,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_beat",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/beat"
+        "name": "skyabyss:se/main/tide_heart_beat_1"
       }
     ]
   },
@@ -421,7 +462,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_roar",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/roar",
+        "name": "skyabyss:se/main/tide_heart_roar_1",
         "attenuation_distance": 24
       }
     ]
@@ -430,7 +471,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_breath",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/breath"
+        "name": "skyabyss:se/main/tide_heart_breath_1"
       }
     ]
   },
@@ -438,7 +479,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_shell",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/shell"
+        "name": "skyabyss:se/main/tide_heart_shell_1"
       }
     ]
   },
@@ -446,7 +487,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_whirl",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/whirl"
+        "name": "skyabyss:se/main/tide_heart_whirl_1"
       }
     ]
   },
@@ -454,7 +495,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_flood",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/flood",
+        "name": "skyabyss:se/main/tide_heart_flood_1",
         "attenuation_distance": 24
       }
     ]
@@ -463,7 +504,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_spear",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/spear"
+        "name": "skyabyss:se/main/tide_heart_spear_1"
       }
     ]
   },
@@ -471,7 +512,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_bubble",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/bubble"
+        "name": "skyabyss:se/main/tide_heart_bubble_1"
       }
     ]
   },
@@ -479,7 +520,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_pearl",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/pearl"
+        "name": "skyabyss:se/main/tide_heart_pearl_1"
       }
     ]
   },
@@ -487,7 +528,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_ebb",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/ebb"
+        "name": "skyabyss:se/main/tide_heart_ebb_1"
       }
     ]
   },
@@ -495,7 +536,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_wave",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/wave",
+        "name": "skyabyss:se/main/tide_heart_wave_1",
         "attenuation_distance": 24
       }
     ]
@@ -504,7 +545,7 @@
     "subtitle": "subtitles.skyabyss.tide_heart_rain",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/rain"
+        "name": "skyabyss:se/main/tide_heart_rain_1"
       }
     ]
   },
@@ -512,7 +553,11 @@
     "subtitle": "subtitles.skyabyss.tide_heart_death",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart/death",
+        "name": "skyabyss:se/main/tide_heart_death_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "skyabyss:se/main/tide_heart_death_2",
         "attenuation_distance": 24
       }
     ]
@@ -521,7 +566,7 @@
     "subtitle": "subtitles.skyabyss.reef_nest_open",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/reef_nest_open"
+        "name": "skyabyss:se/main/reef_nest_open_1"
       }
     ]
   },
@@ -529,7 +574,7 @@
     "subtitle": "subtitles.skyabyss.reef_nest_close",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/reef_nest_close"
+        "name": "skyabyss:se/main/reef_nest_close_1"
       }
     ]
   },
@@ -537,7 +582,7 @@
     "subtitle": "subtitles.skyabyss.reef_nest_break",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/reef_nest_break"
+        "name": "skyabyss:se/main/reef_nest_break_1"
       }
     ]
   },
@@ -545,7 +590,10 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_ambient",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_ambient"
+        "name": "skyabyss:se/main/tide_beckoner_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/tide_beckoner_ambient_2"
       }
     ]
   },
@@ -553,7 +601,13 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_hurt",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_hurt"
+        "name": "skyabyss:se/main/tide_beckoner_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/tide_beckoner_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/tide_beckoner_hurt_3"
       }
     ]
   },
@@ -561,7 +615,10 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_death",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_death"
+        "name": "skyabyss:se/main/tide_beckoner_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/tide_beckoner_death_2"
       }
     ]
   },
@@ -569,7 +626,7 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_raise",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_raise"
+        "name": "skyabyss:se/main/tide_beckoner_raise_1"
       }
     ]
   },
@@ -577,7 +634,7 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_slam",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_slam"
+        "name": "skyabyss:se/main/tide_beckoner_slam_1"
       }
     ]
   },
@@ -585,7 +642,7 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_beckon",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_beckon"
+        "name": "skyabyss:se/main/tide_beckoner_beckon_1"
       }
     ]
   },
@@ -593,7 +650,7 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_breath",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_breath"
+        "name": "skyabyss:se/main/tide_beckoner_breath_1"
       }
     ]
   },
@@ -601,7 +658,7 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_burrow",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_burrow"
+        "name": "skyabyss:se/main/tide_beckoner_burrow_1"
       }
     ]
   },
@@ -609,7 +666,7 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_emerge",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_emerge"
+        "name": "skyabyss:se/main/tide_beckoner_emerge_1"
       }
     ]
   },
@@ -617,7 +674,7 @@
     "subtitle": "subtitles.skyabyss.tide_beckoner_roar",
     "sounds": [
       {
-        "name": "skyabyss:tide_back/tide_beckoner_roar"
+        "name": "skyabyss:se/main/tide_beckoner_roar_1"
       }
     ]
   },
@@ -625,7 +682,7 @@
     "subtitle": "subtitles.skyabyss.ember_heat_warn",
     "sounds": [
       {
-        "name": "skyabyss:ember/heat_warn"
+        "name": "skyabyss:se/main/ember_heat_warn_1"
       }
     ]
   },
@@ -633,7 +690,7 @@
     "subtitle": "subtitles.skyabyss.ember_scorch",
     "sounds": [
       {
-        "name": "skyabyss:ember/scorch"
+        "name": "skyabyss:se/main/ember_scorch_1"
       }
     ]
   },
@@ -641,7 +698,7 @@
     "subtitle": "subtitles.skyabyss.tide_call",
     "sounds": [
       {
-        "name": "skyabyss:titan/travel/tide_call"
+        "name": "skyabyss:se/main/tide_call_1"
       }
     ]
   },
@@ -649,7 +706,7 @@
     "subtitle": "subtitles.skyabyss.tide_depart",
     "sounds": [
       {
-        "name": "skyabyss:titan/travel/tide_depart"
+        "name": "skyabyss:se/main/tide_depart_1"
       }
     ]
   },
@@ -657,7 +714,7 @@
     "subtitle": "subtitles.skyabyss.tide_current",
     "sounds": [
       {
-        "name": "skyabyss:titan/travel/tide_current"
+        "name": "skyabyss:se/main/tide_current_1"
       }
     ]
   },
@@ -665,7 +722,7 @@
     "subtitle": "subtitles.skyabyss.ember_rumble",
     "sounds": [
       {
-        "name": "skyabyss:ember/rumble"
+        "name": "skyabyss:se/main/ember_rumble_1"
       }
     ]
   },
@@ -673,7 +730,7 @@
     "subtitle": "subtitles.skyabyss.ember_breath_in",
     "sounds": [
       {
-        "name": "skyabyss:ember/breath_in"
+        "name": "skyabyss:se/main/ember_breath_in_1"
       }
     ]
   },
@@ -681,7 +738,7 @@
     "subtitle": "subtitles.skyabyss.ember_breath_out",
     "sounds": [
       {
-        "name": "skyabyss:ember/breath_out"
+        "name": "skyabyss:se/main/ember_breath_out_1"
       }
     ]
   },
@@ -689,7 +746,7 @@
     "subtitle": "subtitles.skyabyss.ember_swallow",
     "sounds": [
       {
-        "name": "skyabyss:ember/swallow"
+        "name": "skyabyss:se/main/ember_swallow_1"
       }
     ]
   },
@@ -697,7 +754,7 @@
     "subtitle": "subtitles.skyabyss.ember_wall_scrape",
     "sounds": [
       {
-        "name": "skyabyss:ember/wall_scrape"
+        "name": "skyabyss:se/main/ember_wall_scrape_1"
       }
     ]
   },
@@ -705,7 +762,7 @@
     "subtitle": "subtitles.skyabyss.ember_far_beat",
     "sounds": [
       {
-        "name": "skyabyss:ember/far_beat"
+        "name": "skyabyss:se/main/ember_far_beat_1"
       }
     ]
   },
@@ -713,7 +770,7 @@
     "subtitle": "subtitles.skyabyss.ember_world_turn",
     "sounds": [
       {
-        "name": "skyabyss:ember/world_turn"
+        "name": "skyabyss:se/main/ember_world_turn_1"
       }
     ]
   },
@@ -721,7 +778,7 @@
     "subtitle": "subtitles.skyabyss.storm_cry",
     "sounds": [
       {
-        "name": "skyabyss:storm/storm_wing_call"
+        "name": "skyabyss:se/main/storm_wing_call_1"
       }
     ]
   },
@@ -729,7 +786,7 @@
     "subtitle": "subtitles.skyabyss.storm_thunder",
     "sounds": [
       {
-        "name": "skyabyss:storm/storm_thunder_far"
+        "name": "skyabyss:se/main/storm_thunder_far_1"
       }
     ]
   },
@@ -737,7 +794,7 @@
     "subtitle": "subtitles.skyabyss.storm_column",
     "sounds": [
       {
-        "name": "skyabyss:storm/storm_gale"
+        "name": "skyabyss:se/main/storm_gale_1"
       }
     ]
   },
@@ -745,7 +802,7 @@
     "subtitle": "subtitles.skyabyss.storm_wind",
     "sounds": [
       {
-        "name": "skyabyss:storm/storm_back_wind"
+        "name": "skyabyss:se/main/storm_back_wind_1"
       }
     ]
   },
@@ -753,7 +810,10 @@
     "subtitle": "subtitles.skyabyss.feather_warden_ambient",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/feather_warden_ambient"
+        "name": "skyabyss:se/main/feather_warden_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/feather_warden_ambient_2"
       }
     ]
   },
@@ -761,7 +821,13 @@
     "subtitle": "subtitles.skyabyss.feather_warden_hurt",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/feather_warden_hurt"
+        "name": "skyabyss:se/main/feather_warden_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/feather_warden_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/feather_warden_hurt_3"
       }
     ]
   },
@@ -769,7 +835,10 @@
     "subtitle": "subtitles.skyabyss.feather_warden_death",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/feather_warden_death"
+        "name": "skyabyss:se/main/feather_warden_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/feather_warden_death_2"
       }
     ]
   },
@@ -777,7 +846,10 @@
     "subtitle": "subtitles.skyabyss.feather_warden_swing",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/feather_warden_swing"
+        "name": "skyabyss:se/main/feather_warden_swing_1"
+      },
+      {
+        "name": "skyabyss:se/main/feather_warden_swing_2"
       }
     ]
   },
@@ -785,7 +857,7 @@
     "subtitle": "subtitles.skyabyss.feather_warden_crouch",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/feather_warden_crouch"
+        "name": "skyabyss:se/main/feather_warden_crouch_1"
       }
     ]
   },
@@ -793,7 +865,7 @@
     "subtitle": "subtitles.skyabyss.feather_warden_dive",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/feather_warden_dive"
+        "name": "skyabyss:se/main/feather_warden_dive_1"
       }
     ]
   },
@@ -801,7 +873,7 @@
     "subtitle": "subtitles.skyabyss.feather_warden_land",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/feather_warden_land"
+        "name": "skyabyss:se/main/feather_warden_land_1"
       }
     ]
   },
@@ -809,7 +881,10 @@
     "subtitle": "subtitles.skyabyss.static_moth_ambient",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/static_moth_ambient"
+        "name": "skyabyss:se/main/static_moth_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/static_moth_ambient_2"
       }
     ]
   },
@@ -817,7 +892,7 @@
     "subtitle": "subtitles.skyabyss.static_moth_charge",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/static_moth_charge"
+        "name": "skyabyss:se/main/static_moth_charge_1"
       }
     ]
   },
@@ -825,7 +900,7 @@
     "subtitle": "subtitles.skyabyss.static_moth_discharge",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/static_moth_discharge"
+        "name": "skyabyss:se/main/static_moth_discharge_1"
       }
     ]
   },
@@ -833,7 +908,13 @@
     "subtitle": "subtitles.skyabyss.static_moth_hurt",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/static_moth_hurt"
+        "name": "skyabyss:se/main/static_moth_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/static_moth_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/static_moth_hurt_3"
       }
     ]
   },
@@ -841,7 +922,10 @@
     "subtitle": "subtitles.skyabyss.static_moth_death",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/static_moth_death"
+        "name": "skyabyss:se/main/static_moth_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/static_moth_death_2"
       }
     ]
   },
@@ -849,7 +933,7 @@
     "subtitle": "subtitles.skyabyss.static_moth_burst",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/static_moth_burst"
+        "name": "skyabyss:se/main/static_moth_burst_1"
       }
     ]
   },
@@ -857,7 +941,10 @@
     "subtitle": "subtitles.skyabyss.thunder_supplicant_ambient",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/thunder_supplicant_ambient"
+        "name": "skyabyss:se/main/thunder_supplicant_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/thunder_supplicant_ambient_2"
       }
     ]
   },
@@ -865,7 +952,7 @@
     "subtitle": "subtitles.skyabyss.thunder_supplicant_raise",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/thunder_supplicant_raise"
+        "name": "skyabyss:se/main/thunder_supplicant_raise_1"
       }
     ]
   },
@@ -873,7 +960,13 @@
     "subtitle": "subtitles.skyabyss.thunder_supplicant_hurt",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/thunder_supplicant_hurt"
+        "name": "skyabyss:se/main/thunder_supplicant_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/thunder_supplicant_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/thunder_supplicant_hurt_3"
       }
     ]
   },
@@ -881,7 +974,10 @@
     "subtitle": "subtitles.skyabyss.thunder_supplicant_death",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/thunder_supplicant_death"
+        "name": "skyabyss:se/main/thunder_supplicant_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/thunder_supplicant_death_2"
       }
     ]
   },
@@ -889,7 +985,10 @@
     "subtitle": "subtitles.skyabyss.thunder_supplicant_swing",
     "sounds": [
       {
-        "name": "skyabyss:storm_mobs/thunder_supplicant_swing"
+        "name": "skyabyss:se/main/thunder_supplicant_swing_1"
+      },
+      {
+        "name": "skyabyss:se/main/thunder_supplicant_swing_2"
       }
     ]
   },
@@ -897,7 +996,10 @@
     "subtitle": "subtitles.skyabyss.raiju_ambient",
     "sounds": [
       {
-        "name": "skyabyss:raiju/ambient"
+        "name": "skyabyss:se/main/raiju_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/raiju_ambient_2"
       }
     ]
   },
@@ -905,7 +1007,13 @@
     "subtitle": "subtitles.skyabyss.raiju_hurt",
     "sounds": [
       {
-        "name": "skyabyss:raiju/hurt"
+        "name": "skyabyss:se/main/raiju_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/raiju_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/raiju_hurt_3"
       }
     ]
   },
@@ -913,7 +1021,10 @@
     "subtitle": "subtitles.skyabyss.raiju_death",
     "sounds": [
       {
-        "name": "skyabyss:raiju/death"
+        "name": "skyabyss:se/main/raiju_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/raiju_death_2"
       }
     ]
   },
@@ -921,7 +1032,7 @@
     "subtitle": "subtitles.skyabyss.raiju_rail_charge",
     "sounds": [
       {
-        "name": "skyabyss:raiju/rail_charge"
+        "name": "skyabyss:se/main/raiju_rail_charge_1"
       }
     ]
   },
@@ -929,7 +1040,7 @@
     "subtitle": "subtitles.skyabyss.raiju_leap",
     "sounds": [
       {
-        "name": "skyabyss:raiju/rail"
+        "name": "skyabyss:se/main/raiju_rail_1"
       }
     ]
   },
@@ -937,7 +1048,7 @@
     "subtitle": "subtitles.skyabyss.raiju_pounce",
     "sounds": [
       {
-        "name": "skyabyss:raiju/pounce"
+        "name": "skyabyss:se/main/raiju_pounce_1"
       }
     ]
   },
@@ -945,7 +1056,10 @@
     "subtitle": "subtitles.skyabyss.raiju_claw",
     "sounds": [
       {
-        "name": "skyabyss:raiju/claw"
+        "name": "skyabyss:se/main/raiju_claw_1"
+      },
+      {
+        "name": "skyabyss:se/main/raiju_claw_2"
       }
     ]
   },
@@ -953,7 +1067,7 @@
     "subtitle": "subtitles.skyabyss.raiju_roar",
     "sounds": [
       {
-        "name": "skyabyss:raiju/roar"
+        "name": "skyabyss:se/main/raiju_roar_1"
       }
     ]
   },
@@ -961,7 +1075,7 @@
     "subtitle": "subtitles.skyabyss.raiju_stun",
     "sounds": [
       {
-        "name": "skyabyss:raiju/stun"
+        "name": "skyabyss:se/main/raiju_stun_1"
       }
     ]
   },
@@ -969,7 +1083,7 @@
     "subtitle": "subtitles.skyabyss.ground_plug",
     "sounds": [
       {
-        "name": "skyabyss:raiju/ground"
+        "name": "skyabyss:se/main/raiju_ground_1"
       }
     ]
   },
@@ -977,7 +1091,10 @@
     "subtitle": "subtitles.skyabyss.ash_thrall_ambient",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/ash_thrall_ambient"
+        "name": "skyabyss:se/main/ash_thrall_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/ash_thrall_ambient_2"
       }
     ]
   },
@@ -985,7 +1102,13 @@
     "subtitle": "subtitles.skyabyss.ash_thrall_hurt",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/ash_thrall_hurt"
+        "name": "skyabyss:se/main/ash_thrall_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/ash_thrall_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/ash_thrall_hurt_3"
       }
     ]
   },
@@ -993,7 +1116,10 @@
     "subtitle": "subtitles.skyabyss.ash_thrall_death",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/ash_thrall_death"
+        "name": "skyabyss:se/main/ash_thrall_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/ash_thrall_death_2"
       }
     ]
   },
@@ -1001,7 +1127,7 @@
     "subtitle": "subtitles.skyabyss.ash_thrall_shell_break",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/ash_thrall_shell_break"
+        "name": "skyabyss:se/main/ash_thrall_shell_break_1"
       }
     ]
   },
@@ -1009,7 +1135,7 @@
     "subtitle": "subtitles.skyabyss.ash_thrall_ignite",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/ash_thrall_ignite"
+        "name": "skyabyss:se/main/ash_thrall_ignite_1"
       }
     ]
   },
@@ -1017,7 +1143,10 @@
     "subtitle": "subtitles.skyabyss.ember_moth_flutter",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/ember_moth_flutter"
+        "name": "skyabyss:se/main/ember_moth_flutter_1"
+      },
+      {
+        "name": "skyabyss:se/main/ember_moth_flutter_2"
       }
     ]
   },
@@ -1025,7 +1154,10 @@
     "subtitle": "subtitles.skyabyss.ember_moth_death",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/ember_moth_death"
+        "name": "skyabyss:se/main/ember_moth_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/ember_moth_death_2"
       }
     ]
   },
@@ -1033,7 +1165,7 @@
     "subtitle": "subtitles.skyabyss.cinder_roller_curl",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/cinder_roller_curl"
+        "name": "skyabyss:se/main/cinder_roller_curl_1"
       }
     ]
   },
@@ -1041,7 +1173,7 @@
     "subtitle": "subtitles.skyabyss.cinder_roller_roll",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/cinder_roller_roll"
+        "name": "skyabyss:se/main/cinder_roller_roll_1"
       }
     ]
   },
@@ -1049,7 +1181,7 @@
     "subtitle": "subtitles.skyabyss.cinder_roller_bonk",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/cinder_roller_bonk"
+        "name": "skyabyss:se/main/cinder_roller_bonk_1"
       }
     ]
   },
@@ -1057,7 +1189,13 @@
     "subtitle": "subtitles.skyabyss.cinder_roller_hurt",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/cinder_roller_hurt"
+        "name": "skyabyss:se/main/cinder_roller_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/cinder_roller_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/cinder_roller_hurt_3"
       }
     ]
   },
@@ -1065,7 +1203,10 @@
     "subtitle": "subtitles.skyabyss.cinder_roller_death",
     "sounds": [
       {
-        "name": "skyabyss:ember_mobs/cinder_roller_death"
+        "name": "skyabyss:se/main/cinder_roller_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/cinder_roller_death_2"
       }
     ]
   },
@@ -1073,7 +1214,7 @@
     "subtitle": "subtitles.skyabyss.ash_smith_slam",
     "sounds": [
       {
-        "name": "skyabyss:ember_smith/ash_smith_slam"
+        "name": "skyabyss:se/main/ash_smith_slam_1"
       }
     ]
   },
@@ -1081,7 +1222,7 @@
     "subtitle": "subtitles.skyabyss.ash_smith_inhale",
     "sounds": [
       {
-        "name": "skyabyss:ember_smith/ash_smith_inhale"
+        "name": "skyabyss:se/main/ash_smith_inhale_1"
       }
     ]
   },
@@ -1089,7 +1230,7 @@
     "subtitle": "subtitles.skyabyss.ash_smith_blast",
     "sounds": [
       {
-        "name": "skyabyss:ember_smith/ash_smith_blast"
+        "name": "skyabyss:se/main/ash_smith_blast_1"
       }
     ]
   },
@@ -1097,7 +1238,7 @@
     "subtitle": "subtitles.skyabyss.ash_smith_sparks",
     "sounds": [
       {
-        "name": "skyabyss:ember_smith/ash_smith_sparks"
+        "name": "skyabyss:se/main/ash_smith_sparks_1"
       }
     ]
   },
@@ -1105,7 +1246,7 @@
     "subtitle": "subtitles.skyabyss.ash_smith_rage",
     "sounds": [
       {
-        "name": "skyabyss:ember_smith/ash_smith_rage"
+        "name": "skyabyss:se/main/ash_smith_rage_1"
       }
     ]
   },
@@ -1113,7 +1254,13 @@
     "subtitle": "subtitles.skyabyss.ash_smith_hurt",
     "sounds": [
       {
-        "name": "skyabyss:ember_smith/ash_smith_hurt"
+        "name": "skyabyss:se/main/ash_smith_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/ash_smith_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/ash_smith_hurt_3"
       }
     ]
   },
@@ -1121,7 +1268,10 @@
     "subtitle": "subtitles.skyabyss.ash_smith_death",
     "sounds": [
       {
-        "name": "skyabyss:ember_smith/ash_smith_death"
+        "name": "skyabyss:se/main/ash_smith_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/ash_smith_death_2"
       }
     ]
   },
@@ -1129,7 +1279,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_beat",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/beat"
+        "name": "skyabyss:se/main/ember_heart_beat_1"
       }
     ]
   },
@@ -1137,7 +1287,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_roar",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/roar",
+        "name": "skyabyss:se/main/ember_heart_roar_1",
         "attenuation_distance": 32
       }
     ]
@@ -1146,7 +1296,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_breath",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/breath"
+        "name": "skyabyss:se/main/ember_heart_breath_1"
       }
     ]
   },
@@ -1154,7 +1304,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_pulse",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/pulse"
+        "name": "skyabyss:se/main/ember_heart_pulse_1"
       }
     ]
   },
@@ -1162,7 +1312,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_orb",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/orb"
+        "name": "skyabyss:se/main/ember_heart_orb_1"
       }
     ]
   },
@@ -1170,7 +1320,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_floor",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/floor"
+        "name": "skyabyss:se/main/ember_heart_floor_1"
       }
     ]
   },
@@ -1178,7 +1328,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_gale",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/gale"
+        "name": "skyabyss:se/main/ember_heart_gale_1"
       }
     ]
   },
@@ -1186,7 +1336,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_pellet",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/pellet"
+        "name": "skyabyss:se/main/ember_heart_pellet_1"
       }
     ]
   },
@@ -1194,7 +1344,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_chill",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/chill"
+        "name": "skyabyss:se/main/ember_heart_chill_1"
       }
     ]
   },
@@ -1202,7 +1352,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_embers",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/embers"
+        "name": "skyabyss:se/main/ember_heart_embers_1"
       }
     ]
   },
@@ -1210,7 +1360,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_fading",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/fading",
+        "name": "skyabyss:se/main/ember_heart_fading_1",
         "attenuation_distance": 32
       }
     ]
@@ -1219,7 +1369,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_echo",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/echo"
+        "name": "skyabyss:se/main/ember_heart_echo_1"
       }
     ]
   },
@@ -1227,7 +1377,7 @@
     "subtitle": "subtitles.skyabyss.ember_heart_veil",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/veil"
+        "name": "skyabyss:se/main/ember_heart_veil_1"
       }
     ]
   },
@@ -1235,7 +1385,11 @@
     "subtitle": "subtitles.skyabyss.ember_heart_death",
     "sounds": [
       {
-        "name": "skyabyss:ember_heart/death",
+        "name": "skyabyss:se/main/ember_heart_death_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "skyabyss:se/main/ember_heart_death_2",
         "attenuation_distance": 32
       }
     ]
@@ -1244,7 +1398,7 @@
     "subtitle": "subtitles.skyabyss.ember_crust_crack",
     "sounds": [
       {
-        "name": "skyabyss:ember_trial/ember_crust_crack"
+        "name": "skyabyss:se/main/ember_crust_crack_1"
       }
     ]
   },
@@ -1252,7 +1406,7 @@
     "subtitle": "subtitles.skyabyss.ember_vent_burst",
     "sounds": [
       {
-        "name": "skyabyss:ember_trial/ember_vent_burst"
+        "name": "skyabyss:se/main/ember_vent_burst_1"
       }
     ]
   },
@@ -1260,7 +1414,7 @@
     "subtitle": "subtitles.skyabyss.opening_heartbeat",
     "sounds": [
       {
-        "name": "skyabyss:opening/heartbeat"
+        "name": "skyabyss:se/main/opening_heartbeat_1"
       }
     ]
   },
@@ -1268,7 +1422,7 @@
     "subtitle": "subtitles.skyabyss.opening_bell",
     "sounds": [
       {
-        "name": "skyabyss:opening/bell",
+        "name": "skyabyss:se/main/opening_bell_1",
         "attenuation_distance": 192
       }
     ]
@@ -1277,7 +1431,7 @@
     "subtitle": "subtitles.skyabyss.opening_step",
     "sounds": [
       {
-        "name": "skyabyss:opening/step",
+        "name": "skyabyss:se/main/opening_step_1",
         "attenuation_distance": 160
       }
     ]
@@ -1286,7 +1440,7 @@
     "subtitle": "subtitles.skyabyss.opening_rumble",
     "sounds": [
       {
-        "name": "skyabyss:opening/rumble"
+        "name": "skyabyss:se/main/opening_rumble_1"
       }
     ]
   },
@@ -1294,7 +1448,7 @@
     "subtitle": "subtitles.skyabyss.opening_wind",
     "sounds": [
       {
-        "name": "skyabyss:opening/wind",
+        "name": "skyabyss:se/main/opening_wind_1",
         "stream": true
       }
     ]
@@ -1303,7 +1457,7 @@
     "subtitle": "subtitles.skyabyss.opening_song",
     "sounds": [
       {
-        "name": "skyabyss:opening/song",
+        "name": "skyabyss:se/main/opening_song_1",
         "stream": true
       }
     ]
@@ -1312,7 +1466,10 @@
     "subtitle": "subtitles.skyabyss.bone_sentinel_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_ambient"
+        "name": "skyabyss:se/main/bone_sentinel_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/bone_sentinel_ambient_2"
       }
     ]
   },
@@ -1320,10 +1477,13 @@
     "subtitle": "subtitles.skyabyss.bone_sentinel_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_hurt_1"
+        "name": "skyabyss:se/main/bone_sentinel_hurt_1"
       },
       {
-        "name": "skyabyss:mobs/bone_sentinel_hurt_2"
+        "name": "skyabyss:se/main/bone_sentinel_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/bone_sentinel_hurt_3"
       }
     ]
   },
@@ -1331,7 +1491,10 @@
     "subtitle": "subtitles.skyabyss.bone_sentinel_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_death"
+        "name": "skyabyss:se/main/bone_sentinel_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/bone_sentinel_death_2"
       }
     ]
   },
@@ -1339,10 +1502,13 @@
     "subtitle": "subtitles.skyabyss.bone_sentinel_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_step_1"
+        "name": "skyabyss:se/main/bone_sentinel_step_1"
       },
       {
-        "name": "skyabyss:mobs/bone_sentinel_step_2"
+        "name": "skyabyss:se/main/bone_sentinel_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/bone_sentinel_step_3"
       }
     ]
   },
@@ -1350,7 +1516,7 @@
     "subtitle": "subtitles.skyabyss.bone_sentinel_guard",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_guard"
+        "name": "skyabyss:se/main/bone_sentinel_guard_1"
       }
     ]
   },
@@ -1358,7 +1524,10 @@
     "subtitle": "subtitles.skyabyss.rib_archer_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_ambient"
+        "name": "skyabyss:se/main/rib_archer_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/rib_archer_ambient_2"
       }
     ]
   },
@@ -1366,10 +1535,13 @@
     "subtitle": "subtitles.skyabyss.rib_archer_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_hurt_1"
+        "name": "skyabyss:se/main/rib_archer_hurt_1"
       },
       {
-        "name": "skyabyss:mobs/rib_archer_hurt_2"
+        "name": "skyabyss:se/main/rib_archer_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/rib_archer_hurt_3"
       }
     ]
   },
@@ -1377,7 +1549,10 @@
     "subtitle": "subtitles.skyabyss.rib_archer_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_death"
+        "name": "skyabyss:se/main/rib_archer_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/rib_archer_death_2"
       }
     ]
   },
@@ -1385,10 +1560,13 @@
     "subtitle": "subtitles.skyabyss.rib_archer_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_step_1"
+        "name": "skyabyss:se/main/rib_archer_step_1"
       },
       {
-        "name": "skyabyss:mobs/rib_archer_step_2"
+        "name": "skyabyss:se/main/rib_archer_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/rib_archer_step_3"
       }
     ]
   },
@@ -1396,7 +1574,7 @@
     "subtitle": "subtitles.skyabyss.rib_archer_shoot",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_shoot"
+        "name": "skyabyss:se/main/rib_archer_shoot_1"
       }
     ]
   },
@@ -1404,7 +1582,10 @@
     "subtitle": "subtitles.skyabyss.moss_crawler_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_ambient"
+        "name": "skyabyss:se/main/moss_crawler_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/moss_crawler_ambient_2"
       }
     ]
   },
@@ -1412,7 +1593,13 @@
     "subtitle": "subtitles.skyabyss.moss_crawler_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_hurt"
+        "name": "skyabyss:se/main/moss_crawler_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/moss_crawler_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/moss_crawler_hurt_3"
       }
     ]
   },
@@ -1420,7 +1607,10 @@
     "subtitle": "subtitles.skyabyss.moss_crawler_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_death"
+        "name": "skyabyss:se/main/moss_crawler_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/moss_crawler_death_2"
       }
     ]
   },
@@ -1428,10 +1618,13 @@
     "subtitle": "subtitles.skyabyss.moss_crawler_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_step_1"
+        "name": "skyabyss:se/main/moss_crawler_step_1"
       },
       {
-        "name": "skyabyss:mobs/moss_crawler_step_2"
+        "name": "skyabyss:se/main/moss_crawler_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/moss_crawler_step_3"
       }
     ]
   },
@@ -1439,7 +1632,10 @@
     "subtitle": "subtitles.skyabyss.whalebone_captain_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/whalebone_captain_ambient"
+        "name": "skyabyss:se/main/whalebone_captain_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/whalebone_captain_ambient_2"
       }
     ]
   },
@@ -1447,10 +1643,13 @@
     "subtitle": "subtitles.skyabyss.whalebone_captain_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/whalebone_captain_hurt_1"
+        "name": "skyabyss:se/main/whalebone_captain_hurt_1"
       },
       {
-        "name": "skyabyss:mobs/whalebone_captain_hurt_2"
+        "name": "skyabyss:se/main/whalebone_captain_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/whalebone_captain_hurt_3"
       }
     ]
   },
@@ -1458,7 +1657,10 @@
     "subtitle": "subtitles.skyabyss.whalebone_captain_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/whalebone_captain_death"
+        "name": "skyabyss:se/main/whalebone_captain_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/whalebone_captain_death_2"
       }
     ]
   },
@@ -1466,10 +1668,13 @@
     "subtitle": "subtitles.skyabyss.whalebone_captain_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/whalebone_captain_step_1"
+        "name": "skyabyss:se/main/whalebone_captain_step_1"
       },
       {
-        "name": "skyabyss:mobs/whalebone_captain_step_2"
+        "name": "skyabyss:se/main/whalebone_captain_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/whalebone_captain_step_3"
       }
     ]
   },
@@ -1477,7 +1682,10 @@
     "subtitle": "subtitles.skyabyss.whalebone_captain_swing",
     "sounds": [
       {
-        "name": "skyabyss:mobs/whalebone_captain_swing"
+        "name": "skyabyss:se/main/whalebone_captain_swing_1"
+      },
+      {
+        "name": "skyabyss:se/main/whalebone_captain_swing_2"
       }
     ]
   },
@@ -1485,7 +1693,7 @@
     "subtitle": "subtitles.skyabyss.whalebone_captain_slam",
     "sounds": [
       {
-        "name": "skyabyss:mobs/whalebone_captain_slam"
+        "name": "skyabyss:se/main/whalebone_captain_slam_1"
       }
     ]
   },
@@ -1493,7 +1701,10 @@
     "subtitle": "subtitles.skyabyss.stone_whale_heart_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_whale_heart_ambient"
+        "name": "skyabyss:se/main/stone_whale_heart_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/stone_whale_heart_ambient_2"
       }
     ]
   },
@@ -1501,7 +1712,13 @@
     "subtitle": "subtitles.skyabyss.stone_whale_heart_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_whale_heart_hurt"
+        "name": "skyabyss:se/main/stone_whale_heart_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/stone_whale_heart_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/stone_whale_heart_hurt_3"
       }
     ]
   },
@@ -1509,7 +1726,10 @@
     "subtitle": "subtitles.skyabyss.stone_whale_heart_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_whale_heart_death"
+        "name": "skyabyss:se/main/stone_whale_heart_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/stone_whale_heart_death_2"
       }
     ]
   },
@@ -1517,7 +1737,13 @@
     "subtitle": "subtitles.skyabyss.ember_heart_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ember_heart_hurt"
+        "name": "skyabyss:se/main/ember_heart_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/ember_heart_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/ember_heart_hurt_3"
       }
     ]
   },
@@ -1525,7 +1751,13 @@
     "subtitle": "subtitles.skyabyss.storm_heart_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/storm_heart_hurt"
+        "name": "skyabyss:se/main/storm_heart_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/storm_heart_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/storm_heart_hurt_3"
       }
     ]
   },
@@ -1533,7 +1765,13 @@
     "subtitle": "subtitles.skyabyss.tide_heart_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/tide_heart_hurt"
+        "name": "skyabyss:se/main/tide_heart_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/tide_heart_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/tide_heart_hurt_3"
       }
     ]
   },
@@ -1541,10 +1779,13 @@
     "subtitle": "subtitles.skyabyss.ash_thrall_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ash_thrall_step_1"
+        "name": "skyabyss:se/main/ash_thrall_step_1"
       },
       {
-        "name": "skyabyss:mobs/ash_thrall_step_2"
+        "name": "skyabyss:se/main/ash_thrall_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/ash_thrall_step_3"
       }
     ]
   },
@@ -1552,10 +1793,13 @@
     "subtitle": "subtitles.skyabyss.coral_thrall_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/coral_thrall_step_1"
+        "name": "skyabyss:se/main/coral_thrall_step_1"
       },
       {
-        "name": "skyabyss:mobs/coral_thrall_step_2"
+        "name": "skyabyss:se/main/coral_thrall_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/coral_thrall_step_3"
       }
     ]
   },
@@ -1563,10 +1807,13 @@
     "subtitle": "subtitles.skyabyss.feather_warden_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/feather_warden_step_1"
+        "name": "skyabyss:se/main/feather_warden_step_1"
       },
       {
-        "name": "skyabyss:mobs/feather_warden_step_2"
+        "name": "skyabyss:se/main/feather_warden_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/feather_warden_step_3"
       }
     ]
   },
@@ -1574,10 +1821,13 @@
     "subtitle": "subtitles.skyabyss.thunder_supplicant_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/thunder_supplicant_step_1"
+        "name": "skyabyss:se/main/thunder_supplicant_step_1"
       },
       {
-        "name": "skyabyss:mobs/thunder_supplicant_step_2"
+        "name": "skyabyss:se/main/thunder_supplicant_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/thunder_supplicant_step_3"
       }
     ]
   },
@@ -1585,7 +1835,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_roar",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_roar",
+        "name": "skyabyss:se/main/stone_heart_roar_1",
         "attenuation_distance": 40
       }
     ]
@@ -1594,7 +1844,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_shockwave",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_shockwave",
+        "name": "skyabyss:se/main/stone_heart_shockwave_1",
         "attenuation_distance": 40
       }
     ]
@@ -1603,7 +1853,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_phase",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_phase",
+        "name": "skyabyss:se/main/stone_heart_phase_1",
         "attenuation_distance": 40
       }
     ]
@@ -1612,7 +1862,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_grind",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_grind",
+        "name": "skyabyss:se/main/stone_heart_grind_1",
         "attenuation_distance": 32
       }
     ]
@@ -1621,7 +1871,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_slam",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_slam",
+        "name": "skyabyss:se/main/stone_heart_slam_1",
         "attenuation_distance": 40
       }
     ]
@@ -1630,7 +1880,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_plate_lock",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_plate_lock",
+        "name": "skyabyss:se/main/stone_heart_plate_lock_1",
         "attenuation_distance": 32
       }
     ]
@@ -1639,7 +1889,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_spike_charge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_spike_charge",
+        "name": "skyabyss:se/main/stone_heart_spike_charge_1",
         "attenuation_distance": 32
       }
     ]
@@ -1648,7 +1898,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_spike_burst",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_spike_burst",
+        "name": "skyabyss:se/main/stone_heart_spike_burst_1",
         "attenuation_distance": 32
       }
     ]
@@ -1657,7 +1907,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_pulse",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_pulse",
+        "name": "skyabyss:se/main/stone_heart_pulse_1",
         "attenuation_distance": 40
       }
     ]
@@ -1666,7 +1916,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_flame_charge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_flame_charge",
+        "name": "skyabyss:se/main/stone_heart_flame_charge_1",
         "attenuation_distance": 32
       }
     ]
@@ -1675,7 +1925,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_flame_burst",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_flame_burst",
+        "name": "skyabyss:se/main/stone_heart_flame_burst_1",
         "attenuation_distance": 32
       }
     ]
@@ -1684,7 +1934,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_chain",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_chain",
+        "name": "skyabyss:se/main/stone_heart_chain_1",
         "attenuation_distance": 32
       }
     ]
@@ -1693,7 +1943,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_volley_shot",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_volley_shot",
+        "name": "skyabyss:se/main/stone_heart_volley_shot_1",
         "attenuation_distance": 32
       }
     ]
@@ -1702,7 +1952,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_beam_charge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_beam_charge",
+        "name": "skyabyss:se/main/stone_heart_beam_charge_1",
         "attenuation_distance": 40
       }
     ]
@@ -1711,7 +1961,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_beam_fire",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_beam_fire",
+        "name": "skyabyss:se/main/stone_heart_beam_fire_1",
         "attenuation_distance": 40
       }
     ]
@@ -1720,7 +1970,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_guard",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_guard",
+        "name": "skyabyss:se/main/stone_heart_guard_1",
         "attenuation_distance": 24
       }
     ]
@@ -1729,7 +1979,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_emerge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_emerge",
+        "name": "skyabyss:se/main/stone_heart_emerge_1",
         "attenuation_distance": 48
       }
     ]
@@ -1738,7 +1988,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_resonance",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_resonance",
+        "name": "skyabyss:se/main/stone_heart_resonance_1",
         "attenuation_distance": 48
       }
     ]
@@ -1747,7 +1997,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_plate_fall",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_plate_fall",
+        "name": "skyabyss:se/main/stone_heart_plate_fall_1",
         "attenuation_distance": 40
       }
     ]
@@ -1756,7 +2006,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_chain_break",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_chain_break",
+        "name": "skyabyss:se/main/stone_heart_chain_break_1",
         "attenuation_distance": 40
       }
     ]
@@ -1765,7 +2015,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_core_shatter",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_core_shatter",
+        "name": "skyabyss:se/main/stone_heart_core_shatter_1",
         "attenuation_distance": 48
       }
     ]
@@ -1774,7 +2024,7 @@
     "subtitle": "subtitles.skyabyss.stone_heart_shard",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_shard",
+        "name": "skyabyss:se/main/stone_heart_shard_1",
         "attenuation_distance": 40
       }
     ]
@@ -1783,7 +2033,7 @@
     "subtitle": "subtitles.skyabyss.captain_leap_roar",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_leap_roar",
+        "name": "skyabyss:se/main/captain_leap_roar_1",
         "attenuation_distance": 32
       }
     ]
@@ -1792,7 +2042,7 @@
     "subtitle": "subtitles.skyabyss.captain_shockwave",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_shockwave",
+        "name": "skyabyss:se/main/captain_shockwave_1",
         "attenuation_distance": 40
       }
     ]
@@ -1801,7 +2051,7 @@
     "subtitle": "subtitles.skyabyss.captain_erupt_charge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_erupt_charge",
+        "name": "skyabyss:se/main/captain_erupt_charge_1",
         "attenuation_distance": 32
       }
     ]
@@ -1810,7 +2060,7 @@
     "subtitle": "subtitles.skyabyss.captain_erupt_burst",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_erupt_burst",
+        "name": "skyabyss:se/main/captain_erupt_burst_1",
         "attenuation_distance": 32
       }
     ]
@@ -1819,7 +2069,7 @@
     "subtitle": "subtitles.skyabyss.captain_roar",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_roar",
+        "name": "skyabyss:se/main/captain_roar_1",
         "attenuation_distance": 40
       }
     ]
@@ -1828,7 +2078,10 @@
     "subtitle": "subtitles.skyabyss.bone_mortar_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_mortar_ambient"
+        "name": "skyabyss:se/main/bone_mortar_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/bone_mortar_ambient_2"
       }
     ]
   },
@@ -1836,10 +2089,13 @@
     "subtitle": "subtitles.skyabyss.bone_mortar_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_mortar_hurt_1"
+        "name": "skyabyss:se/main/bone_mortar_hurt_1"
       },
       {
-        "name": "skyabyss:mobs/ch1back_mortar_hurt_2"
+        "name": "skyabyss:se/main/bone_mortar_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/bone_mortar_hurt_3"
       }
     ]
   },
@@ -1847,7 +2103,10 @@
     "subtitle": "subtitles.skyabyss.bone_mortar_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_mortar_death"
+        "name": "skyabyss:se/main/bone_mortar_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/bone_mortar_death_2"
       }
     ]
   },
@@ -1855,10 +2114,13 @@
     "subtitle": "subtitles.skyabyss.bone_mortar_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_mortar_step_1"
+        "name": "skyabyss:se/main/bone_mortar_step_1"
       },
       {
-        "name": "skyabyss:mobs/ch1back_mortar_step_2"
+        "name": "skyabyss:se/main/bone_mortar_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/bone_mortar_step_3"
       }
     ]
   },
@@ -1866,7 +2128,7 @@
     "subtitle": "subtitles.skyabyss.bone_mortar_charge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_mortar_charge",
+        "name": "skyabyss:se/main/bone_mortar_charge_1",
         "attenuation_distance": 24
       }
     ]
@@ -1875,7 +2137,7 @@
     "subtitle": "subtitles.skyabyss.bone_mortar_fire",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_mortar_fire",
+        "name": "skyabyss:se/main/bone_mortar_fire_1",
         "attenuation_distance": 40
       }
     ]
@@ -1884,7 +2146,7 @@
     "subtitle": "subtitles.skyabyss.bone_mortar_land",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_mortar_land",
+        "name": "skyabyss:se/main/bone_mortar_land_1",
         "attenuation_distance": 40
       }
     ]
@@ -1893,7 +2155,10 @@
     "subtitle": "subtitles.skyabyss.bone_gull_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_gull_ambient"
+        "name": "skyabyss:se/main/bone_gull_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/bone_gull_ambient_2"
       }
     ]
   },
@@ -1901,7 +2166,13 @@
     "subtitle": "subtitles.skyabyss.bone_gull_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_gull_hurt"
+        "name": "skyabyss:se/main/bone_gull_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/bone_gull_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/bone_gull_hurt_3"
       }
     ]
   },
@@ -1909,7 +2180,10 @@
     "subtitle": "subtitles.skyabyss.bone_gull_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_gull_death"
+        "name": "skyabyss:se/main/bone_gull_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/bone_gull_death_2"
       }
     ]
   },
@@ -1917,7 +2191,7 @@
     "subtitle": "subtitles.skyabyss.bone_gull_cry",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_gull_cry",
+        "name": "skyabyss:se/main/bone_gull_cry_1",
         "attenuation_distance": 32
       }
     ]
@@ -1926,7 +2200,7 @@
     "subtitle": "subtitles.skyabyss.bone_gull_dive",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_gull_dive",
+        "name": "skyabyss:se/main/bone_gull_dive_1",
         "attenuation_distance": 24
       }
     ]
@@ -1935,7 +2209,10 @@
     "subtitle": "subtitles.skyabyss.elder_sentinel_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_elder_ambient"
+        "name": "skyabyss:se/main/elder_sentinel_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentinel_ambient_2"
       }
     ]
   },
@@ -1943,10 +2220,13 @@
     "subtitle": "subtitles.skyabyss.elder_sentinel_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_elder_hurt_1"
+        "name": "skyabyss:se/main/elder_sentinel_hurt_1"
       },
       {
-        "name": "skyabyss:mobs/ch1back_elder_hurt_2"
+        "name": "skyabyss:se/main/elder_sentinel_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentinel_hurt_3"
       }
     ]
   },
@@ -1954,7 +2234,11 @@
     "subtitle": "subtitles.skyabyss.elder_sentinel_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_elder_death",
+        "name": "skyabyss:se/main/elder_sentinel_death_1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentinel_death_2",
         "attenuation_distance": 40
       }
     ]
@@ -1963,10 +2247,13 @@
     "subtitle": "subtitles.skyabyss.elder_sentinel_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_elder_step_1"
+        "name": "skyabyss:se/main/elder_sentinel_step_1"
       },
       {
-        "name": "skyabyss:mobs/ch1back_elder_step_2"
+        "name": "skyabyss:se/main/elder_sentinel_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentinel_step_3"
       }
     ]
   },
@@ -1974,7 +2261,7 @@
     "subtitle": "subtitles.skyabyss.elder_sentinel_rush",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_elder_rush",
+        "name": "skyabyss:se/main/elder_sentinel_rush_1",
         "attenuation_distance": 32
       }
     ]
@@ -1983,7 +2270,7 @@
     "subtitle": "subtitles.skyabyss.elder_sentinel_stomp",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_elder_stomp",
+        "name": "skyabyss:se/main/elder_sentinel_stomp_1",
         "attenuation_distance": 40
       }
     ]
@@ -1992,7 +2279,7 @@
     "subtitle": "subtitles.skyabyss.elder_sentinel_flute",
     "sounds": [
       {
-        "name": "skyabyss:mobs/ch1back_elder_flute",
+        "name": "skyabyss:se/main/elder_sentinel_flute_1",
         "attenuation_distance": 40
       }
     ]
@@ -2001,8 +2288,11 @@
     "subtitle": "subtitles.skyabyss.rock_shell_beetle_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_ambient",
-        "pitch": 0.55,
+        "name": "skyabyss:se/main/rock_shell_beetle_ambient_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/rock_shell_beetle_ambient_2",
         "volume": 0.7
       }
     ]
@@ -2011,8 +2301,15 @@
     "subtitle": "subtitles.skyabyss.rock_shell_beetle_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_guard",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/rock_shell_beetle_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/rock_shell_beetle_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/rock_shell_beetle_hurt_3",
         "volume": 0.9
       }
     ]
@@ -2021,15 +2318,12 @@
     "subtitle": "subtitles.skyabyss.rock_shell_beetle_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_death",
-        "pitch": 0.6,
+        "name": "skyabyss:se/main/rock_shell_beetle_death_1",
         "volume": 1.0
       },
       {
-        "name": "minecraft:block.stone.break",
-        "type": "event",
-        "pitch": 0.7,
-        "volume": 0.8
+        "name": "skyabyss:se/main/rock_shell_beetle_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -2037,15 +2331,15 @@
     "subtitle": "subtitles.skyabyss.rock_shell_beetle_step",
     "sounds": [
       {
-        "name": "minecraft:block.stone.step",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/rock_shell_beetle_step_1",
         "volume": 0.35
       },
       {
-        "name": "minecraft:block.stone.step",
-        "type": "event",
-        "pitch": 1.5,
+        "name": "skyabyss:se/main/rock_shell_beetle_step_2",
+        "volume": 0.35
+      },
+      {
+        "name": "skyabyss:se/main/rock_shell_beetle_step_3",
         "volume": 0.35
       }
     ]
@@ -2054,8 +2348,7 @@
     "subtitle": "subtitles.skyabyss.rock_shell_beetle_charge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_erupt_charge",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/rock_shell_beetle_charge_1",
         "volume": 0.8
       }
     ]
@@ -2064,8 +2357,11 @@
     "subtitle": "subtitles.skyabyss.spine_hare_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_ambient",
-        "pitch": 1.7,
+        "name": "skyabyss:se/main/spine_hare_ambient_1",
+        "volume": 0.4
+      },
+      {
+        "name": "skyabyss:se/main/spine_hare_ambient_2",
         "volume": 0.4
       }
     ]
@@ -2074,13 +2370,15 @@
     "subtitle": "subtitles.skyabyss.spine_hare_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_hurt_1",
-        "pitch": 1.8,
+        "name": "skyabyss:se/main/spine_hare_hurt_1",
         "volume": 0.7
       },
       {
-        "name": "skyabyss:mobs/rib_archer_hurt_2",
-        "pitch": 1.8,
+        "name": "skyabyss:se/main/spine_hare_hurt_2",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/spine_hare_hurt_3",
         "volume": 0.7
       }
     ]
@@ -2089,8 +2387,11 @@
     "subtitle": "subtitles.skyabyss.spine_hare_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_death",
-        "pitch": 1.8,
+        "name": "skyabyss:se/main/spine_hare_death_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/spine_hare_death_2",
         "volume": 0.7
       }
     ]
@@ -2099,15 +2400,15 @@
     "subtitle": "subtitles.skyabyss.spine_hare_step",
     "sounds": [
       {
-        "name": "minecraft:block.grass.step",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/spine_hare_step_1",
         "volume": 0.4
       },
       {
-        "name": "minecraft:block.grass.step",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/spine_hare_step_2",
+        "volume": 0.4
+      },
+      {
+        "name": "skyabyss:se/main/spine_hare_step_3",
         "volume": 0.4
       }
     ]
@@ -2116,8 +2417,7 @@
     "subtitle": "subtitles.skyabyss.spine_hare_shoot",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_shoot",
-        "pitch": 1.5,
+        "name": "skyabyss:se/main/spine_hare_shoot_1",
         "volume": 0.9
       }
     ]
@@ -2126,8 +2426,7 @@
     "subtitle": "subtitles.skyabyss.spine_hare_raise",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_spike_charge",
-        "pitch": 1.9,
+        "name": "skyabyss:se/main/spine_hare_raise_1",
         "volume": 0.5
       }
     ]
@@ -2136,8 +2435,11 @@
     "subtitle": "subtitles.skyabyss.bone_hauler_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_ambient",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/bone_hauler_ambient_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/bone_hauler_ambient_2",
         "volume": 0.6
       }
     ]
@@ -2146,8 +2448,15 @@
     "subtitle": "subtitles.skyabyss.bone_hauler_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_hurt",
-        "pitch": 0.75,
+        "name": "skyabyss:se/main/bone_hauler_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/bone_hauler_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/bone_hauler_hurt_3",
         "volume": 0.9
       }
     ]
@@ -2156,8 +2465,11 @@
     "subtitle": "subtitles.skyabyss.bone_hauler_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/moss_crawler_death",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/bone_hauler_death_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/bone_hauler_death_2",
         "volume": 0.9
       }
     ]
@@ -2166,15 +2478,15 @@
     "subtitle": "subtitles.skyabyss.bone_hauler_step",
     "sounds": [
       {
-        "name": "minecraft:block.gravel.step",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/main/bone_hauler_step_1",
         "volume": 0.4
       },
       {
-        "name": "minecraft:block.gravel.step",
-        "type": "event",
-        "pitch": 1.0,
+        "name": "skyabyss:se/main/bone_hauler_step_2",
+        "volume": 0.4
+      },
+      {
+        "name": "skyabyss:se/main/bone_hauler_step_3",
         "volume": 0.4
       }
     ]
@@ -2183,8 +2495,11 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_ambient",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/elder_sentry_ambient_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentry_ambient_2",
         "volume": 0.8
       }
     ]
@@ -2193,13 +2508,15 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_hurt_1",
-        "pitch": 0.75,
+        "name": "skyabyss:se/main/elder_sentry_hurt_1",
         "volume": 1.0
       },
       {
-        "name": "skyabyss:mobs/bone_sentinel_hurt_2",
-        "pitch": 0.75,
+        "name": "skyabyss:se/main/elder_sentry_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentry_hurt_3",
         "volume": 1.0
       }
     ]
@@ -2208,8 +2525,11 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_death",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/elder_sentry_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentry_death_2",
         "volume": 1.0
       }
     ]
@@ -2218,13 +2538,15 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_step_1",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/elder_sentry_step_1",
         "volume": 0.6
       },
       {
-        "name": "skyabyss:mobs/bone_sentinel_step_2",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/elder_sentry_step_2",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentry_step_3",
         "volume": 0.6
       }
     ]
@@ -2233,8 +2555,7 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_guard",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_guard",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/elder_sentry_guard_1",
         "volume": 1.0
       }
     ]
@@ -2243,8 +2564,11 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_swing",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_leap_roar",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/elder_sentry_swing_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/elder_sentry_swing_2",
         "volume": 0.6
       }
     ]
@@ -2253,8 +2577,7 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_charge",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_erupt_charge",
-        "pitch": 1.0,
+        "name": "skyabyss:se/main/elder_sentry_charge_1",
         "volume": 1.4
       }
     ]
@@ -2263,8 +2586,7 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_horn",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_roar",
-        "pitch": 1.7,
+        "name": "skyabyss:se/main/elder_sentry_horn_1",
         "volume": 0.9
       }
     ]
@@ -2273,8 +2595,7 @@
     "subtitle": "subtitles.skyabyss.elder_sentry_stomp",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_slam",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/elder_sentry_stomp_1",
         "volume": 1.2
       }
     ]
@@ -2282,14 +2603,14 @@
   "quest_main": {
     "sounds": [
       {
-        "name": "skyabyss:ui/quest_main"
+        "name": "skyabyss:se/main/quest_main_1"
       }
     ]
   },
   "quest_side": {
     "sounds": [
       {
-        "name": "skyabyss:ui/quest_side"
+        "name": "skyabyss:se/main/quest_side_1"
       }
     ]
   },
@@ -2297,7 +2618,7 @@
     "subtitle": "subtitles.skyabyss.domain_stone_sea",
     "sounds": [
       {
-        "name": "skyabyss:mobs/domain_stone_sea",
+        "name": "skyabyss:se/main/domain_stone_sea_1",
         "attenuation_distance": 64
       }
     ]
@@ -2306,7 +2627,7 @@
     "subtitle": "subtitles.skyabyss.domain_rising_tide",
     "sounds": [
       {
-        "name": "skyabyss:mobs/domain_rising_tide",
+        "name": "skyabyss:se/main/domain_rising_tide_1",
         "attenuation_distance": 64
       }
     ]
@@ -2315,7 +2636,7 @@
     "subtitle": "subtitles.skyabyss.domain_thunder_cage",
     "sounds": [
       {
-        "name": "skyabyss:mobs/domain_thunder_cage",
+        "name": "skyabyss:se/main/domain_thunder_cage_1",
         "attenuation_distance": 64
       }
     ]
@@ -2324,7 +2645,7 @@
     "subtitle": "subtitles.skyabyss.domain_hearth_core",
     "sounds": [
       {
-        "name": "skyabyss:mobs/domain_hearth_core",
+        "name": "skyabyss:se/main/domain_hearth_core_1",
         "attenuation_distance": 64
       }
     ]
@@ -2333,9 +2654,11 @@
     "subtitle": "subtitles.skyabyss.tidepool_clam_ambient",
     "sounds": [
       {
-        "name": "skyabyss:bubble_pop",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/tidepool_clam_ambient_1",
+        "volume": 0.35
+      },
+      {
+        "name": "skyabyss:se/main/tidepool_clam_ambient_2",
         "volume": 0.35
       }
     ]
@@ -2344,9 +2667,7 @@
     "subtitle": "subtitles.skyabyss.tidepool_clam_open",
     "sounds": [
       {
-        "name": "skyabyss:reef_nest_open",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/tidepool_clam_open_1",
         "volume": 1.0
       }
     ]
@@ -2355,9 +2676,11 @@
     "subtitle": "subtitles.skyabyss.tidepool_clam_snap",
     "sounds": [
       {
-        "name": "skyabyss:reef_nest_close",
-        "type": "event",
-        "pitch": 1.5,
+        "name": "skyabyss:se/main/tidepool_clam_snap_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/tidepool_clam_snap_2",
         "volume": 1.0
       }
     ]
@@ -2366,9 +2689,7 @@
     "subtitle": "subtitles.skyabyss.tidepool_clam_close",
     "sounds": [
       {
-        "name": "skyabyss:reef_nest_close",
-        "type": "event",
-        "pitch": 1.1,
+        "name": "skyabyss:se/main/tidepool_clam_close_1",
         "volume": 0.6
       }
     ]
@@ -2377,9 +2698,15 @@
     "subtitle": "subtitles.skyabyss.tidepool_clam_hurt",
     "sounds": [
       {
-        "name": "skyabyss:reef_scuttler_hurt",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/tidepool_clam_hurt_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/tidepool_clam_hurt_2",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/tidepool_clam_hurt_3",
         "volume": 0.8
       }
     ]
@@ -2388,9 +2715,11 @@
     "subtitle": "subtitles.skyabyss.tidepool_clam_death",
     "sounds": [
       {
-        "name": "skyabyss:reef_nest_break",
-        "type": "event",
-        "pitch": 1.3,
+        "name": "skyabyss:se/main/tidepool_clam_death_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/tidepool_clam_death_2",
         "volume": 0.9
       }
     ]
@@ -2399,9 +2728,11 @@
     "subtitle": "subtitles.skyabyss.sand_burrower_ambient",
     "sounds": [
       {
-        "name": "skyabyss:tide_beckoner_breath",
-        "type": "event",
-        "pitch": 1.8,
+        "name": "skyabyss:se/main/sand_burrower_ambient_1",
+        "volume": 0.3
+      },
+      {
+        "name": "skyabyss:se/main/sand_burrower_ambient_2",
         "volume": 0.3
       }
     ]
@@ -2410,9 +2741,7 @@
     "subtitle": "subtitles.skyabyss.sand_burrower_bulge",
     "sounds": [
       {
-        "name": "skyabyss:tide_beckoner_burrow",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/sand_burrower_bulge_1",
         "volume": 0.9
       }
     ]
@@ -2421,9 +2750,7 @@
     "subtitle": "subtitles.skyabyss.sand_burrower_emerge",
     "sounds": [
       {
-        "name": "skyabyss:tide_beckoner_emerge",
-        "type": "event",
-        "pitch": 1.7,
+        "name": "skyabyss:se/main/sand_burrower_emerge_1",
         "volume": 1.0
       }
     ]
@@ -2432,9 +2759,11 @@
     "subtitle": "subtitles.skyabyss.sand_burrower_bite",
     "sounds": [
       {
-        "name": "minecraft:entity.fox.bite",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/sand_burrower_bite_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/sand_burrower_bite_2",
         "volume": 1.0
       }
     ]
@@ -2443,9 +2772,15 @@
     "subtitle": "subtitles.skyabyss.sand_burrower_hurt",
     "sounds": [
       {
-        "name": "skyabyss:reef_scuttler_hurt",
-        "type": "event",
-        "pitch": 1.3,
+        "name": "skyabyss:se/main/sand_burrower_hurt_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/sand_burrower_hurt_2",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/sand_burrower_hurt_3",
         "volume": 0.8
       }
     ]
@@ -2454,9 +2789,11 @@
     "subtitle": "subtitles.skyabyss.sand_burrower_death",
     "sounds": [
       {
-        "name": "skyabyss:reef_scuttler_death",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/sand_burrower_death_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/sand_burrower_death_2",
         "volume": 0.8
       }
     ]
@@ -2465,9 +2802,15 @@
     "subtitle": "subtitles.skyabyss.sand_burrower_step",
     "sounds": [
       {
-        "name": "minecraft:block.sand.step",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/sand_burrower_step_1",
+        "volume": 0.3
+      },
+      {
+        "name": "skyabyss:se/main/sand_burrower_step_2",
+        "volume": 0.3
+      },
+      {
+        "name": "skyabyss:se/main/sand_burrower_step_3",
         "volume": 0.3
       }
     ]
@@ -2476,9 +2819,11 @@
     "subtitle": "subtitles.skyabyss.drift_hermit_ambient",
     "sounds": [
       {
-        "name": "skyabyss:reef_scuttler_ambient",
-        "type": "event",
-        "pitch": 1.5,
+        "name": "skyabyss:se/main/drift_hermit_ambient_1",
+        "volume": 0.45
+      },
+      {
+        "name": "skyabyss:se/main/drift_hermit_ambient_2",
         "volume": 0.45
       }
     ]
@@ -2487,9 +2832,15 @@
     "subtitle": "subtitles.skyabyss.drift_hermit_hurt",
     "sounds": [
       {
-        "name": "skyabyss:reef_scuttler_hurt",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/drift_hermit_hurt_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/drift_hermit_hurt_2",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/drift_hermit_hurt_3",
         "volume": 0.7
       }
     ]
@@ -2498,9 +2849,11 @@
     "subtitle": "subtitles.skyabyss.drift_hermit_death",
     "sounds": [
       {
-        "name": "skyabyss:reef_scuttler_death",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/drift_hermit_death_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/drift_hermit_death_2",
         "volume": 0.7
       }
     ]
@@ -2509,9 +2862,15 @@
     "subtitle": "subtitles.skyabyss.drift_hermit_step",
     "sounds": [
       {
-        "name": "skyabyss:reef_scuttler_step",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/drift_hermit_step_1",
+        "volume": 0.25
+      },
+      {
+        "name": "skyabyss:se/main/drift_hermit_step_2",
+        "volume": 0.25
+      },
+      {
+        "name": "skyabyss:se/main/drift_hermit_step_3",
         "volume": 0.25
       }
     ]
@@ -2520,9 +2879,7 @@
     "subtitle": "subtitles.skyabyss.drift_hermit_hide",
     "sounds": [
       {
-        "name": "skyabyss:reef_nest_close",
-        "type": "event",
-        "pitch": 1.8,
+        "name": "skyabyss:se/main/drift_hermit_hide_1",
         "volume": 0.6
       }
     ]
@@ -2531,9 +2888,7 @@
     "subtitle": "subtitles.skyabyss.drift_hermit_spit",
     "sounds": [
       {
-        "name": "skyabyss:bubble_pop",
-        "type": "event",
-        "pitch": 0.9,
+        "name": "skyabyss:se/main/drift_hermit_spit_1",
         "volume": 0.8
       }
     ]
@@ -2542,9 +2897,11 @@
     "subtitle": "subtitles.skyabyss.shore_warden_ambient",
     "sounds": [
       {
-        "name": "skyabyss:coral_thrall_ambient",
-        "type": "event",
-        "pitch": 0.75,
+        "name": "skyabyss:se/main/shore_warden_ambient_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/shore_warden_ambient_2",
         "volume": 1.0
       }
     ]
@@ -2553,9 +2910,15 @@
     "subtitle": "subtitles.skyabyss.shore_warden_hurt",
     "sounds": [
       {
-        "name": "skyabyss:coral_thrall_hurt",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/shore_warden_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/shore_warden_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/shore_warden_hurt_3",
         "volume": 1.0
       }
     ]
@@ -2564,9 +2927,11 @@
     "subtitle": "subtitles.skyabyss.shore_warden_death",
     "sounds": [
       {
-        "name": "skyabyss:coral_thrall_death",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/shore_warden_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/shore_warden_death_2",
         "volume": 1.0
       }
     ]
@@ -2575,9 +2940,15 @@
     "subtitle": "subtitles.skyabyss.shore_warden_step",
     "sounds": [
       {
-        "name": "skyabyss:coral_thrall_step",
-        "type": "event",
-        "pitch": 0.75,
+        "name": "skyabyss:se/main/shore_warden_step_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/shore_warden_step_2",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/shore_warden_step_3",
         "volume": 0.6
       }
     ]
@@ -2586,9 +2957,7 @@
     "subtitle": "subtitles.skyabyss.shore_warden_stance",
     "sounds": [
       {
-        "name": "skyabyss:tide_beckoner_raise",
-        "type": "event",
-        "pitch": 1.1,
+        "name": "skyabyss:se/main/shore_warden_stance_1",
         "volume": 1.2
       }
     ]
@@ -2597,9 +2966,11 @@
     "subtitle": "subtitles.skyabyss.shore_warden_thrust",
     "sounds": [
       {
-        "name": "skyabyss:coral_thrall_thrust",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/shore_warden_thrust_1",
+        "volume": 1.4
+      },
+      {
+        "name": "skyabyss:se/main/shore_warden_thrust_2",
         "volume": 1.4
       }
     ]
@@ -2608,9 +2979,7 @@
     "subtitle": "subtitles.skyabyss.shore_warden_ring",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart_flood",
-        "type": "event",
-        "pitch": 1.3,
+        "name": "skyabyss:se/main/shore_warden_ring_1",
         "volume": 1.0
       }
     ]
@@ -2619,9 +2988,7 @@
     "subtitle": "subtitles.skyabyss.shore_warden_flood",
     "sounds": [
       {
-        "name": "skyabyss:tide_heart_wave",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/shore_warden_flood_1",
         "volume": 1.2
       }
     ]
@@ -2630,9 +2997,11 @@
     "subtitle": "subtitles.skyabyss.static_puff_ambient",
     "sounds": [
       {
-        "name": "skyabyss:static_moth_ambient",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/static_puff_ambient_1",
+        "volume": 0.4
+      },
+      {
+        "name": "skyabyss:se/main/static_puff_ambient_2",
         "volume": 0.4
       }
     ]
@@ -2641,9 +3010,7 @@
     "subtitle": "subtitles.skyabyss.static_puff_charge",
     "sounds": [
       {
-        "name": "skyabyss:static_moth_charge",
-        "type": "event",
-        "pitch": 1.3,
+        "name": "skyabyss:se/main/static_puff_charge_1",
         "volume": 0.9
       }
     ]
@@ -2652,9 +3019,7 @@
     "subtitle": "subtitles.skyabyss.static_puff_discharge",
     "sounds": [
       {
-        "name": "skyabyss:static_moth_discharge",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/static_puff_discharge_1",
         "volume": 1.0
       }
     ]
@@ -2663,9 +3028,15 @@
     "subtitle": "subtitles.skyabyss.static_puff_hurt",
     "sounds": [
       {
-        "name": "minecraft:block.wool.hit",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/static_puff_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/static_puff_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/static_puff_hurt_3",
         "volume": 0.9
       }
     ]
@@ -2674,9 +3045,11 @@
     "subtitle": "subtitles.skyabyss.static_puff_death",
     "sounds": [
       {
-        "name": "skyabyss:static_moth_burst",
-        "type": "event",
-        "pitch": 1.5,
+        "name": "skyabyss:se/main/static_puff_death_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/static_puff_death_2",
         "volume": 0.8
       }
     ]
@@ -2685,9 +3058,11 @@
     "subtitle": "subtitles.skyabyss.peak_fledgling_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.ambient",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/peak_fledgling_ambient_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/peak_fledgling_ambient_2",
         "volume": 0.6
       }
     ]
@@ -2696,9 +3071,7 @@
     "subtitle": "subtitles.skyabyss.peak_fledgling_cry",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.fly",
-        "type": "event",
-        "pitch": 0.9,
+        "name": "skyabyss:se/main/peak_fledgling_cry_1",
         "volume": 1.0
       }
     ]
@@ -2707,9 +3080,7 @@
     "subtitle": "subtitles.skyabyss.peak_fledgling_dive",
     "sounds": [
       {
-        "name": "skyabyss:feather_warden_dive",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/peak_fledgling_dive_1",
         "volume": 1.0
       }
     ]
@@ -2718,9 +3089,7 @@
     "subtitle": "subtitles.skyabyss.peak_fledgling_thud",
     "sounds": [
       {
-        "name": "minecraft:block.stone.hit",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/peak_fledgling_thud_1",
         "volume": 1.2
       }
     ]
@@ -2729,9 +3098,15 @@
     "subtitle": "subtitles.skyabyss.peak_fledgling_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.hurt",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/peak_fledgling_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/peak_fledgling_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/peak_fledgling_hurt_3",
         "volume": 0.9
       }
     ]
@@ -2740,9 +3115,11 @@
     "subtitle": "subtitles.skyabyss.peak_fledgling_death",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.death",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/peak_fledgling_death_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/peak_fledgling_death_2",
         "volume": 0.9
       }
     ]
@@ -2751,9 +3128,11 @@
     "subtitle": "subtitles.skyabyss.lightning_gleaner_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.ambient",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/main/lightning_gleaner_ambient_1",
+        "volume": 0.5
+      },
+      {
+        "name": "skyabyss:se/main/lightning_gleaner_ambient_2",
         "volume": 0.5
       }
     ]
@@ -2762,9 +3141,11 @@
     "subtitle": "subtitles.skyabyss.lightning_gleaner_flap",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.fly",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/lightning_gleaner_flap_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/lightning_gleaner_flap_2",
         "volume": 1.0
       }
     ]
@@ -2773,9 +3154,7 @@
     "subtitle": "subtitles.skyabyss.lightning_gleaner_drop",
     "sounds": [
       {
-        "name": "minecraft:block.chain.fall",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/lightning_gleaner_drop_1",
         "volume": 0.9
       }
     ]
@@ -2784,9 +3163,15 @@
     "subtitle": "subtitles.skyabyss.lightning_gleaner_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.hurt",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/main/lightning_gleaner_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/lightning_gleaner_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/lightning_gleaner_hurt_3",
         "volume": 0.9
       }
     ]
@@ -2795,9 +3180,11 @@
     "subtitle": "subtitles.skyabyss.lightning_gleaner_death",
     "sounds": [
       {
-        "name": "minecraft:entity.parrot.death",
-        "type": "event",
-        "pitch": 0.6,
+        "name": "skyabyss:se/main/lightning_gleaner_death_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/lightning_gleaner_death_2",
         "volume": 0.9
       }
     ]
@@ -2806,9 +3193,15 @@
     "subtitle": "subtitles.skyabyss.lightning_gleaner_step",
     "sounds": [
       {
-        "name": "minecraft:block.copper.step",
-        "type": "event",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/lightning_gleaner_step_1",
+        "volume": 0.3
+      },
+      {
+        "name": "skyabyss:se/main/lightning_gleaner_step_2",
+        "volume": 0.3
+      },
+      {
+        "name": "skyabyss:se/main/lightning_gleaner_step_3",
         "volume": 0.3
       }
     ]
@@ -2817,9 +3210,11 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_ambient",
     "sounds": [
       {
-        "name": "skyabyss:feather_warden_ambient",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/scorched_warden_ambient_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/scorched_warden_ambient_2",
         "volume": 1.0
       }
     ]
@@ -2828,9 +3223,15 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_hurt",
     "sounds": [
       {
-        "name": "skyabyss:feather_warden_hurt",
-        "type": "event",
-        "pitch": 0.85,
+        "name": "skyabyss:se/main/scorched_warden_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/scorched_warden_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/scorched_warden_hurt_3",
         "volume": 1.0
       }
     ]
@@ -2839,9 +3240,11 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_death",
     "sounds": [
       {
-        "name": "skyabyss:feather_warden_death",
-        "type": "event",
-        "pitch": 0.75,
+        "name": "skyabyss:se/main/scorched_warden_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/scorched_warden_death_2",
         "volume": 1.0
       }
     ]
@@ -2850,9 +3253,7 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_ring",
     "sounds": [
       {
-        "name": "skyabyss:static_moth_charge",
-        "type": "event",
-        "pitch": 0.7,
+        "name": "skyabyss:se/main/scorched_warden_ring_1",
         "volume": 1.3
       }
     ]
@@ -2861,9 +3262,7 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_ring_burst",
     "sounds": [
       {
-        "name": "minecraft:entity.lightning_bolt.impact",
-        "type": "event",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/scorched_warden_ring_burst_1",
         "volume": 1.0
       }
     ]
@@ -2872,9 +3271,7 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_leap",
     "sounds": [
       {
-        "name": "skyabyss:feather_warden_crouch",
-        "type": "event",
-        "pitch": 0.9,
+        "name": "skyabyss:se/main/scorched_warden_leap_1",
         "volume": 1.2
       }
     ]
@@ -2883,9 +3280,7 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_land",
     "sounds": [
       {
-        "name": "skyabyss:feather_warden_land",
-        "type": "event",
-        "pitch": 0.8,
+        "name": "skyabyss:se/main/scorched_warden_land_1",
         "volume": 1.3
       }
     ]
@@ -2894,9 +3289,15 @@
     "subtitle": "subtitles.skyabyss.scorched_warden_struck",
     "sounds": [
       {
-        "name": "minecraft:entity.lightning_bolt.thunder",
-        "type": "event",
-        "pitch": 1.6,
+        "name": "skyabyss:se/main/scorched_warden_struck_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/scorched_warden_struck_2",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/scorched_warden_struck_3",
         "volume": 0.8
       }
     ]
@@ -2905,10 +3306,12 @@
     "subtitle": "subtitles.skyabyss.bandit_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.pillager.ambient",
-        "pitch": 0.95,
-        "volume": 0.7,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_ambient_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/bandit_ambient_2",
+        "volume": 0.7
       }
     ]
   },
@@ -2916,10 +3319,16 @@
     "subtitle": "subtitles.skyabyss.bandit_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.pillager.hurt",
-        "pitch": 1.0,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/bandit_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/bandit_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -2927,10 +3336,12 @@
     "subtitle": "subtitles.skyabyss.bandit_death",
     "sounds": [
       {
-        "name": "minecraft:entity.pillager.death",
-        "pitch": 1.0,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/bandit_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -2938,10 +3349,12 @@
     "subtitle": "subtitles.skyabyss.bandit_swing",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "pitch": 0.75,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_swing_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/bandit_swing_2",
+        "volume": 0.9
       }
     ]
   },
@@ -2949,10 +3362,8 @@
     "subtitle": "subtitles.skyabyss.bandit_archer_draw",
     "sounds": [
       {
-        "name": "minecraft:item.crossbow.loading_middle",
-        "pitch": 0.8,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_archer_draw_1",
+        "volume": 0.9
       }
     ]
   },
@@ -2960,10 +3371,8 @@
     "subtitle": "subtitles.skyabyss.bandit_archer_shoot",
     "sounds": [
       {
-        "name": "minecraft:entity.arrow.shoot",
-        "pitch": 0.9,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_archer_shoot_1",
+        "volume": 1.0
       }
     ]
   },
@@ -2971,10 +3380,12 @@
     "subtitle": "subtitles.skyabyss.bandit_chief_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.vindicator.ambient",
-        "pitch": 0.8,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_chief_ambient_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/bandit_chief_ambient_2",
+        "volume": 0.9
       }
     ]
   },
@@ -2982,10 +3393,16 @@
     "subtitle": "subtitles.skyabyss.bandit_chief_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.vindicator.hurt",
-        "pitch": 0.8,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_chief_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/bandit_chief_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/bandit_chief_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -2993,10 +3410,12 @@
     "subtitle": "subtitles.skyabyss.bandit_chief_death",
     "sounds": [
       {
-        "name": "minecraft:entity.vindicator.death",
-        "pitch": 0.75,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_chief_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/bandit_chief_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3004,10 +3423,8 @@
     "subtitle": "subtitles.skyabyss.bandit_chief_shout",
     "sounds": [
       {
-        "name": "minecraft:entity.vindicator.celebrate",
-        "pitch": 0.7,
-        "volume": 1.4,
-        "type": "event"
+        "name": "skyabyss:se/main/bandit_chief_shout_1",
+        "volume": 1.4
       }
     ]
   },
@@ -3015,8 +3432,11 @@
     "subtitle": "subtitles.skyabyss.bone_soldier_ambient",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_ambient",
-        "pitch": 1.15,
+        "name": "skyabyss:se/main/bone_soldier_ambient_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/bone_soldier_ambient_2",
         "volume": 0.7
       }
     ]
@@ -3025,13 +3445,15 @@
     "subtitle": "subtitles.skyabyss.bone_soldier_hurt",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_hurt_1",
-        "pitch": 1.15,
+        "name": "skyabyss:se/main/bone_soldier_hurt_1",
         "volume": 0.9
       },
       {
-        "name": "skyabyss:mobs/bone_sentinel_hurt_2",
-        "pitch": 1.15,
+        "name": "skyabyss:se/main/bone_soldier_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/bone_soldier_hurt_3",
         "volume": 0.9
       }
     ]
@@ -3040,8 +3462,11 @@
     "subtitle": "subtitles.skyabyss.bone_soldier_death",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_death",
-        "pitch": 1.1,
+        "name": "skyabyss:se/main/bone_soldier_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/bone_soldier_death_2",
         "volume": 1.0
       }
     ]
@@ -3050,13 +3475,15 @@
     "subtitle": "subtitles.skyabyss.bone_soldier_step",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_step_1",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/bone_soldier_step_1",
         "volume": 0.4
       },
       {
-        "name": "skyabyss:mobs/bone_sentinel_step_2",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/bone_soldier_step_2",
+        "volume": 0.4
+      },
+      {
+        "name": "skyabyss:se/main/bone_soldier_step_3",
         "volume": 0.4
       }
     ]
@@ -3065,8 +3492,7 @@
     "subtitle": "subtitles.skyabyss.bone_soldier_block",
     "sounds": [
       {
-        "name": "skyabyss:mobs/bone_sentinel_guard",
-        "pitch": 1.2,
+        "name": "skyabyss:se/main/bone_soldier_block_1",
         "volume": 0.9
       }
     ]
@@ -3075,10 +3501,8 @@
     "subtitle": "subtitles.skyabyss.bone_soldier_rise",
     "sounds": [
       {
-        "name": "minecraft:entity.skeleton_horse.ambient",
-        "pitch": 0.6,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/bone_soldier_rise_1",
+        "volume": 0.9
       }
     ]
   },
@@ -3086,8 +3510,7 @@
     "subtitle": "subtitles.skyabyss.bone_bowman_shoot",
     "sounds": [
       {
-        "name": "skyabyss:mobs/rib_archer_shoot",
-        "pitch": 0.85,
+        "name": "skyabyss:se/main/bone_bowman_shoot_1",
         "volume": 1.0
       }
     ]
@@ -3096,8 +3519,7 @@
     "subtitle": "subtitles.skyabyss.bone_standard_plant",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_slam",
-        "pitch": 1.4,
+        "name": "skyabyss:se/main/bone_standard_plant_1",
         "volume": 1.0
       }
     ]
@@ -3106,8 +3528,7 @@
     "subtitle": "subtitles.skyabyss.bone_standard_horn",
     "sounds": [
       {
-        "name": "skyabyss:mobs/captain_roar",
-        "pitch": 1.3,
+        "name": "skyabyss:se/main/bone_standard_horn_1",
         "volume": 0.8
       }
     ]
@@ -3116,10 +3537,12 @@
     "subtitle": "subtitles.skyabyss.grain_rat_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.silverfish.ambient",
-        "pitch": 0.7,
-        "volume": 0.6,
-        "type": "event"
+        "name": "skyabyss:se/main/grain_rat_ambient_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/grain_rat_ambient_2",
+        "volume": 0.6
       }
     ]
   },
@@ -3127,10 +3550,16 @@
     "subtitle": "subtitles.skyabyss.grain_rat_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.silverfish.hurt",
-        "pitch": 0.75,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/grain_rat_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/grain_rat_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/grain_rat_hurt_3",
+        "volume": 0.9
       }
     ]
   },
@@ -3138,10 +3567,12 @@
     "subtitle": "subtitles.skyabyss.grain_rat_death",
     "sounds": [
       {
-        "name": "minecraft:entity.silverfish.death",
-        "pitch": 0.7,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/grain_rat_death_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/grain_rat_death_2",
+        "volume": 0.9
       }
     ]
   },
@@ -3149,10 +3580,12 @@
     "subtitle": "subtitles.skyabyss.grain_rat_bite",
     "sounds": [
       {
-        "name": "minecraft:entity.fox.bite",
-        "pitch": 1.3,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/grain_rat_bite_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/grain_rat_bite_2",
+        "volume": 0.9
       }
     ]
   },
@@ -3160,10 +3593,12 @@
     "subtitle": "subtitles.skyabyss.stray_wisp_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.allay.ambient_without_item",
-        "pitch": 0.55,
-        "volume": 0.5,
-        "type": "event"
+        "name": "skyabyss:se/main/stray_wisp_ambient_1",
+        "volume": 0.5
+      },
+      {
+        "name": "skyabyss:se/main/stray_wisp_ambient_2",
+        "volume": 0.5
       }
     ]
   },
@@ -3171,10 +3606,16 @@
     "subtitle": "subtitles.skyabyss.stray_wisp_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.allay.hurt",
-        "pitch": 0.6,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/stray_wisp_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/stray_wisp_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/stray_wisp_hurt_3",
+        "volume": 0.9
       }
     ]
   },
@@ -3182,10 +3623,12 @@
     "subtitle": "subtitles.skyabyss.stray_wisp_death",
     "sounds": [
       {
-        "name": "minecraft:entity.allay.death",
-        "pitch": 0.5,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/stray_wisp_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/stray_wisp_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3193,10 +3636,8 @@
     "subtitle": "subtitles.skyabyss.stray_wisp_pulse",
     "sounds": [
       {
-        "name": "minecraft:block.beacon.deactivate",
-        "pitch": 1.6,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/stray_wisp_pulse_1",
+        "volume": 0.9
       }
     ]
   },
@@ -3204,10 +3645,12 @@
     "subtitle": "subtitles.skyabyss.feral_dog_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.growl",
-        "pitch": 1.1,
-        "volume": 0.7,
-        "type": "event"
+        "name": "skyabyss:se/main/feral_dog_ambient_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/feral_dog_ambient_2",
+        "volume": 0.7
       }
     ]
   },
@@ -3215,10 +3658,16 @@
     "subtitle": "subtitles.skyabyss.feral_dog_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.hurt",
-        "pitch": 1.0,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/feral_dog_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/feral_dog_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/feral_dog_hurt_3",
+        "volume": 0.9
       }
     ]
   },
@@ -3226,10 +3675,12 @@
     "subtitle": "subtitles.skyabyss.feral_dog_death",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.death",
-        "pitch": 1.0,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/feral_dog_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/feral_dog_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3237,10 +3688,8 @@
     "subtitle": "subtitles.skyabyss.feral_dog_howl",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.howl",
-        "pitch": 1.1,
-        "volume": 1.4,
-        "type": "event"
+        "name": "skyabyss:se/main/feral_dog_howl_1",
+        "volume": 1.4
       }
     ]
   },
@@ -3248,10 +3697,12 @@
     "subtitle": "subtitles.skyabyss.feral_dog_bite",
     "sounds": [
       {
-        "name": "minecraft:entity.fox.bite",
-        "pitch": 0.8,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/feral_dog_bite_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/feral_dog_bite_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3259,10 +3710,12 @@
     "subtitle": "subtitles.skyabyss.moss_dead_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.zombie.ambient",
-        "pitch": 0.55,
-        "volume": 0.8,
-        "type": "event"
+        "name": "skyabyss:se/main/moss_dead_ambient_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/moss_dead_ambient_2",
+        "volume": 0.8
       }
     ]
   },
@@ -3270,16 +3723,16 @@
     "subtitle": "subtitles.skyabyss.moss_dead_hurt",
     "sounds": [
       {
-        "name": "minecraft:block.moss.break",
-        "pitch": 0.7,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/moss_dead_hurt_1",
+        "volume": 1.0
       },
       {
-        "name": "minecraft:entity.zombie.hurt",
-        "pitch": 0.6,
-        "volume": 0.8,
-        "type": "event"
+        "name": "skyabyss:se/main/moss_dead_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/moss_dead_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -3287,10 +3740,12 @@
     "subtitle": "subtitles.skyabyss.moss_dead_death",
     "sounds": [
       {
-        "name": "minecraft:entity.zombie.death",
-        "pitch": 0.5,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/moss_dead_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/moss_dead_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3298,10 +3753,16 @@
     "subtitle": "subtitles.skyabyss.moss_dead_step",
     "sounds": [
       {
-        "name": "minecraft:block.moss.step",
-        "pitch": 0.7,
-        "volume": 0.6,
-        "type": "event"
+        "name": "skyabyss:se/main/moss_dead_step_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/moss_dead_step_2",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/moss_dead_step_3",
+        "volume": 0.6
       }
     ]
   },
@@ -3309,8 +3770,7 @@
     "subtitle": "subtitles.skyabyss.moss_dead_slam",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_slam",
-        "pitch": 1.3,
+        "name": "skyabyss:se/main/moss_dead_slam_1",
         "volume": 1.0
       }
     ]
@@ -3319,10 +3779,8 @@
     "subtitle": "subtitles.skyabyss.moss_dead_spores",
     "sounds": [
       {
-        "name": "minecraft:block.sculk_sensor.clicking",
-        "pitch": 0.6,
-        "volume": 1.2,
-        "type": "event"
+        "name": "skyabyss:se/main/moss_dead_spores_1",
+        "volume": 1.2
       }
     ]
   },
@@ -3330,10 +3788,12 @@
     "subtitle": "subtitles.skyabyss.mist_angler_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.drowned.ambient_water",
-        "pitch": 0.7,
-        "volume": 0.7,
-        "type": "event"
+        "name": "skyabyss:se/main/mist_angler_ambient_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/mist_angler_ambient_2",
+        "volume": 0.7
       }
     ]
   },
@@ -3341,10 +3801,16 @@
     "subtitle": "subtitles.skyabyss.mist_angler_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.drowned.hurt_water",
-        "pitch": 0.8,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/mist_angler_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/mist_angler_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/mist_angler_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -3352,10 +3818,12 @@
     "subtitle": "subtitles.skyabyss.mist_angler_death",
     "sounds": [
       {
-        "name": "minecraft:entity.drowned.death_water",
-        "pitch": 0.7,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/mist_angler_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/mist_angler_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3363,10 +3831,8 @@
     "subtitle": "subtitles.skyabyss.mist_angler_net",
     "sounds": [
       {
-        "name": "minecraft:entity.fishing_bobber.throw",
-        "pitch": 0.6,
-        "volume": 1.2,
-        "type": "event"
+        "name": "skyabyss:se/main/mist_angler_net_1",
+        "volume": 1.2
       }
     ]
   },
@@ -3374,10 +3840,12 @@
     "subtitle": "subtitles.skyabyss.mist_angler_sway",
     "sounds": [
       {
-        "name": "minecraft:block.bell.resonate",
-        "pitch": 1.6,
-        "volume": 0.6,
-        "type": "event"
+        "name": "skyabyss:se/main/mist_angler_sway_1",
+        "volume": 0.6
+      },
+      {
+        "name": "skyabyss:se/main/mist_angler_sway_2",
+        "volume": 0.6
       }
     ]
   },
@@ -3385,10 +3853,12 @@
     "subtitle": "subtitles.skyabyss.thunder_wolf_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.growl",
-        "pitch": 0.75,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/thunder_wolf_ambient_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/thunder_wolf_ambient_2",
+        "volume": 0.9
       }
     ]
   },
@@ -3396,10 +3866,16 @@
     "subtitle": "subtitles.skyabyss.thunder_wolf_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.hurt",
-        "pitch": 0.75,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/thunder_wolf_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/thunder_wolf_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/thunder_wolf_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -3407,10 +3883,12 @@
     "subtitle": "subtitles.skyabyss.thunder_wolf_death",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.death",
-        "pitch": 0.7,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/thunder_wolf_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/thunder_wolf_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3418,10 +3896,8 @@
     "subtitle": "subtitles.skyabyss.thunder_wolf_howl",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.howl",
-        "pitch": 0.8,
-        "volume": 1.6,
-        "type": "event"
+        "name": "skyabyss:se/main/thunder_wolf_howl_1",
+        "volume": 1.6
       }
     ]
   },
@@ -3429,10 +3905,12 @@
     "subtitle": "subtitles.skyabyss.rock_boar_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.hoglin.ambient",
-        "pitch": 0.75,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/rock_boar_ambient_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/rock_boar_ambient_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3440,10 +3918,16 @@
     "subtitle": "subtitles.skyabyss.rock_boar_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.hoglin.hurt",
-        "pitch": 0.75,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/rock_boar_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/rock_boar_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/rock_boar_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -3451,10 +3935,12 @@
     "subtitle": "subtitles.skyabyss.rock_boar_death",
     "sounds": [
       {
-        "name": "minecraft:entity.hoglin.death",
-        "pitch": 0.7,
-        "volume": 1.2,
-        "type": "event"
+        "name": "skyabyss:se/main/rock_boar_death_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/main/rock_boar_death_2",
+        "volume": 1.2
       }
     ]
   },
@@ -3462,10 +3948,16 @@
     "subtitle": "subtitles.skyabyss.rock_boar_step",
     "sounds": [
       {
-        "name": "minecraft:entity.hoglin.step",
-        "pitch": 0.7,
-        "volume": 0.8,
-        "type": "event"
+        "name": "skyabyss:se/main/rock_boar_step_1",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/rock_boar_step_2",
+        "volume": 0.8
+      },
+      {
+        "name": "skyabyss:se/main/rock_boar_step_3",
+        "volume": 0.8
       }
     ]
   },
@@ -3473,10 +3965,8 @@
     "subtitle": "subtitles.skyabyss.rock_boar_charge",
     "sounds": [
       {
-        "name": "minecraft:entity.hoglin.angry",
-        "pitch": 0.7,
-        "volume": 1.6,
-        "type": "event"
+        "name": "skyabyss:se/main/rock_boar_charge_1",
+        "volume": 1.6
       }
     ]
   },
@@ -3484,8 +3974,7 @@
     "subtitle": "subtitles.skyabyss.rock_boar_quake",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_slam",
-        "pitch": 0.9,
+        "name": "skyabyss:se/main/rock_boar_quake_1",
         "volume": 1.4
       }
     ]
@@ -3494,10 +3983,12 @@
     "subtitle": "subtitles.skyabyss.tide_crab_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.turtle.ambient_land",
-        "pitch": 0.5,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/tide_crab_ambient_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/tide_crab_ambient_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3505,10 +3996,16 @@
     "subtitle": "subtitles.skyabyss.tide_crab_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.turtle.hurt",
-        "pitch": 0.6,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/tide_crab_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/tide_crab_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/tide_crab_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -3516,10 +4013,12 @@
     "subtitle": "subtitles.skyabyss.tide_crab_death",
     "sounds": [
       {
-        "name": "minecraft:entity.turtle.death",
-        "pitch": 0.55,
-        "volume": 1.2,
-        "type": "event"
+        "name": "skyabyss:se/main/tide_crab_death_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/main/tide_crab_death_2",
+        "volume": 1.2
       }
     ]
   },
@@ -3527,8 +4026,7 @@
     "subtitle": "subtitles.skyabyss.tide_crab_slam",
     "sounds": [
       {
-        "name": "skyabyss:mobs/stone_heart_slam",
-        "pitch": 1.15,
+        "name": "skyabyss:se/main/tide_crab_slam_1",
         "volume": 1.3
       }
     ]
@@ -3537,10 +4035,8 @@
     "subtitle": "subtitles.skyabyss.tide_crab_spray",
     "sounds": [
       {
-        "name": "minecraft:block.bubble_column.upwards_inside",
-        "pitch": 0.9,
-        "volume": 1.6,
-        "type": "event"
+        "name": "skyabyss:se/main/tide_crab_spray_1",
+        "volume": 1.6
       }
     ]
   },
@@ -3548,10 +4044,12 @@
     "subtitle": "subtitles.skyabyss.storm_ram_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.screaming.ambient",
-        "pitch": 0.7,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/storm_ram_ambient_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/storm_ram_ambient_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3559,10 +4057,16 @@
     "subtitle": "subtitles.skyabyss.storm_ram_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.hurt",
-        "pitch": 0.7,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/storm_ram_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/storm_ram_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/storm_ram_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -3570,10 +4074,12 @@
     "subtitle": "subtitles.skyabyss.storm_ram_death",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.death",
-        "pitch": 0.6,
-        "volume": 1.2,
-        "type": "event"
+        "name": "skyabyss:se/main/storm_ram_death_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/main/storm_ram_death_2",
+        "volume": 1.2
       }
     ]
   },
@@ -3581,10 +4087,8 @@
     "subtitle": "subtitles.skyabyss.storm_ram_charge",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.prepare_ram",
-        "pitch": 0.7,
-        "volume": 1.5,
-        "type": "event"
+        "name": "skyabyss:se/main/storm_ram_charge_1",
+        "volume": 1.5
       }
     ]
   },
@@ -3592,10 +4096,8 @@
     "subtitle": "subtitles.skyabyss.storm_ram_stomp",
     "sounds": [
       {
-        "name": "minecraft:entity.goat.ram_impact",
-        "pitch": 0.6,
-        "volume": 1.5,
-        "type": "event"
+        "name": "skyabyss:se/main/storm_ram_stomp_1",
+        "volume": 1.5
       }
     ]
   },
@@ -3603,10 +4105,12 @@
     "subtitle": "subtitles.skyabyss.ash_lizard_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.strider.ambient",
-        "pitch": 0.55,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/ash_lizard_ambient_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/ash_lizard_ambient_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3614,10 +4118,16 @@
     "subtitle": "subtitles.skyabyss.ash_lizard_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.strider.hurt",
-        "pitch": 0.6,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/ash_lizard_hurt_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/ash_lizard_hurt_2",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/ash_lizard_hurt_3",
+        "volume": 1.0
       }
     ]
   },
@@ -3625,10 +4135,12 @@
     "subtitle": "subtitles.skyabyss.ash_lizard_death",
     "sounds": [
       {
-        "name": "minecraft:entity.strider.death",
-        "pitch": 0.5,
-        "volume": 1.2,
-        "type": "event"
+        "name": "skyabyss:se/main/ash_lizard_death_1",
+        "volume": 1.2
+      },
+      {
+        "name": "skyabyss:se/main/ash_lizard_death_2",
+        "volume": 1.2
       }
     ]
   },
@@ -3636,10 +4148,8 @@
     "subtitle": "subtitles.skyabyss.ash_lizard_breath",
     "sounds": [
       {
-        "name": "minecraft:entity.blaze.shoot",
-        "pitch": 0.6,
-        "volume": 1.4,
-        "type": "event"
+        "name": "skyabyss:se/main/ash_lizard_breath_1",
+        "volume": 1.4
       }
     ]
   },
@@ -3647,10 +4157,12 @@
     "subtitle": "subtitles.skyabyss.ash_lizard_sweep",
     "sounds": [
       {
-        "name": "minecraft:entity.player.attack.sweep",
-        "pitch": 0.5,
-        "volume": 1.4,
-        "type": "event"
+        "name": "skyabyss:se/main/ash_lizard_sweep_1",
+        "volume": 1.4
+      },
+      {
+        "name": "skyabyss:se/main/ash_lizard_sweep_2",
+        "volume": 1.4
       }
     ]
   },
@@ -3794,7 +4306,10 @@
     "subtitle": "subtitles.skyabyss.cinder_roller_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/cinder_roller_ambient"
+        "name": "skyabyss:se/main/cinder_roller_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/cinder_roller_ambient_2"
       }
     ]
   },
@@ -3802,7 +4317,10 @@
     "subtitle": "subtitles.skyabyss.ash_smith_ambient",
     "sounds": [
       {
-        "name": "skyabyss:voices/ash_smith_ambient"
+        "name": "skyabyss:se/main/ash_smith_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/ash_smith_ambient_2"
       }
     ]
   },
@@ -3810,7 +4328,13 @@
     "subtitle": "subtitles.skyabyss.ember_moth_hurt",
     "sounds": [
       {
-        "name": "skyabyss:voices/ember_moth_hurt"
+        "name": "skyabyss:se/main/ember_moth_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/ember_moth_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/ember_moth_hurt_3"
       }
     ]
   },
@@ -3818,7 +4342,10 @@
     "subtitle": "subtitles.skyabyss.ember_heart_voice_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/ember_heart_death"
+        "name": "skyabyss:se/main/ember_heart_voice_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/ember_heart_voice_death_2"
       }
     ]
   },
@@ -3826,7 +4353,10 @@
     "subtitle": "subtitles.skyabyss.storm_heart_voice_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/storm_heart_death"
+        "name": "skyabyss:se/main/storm_heart_voice_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/storm_heart_voice_death_2"
       }
     ]
   },
@@ -3834,7 +4364,10 @@
     "subtitle": "subtitles.skyabyss.tide_heart_voice_death",
     "sounds": [
       {
-        "name": "skyabyss:voices/tide_heart_death"
+        "name": "skyabyss:se/main/tide_heart_voice_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/tide_heart_voice_death_2"
       }
     ]
   },
@@ -3842,10 +4375,12 @@
     "subtitle": "subtitles.skyabyss.ember_jackal_ambient",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.growl",
-        "pitch": 0.8,
-        "volume": 0.7,
-        "type": "event"
+        "name": "skyabyss:se/main/ember_jackal_ambient_1",
+        "volume": 0.7
+      },
+      {
+        "name": "skyabyss:se/main/ember_jackal_ambient_2",
+        "volume": 0.7
       }
     ]
   },
@@ -3853,10 +4388,16 @@
     "subtitle": "subtitles.skyabyss.ember_jackal_hurt",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.hurt",
-        "pitch": 0.8,
-        "volume": 0.9,
-        "type": "event"
+        "name": "skyabyss:se/main/ember_jackal_hurt_1",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/ember_jackal_hurt_2",
+        "volume": 0.9
+      },
+      {
+        "name": "skyabyss:se/main/ember_jackal_hurt_3",
+        "volume": 0.9
       }
     ]
   },
@@ -3864,10 +4405,12 @@
     "subtitle": "subtitles.skyabyss.ember_jackal_death",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.death",
-        "pitch": 0.75,
-        "volume": 1.0,
-        "type": "event"
+        "name": "skyabyss:se/main/ember_jackal_death_1",
+        "volume": 1.0
+      },
+      {
+        "name": "skyabyss:se/main/ember_jackal_death_2",
+        "volume": 1.0
       }
     ]
   },
@@ -3875,11 +4418,2910 @@
     "subtitle": "subtitles.skyabyss.ember_jackal_howl",
     "sounds": [
       {
-        "name": "minecraft:entity.wolf.howl",
-        "pitch": 0.7,
-        "volume": 1.5,
-        "type": "event"
+        "name": "skyabyss:se/main/ember_jackal_howl_1",
+        "volume": 1.5
       }
     ]
+  },
+  "se.allay_item_given": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/allay_item_given_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.allay.item_given"
+  },
+  "se.ambient_cave": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_cave_1"
+      }
+    ],
+    "subtitle": "subtitles.ambient.cave"
+  },
+  "se.ambient_underwater_enter": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_underwater_enter_1"
+      }
+    ]
+  },
+  "se.ambient_underwater_exit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_underwater_exit_1"
+      }
+    ]
+  },
+  "se.ambient_underwater_loop_additions_rare": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_underwater_loop_additions_rare_1"
+      }
+    ]
+  },
+  "se.amethyst_block_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_break_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_break_2"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.amethyst_block_chime": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_chime_1"
+      }
+    ],
+    "subtitle": "subtitles.block.amethyst_block.chime"
+  },
+  "se.amethyst_block_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_hit_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_hit_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_hit_3"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.amethyst_block_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.amethyst_block_resonate": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_resonate_1"
+      }
+    ],
+    "subtitle": "subtitles.block.amethyst_block.resonate"
+  },
+  "se.amethyst_block_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.amethyst_cluster_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_cluster_break_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/amethyst_cluster_break_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/amethyst_cluster_break_3"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.anvil_destroy": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/anvil_destroy_1"
+      }
+    ],
+    "subtitle": "subtitles.block.anvil.destroy"
+  },
+  "se.anvil_land": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/anvil_land_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/anvil_land_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/anvil_land_3"
+      }
+    ],
+    "subtitle": "subtitles.block.anvil.land"
+  },
+  "se.anvil_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/anvil_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.anvil_use": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/anvil_use_1"
+      }
+    ],
+    "subtitle": "subtitles.block.anvil.use"
+  },
+  "se.armor_equip_chain": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_chain_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_chain_2"
+      }
+    ],
+    "subtitle": "subtitles.item.armor.equip_chain"
+  },
+  "se.armor_equip_diamond": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_diamond_1"
+      }
+    ],
+    "subtitle": "subtitles.item.armor.equip_diamond"
+  },
+  "se.armor_equip_elytra": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_elytra_1"
+      }
+    ],
+    "subtitle": "subtitles.item.armor.equip_elytra"
+  },
+  "se.armor_equip_iron": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_iron_1"
+      }
+    ],
+    "subtitle": "subtitles.item.armor.equip_iron"
+  },
+  "se.armor_equip_leather": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_leather_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_leather_2"
+      }
+    ],
+    "subtitle": "subtitles.item.armor.equip_leather"
+  },
+  "se.armor_equip_netherite": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_netherite_1"
+      }
+    ],
+    "subtitle": "subtitles.item.armor.equip_netherite"
+  },
+  "se.armor_equip_turtle": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/armor_equip_turtle_1"
+      }
+    ],
+    "subtitle": "subtitles.item.armor.equip_turtle"
+  },
+  "se.arrow_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/arrow_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.arrow.hit"
+  },
+  "se.arrow_hit_player": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/arrow_hit_player_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.arrow.hit_player"
+  },
+  "se.arrow_shoot": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/arrow_shoot_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.arrow.shoot"
+  },
+  "se.barrel_close": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/barrel_close_1"
+      }
+    ],
+    "subtitle": "subtitles.block.barrel.close"
+  },
+  "se.barrel_open": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/barrel_open_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/barrel_open_2"
+      }
+    ],
+    "subtitle": "subtitles.block.barrel.open"
+  },
+  "se.basalt_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/basalt_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.beacon_activate": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/beacon_activate_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/beacon_activate_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/beacon_activate_3"
+      }
+    ],
+    "subtitle": "subtitles.block.beacon.activate"
+  },
+  "se.beacon_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/beacon_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.block.beacon.ambient"
+  },
+  "se.beacon_deactivate": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/beacon_deactivate_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/beacon_deactivate_2"
+      }
+    ],
+    "subtitle": "subtitles.block.beacon.deactivate"
+  },
+  "se.beacon_power_select": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/beacon_power_select_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/beacon_power_select_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/beacon_power_select_3"
+      }
+    ],
+    "subtitle": "subtitles.block.beacon.power_select"
+  },
+  "se.bell_block": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bell_block_1"
+      }
+    ]
+  },
+  "se.bell_resonate": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bell_resonate_1"
+      }
+    ],
+    "subtitle": "subtitles.block.bell.resonate"
+  },
+  "se.blastfurnace_fire_crackle": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/blastfurnace_fire_crackle_1"
+      }
+    ],
+    "subtitle": "subtitles.block.blastfurnace.fire_crackle"
+  },
+  "se.blaze_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/blaze_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.blaze.ambient"
+  },
+  "se.blaze_burn": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/blaze_burn_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.blaze.burn"
+  },
+  "se.blaze_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/blaze_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.blaze.death"
+  },
+  "se.blaze_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/blaze_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.blaze.hurt"
+  },
+  "se.blaze_shoot": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/blaze_shoot_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/blaze_shoot_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/blaze_shoot_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.blaze.shoot"
+  },
+  "se.boat_paddle_water": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/boat_paddle_water_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.boat.paddle_water"
+  },
+  "se.bone_block_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bone_block_break_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/bone_block_break_2"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.bone_block_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bone_block_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.bone_block_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bone_block_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.book_page_turn": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/book_page_turn_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/book_page_turn_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/book_page_turn_3"
+      }
+    ],
+    "subtitle": "subtitles.item.book.page_turn"
+  },
+  "se.bottle_fill": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bottle_fill_1"
+      }
+    ],
+    "subtitle": "subtitles.item.bottle.fill"
+  },
+  "se.breeze_deflect": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/breeze_deflect_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.breeze.deflect"
+  },
+  "se.breeze_jump": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/breeze_jump_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.breeze.jump"
+  },
+  "se.breeze_wind_charge_burst": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/breeze_wind_charge_burst_1"
+      }
+    ]
+  },
+  "se.bubble_column_bubble_pop": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bubble_column_bubble_pop_1"
+      }
+    ],
+    "subtitle": "subtitles.block.bubble_column.bubble_pop"
+  },
+  "se.bubble_column_upwards_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bubble_column_upwards_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/bubble_column_upwards_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.block.bubble_column.upwards_ambient"
+  },
+  "se.bubble_column_upwards_inside": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bubble_column_upwards_inside_1"
+      }
+    ],
+    "subtitle": "subtitles.block.bubble_column.upwards_inside"
+  },
+  "se.bubble_column_whirlpool_inside": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bubble_column_whirlpool_inside_1"
+      }
+    ],
+    "subtitle": "subtitles.block.bubble_column.whirlpool_inside"
+  },
+  "se.bucket_empty": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bucket_empty_1"
+      }
+    ],
+    "subtitle": "subtitles.item.bucket.empty"
+  },
+  "se.bucket_fill": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bucket_fill_1"
+      }
+    ],
+    "subtitle": "subtitles.item.bucket.fill"
+  },
+  "se.bundle_remove_one": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bundle_remove_one_1"
+      }
+    ],
+    "subtitle": "subtitles.item.bundle.remove_one"
+  },
+  "se.calcite_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/calcite_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.calcite_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/calcite_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.campfire_crackle": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/campfire_crackle_1"
+      }
+    ],
+    "subtitle": "subtitles.block.campfire.crackle"
+  },
+  "se.candle_extinguish": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/candle_extinguish_1"
+      }
+    ],
+    "subtitle": "subtitles.block.candle.extinguish"
+  },
+  "se.chain_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/chain_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.chain_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/chain_fall_1"
+      }
+    ]
+  },
+  "se.chain_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/chain_place_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/chain_place_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/chain_place_3"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.chest_close": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/chest_close_1"
+      }
+    ],
+    "subtitle": "subtitles.block.chest.close"
+  },
+  "se.chest_locked": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/chest_locked_1"
+      }
+    ],
+    "subtitle": "subtitles.block.chest.locked"
+  },
+  "se.chest_open": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/chest_open_1"
+      }
+    ],
+    "subtitle": "subtitles.block.chest.open"
+  },
+  "se.chorus_fruit_teleport": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/chorus_fruit_teleport_1"
+      }
+    ],
+    "subtitle": "subtitles.item.chorus_fruit.teleport"
+  },
+  "se.conduit_activate": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/conduit_activate_1"
+      }
+    ],
+    "subtitle": "subtitles.block.conduit.activate"
+  },
+  "se.conduit_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/conduit_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.block.conduit.ambient"
+  },
+  "se.conduit_deactivate": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/conduit_deactivate_1"
+      }
+    ],
+    "subtitle": "subtitles.block.conduit.deactivate"
+  },
+  "se.copper_bulb_turn_on": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/copper_bulb_turn_on_1"
+      }
+    ],
+    "subtitle": "subtitles.block.copper_bulb.turn_on"
+  },
+  "se.copper_door_open": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/copper_door_open_1"
+      }
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "se.copper_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/copper_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.copper_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/copper_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.coral_block_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/coral_block_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.coral_block_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/coral_block_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.crossbow_shoot": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/crossbow_shoot_1"
+      }
+    ],
+    "subtitle": "subtitles.item.crossbow.shoot"
+  },
+  "se.deepslate_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_break_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/deepslate_break_2"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.deepslate_bricks_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_bricks_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.deepslate_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.dripstone_block_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/dripstone_block_break_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/dripstone_block_break_2"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.drowned_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/drowned_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.drowned.ambient"
+  },
+  "se.drowned_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/drowned_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.drowned.death"
+  },
+  "se.drowned_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/drowned_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.drowned.hurt"
+  },
+  "se.elder_guardian_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/elder_guardian_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.elder_guardian.ambient"
+  },
+  "se.elder_guardian_curse": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/elder_guardian_curse_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.elder_guardian.curse"
+  },
+  "se.elder_guardian_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/elder_guardian_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.elder_guardian.death"
+  },
+  "se.elytra_flying": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/elytra_flying_1"
+      }
+    ]
+  },
+  "se.enderman_teleport": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/enderman_teleport_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/enderman_teleport_2"
+      }
+    ],
+    "subtitle": "subtitles.entity.enderman.teleport"
+  },
+  "se.ender_dragon_flap": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ender_dragon_flap_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/ender_dragon_flap_2"
+      }
+    ],
+    "subtitle": "subtitles.entity.ender_dragon.flap"
+  },
+  "se.ender_dragon_growl": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ender_dragon_growl_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.ender_dragon.growl"
+  },
+  "se.end_portal_spawn": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/end_portal_spawn_1"
+      }
+    ],
+    "subtitle": "subtitles.block.end_portal.spawn"
+  },
+  "se.evoker_cast_spell": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/evoker_cast_spell_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.evoker.cast_spell"
+  },
+  "se.evoker_fangs_attack": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/evoker_fangs_attack_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/evoker_fangs_attack_2"
+      }
+    ],
+    "subtitle": "subtitles.entity.evoker_fangs.attack"
+  },
+  "se.evoker_prepare_attack": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/evoker_prepare_attack_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.evoker.prepare_attack"
+  },
+  "se.experience_orb_pickup": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/experience_orb_pickup_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.experience_orb.pickup"
+  },
+  "se.firecharge_use": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/firecharge_use_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/firecharge_use_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/firecharge_use_3"
+      }
+    ],
+    "subtitle": "subtitles.item.firecharge.use"
+  },
+  "se.firework_rocket_blast": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/firework_rocket_blast_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.firework_rocket.blast"
+  },
+  "se.fire_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/fire_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.block.fire.ambient"
+  },
+  "se.fire_extinguish": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/fire_extinguish_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/fire_extinguish_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/fire_extinguish_3"
+      }
+    ],
+    "subtitle": "subtitles.block.fire.extinguish"
+  },
+  "se.fishing_bobber_splash": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/fishing_bobber_splash_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.fishing_bobber.splash"
+  },
+  "se.frog_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/frog_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.frog.ambient"
+  },
+  "se.frog_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/frog_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.frog.death"
+  },
+  "se.frog_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/frog_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.frog.hurt"
+  },
+  "se.generic_eat": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/generic_eat_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.generic.eat"
+  },
+  "se.generic_explode": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/generic_explode_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/generic_explode_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/generic_explode_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.generic.explode"
+  },
+  "se.generic_extinguish_fire": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/generic_extinguish_fire_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.generic.extinguish_fire"
+  },
+  "se.generic_small_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/generic_small_fall_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.generic.small_fall"
+  },
+  "se.generic_splash": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/generic_splash_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/generic_splash_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/generic_splash_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.generic.splash"
+  },
+  "se.glass_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/glass_break_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/glass_break_2"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.glass_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/glass_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.glass_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/glass_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.goat_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/goat_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.goat.death"
+  },
+  "se.goat_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/goat_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.goat.hurt"
+  },
+  "se.goat_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/goat_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.grass_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/grass_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.grass_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/grass_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.gravel_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/gravel_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.grindstone_use": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/grindstone_use_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/grindstone_use_2"
+      }
+    ],
+    "subtitle": "subtitles.block.grindstone.use"
+  },
+  "se.guardian_attack": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/guardian_attack_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.guardian.attack"
+  },
+  "se.hoglin_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/hoglin_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.hoglin.ambient"
+  },
+  "se.honey_block_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/honey_block_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.honey_drink": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/honey_drink_1"
+      }
+    ]
+  },
+  "se.horse_gallop": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/horse_gallop_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.horse.gallop"
+  },
+  "se.illusioner_cast_spell": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/illusioner_cast_spell_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.illusioner.cast_spell"
+  },
+  "se.illusioner_mirror_move": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/illusioner_mirror_move_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.illusioner.mirror_move"
+  },
+  "se.iron_door_close": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/iron_door_close_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/iron_door_close_2"
+      }
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "se.iron_door_open": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/iron_door_open_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/iron_door_open_2"
+      }
+    ],
+    "subtitle": "subtitles.block.door.toggle"
+  },
+  "se.iron_golem_attack": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/iron_golem_attack_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.iron_golem.attack"
+  },
+  "se.iron_golem_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/iron_golem_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.iron_golem.death"
+  },
+  "se.iron_golem_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/iron_golem_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.iron_golem.hurt"
+  },
+  "se.iron_golem_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/iron_golem_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.iron_trapdoor_open": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/iron_trapdoor_open_1"
+      }
+    ],
+    "subtitle": "subtitles.block.iron_trapdoor.open"
+  },
+  "se.item_pickup": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/item_pickup_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.item.pickup"
+  },
+  "se.lava_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lava_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.block.lava.ambient"
+  },
+  "se.lava_extinguish": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lava_extinguish_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/lava_extinguish_2"
+      }
+    ],
+    "subtitle": "subtitles.block.lava.extinguish"
+  },
+  "se.lava_pop": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lava_pop_1"
+      }
+    ],
+    "subtitle": "subtitles.block.lava.ambient"
+  },
+  "se.leash_knot_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/leash_knot_break_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.leash_knot.break"
+  },
+  "se.lightning_bolt_impact": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lightning_bolt_impact_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/lightning_bolt_impact_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/lightning_bolt_impact_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.lightning_bolt.impact"
+  },
+  "se.lightning_bolt_thunder": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lightning_bolt_thunder_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/lightning_bolt_thunder_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/lightning_bolt_thunder_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.lightning_bolt.thunder"
+  },
+  "se.mace_smash_ground_heavy": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/mace_smash_ground_heavy_1"
+      }
+    ],
+    "subtitle": "subtitles.item.mace.smash_ground"
+  },
+  "se.magma_cube_death_small": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/magma_cube_death_small_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.magma_cube.death"
+  },
+  "se.magma_cube_hurt_small": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/magma_cube_hurt_small_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.magma_cube.hurt"
+  },
+  "se.magma_cube_squish_small": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/magma_cube_squish_small_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.magma_cube.squish"
+  },
+  "se.minecart_riding": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/minecart_riding_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.minecart.riding"
+  },
+  "se.note_block_basedrum": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_basedrum_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_bass": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_bass_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_bell": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_bell_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_bit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_bit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_chime": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_chime_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_flute": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_flute_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_harp": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_harp_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_hat": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_hat_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_pling": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_pling_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.note_block_xylophone": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/note_block_xylophone_1"
+      }
+    ],
+    "subtitle": "subtitles.block.note_block.note"
+  },
+  "se.parrot_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/parrot_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.parrot.ambient"
+  },
+  "se.parrot_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/parrot_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.parrot.death"
+  },
+  "se.parrot_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/parrot_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.parrot.hurts"
+  },
+  "se.phantom_flap": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/phantom_flap_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.phantom.flap"
+  },
+  "se.phantom_swoop": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/phantom_swoop_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.phantom.swoop"
+  },
+  "se.piglin_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/piglin_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.ambient"
+  },
+  "se.piglin_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/piglin_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.death"
+  },
+  "se.piglin_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/piglin_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.piglin.hurt"
+  },
+  "se.player_attack_crit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_attack_crit_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.player.attack.crit"
+  },
+  "se.player_attack_strong": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_attack_strong_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.player.attack.strong"
+  },
+  "se.player_attack_sweep": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_attack_sweep_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/player_attack_sweep_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/player_attack_sweep_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.player.attack.sweep"
+  },
+  "se.player_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.player.hurt"
+  },
+  "se.player_hurt_freeze": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_hurt_freeze_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.player.freeze_hurt"
+  },
+  "se.player_hurt_on_fire": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_hurt_on_fire_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.player.hurt_on_fire"
+  },
+  "se.player_levelup": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_levelup_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.player.levelup"
+  },
+  "se.player_splash": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_splash_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.generic.splash"
+  },
+  "se.player_splash_high_speed": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/player_splash_high_speed_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.generic.splash"
+  },
+  "se.polar_bear_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polar_bear_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.polar_bear.ambient"
+  },
+  "se.polar_bear_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polar_bear_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.polar_bear.death"
+  },
+  "se.polar_bear_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polar_bear_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.polar_bear.hurt"
+  },
+  "se.polar_bear_warning": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polar_bear_warning_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.polar_bear.warning"
+  },
+  "se.portal_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/portal_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.block.portal.ambient"
+  },
+  "se.portal_trigger": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/portal_trigger_1"
+      }
+    ],
+    "subtitle": "subtitles.block.portal.trigger"
+  },
+  "se.powder_snow_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/powder_snow_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.rabbit_jump": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/rabbit_jump_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.rabbit.jump"
+  },
+  "se.raid_horn": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/raid_horn_1"
+      }
+    ],
+    "subtitle": "subtitles.event.raid.horn"
+  },
+  "se.ravager_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ravager_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.ravager.ambient"
+  },
+  "se.ravager_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ravager_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.ravager.death"
+  },
+  "se.ravager_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ravager_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.ravager.hurt"
+  },
+  "se.ravager_roar": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ravager_roar_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/ravager_roar_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/ravager_roar_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.ravager.roar"
+  },
+  "se.ravager_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ravager_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.respawn_anchor_charge": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/respawn_anchor_charge_1"
+      }
+    ],
+    "subtitle": "subtitles.block.respawn_anchor.charge"
+  },
+  "se.respawn_anchor_deplete": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/respawn_anchor_deplete_1"
+      }
+    ],
+    "subtitle": "subtitles.block.respawn_anchor.deplete"
+  },
+  "se.respawn_anchor_set_spawn": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/respawn_anchor_set_spawn_1"
+      }
+    ],
+    "subtitle": "subtitles.block.respawn_anchor.set_spawn"
+  },
+  "se.rooted_dirt_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/rooted_dirt_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.sand_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/sand_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.sand_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/sand_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.sculk_block_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/sculk_block_break_1"
+      }
+    ]
+  },
+  "se.sculk_shrieker_shriek": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/sculk_shrieker_shriek_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/sculk_shrieker_shriek_2"
+      }
+    ],
+    "subtitle": "subtitles.block.sculk_shrieker.shriek"
+  },
+  "se.shield_block": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/shield_block_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/shield_block_2"
+      }
+    ],
+    "subtitle": "subtitles.item.shield.block"
+  },
+  "se.shield_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/shield_break_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.item.break"
+  },
+  "se.shulker_close": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/shulker_close_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.shulker.close"
+  },
+  "se.shulker_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/shulker_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.shulker.death"
+  },
+  "se.shulker_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/shulker_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.shulker.hurt"
+  },
+  "se.shulker_open": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/shulker_open_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.shulker.open"
+  },
+  "se.silverfish_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/silverfish_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.silverfish.ambient"
+  },
+  "se.silverfish_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/silverfish_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.silverfish.death"
+  },
+  "se.silverfish_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/silverfish_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.silverfish.hurt"
+  },
+  "se.silverfish_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/silverfish_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.skeleton_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton.ambient"
+  },
+  "se.skeleton_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton.death"
+  },
+  "se.skeleton_horse_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_horse_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton_horse.ambient"
+  },
+  "se.skeleton_horse_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_horse_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton_horse.death"
+  },
+  "se.skeleton_horse_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_horse_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton_horse.hurt"
+  },
+  "se.skeleton_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton.hurt"
+  },
+  "se.skeleton_shoot": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_shoot_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.skeleton.shoot"
+  },
+  "se.skeleton_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/skeleton_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.slime_attack": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/slime_attack_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.slime.attack"
+  },
+  "se.slime_block_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/slime_block_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.slime_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/slime_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.slime.hurt"
+  },
+  "se.slime_squish": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/slime_squish_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.slime.squish"
+  },
+  "se.smithing_table_use": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/smithing_table_use_1"
+      }
+    ],
+    "subtitle": "subtitles.block.smithing_table.use"
+  },
+  "se.soul_escape": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/soul_escape_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/soul_escape_2"
+      }
+    ],
+    "subtitle": "subtitles.particle.soul_escape"
+  },
+  "se.spider_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/spider_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.spider.ambient"
+  },
+  "se.squid_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/squid_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.squid.ambient"
+  },
+  "se.squid_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/squid_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.squid.death"
+  },
+  "se.squid_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/squid_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.squid.hurt"
+  },
+  "se.squid_squirt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/squid_squirt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.squid.squirt"
+  },
+  "se.stone_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/stone_break_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/stone_break_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/stone_break_3"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.stone_button_click_off": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/stone_button_click_off_1"
+      }
+    ],
+    "subtitle": "subtitles.block.button.click"
+  },
+  "se.stone_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/stone_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.stone_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/stone_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.totem_use": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/totem_use_1"
+      }
+    ],
+    "subtitle": "subtitles.item.totem.use"
+  },
+  "se.trident_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/trident_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.item.trident.hit"
+  },
+  "se.trident_riptide_1": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/trident_riptide_1_1"
+      }
+    ],
+    "subtitle": "subtitles.item.trident.riptide"
+  },
+  "se.trident_throw": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/trident_throw_1"
+      }
+    ],
+    "subtitle": "subtitles.item.trident.throw"
+  },
+  "se.trident_thunder": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/trident_thunder_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/trident_thunder_2"
+      }
+    ],
+    "subtitle": "subtitles.item.trident.thunder"
+  },
+  "se.tuff_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/tuff_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.turtle_ambient_land": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/turtle_ambient_land_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.turtle.ambient_land"
+  },
+  "se.turtle_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/turtle_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.turtle.death"
+  },
+  "se.turtle_egg_crack": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/turtle_egg_crack_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.turtle.egg_crack"
+  },
+  "se.turtle_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/turtle_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.turtle.hurt"
+  },
+  "se.ui_button_click": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ui_button_click_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/ui_button_click_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/ui_button_click_3"
+      }
+    ]
+  },
+  "se.ui_toast_challenge_complete": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ui_toast_challenge_complete_1"
+      }
+    ]
+  },
+  "se.villager_no": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/villager_no_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.villager.no"
+  },
+  "se.villager_work_cartographer": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/villager_work_cartographer_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.villager.work_cartographer"
+  },
+  "se.villager_yes": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/villager_yes_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.villager.yes"
+  },
+  "se.vindicator_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/vindicator_ambient_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.vindicator.ambient"
+  },
+  "se.vindicator_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/vindicator_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.vindicator.death"
+  },
+  "se.vindicator_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/vindicator_hurt_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.vindicator.hurt"
+  },
+  "se.warden_attack_impact": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_attack_impact_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.attack_impact"
+  },
+  "se.warden_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.death"
+  },
+  "se.warden_dig": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_dig_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.dig"
+  },
+  "se.warden_emerge": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_emerge_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/warden_emerge_2"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.emerge"
+  },
+  "se.warden_heartbeat": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_heartbeat_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/warden_heartbeat_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/warden_heartbeat_3"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.heartbeat"
+  },
+  "se.warden_nearby_closest": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_nearby_closest_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.nearby_closest"
+  },
+  "se.warden_roar": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_roar_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.roar"
+  },
+  "se.warden_sniff": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_sniff_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.sniff"
+  },
+  "se.warden_sonic_boom": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_sonic_boom_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/warden_sonic_boom_2"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.sonic_boom"
+  },
+  "se.warden_sonic_charge": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/warden_sonic_charge_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.warden.sonic_charge"
+  },
+  "se.wither_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wither_death_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.wither.death"
+  },
+  "se.wooden_trapdoor_close": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wooden_trapdoor_close_1"
+      }
+    ],
+    "subtitle": "subtitles.block.trapdoor.toggle"
+  },
+  "se.wood_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wood_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.wood_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wood_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.wood_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wood_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.wool_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wool_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.zombie_attack_wooden_door": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/zombie_attack_wooden_door_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.zombie.attack_wooden_door"
+  },
+  "se.goat_horn": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/goat_horn_1"
+      }
+    ],
+    "subtitle": "subtitles.item.goat_horn.play"
+  },
+  "se.ambient_basalt_deltas_additions": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_basalt_deltas_additions_1"
+      }
+    ]
+  },
+  "se.ambient_basalt_deltas_loop": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_basalt_deltas_loop_1"
+      }
+    ]
+  },
+  "se.ambient_basalt_deltas_mood": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_basalt_deltas_mood_1"
+      }
+    ]
+  },
+  "se.ambient_soul_sand_valley_loop": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/ambient_soul_sand_valley_loop_1"
+      }
+    ]
+  },
+  "music.dungeon": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/dungeon",
+        "stream": true
+      }
+    ]
+  },
+  "music.tower": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/tower",
+        "stream": true
+      }
+    ]
+  },
+  "music.cloudsea": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/cloudsea",
+        "stream": true
+      }
+    ]
+  },
+  "music.finale": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/finale",
+        "stream": true
+      }
+    ]
+  },
+  "heart_warden_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/heart_warden_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/heart_warden_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.heart_warden_ambient"
+  },
+  "heart_warden_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/heart_warden_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/heart_warden_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/heart_warden_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.heart_warden_hurt"
+  },
+  "heart_warden_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/heart_warden_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/heart_warden_death_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.heart_warden_death"
+  },
+  "heart_warden_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/heart_warden_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/heart_warden_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/heart_warden_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.heart_warden_step"
+  },
+  "rare_beast_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/rare_beast_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/rare_beast_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.rare_beast_ambient"
+  },
+  "rare_beast_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/rare_beast_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/rare_beast_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/rare_beast_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.rare_beast_hurt"
+  },
+  "rare_beast_death": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/rare_beast_death_1"
+      },
+      {
+        "name": "skyabyss:se/main/rare_beast_death_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.rare_beast_death"
+  },
+  "rare_beast_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/rare_beast_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/rare_beast_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/rare_beast_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.rare_beast_step"
+  },
+  "ui_open": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_open_1"
+      }
+    ]
+  },
+  "ui_close": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_close_1"
+      }
+    ]
+  },
+  "ui_click": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_click_1"
+      }
+    ]
+  },
+  "ui_confirm": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_confirm_1"
+      }
+    ]
+  },
+  "ui_cancel": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_cancel_1"
+      }
+    ]
+  },
+  "ui_tab": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_tab_1"
+      }
+    ]
+  },
+  "ui_wheel": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_wheel_1"
+      }
+    ]
+  },
+  "ui_slot": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/ui_slot_1"
+      }
+    ]
+  },
+  "se.amethyst_block_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_block_fall_1"
+      }
+    ]
+  },
+  "se.amethyst_cluster_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_cluster_fall_1"
+      }
+    ]
+  },
+  "se.amethyst_cluster_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_cluster_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.amethyst_cluster_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_cluster_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.amethyst_cluster_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/amethyst_cluster_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.bone_block_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bone_block_fall_1"
+      }
+    ]
+  },
+  "se.bone_block_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/bone_block_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.calcite_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/calcite_fall_1"
+      }
+    ]
+  },
+  "se.calcite_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/calcite_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.calcite_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/calcite_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.copper_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/copper_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.copper_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/copper_fall_1"
+      }
+    ]
+  },
+  "se.copper_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/copper_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.deepslate_bricks_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_bricks_fall_1"
+      }
+    ]
+  },
+  "se.deepslate_bricks_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_bricks_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.deepslate_bricks_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_bricks_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.deepslate_bricks_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_bricks_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.deepslate_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_fall_1"
+      }
+    ]
+  },
+  "se.deepslate_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.deepslate_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/deepslate_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.lantern_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lantern_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.lantern_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lantern_fall_1"
+      }
+    ]
+  },
+  "se.lantern_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lantern_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.lantern_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lantern_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.lantern_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/lantern_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.metal_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/metal_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.metal_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/metal_fall_1"
+      }
+    ]
+  },
+  "se.metal_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/metal_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.metal_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/metal_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.metal_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/metal_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.moss_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/moss_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.moss_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/moss_fall_1"
+      }
+    ]
+  },
+  "se.moss_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/moss_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.moss_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/moss_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.moss_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/moss_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.polished_deepslate_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polished_deepslate_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.polished_deepslate_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polished_deepslate_fall_1"
+      }
+    ]
+  },
+  "se.polished_deepslate_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polished_deepslate_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.polished_deepslate_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polished_deepslate_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.polished_deepslate_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/polished_deepslate_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.stone_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/stone_fall_1"
+      }
+    ]
+  },
+  "se.stone_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/stone_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.tuff_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/tuff_fall_1"
+      }
+    ]
+  },
+  "se.tuff_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/tuff_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.tuff_place": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/tuff_place_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "se.tuff_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/tuff_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.wood_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wood_fall_1"
+      }
+    ]
+  },
+  "se.wood_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wood_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "se.wool_break": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wool_break_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "se.wool_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wool_fall_1"
+      }
+    ]
+  },
+  "se.wool_hit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wool_hit_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "se.wool_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/wool_step_1"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
   }
 }

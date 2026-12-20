@@ -177,7 +177,7 @@ public final class ChargeChain extends RaidRoom {
             visual(level, m, c);
             if (c >= FULL && !m.isCurrentlyGlowing()) {
                 m.setGlowingTag(true);
-                level.playSound(null, m.blockPosition(), SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.HOSTILE, 0.8f, 1.8f);
+                level.playSound(null, m.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), net.minecraft.sounds.SoundSource.HOSTILE, 0.8f, 1.8f);
             }
             if (c >= OVERLOAD && m != elite) {
                 overload(ctx, m);
@@ -357,7 +357,7 @@ public final class ChargeChain extends RaidRoom {
         double cz = m.getZ();
         Telegraph.in(level, TelegraphShape.circle(cx, cz, OVERLOAD_R)).prop(PropFx.ring("lightning", 6).size(0.6f))
                 .floor(m.getY()).warn(26).danger().owner(m)
-                .startSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.5f, 1.8f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), 0.5f, 1.8f)
                 .onImpact(lvl -> {
                     StormRaid.sparks(lvl, new Vec3(cx, m.getY() + 0.6, cz), 50, 1.2);
                     StormRaid.zap(lvl, BlockPos.containing(cx, m.getY(), cz), 1.0f, 1.5f);

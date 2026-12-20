@@ -79,7 +79,7 @@ public final class Buyback {
         SoldLog.add(player, gone, n * p);
         player.getInventory().setChanged();
         Coins.give(player, n * p);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.5f, 1.1f);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.PLAYERS, 0.5f, 1.1f);
         return n;
     }
 }

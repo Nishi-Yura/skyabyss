@@ -212,7 +212,7 @@ public final class Circuits {
             }
             BY_PLAYER.put(m.getUUID(), run);
             Notice.place(m, Component.translatable("circuit.skyabyss.title"), Component.translatable("message.skyabyss.circuit.started"));
-            m.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 0.8f, 1.2f);
+            m.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
             tellRules(m);
         }
         ACTIVE.add(run);
@@ -551,7 +551,7 @@ public final class Circuits {
             if (run.bonus == CircuitRun.Bonus.TIME) {
                 Notice.gain(p, "message.skyabyss.circuit.time_bonus", TIME_BONUS / 1200);
             }
-            p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.4f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
         }
         run.bonus = CircuitRun.Bonus.NONE;
         nextTask(level, run);

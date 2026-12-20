@@ -73,8 +73,8 @@ public class SinkingAnchorItem extends AbyssGearWeaponItem {
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x + Math.cos(a) * r, c.y + 0.2, c.z + Math.sin(a) * r, 1, 0, -0.02, 0, 0.01);
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + 0.5, c.z, 20, r * 0.4, 0.2, r * 0.4, 0.02);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1.2f, 0.5f);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.5f, 0.6f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.PLAYERS, 1.2f, 0.5f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.PLAYERS, 0.5f, 0.6f);
         return hit;
     }
 

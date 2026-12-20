@@ -190,7 +190,7 @@ public final class Parties {
         Notice.hint(from, "message.skyabyss.party.invited", to.getDisplayName());
         // 右上の札 (「進展」)。受け方 (O の画面・/party accept) は同じ札の本文に入れてある
         Notice.unlock(to, "message.skyabyss.party.invite_received", from.getDisplayName());
-        to.playNotifySound(SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.6f, 1.4f);
+        to.playNotifySound(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.6f, 1.4f);
         PartyNetwork.syncSoon(to);
         return true;
     }

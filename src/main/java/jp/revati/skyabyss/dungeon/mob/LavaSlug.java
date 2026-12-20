@@ -30,7 +30,7 @@ public class LavaSlug extends ContinentFoe {
     private Vec3 lastTrail;
 
     public LavaSlug(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "lava_slug", () -> SoundEvents.MAGMA_CUBE_SQUISH_SMALL, () -> SoundEvents.MAGMA_CUBE_HURT_SMALL, () -> SoundEvents.MAGMA_CUBE_DEATH_SMALL,
+        super(type, level, "lava_slug", () -> jp.revati.skyabyss.registry.SeSounds.MAGMA_CUBE_SQUISH_SMALL.get(), () -> jp.revati.skyabyss.registry.SeSounds.MAGMA_CUBE_HURT_SMALL.get(), () -> jp.revati.skyabyss.registry.SeSounds.MAGMA_CUBE_DEATH_SMALL.get(),
                 "bite", "hurt", "death", "notice", "fidget");
     }
 

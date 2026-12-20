@@ -42,7 +42,7 @@ public final class TideGearSetup {
                     ArmorItem.Type.BOOTS, TideGear.ARMOR_DEFENSE[3],
                     ArmorItem.Type.BODY, 8)),
             12,
-            SoundEvents.ARMOR_EQUIP_TURTLE,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_TURTLE,
             () -> Ingredient.of(shard()),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "tide_shell"))),
             TideGear.ARMOR_TOUGHNESS,

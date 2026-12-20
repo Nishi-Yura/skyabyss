@@ -254,7 +254,7 @@ public final class StormBackTrials {
                     if (!r.id().equals("hub")) {
                         Notice.bar(player, ModText.progress("message.skyabyss.checkpoint",
                                 Component.translatable("checkpoint.skyabyss.storm_" + r.id())));
-                        player.level().playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.2f);
+                        player.level().playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1f, 1.2f);
                     }
                 }
                 return;

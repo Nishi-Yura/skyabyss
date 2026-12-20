@@ -154,7 +154,7 @@ public final class NpcMarkerSelfTest {
         check(resource("/assets/skyabyss/sounds.json").contains("\"quest_main\"") && resource("/assets/skyabyss/sounds.json").contains("\"quest_side\""),
                 "sounds.json lacks quest_main / quest_side", failures);
         for (String ogg : new String[] {"quest_main", "quest_side"}) {
-            check(NpcMarkerSelfTest.class.getResource("/assets/skyabyss/sounds/ui/" + ogg + ".ogg") != null, "missing sounds/ui/" + ogg + ".ogg", failures);
+            check(NpcMarkerSelfTest.class.getResource("/assets/skyabyss/sounds/se/main/" + ogg + "_1.ogg") != null, "missing sounds/se/main/" + ogg + "_1.ogg", failures);
         }
         // 章の札の文 (tab と title) が ja・en の両方にある
         for (jp.revati.skyabyss.story.Chapters c : jp.revati.skyabyss.story.Chapters.values()) {

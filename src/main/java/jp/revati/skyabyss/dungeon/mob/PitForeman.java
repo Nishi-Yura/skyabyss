@@ -42,7 +42,7 @@ public class PitForeman extends DungeonBoss {
     private int lastStomp = -400;
 
     public PitForeman(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "pit_foreman", () -> SoundEvents.RAVAGER_AMBIENT, () -> SoundEvents.RAVAGER_HURT, () -> SoundEvents.RAVAGER_DEATH,
+        super(type, level, "pit_foreman", () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_DEATH.get(),
                 "slam", "sweep", "stomp", "leap", "throw", "hurt", "death", "notice", "fidget");
     }
 
@@ -79,7 +79,7 @@ public class PitForeman extends DungeonBoss {
                     .floor(getY()).warn(STOMP_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.8f, 0.6f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.8f, 0.6f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage());
@@ -115,7 +115,7 @@ public class PitForeman extends DungeonBoss {
                 .floor(getY()).warn(SLAM_WARN).danger().owner(this).target(target)
                 .victims(this::canHit)
                 .onImpact(server -> {
-                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.2f, 0.5f);
+                    server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.2f, 0.5f);
                 })
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage() * 1.3f);

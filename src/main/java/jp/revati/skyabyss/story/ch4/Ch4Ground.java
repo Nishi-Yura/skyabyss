@@ -292,7 +292,7 @@ public final class Ch4Ground {
             Notice.narrate(player, "message.skyabyss.ch4g.kiln.cache_empty");
         }
         if (at != null) {
-            level.playSound(null, at, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.8f, 0.6f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BARREL_OPEN.get(), SoundSource.BLOCKS, 0.8f, 0.6f);
         }
         return first;
     }
@@ -421,7 +421,7 @@ public final class Ch4Ground {
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5, 12, 1.5, 0.4, 1.5, 0.01);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 20, 2.0, 0.8, 2.0, 0.01);
-        level.playSound(null, at, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.4f, 0.8f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 0.4f, 0.8f);
         player.playNotifySound(EmberTitanSetup.FAR_BEAT.get(), SoundSource.AMBIENT, 0.6f, 1.2f);
         Notice.narrate(player, "message.skyabyss.ch4g.rocks.stone");
         return true;

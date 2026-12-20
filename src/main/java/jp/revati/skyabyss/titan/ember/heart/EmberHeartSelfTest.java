@@ -192,7 +192,7 @@ public final class EmberHeartSelfTest {
             paths.add("/assets/skyabyss/textures/gui/boss/ember_heart_icon_p" + n + ".png");
         }
         for (String s : List.of("beat", "roar", "breath", "pulse", "orb", "floor", "gale", "pellet", "chill", "embers", "fading", "echo", "veil", "death")) {
-            paths.add("/assets/skyabyss/sounds/ember_heart/" + s + ".ogg");
+            paths.add("/assets/skyabyss/sounds/se/main/ember_heart_" + s + "_1.ogg");
         }
         for (String p : paths) {
             try (InputStream in = EmberHeartSelfTest.class.getResourceAsStream(p)) {

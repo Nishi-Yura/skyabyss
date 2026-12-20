@@ -207,8 +207,8 @@ public final class PowderArts {
                 }
                 ring(level, c, QUAKE_RADIUS, new DustParticleOptions(color(e), 1.0f), 24);
                 jp.revati.skyabyss.combat.prop.AttackProps.here(level, "pa_quake", p, c, (float) (QUAKE_RADIUS * 0.8), 12);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.DEEPSLATE_BREAK, SoundSource.PLAYERS, 1.2f, 0.6f);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.35f, 0.5f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.DEEPSLATE_BREAK.get(), SoundSource.PLAYERS, 1.2f, 0.6f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.PLAYERS, 0.35f, 0.5f);
             }
             case WIND -> {
                 int ticks = (int) Math.round(WHIRL_FLOAT * s);
@@ -226,7 +226,7 @@ public final class PowderArts {
                     double r = WHIRL_RADIUS * (1 - i / 30.0);
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x + Math.cos(a) * r, c.y + 0.2 + i * 0.07, c.z + Math.sin(a) * r, 1, 0, 0, 0, 0.01);
                 }
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.7f, 1.6f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.ENDER_DRAGON_FLAP.get(), SoundSource.PLAYERS, 0.7f, 1.6f);
                 jp.revati.skyabyss.combat.prop.AttackProps.here(level, "pa_whirl", p, c, 1.2f, 20);
             }
             case TIDE -> {
@@ -244,21 +244,21 @@ public final class PowderArts {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), q.getX(), q.getY() + 0.4, q.getZ(), 8, 0.35, 0.3, 0.35, 0);
                 }
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x, c.y + target.getBbHeight() * 0.6, c.z, 16, 0.3, 0.3, 0.3, 0.05);
-                level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_SPLASH, SoundSource.PLAYERS, 0.5f, 1.3f);
+                level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.PLAYER_SPLASH.get(), SoundSource.PLAYERS, 0.5f, 1.3f);
                 jp.revati.skyabyss.combat.prop.AttackProps.here(level, "pa_ebb", p, p.position(), 1.0f, 16);
             }
             case ASH -> {
                 target.igniteForSeconds(BRAND_TICKS / 20f);
                 BRANDS.put(target, new Brand(p, level.getGameTime() + BRAND_TICKS, (float) (base(p) * BRAND_DAMAGE * s)));
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + target.getBbHeight() * 0.6, c.z, 16, 0.25, 0.4, 0.25, 0.02);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.6f, 1.2f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.6f, 1.2f);
                 jp.revati.skyabyss.combat.prop.AttackProps.here(level, "pa_brand", p, c, Math.max(0.6f, target.getBbWidth() * 0.9f), BRAND_TICKS);
             }
             case BONE -> {
                 CURSES.put(target, new Curse(level.getGameTime() + CURSE_TICKS, 1 + CURSE_TAKEN * s));
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x, c.y + target.getBbHeight() * 0.8, c.z, 10, 0.3, 0.3, 0.3, 0.02);
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + target.getBbHeight() * 0.5, c.z, 14, 0.35, 0.5, 0.35, 0);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.SKELETON_HURT, SoundSource.PLAYERS, 0.6f, 0.5f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.SKELETON_HURT.get(), SoundSource.PLAYERS, 0.6f, 0.5f);
                 jp.revati.skyabyss.combat.prop.AttackProps.here(level, "pa_curse", p, c, Math.max(0.6f, target.getBbWidth() * 0.9f), 30);
             }
         }
@@ -320,17 +320,17 @@ public final class PowderArts {
             case STONE -> {
                 SKIN.put(p, level.getGameTime() + Math.round(SKIN_TICKS * s));
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), p.getX(), p.getY() + 0.1, p.getZ(), 8, 0.35, 0.05, 0.35, 0);
-                level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.STONE_PLACE, SoundSource.PLAYERS, 0.9f, 0.6f);
+                level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.STONE_PLACE.get(), SoundSource.PLAYERS, 0.9f, 0.6f);
             }
             case WIND -> {
                 p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, (int) Math.round(GUST_TICKS * s), 1));
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY() + 0.3, p.getZ(), 12, 0.4, 0.1, 0.4, 0.05);
-                level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PHANTOM_FLAP, SoundSource.PLAYERS, 0.6f, 1.4f);
+                level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.PHANTOM_FLAP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
             }
             case TIDE -> {
                 p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, (int) Math.round(FLOOD_TICKS * s), 0));
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY() + 0.3, p.getZ(), 12, 0.35, 0.2, 0.35, 0.1);
-                level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 0.5f, 1.3f);
+                level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BUCKET_EMPTY.get(), SoundSource.PLAYERS, 0.5f, 1.3f);
             }
             case ASH -> {
                 if (attacker == null || !attacker.isAlive()) {
@@ -338,7 +338,7 @@ public final class PowderArts {
                 }
                 attacker.igniteForSeconds((float) (SPARK_SECONDS * s));
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), attacker.getX(), attacker.getY() + attacker.getBbHeight() * 0.6, attacker.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
-                level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.4f, 1.5f);
+                level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.4f, 1.5f);
             }
             case BONE -> {
                 if (attacker == null || !attacker.isAlive()) {
@@ -352,7 +352,7 @@ public final class PowderArts {
                     IN_ART.set(before);
                 }
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), attacker.getX(), attacker.getY() + attacker.getBbHeight() * 0.6, attacker.getZ(), 12, 0.3, 0.4, 0.3, 0);
-                level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.SKELETON_HURT, SoundSource.PLAYERS, 0.5f, 0.6f);
+                level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.SKELETON_HURT.get(), SoundSource.PLAYERS, 0.5f, 0.6f);
             }
         }
         ring(level, p.position().add(0, 0.15, 0), 0.9, new DustParticleOptions(color(e), 1.1f), 12);
@@ -430,7 +430,7 @@ public final class PowderArts {
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), c.x, c.y + v.getBbHeight() * 0.5, c.z, 10, 0.3, 0.3, 0.3, 0.1);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + v.getBbHeight() * 0.5, c.z, 24, 0.6, 0.5, 0.6, 0.06);
         ring(level, c, BRAND_RADIUS, new DustParticleOptions(color(Element.ASH), 1.4f), 20);
-        level.playSound(null, c.x, c.y, c.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.7f, 0.7f);
+        level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.PLAYERS, 0.7f, 0.7f);
         jp.revati.skyabyss.combat.prop.AttackProps.here(level, "pa_brand_burst", b.owner(), c, (float) (BRAND_RADIUS * 0.6), 12);
     }
 
@@ -506,7 +506,7 @@ public final class PowderArts {
             p.level().addFreshEntity(e);
         }
         jp.revati.skyabyss.notice.Notice.gainLog(p, Component.translatable("message.skyabyss.powder.named", name));
-        p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.2f);
+        p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
     }
 
     // その場所の土地の粉 (土地の段)。落ちない所は空

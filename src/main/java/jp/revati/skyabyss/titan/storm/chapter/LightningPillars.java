@@ -138,8 +138,8 @@ public final class LightningPillars {
         }
         BlockPos c = e.extra("door4");
         if (c != null) {
-            level.playSound(null, c, SoundEvents.COPPER_DOOR_OPEN, SoundSource.BLOCKS, 1.2f, 0.5f);
-            level.playSound(null, c, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0f, 0.6f);
+            level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.COPPER_DOOR_OPEN.get(), SoundSource.BLOCKS, 1.2f, 0.5f);
+            level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get(), SoundSource.BLOCKS, 1.0f, 0.6f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.getX() + 0.5, c.getY() + 0.5, c.getZ() + 0.5, 24, 1.0, 1.2, 0.3, 0.05);
         }
         return true;
@@ -213,7 +213,7 @@ public final class LightningPillars {
             Notice.narrate(player, "message.skyabyss.ch3g.ruin.vault_empty");
         }
         if (at != null) {
-            level.playSound(null, at, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.8f, 0.8f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BARREL_OPEN.get(), SoundSource.BLOCKS, 0.8f, 0.8f);
         }
         Lore.unlock(player, Ch3Ground.PAGE_STAYER, true);
         return first;

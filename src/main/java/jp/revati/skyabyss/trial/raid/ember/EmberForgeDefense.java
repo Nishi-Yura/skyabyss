@@ -212,7 +212,7 @@ public final class EmberForgeDefense extends EmberRoom {
             spawn(ctx, EmberMobSetup.CINDER_ROLLER.get(), spawnPoint(ctx));
         }
         wavesSpawned++;
-        ctx.level().playSound(null, forge, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.2f, 0.5f);
+        ctx.level().playSound(null, forge, jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 1.2f, 0.5f);
         bar(ctx, Component.translatable("raid.skyabyss.ER3.wave", wavesSpawned, waves()));
     }
 
@@ -256,7 +256,7 @@ public final class EmberForgeDefense extends EmberRoom {
                     opened(ctx);
                 }
                 particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), fx, forge.getY() + 5, fz, 30, 1.0, 0.2);
-                ctx.level().playSound(null, forge, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.5f, 0.6f);
+                ctx.level().playSound(null, forge, jp.revati.skyabyss.registry.SeSounds.BLASTFURNACE_FIRE_CRACKLE.get(), SoundSource.BLOCKS, 1.5f, 0.6f);
             }
         }
     }
@@ -315,7 +315,7 @@ public final class EmberForgeDefense extends EmberRoom {
             if (t % every == m.getId() % every && flat(m.position(), fx, fz) <= DOUSE_RANGE && Math.abs(m.getY() - forge.getY()) < 7) {
                 hp = Math.max(0, hp - (m == smith ? SMITH_DOUSE : douseRate(m)));
                 particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), fx, forge.getY() + 4, fz, 10, 0.8, 0.03);
-                ctx.level().playSound(null, forge, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8f, 0.7f);
+                ctx.level().playSound(null, forge, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), SoundSource.BLOCKS, 0.8f, 0.7f);
             }
             for (int i = 0; i < 4; i++) {
                 double bx = ctx.origin().getX() + BRAZIERS[i][0] + 0.5;
@@ -328,7 +328,7 @@ public final class EmberForgeDefense extends EmberRoom {
                     lit[i] = false;
                     relight[i] = 0;
                     showBrazier(ctx, i);
-                    ctx.level().playSound(null, ctx.local(BRAZIERS[i][0], 3, BRAZIERS[i][1]), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1f, 1f);
+                    ctx.level().playSound(null, ctx.local(BRAZIERS[i][0], 3, BRAZIERS[i][1]), jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), SoundSource.BLOCKS, 1f, 1f);
                 } else if (d <= BRAZIER_RANGE && t % 10 == 0) {
                     m.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 2, false, true));
                 }
@@ -355,7 +355,7 @@ public final class EmberForgeDefense extends EmberRoom {
                 if (relight[i] >= RELIGHT_TICKS) {
                     lit[i] = true;
                     showBrazier(ctx, i);
-                    ctx.level().playSound(null, c, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1f, 1.2f);
+                    ctx.level().playSound(null, c, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 1f, 1.2f);
                 }
             } else {
                 relight[i] = Math.max(0, relight[i] - 1);

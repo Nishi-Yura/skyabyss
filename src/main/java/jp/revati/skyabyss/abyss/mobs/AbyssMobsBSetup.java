@@ -96,7 +96,7 @@ public final class AbyssMobsBSetup {
     public static final DeferredHolder<SoundEvent, SoundEvent> ROPE_CREAK = sound("rope_creak");
     public static final DeferredHolder<SoundEvent, SoundEvent> ROPE_PULL = sound("rope_pull");
 
-    // 声 (環境音・被弾・倒れる)。素材は tools/gen/sound/gen_mob_voices.py。名前は <種>_ambient / _hurt / _death。AbyssMobB が MobVoices で引く
+    // 声 (環境音・被弾・倒れる)。素材は tools/gen/lumina (lumina-sfx)。名前は <種>_ambient / _hurt / _death。AbyssMobB が MobVoices で引く
     static {
         for (String id : List.of("ash_trail", "ceiling_walker", "ember_keeper", "heartbeat_mimic", "lamp_eater", "nameless_shape",
                 "past_shadow", "rope_hanger", "soot_child")) {

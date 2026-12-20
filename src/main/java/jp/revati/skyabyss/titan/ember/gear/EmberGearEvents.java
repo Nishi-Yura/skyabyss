@@ -128,7 +128,7 @@ public final class EmberGearEvents {
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), p.x, p.y + 0.1, p.z, 1, 0.1, 0.02, 0.1, 0);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.x, p.y + 0.1, p.z, 2, 0.15, 0.02, 0.15, 0.01);
         }
-        level.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), SoundEvents.BASALT_BREAK, SoundSource.PLAYERS, 1.0f, 0.6f);
+        level.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), jp.revati.skyabyss.registry.SeSounds.BASALT_BREAK.get(), SoundSource.PLAYERS, 1.0f, 0.6f);
         CRACKS.add(new Crack(level, attacker, target, start, dir, length, damage, level.getGameTime() + EmberGear.HAMMER_CRACK_DELAY));
     }
 
@@ -156,7 +156,7 @@ public final class EmberGearEvents {
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.x, p.y + 0.2, p.z, 4, 0.15, 0.3, 0.15, 0.04);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.x, p.y + 0.4, p.z, 1, 0.1, 0.2, 0.1, 0.02);
         }
-        level.playSound(null, start.x, start.y, start.z, SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.0f, 0.5f);
+        level.playSound(null, start.x, start.y, start.z, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.PLAYERS, 1.0f, 0.5f);
         return hit;
     }
 
@@ -236,8 +236,8 @@ public final class EmberGearEvents {
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1, player.getZ(), 24, 1.2, 0.8, 1.2, 0.08);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), player.getX(), player.getY() + 1, player.getZ(), 12, 0.8, 0.6, 0.8, 0);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1.2, player.getZ(), 10, 0.3, 0.5, 0.3, 0.02);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 1.2f, 0.5f);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8f, 0.7f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.PLAYERS, 1.2f, 0.5f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 0.7f);
         return hit;
     }
 

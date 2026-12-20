@@ -364,7 +364,7 @@ public final class CircuitRoom extends RaidRoom {
         cur[gx][gz] = rotateMask(cur[gx][gz]);
         BlockPos at = tileCenter(ctx, gx, gz);
         ServerLevel level = ctx.level();
-        level.playSound(null, at, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1.0f, 1.2f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.COPPER_PLACE.get(), SoundSource.BLOCKS, 1.0f, 1.2f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.1, at.getZ() + 0.5, 6, 0.5, 0.1, 0.5, 0.05);
         refresh(ctx, false);
         return true;
@@ -389,7 +389,7 @@ public final class CircuitRoom extends RaidRoom {
             boolean on = lit[layout.lampX[i]][layout.lampZ[i]];
             if (on && !lampOn[i] && !all) {
                 BlockPos at = tileCenter(ctx, layout.lampX[i], layout.lampZ[i]);
-                level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.4f, 0.7f + 0.2f * lampsLit);
+                level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.4f, 0.7f + 0.2f * lampsLit);
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 2.2, at.getZ() + 0.5, 24, 0.3, 0.5, 0.3, 0.1);
             }
             lampOn[i] = on;

@@ -35,7 +35,7 @@ public final class RebirthSetup {
     }
 
     private static BlockBehaviour.Properties unbreakable(MapColor color) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(-1.0f, 3600000.0f).noLootTable().sound(SoundType.DEEPSLATE_BRICKS)
+        return BlockBehaviour.Properties.of().mapColor(color).strength(-1.0f, 3600000.0f).noLootTable().sound(jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE_BRICKS)
                 .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
     }
 

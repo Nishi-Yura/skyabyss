@@ -198,7 +198,7 @@ public final class ShopService {
         if (g.limit() > 0) {
             ledger.add(shop.id(), g.id(), day, n);
         }
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.5f, 1.4f);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.PLAYERS, 0.5f, 1.4f);
         jp.revati.skyabyss.advancement.Beats.fire(player, "shop:buy");
         return Result.OK;
     }
@@ -244,7 +244,7 @@ public final class ShopService {
         takeSellable(player, b.item(), lots * b.per());
         Coins.give(player, lots * b.coins());
         SoldLog.add(player, new ItemStack(b.item(), lots * b.per()), lots * b.coins());
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.5f, 1.1f);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.PLAYERS, 0.5f, 1.1f);
         return Result.OK;
     }
 
@@ -260,7 +260,7 @@ public final class ShopService {
         }
         SoldLog.Result r = SoldLog.buyBack(player, index);
         switch (r) {
-            case OK -> player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.6f, 1.0f);
+            case OK -> player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ITEM_PICKUP.get(), SoundSource.PLAYERS, 0.6f, 1.0f);
             case NO_COINS -> Notice.hint(player, "message.skyabyss.shop.no_coins_back");
             case NO_ROOM -> Notice.hint(player, "message.skyabyss.shop.no_room_back");
             default -> {

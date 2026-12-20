@@ -53,7 +53,7 @@ public final class FxJobs {
             FxDraw.add(x, Prim.bolt(from, end, 0.5, x.caster.getId() * 31L + x.level.getGameTime()).color(BOLT).width(0.18).life(7).ease(Ease.OUT).glow(0.9));
             FxDraw.add(x, Prim.bolt(from, end, 0.8, x.level.getGameTime()).color(STAR_WHITE).width(0.08).life(5).ease(Ease.OUT).glow(0.7));
             SkillFx.flash(x, from);
-            SkillFx.sound(x, SoundEvents.LIGHTNING_BOLT_IMPACT, from, 0.4f, 1.9f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), from, 0.4f, 1.9f);
         });
         c.at(1, x -> {
             SkillFx.hitSpark(x, end, BOLT);
@@ -71,7 +71,7 @@ public final class FxJobs {
         });
         c.at(2, x -> {
             FxDraw.add(x, Prim.line(hand, x.aim(6)).color(EMBER).width(0.35).life(10).ease(Ease.OUT).trail(0.6).glow(0.5));
-            SkillFx.sound(x, SoundEvents.BLAZE_SHOOT, hand, 0.5f, 1.2f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), hand, 0.5f, 1.2f);
         });
         c.lasts(14);
     }
@@ -83,7 +83,7 @@ public final class FxJobs {
         c.at(0, x -> {
             FxDraw.add(x, Prim.ring(f, 0.5, r).color(FROST).width(0.45).life(10).ease(Ease.OUT).glow(0.5));
             FxDraw.add(x, Prim.ring(f, 0.3, r * 0.7).color(STAR_WHITE).width(0.25).life(12).ease(Ease.OUT));
-            SkillFx.sound(x, SoundEvents.GLASS_BREAK, f, 0.5f, 1.6f);
+            SkillFx.sound(x, jp.revati.skyabyss.registry.SeSounds.GLASS_BREAK.get(), f, 0.5f, 1.6f);
         });
         c.at(3, x -> FxDraw.add(x, Prim.disc(f, 0.2, r).color(FROST).alpha(0.35f).life(16).ease(Ease.SMOOTH)));
         c.lasts(18);

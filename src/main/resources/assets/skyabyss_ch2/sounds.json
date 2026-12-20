@@ -2,7 +2,7 @@
   "conch_far": {
     "sounds": [
       {
-        "name": "skyabyss_ch2:conch_far",
+        "name": "skyabyss:se/ch2/conch_far_1",
         "stream": false
       }
     ],
@@ -11,7 +11,7 @@
   "ebb_recede": {
     "sounds": [
       {
-        "name": "skyabyss_ch2:ebb_recede",
+        "name": "skyabyss:se/ch2/ebb_recede_1",
         "stream": true
       }
     ],
@@ -20,7 +20,7 @@
   "ebb_return": {
     "sounds": [
       {
-        "name": "skyabyss_ch2:ebb_return",
+        "name": "skyabyss:se/ch2/ebb_return_1",
         "stream": true
       }
     ],

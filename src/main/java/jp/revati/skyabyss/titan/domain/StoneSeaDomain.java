@@ -234,11 +234,11 @@ public final class StoneSeaDomain extends HeartDomain {
     private void note(ServerLevel level, Node n, boolean show) {
         n.flash = show ? 16 : 12;
         n.flashRgb = show ? 0xFFD23C : 0x66E08A;
-        tone(level, n.pos, SoundEvents.NOTE_BLOCK_BELL.value(), 2.4f, PITCH[n.index]);
+        tone(level, n.pos, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), 2.4f, PITCH[n.index]);
         if (show) {
             // 手本は部屋の人の耳元でも鳴らす (遠くても聞こえる)
             for (ServerPlayer p : inRoom()) {
-                p.playNotifySound(SoundEvents.NOTE_BLOCK_BELL.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, PITCH[n.index]);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1.0f, PITCH[n.index]);
             }
         }
         burst(level, n, show ? jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW) : jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), show ? 14 : 6, 0.25, show ? 0.05 : 0.3);
@@ -286,7 +286,7 @@ public final class StoneSeaDomain extends HeartDomain {
             }
             node.flash = 16;
             node.flashRgb = 0xE0402A;
-            tone(level, node.pos, SoundEvents.NOTE_BLOCK_BASS.value(), 2.0f, 0.5f);
+            tone(level, node.pos, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BASS.value(), 2.0f, 0.5f);
             burst(level, node, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), 10, 0.3, 0.02);
             tell(level, "message.skyabyss.domain.stone_sea.wrong");
             // 旋律をすぐ見せ直す

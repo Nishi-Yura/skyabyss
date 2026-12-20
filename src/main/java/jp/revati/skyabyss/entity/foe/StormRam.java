@@ -65,7 +65,7 @@ public class StormRam extends RegionBoss {
                     .onImpact(server -> {
                         server.playSound(null, cx, y, cz, MobSounds.STORM_RAM_STOMP.get(), SoundSource.HOSTILE, 1.6f, 1f);
                         // 輪の雷は技の形 (prop lightning)。雷鳴だけ鳴らす
-                        server.playSound(null, cx, y, cz, net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.6f, 1.0f);
+                        server.playSound(null, cx, y, cz, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.HOSTILE, 1.6f, 1.0f);
                     })
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 1.3f))
                     .start();

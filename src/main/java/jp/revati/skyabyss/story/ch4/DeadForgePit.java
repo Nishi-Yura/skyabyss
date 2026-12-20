@@ -169,7 +169,7 @@ public final class DeadForgePit {
             Notice.narrate(player, "message.skyabyss.ch4g.pit.pack_empty");
         }
         if (at != null) {
-            level.playSound(null, at, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.8f, 0.7f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BARREL_OPEN.get(), SoundSource.BLOCKS, 0.8f, 0.7f);
         }
         return first;
     }
@@ -210,7 +210,7 @@ public final class DeadForgePit {
         }
         jp.revati.skyabyss.npc.NpcBonds.sync(player);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.2, at.getZ() + 0.5, 16, 0.25, 0.2, 0.25, 0.02);
-        level.playSound(null, at, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 0.35f, 0.6f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.BLOCKS, 0.35f, 0.6f);
         jp.revati.skyabyss.story.ch1.Tasks.later(30, () -> Notice.narrate(player, "message.skyabyss.ch5.forge_fire"));
         jp.revati.skyabyss.quest.Quests.refresh(player, false);
         return true;
@@ -218,7 +218,7 @@ public final class DeadForgePit {
 
     public static void warm(ServerLevel level, BlockPos at) {
         WARM.put(at.asLong(), level.getGameTime() + WARM_TICKS);
-        level.playSound(null, at, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.5f, 1.4f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 0.5f, 1.4f);
     }
 
 

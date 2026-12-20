@@ -192,7 +192,7 @@ public final class ScorchedWatch {
         if (bulb != null) {
             LightningPillars.bulb(level, bulb, true);
         }
-        level.playSound(null, base, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.8f, 1.8f);
+        level.playSound(null, base, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.BLOCKS, 0.8f, 1.8f);
         for (int i = 0; i < 16; i++) {
             double a = Math.PI * 2 * i / 16;
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), base.getX() + 0.5 + Math.cos(a) * STRIKE_MOB, base.getY() + 0.2, base.getZ() + 0.5 + Math.sin(a) * STRIKE_MOB,

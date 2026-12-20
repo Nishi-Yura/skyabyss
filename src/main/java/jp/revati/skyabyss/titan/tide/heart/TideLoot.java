@@ -288,7 +288,7 @@ public final class TideLoot {
             }
             boolean fresh = roll.fresh().contains(piece);
             if (EXCLUSIVES.contains(piece)) {
-                player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
+                player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 1f, 1f);
                 Notice.alert(player, fresh ? "message.skyabyss.legendary_new" : "message.skyabyss.legendary_dupe", TitanLoot.itemLink(shown));
                 for (ServerPlayer other : Players.snapshot(level.players())) {
                     if (other != player) {
@@ -296,7 +296,7 @@ public final class TideLoot {
                     }
                 }
             } else if (fresh) {
-                player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.4f);
+                player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
                 Notice.unlock(player, "message.skyabyss.gear_new", TitanLoot.itemLink(shown), collected(r), collection().size());
             }
         }

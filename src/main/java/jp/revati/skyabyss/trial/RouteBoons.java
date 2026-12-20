@@ -88,7 +88,7 @@ public final class RouteBoons {
         Pending n = new Pending(left.get(0), left.get(1), p.serverLevel().getGameTime() + CHOOSE_TICKS);
         PENDING.put(p.getUUID(), n);
         PacketDistributor.sendToPlayer(p, new Offer(true, n.a().ordinal(), n.b().ordinal(), CHOOSE_TICKS / 20));
-        p.playNotifySound(SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 1.1f);
+        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 1.1f);
     }
 
     // 選んだ (0 = 一つ目、1 = 二つ目)。見せていなければ何もしない
@@ -105,7 +105,7 @@ public final class RouteBoons {
         HELD.computeIfAbsent(p.getUUID(), k -> EnumSet.noneOf(Boon.class)).add(b);
         attributes(p);
         Notice.gain(p, "message.skyabyss.boon.got", net.minecraft.network.chat.Component.translatable(b.key()));
-        p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5f, 1.5f);
+        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.5f, 1.5f);
     }
 
     // 命と風は性質の上乗せ (ほかは傷の出入りで見る)

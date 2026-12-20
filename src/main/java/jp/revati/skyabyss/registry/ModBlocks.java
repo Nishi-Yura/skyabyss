@@ -26,12 +26,12 @@ public final class ModBlocks {
 
     // 乗ると崩れ、しばらくすると戻る骨の足場
     public static final DeferredBlock<CrumblingBoneBlock> CRUMBLING_BONE = BLOCKS.register("crumbling_bone",
-            () -> new CrumblingBoneBlock(unbreakable(MapColor.SAND).sound(SoundType.BONE_BLOCK).noOcclusion()));
+            () -> new CrumblingBoneBlock(unbreakable(MapColor.SAND).sound(jp.revati.skyabyss.registry.ModSoundTypes.BONE_BLOCK).noOcclusion()));
 
     // 共鳴の炉: 装備を鍛え (+1〜+10)、要らない装備を分解する。誰でも作って置ける
     public static final DeferredBlock<ResonanceForgeBlock> RESONANCE_FORGE = BLOCKS.register("resonance_forge",
             () -> new ResonanceForgeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).strength(3.5f, 1200f)
-                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_BRICKS).lightLevel(state -> 9)));
+                    .requiresCorrectToolForDrops().sound(jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE_BRICKS).lightLevel(state -> 9)));
 
     // 碑: 看板の代わりの刻まれた石。目を向けるか右クリックで、字幕に文が出る。かすかに光る
     public static final DeferredBlock<TabletBlock> TABLET = BLOCKS.register("tablet",
@@ -39,7 +39,7 @@ public final class ModBlocks {
 
     // 墓: 倒れた人の持ち物の入口。苔むした石の積み石で、かすかに光る。壊せず (クリエイティブは別)、消えない。docs/design/11 の 6 章
     public static final DeferredBlock<jp.revati.skyabyss.grave.GraveBlock> GRAVE = BLOCKS.register("grave",
-            () -> new jp.revati.skyabyss.grave.GraveBlock(unbreakable(MapColor.COLOR_GREEN).sound(SoundType.MOSS).lightLevel(state -> 5)
+            () -> new jp.revati.skyabyss.grave.GraveBlock(unbreakable(MapColor.COLOR_GREEN).sound(jp.revati.skyabyss.registry.ModSoundTypes.MOSS).lightLevel(state -> 5)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
 
     // 巨神の祠の碑 (docs/design/32 の 3.1)。地上に巨神ごとに一つ。壊せない。右クリックで祠の画面、歌片を持って長押しで順路へ
@@ -73,7 +73,7 @@ public final class ModBlocks {
     }
 
     private static BlockBehaviour.Properties unbreakable(MapColor color) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(-1.0f, 3600000.0f).noLootTable().sound(SoundType.DEEPSLATE_BRICKS);
+        return BlockBehaviour.Properties.of().mapColor(color).strength(-1.0f, 3600000.0f).noLootTable().sound(jp.revati.skyabyss.registry.ModSoundTypes.DEEPSLATE_BRICKS);
     }
 
     public static void register(IEventBus modEventBus) {

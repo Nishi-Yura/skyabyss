@@ -85,7 +85,7 @@ public final class AbyssHorror {
         double x = Math.cos(a) * rr;
         double z = Math.sin(a) * rr;
         float vol = 0.5f + 0.5f * share;
-        p.connection.send(new ClientboundSoundPacket(Holder.direct(SoundEvents.DEEPSLATE_STEP), SoundSource.HOSTILE, x, p.getY(), z, vol, 0.8f + p.getRandom().nextFloat() * 0.1f, p.getRandom().nextLong()));
+        p.connection.send(new ClientboundSoundPacket(Holder.direct(jp.revati.skyabyss.registry.SeSounds.DEEPSLATE_STEP.get()), SoundSource.HOSTILE, x, p.getY(), z, vol, 0.8f + p.getRandom().nextFloat() * 0.1f, p.getRandom().nextLong()));
         if (left <= 1) {
             STEPS_LEFT.remove(id);
         } else {

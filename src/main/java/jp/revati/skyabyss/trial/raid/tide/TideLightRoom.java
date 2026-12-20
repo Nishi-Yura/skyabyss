@@ -369,7 +369,7 @@ public final class TideLightRoom extends RaidRoom {
                 setCrystal(ctx, true);
                 if (lit >= HOLD_TICKS) {
                     done = true;
-                    ctx.level().playSound(null, origin.above(2), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.6f, 1.3f);
+                    ctx.level().playSound(null, origin.above(2), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.6f, 1.3f);
                     ctx.say(Component.translatable("message.skyabyss.raid.TR5.lit"));
                 }
             } else {
@@ -442,7 +442,7 @@ public final class TideLightRoom extends RaidRoom {
         RaidKit.set(ctx.level(), origin.offset(x + DX[old], 1, z + DZ[old]), Blocks.PRISMARINE_BRICKS.defaultBlockState());
         mirror[i][j] = (old + by) % 4;
         drawMirror(ctx, i, j);
-        ctx.level().playSound(null, origin.offset(x, 2, z), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.2f, 0.8f + 0.2f * mirror[i][j]);
+        ctx.level().playSound(null, origin.offset(x, 2, z), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.2f, 0.8f + 0.2f * mirror[i][j]);
     }
 
     @Override

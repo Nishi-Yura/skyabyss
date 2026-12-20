@@ -53,7 +53,7 @@ public final class ShieldRules {
                     player.getCooldowns().addCooldown(held.getItem(), BREAK_TICKS);
                 }
                 player.stopUsingItem();
-                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SHIELD_BREAK, SoundSource.PLAYERS, 0.8f, 0.9f);
+                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.SHIELD_BREAK.get(), SoundSource.PLAYERS, 0.8f, 0.9f);
             }
         }
     }

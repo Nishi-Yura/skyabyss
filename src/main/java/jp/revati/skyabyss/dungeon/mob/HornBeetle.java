@@ -25,7 +25,7 @@ public class HornBeetle extends ContinentFoe {
     public static final double START_RANGE = 9;
 
     public HornBeetle(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "horn_beetle", () -> SoundEvents.SILVERFISH_AMBIENT, () -> SoundEvents.SHULKER_HURT, () -> SoundEvents.SHULKER_DEATH,
+        super(type, level, "horn_beetle", () -> jp.revati.skyabyss.registry.SeSounds.SILVERFISH_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SHULKER_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SHULKER_DEATH.get(),
                 "bolt", "hurt", "death", "notice", "fidget");
     }
 
@@ -52,7 +52,7 @@ public class HornBeetle extends ContinentFoe {
         Vec3 f = forward();
         Telegraph.in(server(), TelegraphShape.line(getX(), getZ(), Telegraph.angleOf(f), LENGTH, HALF_WIDTH)).prop(PropFx.along("lightning").size(0.55f))
                 .floor(getY()).warn(WARN).danger().owner(this).target(target)
-                .startSound(SoundEvents.BEACON_POWER_SELECT, 0.6f, 1.8f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), 0.6f, 1.8f)
                 .victims(this::canHit)
                 .onImpact(server -> {
                 })

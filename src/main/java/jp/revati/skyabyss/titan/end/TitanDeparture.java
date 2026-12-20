@@ -44,7 +44,7 @@ public final class TitanDeparture {
                 }
             }
         }
-        level.playSound(null, x, y, z, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.AMBIENT, 16f, 0.5f);
+        level.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.BREEZE_WIND_CHARGE_BURST.value(), SoundSource.AMBIENT, 16f, 0.5f);
         SkyAbyss.LOGGER.info("The {} left the overworld at {} {} {} (asleep for {} ticks)", id, (int) x, (int) y, (int) z,
                 TitanDormancy.age(level.getServer(), id));
         titan.discard();

@@ -176,7 +176,7 @@ final class ExtActions {
                 SkillEffects.slow(e, SkillRules.PULL_SLOW * (SkillActions.isLarge(e) ? 0.5 : 1.0), SkillRules.PULL_SLOW_TICKS);
             }
         }
-        SkillActions.sound(player, SoundEvents.ENDERMAN_TELEPORT, 0.7f, 0.5f);
+        SkillActions.sound(player, jp.revati.skyabyss.registry.SeSounds.ENDERMAN_TELEPORT.get(), 0.7f, 0.5f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -205,7 +205,7 @@ final class ExtActions {
         for (LivingEntity e : within(player, center, SkillRules.MAW_RADIUS)) {
             pull(e, center, 0.45);
         }
-        SkillActions.sound(player, SoundEvents.WARDEN_SONIC_CHARGE, 0.6f, 1.6f);
+        SkillActions.sound(player, jp.revati.skyabyss.registry.SeSounds.WARDEN_SONIC_CHARGE.get(), 0.6f, 1.6f);
         SkillEffects.later(level, 8, () -> {
             if (!alive(player, level)) {
                 return;
@@ -214,7 +214,7 @@ final class ExtActions {
                 float a = SkillActions.isLarge(e) ? amount * 1.2f : amount;
                 SkillActions.hit(player, e, a, Skill.DEEP_MAW);
             }
-            level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 0.6f);
+            level.playSound(null, center.x, center.y, center.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.5f, 0.6f);
         });
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
@@ -278,7 +278,7 @@ final class ExtActions {
                 SkillEffects.slow(e, SkillRules.BELL_SLOW * (SkillActions.isLarge(e) ? 0.5 : 1.0), SkillRules.BELL_TICKS);
             }
         }
-        SkillActions.sound(player, SoundEvents.BELL_RESONATE, 1.0f, 0.5f);
+        SkillActions.sound(player, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), 1.0f, 0.5f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -292,7 +292,7 @@ final class ExtActions {
                 push(e, c, 0.9);
             }
         }
-        SkillActions.sound(player, SoundEvents.BEACON_POWER_SELECT, 1.0f, 0.7f);
+        SkillActions.sound(player, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), 1.0f, 0.7f);
         SkillActions.sound(player, Skills.SOUND_CLEAVE.get(), 0.8f, 0.5f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
@@ -481,7 +481,7 @@ final class ExtActions {
         SkillEffects.zone(SkillEffects.ZoneKind.WHIRL, player, point, SkillRules.WHIRL_RADIUS, SkillRules.WHIRL_TICKS, rank);
         spiral(level, point, range, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE));
         spiral(level, point, range * 0.7, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE));
-        SkillActions.sound(player, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 0.9f, 0.6f);
+        SkillActions.sound(player, jp.revati.skyabyss.registry.SeSounds.PLAYER_SPLASH_HIGH_SPEED.get(), 0.9f, 0.6f);
         player.swing(InteractionHand.MAIN_HAND, true);
         return null;
     }
@@ -505,7 +505,7 @@ final class ExtActions {
         line(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), from.add(0, 0.6, 0), end.add(0, 0.6, 0), 0.3, 0.3);
         line(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), from.add(0, 1.2, 0), end.add(0, 1.2, 0), 0.5, 0.2);
         player.swing(InteractionHand.MAIN_HAND, true);
-        SkillActions.sound(player, SoundEvents.PLAYER_SPLASH, 0.9f, 1.4f);
+        SkillActions.sound(player, jp.revati.skyabyss.registry.SeSounds.PLAYER_SPLASH.get(), 0.9f, 1.4f);
         return null;
     }
 
@@ -538,7 +538,7 @@ final class ExtActions {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), center.x, center.y + 0.6, center.z, 1, 0, 0, 0, 0);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), center.x, center.y + 0.5, center.z, 24, radius * 0.4, 0.3, radius * 0.4, 0.12);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), center.x, center.y + 0.3, center.z, 24, radius * 0.5, 0.3, radius * 0.5, 0.1);
-            level.playSound(null, center.x, center.y, center.z, SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 0.8f);
+            level.playSound(null, center.x, center.y, center.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 0.8f);
         });
         player.swing(InteractionHand.MAIN_HAND, true);
         SkillActions.sound(player, Skills.SOUND_CLEAVE.get(), 1.0f, 0.5f);
@@ -576,7 +576,7 @@ final class ExtActions {
                 jp.revati.skyabyss.combat.prop.AttackProps.rise(level, "ss_mu_mine_burst", player, at, level.random.nextFloat() * 360f, 3.0f,
                         10 + jp.revati.skyabyss.combat.prop.AttackProps.afterburn("ss_mu_mine_burst"));
                 SkillActions.ring(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at, 2.5, 24, 0.2);
-                level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.2f);
+                level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.2f);
                 return;
             }
             if (age[0] % 12 == 0) {

@@ -103,9 +103,9 @@ public class CircuitRewardScreen extends Screen implements jp.revati.skyabyss.cl
                 case RARE -> 1.2f;
                 default -> 1.0f;
             };
-            sm.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING.value(), pitch, 0.7f));
+            sm.play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_PLING.value(), pitch, 0.7f));
             if (tier.atLeast(GearTier.HEROIC)) {
-                sm.play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 0.8f));
+                sm.play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), 1.0f, 0.8f));
             }
         }
     }
@@ -120,7 +120,7 @@ public class CircuitRewardScreen extends Screen implements jp.revati.skyabyss.cl
         while (shown < items().size()) {
             reveal(false);
         }
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.2f, 0.6f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), 1.2f, 0.6f));
     }
 
     @Override

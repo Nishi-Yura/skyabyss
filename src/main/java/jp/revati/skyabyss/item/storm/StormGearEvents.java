@@ -155,7 +155,7 @@ public final class StormGearEvents {
             zap(level, near.get(i), owner, (float) (awakened ? StormGear.BOW_SHOCK_AWAKENED : StormGear.BOW_SHOCK));
         }
         sparks(level, target);
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 1.8f);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 1.8f);
     }
 
     // 護符の雷: 上から細い稲妻が落ちる見た目 (本物の落雷は呼ばない。火も付かない)
@@ -166,7 +166,7 @@ public final class StormGearEvents {
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY(0.5), target.getZ(), 1, 0, 0, 0, 0);
         zap(level, target, owner, damage);
-        level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.6f, 1.5f);
+        level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.PLAYERS, 0.6f, 1.5f);
     }
 
     // 雷の傷 (持ち主の魔法の傷にする。倒した手柄は持ち主へ)。無敵の間を消してから当てる
@@ -234,7 +234,7 @@ public final class StormGearEvents {
             ServerLevel level = player.serverLevel();
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY(), p.getZ(), 8, 0.2, 0.2, 0.2, 0.08);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY(), p.getZ(), 12, 0.25, 0.25, 0.25, 0.2);
-            level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BREEZE_DEFLECT, SoundSource.PLAYERS, 1.0f, 1.2f);
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BREEZE_DEFLECT.get(), SoundSource.PLAYERS, 1.0f, 1.2f);
             player.getCooldowns().addCooldown(feather, StormGear.FEATHER_COOLDOWN);
             return true;
         }
@@ -284,8 +284,8 @@ public final class StormGearEvents {
         ServerLevel level = p.serverLevel();
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), p.getX(), p.getY() + 0.3, p.getZ(), 14, 0.35, 0.15, 0.35, 0.06);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 0.8, p.getZ(), 16, 0.3, 0.5, 0.3, 0.2);
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.6f, 1.6f);
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 0.8f, 1.3f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.ENDER_DRAGON_FLAP.get(), SoundSource.PLAYERS, 0.6f, 1.6f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BREEZE_JUMP.get(), SoundSource.PLAYERS, 0.8f, 1.3f);
         return true;
     }
 

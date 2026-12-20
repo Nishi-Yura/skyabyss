@@ -150,7 +150,7 @@ public final class SharedChests extends SavedData {
         if (last != null && now - last < WAIT) {
             long minutes = Math.max(1, (WAIT - (now - last) + 1199) / 1200);
             Notice.hint(p, "message.skyabyss.chest.wait", minutes);
-            level.playSound(null, pos, SoundEvents.CHEST_LOCKED, SoundSource.BLOCKS, 0.5f, 1.2f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.CHEST_LOCKED.get(), SoundSource.BLOCKS, 0.5f, 1.2f);
             return true;
         }
         data.taken.computeIfAbsent(k, x -> new HashMap<>()).put(p.getUUID(), now);
@@ -176,7 +176,7 @@ public final class SharedChests extends SavedData {
         if (!first) {
             Notice.gainLog(p, "message.skyabyss.chest.took", names);
         }
-        level.playSound(null, pos, state.getBlock() instanceof BarrelBlock ? SoundEvents.BARREL_OPEN : SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.5f, 1f);
+        level.playSound(null, pos, state.getBlock() instanceof BarrelBlock ? jp.revati.skyabyss.registry.SeSounds.BARREL_OPEN.get() : jp.revati.skyabyss.registry.SeSounds.CHEST_OPEN.get(), SoundSource.BLOCKS, 0.5f, 1f);
         p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
         return true;
     }

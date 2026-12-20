@@ -81,8 +81,8 @@ public class StormCharmItem extends Item implements ModGear, Accessory {
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1.2, player.getZ(), 1, 0, 0, 0, 0);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1, player.getZ(), 12, 0.4, 0.6, 0.4, 0.03);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35f, 1.6f);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.7f, 1.4f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.35f, 1.6f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.PLAYERS, 0.7f, 1.4f);
         player.getCooldowns().addCooldown(this, StormGear.CHARM_COOLDOWN);
         Notice.bar(player, Component.translatable("message.skyabyss.storm_charm.armed", StormGear.CHARM_CHARGES)
                 .withStyle(s -> s.withColor(0xBFE6FF)));

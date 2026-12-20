@@ -75,23 +75,23 @@ public final class ImpactFx {
         float pitch;
         switch (el) {
             case WATER -> {
-                snd = SoundEvents.GENERIC_SPLASH;
+                snd = jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get();
                 pitch = 0.7f;
             }
             case STORM -> {
-                snd = SoundEvents.LIGHTNING_BOLT_IMPACT;
+                snd = jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get();
                 pitch = 1.3f;
             }
             case EMBER -> {
-                snd = big ? SoundEvents.GENERIC_EXPLODE.value() : SoundEvents.FIRECHARGE_USE;
+                snd = big ? jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value() : jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get();
                 pitch = big ? 1.4f : 1.1f;
             }
             case ABYSS -> {
-                snd = SoundEvents.WARDEN_SONIC_BOOM;
+                snd = jp.revati.skyabyss.registry.SeSounds.WARDEN_SONIC_BOOM.get();
                 pitch = 1.5f;
             }
             default -> {
-                snd = big ? SoundEvents.GENERIC_EXPLODE.value() : SoundEvents.PLAYER_ATTACK_STRONG;
+                snd = big ? jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value() : jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_STRONG.get();
                 pitch = big ? 0.8f : 0.7f;
             }
         }

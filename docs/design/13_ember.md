@@ -184,7 +184,7 @@
 ### 2.9 実装（地上）
 
 - `EmberTitanEntity`（地の中を泳ぐ火蜥蜴）、`EmberMouthEntity`（熱の口）、`EmberKeeper`、`EmberGround`（陸の点の探し方。出現・眠る場所・呼び直し）、`EmberTravel`（乗り降り）、`EmberCommands`、`EmberSelfTest`、`WarmStoneItem`、灰の降り、描画。登録は `EmberTitanSetup`。
-- モデル: 低ポリの 3 段（[15](15_high_poly.md) の 9.6。`tools/install/install_lowpoly_titans.py`）。見た目の確認は台本 `tools/shots/ember_surface.txt`（`runShots`）。音は `tools/gen/sound/gen_ember_sounds.py`。
+- モデル: 低ポリの 3 段（[15](15_high_poly.md) の 9.6。`tools/install/install_lowpoly_titans.py`）。見た目の確認は台本 `tools/shots/ember_surface.txt`（`runShots`）。音は `tools/gen/lumina/`（lumina-sfx）。
 - 偽プレイヤーは接続が無く次元またぎで落ちるので、テストでは `EmberTravel.teleport` が世界だけ切り替える。
 - 伝承 `chapter1/ember` は見つけたときに記す。`Progression.worldAllows(server, Titans.EMBER)` を見て出す。
 
@@ -356,7 +356,7 @@
 
 - 灰被りの二つの姿は同じ geo で、テクスチャ（`ash_thrall` / `ash_thrall_flared`）と見せる骨（殻 `crust_*` / 炎 `flare_*`）を描画のたびに替える。殻の姿で埋まる箱が 3 つある（燃え上がると見える体の箱。残す）。
 - アニメ: 灰被り idle・walk・walk_flared・attack（0.45 秒で振りかぶり、0.55 秒で前の下へ振り下ろす）・hurt・shell_break・death。蛾 idle・walk（羽ばたき 0.24 秒）・attack・hurt・death。燠虫 idle・walk・curl→curled（0.8 秒震える）・rolling（0.25 秒で一回り）・uncurl・pop→dizzy・rightself・hurt・death。姿勢の重なりは別の骨の立方体の食い込みが 1 単位を超える組が 0（火掻き棒と握る拳は数えない）。
-- 描画は `mob/client/EmberMobRenderers.java`。台本 `tools/shots/ember_mobs.txt`。音 12 個は `tools/gen/sound/gen_ember_mob_sounds.py`（`sounds/ember_mobs/`）。
+- 描画は `mob/client/EmberMobRenderers.java`。台本 `tools/shots/ember_mobs.txt`。音 12 個は `tools/gen/lumina/`（lumina-sfx）（`sounds/ember_mobs/`）。
 
 ### 6.4 落とす物と経験値（`EmberMobLoot`）
 
@@ -456,7 +456,7 @@
 - **部屋の明るさで色が沈まない描き方**（08 の 5.4 節）: 基のテクスチャの暗い画素を持ち上げる（`lift`: c' = 255 × (c/255)^0.78 × 1.08 + 5）。光る画素は `AshSmithClient.GlowLayer`（`RenderType.eyes` で glowmask を足す。`AutoGlowingGeoLayer` は使わない）。ブロックの光は最低 13 で描く。
 - 鞴が白く光る間（吐いたあとの 3 秒）と怒りは `_glowmask_white` に替える。怒ったら前掛けの骨 `apron` を隠す。
 - アニメ: `idle`（鞴が息をする）`walk` `slam`（溜め 1.0 秒 → 1.05 秒で打つ）`slam_cold` `breath`（吸いきりが 1.45 秒）`quench` `sparks`（0.82 秒で叩く）`rage` `hurt` `death`。鞴は `scale` で膨らむ。時間はサーバーの時間と合わせてある。
-- 音（独自合成。`tools/gen/sound/gen_ember_smith_sounds.py`）: `ash_smith_slam`・`inhale`・`blast`・`sparks`・`rage`・`hurt`・`death`。焼き入れの水の音はバニラの `GENERIC_EXTINGUISH_FIRE` を重ねる。
+- 音（独自合成。`tools/gen/lumina/`（lumina-sfx））: `ash_smith_slam`・`inhale`・`blast`・`sparks`・`rage`・`hurt`・`death`。焼き入れの水の音はバニラの `GENERIC_EXTINGUISH_FIRE` を重ねる。
 - 既知: 体を前へ倒す技（鎚打ち・焼き入れ・鞴の息）で、腹と前掛けの箱が脚の箱へ数単位食い込む（体が腰を支点に倒れ、脚は倒れないリグのため）。目に見えるほどではないので、そのままにする。
 
 ### 7.6 03 の目安との照合（`SELFTEST ash smith`）
@@ -578,7 +578,7 @@
 
 - **色が沈まない描き方**: ラフの黒い玄武岩は明るさの中央が 34 / 255 と暗く、段階 3 の暗い部屋で黒く沈む。`recolor` で殻を段階ごとの色へ寄せ、明るさの幅を持ち上げる（段階 1 は平均 70、段階 2 は 84、段階 3 の灰の白は 156）。光る画素は基のテクスチャの上に `_glowmask` を目の光（陰なし・足し合わせ）で重ねる。光る色は段階 1 が熾の橙、段階 2 が白熱の黄、段階 3 が少ない画素のくすんだ赤。
 - アニメーションは 15 本（idle、咆哮 2、技 10 と冷え）。段階 3 は火の粉（`cinders`）が上下に漂う。光の粒はクライアントの `EmberHeart.tick` が足す（段階 1 は火の粉と垂れる溶岩、段階 2 は白熱の火花と滴、段階 3 は灰と少しの赤い火の粉）。
-- ボスバー: `tools/gen/world/gen_ember_heart_bar.py`（`PhasedBossBar` の寸法のまま）。音: `tools/gen/sound/gen_ember_heart_sounds.py`（独自合成、乱数の種は固定。14 本: 鼓動・咆哮・各技・冷え・下から返る拍・死）。
+- ボスバー: `tools/gen/world/gen_ember_heart_bar.py`（`PhasedBossBar` の寸法のまま）。音: `tools/gen/lumina/`（lumina-sfx）（独自合成、乱数の種は固定。14 本: 鼓動・咆哮・各技・冷え・下から返る拍・死）。
 
 ### 8.7 実装のクラス（`titan/ember/heart`、描画は `.client`）
 

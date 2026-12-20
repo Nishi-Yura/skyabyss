@@ -1527,7 +1527,7 @@ public class TravelMapScreen extends Screen {
     }
 
     private void click(float pitch) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), pitch, 0.5f));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), pitch, 0.5f));
     }
 
     private static boolean inside(int mx, int my, int x, int y, int w, int h) {

@@ -262,7 +262,7 @@ public final class AbyssLords {
         f.nextMove = now + 60;
         f.nextMech = Math.max(f.nextMech, now + 70);
         LordAnim.phase(lord, phase);
-        level.playSound(null, lord.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 1.8f, 0.6f + 0.15f * phase);
+        level.playSound(null, lord.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WARDEN_ROAR.get(), SoundSource.HOSTILE, 1.8f, 0.6f + 0.15f * phase);
         LordMoves.element(level, f.li, lord.getX(), lord.getY() + 1, lord.getZ(), 60, 2.5);
         double y = LordMoves.floorY(f, lord);
         double lx = lord.getX(), lz = lord.getZ();
@@ -330,7 +330,7 @@ public final class AbyssLords {
         f.nextMech = now + 120 + EMERGE_TICKS;
         LordAnim.phase(le, 0);
         FIGHTS.put(layer, f);
-        level.playSound(null, at, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.6f, 0.8f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.WARDEN_EMERGE.get(), SoundSource.HOSTILE, 1.6f, 0.8f);
         LordMoves.element(level, li, at.getX() + 0.5, at.getY() + 1, at.getZ() + 0.5, 80, 2);
         // 名乗り: 這い出きったら、ダンジョンの主・心臓と同じ大きな名前の札 (二つ名を肩書きに) と顔のアップ
         final LivingEntity lordE = le;
@@ -385,8 +385,8 @@ public final class AbyssLords {
         if (body instanceof LivingEntity le) {
             LordAnim.death(le);
             LordMoves.element(level, f.li, le.getX(), le.getY() + 1, le.getZ(), 120, 2.5);
-            level.playSound(null, le.blockPosition(), SoundEvents.WARDEN_DEATH, SoundSource.HOSTILE, 2f, 0.7f);
-            level.playSound(null, le.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 0.9f);
+            level.playSound(null, le.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WARDEN_DEATH.get(), SoundSource.HOSTILE, 2f, 0.7f);
+            level.playSound(null, le.blockPosition(), jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 0.8f, 0.9f);
         }
         for (ServerPlayer p : in) {
             Notice.place(p, Component.translatable("message.skyabyss.abyss_v3.lord.fell", Component.translatable("abyss_v2.skyabyss.lord." + f.layer)),
@@ -429,7 +429,7 @@ public final class AbyssLords {
         FIGHTS.remove(f.layer);
         BlockPos dsc = AbyssBuild.mark("descend_" + f.layer);
         if (dsc != null) {
-            level.playSound(null, dsc, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 2f, 0.6f);
+            level.playSound(null, dsc, jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.BLOCKS, 2f, 0.6f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), dsc.getX() + 0.5, dsc.getY() + 2, dsc.getZ() + 0.5, 24, 0.4, 2, 0.4, 0.02);
         }
     }
@@ -453,7 +453,7 @@ public final class AbyssLords {
             Vec3 at = e.position();
             e.discard();
             event.setCanceled(true);
-            level.playSound(null, at.x, at.y, at.z, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 1f, 1.4f);
+            level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.SCULK_SHRIEKER_SHRIEK.get(), SoundSource.HOSTILE, 1f, 1.4f);
             Telegraph.in(level, TelegraphShape.circle(at.x, at.z, 2.8)).prop(PropFx.rise("tentacle")).floor(at.y).warn(18).danger().owner(null)
                     .onHit((lvl, p) -> p.hurt(lvl.damageSources().magic(), 5f)).start();
             return;
@@ -542,7 +542,7 @@ public final class AbyssLords {
                     if (f != null) {
                         f.lampUntil[k] = now + LAMP_LIFE;
                     }
-                    p.level().playSound(null, m, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8f, 0.9f);
+                    p.level().playSound(null, m, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 0.8f, 0.9f);
                     return;
                 }
             }
@@ -575,7 +575,7 @@ public final class AbyssLords {
         BlockPos m = AbyssBuild.mark("lamp_" + f.layer + "_" + k);
         Vec3 c = Vec3.atBottomCenterOf(m.below(2));
         flash(f, "objective.skyabyss.abyss_v2.flash_guard_lamp", now, 80);
-        level.playSound(null, m, SoundEvents.WARDEN_SNIFF, SoundSource.HOSTILE, 1.4f, 0.8f);
+        level.playSound(null, m, jp.revati.skyabyss.registry.SeSounds.WARDEN_SNIFF.get(), SoundSource.HOSTILE, 1.4f, 0.8f);
         LordAnim.windup(lord, "attack_snuff", 50);
         Telegraph.in(level, TelegraphShape.circle(c.x, c.z, 2.6)).prop(PropFx.rise(jp.revati.skyabyss.combat.prop.AttackProps.abyssSpike(f.li))).floor(c.y).warn(50).danger().owner(lord)
                 .onImpact(lvl -> {
@@ -589,7 +589,7 @@ public final class AbyssLords {
                     if (!guarded) {
                         f.lampUntil[k] = 0;
                         setLamp(lvl, f.layer, k, false);
-                        lvl.playSound(null, m, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.4f, 0.6f);
+                        lvl.playSound(null, m, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), SoundSource.BLOCKS, 1.4f, 0.6f);
                     }
                 })
                 .onHit((lvl, p) -> p.hurt(lvl.damageSources().mobAttack(lord), 5f)).start();
@@ -604,7 +604,7 @@ public final class AbyssLords {
         flash(f, "objective.skyabyss.abyss_v2.flash_weight", now, 70);
         LordAnim.windup(lord, "attack_crush", 32);
         crush(level, in, lord, 9f);
-        level.playSound(null, lord.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.2f, 0.5f);
+        level.playSound(null, lord.blockPosition(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.2f, 0.5f);
     }
 
     // 一人ずつの足もとに赤い輪。輪の中の人は押しつぶされる (重さの術の中なら 1/4・遅くならない)
@@ -612,7 +612,7 @@ public final class AbyssLords {
         for (ServerPlayer t : targets) {
             Vec3 c = t.position();
             Telegraph.in(level, TelegraphShape.circle(c.x, c.z, 3.2)).prop(PropFx.fall("rock").size(1.3f)).floor(c.y).warn(32).danger().owner(owner)
-                    .onImpact(lvl -> lvl.playSound(null, c.x, c.y, c.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.8f, 0.4f))
+                    .onImpact(lvl -> lvl.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 0.8f, 0.4f))
                     .onHit((lvl, p) -> {
                         boolean light = AbyssArts.weightRelief(p) >= 0.3;
                         p.hurt(owner != null ? lvl.damageSources().mobAttack(owner) : lvl.damageSources().magic(), light ? hit * 0.25f : hit);
@@ -630,7 +630,7 @@ public final class AbyssLords {
         f.copies.removeIf(u -> !(level.getEntity(u) instanceof LivingEntity c) || !c.isAlive());
         // 本物の鼓動 (だれにでも聞こえる、位置の分かる音)。鼓動の術を使った人 (20 秒) には本物の輪郭
         if (now % 30 == 0) {
-            level.playSound(null, lord.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2.2f, 1f);
+            level.playSound(null, lord.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.HOSTILE, 2.2f, 1f);
             for (ServerPlayer p : in) {
                 Long h = HEARD.get(p.getUUID());
                 if (h != null && now - h < 400) {
@@ -650,7 +650,7 @@ public final class AbyssLords {
             return;
         }
         flash(f, "objective.skyabyss.abyss_v2.flash_beat", now, 200);
-        level.playSound(null, lord.blockPosition(), SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.HOSTILE, 1.6f, 0.7f);
+        level.playSound(null, lord.blockPosition(), jp.revati.skyabyss.registry.SeSounds.ILLUSIONER_MIRROR_MOVE.get(), SoundSource.HOSTILE, 1.6f, 0.7f);
         LordAnim.strike(lord, "attack_split");
         // 四つの所に本物と写しを散らす
         BossLook.strike(lord, BossLook.SPLIT);
@@ -702,7 +702,7 @@ public final class AbyssLords {
         for (ServerPlayer p : in) {
             Notice.bar(p, Component.translatable("message.skyabyss.abyss_v2.dark_coming"));
         }
-        level.playSound(null, lord.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 1.4f, 0.7f);
+        level.playSound(null, lord.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WARDEN_ROAR.get(), SoundSource.HOSTILE, 1.4f, 0.7f);
         LordAnim.windup(lord, "attack_roar", 45);
         Telegraph.in(level, TelegraphShape.ring(c.getX() + 0.5, c.getZ() + 0.5, Layers.ARENA_R - 2.5, Layers.ARENA_R)).prop(PropFx.ring("lava_pillar", 16)).floor(c.getY()).warn(45).danger().owner(lord)
                 .onImpact(lvl -> {
@@ -726,7 +726,7 @@ public final class AbyssLords {
         for (ServerPlayer p : in) {
             p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 160, 0, false, false));
         }
-        level.playSound(null, center.x, center.y, center.z, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 2f, 0.5f);
+        level.playSound(null, center.x, center.y, center.z, jp.revati.skyabyss.registry.SeSounds.SCULK_SHRIEKER_SHRIEK.get(), SoundSource.HOSTILE, 2f, 0.5f);
     }
 
     // 攻撃の粒は mod の abyss の粒だけ (docs/design/59 の 2 章)

@@ -284,7 +284,7 @@ public final class SkillLesson {
         } else if (st.equals("behind") && behind(dummy, player)) {
             Quests.signal(player, SIG_BEHIND);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), dummy.getX(), dummy.getY() + 2.0, dummy.getZ(), 20, 0.3, 0.5, 0.3, 0.3);
-            level.playSound(null, dummy.getX(), dummy.getY() + 1, dummy.getZ(), SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.PLAYERS, 0.9f, 1.1f);
+            level.playSound(null, dummy.getX(), dummy.getY() + 1, dummy.getZ(), jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_CRIT.get(), SoundSource.PLAYERS, 0.9f, 1.1f);
             Notice.send(player, Notice.Kind.BAR, net.minecraft.network.chat.Component.translatable("message.skyabyss.lesson.behind"));
         }
     }

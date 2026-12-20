@@ -119,7 +119,7 @@ public class TideBubble extends Entity implements jp.revati.skyabyss.titan.group
     }
 
     private void pop(ServerLevel server, @Nullable ServerPlayer player) {
-        server.playSound(null, getX(), getY() + 1, getZ(), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.HOSTILE, 2f, 0.8f);
+        server.playSound(null, getX(), getY() + 1, getZ(), jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_BUBBLE_POP.get(), SoundSource.HOSTILE, 2f, 0.8f);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), getY() + 1.2, getZ(), 24, 0.6, 0.8, 0.6, 0.2);
         server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), getY() + 1.2, getZ(), 20, 0.6, 0.8, 0.6, 0.1);
         if (player != null) {
@@ -136,7 +136,7 @@ public class TideBubble extends Entity implements jp.revati.skyabyss.titan.group
             return false;
         }
         health -= Math.max(1f, amount);
-        server.playSound(null, getX(), getY() + 1, getZ(), SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.HOSTILE, 1.2f, 1.6f);
+        server.playSound(null, getX(), getY() + 1, getZ(), jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_AMBIENT.get(), SoundSource.HOSTILE, 1.2f, 1.6f);
         if (health <= 0) {
             ServerPlayer player = trapped == null ? null : (server.getPlayerByUUID(trapped) instanceof ServerPlayer sp ? sp : null);
             pop(server, player);

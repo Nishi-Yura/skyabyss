@@ -30,7 +30,7 @@ public class RockWhetstoneItem extends Item {
         }
         if (player instanceof ServerPlayer sp) {
             TravelGear.applyWhetstone(sp);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.8f, 1.2f);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.GRINDSTONE_USE.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
             player.getCooldowns().addCooldown(this, 40);
             if (!player.isCreative()) {
                 stack.shrink(1);

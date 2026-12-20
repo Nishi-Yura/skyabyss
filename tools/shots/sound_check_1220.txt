@@ -1,0 +1,42 @@
+# 12/20 lumina-sfx で作り直した音をクライアントで鳴らす (読み込みの失敗がログに出ないか)。./gradlew runShots -Pscript=tools/shots/sound_check_1220.txt
+world shots flat
+size 960 540
+timeout 300
+render 8
+cmd time set noon
+cmd gamemode creative
+wait 40
+cmd playsound skyabyss:se.generic_explode master @p
+wait 20
+cmd playsound skyabyss:se.amethyst_block_chime master @p
+wait 20
+cmd playsound skyabyss:se.ui_button_click master @p
+wait 20
+cmd playsound skyabyss:se.player_levelup master @p
+wait 20
+cmd playsound skyabyss:se.anvil_land master @p
+wait 20
+cmd playsound skyabyss:raiju_roar master @p
+wait 20
+cmd playsound skyabyss:bone_sentinel_hurt master @p
+wait 20
+cmd playsound skyabyss:tide_heart_roar master @p
+wait 20
+cmd playsound skyabyss:skill_cleave master @p
+wait 20
+cmd playsound skyabyss:quest_main master @p
+wait 20
+cmd playsound skyabyss:growth_level_up master @p
+wait 20
+cmd playsound skyabyss:titan_song master @p
+wait 20
+cmd playsound skyabyss:sky_call master @p
+wait 20
+cmd playsound skyabyss:opening_bell master @p
+wait 20
+cmd playsound skyabyss:music.title master @p
+wait 20
+cmd summon skyabyss:raiju ~4 ~ ~
+wait 60
+shot sound_check
+quit

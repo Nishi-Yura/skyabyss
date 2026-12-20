@@ -320,8 +320,8 @@ public final class HexMarks {
     static void castFx(ServerLevel level, ServerPlayer p, Vec3 at, int tier, int shot) {
         Vec3 hand = p.getEyePosition().add(p.getViewVector(1f).scale(0.9)).add(0, -0.35, 0);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), hand.x, hand.y, hand.z, 4, 0.08, 0.08, 0.08, 0);
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.35f, PITCH[shot]);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.PLAYERS, 0.5f, 1.6f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 0.35f, PITCH[shot]);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.EVOKER_PREPARE_ATTACK.get(), SoundSource.PLAYERS, 0.5f, 1.6f);
         markFx(level, at, 0, tier);
     }
 
@@ -386,7 +386,7 @@ public final class HexMarks {
                     double a = Math.toRadians(k * 45);
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 0.15, at.z, 0, Math.cos(a), 0.05, Math.sin(a), 0.18);
                 }
-                level.playSound(null, at.x, at.y, at.z, SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 0.6f, 1.4f);
+                level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.EVOKER_CAST_SPELL.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
             }
             case 2 -> {
                 // 牙: 印の縁の五か所から、短い柱が突き上がる
@@ -399,7 +399,7 @@ public final class HexMarks {
                     }
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, at.y + 0.3, z, 2, 0.05, 0.3, 0.05, 0.05);
                 }
-                level.playSound(null, at.x, at.y, at.z, SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.PLAYERS, 0.8f, 0.95f);
+                level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.EVOKER_FANGS_ATTACK.get(), SoundSource.PLAYERS, 0.8f, 0.95f);
             }
             default -> {
                 // 柱: 足もとから魂の火と粉の柱
@@ -411,12 +411,12 @@ public final class HexMarks {
                 for (int j = 0; j < 6; j++) {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 0.3 + j * 0.4, at.z, 3, 0.25, 0.1, 0.25, 0);
                 }
-                level.playSound(null, at.x, at.y, at.z, SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.PLAYERS, 0.7f, 1.25f);
+                level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.EVOKER_FANGS_ATTACK.get(), SoundSource.PLAYERS, 0.7f, 1.25f);
             }
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.x, at.y + 0.2, at.z, 14, RADIUS * 0.5, 0.1, RADIUS * 0.5, 0);
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.ABYSS, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), at.x, at.y + 0.4, at.z, 3, 0.3, 0.2, 0.3, 0.02);
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 0.35f, PITCH[shot] - 1.1f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.PLAYERS, 0.35f, PITCH[shot] - 1.1f);
     }
 
     // 地面に平らな輪 (n 点、phase 度ずらす)

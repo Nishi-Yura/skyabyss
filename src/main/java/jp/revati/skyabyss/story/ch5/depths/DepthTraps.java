@@ -63,7 +63,7 @@ public final class DepthTraps {
                 int n = DepthMobs.spawnHouse(level, i, h);
                 for (ServerPlayer q : DepthBoss.party(level, i)) {
                     Notice.alert(q, "message.skyabyss.depths.house");
-                    level.playSound(null, q.blockPosition(), SoundEvents.WARDEN_NEARBY_CLOSEST, SoundSource.HOSTILE, 0.9f, 0.7f);
+                    level.playSound(null, q.blockPosition(), jp.revati.skyabyss.registry.SeSounds.WARDEN_NEARBY_CLOSEST.get(), SoundSource.HOSTILE, 0.9f, 0.7f);
                 }
                 jp.revati.skyabyss.SkyAbyss.LOGGER.info("[abyss depth] monster house on floor {}: {} foes", i.floor, n);
             }
@@ -90,7 +90,7 @@ public final class DepthTraps {
         switch (t.kind()) {
             case SPIKE -> {
                 p.hurt(level.damageSources().generic(), dmg);
-                level.playSound(null, floor, SoundEvents.PLAYER_ATTACK_CRIT, SoundSource.HOSTILE, 1.0f, 0.6f);
+                level.playSound(null, floor, jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_CRIT.get(), SoundSource.HOSTILE, 1.0f, 0.6f);
             }
             case POISON -> p.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
             case SUMMON -> {
@@ -108,7 +108,7 @@ public final class DepthTraps {
                         }
                     }
                 }
-                level.playSound(null, floor, SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(0).value(), SoundSource.HOSTILE, 0.6f, 0.8f);
+                level.playSound(null, floor, jp.revati.skyabyss.registry.SeSounds.GOAT_HORN.get(), SoundSource.HOSTILE, 0.6f, 0.8f);
                 if (made == 0) {
                     key = "message.skyabyss.depths.trap.dud";
                 }

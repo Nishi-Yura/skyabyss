@@ -27,7 +27,8 @@ import net.neoforged.neoforge.client.event.SelectMusicEvent;
 //   1. タイトル画面 → title
 //   2. 見る者・空の通過・雲の目の間は無音 (ホラーの引き算。01 の演出の原則)
 //   3. 曲を流すボスの帯 (setPlayBossMusic) が出ている → 心臓・心臓の番人なら heart、ほかは boss
-//   4. ディメンション: 深淵 → abyss、月 → moon、巨神の背 (4 つ) → back
+//   3'. ラスボス「雲上の巡礼者」の帯 → finale
+//   4. ディメンション: 深淵 → abyss、月 → moon、巨神の背 (4 つ) → back、地下のダンジョン → dungeon、あいだの塔 → tower、終章の雲海 → cloudsea
 //   5. 地上: サーバーが知らせる場所 (MusicArea) → 都・町・土地の曲 (MusicTracks.forArea)
 // 曲が替わるときは前の曲を消しながら次の曲を入れる。同じ曲のままなら続ける
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
@@ -94,7 +95,7 @@ public final class MusicDirector {
             return;
         }
         if (current != null) {
-            boolean fast = "boss".equals(want) || "heart".equals(want);
+            boolean fast = "boss".equals(want) || "heart".equals(want) || "finale".equals(want);
             current.fadeTo(0f, fast ? FADE_OUT_FAST : FADE_OUT);
             FADING.add(current);
             current = null;
@@ -129,6 +130,9 @@ public final class MusicDirector {
                 case "abyss" -> "abyss";
                 case "moon" -> "moon";
                 case "titan_back", "tide_back", "storm_back", "ember_back" -> "back";
+                case "dungeon" -> "dungeon";
+                case "tower" -> "tower";
+                case "cloudsea" -> "cloudsea";
                 default -> null;
             };
         }
@@ -143,6 +147,9 @@ public final class MusicDirector {
         for (LerpingBossEvent e : ((BossHealthOverlayAccessor) mc.gui.getBossOverlay()).skyabyss$events().values()) {
             if (!e.shouldPlayBossMusic()) {
                 continue;
+            }
+            if (e.getName().getContents() instanceof TranslatableContents t && t.getKey().endsWith("pilgrim_eye")) {
+                return "finale";
             }
             if (e.getName().getContents() instanceof TranslatableContents t && isHeart(t.getKey())) {
                 return "heart";

@@ -122,7 +122,7 @@ public final class Accessories {
             player.drop(old, false);
         }
         sync(player);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.8f, 1.2f);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.8f, 1.2f);
         AccessoryKind kind = AccessoryData.kindOf(slot);
         Notice.bar(player, ModText.progress("skyabyss_gear.message.equipped." + kind.key, one.getHoverName()));
         return true;

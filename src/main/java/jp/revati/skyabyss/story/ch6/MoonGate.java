@@ -75,7 +75,7 @@ public final class MoonGate {
             open(p, pos);
         } else if (MoonWorld.in(p) && pos.equals(MoonWorld.returnStone())) {
             event.setCanceled(true);
-            p.serverLevel().playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1f, 0.7f);
+            p.serverLevel().playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1f, 0.7f);
             MoonWorld.leave(p);
         }
     }
@@ -83,7 +83,7 @@ public final class MoonGate {
     // 光の柱を立てて、2 秒後に渡す
     public static void open(ServerPlayer p, BlockPos gate) {
         ServerLevel level = p.serverLevel();
-        level.playSound(null, gate, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.5f, 0.6f);
+        level.playSound(null, gate, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.BLOCKS, 1.5f, 0.6f);
         Notice.hint(p, "message.skyabyss.moon.gate.open");
         for (int t = 0; t < BEAM_TICKS; t += 4) {
             int tt = t;

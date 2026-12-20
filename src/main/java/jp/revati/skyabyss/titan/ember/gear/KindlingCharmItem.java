@@ -78,8 +78,8 @@ public class KindlingCharmItem extends Item implements ModGear, Accessory {
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), player.getX(), player.getY() + 1.0, player.getZ(), 20, 0.4, 0.6, 0.4, 0.02);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1.2, player.getZ(), sparks, 0.5, 0.7, 0.5, 0.04);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.9f, 0.6f);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.7f, 0.8f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.PLAYERS, 0.9f, 0.6f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), SoundSource.PLAYERS, 0.7f, 0.8f);
         player.getCooldowns().addCooldown(this, EmberGear.CHARM_COOLDOWN);
         return true;
     }

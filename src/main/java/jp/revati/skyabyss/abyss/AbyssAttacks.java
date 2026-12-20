@@ -74,10 +74,10 @@ public final class AbyssAttacks {
 
     private static SoundEvent soundOf(String theme) {
         return switch (theme) {
-            case "tide" -> SoundEvents.GUARDIAN_ATTACK;
-            case "storm" -> SoundEvents.TRIDENT_THUNDER.value();
-            case "ember" -> SoundEvents.FIRECHARGE_USE;
-            default -> SoundEvents.WARDEN_SONIC_CHARGE;
+            case "tide" -> jp.revati.skyabyss.registry.SeSounds.GUARDIAN_ATTACK.get();
+            case "storm" -> jp.revati.skyabyss.registry.SeSounds.TRIDENT_THUNDER.value();
+            case "ember" -> jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get();
+            default -> jp.revati.skyabyss.registry.SeSounds.WARDEN_SONIC_CHARGE.get();
         };
     }
 

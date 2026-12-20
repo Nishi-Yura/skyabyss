@@ -153,7 +153,7 @@ public final class AshSmithSelfTest {
                 "/assets/skyabyss/textures/gui/boss/ash_smith_notches.png",
                 "/assets/skyabyss/textures/gui/boss/ash_smith_icon.png"));
         for (String s : EmberSmithSetup.SOUND_NAMES) {
-            paths.add("/assets/skyabyss/sounds/ember_smith/" + s + ".ogg");
+            paths.add("/assets/skyabyss/sounds/se/main/" + s + "_1.ogg");
         }
         for (String p : paths) {
             check(exists(p), "missing asset " + p, f);
@@ -177,7 +177,7 @@ public final class AshSmithSelfTest {
         // sounds.json に 7 つの音と字幕
         String sounds = text("/assets/skyabyss/sounds.json");
         for (String s : EmberSmithSetup.SOUND_NAMES) {
-            check(sounds.contains("\"skyabyss:ember_smith/" + s + "\""), "sounds.json has no " + s, f);
+            check(sounds.contains("\"skyabyss:se/main/" + s + "_1\""), "sounds.json has no " + s, f);
         }
     }
 

@@ -43,7 +43,7 @@ public class BellHermit extends DungeonBoss {
     private int lastCharge = -200;
 
     public BellHermit(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bell_hermit", () -> SoundEvents.TURTLE_AMBIENT_LAND, () -> SoundEvents.TURTLE_HURT, () -> SoundEvents.TURTLE_DEATH,
+        super(type, level, "bell_hermit", () -> jp.revati.skyabyss.registry.SeSounds.TURTLE_AMBIENT_LAND.get(), () -> jp.revati.skyabyss.registry.SeSounds.TURTLE_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.TURTLE_DEATH.get(),
                 "pinch", "ring", "charge", "spin", "spit", "hurt", "death", "notice", "fidget");
     }
 
@@ -76,12 +76,12 @@ public class BellHermit extends DungeonBoss {
             lastRing = tickCount;
             begin(target, "ring");
             cue("bell_hermit", "ring", RING_WARN);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 2f, 0.5f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 2f, 0.5f);
             Telegraph.in(server(), TelegraphShape.ring(getX(), getZ(), RING_INNER, RING_OUTER)).prop(PropFx.ring("shell_spike", 10))
                     .floor(getY()).warn(RING_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 2f, 0.6f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.HOSTILE, 2f, 0.6f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage());
@@ -94,7 +94,7 @@ public class BellHermit extends DungeonBoss {
         if (distance > 7 && distance < CHARGE_LENGTH && tickCount - lastCharge > 160) {
             lastCharge = tickCount;
             cue("bell_hermit", "charge", CHARGE_WARN);
-            charge(target, CHARGE, "charge", CHARGE_WARN, CHARGE_LENGTH, 1.4, 0.7, () -> SoundEvents.BELL_BLOCK);
+            charge(target, CHARGE, "charge", CHARGE_WARN, CHARGE_LENGTH, 1.4, 0.7, () -> jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get());
             return;
         }
         if (distance > PINCH_RANGE) {

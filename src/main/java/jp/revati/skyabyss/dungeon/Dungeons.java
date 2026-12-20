@@ -448,7 +448,7 @@ public final class Dungeons {
         Coins.give(p, coins);
         Quests.give(p, new ItemStack(ModItems.socketShard(d.element).get(), mood == DungeonMood.SWARM ? 3 : 2));
         Notice.place(p, Component.translatable("message.skyabyss.dungeon.clear_title"), Component.translatable(d.nameKey()));
-        p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 1f, 1f);
+        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.MASTER, 1f, 1f);
         Notice.gainLog(p, "message.skyabyss.dungeon.reward", xp, coins);
         if (box) {
             BoxKind kind = BoxKind.rarity(boxTier(d, deep), (d.level - 1) / 10 + 1);
@@ -621,23 +621,23 @@ public final class Dungeons {
             MOVING.put(p.getUUID(), t + 60);
             if (run.dungeon == Dungeon.BONE_PIT && floor == 0) {
                 // トロッコで下の層へ (乗った音のあと、着いた所で止まる音)
-                level.playSound(null, p.blockPosition(), SoundEvents.MINECART_RIDING, SoundSource.BLOCKS, 1f, 0.8f);
+                level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.MINECART_RIDING.get(), SoundSource.BLOCKS, 1f, 0.8f);
                 Notice.hint(p, "message.skyabyss.dungeon.bone_pit.cart");
                 Tasks.later(30, () -> {
                     if (p.isAlive() && !p.hasDisconnected() && RUNS.containsKey(run.id)) {
                         moveTo(p, run, floor + 1);
-                        level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.4f, 1.6f);
+                        level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.BLOCKS, 0.4f, 1.6f);
                     }
                 });
             } else {
-                level.playSound(null, p.blockPosition(), SoundEvents.AMBIENT_CAVE.value(), SoundSource.AMBIENT, 1f, 0.8f);
+                level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMBIENT_CAVE.value(), SoundSource.AMBIENT, 1f, 0.8f);
                 moveTo(p, run, floor + 1);
             }
             return;
         }
         if (floor == run.dungeon.bossFloor() && f.bossDown && f.terrain.has("exit") && p.position().distanceTo(f.center("exit")) < 2.2) {
             MOVING.put(p.getUUID(), t + 60);
-            level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.4f);
+            level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
             sendBack(p, run.dungeon);
             Notice.hint(p, "message.skyabyss.dungeon.returned", Component.translatable(run.dungeon.nameKey()));
         }

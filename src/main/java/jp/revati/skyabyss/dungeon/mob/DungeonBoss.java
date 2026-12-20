@@ -185,7 +185,7 @@ public abstract class DungeonBoss extends RegionBoss {
                         getX(), getY() + 0.2, getZ(), (int) (10 + 30 * k), 1.2 + 1.5 * k, 0.1, 1.2 + 1.5 * k, 0.15);
             }
             if (introTick % 20 == 0) {
-                server().playSound(null, getX(), getY(), getZ(), SoundEvents.WARDEN_DIG, SoundSource.HOSTILE, 1.6f + introTick / 40f, 0.5f);
+                server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.WARDEN_DIG.get(), SoundSource.HOSTILE, 1.6f + introTick / 40f, 0.5f);
             }
             return;
         }
@@ -212,7 +212,7 @@ public abstract class DungeonBoss extends RegionBoss {
             // 床が割れる
             server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                     getX(), getY() + 0.6, getZ(), 24, 1.4, 0.5, 1.4, 0.2);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 2.0f, 0.7f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.WARDEN_EMERGE.get(), SoundSource.HOSTILE, 2.0f, 0.7f);
         }
         int out = INTRO_RISE + introCardAt();
         if (introTick > INTRO_RISE && introTick < out && introTick % 3 == 0 && "dig".equals(entrance())) {
@@ -220,7 +220,7 @@ public abstract class DungeonBoss extends RegionBoss {
             server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                     getX(), getY() + 0.3, getZ(), 18, 1.6, 0.4, 1.6, 0.18);
             if (introTick % 12 == 0) {
-                server().playSound(null, getX(), getY(), getZ(), SoundEvents.ROOTED_DIRT_BREAK, SoundSource.HOSTILE, 1.8f, 0.5f);
+                server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ROOTED_DIRT_BREAK.get(), SoundSource.HOSTILE, 1.8f, 0.5f);
             }
         }
         if (introTick == out) {
@@ -229,7 +229,7 @@ public abstract class DungeonBoss extends RegionBoss {
             server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD),
                     getX(), getY() + 1.0, getZ(), 24, 2.0, 1.2, 2.0, 0.25);
             server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), getY() + 0.5, getZ(), 4, 1.5, 0.3, 1.5, 0);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5f, 0.5f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.5f);
             return;
         }
         if (introTick <= out) {
@@ -314,7 +314,7 @@ public abstract class DungeonBoss extends RegionBoss {
         phase2 = true;
         cooldown = Math.max(cooldown, RAGE_WARN + 16);
         cue(bossId(), "rage", RAGE_WARN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5f, 0.55f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.55f);
         server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + getBbHeight(), getZ(), 10, getBbWidth() * 0.4, 0.4, getBbWidth() * 0.4, 0);
         Telegraph.in(server(), TelegraphShape.circle(getX(), getZ(), RAGE_RADIUS)).prop(PropFx.ring(spikeProp(), 10))
                 .floor(getY()).warn(RAGE_WARN).danger().owner(this).target(target)
@@ -361,7 +361,7 @@ public abstract class DungeonBoss extends RegionBoss {
                             jp.revati.skyabyss.combat.prop.AttackProps.rise(server, kind, this, c, random.nextFloat() * 360f, kind.equals("lightning") ? 1.0f : 0.9f,
                                     kind.equals("lightning") ? 6 : 18);
                         }
-                        server.playSound(null, c.x, c.y, c.z, SoundEvents.STONE_BREAK, SoundSource.HOSTILE, 1.4f, 0.6f);
+                        server.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * dmg);
@@ -410,7 +410,7 @@ public abstract class DungeonBoss extends RegionBoss {
                 .onImpact(server -> {
                     Vec3 to = freeSpotNear(target) != null && at.distanceTo(position()) > 30 ? freeSpotNear(target) : at;
                     teleportTo(to.x, to.y, to.z);
-                    server.playSound(null, to.x, to.y, to.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
+                    server.playSound(null, to.x, to.y, to.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
                 })
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage() * dmg);
@@ -558,7 +558,7 @@ public abstract class DungeonBoss extends RegionBoss {
         surges++;
         cooldown = Math.max(cooldown, SURGE_WARN + 40);
         cue(bossId(), "rage", SURGE_WARN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 2.5f, 0.6f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get(), SoundSource.HOSTILE, 2.5f, 0.6f);
         server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), getY() + getBbHeight() * 0.6, getZ(), 1, 0, 0, 0, 0);
         field.all();
         BossOpenings.open(this, BossOpenings.BIG_OPEN_TICKS + SURGE_WARN);
@@ -595,11 +595,11 @@ public abstract class DungeonBoss extends RegionBoss {
             return;
         }
         server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), getY() + 0.5, getZ(), 12, getBbWidth() * 0.4, 0.3, getBbWidth() * 0.4, 0.02);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 1.6f, 0.6f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.RAVAGER_STEP.get(), SoundSource.HOSTILE, 1.6f, 0.6f);
         teleportTo(to.x, to.y, to.z);
         getNavigation().stop();
         server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), to.x, to.y + 0.5, to.z, 16, getBbWidth() * 0.4, 0.3, getBbWidth() * 0.4, 0.02);
-        server().playSound(null, to.x, to.y, to.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.8f, 0.7f);
+        server().playSound(null, to.x, to.y, to.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.8f, 0.7f);
     }
 
     // 人のまわり (3〜8) で、体が収まり・足もとが固く・人の見える所 (なければ null)

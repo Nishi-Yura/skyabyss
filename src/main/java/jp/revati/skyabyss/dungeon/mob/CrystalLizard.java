@@ -60,7 +60,7 @@ public class CrystalLizard extends DungeonBoss {
     private boolean dashedTwice;
 
     public CrystalLizard(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "crystal_lizard", () -> SoundEvents.HOGLIN_AMBIENT, () -> SoundEvents.RAVAGER_HURT, () -> SoundEvents.RAVAGER_DEATH,
+        super(type, level, "crystal_lizard", () -> jp.revati.skyabyss.registry.SeSounds.HOGLIN_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_DEATH.get(),
                 "bite", "tail", "dash", "charge_up", "discharge", "breath", "pounce", "intro", "scream", "hurt", "death", "notice", "fidget");
         body.reserveIds(this::setId);
     }
@@ -112,7 +112,7 @@ public class CrystalLizard extends DungeonBoss {
         charge = 0;
         if (!level().isClientSide) {
             server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + 2, getZ(), 24, 1.6, 1.0, 1.6, 0.3);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2f, 0.7f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(), SoundSource.HOSTILE, 2f, 0.7f);
         }
     }
 
@@ -139,7 +139,7 @@ public class CrystalLizard extends DungeonBoss {
             move = BREATH;
             lastBreath = tickCount;
             spray(target, "breath", BREATH_WARN, BREATH_RANGE, 50, BREATH_ACTIVE, 0.9f, ParticleTypes.ELECTRIC_SPARK);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2f, 0.5f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.HOSTILE, 2f, 0.5f);
             charge++;
             return;
         }
@@ -164,7 +164,7 @@ public class CrystalLizard extends DungeonBoss {
         if (distance > 7 && distance <= DASH_LENGTH && tickCount - lastDash > 160) {
             lastDash = tickCount;
             cue("crystal_lizard", "dash", DASH_WARN);
-            charge(target, DASH, "dash", DASH_WARN, DASH_LENGTH, 1.5, 0.85, () -> SoundEvents.RAVAGER_ROAR);
+            charge(target, DASH, "dash", DASH_WARN, DASH_LENGTH, 1.5, 0.85, () -> jp.revati.skyabyss.registry.SeSounds.RAVAGER_ROAR.get());
             charge++;
             return;
         }
@@ -204,7 +204,7 @@ public class CrystalLizard extends DungeonBoss {
                         .start();
             }
         }
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 1.4f, 1.4f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.TRIDENT_THUNDER.value(), SoundSource.HOSTILE, 1.4f, 1.4f);
     }
 
     void discharge(LivingEntity target) {
@@ -212,7 +212,7 @@ public class CrystalLizard extends DungeonBoss {
         charge = 0;
         begin(target, "charge_up");
         cue("crystal_lizard", "discharge", CHARGE_WARN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2f, 0.6f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.HOSTILE, 2f, 0.6f);
         List<Vec3> spots = new ArrayList<>();
         spots.add(position());
         for (ServerPlayer p : server().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(30), this::canHit)) {
@@ -226,7 +226,7 @@ public class CrystalLizard extends DungeonBoss {
                     .victims(this::canHit)
                     .onImpact(server -> {
                         jp.revati.skyabyss.combat.prop.AttackProps.rise(server, "lightning", this, new Vec3(s.x, getY(), s.z), random.nextFloat() * 360f, r > 4 ? 1.4f : 1.0f, 6);
-                        server.playSound(null, s.x, getY(), s.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1.4f, 1.2f);
+                        server.playSound(null, s.x, getY(), s.z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.HOSTILE, 1.4f, 1.2f);
                     })
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 1.0f))
                     .start();

@@ -58,7 +58,7 @@ public final class LegendRewrites {
                 }
                 wall(level, c.add(f.scale(2.0)), f, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.WATER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE));
                 propLine(level, player, "lg_tide_rise", c.add(f.scale(2.0)), f, 5, 1.2, 0.5f, 14);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1f, 0.8f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.PLAYERS, 1f, 0.8f);
             });
             case STORM_CLEAVE -> {
                 List<LivingEntity> near = cone(player, player.position(), f, 5.0, 70);
@@ -86,7 +86,7 @@ public final class LegendRewrites {
                 Vec3 c = player.position();
                 SkillEffects.later(level, 16, () -> {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), c.x, c.y + 0.2, c.z, 24, 2.5, 0.3, 2.5, 0.2);
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.DRIPSTONE_BLOCK_BREAK, SoundSource.PLAYERS, 1.2f, 0.6f);
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.DRIPSTONE_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1.2f, 0.6f);
                     prop(level, player, "lg_whale_wave", c, 2.6f, 16);
                     prop(level, player, "lg_whale_rise", c, 0.9f, 16);
                     for (LivingEntity e : around(player, c, 5.0)) {
@@ -148,7 +148,7 @@ public final class LegendRewrites {
                             e.igniteForSeconds(3);
                         }
                     }
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1f, 1.2f);
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 1f, 1.2f);
                 });
             }
             case HIGH_TIDE -> SkillEffects.later(level, 20, () -> {
@@ -160,13 +160,13 @@ public final class LegendRewrites {
                     SkillActions.hit(player, e, JobActions.spell(player, 0.6), skill);
                     push(e, c, 0.9);
                 }
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.2f, 0.6f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.PLAYERS, 1.2f, 0.6f);
             });
             case STONE_DOUBLE -> {
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), from.x, from.y + 1, from.z, 24, 0.3, 0.6, 0.3, 0.05);
                 SkillEffects.later(level, 20, () -> {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), from.x, from.y + 1, from.z, 24, 1.5, 0.8, 1.5, 0.2);
-                    level.playSound(null, from.x, from.y, from.z, SoundEvents.STONE_BREAK, SoundSource.PLAYERS, 1.4f, 0.6f);
+                    level.playSound(null, from.x, from.y, from.z, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.PLAYERS, 1.4f, 0.6f);
                     prop(level, player, "lg_whale_rise", from, 1.0f, 16);
                     prop(level, player, "lg_whale_wave", from, 2.2f, 14);
                     for (LivingEntity e : around(player, from, 3.0)) {
@@ -200,7 +200,7 @@ public final class LegendRewrites {
             case FIRE_LEAP -> {
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), from.x, from.y + 0.3, from.z, 24, 1.5, 0.3, 1.5, 0.05);
                 prop(level, player, "lg_ember_wave", from, 2.2f, 16);
-                level.playSound(null, from.x, from.y, from.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1f, 0.8f);
+                level.playSound(null, from.x, from.y, from.z, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 1f, 0.8f);
                 for (LivingEntity e : around(player, from, 3.0)) {
                     SkillActions.hit(player, e, (float) (JobActions.weaponDamage(player) * 0.7), skill);
                     e.igniteForSeconds(3);
@@ -298,7 +298,7 @@ public final class LegendRewrites {
                 Vec3 c = player.position();
                 ring(level, c, 6.0, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), 24);
                 prop(level, player, "lg_whale_wave", c, 2.6f, 20);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 0.6f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.6f);
                 for (ServerPlayer ally : level.getEntitiesOfClass(ServerPlayer.class, new AABB(c, c).inflate(6.0), ServerPlayer::isAlive)) {
                     ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 0), player);
                 }
@@ -309,7 +309,7 @@ public final class LegendRewrites {
                 propFall(level, player, "lg_whale_fall", c, 20, 1.4f);
                 SkillEffects.later(level, 20, () -> {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), c.x, c.y + 0.3, c.z, 24, 1.2, 0.3, 1.2, 0.2);
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.DRIPSTONE_BLOCK_BREAK, SoundSource.PLAYERS, 1.2f, 0.7f);
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.DRIPSTONE_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1.2f, 0.7f);
                     for (LivingEntity e : around(player, c, 2.5)) {
                         SkillActions.hit(player, e, JobActions.spell(player, 0.6), skill);
                         e.setDeltaMovement(e.getDeltaMovement().add(0, 0.5, 0));
@@ -330,7 +330,7 @@ public final class LegendRewrites {
                 Vec3 c = player.position();
                 ring(level, c, 5.0, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), 24);
                 prop(level, player, "lg_whale_wave", c, 2.6f, 40);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.2f, 0.5f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.PLAYERS, 1.2f, 0.5f);
                 for (LivingEntity e : around(player, c, 5.0)) {
                     e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6), player);
                 }
@@ -440,7 +440,7 @@ public final class LegendRewrites {
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), from.x, from.y + 0.6, from.z, 24, 1.2, 0.5, 1.2, 0.05);
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), from.x, from.y + 0.6, from.z, 6, 0.6, 0.3, 0.6, 0.0);
                 prop(level, player, "lg_ember_rise", from, 1.0f, 16);
-                level.playSound(null, from.x, from.y, from.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1f, 0.7f);
+                level.playSound(null, from.x, from.y, from.z, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 1f, 0.7f);
                 for (LivingEntity e : around(player, from, 3.0)) {
                     SkillActions.hit(player, e, JobActions.spell(player, 0.6), skill);
                     e.igniteForSeconds(3);
@@ -473,7 +473,7 @@ public final class LegendRewrites {
                 SkillEffects.later(level, 30, () -> {
                     ring(level, c, 3.5, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 24);
                     prop(level, player, "lg_moon_wave", c, 2.6f, 14);
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.PLAYERS, 1f, 0.8f);
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), SoundSource.PLAYERS, 1f, 0.8f);
                     for (LivingEntity e : around(player, c, 3.5)) {
                         SkillActions.hit(player, e, (float) (JobActions.weaponDamage(player) * 0.5), skill);
                     }
@@ -488,7 +488,7 @@ public final class LegendRewrites {
                 SkillEffects.later(level, 12, () -> {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + 0.5, c.z, 1, 0, 0, 0, 0);
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x, c.y + 0.2, c.z, 24, 1.6, 0.1, 1.6, 0.05);
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.WARDEN_ATTACK_IMPACT, SoundSource.PLAYERS, 1.0f, 1.2f);
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.WARDEN_ATTACK_IMPACT.get(), SoundSource.PLAYERS, 1.0f, 1.2f);
                     for (LivingEntity e : around(player, c, 3.0)) {
                         SkillActions.hit(player, e, (float) (JobActions.weaponDamage(player) * 0.8), skill);
                         e.setDeltaMovement(e.getDeltaMovement().add(0, 0.35, 0));
@@ -498,7 +498,7 @@ public final class LegendRewrites {
             case DIVINE_BELL_WAVE -> {
                 // 鐘: 打ったところから鐘の波が広がる (半径 6 まで。一度ずつ、鈍り 2 秒)
                 Vec3 c = player.position();
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.4f, 0.9f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 1.4f, 0.9f);
                 java.util.Set<Integer> hit = new java.util.HashSet<>();
                 for (int k = 1; k <= 3; k++) {
                     double rad = 2.0 * k;
@@ -554,7 +554,7 @@ public final class LegendRewrites {
                 SkillEffects.later(level, 20, () -> {
                     Vec3 d = a1.subtract(a0);
                     double len = Math.max(1.0, d.length());
-                    level.playSound(null, a0.x, a0.y, a0.z, SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 0.6f, 1.6f);
+                    level.playSound(null, a0.x, a0.y, a0.z, jp.revati.skyabyss.registry.SeSounds.RESPAWN_ANCHOR_DEPLETE.value(), SoundSource.PLAYERS, 0.6f, 1.6f);
                     prop(level, player, "my_rewind", a0, 1.0f, 16);
                     java.util.Set<Integer> hit = new java.util.HashSet<>();
                     for (double t = 0; t <= len; t += 0.8) {
@@ -576,7 +576,7 @@ public final class LegendRewrites {
                 for (int k = 0; k < 6; k++) {
                     SkillEffects.later(level, 20 * k, () -> ring(level, c, 4.0, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), 28));
                 }
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.0f, 1.4f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.BEACON_POWER_SELECT.get(), SoundSource.PLAYERS, 1.0f, 1.4f);
             }
             case MOON_FULL_BURST -> SkillEffects.later(level, 6, () -> {
                 Vec3 c = player.position();
@@ -584,7 +584,7 @@ public final class LegendRewrites {
                 prop(level, player, "lg_moon_wave", c, 2.6f, 14);
                 prop(level, player, "lg_moon_rise", c, 1.0f, 14);
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + 1, c.z, 1, 0, 0, 0, 0);
-                level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 0.6f);
+                level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 0.6f);
                 for (LivingEntity e : around(player, c, 5.0)) {
                     SkillActions.hit(player, e, (float) (JobActions.weaponDamage(player) * 0.4), skill);
                     push(e, c, 1.0);
@@ -606,7 +606,7 @@ public final class LegendRewrites {
                 propFall(level, player, "lg_moon_fall", c, 16, 1.2f);
                 SkillEffects.later(level, 16, () -> {
                     level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.x, c.y + 0.3, c.z, 24, 1.0, 0.2, 1.0, 0.06);
-                    level.playSound(null, c.x, c.y, c.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.PLAYERS, 1f, 1.2f);
+                    level.playSound(null, c.x, c.y, c.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.PLAYERS, 1f, 1.2f);
                     for (LivingEntity e : around(player, c, 2.5)) {
                         SkillActions.hit(player, e, (float) (JobActions.weaponDamage(player) * 0.5), skill);
                     }

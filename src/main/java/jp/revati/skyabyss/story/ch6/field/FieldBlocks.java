@@ -34,7 +34,7 @@ public final class FieldBlocks {
     // 満ち引きの石 (光の石・影の石。FieldTide が状態を決める)。光の石は足場のとき光る
     public static final DeferredBlock<TideStoneBlock> TIDE_STONE = BLOCKS.register("tide_stone",
             () -> new TideStoneBlock(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(-1.0f, 3600000.0f).noLootTable()
-                    .sound(SoundType.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion().isViewBlocking((s, l, p) -> false)
+                    .sound(jp.revati.skyabyss.registry.ModSoundTypes.AMETHYST).pushReaction(PushReaction.BLOCK).noOcclusion().isViewBlocking((s, l, p) -> false)
                     .isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false)
                     .lightLevel(s -> !s.getValue(TideStoneBlock.SHADE) && s.getValue(TideStoneBlock.STATE) > 0 ? 11 : 0)));
 

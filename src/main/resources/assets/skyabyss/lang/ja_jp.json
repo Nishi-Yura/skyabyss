@@ -3397,5 +3397,13 @@
   "entity.skyabyss.prop_ss_mu_cloud": "技の形: ss_mu_cloud",
   "entity.skyabyss.prop_ss_mu_frozen": "技の形: ss_mu_frozen",
   "gui.skyabyss.job_choice.starter": "始めの武器",
-  "gui.skyabyss.job_choice.first_named": "最初に覚える技: %s"
+  "gui.skyabyss.job_choice.first_named": "最初に覚える技: %s",
+  "subtitles.skyabyss.heart_warden_ambient": "心臓の番人が闇で息づく",
+  "subtitles.skyabyss.heart_warden_hurt": "心臓の番人が傷つく",
+  "subtitles.skyabyss.heart_warden_death": "心臓の番人が崩れる",
+  "subtitles.skyabyss.heart_warden_step": "重い足音",
+  "subtitles.skyabyss.rare_beast_ambient": "逃げる獣が鳴く",
+  "subtitles.skyabyss.rare_beast_hurt": "逃げる獣が傷つく",
+  "subtitles.skyabyss.rare_beast_death": "逃げる獣が倒れる",
+  "subtitles.skyabyss.rare_beast_step": "小さな足音"
 }

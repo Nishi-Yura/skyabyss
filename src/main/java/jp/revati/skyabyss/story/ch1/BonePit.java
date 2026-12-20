@@ -245,7 +245,7 @@ public final class BonePit {
             Notice.narrate(player, "message.skyabyss.ch1.pit.pack_empty");
         }
         if (at != null) {
-            level.playSound(null, at, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.8f, 0.8f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BARREL_OPEN.get(), SoundSource.BLOCKS, 0.8f, 0.8f);
         }
         Tasks.later(30, () -> Lore.unlock(player, Ch1Prep.PAGE_IRON, true));
         return first;
@@ -281,7 +281,7 @@ public final class BonePit {
             Notice.narrate(player, "message.skyabyss.ch1.pit.cold_shut");
             BlockPos c = pit.extra("cold4");
             if (c != null) {
-                level.playSound(null, c, SoundEvents.GLASS_HIT, SoundSource.BLOCKS, 0.6f, 0.5f);
+                level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.GLASS_HIT.get(), SoundSource.BLOCKS, 0.6f, 0.5f);
             }
             return false;
         }
@@ -293,8 +293,8 @@ public final class BonePit {
             }
         }
         if (centre != null) {
-            level.playSound(null, centre, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0f, 0.5f);
-            level.playSound(null, centre, SoundEvents.POWDER_SNOW_STEP, SoundSource.BLOCKS, 1.0f, 0.6f);
+            level.playSound(null, centre, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.BLOCKS, 1.0f, 0.5f);
+            level.playSound(null, centre, jp.revati.skyabyss.registry.SeSounds.POWDER_SNOW_STEP.get(), SoundSource.BLOCKS, 1.0f, 0.6f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), centre.getX() + 0.5, centre.getY() + 0.5, centre.getZ() + 0.5, 24, 0.6, 1.0, 0.6, 0.02);
             for (ServerPlayer p : Players.snapshot(level.players())) {
                 if (p.distanceToSqr(centre.getX() + 0.5, centre.getY(), centre.getZ() + 0.5) < 24 * 24) {

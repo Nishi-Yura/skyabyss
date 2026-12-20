@@ -192,8 +192,8 @@ public final class BreakGauge {
         st.flash = true;
         Telegraph.cancelAll(boss);
         if (boss.level() instanceof ServerLevel level) {
-            level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 2.0f, 0.6f);
-            level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.8f, 0.7f);
+            level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), jp.revati.skyabyss.registry.SeSounds.GLASS_BREAK.get(), SoundSource.HOSTILE, 2.0f, 0.6f);
+            level.playSound(null, boss.getX(), boss.getY(), boss.getZ(), jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 0.8f, 0.7f);
             double y = boss.getY() + boss.getBbHeight() * 0.6;
             for (ServerPlayer p : Players.snapshot(level.players())) {
                 if (p.distanceToSqr(boss) < 96 * 96) {

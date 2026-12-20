@@ -182,7 +182,7 @@ public final class EmberCarry extends EmberRoom {
             } else if (at == VENT_WARN) {
                 BlockPos v = ctx.local(VENTS[i][0], 1, VENTS[i][1]);
                 particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), v.getX() + 0.5, v.getY(), v.getZ() + 0.5, 24, 0.5, 0.08);
-                ctx.level().playSound(null, v, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 0.7f);
+                ctx.level().playSound(null, v, jp.revati.skyabyss.registry.SeSounds.LAVA_EXTINGUISH.get(), SoundSource.BLOCKS, 0.7f, 0.7f);
             }
         }
         // 噴き口で熾が湧く
@@ -220,7 +220,7 @@ public final class EmberCarry extends EmberRoom {
                     carry.put(id, EMBER_TICKS);
                     showEmber(ctx);
                     nextSpawn = Math.max(nextSpawn, t + SPAWN_EVERY / 2);
-                    ctx.level().playSound(null, p.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.8f, 1f);
+                    ctx.level().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.8f, 1f);
                 }
                 continue;
             }
@@ -229,11 +229,11 @@ public final class EmberCarry extends EmberRoom {
                 set(ctx, ctx.local(SOCKET_X[Math.min(delivered, NEED - 1)], 2, 10), b(Blocks.SHROOMLIGHT));
                 delivered++;
                 particles(ctx, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), forge.getX() + 0.5, forge.getY() + 2, forge.getZ() + 0.5, 12, 0.6, 0.1);
-                ctx.level().playSound(null, forge, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.2f, 0.8f);
+                ctx.level().playSound(null, forge, jp.revati.skyabyss.registry.SeSounds.BLASTFURNACE_FIRE_CRACKLE.get(), SoundSource.BLOCKS, 1.2f, 0.8f);
                 if (delivered >= NEED) {
                     done = true;
                     opened(ctx);
-                    ctx.level().playSound(null, forge, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.5f, 0.5f);
+                    ctx.level().playSound(null, forge, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 1.5f, 0.5f);
                 }
                 continue;
             }

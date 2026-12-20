@@ -440,9 +440,9 @@ public final class TitanBackTrials {
         level.addFreshEntity(mob);
         sendParticlesTo(level, group, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 20, 0.4, 0.8, 0.4, 0.02);
         if (group == null) {
-            level.playSound(null, pos, SoundEvents.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 1.5f, 0.6f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.SOUL_ESCAPE.value(), SoundSource.HOSTILE, 1.5f, 0.6f);
         } else {
-            playToGroup(level, group, pos, SoundEvents.SOUL_ESCAPE.value(), 1.5f, 0.6f);
+            playToGroup(level, group, pos, jp.revati.skyabyss.registry.SeSounds.SOUL_ESCAPE.value(), 1.5f, 0.6f);
         }
         return mob;
     }
@@ -610,7 +610,7 @@ public final class TitanBackTrials {
         @Override
         public void seal(ServerLevel level, UUID group) {
             GroupGates.seal(level, group, HEART_GATE);
-            playToGroup(level, group, HEART.center(), SoundEvents.IRON_DOOR_CLOSE, 2f, 0.5f);
+            playToGroup(level, group, HEART.center(), jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_CLOSE.get(), 2f, 0.5f);
         }
 
         @Override
@@ -726,8 +726,8 @@ public final class TitanBackTrials {
             Notice.unlock(player, "message.skyabyss.heart_defeated");
         }
         BlockPos c = HEART.center();
-        playToGroup(level, group, c, SoundEvents.WITHER_DEATH, 2.5f, 0.6f);
-        playToGroup(level, group, c, SoundEvents.BEACON_ACTIVATE, 3f, 0.7f);
+        playToGroup(level, group, c, jp.revati.skyabyss.registry.SeSounds.WITHER_DEATH.get(), 2.5f, 0.6f);
+        playToGroup(level, group, c, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), 3f, 0.7f);
         SkyAbyss.LOGGER.info("The heart of the stone whale was defeated by {} participant(s) of group {}", participants.size(), group);
         // 借りものの鼓動が止まり、岩鯨は眠りに落ちる。戦った人は少しあとに地上へ降ろされる (docs/design/02 の 2.11節)
         jp.revati.skyabyss.titan.end.TitanEnd.onHeartStopped(level, jp.revati.skyabyss.progress.Titans.STONE_WHALE, ids);
@@ -875,7 +875,7 @@ public final class TitanBackTrials {
                     if (!cp.id().equals("hub")) {
                         Notice.bar(player, ModText.progress("message.skyabyss.checkpoint",
                                 Component.translatable("checkpoint.skyabyss." + cp.id())));
-                        player.level().playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.2f);
+                        player.level().playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1f, 1.2f);
                     }
                 }
                 return;

@@ -37,9 +37,9 @@ public final class OutfitGear {
                 tough, 0f));
     }
 
-    public static final Holder<ArmorMaterial> WAYFARER = material("wayfarer", new int[] {1, 3, 2, 1}, 15, 0f, SoundEvents.ARMOR_EQUIP_LEATHER);
-    public static final Holder<ArmorMaterial> IRONCLAD = material("ironclad", new int[] {2, 6, 5, 2}, 9, 0f, SoundEvents.ARMOR_EQUIP_CHAIN);
-    public static final Holder<ArmorMaterial> SKY_STONE = material("sky_stone", new int[] {3, 8, 6, 3}, 10, 2f, SoundEvents.ARMOR_EQUIP_DIAMOND);
+    public static final Holder<ArmorMaterial> WAYFARER = material("wayfarer", new int[] {1, 3, 2, 1}, 15, 0f, jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_LEATHER);
+    public static final Holder<ArmorMaterial> IRONCLAD = material("ironclad", new int[] {2, 6, 5, 2}, 9, 0f, jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_CHAIN);
+    public static final Holder<ArmorMaterial> SKY_STONE = material("sky_stone", new int[] {3, 8, 6, 3}, 10, 2f, jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_DIAMOND);
 
     private static DeferredItem<Item> armor(String set, Holder<ArmorMaterial> mat, ArmorItem.Type type, int durability, Rarity rarity) {
         return ITEMS.register(set + "_" + type.getName(),

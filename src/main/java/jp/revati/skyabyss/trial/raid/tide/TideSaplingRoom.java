@@ -193,7 +193,7 @@ public final class TideSaplingRoom extends RaidRoom {
             nextBatch = now;
             floodRows = 0;
             ctx.say(Component.translatable("message.skyabyss.raid.TR3.wave", wave + 1));
-            level.playSound(null, ctx.origin().offset(0, 2, HZ - 2), SoundEvents.AMBIENT_UNDERWATER_ENTER, SoundSource.HOSTILE, 2f, 0.7f);
+            level.playSound(null, ctx.origin().offset(0, 2, HZ - 2), jp.revati.skyabyss.registry.SeSounds.AMBIENT_UNDERWATER_ENTER.get(), SoundSource.HOSTILE, 2f, 0.7f);
         }
         rise(ctx);
         // 湧き: 一度に数体ずつ
@@ -241,11 +241,11 @@ public final class TideSaplingRoom extends RaidRoom {
                 if (biters[s] > 0 && hp[s] > 0) {
                     hp[s] = Math.max(0, hp[s] - biters[s]);
                     level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), ctx.origin().getX() + AT[s][0] + 0.5, ctx.origin().getY() + 2.5, ctx.origin().getZ() + AT[s][1] + 0.5, 8, 0.4, 0.5, 0.4, 0);
-                    level.playSound(null, ctx.origin().offset(AT[s][0], 2, AT[s][1]), SoundEvents.GENERIC_EAT, SoundSource.HOSTILE, 1f, 0.7f);
+                    level.playSound(null, ctx.origin().offset(AT[s][0], 2, AT[s][1]), jp.revati.skyabyss.registry.SeSounds.GENERIC_EAT.get(), SoundSource.HOSTILE, 1f, 0.7f);
                     showSapling(ctx, s);
                     if (hp[s] == 0) {
                         lost++;
-                        level.playSound(null, ctx.origin().offset(AT[s][0], 2, AT[s][1]), SoundEvents.CORAL_BLOCK_BREAK, SoundSource.HOSTILE, 1.5f, 0.6f);
+                        level.playSound(null, ctx.origin().offset(AT[s][0], 2, AT[s][1]), jp.revati.skyabyss.registry.SeSounds.CORAL_BLOCK_BREAK.get(), SoundSource.HOSTILE, 1.5f, 0.6f);
                         ctx.say(Component.translatable("message.skyabyss.raid.TR3.sapling_lost"));
                     }
                 }
@@ -334,7 +334,7 @@ public final class TideSaplingRoom extends RaidRoom {
         }
         drowned.clear();
         if (floodRows >= 0) {
-            level.playSound(null, ctx.origin().offset(0, 2, 0), SoundEvents.AMBIENT_UNDERWATER_EXIT, SoundSource.HOSTILE, 2f, 0.8f);
+            level.playSound(null, ctx.origin().offset(0, 2, 0), jp.revati.skyabyss.registry.SeSounds.AMBIENT_UNDERWATER_EXIT.get(), SoundSource.HOSTILE, 2f, 0.8f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), ctx.origin().getX() + 0.5, ctx.origin().getY() + 1.4, ctx.origin().getZ() + 0.5, 24, HX * 0.6, 0.2, FLOOD_Z * 0.6, 0.1);
             if (wave + 1 < WAVES) {
                 ctx.say(Component.translatable("message.skyabyss.raid.TR3.ebb"));

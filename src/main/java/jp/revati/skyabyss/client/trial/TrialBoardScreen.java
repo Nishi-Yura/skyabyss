@@ -117,7 +117,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
         if (t != tab) {
             tab = t;
             tabAt = net.minecraft.Util.getMillis();
-            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, 1.0f, 0.8f));
+            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.0f, 0.8f));
         }
     }
 
@@ -195,12 +195,12 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             if (data.atShrine() && mx >= GO_X && mx < GO_X + GO_W && my >= GO_Y && my < GO_Y + ROW) {
                 if (goArmed <= 0) {
                     goArmed = GO_TICKS;
-                    Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 1.4f, 0.6f));
+                    Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.4f, 0.6f));
                     return true;
                 }
                 goArmed = 0;
                 net.neoforged.neoforge.network.PacketDistributor.sendToServer(new TrialBoardNet.ShrineGo(data.titan()));
-                Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, 1.6f, 0.5f));
+                Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), 1.6f, 0.5f));
                 onClose();
                 return true;
             }
@@ -601,7 +601,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
             hot = demoHot;
         }
         if (hot != lastHot && hot >= 0) {
-            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
+            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 2.0f, 0.12f));
         }
         lastHot = hot;
         int i = 0;

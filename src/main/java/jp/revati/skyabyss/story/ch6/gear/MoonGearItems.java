@@ -82,7 +82,7 @@ public final class MoonGearItems {
                 player.getPersistentData().putLong(MoonGearEvents.TEAR, sl.getGameTime() + MoonGear.TEAR_TICKS);
                 player.getCooldowns().addCooldown(this, MoonGear.TEAR_COOLDOWN);
                 sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1, player.getZ(), 24, 0.5, 0.9, 0.5, 0.04);
-                sl.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0f, 1.4f);
+                sl.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.0f, 1.4f);
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                 }

@@ -212,7 +212,7 @@ public final class Towers {
                 d.putLong(BEST, ticks);
             }
             Notice.place(p, Component.translatable("message.skyabyss.tower.clear_title"), Component.translatable("message.skyabyss.tower.clear_sub", time(ticks)));
-            p.playNotifySound(net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, net.minecraft.sounds.SoundSource.MASTER, 1f, 1f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), net.minecraft.sounds.SoundSource.MASTER, 1f, 1f);
             Notice.gain(p, "message.skyabyss.tower.cleared", time(ticks));
             if (fastest) {
                 Notice.gain(p, "message.skyabyss.tower.record", run.members.size());

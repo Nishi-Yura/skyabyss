@@ -310,7 +310,7 @@ public final class DungeonFloor {
             for (ServerPlayer p : run.present()) {
                 Notice.gainLog(p, "message.skyabyss.dungeon.key");
             }
-            level.playSound(null, e.blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 1f, 1.2f);
+            level.playSound(null, e.blockPosition(), jp.revati.skyabyss.registry.SeSounds.CHAIN_BREAK.get(), SoundSource.HOSTILE, 1f, 1.2f);
         }
         if (e.getUUID().equals(mid)) {
             midDown = true;
@@ -336,7 +336,7 @@ public final class DungeonFloor {
             DungeonLoot.fill(chest, run.dungeon, 1, level.random);
         }
         level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 24, 0.3, 0.6, 0.3, 0.03);
-        level.playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.4f, 1.0f);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.4f, 1.0f);
         for (ServerPlayer p : run.present()) {
             if (Dungeons.real(p)) {
                 Notice.gain(p, "message.skyabyss.dungeon.mood_chest");
@@ -441,7 +441,7 @@ public final class DungeonFloor {
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.05);
             }
         }
-        level.playSound(null, a, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.4f, 0.7f);
+        level.playSound(null, a, jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get(), SoundSource.BLOCKS, 1.4f, 0.7f);
         for (ServerPlayer p : run.present()) {
             Notice.hint(p, "message.skyabyss.dungeon.door_open");
         }
@@ -490,10 +490,10 @@ public final class DungeonFloor {
             default -> Blocks.COBBLED_DEEPSLATE.defaultBlockState();
         };
         Telegraph.in(level, TelegraphShape.circle(c.x, c.z, r)).prop(kind.equals("rocks") ? PropFx.fall("rock") : PropFx.rise(switch (kind) { case "spikes" -> "bone_spike"; case "steam" -> "lava_pillar"; case "spark" -> "crystal_spike"; case "brine" -> "water_spout"; default -> "rock"; })).floor(c.y).warn(TRAP_WARN).danger()
-                .startSound(kind.equals("spark") ? SoundEvents.LIGHTNING_BOLT_THUNDER : SoundEvents.GRAVEL_BREAK, 0.8f, kind.equals("spark") ? 1.8f : 0.6f)
+                .startSound(kind.equals("spark") ? jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get() : jp.revati.skyabyss.registry.SeSounds.GRAVEL_BREAK.get(), 0.8f, kind.equals("spark") ? 1.8f : 0.6f)
                 .victims(p -> !p.isSpectator())
                 .onImpact(server -> {
-                    server.playSound(null, c.x, c.y, c.z, kind.equals("rocks") ? SoundEvents.DRIPSTONE_BLOCK_BREAK : SoundEvents.BONE_BLOCK_BREAK, SoundSource.BLOCKS, 1.4f, 0.7f);
+                    server.playSound(null, c.x, c.y, c.z, kind.equals("rocks") ? jp.revati.skyabyss.registry.SeSounds.DRIPSTONE_BLOCK_BREAK.get() : jp.revati.skyabyss.registry.SeSounds.BONE_BLOCK_BREAK.get(), SoundSource.BLOCKS, 1.4f, 0.7f);
                 })
                 .onHit((server, player) -> player.hurt(level.damageSources().generic(), player.getMaxHealth() * TRAP_HURT))
                 .start();
@@ -543,7 +543,7 @@ public final class DungeonFloor {
                         Notice.alert(p, "message.skyabyss.dungeon.boss_appear", m.getDisplayName());
                     }
                 }
-                level.playSound(null, at("boss"), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 1.2f, 0.8f);
+                level.playSound(null, at("boss"), jp.revati.skyabyss.registry.SeSounds.WARDEN_EMERGE.get(), SoundSource.HOSTILE, 1.2f, 0.8f);
             }
             return;
         }

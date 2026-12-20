@@ -137,7 +137,7 @@ public final class Ch3Ground {
             int n = turnFlags(p.serverLevel());
             StormChapter.later(p.server, 30, () -> Notice.narrate(p, "message.skyabyss.ch3g.flags.turn"));
             if (n > 0) {
-                p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.ELYTRA_FLYING, SoundSource.AMBIENT, 0.6f, 1.6f);
+                p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.ELYTRA_FLYING.get(), SoundSource.AMBIENT, 0.6f, 1.6f);
             }
         }
     }
@@ -217,7 +217,7 @@ public final class Ch3Ground {
             Notice.narrate(player, "message.skyabyss.ch3g.field.cache_empty");
         }
         if (at != null) {
-            level.playSound(null, at, SoundEvents.BARREL_OPEN, SoundSource.BLOCKS, 0.8f, 0.7f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BARREL_OPEN.get(), SoundSource.BLOCKS, 0.8f, 0.7f);
         }
         return first;
     }

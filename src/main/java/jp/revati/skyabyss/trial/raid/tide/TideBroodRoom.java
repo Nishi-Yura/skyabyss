@@ -350,7 +350,7 @@ public final class TideBroodRoom extends RaidRoom {
         ServerLevel level = ctx.level();
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), d.getX(), d.getY() + 0.6, d.getZ(), 14, 0.4, 0.4, 0.4, 0.03);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), d.getX(), d.getY() + 0.6, d.getZ(), 6, 0.3, 0.3, 0.3, 0.05);
-        level.playSound(null, d.blockPosition(), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.HOSTILE, 1.2f, 1.4f);
+        level.playSound(null, d.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_BREAK.get(), SoundSource.HOSTILE, 1.2f, 1.4f);
         d.discard();
     }
 

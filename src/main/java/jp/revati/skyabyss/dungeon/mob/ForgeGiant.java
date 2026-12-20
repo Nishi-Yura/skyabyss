@@ -62,7 +62,7 @@ public class ForgeGiant extends DungeonBoss {
     private int lastTrench = -300;
 
     public ForgeGiant(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "forge_giant", () -> SoundEvents.IRON_GOLEM_STEP, () -> SoundEvents.IRON_GOLEM_HURT, () -> SoundEvents.IRON_GOLEM_DEATH,
+        super(type, level, "forge_giant", () -> jp.revati.skyabyss.registry.SeSounds.IRON_GOLEM_STEP.get(), () -> jp.revati.skyabyss.registry.SeSounds.IRON_GOLEM_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.IRON_GOLEM_DEATH.get(),
                 "hammer", "combo", "sweep", "stomp", "trench", "blast", "leap", "breath", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
@@ -102,7 +102,7 @@ public class ForgeGiant extends DungeonBoss {
             move = BREATH;
             lastBreath = tickCount;
             spray(target, "breath", BREATH_WARN, BREATH_RANGE, 50, BREATH_ACTIVE, 0.9f, ParticleTypes.FLAME);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 2f, 0.4f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.HOSTILE, 2f, 0.4f);
             return;
         }
         if (distance <= 11 && tickCount - lastCombo > 220 && random.nextFloat() < 0.5f) {
@@ -118,7 +118,7 @@ public class ForgeGiant extends DungeonBoss {
                     .floor(getY()).warn(STOMP_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 0.6f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 0.6f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 0.8f);
@@ -136,7 +136,7 @@ public class ForgeGiant extends DungeonBoss {
                     .floor(getY()).warn(HAMMER_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, c.x, getY(), c.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.6f, 0.5f);
+                        server.playSound(null, c.x, getY(), c.z, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.6f, 0.5f);
                     })
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 1.35f))
                     .start();
@@ -171,7 +171,7 @@ public class ForgeGiant extends DungeonBoss {
                     .floor(getY()).warn(COMBO_WARN + k * 8).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, c.x, getY(), c.z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1.4f, 0.6f);
+                        server.playSound(null, c.x, getY(), c.z, jp.revati.skyabyss.registry.SeSounds.ANVIL_LAND.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
                     })
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 0.95f))
                     .start();
@@ -192,7 +192,7 @@ public class ForgeGiant extends DungeonBoss {
                     for (int i = 3; i < TRENCH_LENGTH; i += 3) {
                         jp.revati.skyabyss.combat.prop.AttackProps.rise(server, "lava_pillar", this, position().add(Math.cos(a) * i, 0, Math.sin(a) * i), i * 47f, 0.45f + i * 0.02f, 20);
                     }
-                    server.playSound(null, getX(), getY(), getZ(), SoundEvents.LAVA_POP, SoundSource.HOSTILE, 2f, 0.6f);
+                    server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.LAVA_POP.get(), SoundSource.HOSTILE, 2f, 0.6f);
                 })
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage() * 0.45f);
@@ -206,7 +206,7 @@ public class ForgeGiant extends DungeonBoss {
         lastBlast = tickCount;
         begin(target, "blast");
         cue("forge_giant", "blast", BLAST_WARN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 2f, 0.5f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.HOSTILE, 2f, 0.5f);
         List<Vec3> spots = new ArrayList<>();
         for (ServerPlayer p : server().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(30), this::canHit)) {
             spots.add(p.position());
@@ -221,7 +221,7 @@ public class ForgeGiant extends DungeonBoss {
                     .floor(getY()).warn(BLAST_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, s.x, getY(), s.z, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 1.2f, 0.7f);
+                        server.playSound(null, s.x, getY(), s.z, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.HOSTILE, 1.2f, 0.7f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 0.85f);

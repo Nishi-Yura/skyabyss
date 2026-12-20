@@ -179,7 +179,7 @@ public final class MountService {
         SkyAbyss.LOGGER.debug("[mount] {} summoned {} at {} (far {})", player.getGameProfile().getName(), m.look().id, at, far != null);
         ACTIVE.put(player.getUUID(), m);
         LAST.remove(player.getUUID());
-        level.playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_FLUTE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_FLUTE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
         if (far != null) {
             APPROACH.put(player.getUUID(), level.getGameTime());
             m.getNavigation().moveTo(player, RUN_TO);
@@ -428,7 +428,7 @@ public final class MountService {
             }
             if (!(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
                 Notice.unlock(player, "message.skyabyss.mount.bond." + after, displayName(data, data.chosen()));
-                player.playNotifySound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_FLUTE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.4f);
+                player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_FLUTE.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.4f);
             }
         }
     }

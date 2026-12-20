@@ -48,7 +48,7 @@ public class LavaWyrm extends DungeonBoss {
     private int lastBreath = -200;
 
     public LavaWyrm(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "lava_wyrm", () -> SoundEvents.BLAZE_AMBIENT, () -> SoundEvents.BLAZE_HURT, () -> SoundEvents.BLAZE_DEATH,
+        super(type, level, "lava_wyrm", () -> jp.revati.skyabyss.registry.SeSounds.BLAZE_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.BLAZE_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.BLAZE_DEATH.get(),
                 "bite", "lunge", "breath", "lash", "dive", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
@@ -91,7 +91,7 @@ public class LavaWyrm extends DungeonBoss {
                         .victims(this::canHit)
                         .onImpact(server -> {
                             jp.revati.skyabyss.combat.prop.AttackProps.rise(server, "lava_pillar", this, new Vec3(s.x, getY(), s.z), random.nextFloat() * 360f, 1.1f, 18);
-                            server.playSound(null, s.x, getY(), s.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
+                            server.playSound(null, s.x, getY(), s.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f, 0.6f);
                         })
                         .onHit((server, player) -> {
                             player.hurt(attackSource(), damage() * 1.1f);
@@ -130,7 +130,7 @@ public class LavaWyrm extends DungeonBoss {
             Telegraph.in(server(), TelegraphShape.line(getX(), getZ(), Telegraph.angleOf(f), LUNGE_LENGTH, 1.3))
                     .floor(getY()).warn(LUNGE_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
-                    .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 1.8f, 0.5f))
+                    .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_FANGS_ATTACK.get(), SoundSource.HOSTILE, 1.8f, 0.5f))
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 1.25f))
                     .start();
             return;

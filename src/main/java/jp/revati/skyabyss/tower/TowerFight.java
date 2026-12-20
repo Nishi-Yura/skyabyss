@@ -245,7 +245,7 @@ public final class TowerFight {
                 for (ServerPlayer p : here) {
                     p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(0, 16, 4));
                     p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(String.valueOf(n)).withStyle(s -> s.withColor(0xF2D78A))));
-                    p.playNotifySound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), net.minecraft.sounds.SoundSource.HOSTILE, 1f, 0.6f + 0.1f * (3 - n));
+                    p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), net.minecraft.sounds.SoundSource.HOSTILE, 1f, 0.6f + 0.1f * (3 - n));
                 }
             }
             return;
@@ -644,7 +644,7 @@ public final class TowerFight {
                     Vec3 q = from.add(d.scale(i / 12.0));
                     level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), q.x, q.y, q.z, 1, 0.1, 0.1, 0.1, 0.01);
                 }
-                sound(level, from, SoundEvents.BLAZE_SHOOT, 3f, 0.6f);
+                sound(level, from, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), 3f, 0.6f);
             }
         }
         if (prog >= 1.0) {
@@ -855,17 +855,17 @@ public final class TowerFight {
                 jp.revati.skyabyss.cinematic.Cinematics.startAt(p, jp.revati.skyabyss.cinematic.Scenes.TOWER_CLEAR, master, master.position(), frame);
             }
         }
-        sound(level, master.chest(), SoundEvents.ENDER_DRAGON_GROWL, 8f, 0.5f);
+        sound(level, master.chest(), jp.revati.skyabyss.registry.SeSounds.ENDER_DRAGON_GROWL.get(), 8f, 0.5f);
         sound(level, master.chest(), CloudMobsSetup.PILGRIM_ROAR.get(), 8f, 0.45f);
-        laters.add(new Later(now + 50, () -> sound(level, rift(), SoundEvents.END_PORTAL_SPAWN, 8f, 0.6f)));
-        laters.add(new Later(now + 80, () -> sound(level, rift(), SoundEvents.PORTAL_TRIGGER, 8f, 0.5f)));
+        laters.add(new Later(now + 50, () -> sound(level, rift(), jp.revati.skyabyss.registry.SeSounds.END_PORTAL_SPAWN.get(), 8f, 0.6f)));
+        laters.add(new Later(now + 80, () -> sound(level, rift(), jp.revati.skyabyss.registry.SeSounds.PORTAL_TRIGGER.get(), 8f, 0.5f)));
         laters.add(new Later(now + 160, () -> {
             Vec3 r = rift();
             far(level, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), r.x, r.y, r.z, 3, 2, 2, 2, 0);
             far(level, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), r.x, r.y, r.z, 24, 4, 4, 4, 0.6);
             far(level, WHITE, r.x, r.y, r.z, 120, 10, 10, 3, 0);
-            sound(level, r, SoundEvents.BEACON_DEACTIVATE, 8f, 0.5f);
-            sound(level, r, SoundEvents.TOTEM_USE, 6f, 0.7f);
+            sound(level, r, jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(), 8f, 0.5f);
+            sound(level, r, jp.revati.skyabyss.registry.SeSounds.TOTEM_USE.get(), 6f, 0.7f);
         }));
         // 橋の灯 (北から南へ十対) と鐘
         for (int i = 0; i < 10; i++) {
@@ -879,7 +879,7 @@ public final class TowerFight {
                     }
                     far(level, GOLD, b.x, b.y + 5, b.z, 30, 0.4, 4, 0.4, 0);
                 }
-                sound(level, rel(0, 2, z), SoundEvents.BELL_BLOCK, 3f, 0.7f + 0.06f * k);
+                sound(level, rel(0, 2, z), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), 3f, 0.7f + 0.06f * k);
             }));
         }
         // 花火 (三つ。金・白・紫)
@@ -1146,7 +1146,7 @@ public final class TowerFight {
                 // 数 0 で送ると、速さの向きにまっすぐ飛ぶ (上から下へ落ちる星の筋)
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), cx + Math.cos(a) * d, y + 8 + level.random.nextDouble() * 4, cz + Math.sin(a) * d, 0, 0, -1.6, 0, 1.0);
             }
-            level.playSound(null, cx, y, cz, net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_RESONATE, net.minecraft.sounds.SoundSource.HOSTILE, 1.4f, 0.6f);
+            level.playSound(null, cx, y, cz, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), net.minecraft.sounds.SoundSource.HOSTILE, 1.4f, 0.6f);
         }
 
         void draw(ServerLevel level, RandomSource rng) {

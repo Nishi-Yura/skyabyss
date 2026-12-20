@@ -87,7 +87,7 @@ public class StoryReelScreen extends Screen {
             String s = text().getString();
             char ch = s.charAt(Math.min(shown - 1, s.length() - 1));
             if (!Character.isWhitespace(ch) && "、。…「」".indexOf(ch) < 0 && shown % 2 == 0) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_BIT.value(), 1.55f, 0.18f));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BIT.value(), 1.55f, 0.18f));
             }
             lastChars = shown;
         }

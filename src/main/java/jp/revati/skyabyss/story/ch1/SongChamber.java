@@ -155,8 +155,8 @@ public final class SongChamber {
         BlockState ladder = Blueprint.transform(Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING,
                 net.minecraft.core.Direction.WEST), frame.rot(), frame.mirror());
         level.setBlock(door, ladder, 3);
-        level.playSound(null, door, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.2f, 0.6f);
-        level.playSound(null, door, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0f, 0.7f);
+        level.playSound(null, door, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.BLOCKS, 1.2f, 0.6f);
+        level.playSound(null, door, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.0f, 0.7f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), door.getX() + 0.5, door.getY() + 0.6, door.getZ() + 0.5, 10, 0.4, 0.2, 0.4, 0.02);
         data.chamber = 2;
         data.setDirty();

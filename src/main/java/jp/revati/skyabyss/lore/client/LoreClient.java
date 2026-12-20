@@ -53,7 +53,7 @@ public final class LoreClient {
         jp.revati.skyabyss.client.notice.NoticeClient.gate(jp.revati.skyabyss.notice.NoticeGate.P_CARD, jp.revati.skyabyss.client.notice.NoticeClient.CARD_GAP, () -> {
             jp.revati.skyabyss.client.notice.CardFeed.show(Component.translatable("gui.skyabyss.card.lore"), title, 0x9FC7E8,
                     new net.minecraft.world.item.ItemStack(jp.revati.skyabyss.lore.LoreSetup.LORE_BOOK.get()), () -> new LoreToast(title));
-            mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 0.8f, 0.6f));
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 0.8f, 0.6f));
         });
     }
 

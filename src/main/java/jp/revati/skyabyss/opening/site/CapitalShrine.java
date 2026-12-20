@@ -52,7 +52,7 @@ public final class CapitalShrine {
             Notice.hint(player, "message.skyabyss.capital.stone.cold");
             return;
         }
-        player.serverLevel().playSound(null, stone, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0f, 0.8f);
+        player.serverLevel().playSound(null, stone, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.0f, 0.8f);
         int held = 0;
         for (String t : TITANS) {
             if (Progression.stopped(player.server, player.getUUID(), t)) {
@@ -62,7 +62,7 @@ public final class CapitalShrine {
         if (held >= 2 && !player.getPersistentData().getBoolean(PAIR_TAG)) {
             player.getPersistentData().putBoolean(PAIR_TAG, true);
             Notice.narrate(player, "message.skyabyss.capital.stone.pair");
-            player.serverLevel().playSound(null, stone, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.2f, 0.6f);
+            player.serverLevel().playSound(null, stone, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.BLOCKS, 1.2f, 0.6f);
             return;
         }
         Notice.narrate(player, "message.skyabyss.capital.stone.pull");

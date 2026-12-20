@@ -611,7 +611,7 @@ public final class TitanLoot {
             }
             boolean fresh = roll.fresh().contains(piece);
             if (isExclusive(piece)) {
-                player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
+                player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 1f, 1f);
                 Notice.alert(player, fresh ? "message.skyabyss.legendary_new" : "message.skyabyss.legendary_dupe", itemLink(shown));
                 for (ServerPlayer other : Players.snapshot(level.players())) {
                     if (other != player) {
@@ -619,7 +619,7 @@ public final class TitanLoot {
                     }
                 }
             } else if (fresh) {
-                player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.4f);
+                player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
                 Notice.unlock(player, "message.skyabyss.gear_new", itemLink(shown), collected(r), collection().size());
             }
         }
@@ -780,7 +780,7 @@ public final class TitanLoot {
         r.exchanges++;
         ItemStack stack = AffixRules.withAffixes(new ItemStack(item), player.getRandom());
         int held = jp.revati.skyabyss.loot.box.LootBoxes.direct(() -> handOver(player.server, player.getUUID(), player, List.of(stack), 0));
-        player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 1f);
+        player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.PLAYERS, 1f, 1f);
         Notice.alert(player, "message.skyabyss.exchange.done", itemLink(stack));
         tellHeld(player, held);
         return true;

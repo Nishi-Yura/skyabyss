@@ -168,7 +168,7 @@ public class TideHeart extends HeartBoss {
         this.setNoGravity(true);
         this.setPersistenceRequired();
         this.pursuit = new jp.revati.skyabyss.combat.HeartPursuit(this,
-                new jp.revati.skyabyss.combat.HeartPursuit.Theme("tide", 19f, fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), SoundEvents.GENERIC_SPLASH, 1.6f),
+                new jp.revati.skyabyss.combat.HeartPursuit.Theme("tide", 19f, fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 1.6f),
                 this::canReach, this::strike,
                 () -> level() instanceof ServerLevel s ? reachable(s, 40) : List.<ServerPlayer>of(),
                 this::position, this::floorY, () -> isBound() ? TideHeartArena.RADIUS - 0.5 : 12);
@@ -822,7 +822,7 @@ public class TideHeart extends HeartBoss {
         tg(server, TelegraphShape.wave(getX(), getZ(), r0, SHELL_REACH, 0.9, gaps, LANE_HALF), warn, D).look(jp.revati.skyabyss.combat.AttackLook.TIDE_RIPPLE).active(active).jumpClear(0.9)
                 .onImpact(s -> {
                     if (first) {
-                        sound(s, SoundEvents.TURTLE_EGG_CRACK, 2f, 0.5f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.TURTLE_EGG_CRACK.get(), 2f, 0.5f);
                     }
                 })
                 .onHit((s, player) -> {
@@ -857,7 +857,7 @@ public class TideHeart extends HeartBoss {
             sound(server, TideHeartSetup.ROAR.get(), 3f, 1f);
             tg(server, TelegraphShape.circle(getX(), getZ(), ROAR_PUSH_RADIUS), ROAR_PUSH_WARN, H).look(jp.revati.skyabyss.combat.AttackLook.TIDE_ROAR).reach(3.5)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.GENERIC_SPLASH, 2f, 0.6f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 2f, 0.6f);
                     })
                     .onHit((s, player) -> {
                         Vec3 to = player.position().subtract(position()).multiply(1, 0, 1);
@@ -879,7 +879,7 @@ public class TideHeart extends HeartBoss {
             } else {
                 entityData.set(DATA_PHASE, Math.min(PHASE_COUNT - 1, getPhase() + 1));
             }
-            sound(server, SoundEvents.BEACON_ACTIVATE, 2.5f, 1.4f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), 2.5f, 1.4f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), coreY(), getZ(), 24, 1.8 * BODY_SCALE, 1.6 * BODY_SCALE, 1.8 * BODY_SCALE, 0.1);
             finish();
             cooldown = 40;
@@ -914,7 +914,7 @@ public class TideHeart extends HeartBoss {
                 tg(server, TelegraphShape.line(getX() + dx * 0.5, getZ() + dz * 0.5, angle, BREATH_LENGTH, BREATH_HALF_WIDTH), BREATH_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.TIDE_BREATH).target(aim)
                         .onImpact(s -> {
                             if (sounds) {
-                                sound(s, SoundEvents.GENERIC_SPLASH, 2f, 0.7f);
+                                sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 2f, 0.7f);
                             }
                         })
                         .onHit((s, player) -> {
@@ -941,7 +941,7 @@ public class TideHeart extends HeartBoss {
             double[] gaps = lanes(laneBase(), shellLanes(n));
             tg(server, TelegraphShape.circle(getX(), getZ(), SHELL_CORE), SHELL_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.TIDE_SHELL_STRIKE)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.TURTLE_EGG_CRACK, 2f, 0.4f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.TURTLE_EGG_CRACK.get(), 2f, 0.4f);
                     })
                     .onHit((s, player) -> {
                         strike(player, SHELL_CORE_DAMAGE);
@@ -970,7 +970,7 @@ public class TideHeart extends HeartBoss {
             sound(server, TideHeartSetup.WHIRL.get(), 2.2f, 1f);
             tg(server, TelegraphShape.circle(getX(), getZ(), WHIRL_BLAST), WHIRL_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.TIDE_WHIRL)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.GENERIC_SPLASH, 2.5f, 0.6f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 2.5f, 0.6f);
                     })
                     .onHit((s, player) -> {
                         strike(player, WHIRL_DAMAGE);
@@ -989,7 +989,7 @@ public class TideHeart extends HeartBoss {
                 double y = standY(x, z);
                 tgAt(server, TelegraphShape.circle(x, z, WHIRL_POOL), y, WHIRL_WARN, D)
                         .onImpact(s -> {
-                            s.playSound(null, x, y, z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 1.5f, 0.8f);
+                            s.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.HOSTILE, 1.5f, 0.8f);
                             s.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), x, y + 0.5, z, 24, 1.5, 0.4, 1.5, 0.3);
                         })
                         .onHit((s, player) -> {
@@ -1099,7 +1099,7 @@ public class TideHeart extends HeartBoss {
                 tgAt(server, TelegraphShape.circle(x, z, BUBBLE_RADIUS), y, BUBBLE_WARN, D)
                         .onImpact(s -> {
                             if (sounds) {
-                                s.playSound(null, x, y, z, SoundEvents.BUBBLE_COLUMN_UPWARDS_INSIDE, SoundSource.HOSTILE, 2f, 1f);
+                                s.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_INSIDE.get(), SoundSource.HOSTILE, 2f, 1f);
                             }
                             s.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), x, y + 0.3, z, 24, 0.5, 0.3, 0.5, 0.1);
                         })
@@ -1149,7 +1149,7 @@ public class TideHeart extends HeartBoss {
         double y = standY(x, z);
         return tgAt(server, TelegraphShape.circle(x, z, PEARL_RADIUS), y, PEARL_WARN, D)
                 .onImpact(s -> {
-                    s.playSound(null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.6f, 1.2f);
+                    s.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.HOSTILE, 1.6f, 1.2f);
                     s.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, y + 0.6, z, 24, 0.9, 0.4, 0.9, 0.08);
                 })
                 .onHit((s, player) -> {
@@ -1171,7 +1171,7 @@ public class TideHeart extends HeartBoss {
             lockedCount = ebbRipples(n);
             tg(server, TelegraphShape.circle(getX(), getZ(), EBB_BLAST), EBB_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.TIDE_EBB)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.GENERIC_SPLASH, 2.5f, 0.5f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 2.5f, 0.5f);
                     })
                     .onHit((s, player) -> {
                         strike(player, EBB_DAMAGE);
@@ -1264,7 +1264,7 @@ public class TideHeart extends HeartBoss {
                 first = false;
                 tgAt(server, TelegraphShape.circle(x, z, RAIN_RADIUS), y, RAIN_WARN, D)
                         .onImpact(s -> {
-                            s.playSound(null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, sounds ? 1.6f : 0.8f, 1.4f);
+                            s.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.HOSTILE, sounds ? 1.6f : 0.8f, 1.4f);
                             s.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), x, y + 0.3, z, 16, 0.8, 0.2, 0.8, 0.05);
                         })
                         .onHit((s, player) -> {
@@ -1302,7 +1302,7 @@ public class TideHeart extends HeartBoss {
             springGaps = lanes(laneBase(), shellLanes(n));
             tg(server, TelegraphShape.circle(getX(), getZ(), EBB_BLAST), SPRING_WARN, D).look(jp.revati.skyabyss.combat.AttackLook.TIDE_SPRING_TIDE)
                     .onImpact(s -> {
-                        sound(s, SoundEvents.GENERIC_SPLASH, 2.5f, 0.5f);
+                        sound(s, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 2.5f, 0.5f);
                     })
                     .onHit((s, player) -> {
                         strike(player, EBB_DAMAGE);
@@ -1356,14 +1356,14 @@ public class TideHeart extends HeartBoss {
     public boolean hurt(DamageSource source, float amount) {
         if (isRoaring()) {
             if (level() instanceof ServerLevel server) {
-                server.playSound(null, getX(), getY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.5f, 0.8f);
+                server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), SoundSource.HOSTILE, 1.5f, 0.8f);
                 server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), coreY(), getZ(), 8, 0.8, 0.8, 0.8, 0.1);
             }
             return false;
         }
         if (domain != null && domain.invulnerable()) {
             if (level() instanceof ServerLevel server) {
-                server.playSound(null, getX(), getY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.5f, 0.8f);
+                server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), SoundSource.HOSTILE, 1.5f, 0.8f);
                 server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), coreY(), getZ(), 8, 0.8, 0.8, 0.8, 0.1);
             }
             return false;
@@ -1481,7 +1481,7 @@ public class TideHeart extends HeartBoss {
         double fy = floorY();
         if (tick == 0) {
             sound(server, TideHeartSetup.BEAT.get(), 3f, 0.6f);
-            sound(server, SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, 2f, 0.7f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_BUBBLE_POP.get(), 2f, 0.7f);
         }
         if (tick < 52 && tick % 4 == 0) {
             double a = random.nextDouble() * Math.PI * 2;
@@ -1493,7 +1493,7 @@ public class TideHeart extends HeartBoss {
             sound(server, TideHeartSetup.BEAT.get(), 2.5f, 0.7f + 0.1f * (tick / 8));
         }
         if (tick == 36) {
-            sound(server, SoundEvents.GENERIC_SPLASH, 3f, 0.7f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 3f, 0.7f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy, getZ(), 24, 1.4, 1.2, 1.4, 0.25);
         }
         if (tick == 52) {
@@ -1501,7 +1501,7 @@ public class TideHeart extends HeartBoss {
             warn(server, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 1.8, 1.5, 1.8, 0.1);
         }
         if (tick == 66) {
-            sound(server, SoundEvents.AMETHYST_BLOCK_CHIME, 3f, 0.8f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), 3f, 0.8f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy, getZ(), 24, 1.8, 1.5, 1.8, 0.05);
             warn(server, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 1.6, 1.4, 1.6, 0.05);
         }
@@ -1512,15 +1512,15 @@ public class TideHeart extends HeartBoss {
     protected void deathEffects(ServerLevel server, int tick) {
         double cy = coreY();
         if (tick == 2 || tick == 8 || tick == 14) {
-            sound(server, SoundEvents.AMETHYST_BLOCK_HIT, 2f, 0.6f + 0.1f * (tick / 6));
+            sound(server, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_HIT.get(), 2f, 0.6f + 0.1f * (tick / 6));
         }
         if (tick == 16) {
-            sound(server, SoundEvents.GENERIC_SPLASH, 2.5f, 0.8f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), 2.5f, 0.8f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy, getZ(), 24, 1.6, 1.4, 1.6, 0.2);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy, getZ(), 24, 1.5, 1.5, 1.5, 0.05);
         }
         if (tick == 28) {
-            sound(server, SoundEvents.AMETHYST_CLUSTER_BREAK, 3f, 0.7f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), 3f, 0.7f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), cy, getZ(), 24, 1.8, 1.5, 1.8, 0.3);
             warn(server, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 1.8, 1.5, 1.8, 0.15);
         }
@@ -1530,11 +1530,11 @@ public class TideHeart extends HeartBoss {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), pearl, getZ(), 3, 0.4, 0.4, 0.4, 0.02);
         }
         if (tick == 64 || tick == 72 || tick == 80) {
-            sound(server, SoundEvents.AMETHYST_BLOCK_CHIME, 3f, 0.8f + 0.2f * ((tick - 64) / 8));
+            sound(server, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), 3f, 0.8f + 0.2f * ((tick - 64) / 8));
         }
         if (tick == 88) {
             double pearl = cy + 1.75;
-            sound(server, SoundEvents.BEACON_DEACTIVATE, 3f, 1.2f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(), 3f, 1.2f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), pearl, getZ(), 24, 2.0, 2.0, 2.0, 0.2);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX(), pearl, getZ(), 24, 1.5, 1.5, 1.5, 0.25);
             warn(server, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), pearl, getZ(), 24, 1.5, 1.5, 1.5, 0.2);
@@ -1566,7 +1566,7 @@ public class TideHeart extends HeartBoss {
         return MobSounds.TIDE_HEART_HURT.get();
     }
 
-    // 倒れるときの声 (tools/gen/sound/gen_mob_voices.py)。die() が鳴らす死の音とは別に重なる
+    // 倒れるときの声 (tools/gen/lumina (lumina-sfx))。die() が鳴らす死の音とは別に重なる
     @Override
     protected SoundEvent getDeathSound() {
         return MobSounds.TIDE_HEART_HURT.get();

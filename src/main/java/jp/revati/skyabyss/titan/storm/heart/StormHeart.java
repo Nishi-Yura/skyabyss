@@ -300,7 +300,7 @@ public class StormHeart extends HeartBoss {
         this.setPersistenceRequired();
         this.noPhysics = true;
         this.pursuit = new jp.revati.skyabyss.combat.HeartPursuit(this,
-                new jp.revati.skyabyss.combat.HeartPursuit.Theme("storm", FEATHER_DAMAGE, fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), SoundEvents.LIGHTNING_BOLT_IMPACT, 0.9f, 16),
+                new jp.revati.skyabyss.combat.HeartPursuit.Theme("storm", FEATHER_DAMAGE, fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), 0.9f, 16),
                 this::canReach, this::strike,
                 () -> level() instanceof ServerLevel s ? reachable(s, 40) : List.<ServerPlayer>of(),
                 () -> new Vec3(centerX(), getY(), centerZ()), this::floorY, this::roomRadius);
@@ -1048,7 +1048,7 @@ public class StormHeart extends HeartBoss {
             if (isBound()) {
                 StormHeartArena.resetRods(server);
             }
-            sound(server, SoundEvents.BEACON_ACTIVATE, 2.5f, 1.4f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), 2.5f, 1.4f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), core().y, getZ(), 24, 1.8, 1.6, 1.8, 0.1);
             finish();
             cooldown = enraged ? 20 : 30;
@@ -1096,7 +1096,7 @@ public class StormHeart extends HeartBoss {
                         .victims(p -> canReach(p) && bladeCrosses(p))
                         .onImpact(s -> {
                             if (first) {
-                                s.playSound(null, getX(), getY(), getZ(), SoundEvents.TRIDENT_RIPTIDE_1.value(), SoundSource.HOSTILE, 2f, 1.6f);
+                                s.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.TRIDENT_RIPTIDE_1.value(), SoundSource.HOSTILE, 2f, 1.6f);
                             }
                         })
                         .onHit((s, player) -> {
@@ -1390,7 +1390,7 @@ public class StormHeart extends HeartBoss {
                 tg(server, TelegraphShape.circle(x, z, FEATHER_RADIUS), Action.FEATHER.warnTicks, D).look(jp.revati.skyabyss.combat.AttackLook.STORM_FEATHER)
                         .floor(y).reach(1.5)
                         .onImpact(s -> {
-                            s.playSound(null, x, y, z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.4f, 1.6f);
+                            s.playSound(null, x, y, z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.HOSTILE, 1.4f, 1.6f);
                             // 羽が舞う (前の end_rod は人の目の高さで大きな白い四角に見えた。羽の粒は小さく、目の近くで薄れる)
                         })
                         .onHit((s, player) -> {
@@ -1585,14 +1585,14 @@ public class StormHeart extends HeartBoss {
     public boolean hurt(DamageSource source, float amount) {
         if (isRoaring()) {
             if (level() instanceof ServerLevel server) {
-                server.playSound(null, getX(), getY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.5f, 0.8f);
+                server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), SoundSource.HOSTILE, 1.5f, 0.8f);
                 server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), core().y, getZ(), 8, 0.8, 0.8, 0.8, 0.1);
             }
             return false;
         }
         if (domain != null && domain.invulnerable()) {
             if (level() instanceof ServerLevel server) {
-                server.playSound(null, getX(), getY(), getZ(), SoundEvents.SHIELD_BLOCK, SoundSource.HOSTILE, 1.5f, 0.8f);
+                server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHIELD_BLOCK.get(), SoundSource.HOSTILE, 1.5f, 0.8f);
                 server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), core().y, getZ(), 8, 0.8, 0.8, 0.8, 0.1);
             }
             return false;
@@ -1735,11 +1735,11 @@ public class StormHeart extends HeartBoss {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 2 + tick / 8, 0.4, 0.4, 0.4, 0.1);
         }
         if (tick == 14 || tick == 24) {
-            sound(server, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.6f, 1.6f + tick * 0.01f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), 0.6f, 1.6f + tick * 0.01f);
         }
         if (tick == 32) {
             visualBolt(server);
-            sound(server, SoundEvents.LIGHTNING_BOLT_THUNDER, 4f, 0.9f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), 4f, 0.9f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 0.6, 0.8, 0.6, 0.4);
             warn(server, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 1.2, 1.2, 1.2, 0.2);
         }
@@ -1751,7 +1751,7 @@ public class StormHeart extends HeartBoss {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX() + Mth.nextDouble(random, -3, 3), cy + Mth.nextDouble(random, -1, 1.5), getZ(), 3, 0.5, 0.5, 0.3, 0.1);
         }
         if (tick == 70) {
-            sound(server, SoundEvents.COPPER_HIT, 2f, 0.7f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.COPPER_HIT.get(), 2f, 0.7f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 1.8, 1.4, 1.8, 0.2);
         }
     }
@@ -1768,10 +1768,10 @@ public class StormHeart extends HeartBoss {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX() + Mth.nextDouble(random, -3, 3), cy + Mth.nextDouble(random, -1, 1.5), getZ(), 4, 0.4, 0.4, 0.3, 0.1);
         }
         if (tick == 6 || tick == 12) {
-            sound(server, SoundEvents.LIGHTNING_BOLT_IMPACT, 1.2f, 1.2f - tick * 0.02f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), 1.2f, 1.2f - tick * 0.02f);
         }
         if (tick == 24) {
-            sound(server, SoundEvents.PHANTOM_FLAP, 3f, 0.5f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.PHANTOM_FLAP.get(), 3f, 0.5f);
         }
         if (tick >= 24 && tick <= 50 && tick % 2 == 0) {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX() + Mth.nextDouble(random, -3, 3), cy - 0.5, getZ(), 2, 0.4, 0.2, 0.3, 0.02);
@@ -1782,16 +1782,16 @@ public class StormHeart extends HeartBoss {
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX() + Math.cos(a) * 1.5, cy + Math.sin(a * 0.6), getZ() + Math.sin(a) * 1.5, 2 + (tick - 40) / 10, 0.2, 0.2, 0.2, 0.2);
         }
         if (tick == 60) {
-            sound(server, SoundEvents.BEACON_AMBIENT, 3f, 1.8f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BEACON_AMBIENT.get(), 3f, 1.8f);
         }
         if (tick == 78) {
             visualBolt(server);
-            sound(server, SoundEvents.LIGHTNING_BOLT_THUNDER, 4f, 0.8f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), 4f, 0.8f);
             server.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 0.4, 0.4, 0.4, 0.5);
             warn(server, fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), cy, getZ(), 24, 1.0, 1.0, 1.0, 0.3);
         }
         if (tick == 84) {
-            sound(server, SoundEvents.BEACON_DEACTIVATE, 3f, 1.4f);
+            sound(server, jp.revati.skyabyss.registry.SeSounds.BEACON_DEACTIVATE.get(), 3f, 1.4f);
         }
     }
 
@@ -1820,7 +1820,7 @@ public class StormHeart extends HeartBoss {
         return MobSounds.STORM_HEART_HURT.get();
     }
 
-    // 倒れるときの声 (tools/gen/sound/gen_mob_voices.py)。die() が鳴らす死の音とは別に重なる
+    // 倒れるときの声 (tools/gen/lumina (lumina-sfx))。die() が鳴らす死の音とは別に重なる
     @Override
     protected SoundEvent getDeathSound() {
         return MobSounds.STORM_HEART_HURT.get();

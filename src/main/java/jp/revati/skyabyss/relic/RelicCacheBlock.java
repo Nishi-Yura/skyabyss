@@ -56,7 +56,7 @@ public class RelicCacheBlock extends HorizontalDirectionalBlock {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(OPEN)) {
             level.setBlock(pos, state.setValue(OPEN, false), 3);
-            level.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.5f, 1.2f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.CHEST_CLOSE.get(), SoundSource.BLOCKS, 0.5f, 1.2f);
         }
     }
 
@@ -65,7 +65,7 @@ public class RelicCacheBlock extends HorizontalDirectionalBlock {
         BlockState s = level.getBlockState(pos);
         if (s.getBlock() instanceof RelicCacheBlock && !s.getValue(OPEN)) {
             level.setBlock(pos, s.setValue(OPEN, true), 3);
-            level.playSound(null, pos, SoundEvents.CHEST_OPEN, SoundSource.BLOCKS, 0.6f, 1.1f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.CHEST_OPEN.get(), SoundSource.BLOCKS, 0.6f, 1.1f);
             level.scheduleTick(pos, s.getBlock(), 50);
         }
     }

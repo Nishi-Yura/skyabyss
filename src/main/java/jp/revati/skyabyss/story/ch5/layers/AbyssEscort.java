@@ -325,7 +325,7 @@ public final class AbyssEscort {
         run.since = now;
         say(level, run, "start." + layer + "_1");
         LayerFights.later(level.getServer(), 60, () -> say(level, run, "start." + layer + "_2"));
-        level.playSound(null, starter.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.NEUTRAL, 1f, 0.8f);
+        level.playSound(null, starter.blockPosition(), jp.revati.skyabyss.registry.SeSounds.CHAIN_PLACE.get(), SoundSource.NEUTRAL, 1f, 0.8f);
         return run;
     }
 
@@ -551,7 +551,7 @@ public final class AbyssEscort {
             LayerPuzzles.resetSeal();
         }
         if (c != null) {
-            level.playSound(null, c, SoundEvents.BELL_RESONATE, SoundSource.NEUTRAL, 0.8f, 0.7f);
+            level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.NEUTRAL, 0.8f, 0.7f);
         }
     }
 
@@ -626,7 +626,7 @@ public final class AbyssEscort {
                 run.endurance -= DRAIN;
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), at.x, at.y + 1.2, at.z, 2, 0.2, 0.2, 0.2, 0.1);
                 if (npc != null && now % 20 == 0) {
-                    level.playSound(null, npc.blockPosition(), SoundEvents.PLAYER_HURT, SoundSource.NEUTRAL, 0.6f, 0.8f);
+                    level.playSound(null, npc.blockPosition(), jp.revati.skyabyss.registry.SeSounds.PLAYER_HURT.get(), SoundSource.NEUTRAL, 0.6f, 0.8f);
                 }
             } else if (now % 20 == 0 && npc != null && nearestPlayer(m, party) > 4) {
                 m.getNavigation().moveTo(npc, 1.15);
@@ -713,7 +713,7 @@ public final class AbyssEscort {
         switch (t) {
             case STAKE -> {
                 fill(level, "bridge_salt", Blocks.SPRUCE_PLANKS.defaultBlockState(), null);
-                level.playSound(null, AbyssBuild.mark("stake_salt"), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.4f, 0.7f);
+                level.playSound(null, AbyssBuild.mark("stake_salt"), jp.revati.skyabyss.registry.SeSounds.WOOD_PLACE.get(), SoundSource.BLOCKS, 1.4f, 0.7f);
             }
             case BEACON -> {
                 light(level, AbyssBuild.mark("beacon_" + run.layer), true);
@@ -804,7 +804,7 @@ public final class AbyssEscort {
         say(level, run, "run." + run.layer);
         BlockPos c = AbyssBuild.mark("wp_" + run.layer + "_3");
         if (c != null) {
-            level.playSound(null, c, "salt".equals(run.layer) ? SoundEvents.CALCITE_BREAK : SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 2f, 0.5f);
+            level.playSound(null, c, "salt".equals(run.layer) ? jp.revati.skyabyss.registry.SeSounds.CALCITE_BREAK.get() : jp.revati.skyabyss.registry.SeSounds.WARDEN_ROAR.get(), SoundSource.HOSTILE, 2f, 0.5f);
         }
     }
 
@@ -854,7 +854,7 @@ public final class AbyssEscort {
             }
         }
         if (now % 20 == 0) {
-            level.playSound(null, BlockPos.containing(f), salt ? SoundEvents.CALCITE_BREAK : SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE,
+            level.playSound(null, BlockPos.containing(f), salt ? jp.revati.skyabyss.registry.SeSounds.CALCITE_BREAK.get() : jp.revati.skyabyss.registry.SeSounds.SCULK_SHRIEKER_SHRIEK.get(), SoundSource.HOSTILE,
                     1.2f, salt ? 0.5f : 0.4f);
         }
         // 呑まれる
@@ -998,7 +998,7 @@ public final class AbyssEscort {
         LayerFights.later(level.getServer(), 70, () -> say(level, run, "done." + run.layer + "_2"));
         BlockPos g = AbyssBuild.mark("gate_" + run.layer);
         if (g != null) {
-            level.playSound(null, g, SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.BLOCKS, 1.4f, 0.7f);
+            level.playSound(null, g, jp.revati.skyabyss.registry.SeSounds.RESPAWN_ANCHOR_CHARGE.get(), SoundSource.BLOCKS, 1.4f, 0.7f);
         }
     }
 
@@ -1122,7 +1122,7 @@ public final class AbyssEscort {
         if (st.hasProperty(CampfireBlock.LIT) && st.getValue(CampfireBlock.LIT) != on) {
             level.setBlock(at, st.setValue(CampfireBlock.LIT, on), Block.UPDATE_ALL);
             if (on) {
-                level.playSound(null, at, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1f, 0.7f);
+                level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.BLOCKS, 1f, 0.7f);
                 level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 20, 0.3, 0.4, 0.3, 0.02);
             }
         }

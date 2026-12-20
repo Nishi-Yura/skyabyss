@@ -184,7 +184,7 @@ public class DialogueScreen extends Screen {
             revealed = Math.min(pageChars(), revealed + CHARS_PER_TICK);
             // 声の代わりに、6 字ごとにごく小さく紙の音
             if ((int) revealed / 6 != before / 6 && minecraft != null) {
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.9f, 0.05f));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.9f, 0.05f));
             }
         }
     }
@@ -370,7 +370,7 @@ public class DialogueScreen extends Screen {
         if (!lastPage()) {
             pageIndex++;
             revealed = 0;
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.2f, 0.3f));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), 1.2f, 0.3f));
             return true;
         }
         if (continues()) {
@@ -451,7 +451,7 @@ public class DialogueScreen extends Screen {
         }
         waiting = true;
         if (minecraft != null) {
-            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 1.4f, 0.25f));
+            minecraft.getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 1.4f, 0.25f));
         }
         PacketDistributor.sendToServer(new NpcNetwork.Choose(show.node(), index));
     }

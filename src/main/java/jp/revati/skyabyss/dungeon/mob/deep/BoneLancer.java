@@ -30,7 +30,7 @@ public class BoneLancer extends DungeonBoss {
     private int lastRear = -120;
 
     public BoneLancer(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_lancer", () -> SoundEvents.SKELETON_HORSE_AMBIENT, () -> SoundEvents.SKELETON_HORSE_HURT, () -> SoundEvents.SKELETON_HORSE_DEATH,
+        super(type, level, "bone_lancer", () -> jp.revati.skyabyss.registry.SeSounds.SKELETON_HORSE_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SKELETON_HORSE_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SKELETON_HORSE_DEATH.get(),
                 "charge", "rear", "sweep", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
@@ -80,7 +80,7 @@ public class BoneLancer extends DungeonBoss {
     protected void choose(LivingEntity target, double distance) {
         if (distance >= 6 && distance <= CHARGE_LENGTH + 2) {
             cue(bossId(), "charge", CHARGE_WARN);
-            charge(target, CHARGE, "charge", CHARGE_WARN, CHARGE_LENGTH, 1.4, 0.9, () -> SoundEvents.HORSE_GALLOP);
+            charge(target, CHARGE, "charge", CHARGE_WARN, CHARGE_LENGTH, 1.4, 0.9, () -> jp.revati.skyabyss.registry.SeSounds.HORSE_GALLOP.get());
             return;
         }
         if (distance < 6 && tickCount - lastRear > 140) {

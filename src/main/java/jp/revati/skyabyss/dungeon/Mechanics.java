@@ -66,7 +66,7 @@ public final class Mechanics {
                         Notice.hint(p, high ? "message.skyabyss.dungeon.tide_ebb" : "message.skyabyss.dungeon.tide_flood");
                     }
                 }
-                level.playSound(null, f.at(lo), high ? SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT : SoundEvents.AMBIENT_UNDERWATER_ENTER, SoundSource.AMBIENT, 2f, 0.6f);
+                level.playSound(null, f.at(lo), high ? jp.revati.skyabyss.registry.SeSounds.BUBBLE_COLUMN_UPWARDS_AMBIENT.get() : jp.revati.skyabyss.registry.SeSounds.AMBIENT_UNDERWATER_ENTER.get(), SoundSource.AMBIENT, 2f, 0.6f);
             }
             set(f, level, box, high, Blocks.WATER.defaultBlockState());
         }
@@ -86,7 +86,7 @@ public final class Mechanics {
                 level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x, c.y, c.z, 8, Math.abs(p1.getX() - p0.getX()) / 3.0 + 0.3, 0.2,
                         Math.abs(p1.getZ() - p0.getZ()) / 3.0 + 0.3, 0.01);
                 if (toNext == WARN) {
-                    level.playSound(null, p0, SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 2f, 0.6f);
+                    level.playSound(null, p0, jp.revati.skyabyss.registry.SeSounds.LAVA_AMBIENT.get(), SoundSource.BLOCKS, 2f, 0.6f);
                 }
             }
             set(f, level, box, on, Blocks.LAVA.defaultBlockState());
@@ -171,14 +171,14 @@ public final class Mechanics {
             }
             f.charge.put(k, n + 1);
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), c.getX() + 0.5, c.getY() + 1.0, c.getZ() + 0.5, 20 + 10 * n, 0.4, 0.6, 0.4, 0.2);
-            level.playSound(null, c, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.4f, 0.8f + 0.3f * n);
+            level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.BLOCKS, 1.4f, 0.8f + 0.3f * n);
             if (n + 1 >= need) {
                 level.setBlock(c, Blocks.SEA_LANTERN.defaultBlockState(), 3);
                 // 主の間の結晶: 大蜥蜴の背の溜まりを抜く
                 if (f.boss != null && level.getEntity(f.boss) instanceof jp.revati.skyabyss.dungeon.mob.CrystalLizard lizard) {
                     lizard.drain();
                 }
-                level.playSound(null, c, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.BLOCKS, 0.6f, 1.6f);
+                level.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), SoundSource.BLOCKS, 0.6f, 1.6f);
                 for (ServerPlayer p : f.run.present()) {
                     Notice.hint(p, "message.skyabyss.dungeon.crystal_full");
                 }

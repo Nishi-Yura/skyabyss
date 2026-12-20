@@ -261,7 +261,7 @@ public final class TrialRoute {
         ENTRY_START.remove(group);
         for (ServerPlayer p : party) {
             // 入口が開く (既存の石の音)
-            p.playNotifySound(SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1f, 0.6f);
+            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1f, 0.6f);
         }
         SkyAbyss.LOGGER.info("Route of the {} started for group {} ({}, party {}, slot {})", titan, group, ids, party.size(), TrialSlot.of(r));
         if (soon) {
@@ -546,7 +546,7 @@ public final class TrialRoute {
             return false;
         }
         if (ENTRY_START.putIfAbsent(group, now) == null) {
-            back.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2.0f, 1.0f);
+            back.playSound(null, p.getX(), p.getY(), p.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.BLOCKS, 2.0f, 1.0f);
         }
         return true;
     }
@@ -616,7 +616,7 @@ public final class TrialRoute {
             Notice.alert(p, "message.skyabyss.route.heart", Component.empty());
             RouteCard.show(p, back, group, titan, draw, LAST_STEP, false);
         }
-        back.playSound(null, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.8f, 1.6f);
+        back.playSound(null, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.PLAYERS, 0.8f, 1.6f);
         sync(back, group);
         SkyAbyss.LOGGER.info("Route of the {}: group {} carried to the heart front room at {} x{}", titan, group, at.toShortString(), n);
         return n;
@@ -1000,7 +1000,7 @@ public final class TrialRoute {
             if (!p.getUUID().equals(by.getUUID())) {
                 p.sendSystemMessage(Component.empty().append(ask).append(" ").append(yesBtn).append(" ").append(noBtn));
                 Notice.bar(p, ask);
-                p.playNotifySound(SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.7f, 0.8f);
+                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 0.7f, 0.8f);
             }
         }
         Notice.hint(by, "message.skyabyss.route.abandon_proposed");

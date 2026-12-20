@@ -106,7 +106,7 @@ public class DeepChoiceScreen extends Screen {
         if (button == 0 && i >= 0) {
             boolean deep = i == 1;
             PacketDistributor.sendToServer(new DeepChoice.Choose(data.dungeon(), deep));
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), deep ? 0.7f : 1.0f, 0.5f));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), deep ? 0.7f : 1.0f, 0.5f));
             onClose();
             return true;
         }

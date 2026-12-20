@@ -47,7 +47,7 @@ public final class StormGearSetup {
                     ArmorItem.Type.BOOTS, StormGear.ARMOR_DEFENSE[3],
                     ArmorItem.Type.BODY, 8)),
             12,
-            SoundEvents.ARMOR_EQUIP_ELYTRA,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_ELYTRA,
             () -> Ingredient.of(StormGearSetup.SHARD.get()),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "thunder_wing"))),
             StormGear.ARMOR_TOUGHNESS,

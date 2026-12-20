@@ -415,7 +415,7 @@ public class CinderRoller extends EmberMob {
 
     @Override
     protected void playStepSound(BlockPos pos, BlockState state) {
-        playSound(net.minecraft.sounds.SoundEvents.SILVERFISH_STEP, 0.3f, 0.6f);
+        playSound(jp.revati.skyabyss.registry.SeSounds.SILVERFISH_STEP.get(), 0.3f, 0.6f);
     }
 
     // 攻撃の粒は mod の ember の粒だけ (docs/design/59 の 2 章)

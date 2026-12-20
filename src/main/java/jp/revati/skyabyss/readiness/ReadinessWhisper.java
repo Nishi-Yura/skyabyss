@@ -72,7 +72,7 @@ public final class ReadinessWhisper {
             return false;
         }
         Notice.hint(player, key(worst, result.colour(worst)));
-        player.playNotifySound(SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.AMBIENT, 0.6f, 0.6f);
+        player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.AMBIENT, 0.6f, 0.6f);
         return true;
     }
 

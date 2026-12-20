@@ -135,7 +135,7 @@ public final class Ch3Gear {
                     ArmorItem.Type.BOOTS, ARMOR_DEFENSE[3],
                     ArmorItem.Type.BODY, 7)),
             9,
-            SoundEvents.ARMOR_EQUIP_LEATHER,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_LEATHER,
             () -> Ingredient.of(Ch3Gear.COPPER_WIRE.get()),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "peak_crossing"))),
             ARMOR_TOUGHNESS,
@@ -296,7 +296,7 @@ public final class Ch3Gear {
         if (source.getEntity() instanceof ServerPlayer player && source.getDirectEntity() == player && player.hasEffect(THUNDER_WHETTED)
                 && player.level() instanceof ServerLevel level) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 10, 0.25, 0.3, 0.25, 0.15);
-            level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.COPPER_BULB_TURN_ON, SoundSource.PLAYERS, 0.4f, 1.8f);
+            level.playSound(null, target.getX(), target.getY(), target.getZ(), jp.revati.skyabyss.registry.SeSounds.COPPER_BULB_TURN_ON.get(), SoundSource.PLAYERS, 0.4f, 1.8f);
         }
     }
 
@@ -387,7 +387,7 @@ public final class Ch3Gear {
         }
         long day = level.getDayTime() / 24000L;
         Notice.bar(player, streamerMessage(downwind(day), ticksToStorm(level)));
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.WOOL_PLACE, SoundSource.PLAYERS, 0.8f, 1.2f);
+        level.playSound(null, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.WOOL_PLACE.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
         Quests.signal(player, SIGNAL_WIND_READ);
     }
 
@@ -443,7 +443,7 @@ public final class Ch3Gear {
             }
             if (player instanceof ServerPlayer sp) {
                 applyWhetstone(sp);
-                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.8f, 1.7f);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.GRINDSTONE_USE.get(), SoundSource.PLAYERS, 0.8f, 1.7f);
                 ((ServerLevel) level).sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1.0, player.getZ(), 12, 0.3, 0.3, 0.3, 0.1);
                 player.getCooldowns().addCooldown(this, 40);
                 if (!player.isCreative()) {

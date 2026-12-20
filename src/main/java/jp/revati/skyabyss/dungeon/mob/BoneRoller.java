@@ -20,7 +20,7 @@ public class BoneRoller extends RegionBoss {
     public static final float CURLED_TAKEN = 0.5f;
 
     public BoneRoller(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "bone_roller", () -> SoundEvents.SILVERFISH_AMBIENT, () -> SoundEvents.SILVERFISH_HURT, () -> SoundEvents.SILVERFISH_DEATH,
+        super(type, level, "bone_roller", () -> jp.revati.skyabyss.registry.SeSounds.SILVERFISH_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SILVERFISH_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SILVERFISH_DEATH.get(),
                 "roll", "hurt", "death", "notice", "fidget");
     }
 
@@ -43,7 +43,7 @@ public class BoneRoller extends RegionBoss {
         if (distance < 2.5 || distance > LENGTH) {
             return;
         }
-        charge(target, ROLL, "roll", WARN, LENGTH, 0.8, SPEED, () -> SoundEvents.SILVERFISH_STEP);
+        charge(target, ROLL, "roll", WARN, LENGTH, 0.8, SPEED, () -> jp.revati.skyabyss.registry.SeSounds.SILVERFISH_STEP.get());
     }
 
     @Override

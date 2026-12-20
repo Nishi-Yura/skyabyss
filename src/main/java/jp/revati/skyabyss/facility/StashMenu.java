@@ -98,7 +98,7 @@ public final class StashMenu extends ChestMenu {
         }
         data.setPages(next);
         jp.revati.skyabyss.notice.Notice.unlock(player, "message.skyabyss.stash.page_bought", next, cost);
-        player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.CHEST_OPEN, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.2f);
+        player.level().playSound(null, player.blockPosition(), jp.revati.skyabyss.registry.SeSounds.CHEST_OPEN.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 1.2f);
         return true;
     }
 

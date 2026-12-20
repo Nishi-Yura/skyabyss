@@ -205,12 +205,12 @@ public class BoxScreen extends Screen implements jp.revati.skyabyss.client.ui.Te
         landedAt = Util.getMillis();
         GearTier t = tier(gear);
         if (t.atLeast(GearTier.HEROIC)) {
-            play(SoundEvents.BELL_BLOCK, 0.8f, 1.0f);
-            play(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 0.7f, 1.0f);
+            play(jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), 0.8f, 1.0f);
+            play(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), 0.7f, 1.0f);
         } else if (t.atLeast(GearTier.EPIC)) {
-            play(SoundEvents.PLAYER_LEVELUP, 0.6f, 1.3f);
+            play(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), 0.6f, 1.3f);
         } else {
-            play(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.6f, 1.1f);
+            play(jp.revati.skyabyss.registry.SeSounds.EXPERIENCE_ORB_PICKUP.get(), 0.6f, 1.1f);
         }
     }
 
@@ -440,7 +440,7 @@ public class BoxScreen extends Screen implements jp.revati.skyabyss.client.ui.Te
         if (idx != lastTick && !landed) {
             if (lastTick >= 0) {
                 float t = Mth.clamp((Util.getMillis() - spinStart) / spinMs, 0f, 1f);
-                play(SoundEvents.NOTE_BLOCK_HAT.value(), 0.35f, 1.4f + 0.4f * t);
+                play(jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_HAT.value(), 0.35f, 1.4f + 0.4f * t);
             }
             lastTick = idx;
         }
@@ -531,7 +531,7 @@ public class BoxScreen extends Screen implements jp.revati.skyabyss.client.ui.Te
             if (r >= 0) {
                 if (selected != r) {
                     selected = r;
-                    play(SoundEvents.UI_BUTTON_CLICK.value(), 0.4f, 1.3f);
+                    play(jp.revati.skyabyss.registry.SeSounds.UI_BUTTON_CLICK.value(), 0.4f, 1.3f);
                     rebuild();
                 }
                 return true;

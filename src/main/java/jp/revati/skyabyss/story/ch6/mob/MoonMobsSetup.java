@@ -189,7 +189,7 @@ public final class MoonMobsSetup {
         return ITEMS.register(name, () -> new DeferredSpawnEggItem(type, bg, fg, new Item.Properties()));
     }
 
-    // 声 (環境音・被弾・倒れる)。素材は tools/gen/sound/gen_mob_voices.py。名前は <種>_ambient / _hurt / _death。AbyssMobB が MobVoices で引く
+    // 声 (環境音・被弾・倒れる)。素材は tools/gen/lumina (lumina-sfx)。名前は <種>_ambient / _hurt / _death。AbyssMobB が MobVoices で引く
     static {
         for (String id : List.of("dust_crawler", "shell_hare", "shadow_stitcher", "shadow_embracer", "moon_leaper", "push_stone",
                 "cliff_creeper", "moon_scale", "light_swarm", "shade_strider", "mirror_bearer", "full_keeper", "rift_wing",

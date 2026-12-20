@@ -218,7 +218,7 @@ public final class TidePearlRoom extends RaidRoom {
                 double dz = p.getZ() - (home[i].getZ() + 0.5);
                 if (dx * dx + dz * dz <= PICKUP_R * PICKUP_R && Math.abs(p.getY() - home[i].getY()) < 2.5) {
                     carrier[i] = p.getUUID();
-                    level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.2f, 1.4f);
+                    level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.2f, 1.4f);
                     break;
                 }
             }
@@ -259,7 +259,7 @@ public final class TidePearlRoom extends RaidRoom {
                     handoverAt.put(q.getUUID(), now);
                     stillLit.remove(p.getUUID());
                     p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-                    level.playSound(null, q.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.2f, 1.2f);
+                    level.playSound(null, q.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1.2f, 1.2f);
                     level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), q.getX(), q.getY() + 1.5, q.getZ(), 8, 0.3, 0.3, 0.3, 0.05);
                     break;
                 }
@@ -345,14 +345,14 @@ public final class TidePearlRoom extends RaidRoom {
     private void drop(RaidCtx ctx, int i, UUID id) {
         carrier[i] = null;
         removeLight(ctx, id);
-        ctx.level().playSound(null, home[i], SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 1f, 0.7f);
+        ctx.level().playSound(null, home[i], jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_BREAK.get(), SoundSource.PLAYERS, 1f, 0.7f);
         ctx.say(Component.translatable("message.skyabyss.raid.TR1.dropped"));
     }
 
     private void place(RaidCtx ctx, int i) {
         refreshSockets(ctx);
         BlockPos s = origin.offset(SOCKET_X[i], 1, ALTAR_Z);
-        ctx.level().playSound(null, s, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.5f, 0.9f);
+        ctx.level().playSound(null, s, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.PLAYERS, 1.5f, 0.9f);
         ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), s.getX() + 0.5, s.getY() + 1.2, s.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0.05);
     }
 

@@ -133,7 +133,7 @@ public final class RaijuSelfTest {
                 "/assets/skyabyss/textures/gui/boss/raiju_icon.png",
                 "/assets/skyabyss_storm/lang/parts/raiju.json"));
         for (String s : RaijuSetup.SOUND_NAMES) {
-            paths.add("/assets/skyabyss/sounds/raiju/" + s + ".ogg");
+            paths.add("/assets/skyabyss/sounds/se/main/raiju_" + s + "_1.ogg");
         }
         for (String p : paths) {
             try (InputStream in = RaijuSelfTest.class.getResourceAsStream(p)) {

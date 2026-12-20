@@ -128,7 +128,7 @@ public final class StuckEscape {
         p.teleportTo(level, to.x, to.y, to.z, p.getYRot(), p.getXRot());
         p.resetFallDistance();
         p.setDeltaMovement(Vec3.ZERO);
-        level.playSound(null, to.x, to.y, to.z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.6f, 1.2f);
+        level.playSound(null, to.x, to.y, to.z, jp.revati.skyabyss.registry.SeSounds.ENDERMAN_TELEPORT.get(), SoundSource.PLAYERS, 0.6f, 1.2f);
         SkyAbyss.LOGGER.info("{} got unstuck: moved to {}", p.getGameProfile().getName(), BlockPos.containing(to));
         return true;
     }

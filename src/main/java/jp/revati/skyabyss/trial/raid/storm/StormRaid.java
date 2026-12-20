@@ -64,7 +64,7 @@ public final class StormRaid {
     }
 
     static void zap(ServerLevel level, BlockPos at, float vol, float pitch) {
-        level.playSound(null, at, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, vol, pitch);
+        level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.HOSTILE, vol, pitch);
     }
 
     // 雷翼の敵を一体 (そのグループのもの。ディスクに保存されない)

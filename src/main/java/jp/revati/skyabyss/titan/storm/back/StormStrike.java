@@ -103,7 +103,7 @@ public final class StormStrike {
         Strike s = new Strike(level, at, Math.max(1, warnTicks), damage, owner, group);
         s.rod = StormRods.find(level, at, ROD_REACH);
         PENDING.add(s);
-        jp.revati.skyabyss.trial.TrialFx.worldSound(level, at.x, at.y, at.z, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 0.8f, 1.9f);
+        jp.revati.skyabyss.trial.TrialFx.worldSound(level, at.x, at.y, at.z, jp.revati.skyabyss.registry.SeSounds.BEACON_ACTIVATE.get(), SoundSource.HOSTILE, 0.8f, 1.9f);
         return s;
     }
 
@@ -234,8 +234,8 @@ public final class StormStrike {
         }
         StormFx.burst(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), to, 1, 0);
         StormFx.burst(level, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STORM, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), to, 24, 0.5);
-        jp.revati.skyabyss.trial.TrialFx.worldSound(level, to.x, to.y, to.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.WEATHER, 1.6f, 1.2f);
-        jp.revati.skyabyss.trial.TrialFx.worldSound(level, to.x, to.y, to.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 0.7f, 1.6f);
+        jp.revati.skyabyss.trial.TrialFx.worldSound(level, to.x, to.y, to.z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.WEATHER, 1.6f, 1.2f);
+        jp.revati.skyabyss.trial.TrialFx.worldSound(level, to.x, to.y, to.z, jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), SoundSource.WEATHER, 0.7f, 1.6f);
     }
 
     @EventBusSubscriber(modid = SkyAbyss.MODID)

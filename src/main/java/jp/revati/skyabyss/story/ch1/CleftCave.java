@@ -252,8 +252,8 @@ public final class CleftCave {
             }
         }
         if (centre != null) {
-            level.playSound(null, centre, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.4f, 0.7f);
-            level.playSound(null, centre, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0f, 0.6f);
+            level.playSound(null, centre, jp.revati.skyabyss.registry.SeSounds.IRON_TRAPDOOR_OPEN.get(), SoundSource.BLOCKS, 1.4f, 0.7f);
+            level.playSound(null, centre, jp.revati.skyabyss.registry.SeSounds.STONE_BREAK.get(), SoundSource.BLOCKS, 1.0f, 0.6f);
             level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), centre.getX() + 0.5, centre.getY() + 0.5, centre.getZ() + 0.5, 12, 1.0, 1.0, 1.0, 0.02);
             for (ServerPlayer p : Players.snapshot(level.players())) {
                 if (p.distanceToSqr(centre.getX() + 0.5, centre.getY(), centre.getZ() + 0.5) < 40 * 40) {

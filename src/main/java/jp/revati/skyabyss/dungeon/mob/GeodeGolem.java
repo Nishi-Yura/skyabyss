@@ -49,7 +49,7 @@ public class GeodeGolem extends DungeonBoss {
     private int lastShards = -400;
 
     public GeodeGolem(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "geode_golem", () -> SoundEvents.AMETHYST_BLOCK_CHIME, () -> SoundEvents.IRON_GOLEM_HURT, () -> SoundEvents.IRON_GOLEM_DEATH,
+        super(type, level, "geode_golem", () -> jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), () -> jp.revati.skyabyss.registry.SeSounds.IRON_GOLEM_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.IRON_GOLEM_DEATH.get(),
                 "punch", "pound", "shards", "rockfall", "charge", "hurt", "death", "notice", "fidget");
     }
 
@@ -76,7 +76,7 @@ public class GeodeGolem extends DungeonBoss {
         if (distance > 7 && distance < CHARGE_LENGTH && tickCount - lastCharge > 200) {
             lastCharge = tickCount;
             cue("geode_golem", "charge", CHARGE_WARN);
-            charge(target, CHARGE, "charge", CHARGE_WARN, CHARGE_LENGTH, 1.6, 0.75, () -> SoundEvents.IRON_GOLEM_ATTACK);
+            charge(target, CHARGE, "charge", CHARGE_WARN, CHARGE_LENGTH, 1.6, 0.75, () -> jp.revati.skyabyss.registry.SeSounds.IRON_GOLEM_ATTACK.get());
             return;
         }
         if (hp() < 0.6f && tickCount - lastShards > 260) {
@@ -92,7 +92,7 @@ public class GeodeGolem extends DungeonBoss {
                     .floor(getY()).warn(POUND_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.8f, 0.7f);
+                        server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.8f, 0.7f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 1.1f);
@@ -125,7 +125,7 @@ public class GeodeGolem extends DungeonBoss {
         lastShards = tickCount;
         begin(target, "shards");
         cue("geode_golem", "shards", SHARDS_WARN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 2f, 0.6f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_RESONATE.get(), SoundSource.HOSTILE, 2f, 0.6f);
         List<Vec3> spots = new ArrayList<>();
         for (ServerPlayer p : server().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(24), this::canHit)) {
             spots.add(p.position());
@@ -139,7 +139,7 @@ public class GeodeGolem extends DungeonBoss {
                     .floor(getY()).warn(SHARDS_WARN).danger().owner(this).target(target)
                     .victims(this::canHit)
                     .onImpact(server -> {
-                        server.playSound(null, s.x, getY(), s.z, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.4f, 0.7f);
+                        server.playSound(null, s.x, getY(), s.z, jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.HOSTILE, 1.4f, 0.7f);
                     })
                     .onHit((server, player) -> player.hurt(attackSource(), damage() * 0.9f))
                     .start();

@@ -66,7 +66,7 @@ public final class BoxService {
             PacketDistributor.sendToPlayer(player, view(player));
             return;
         }
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CHEST_OPEN, SoundSource.PLAYERS, 0.5f, 1.3f);
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.CHEST_OPEN.get(), SoundSource.PLAYERS, 0.5f, 1.3f);
         List<ItemStack> gear = new ArrayList<>();
         List<List<ItemStack>> reels = new ArrayList<>();
         for (LootBoxes.Opened o : out) {
@@ -108,7 +108,7 @@ public final class BoxService {
         }
         int moved = jp.revati.skyabyss.pouch.Pouch.withdraw(player, item, all ? 999 : 1, true);
         if (moved > 0) {
-            player.playNotifySound(SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.PLAYERS, 0.6f, 1.0f);
+            player.playNotifySound(jp.revati.skyabyss.registry.SeSounds.BUNDLE_REMOVE_ONE.get(), SoundSource.PLAYERS, 0.6f, 1.0f);
             jp.revati.skyabyss.notice.Notice.hint(player, "skyabyss_box.pouch.taken", new ItemStack(item).getHoverName(), moved);
         } else if (jp.revati.skyabyss.pouch.Pouch.count(player, item) > 0) {
             jp.revati.skyabyss.notice.Notice.warn(player, "skyabyss_box.pouch.full");

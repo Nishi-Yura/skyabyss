@@ -86,8 +86,8 @@ public class LanternCharmItem extends Item implements ModGear, Accessory {
                     0, Math.cos(a), 0.05, Math.sin(a), 0.25);
         }
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), player.getX(), player.getY() + 1.6, player.getZ(), 24, 0.3, 0.4, 0.3, 0.05);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8f, 1.2f);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.5f, 1.6f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.PLAYERS, 0.8f, 1.2f);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE.get(), SoundSource.PLAYERS, 0.5f, 1.6f);
         player.getCooldowns().addCooldown(this, AbyssGear.CHARM_COOLDOWN);
         return true;
     }

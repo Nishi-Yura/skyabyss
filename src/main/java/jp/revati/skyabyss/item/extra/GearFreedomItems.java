@@ -50,7 +50,7 @@ public final class GearFreedomItems {
             if (!level.isClientSide && player instanceof net.minecraft.server.level.ServerPlayer sp) {
                 stack.shrink(Powder.COMBINE);
                 jp.revati.skyabyss.quest.Quests.give(sp, Powder.withTier(new ItemStack(this), t + 1));
-                level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 0.8f + 0.2f * t);
+                level.playSound(null, player.blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), net.minecraft.sounds.SoundSource.PLAYERS, 0.8f, 0.8f + 0.2f * t);
                 jp.revati.skyabyss.notice.Notice.hint(player, "message.skyabyss.powder.combined", getName(Powder.withTier(new ItemStack(this), t + 1)));
             }
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

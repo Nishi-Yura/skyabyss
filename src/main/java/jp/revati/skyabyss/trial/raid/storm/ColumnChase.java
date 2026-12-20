@@ -249,7 +249,7 @@ public final class ColumnChase extends RaidRoom {
             StormRoomDeco.exitLit(ctx, true);
         }
         BlockPos at = ctx.origin().offset(keyRel[i][0], 2, keyRel[i][1]);
-        ctx.level().playSound(null, at, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1.3f, 0.6f + 0.25f * count);
+        ctx.level().playSound(null, at, jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), SoundSource.PLAYERS, 1.3f, 0.6f + 0.25f * count);
         ctx.level().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 24, 0.3, 0.6, 0.3, 0.08);
         if (!isComplete()) {
             ctx.say(Component.translatable("message.skyabyss.raid.SR4.key", count, KEYS));
@@ -265,7 +265,7 @@ public final class ColumnChase extends RaidRoom {
         int gen = generation;
         Telegraph t = Telegraph.in(level, TelegraphShape.line(ax, az, ang, BEAM_LENGTH, BEAM_HALF)).prop(PropFx.along("lightning").size(0.6f))
                 .floor(ctx.origin().getY() + 1).warn(WARN).danger()
-                .startSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.5f, 1.7f)
+                .startSound(jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_THUNDER.get(), 0.5f, 1.7f)
                 .onImpact(lvl -> {
                     if (gen != generation) {
                         return;
@@ -288,7 +288,7 @@ public final class ColumnChase extends RaidRoom {
     private void effects(ServerLevel level, RaidCtx ctx) {
         double y0 = ctx.origin().getY() + 1;
         if (age % 12 == 0) {
-            level.playSound(null, BlockPos.containing(colX, y0, colZ), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 0.25f, 2.0f);
+            level.playSound(null, BlockPos.containing(colX, y0, colZ), jp.revati.skyabyss.registry.SeSounds.LIGHTNING_BOLT_IMPACT.get(), SoundSource.HOSTILE, 0.25f, 2.0f);
         }
     }
 

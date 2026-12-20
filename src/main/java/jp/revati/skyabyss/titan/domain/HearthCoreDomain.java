@@ -53,7 +53,7 @@ public final class HearthCoreDomain extends HeartDomain {
 
     @Override
     protected void onDeclare(ServerLevel level) {
-        level.playSound(null, cx, floorY + 3, cz, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 3f, 0.5f);
+        level.playSound(null, cx, floorY + 3, cz, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.HOSTILE, 3f, 0.5f);
     }
 
     @Override
@@ -109,7 +109,7 @@ public final class HearthCoreDomain extends HeartDomain {
         tg(level, shape, WARN).look(jp.revati.skyabyss.combat.AttackLook.DOMAIN_HEARTH_HEAT)
                 .active(ACTIVE).repeatEvery(REPEAT)
                 .onImpact(s -> {
-                    s.playSound(null, cx, floorY, cz, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 0.9f, 0.7f);
+                    s.playSound(null, cx, floorY, cz, jp.revati.skyabyss.registry.SeSounds.BLAZE_SHOOT.get(), SoundSource.HOSTILE, 0.9f, 0.7f);
                 })
                 .onHit((s, p) -> {
                     striker.accept(p, DAMAGE);
@@ -128,7 +128,7 @@ public final class HearthCoreDomain extends HeartDomain {
 
     @Override
     protected void onEnd(ServerLevel level, boolean shattered) {
-        level.playSound(null, cx, floorY + 2, cz, shattered ? SoundEvents.GENERIC_EXPLODE.value() : SoundEvents.FIRE_EXTINGUISH,
+        level.playSound(null, cx, floorY + 2, cz, shattered ? jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value() : jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(),
                 SoundSource.HOSTILE, shattered ? 1.8f : 2.5f, shattered ? 0.8f : 0.7f);
     }
 
@@ -176,14 +176,14 @@ public final class HearthCoreDomain extends HeartDomain {
                 n.state = Math.min(quench(), n.state + Math.min(near, 3));
                 if (t % 5 == 0) {
                     burst(level, n, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.STONE, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), 6, 0.4, 0.05);
-                    tone(level, n.pos, SoundEvents.FIRE_EXTINGUISH, 0.6f, 1.2f);
+                    tone(level, n.pos, jp.revati.skyabyss.registry.SeSounds.FIRE_EXTINGUISH.get(), 0.6f, 1.2f);
                 }
                 if (n.state >= quench()) {
                     n.done = true;
                     n.flash = 14;
                     n.flashRgb = 0x66E08A;
                     burst(level, n, jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.EMBER, jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), 30, 0.6, 0.1);
-                    tone(level, n.pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, 2.5f, 0.8f);
+                    tone(level, n.pos, jp.revati.skyabyss.registry.SeSounds.GENERIC_EXTINGUISH_FIRE.get(), 2.5f, 0.8f);
                     tell(level, "message.skyabyss.domain.hearth_core.step", solvedCount(), NODES);
                 }
             } else if (n.state > 0 && t % 6 == 0) {
@@ -221,7 +221,7 @@ public final class HearthCoreDomain extends HeartDomain {
     @Override
     protected boolean strike(ServerLevel level, Node node, ServerPlayer player) {
         tell(level, "message.skyabyss.domain.hearth_core.hint");
-        tone(level, node.pos, SoundEvents.FIRE_AMBIENT, 1.0f, 0.8f);
+        tone(level, node.pos, jp.revati.skyabyss.registry.SeSounds.FIRE_AMBIENT.get(), 1.0f, 0.8f);
         return true;
     }
 

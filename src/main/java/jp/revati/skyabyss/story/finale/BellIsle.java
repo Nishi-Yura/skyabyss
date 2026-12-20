@@ -84,7 +84,7 @@ public final class BellIsle {
     // ---------------------------------------------------------------- 鐘
     public static void ring(ServerLevel level, BlockPos bell) {
         RUNG.put(bell.immutable(), level.getGameTime() + RING_TICKS);
-        level.playSound(null, bell, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1.6f, 0.9f);
+        level.playSound(null, bell, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.BLOCKS, 1.6f, 0.9f);
         level.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), bell.getX() + 0.5, bell.getY() + 0.5, bell.getZ() + 0.5, 24, 1.5, 0.6, 1.5, 0.03);
         update(level);
     }
@@ -99,7 +99,7 @@ public final class BellIsle {
             }
         }
         if (n > 0) {
-            level.playSound(null, at, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.4f, 0.5f);
+            level.playSound(null, at, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 1.4f, 0.5f);
             update(level);
         }
         return n;
@@ -223,7 +223,7 @@ public final class BellIsle {
                 return;
             }
             BlockPos to = mark("arena_entry");
-            level.playSound(null, pos, SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 1.4f, 0.6f);
+            level.playSound(null, pos, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.BLOCKS, 1.4f, 0.6f);
             p.teleportTo(level, to.getX() + 0.5, to.getY(), to.getZ() + 0.5, 180f, 0f);
             Quests.signal(p, "finale_bell_door");
             BellArena.arrive(level, p);

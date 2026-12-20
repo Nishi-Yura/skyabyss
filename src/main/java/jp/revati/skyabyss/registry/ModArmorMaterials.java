@@ -29,7 +29,7 @@ public final class ModArmorMaterials {
                     ArmorItem.Type.BOOTS, 3,
                     ArmorItem.Type.BODY, 8)),
             12,
-            SoundEvents.ARMOR_EQUIP_IRON,
+            jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_IRON,
             () -> Ingredient.of(Items.BONE_BLOCK),
             List.of(new ArmorMaterial.Layer(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "stone_whale"))),
             2.0f,

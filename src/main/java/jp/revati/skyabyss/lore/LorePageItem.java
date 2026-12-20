@@ -79,7 +79,7 @@ public class LorePageItem extends Item implements jp.revati.skyabyss.pouch.Pouch
         LoreEntry picked = choices.get(server.getRandom().nextInt(choices.size()));
         Lore.unlock(server, picked.id(), true);
         Notice.narrate(server, "message.skyabyss.lore.page_read");
-        server.level().playSound(null, server.getX(), server.getY(), server.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8f, 0.9f);
+        server.level().playSound(null, server.getX(), server.getY(), server.getZ(), jp.revati.skyabyss.registry.SeSounds.BOOK_PAGE_TURN.get(), SoundSource.PLAYERS, 0.8f, 0.9f);
         consumeOne.run();
         jp.revati.skyabyss.tutorial.TutorialHints.done(server, jp.revati.skyabyss.tutorial.TutorialHints.LORE_PAGE);
         return true;

@@ -78,7 +78,7 @@ public final class FounderItems {
             if (!level.isClientSide && player instanceof ServerPlayer sp) {
                 boolean on = !wearing(sp);
                 setWearing(sp, on);
-                level.playSound(null, sp.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1f, on ? 1.0f : 0.8f);
+                level.playSound(null, sp.blockPosition(), jp.revati.skyabyss.registry.SeSounds.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1f, on ? 1.0f : 0.8f);
                 Notice.hint(sp, on ? "message.skyabyss.founder.shawl_on" : "message.skyabyss.founder.shawl_off");
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -113,15 +113,15 @@ public final class FounderItems {
 
     // 小鐘の一打ち。都の中なら、遠くの大鐘楼 (月への門の上) が遅れて一度応える
     public static boolean ring(ServerPlayer p) {
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.PLAYERS, 1.0f, 1.7f);
-        p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.6f, 1.2f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.PLAYERS, 1.0f, 1.7f);
+        p.serverLevel().playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), SoundSource.PLAYERS, 0.6f, 1.2f);
         BlockPos tower = jp.revati.skyabyss.story.ch6.MoonGate.gatePos(p.server);
         boolean capital = tower != null && p.level().dimension() == Level.OVERWORLD && tower.distSqr(p.blockPosition()) <= 200.0 * 200.0;
         if (capital) {
             Tasks.later(30, () -> {
                 if (!p.hasDisconnected()) {
-                    p.serverLevel().playSound(null, tower.above(6), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 8.0f, 0.5f);
-                    p.serverLevel().playSound(null, tower.above(6), SoundEvents.BELL_RESONATE, SoundSource.BLOCKS, 4.0f, 0.5f);
+                    p.serverLevel().playSound(null, tower.above(6), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.BLOCKS, 8.0f, 0.5f);
+                    p.serverLevel().playSound(null, tower.above(6), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.BLOCKS, 4.0f, 0.5f);
                 }
             });
         }

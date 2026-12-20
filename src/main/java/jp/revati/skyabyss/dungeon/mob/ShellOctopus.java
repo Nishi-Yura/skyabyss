@@ -69,7 +69,7 @@ public class ShellOctopus extends DungeonBoss {
     private int lastWhirl = -200;
 
     public ShellOctopus(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "shell_octopus", () -> SoundEvents.SQUID_AMBIENT, () -> SoundEvents.SQUID_HURT, () -> SoundEvents.ELDER_GUARDIAN_DEATH,
+        super(type, level, "shell_octopus", () -> jp.revati.skyabyss.registry.SeSounds.SQUID_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.SQUID_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.ELDER_GUARDIAN_DEATH.get(),
                 "slam", "slam3", "sweep", "whirl", "ink", "grab", "plunge", "unplunge", "withdraw", "unwithdraw", "intro", "scream", "hurt", "death", "notice", "fidget");
         body.reserveIds(this::setId);
     }
@@ -138,7 +138,7 @@ public class ShellOctopus extends DungeonBoss {
             if (left < arms()) {
                 entityData.set(ARMS, left);
                 server().sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SHARD), getX(), getY() + 1.2, getZ(), 24, 1.2, 0.6, 1.2, 0.05);
-                server().playSound(null, getX(), getY(), getZ(), SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 1.6f, 0.5f);
+                server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SLIME_SQUISH.get(), SoundSource.HOSTILE, 1.6f, 0.5f);
                 for (ServerPlayer p : server().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(32), ServerPlayer::isAlive)) {
                     Notice.hint(p, "message.skyabyss.dungeon.octopus_arm", arms());
                 }
@@ -155,7 +155,7 @@ public class ShellOctopus extends DungeonBoss {
             move = WITHDRAW;
             begin(target, "withdraw");
             cue("shell_octopus", "withdraw", 20);
-            server().playSound(null, getX(), getY(), getZ(), SoundEvents.SHULKER_CLOSE, SoundSource.HOSTILE, 2f, 0.5f);
+            server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHULKER_CLOSE.get(), SoundSource.HOSTILE, 2f, 0.5f);
             return;
         }
         if (tickCount - lastPlunge > (phase2 ? 280 : 380) && distance > 5) {
@@ -233,7 +233,7 @@ public class ShellOctopus extends DungeonBoss {
         Telegraph.in(server(), TelegraphShape.line(getX(), getZ(), Telegraph.angleOf(f), GRAB_LENGTH, 1.3))
                 .floor(getY()).warn(GRAB_WARN).danger().owner(this).target(target)
                 .victims(this::canHit)
-                .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), SoundEvents.SLIME_ATTACK, SoundSource.HOSTILE, 1.8f, 0.5f))
+                .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SLIME_ATTACK.get(), SoundSource.HOSTILE, 1.8f, 0.5f))
                 .onHit((server, player) -> {
                     player.hurt(attackSource(), damage() * 0.5f);
                     Vec3 front = position().add(f.scale(3.2));
@@ -251,7 +251,7 @@ public class ShellOctopus extends DungeonBoss {
         lastPlunge = tickCount;
         begin(target, "plunge");
         cue("shell_octopus", "plunge", PLUNGE_DOWN + PLUNGE_WARN);
-        server().playSound(null, getX(), getY(), getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 1.4f, 0.6f);
+        server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.ELDER_GUARDIAN_CURSE.get(), SoundSource.HOSTILE, 1.4f, 0.6f);
     }
 
     private void tentacles(LivingEntity target) {
@@ -262,7 +262,7 @@ public class ShellOctopus extends DungeonBoss {
                     .victims(this::canHit)
                     .onImpact(server -> {
                         jp.revati.skyabyss.combat.prop.AttackProps.rise(server, "tentacle", this, s, random.nextFloat() * 360f, 1.0f, 16);
-                        server.playSound(null, s.x, s.y, s.z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 1.4f, 0.5f);
+                        server.playSound(null, s.x, s.y, s.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.HOSTILE, 1.4f, 0.5f);
                     })
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 0.8f);
@@ -301,7 +301,7 @@ public class ShellOctopus extends DungeonBoss {
                 .victims(this::canHit)
                 .onImpact(server -> {
                     Vec3 tip = position().add(Math.cos(angle) * SLAM_LENGTH * 0.7, 0, Math.sin(angle) * SLAM_LENGTH * 0.7);
-                    server.playSound(null, tip.x, getY(), tip.z, SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 1.6f, 0.6f);
+                    server.playSound(null, tip.x, getY(), tip.z, jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.HOSTILE, 1.6f, 0.6f);
                 })
                 .onHit((server, player) -> player.hurt(attackSource(), damage() * k))
                 .start();
@@ -336,7 +336,7 @@ public class ShellOctopus extends DungeonBoss {
             Telegraph.in(server(), TelegraphShape.cone(getX(), getZ(), Telegraph.angleOf(f), 5.5, Math.toRadians(70)))
                     .floor(getY()).warn(GRAB_BITE - GRAB_WARN).danger().owner(this).target(t)
                     .victims(this::canHit)
-                    .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.HOSTILE, 1.8f, 0.5f))
+                    .onImpact(server -> server.playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.EVOKER_FANGS_ATTACK.get(), SoundSource.HOSTILE, 1.8f, 0.5f))
                     .onHit((server, player) -> {
                         player.hurt(attackSource(), damage() * 1.4f);
                         player.knockback(1.0, -f.x, -f.z);
@@ -349,7 +349,7 @@ public class ShellOctopus extends DungeonBoss {
                 tentacles(t);
             }
             if (tick == PLUNGE_DOWN) {
-                server().playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_SPLASH, SoundSource.HOSTILE, 2f, 0.4f);
+                server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.GENERIC_SPLASH.get(), SoundSource.HOSTILE, 2f, 0.4f);
             }
             if (tick == PLUNGE_TICKS - 16) {
                 playAction("unplunge");
@@ -392,7 +392,7 @@ public class ShellOctopus extends DungeonBoss {
             }
             if (tick == WITHDRAW_TICKS - 16) {
                 playAction("unwithdraw");
-                server().playSound(null, getX(), getY(), getZ(), SoundEvents.SHULKER_OPEN, SoundSource.HOSTILE, 2f, 0.5f);
+                server().playSound(null, getX(), getY(), getZ(), jp.revati.skyabyss.registry.SeSounds.SHULKER_OPEN.get(), SoundSource.HOSTILE, 2f, 0.5f);
             }
         }
     }

@@ -487,7 +487,7 @@ public final class IslandTrail {
             Crossing c = e.getValue();
             c.boat().setDeltaMovement(Vec3.ZERO);
             if (now - c.start() == 240) {
-                over.playSound(null, c.boat().blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.AMBIENT, 1.4f, 0.7f);
+                over.playSound(null, c.boat().blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.AMBIENT, 1.4f, 0.7f);
             }
         }
     }

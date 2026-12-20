@@ -120,7 +120,7 @@ public final class CapitalDoors {
                     }
                 }
             }
-            level.playSound(null, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1f, 0.7f);
+            level.playSound(null, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, jp.revati.skyabyss.registry.SeSounds.IRON_DOOR_OPEN.get(), SoundSource.BLOCKS, 1f, 0.7f);
         }
         BlockPos sign = e.extra("sign_" + f.id());
         if (sign != null && level.isLoaded(sign) && level.getBlockState(sign).is(ModBlocks.TABLET.get())) {

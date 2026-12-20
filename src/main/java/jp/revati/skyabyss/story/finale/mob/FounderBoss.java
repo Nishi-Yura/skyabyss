@@ -252,7 +252,7 @@ public class FounderBoss extends CloudMob {
             AbyssBossBars.roar(bar, true);
             roarFor = ROAR_TICKS;
             playAction("call");
-            sl.playSound(null, blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 2.0f, 0.6f);
+            sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.HOSTILE, 2.0f, 0.6f);
             for (ServerPlayer p : FounderArena.present(sl)) {
                 Notice.narrate(p, "message.skyabyss.founder.phase" + (phase + 1));
             }
@@ -274,7 +274,7 @@ public class FounderBoss extends CloudMob {
         }
         // 歩くときの腰の小鐘 (本物だけが鳴らす。ななつの見分け)
         if (tickCount % 16 == 0 && getDeltaMovement().horizontalDistanceSqr() > 0.001) {
-            sl.playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 0.5f, 1.9f);
+            sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 0.5f, 1.9f);
             sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + 1.0, getZ(), 1, 0.2, 0.1, 0.2, 0);
         }
         effects(sl);
@@ -282,8 +282,8 @@ public class FounderBoss extends CloudMob {
 
     void toll(ServerLevel sl) {
         BlockPos c = FounderArena.mark("clapper");
-        sl.playSound(null, c, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.0f, 0.5f);
-        sl.playSound(null, c, SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 1.4f, 0.5f);
+        sl.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 3.0f, 0.5f);
+        sl.playSound(null, c, jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.HOSTILE, 1.4f, 0.5f);
         double a = random.nextDouble() * Math.PI * 2;
         BlockPos ce = FounderArena.mark("center");
         sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), ce.getX() + 0.5 + Math.cos(a) * 15, ce.getY() + 9, ce.getZ() + 0.5 + Math.sin(a) * 15, 24, 0.6, 2.5, 0.6, 0.02);
@@ -331,7 +331,7 @@ public class FounderBoss extends CloudMob {
     void counter(ServerPlayer by) {
         listening = 0;
         playAction("counter");
-        level().playSound(null, blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.6f, 1.6f);
+        level().playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 1.6f, 1.6f);
         if (by.distanceTo(this) <= 9) {
             Vec3 d = by.position().subtract(position()).normalize();
             if (by.distanceTo(this) > 3) {
@@ -377,14 +377,14 @@ public class FounderBoss extends CloudMob {
             for (ServerPlayer p : FounderArena.present(sl)) {
                 Notice.narrate(p, "message.skyabyss.founder.end" + line);
             }
-            sl.playSound(null, blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.2f, 0.8f + line * 0.15f);
+            sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 1.2f, 0.8f + line * 0.15f);
         }
         if (finalFor % 4 == 0) {
             sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + 1.2, getZ(), 4, 0.4, 0.8, 0.4, 0);
         }
         if (finalFor >= FINAL_TICKS) {
             sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + 1.2, getZ(), 24, 0.6, 1.2, 0.6, 0.08);
-            sl.playSound(null, blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.HOSTILE, 2.5f, 1.2f);
+            sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.BELL_RESONATE.get(), SoundSource.HOSTILE, 2.5f, 1.2f);
             FounderArena.defeated(sl, this);
             discard();
         }
@@ -423,7 +423,7 @@ public class FounderBoss extends CloudMob {
     void shatterEcho(ServerPlayer by) {
         ServerLevel sl = (ServerLevel) level();
         sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), getX(), getY() + 1.2, getZ(), 24, 0.4, 0.9, 0.4, 0.1);
-        sl.playSound(null, blockPosition(), SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.HOSTILE, 1.6f, 0.7f);
+        sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.AMETHYST_CLUSTER_BREAK.get(), SoundSource.HOSTILE, 1.6f, 0.7f);
         strike(by, dmg(1.0));
         by.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 3));
         by.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 60, 0));
@@ -521,7 +521,7 @@ public class FounderBoss extends CloudMob {
                 sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), c.x, c.y + 0.3, c.z, 1, 0, 0, 0, 0);
             }
             if (pulseT <= 60 && k == 0 && pulseT > 0) {
-                sl.playSound(null, ce, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 3.0f, 0.7f);
+                sl.playSound(null, ce, jp.revati.skyabyss.registry.SeSounds.WARDEN_HEARTBEAT.get(), SoundSource.HOSTILE, 3.0f, 0.7f);
                 // 技の形: 鼓動のたびに床から光の柱が輪になって跳ねる
                 for (int i = 0; i < 10; i++) {
                     double a = i / 10.0 * Math.PI * 2 + pulseT * 0.3;
@@ -664,7 +664,7 @@ public class FounderBoss extends CloudMob {
             if (m.equals("listen")) {
                 listening = LISTEN_TICKS;
                 listenIn = LISTEN_EVERY;
-                level().playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 0.8f, 2.0f);
+                level().playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_BELL.value(), SoundSource.HOSTILE, 0.8f, 2.0f);
             }
         }
 
@@ -704,7 +704,7 @@ public class FounderBoss extends CloudMob {
             }
             BlockPos m = FounderArena.mark("verse_" + v);
             sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), m.getX() + 0.5, m.getY() + 0.3, m.getZ() + 0.5, 24, 0.6, 0.6, 0.6, 0);
-            sl.playSound(null, blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.HOSTILE, 1.4f, 0.6f + v * 0.1f);
+            sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.NOTE_BLOCK_CHIME.value(), SoundSource.HOSTILE, 1.4f, 0.6f + v * 0.1f);
         }
 
         // 背の効果で済む行 (重ねの片方)
@@ -807,7 +807,7 @@ public class FounderBoss extends CloudMob {
             }
             if (t == 11 || t == 26 || t == 49) {
                 lineHit(sl, 4.4, 0.9, 1.0);
-                sl.playSound(null, blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.HOSTILE, 1.0f, 1.3f);
+                sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.TRIDENT_THROW.value(), SoundSource.HOSTILE, 1.0f, 1.3f);
                 plume(sl, getX() + dir.x * 4.4, getY(), getZ() + dir.z * 4.4, 1.2);
             }
             if (t >= 58) {
@@ -824,7 +824,7 @@ public class FounderBoss extends CloudMob {
                 }
             }
             if (t == 17) {
-                sl.playSound(null, blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.4f, 0.7f);
+                sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), SoundSource.HOSTILE, 1.4f, 0.7f);
                 plume(sl, getX() + dir.x * 2.5, getY(), getZ() + dir.z * 2.5, 3.0);
                 sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX() + dir.x * 2, getY() + 1.2, getZ() + dir.z * 2, 3, 1.2, 0.2, 1.2, 0);
                 for (ServerPlayer p : FounderArena.present(sl)) {
@@ -906,7 +906,7 @@ public class FounderBoss extends CloudMob {
                     sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.SMOKE), getX() + Math.cos(a) * r, getY() + 1.6, getZ() + Math.sin(a) * r, 1, 0, 0, 0, 0);
                 }
                 if (t == 24) {
-                    sl.playSound(null, blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2.0f, 0.5f);
+                    sl.playSound(null, blockPosition(), jp.revati.skyabyss.registry.SeSounds.PLAYER_ATTACK_SWEEP.get(), SoundSource.HOSTILE, 2.0f, 0.5f);
                     plume(sl, getX(), getY(), getZ(), 4.0);
                     // 技の形: 頭の高さを風の刃が輪になって外へ飛ぶ (しゃがめば下をくぐる)
                     int fly = (int) Math.ceil((ARENA_R + 2) / 1.6);
@@ -954,7 +954,7 @@ public class FounderBoss extends CloudMob {
             if (t == 42) {
                 // 技の形: 舌の上から光の柱が立つ (見上げた人を灼く閃光)
                 jp.revati.skyabyss.combat.prop.AttackProps.rise(sl, "light_pillar", FounderBoss.this, top, 0f, 1.2f, 10);
-                sl.playSound(null, cl, SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.0f, 1.4f);
+                sl.playSound(null, cl, jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), SoundSource.HOSTILE, 3.0f, 1.4f);
                 plume(sl, cl.getX() + 0.5, cl.getY(), cl.getZ() + 0.5, 3.5);
                 sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), top.x, top.y + 2, top.z, 1, 0, 0, 0, 0);
                 for (ServerPlayer p : FounderArena.present(sl)) {
@@ -1008,7 +1008,7 @@ public class FounderBoss extends CloudMob {
                 return;
             }
             if (t == 40) {
-                sl.playSound(null, BlockPos.containing(aim), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 1.6f);
+                sl.playSound(null, BlockPos.containing(aim), jp.revati.skyabyss.registry.SeSounds.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0f, 1.6f);
                 plume(sl, aim.x, aim.y, aim.z, 4.5);
                 sl.sendParticles(fx(jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), aim.x, aim.y + 0.5, aim.z, 24, 2.0, 0.4, 2.0, 0.1);
                 for (ServerPlayer p : FounderArena.present(sl)) {

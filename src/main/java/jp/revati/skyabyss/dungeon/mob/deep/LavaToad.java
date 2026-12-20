@@ -30,7 +30,7 @@ public class LavaToad extends DungeonBoss {
     private int lastErupt = -80;
 
     public LavaToad(EntityType<? extends Monster> type, Level level) {
-        super(type, level, "lava_toad", () -> SoundEvents.FROG_AMBIENT, () -> SoundEvents.FROG_HURT, () -> SoundEvents.FROG_DEATH,
+        super(type, level, "lava_toad", () -> jp.revati.skyabyss.registry.SeSounds.FROG_AMBIENT.get(), () -> jp.revati.skyabyss.registry.SeSounds.FROG_HURT.get(), () -> jp.revati.skyabyss.registry.SeSounds.FROG_DEATH.get(),
                 "hop", "erupt", "tongue", "intro", "scream", "hurt", "death", "notice", "fidget");
     }
 
