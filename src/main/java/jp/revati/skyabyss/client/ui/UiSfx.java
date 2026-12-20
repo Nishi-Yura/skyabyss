@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 
-// 画面の音 (tools/gen/lumina の ui_*)。自分で音を鳴らしていなかった画面に、開け閉め・押し・欄・輪の音をまとめて付ける。
+// 画面の音 (tools/gen/lumina の ui_*)。自分で音を鳴らしていなかった画面に、開け閉め・押しの音 (欄の出し入れ・輪を回す音は、くり返すので鳴らさない)をまとめて付ける。
 // 画面ごとの音 (店・町の案内などが自分で鳴らす音) はそのまま。Mod の画面のバニラのボタンの「カチ」も Mod の音にする
 @EventBusSubscriber(modid = SkyAbyss.MODID, value = Dist.CLIENT)
 public final class UiSfx {
@@ -59,17 +59,9 @@ public final class UiSfx {
         if (!quiet(s) || !event.wasClickHandled()) {
             return;
         }
-        if (s instanceof AbstractContainerScreen<?>) {
-            play(MobSounds.UI_SLOT.get(), 0.95f + 0.1f * java.util.concurrent.ThreadLocalRandom.current().nextFloat(), 0.45f);
-        } else {
+        // 欄の出し入れは何度もくり返すので鳴らさない (ボタンの押しだけ)
+        if (!(s instanceof AbstractContainerScreen<?>)) {
             play(MobSounds.UI_CLICK.get(), 1.0f, 0.5f);
-        }
-    }
-
-    @SubscribeEvent
-    static void onScroll(ScreenEvent.MouseScrolled.Post event) {
-        if (quiet(event.getScreen()) && WHEELS.contains(event.getScreen().getClass().getSimpleName())) {
-            play(MobSounds.UI_WHEEL.get(), 1.0f, 0.45f);
         }
     }
 
