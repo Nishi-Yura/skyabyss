@@ -218,7 +218,7 @@ public final class MiniDungeons {
         for (ServerPlayer p : who) {
             if (Dungeons.real(p)) {
                 Notice.place(p, Component.translatable("message.skyabyss.dungeon.clear_title"), Component.translatable(run.dungeon.nameKey()));
-                p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.MASTER, 1f, 1f);
+                p.playNotifySound(jp.revati.skyabyss.registry.CueSounds.DUNGEON_CLEAR.get(), SoundSource.MASTER, 0.9f, 1.1f);
                 Notice.hint(p, "message.skyabyss.dungeon.exit_hint");
             }
             jp.revati.skyabyss.quest.Quests.signal(p, "mini:" + run.dungeon.id);

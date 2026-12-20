@@ -337,6 +337,8 @@ python tools/structure/check.py run/shots/dump_backs/dumps/titan_back.sbd --out 
 - 決まり: 音を作る元は lumina の音の約款（ゲームに入れて配るのは可、音だけを素材集として配るのは不可。クレジットは不要）。録音はすべて CC0 (`sources/recordings.json`)。大きさは元の音に合わせる（小さい音は元から小さい）。バニラの代わりはコードでよく鳴るもの (5 か所以上) に 2〜3 通り、音階で鳴らすもの (紫水晶・鐘・音符・経験値) は 1 本。
 - コードの `SoundEvents.X` は `registry/SeSounds.X` に置きかえ済み (`wire_vanilla.py`。新しくバニラの音を使ったら targets.json に足して build → wire を流す)。土地 (biome) の JSON の `"minecraft:ambient.*"` も build が拾い、`skyabyss:se.ambient_*` に書きかえ済み。見張り・雲の目の場面の消音は `se.` の音もバニラ扱いで消す。
 - 出来事を足す: `add_events.py` の EVENTS に名前と字幕を書いて流す (sounds.json・字幕・`MobSounds.java` へ) → se_map.py に PROFILES か SPECIAL を足す → build。画面の音は `client/ui/UiSfx`（音のなかった画面の開け閉め・押し・欄・輪をまとめて。画面を足したら QUIET に名前を足す）、ブロックの音は `registry/ModSoundTypes`（`SoundType.X` の代わり）。
+- ありきたりの音を使わない (12/21): 録音のない合成だけの素材と、動画の転換・見出しの決まった音 (title-rise・panel-reveal・whip-cut など) は `se_map.REPLACE`/`CLICHE` で録音の素材に置きかえる (役ごとの組 POOLS から出来事の名前で選ぶ)。`LUMINA_STRICT=1` で流すと合成の素材が残っていれば止まる。合図・音階の音 (頼み・成長・音符ブロック・鐘・ビーコン) は spec の `notes` で楽器 (GeneralUser GS) を重ねる。敵は `TEXTURE` で材質・属性の手ざわりの層と、名前から決まる高さ・速さの違いを足す。鼓動は和太鼓の二打。
+- 新しい曲・合図を足す (12/22): 曲は `tools/gen/music/track_<id>.py` → `build_all.py <id>` → `lumina/music_beds.py <lumina> <id>` (BEDS に敷きを足す) → `MusicTracks.ALL` と `sounds.json` の `music.<id>`。夜の曲は `track_<id>_night.py` で `night.make("<昼の id>", 声, scale)` (昼の和音と旋律を借りる)。合図は `se_map` の SPECIAL に `cue_*` → `sounds.json` と `targets.json` (長さの目安) → `build.py <lumina> --only skyabyss:cue_` → `registry/CueSounds`。
 - BGM: lumina-sfx に楽器はないので、曲は今までどおり楽譜 (`tools/gen/music/track_*.py`) から作り、土地の空気 (風・波・火・虫・鳥) をループの層として敷く。`python -I tools/gen/lumina/music_beds.py <置き場> [<曲> ...]`（曲ごとの層と大きさは `BEDS`）。
 
 ## 場面の台詞の声 (`tools/gen/sound/gen_cinematic_voice.py`)

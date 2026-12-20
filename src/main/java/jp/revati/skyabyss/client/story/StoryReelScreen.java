@@ -39,6 +39,11 @@ public class StoryReelScreen extends Screen {
     private boolean finished;
     private int lastChars;
 
+    // 紙芝居の名前 (BGM の選び方が見る。MusicDirector)
+    public String reelId() {
+        return reel.id();
+    }
+
     public StoryReelScreen(Reel reel) {
         super(Component.empty());
         this.reel = reel;

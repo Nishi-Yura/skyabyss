@@ -4813,6 +4813,9 @@
       },
       {
         "name": "skyabyss:se/vanilla/bone_block_break_2"
+      },
+      {
+        "name": "skyabyss:se/vanilla/bone_block_break_3"
       }
     ],
     "subtitle": "subtitles.block.generic.break"
@@ -7323,5 +7326,209 @@
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "music.slumber": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/slumber",
+        "stream": true
+      }
+    ]
+  },
+  "boss_clear": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/boss_clear_1"
+      }
+    ]
+  },
+  "player_fall": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/player_fall_1"
+      }
+    ]
+  },
+  "music.tale": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/tale",
+        "stream": true
+      }
+    ]
+  },
+  "music.epilogue": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/epilogue",
+        "stream": true
+      }
+    ]
+  },
+  "music.awe": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/awe",
+        "stream": true
+      }
+    ]
+  },
+  "music.meadow_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/meadow_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.capital_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/capital_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.island_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/island_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.field_whale_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/field_whale_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.field_tide_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/field_tide_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.field_storm_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/field_storm_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.field_ember_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/field_ember_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.town_whale_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/town_whale_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.town_tide_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/town_tide_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.town_storm_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/town_storm_night",
+        "stream": true
+      }
+    ]
+  },
+  "music.town_ember_night": {
+    "sounds": [
+      {
+        "name": "skyabyss:music/town_ember_night",
+        "stream": true
+      }
+    ]
+  },
+  "cue_discover": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_discover_1"
+      }
+    ]
+  },
+  "cue_fish_rare": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_fish_rare_1"
+      }
+    ]
+  },
+  "cue_loot_epic": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_loot_epic_1"
+      }
+    ]
+  },
+  "cue_loot_heroic": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_loot_heroic_1"
+      }
+    ]
+  },
+  "cue_dungeon_clear": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_dungeon_clear_1"
+      }
+    ]
+  },
+  "cue_dungeon_exit": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_dungeon_exit_1"
+      }
+    ]
+  },
+  "cue_task_done": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_task_done_1"
+      }
+    ]
+  },
+  "cue_tour_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_tour_step_1"
+      }
+    ]
+  },
+  "cue_trial_go": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_trial_go_1"
+      }
+    ]
+  },
+  "cue_rebirth": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/cue_rebirth_1"
+      }
+    ]
   }
 }

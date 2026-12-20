@@ -551,7 +551,7 @@ public final class Circuits {
             if (run.bonus == CircuitRun.Bonus.TIME) {
                 Notice.gain(p, "message.skyabyss.circuit.time_bonus", TIME_BONUS / 1200);
             }
-            p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
+            p.playNotifySound(jp.revati.skyabyss.registry.CueSounds.TASK_DONE.get(), SoundSource.PLAYERS, 0.9f, 1.0f);
         }
         run.bonus = CircuitRun.Bonus.NONE;
         nextTask(level, run);

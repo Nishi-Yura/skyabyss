@@ -200,7 +200,7 @@ public class TrialBoardScreen extends Screen implements jp.revati.skyabyss.clien
                 }
                 goArmed = 0;
                 net.neoforged.neoforge.network.PacketDistributor.sendToServer(new TrialBoardNet.ShrineGo(data.titan()));
-                Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), 1.6f, 0.5f));
+                Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(jp.revati.skyabyss.registry.CueSounds.TRIAL_GO.get(), 1.0f, 0.8f));
                 onClose();
                 return true;
             }

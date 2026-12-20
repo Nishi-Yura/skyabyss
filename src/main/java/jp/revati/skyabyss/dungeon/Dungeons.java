@@ -448,7 +448,7 @@ public final class Dungeons {
         Coins.give(p, coins);
         Quests.give(p, new ItemStack(ModItems.socketShard(d.element).get(), mood == DungeonMood.SWARM ? 3 : 2));
         Notice.place(p, Component.translatable("message.skyabyss.dungeon.clear_title"), Component.translatable(d.nameKey()));
-        p.playNotifySound(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), SoundSource.MASTER, 1f, 1f);
+        p.playNotifySound(jp.revati.skyabyss.registry.CueSounds.DUNGEON_CLEAR.get(), SoundSource.MASTER, 1f, 1f);
         Notice.gainLog(p, "message.skyabyss.dungeon.reward", xp, coins);
         if (box) {
             BoxKind kind = BoxKind.rarity(boxTier(d, deep), (d.level - 1) / 10 + 1);
@@ -637,7 +637,7 @@ public final class Dungeons {
         }
         if (floor == run.dungeon.bossFloor() && f.bossDown && f.terrain.has("exit") && p.position().distanceTo(f.center("exit")) < 2.2) {
             MOVING.put(p.getUUID(), t + 60);
-            level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), SoundSource.PLAYERS, 0.6f, 1.4f);
+            level.playSound(null, p.blockPosition(), jp.revati.skyabyss.registry.CueSounds.DUNGEON_EXIT.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
             sendBack(p, run.dungeon);
             Notice.hint(p, "message.skyabyss.dungeon.returned", Component.translatable(run.dungeon.nameKey()));
         }

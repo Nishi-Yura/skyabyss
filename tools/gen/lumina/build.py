@@ -36,6 +36,7 @@ ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets")
 SR = 44100
 SKIP_NS = {"skyabyss_cinematic"}
 WORK = os.path.join(ROOT, "build", "lumina_se")
+STRICT = os.environ.get("LUMINA_STRICT") == "1"  # 1 なら録音のない素材があると止める
 REVIEW = os.path.join(ROOT, "docs", "review", "sound_lumina")
 
 
@@ -238,9 +239,11 @@ def plan(data, only):
         for v in range(n):
             TT = T + (1.0 if loop else 0)
             if vanilla:
-                spec = {"layers": vanilla_map.layers_for(name, v, TT), "macros": {}}
+                lv = vanilla_map.layers_for(name, v, TT)
+                spec = dict(lv, macros=lv.get("macros", {})) if isinstance(lv, dict) else {"layers": lv, "macros": {}}
             else:
                 spec, _, _ = se_map.spec_for(ns, key, v, TT)
+            spec = se_map.clean_spec(spec, "%s:%s:%d" % (ns, ev, v), rec["T"])
             spec = shift_spec(spec, semis + ((0, -1, 1)[v] if vanilla else 0))
             stem = ev[3:] if vanilla else ev
             sub = "vanilla" if vanilla else ns_short(ns)
@@ -302,6 +305,38 @@ def write_ogg(path, y, q=0.0):
         y = y * (0.93 / pk)
 
 
+_SF = []
+
+
+def add_notes(y, notes, db):
+    """楽器の音 (tools/gen/music の音源 GeneralUser GS) を重ねる。notes: [(役, MIDI の音, 始まり 秒, 長さ 秒, 強さ)]。
+    鐘・チェレスタ・ハープなどで、ゲームの動機 (都の鐘の 4 音・タイトルの上がり) を短く鳴らすのに使う"""
+    if not _SF:
+        sys.path.insert(0, os.path.join(ROOT, "tools", "gen", "music"))
+        import gm  # noqa
+        import arrange  # noqa
+        gm.use_soundfont()
+        _SF.append(arrange)
+    arrange = _SF[0]
+    parts = []
+    for role, m, t0, dur, vel in notes:
+        n = np.asarray(arrange.play(role, m, dur, vel), dtype=float)
+        if n.ndim == 2:
+            n = n.mean(axis=1)
+        parts.append((int(t0 * SR), n))
+    end = max(a + len(n) for a, n in parts)
+    z = np.zeros(end)
+    for a, n in parts:
+        z[a:a + len(n)] += n
+    ry = np.sqrt(np.mean(y ** 2)) + 1e-9
+    rz = np.sqrt(np.mean(z ** 2)) + 1e-9
+    z *= ry / rz * 10 ** (db / 20)
+    out = np.zeros(max(len(y), len(z)))
+    out[:len(y)] += y
+    out[:len(z)] += z
+    return out
+
+
 def check_ids(jobs, lumina):
     """id があるかを確かめ、一度きりの音 (ループでない) の durationSec を元の長さまでに詰める"""
     with open(os.path.join(lumina, "catalog.json"), encoding="utf-8") as f:
@@ -309,6 +344,12 @@ def check_ids(jobs, lumina):
     bad = sorted({lay["id"] for j in jobs for lay in j["spec"]["layers"]} - set(cat))
     if bad:
         sys.exit("lumina-sfx にない id: " + " ".join(bad))
+    # 録音のない (合成だけの) 素材は使わない (12/21。ありきたりの AI っぽい音になるため)
+    synth = sorted({lay["id"] for j in jobs for lay in j["spec"]["layers"] if not cat[lay["id"]].get("recording")})
+    if synth:
+        print("録音のない素材 %d 種: %s" % (len(synth), " ".join(synth[:12])))
+        if STRICT:
+            sys.exit("録音のない素材は使わない")
     for j in jobs:
         for lay in j["spec"]["layers"]:
             if lay["id"] == "mechanical-warning-bell-sharp-trip":
@@ -340,7 +381,11 @@ def main(argv):
     if dry:
         return
     os.makedirs(WORK, exist_ok=True)
-    jl = [dict(out=os.path.join(WORK, j["rel"].replace("/", "__") + ".wav"), seed=j["v"], spec=j["spec"]) for j in jobs]
+    jl = [dict(out=os.path.join(WORK, j["rel"].replace("/", "__") + ".wav"), seed=j["v"],
+               spec={k: v for k, v in j["spec"].items() if k not in ("notes", "notes_db")}) for j in jobs]
+    for x in jl:  # 前の回の書き出しが残っていると、作れなかった音に古い音を使ってしまう
+        if os.path.exists(x["out"]):
+            os.remove(x["out"])
     with open(os.path.join(WORK, "jobs.json"), "w", encoding="utf-8") as f:
         json.dump(jl, f)
     r = subprocess.run(["node", "--experimental-strip-types", "--disable-warning=ExperimentalWarning",
@@ -356,6 +401,8 @@ def main(argv):
         if not os.path.exists(jj["out"]):
             continue
         y = read_mono(jj["out"])
+        if j["spec"].get("notes"):
+            y = add_notes(y, j["spec"]["notes"], j["spec"].get("notes_db", 0.0))
         y = finish(y, j["T"], j["loop"], j["rms"])
         out = os.path.join(ASSETS, "skyabyss", "sounds", j["rel"] + ".ogg")
         write_ogg(out, y)

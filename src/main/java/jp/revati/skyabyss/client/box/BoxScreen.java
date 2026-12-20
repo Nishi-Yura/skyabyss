@@ -206,9 +206,9 @@ public class BoxScreen extends Screen implements jp.revati.skyabyss.client.ui.Te
         GearTier t = tier(gear);
         if (t.atLeast(GearTier.HEROIC)) {
             play(jp.revati.skyabyss.registry.SeSounds.BELL_BLOCK.get(), 0.8f, 1.0f);
-            play(jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get(), 0.7f, 1.0f);
+            play(jp.revati.skyabyss.registry.CueSounds.LOOT_HEROIC.get(), 0.9f, 1.0f);
         } else if (t.atLeast(GearTier.EPIC)) {
-            play(jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get(), 0.6f, 1.3f);
+            play(jp.revati.skyabyss.registry.CueSounds.LOOT_EPIC.get(), 0.8f, 1.0f);
         } else {
             play(jp.revati.skyabyss.registry.SeSounds.EXPERIENCE_ORB_PICKUP.get(), 0.6f, 1.1f);
         }

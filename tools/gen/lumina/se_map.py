@@ -24,6 +24,9 @@ VOICE = {
     "horse": ["horse-snorting-in-a-stall", "horse-exhales-over-a-stable-door", "horse-contact-nicker"],
     "bray": ["donkey-bray", "donkey-brays-across-a-paddock"],
     "moo": ["cow-moo", "calf-calling-under-a-barn-roof", "cow-calls-over-a-closing-rail"],
+    # 12/21: 大きなものの声。遅く低くした狼の遠吠えは鯨の歌に、群れの遠吠えと梟と岩の隙間の風は異界の声になる
+    "whale": ["wolf-howl-behind-the-treeline", "wolf-replies-over-moving-water", "wolf-pack-joins-a-valley-call"],
+    "divine": ["wolf-pack-joins-a-valley-call", "owl-answers-from-across-a-field", "wind-pushing-through-a-narrow-rock-slot-gust-front-arriving"],
     "insect": ["bee-briefly-checks-a-flower", "hive-lid-lifted-to-a-swarm", "swarm-recedes-into-blossom"],
     "rat": ["chicks-peeping", "sparrows-quarrel-on-a-sill", "piglet-calling-to-the-litter"],
     "frog": ["frogs-audible-through-reeds", "frog-chorus-below-a-footbridge", "frogs-subside-after-a-splash"],
@@ -86,6 +89,135 @@ WHOOSH = ["soft-air-panel-reveal", "low-sweep-into-black", "brushed-metal-whip-c
 LAUNCH = ["pneumatic-dart-launch", "bullet-whiz", "arcade-pulse-launcher-world-space-charge-release", "fictional-coil-bolt-open-air-departure"]
 
 
+# 12/21: 合成だけの素材 (録音のないもの) と、動画の見出し・場面転換の決まりきった「シュッ」はありきたりに聞こえるので使わない。
+# 録音の素材 (物の音・生き物・天気) に置きかえる。L() を通るすべての層に効く
+REPLACE = {
+    "arcade-pulse-launcher-world-space-charge-release": "staff-sweep",
+    "blink-teleport": "crosswind-at-a-bridge-flagstaff-gust-front-arriving",
+    "brushed-metal-whip-cut": "light-blade-swish",
+    "bullet-whiz": "duel-air-whistle",
+    "capacitor-charge-up": "chain-pulled-slowly-through-a-ring",
+    "ceramic-shield-frame-loses-power": "armor-break-dry-crack-and-scrape",
+    "cinematic-chapter-card-thump": "drive-fence-stake",
+    "coastal-gale-loop": "crosswind-at-a-bridge-flagstaff-sustained-current-loop",
+    "coin-pickup-chime": "coin-counter-coin-index",
+    "critical-hit-hard-ceramic-doublet": "armor-break-dry-crack-and-scrape",
+    "crystal-pickup-tick": "fingertip-on-display-glass",
+    "dust-fallout": "handful-of-sand-on-stone",
+    "electrical-arc-loop": "inside-beehive-loop",
+    "electrical-arc-snap": "dry-branch-snap",
+    "energy-blade-hum-loop": "bees-moving-around-hanging-frames-loop",
+    "frost-spell-cast": "crevasse-ice-break",
+    "garden-mist-trigger": "watering-can-rose",
+    "gravity-implosion-pop": "jar-cooling-seal-pop",
+    "healing-spell-bloom": "goat-bell-swings-as-it-turns",
+    "hose-nozzle-short-spray": "watering-garden-soak",
+    "ice-chip-fallout": "frosted-pond-ice-fragments-land-below",
+    "industrial-warning-pulse-loop": "mechanical-warning-bell-sharp-trip",
+    "low-health-heartbeat-loop": "urgent-door-knock",
+    "low-sweep-into-black": "alpine-treeline-gust-peaks-over-camera",
+    "masonry-rubble-settling": "brick-rubble-drop-landing-and-recovery",
+    "melee-swing": "staff-sweep",
+    "menu-blocked-double-tap": "key-fumbled-against-a-lock",
+    "menu-cancel-felt-stop": "book-cover-shut",
+    "menu-confirm-pluck": "chisel-tapping-soft-wood",
+    "menu-focus-tap": "cards-dealt-onto-a-wooden-counter",
+    "menu-tab-snap": "a-page-corner-unfolded",
+    "optical-pulse-snap": "fingertip-on-display-glass",
+    "plasma-vent-hiss": "geyser-lifts-then-rains-back",
+    "pneumatic-dart-launch": "staff-sweep",
+    "potion-bottle-fizz": "bottle-cork-pull",
+    "power-core-spool-up": "chain-pulled-slowly-through-a-ring",
+    "prism-repeater-depleted-fizzle": "jar-cooling-seal-pop",
+    "quest-accepted-chime": "sheep-bell-jingle",
+    "quest-completed-chime": "goat-bell-swings-as-it-turns",
+    "rune-puzzle-solved": "goat-bell-swings-as-it-turns",
+    "shadow-spell-cast": "barn-timber-creak",
+    "sharpen-garden-blade": "blade-checks-on-timber",
+    "shield-power-cycling-loop": "inside-beehive-loop",
+    "soft-air-panel-reveal": "alpine-treeline-gust-peaks-over-camera",
+    "thin-shield-dissolve": "sifting-flour-into-a-bowl",
+    "wide-product-reveal-swell": "alpine-treeline-gust-peaks-over-camera",
+    "arcade-glass-cluster-scattering": "frosted-pond-ice-fragments-land-below",
+    "hardwood-panel-hit-by-arcade-projectile": "drive-fence-stake",
+}
+# 名前の形で避けるもの (動画の転換・見出しの音、ゲームセンター風に加工した音)
+CLICHE = re.compile(r"(title-rise|panel-reveal|page-wipe|match-cut|whip-cut|swipe|pull-away)")
+
+
+POOLS = {
+    "gust": ["alpine-treeline-gust-peaks-over-camera", "autumn-meadow-edge-gust-peaks-over-camera", "cold-reed-shore-gust-peaks-over-camera", "narrow-sandstone-canyon-gust-peaks-over-camera", "crosswind-at-a-bridge-flagstaff-gust-front-arriving", "wind-pushing-through-a-narrow-rock-slot-gust-front-arriving"],
+    "swing": ["staff-sweep", "light-blade-swish", "duel-air-whistle", "climber-swings-a-pack-over-a-ledge"],
+    "dust": ["sifting-flour-into-a-bowl", "handful-of-sand-on-stone", "frosted-pond-ice-fragments-land-below", "raking-ash-out-of-a-hearth"],
+    "buzz": ["inside-beehive-loop", "bees-moving-around-hanging-frames-loop", "mountain-wind-in-an-unlatched-tent-flap-intermittent-lulls-loop"],
+    "bell": ["goat-bell-swings-as-it-turns", "sheep-bell-jingle", "ewe-shaking-a-neck-bell"],
+}
+for k, v in list(REPLACE.items()):
+    if v == "alpine-treeline-gust-peaks-over-camera" or k in ("blink-teleport",):
+        REPLACE[k] = "gust"
+    elif v == "staff-sweep" or k in ("brushed-metal-whip-cut", "bullet-whiz"):
+        REPLACE[k] = "swing"
+    elif k in ("thin-shield-dissolve", "dust-fallout"):
+        REPLACE[k] = "dust"
+    elif k in ("electrical-arc-loop", "energy-blade-hum-loop", "shield-power-cycling-loop"):
+        REPLACE[k] = "buzz"
+    elif v in ("goat-bell-swings-as-it-turns", "sheep-bell-jingle"):
+        REPLACE[k] = "bell"
+
+
+HEARTBEAT = "low-health-heartbeat-loop"
+# 場面に合わない置きかえを、出来事の名前で決め打ちにする (空の目に炉の火、火に鈴、など)
+PINS = [
+    (r"(sky_eye|watcher|presence)", {"shield-power-cycling-loop": "mountain-wind-in-an-unlatched-tent-flap-intermittent-lulls-loop",
+                                     "energy-blade-hum-loop": "mountain-wind-in-an-unlatched-tent-flap-intermittent-lulls-loop"}),
+    (r"(thunder|static|raiju|storm|lightning|moth|spark)", {"electrical-arc-loop": "inside-beehive-loop",
+                                                           "shield-power-cycling-loop": "inside-beehive-loop",
+                                                           "energy-blade-hum-loop": "bees-moving-around-hanging-frames-loop"}),
+    (r"(ember|scorch|cinder|ash_|hearth)", {"rune-puzzle-solved": "fire-breathing-up-a-stone-chimney-low-simmer-loop",
+                                           "healing-spell-bloom": "fire-breathing-up-a-stone-chimney-low-simmer-loop",
+                                           "shield-power-cycling-loop": "hearth-fire-behind-an-iron-grate-low-simmer-loop",
+                                           "energy-blade-hum-loop": "hearth-fire-behind-an-iron-grate-low-simmer-loop"}),
+    (r"(moss|spore)", {"rune-puzzle-solved": "sifting-flour-into-a-bowl", "healing-spell-bloom": "watering-can-rose"}),
+]
+
+
+def clean_spec(spec, ctx, T):
+    """clean_layers に加え、鼓動 (録音がない) は和太鼓の二打を T の長さだけ繰り返す楽器の音にする"""
+    lay = spec["layers"]
+    if any(x["id"] == HEARTBEAT for x in lay) and not spec.get("notes"):
+        rest = [x for x in lay if x["id"] != HEARTBEAT]
+        k = 36 if re.search(r"(heart|opening|titan|stone|ember|tide|storm)", ctx) else 41
+        notes, t = [], 0.0
+        while t < max(0.6, (T or 1.0) - 0.4):
+            notes += [("taiko", k, t, 0.6, 0.75), ("taiko", k, t + 0.27, 0.6, 0.5)]
+            t += 0.95
+        spec = dict(spec, notes=notes, notes_db=spec.get("notes_db", 8))
+        lay = rest or [L("drive-fence-stake", 0.15, 0, None, -12)]
+    return dict(spec, layers=clean_layers(lay, ctx))
+
+
+def clean_layers(layers, ctx):
+    """合成・決まりきった素材を録音に置きかえる。役ごとの組 (POOLS) からは出来事の名前で選ぶ (同じ素材ばかりにしない)"""
+    import zlib
+    out = []
+    pins = {}
+    for rx, m in PINS:
+        if re.search(rx, ctx):
+            pins.update(m)
+    for lay in layers:
+        id = lay["id"]
+        r = pins.get(id) or REPLACE.get(id)
+        if r is None and CLICHE.search(id):
+            r = "swing" if re.search(r"(whip|swipe|cut)", id) else "gust"
+        if r is not None:
+            if r in POOLS:
+                pool = POOLS[r]
+                r = pool[zlib.crc32((ctx + "|" + id).encode()) % len(pool)]
+            lay = dict(lay, id=r)
+        out.append(lay)
+    return out
+
+
 def L(id, g=1.0, t=0.0, dur=None, ps=0.0, speed=None, grit=None, size=None, punch=None, distance=None):
     lay = {"id": id}
     if g != 1.0:
@@ -117,7 +249,7 @@ PROFILES = {
     "elder_sentry": P("bear", -6, "bone", "earth", 0.75, "gravel"),
     "bone_soldier": P("hiss", -6, "bone", None, 0.45, "gravel"),
     "bone_bowman": P("hiss", -4, "bone", None, 0.4, "gravel"),
-    "bone_standard": P("moo", -10, "bone", "earth", 0.7, "gravel"),
+    "bone_standard": P("whale", -10, "bone", "earth", 0.7, "gravel"),
     "rib_archer": P("hiss", -3, "bone", None, 0.4, "gravel"),
     "spine_hare": P("rat", -4, "bone", None, 0.2, "grass"),
     "moss_crawler": P("frog", -8, "flesh", "spore", 0.3, "grass"),
@@ -125,8 +257,8 @@ PROFILES = {
     "bone_hauler": P("boar", -8, "bone", None, 0.55, "gravel"),
     "whalebone_captain": P("beast", -7, "bone", "earth", 0.85, "gravel"),
     "captain": P("beast", -7, "bone", "earth", 0.85, "gravel"),
-    "stone_whale_heart": P("moo", -14, "stone", "earth", 1.0, "stone"),
-    "stone_heart": P("moo", -14, "stone", "earth", 1.0, "stone"),
+    "stone_whale_heart": P("whale", -14, "stone", "earth", 1.0, "stone"),
+    "stone_heart": P("whale", -14, "stone", "earth", 1.0, "stone"),
     "elder_sentinel": P("bear", -8, "bone", "earth", 0.8, "gravel"),
     "ch1back_elder": P("bear", -8, "bone", "earth", 0.8, "gravel"),
     "bone_mortar": P("boar", -9, "bone", "earth", 0.65, "gravel"),
@@ -150,18 +282,18 @@ PROFILES = {
     "bubble_puffer": P("frog", 2, "water", "water", 0.25, "water"),
     "bubble": P("frog", 4, "water", "water", 0.1, "water"),
     "reef_nest": P("frog", -6, "shell", "water", 0.5, "sand"),
-    "tide_beckoner": P("moo", -12, "water", "water", 0.95, "water"),
+    "tide_beckoner": P("whale", -12, "water", "water", 0.95, "water"),
     "tidepool_clam": P("frog", -4, "shell", "water", 0.3, "sand"),
     "sand_burrower": P("hiss", -8, "flesh", "earth", 0.45, "sand"),
     "drift_hermit": P("insect", -4, "shell", "water", 0.25, "sand"),
     "shore_warden": P("bear", -6, "shell", "water", 0.7, "sand"),
     "tide_crab": P("insect", -8, "shell", "water", 0.5, "sand"),
-    "tide_heart": P("moo", -14, "water", "water", 1.0, "water"),
-    "tide": P("moo", -12, "water", "water", 0.9, "water"),
+    "tide_heart": P("bear", -14, "water", "water", 1.0, "water"),
+    "tide": P("bear", -12, "water", "water", 0.9, "water"),
     "salt_husk": P("hiss", -6, "ash", "water", 0.45, "sand"),
     "tide_hands": P("frog", -8, "water", "water", 0.45, "water"),
     "white_shell_keeper": P("bear", -7, "shell", "water", 0.7, "sand"),
-    "conch": P("moo", -10, "shell", "water", 0.6, "sand"),
+    "conch": P("whale", -10, "shell", "water", 0.6, "sand"),
     "ebb": P("frog", -8, "water", "water", 0.5, "water"),
     # 嵐
     "feather_warden": P("bird", -6, "feather", "wind", 0.6, "stone"),
@@ -185,7 +317,7 @@ PROFILES = {
     "cinder_mite": P("insect", -2, "ash", "fire", 0.15, "ash"),
     "ember_moth": P("insect", 2, "ash", "fire", 0.15, "ash"),
     "ash_smith": P("beast", -9, "metal", "fire", 0.9, "metal"),
-    "ember_heart": P("beast", -13, "stone", "fire", 1.0, "ash"),
+    "ember_heart": P("breath", -13, "stone", "fire", 1.0, "ash"),
     "ember": P("beast", -12, "stone", "fire", 1.0, "ash"),
     "ash_lizard": P("hiss", -6, "flesh", "fire", 0.45, "ash"),
     "ember_jackal": P("dog", -3, "flesh", "fire", 0.4, "ash"),
@@ -228,33 +360,33 @@ PROFILES = {
     "eye": P("hum", -10, "glass", "light", 0.7, "stone"),
     "echo": P("shadow", 0, "glass", "time", 0.4, "stone"),
     # 月・雲 (終章)
-    "founder": P("moo", -12, "stone", "light", 0.9, "stone"),
+    "founder": P("divine", -12, "stone", "light", 0.9, "stone"),
     "full_keeper": P("bear", -10, "stone", "moon", 0.85, "stone"),
     "fallen_plume": P("bird", -4, "feather", "wind", 0.45, "stone"),
     "plume_warden": P("bird", -8, "feather", "wind", 0.65, "stone"),
     "pilgrim_plume": P("bird", -10, "feather", "wind", 0.9, "stone"),
-    "pilgrim_hand": P("moo", -12, "stone", "light", 0.9, "stone"),
+    "pilgrim_hand": P("divine", -12, "stone", "light", 0.9, "stone"),
     "pilgrim_eye": P("hum", -12, "glass", "light", 0.9, "stone"),
-    "pilgrim_moon": P("moo", -14, "stone", "moon", 1.0, "stone"),
-    "pilgrim": P("moo", -12, "stone", "light", 0.95, "stone"),
+    "pilgrim_moon": P("divine", -14, "stone", "moon", 1.0, "stone"),
+    "pilgrim": P("divine", -12, "stone", "light", 0.95, "stone"),
     "plume": P("bird", -8, "feather", "wind", 0.65, "stone"),
     "warden": P("bird", -8, "feather", "wind", 0.65, "stone"),
     "wing": P("bird", -10, "feather", "wind", 0.9, "stone"),
     "seat": P("hum", -12, "stone", "light", 0.9, "stone"),
-    "hand": P("moo", -12, "stone", "light", 0.9, "stone"),
+    "hand": P("divine", -12, "stone", "light", 0.9, "stone"),
     "self": P("shadow", -2, "cloth", "shadow", 0.5, "stone"),
     "rewinder": P("bear", -8, "metal", "time", 0.7, "stone"),
     "rewind": P("hum", -4, "metal", "time", 0.4, "stone"),
     "mirror_bearer": P("hum", -6, "glass", "moon", 0.55, "stone"),
     "bearer": P("hum", -6, "glass", "moon", 0.55, "stone"),
     "mirror": P("hum", -2, "glass", "moon", 0.4, "stone"),
-    "moon_core": P("moo", -14, "glass", "moon", 1.0, "stone"),
-    "core": P("moo", -14, "glass", "moon", 1.0, "stone"),
+    "moon_core": P("divine", -14, "glass", "moon", 1.0, "stone"),
+    "core": P("divine", -14, "glass", "moon", 1.0, "stone"),
     "moon_leaper": P("rat", -6, "flesh", "moon", 0.3, "stone"),
     "leaper": P("rat", -6, "flesh", "moon", 0.3, "stone"),
     "moon_scale": P("bear", -10, "metal", "moon", 0.85, "stone"),
     "scale": P("bear", -10, "metal", "moon", 0.85, "stone"),
-    "moon": P("moo", -14, "stone", "moon", 1.0, "stone"),
+    "moon": P("divine", -14, "stone", "moon", 1.0, "stone"),
     "dust_crawler": P("insect", -8, "ash", "earth", 0.3, "sand"),
     "crawler": P("insect", -8, "ash", "earth", 0.3, "sand"),
     "shell_hare": P("rat", -4, "shell", None, 0.2, "grass"),
@@ -358,7 +490,31 @@ def pick(lst, v):
     return lst[v % len(lst)]
 
 
-def mob_layers(prof, act, v, T, name):
+# 12/21: 敵ごとの手ざわり (材質・属性から選ぶ録音の層)。同じ動物の声を元にしても敵ごとに違って聞こえるように
+TEXTURE = {
+    "bone": ["barn-timber-creak", "cupboard-door-creak", "chain-pulled-slowly-through-a-ring", "key-left-swinging-in-a-door"],
+    "stone": ["wind-pushing-through-a-narrow-rock-slot-intermittent-lulls-loop", "dry-stone-wall-in-farmland-loop", "handful-of-sand-on-stone", "armored-crawler-slow-pivot-on-stone"],
+    "shell": ["porcelain-lid-skitter", "bilge-water-sloshing-beneath-floorboards-gentle-laps-loop", "cupboard-door-creak"],
+    "flesh": ["dog-catches-breath-by-the-gate", "horse-exhales-over-a-stable-door", "barn-timber-creak", "body-dragged-one-length"],
+    "metal": ["chain-pulled-slowly-through-a-ring", "padded-sling-strap-and-swivel-creak", "paddock-gate-swing"],
+    "water": ["bilge-water-sloshing-beneath-floorboards-gentle-laps-loop", "eddy-in-a-rocky-culvert-gentle-laps-loop", "bubbles-rising-beside-a-submerged-wall-gentle-laps-loop"],
+    "fire": ["fire-breathing-up-a-stone-chimney-low-simmer-loop", "water-hissing-on-stove-coals-low-simmer-loop", "hearth-fire-behind-an-iron-grate-low-simmer-loop"],
+    "elec": ["inside-beehive-loop", "dry-branch-snap", "bees-moving-around-hanging-frames-loop"],
+    "wind": ["wind-pushing-through-a-narrow-rock-slot-intermittent-lulls-loop", "crosswind-at-a-bridge-flagstaff-intermittent-lulls-loop", "howling-wind-loop"],
+    "shadow": ["cupboard-door-creak", "sifting-flour-into-a-bowl", "wind-pushing-through-a-narrow-rock-slot-intermittent-lulls-loop"],
+    "ice": ["crevasse-ice-break", "frosted-pond-ice-debris-shifted-under-load", "icy-crust-footstep"],
+    "earth": ["handful-of-sand-on-stone", "dry-grass-wind-loop", "armored-crawler-slow-pivot-on-stone"],
+}
+
+
+def _mob_key(name):
+    for k in ("_ambient", "_hurt", "_death", "_step", "_roar", "_tell", "_swing", "_slam", "_shoot", "_burst"):
+        if name.endswith(k):
+            return name[: -len(k)]
+    return name.rsplit("_", 1)[0]
+
+
+def _mob_layers0(prof, act, v, T, name):
     """種の性格と動きの型から層を組む。v は変種の番号 (0..)。T は長さの目安 (秒)"""
     vo = VOICE[prof["voice"]]
     vp = prof["vp"] + (v * 0.7 - 0.7 if v else 0)  # 変種ごとに少し高さを変える
@@ -447,6 +603,30 @@ def mob_layers(prof, act, v, T, name):
             lay.append(L(el[0], 0.1, 0, max(0.8, T)))
     return lay
 
+
+
+def mob_layers(prof, act, v, T, name, key=None):
+    """敵の音: 型どおりの層に、敵ごとの手ざわりの層・高さ・速さの違いを足す。key は敵の名 (同じ敵の出来事はみな同じ声の癖)"""
+    import zlib
+    key = key or _mob_key(name)
+    h = zlib.crc32(key.encode())
+    prof = dict(prof, vp=prof["vp"] + ((h % 5) - 2) * 0.8)
+    lay = _mob_layers0(prof, act, v, T, name)
+    vo = set(VOICE.get(prof["voice"], []))
+    spd = round(0.86 + ((h // 5) % 8) * 0.04, 2)
+    if prof["big"] >= 0.95:  # 心臓・巨きなもの: 声はゆっくり (遅く低い遠吠えが鯨の歌に聞こえる)
+        spd = round(0.55 + ((h // 5) % 4) * 0.05, 2)
+    out = []
+    for x in lay:
+        if x["id"] in vo and "speed" not in x.get("macros", {}):
+            x = dict(x, macros=dict(x.get("macros", {}), speed=spd))
+        out.append(x)
+    tex_key = prof["elem"] if prof.get("elem") in TEXTURE else prof["mat"]
+    pool = TEXTURE.get(tex_key) or TEXTURE["flesh"]
+    if act in ("ambient", "roar", "death", "hurt", "tell") and len(out) < 4:
+        g = {"hurt": 0.14, "ambient": 0.2, "roar": 0.25, "death": 0.25, "tell": 0.2}[act]
+        out.append(L(pool[(h // 40) % len(pool)], g, 0.0, max(0.3, T * 0.9), -3 - prof["big"] * 6))
+    return out
 
 def wl(n, T):  # 環境の長い音 (ループ)
     return {"layers": [L(n, 1.0, 0, T)]}
@@ -550,12 +730,118 @@ def spec_for(ns, name, v, T):
         layers = s["layers"]
         if v:  # 変種: 高さを少しずらす
             layers = [dict(x, macros=dict(x.get("macros", {}), pitchShift=round(x.get("macros", {}).get("pitchShift", 0) + (0.6 if v % 2 else -0.6), 2))) for x in layers]
-        return {"layers": layers, "macros": s.get("macros", {})}, "special", bool(s.get("loop"))
+        out = {"layers": layers, "macros": s.get("macros", {})}
+        if s.get("notes"):
+            out["notes"], out["notes_db"] = s["notes"], s.get("notes_db", 0.0)
+        return out, "special", bool(s.get("loop"))
     owner = owner_of(ns, name)
     prof = PROFILES[owner]
     act = action_of(name)
-    lay = mob_layers(prof, act, v, T, name)
+    lay = mob_layers(prof, act, v, T, name, owner_of(ns, name))
     mac = {}
     if prof["big"] >= 0.8 and act in ("roar", "death", "slam", "burst"):
         mac = {"space": "cavern", "wetness": 0.35}
     return {"layers": lay, "macros": mac}, act, False
+
+
+# 12/21 ありきたりの音の直し (試し): 録音の素材だけで組み、合図の音はゲームの動機を楽器で鳴らす (notes: build.add_notes)
+# 都の鐘 F#5-E5-D5-A4 (track_capital)、タイトルの上がり D-A-D (track_title)
+BELL4 = [78, 76, 74, 69]
+SPECIAL.update({
+    "quest_main": {"layers": [L("sheep-bell-jingle", 0.5, 0, 0.9), L("field-journal-entry-recorded", 0.8, 0.0)],
+                   "notes": [("tubular", m, 0.2 * i, 2.2, 0.62 - 0.04 * i) for i, m in enumerate(BELL4)] + [("harp", 50, 0.6, 2.0, 0.5)],
+                   "notes_db": 5},
+    "growth_level_up": {"layers": [L("goat-bell-swings-as-it-turns", 0.45, 0.25), L("leather-strap-flex", 0.4, 0.0)],
+                        "notes": [("harp", m, 0.045 * i, 1.8, 0.5) for i, m in enumerate([50, 57, 62, 65, 69, 74, 77, 81])]
+                        + [("horn", 62, 0.32, 0.45, 0.7), ("horn", 69, 0.56, 0.45, 0.72), ("horn", 74, 0.8, 1.4, 0.78),
+                           ("tubular", 74, 0.8, 2.4, 0.45)],
+                        "notes_db": 6},
+    "ui_open": {"layers": [L("leather-pouch-clasp-opened", 0.7, 0), L("book-page-turn", 1.0, 0.05)]},
+    "ui_close": {"layers": [L("book-cover-shut", 1.0, 0)]},
+    "ui_click": {"layers": [L("chisel-tapping-soft-wood", 1.0, 0, None, 3)]},
+    "ui_confirm": {"layers": [L("chisel-tapping-soft-wood", 0.8, 0, None, 0)], "notes": [("harp", 69, 0.0, 0.8, 0.55), ("harp", 74, 0.06, 0.8, 0.5)],
+                   "notes_db": -2},
+    "skill_cleave": {"layers": [L("duel-air-whistle", 1.0, 0, None, -3), L("blade-checks-on-timber", 0.7, 0.12, None, -2),
+                                L("dull-torso-hit-followed-by-cloth", 0.5, 0.16, None)]},
+    "raiju_roar": {"layers": [L("two-lions-call-across-an-enclosure", 1.0, 0, None, -3),
+                              L("thunder-on-an-exposed-alpine-spur-sharp-clap-and-return", 0.45, 0.05, 2.0),
+                              L("dry-branch-snap", 0.35, 0.02, None, 5)], "macros": {"space": "cavern", "wetness": 0.3}},
+    "tide_heart_roar": {"layers": [L("grizzly-grumbles-under-brush", 1.0, 0, None, -10, speed=0.6),
+                                   L("barn-timber-creak", 0.7, 0.1, None, -10, speed=0.5),
+                                   L("current-beneath-a-moored-hull-water-surging-in", 0.6, 0, 3.0)],
+                        "macros": {"space": "cavern", "wetness": 0.35}},
+})
+
+# 12/21 合図の音を楽器の動機に (広げ)
+SPECIAL.update({
+    "quest_side": {"layers": [L("a-page-corner-unfolded", 0.8, 0)], "notes": [("celesta", 86, 0.0, 1.2, 0.55), ("celesta", 81, 0.16, 1.4, 0.5)],
+                   "notes_db": 4},
+    "skill_learn": {"layers": [L("book-page-turn", 0.7, 0), L("leather-strap-flex", 0.4, 0.1)],
+                    "notes": [("harp", m, 0.05 * i, 1.6, 0.48) for i, m in enumerate([62, 66, 69, 74, 78])]
+                    + [("glock", 78, 0.32, 0.8, 0.45), ("glock", 76, 0.46, 0.8, 0.42), ("glock", 74, 0.6, 1.2, 0.45)],
+                    "notes_db": 5},
+    "skill_fail": {"layers": [L("key-fumbled-against-a-lock", 1.0, 0, None, -2)], "notes": [("contrabass", 45, 0.02, 0.35, 0.55), ("contrabass", 44, 0.2, 0.5, 0.5)],
+                   "notes_db": -1},
+    "opening_bell": {"layers": [L("mechanical-warning-bell-sharp-trip", 0.6, 0, None, -17, speed=0.3)],
+                     "notes": [("tubular", 50, 0.0, 6.0, 0.7), ("tubular", 62, 0.0, 5.0, 0.4)], "notes_db": 6,
+                     "macros": {"space": "canyon_echo", "wetness": 0.8}},
+})
+
+
+# 12/22 足した場面の音: ボスを倒した短い勝ちの合図 (表題の「上がる」D-A-D を長調の F# で閉じる)、倒れたときの「下りる」A-G-F-E-D
+SPECIAL.update({
+    "boss_clear": {"layers": [L("leather-strap-flex", 0.4, 0), L("goat-bell-swings-as-it-turns", 0.3, 0.75)],
+                   "notes": [("timpani", 38, 0.0, 0.3, 0.5), ("timpani", 38, 0.12, 0.3, 0.55), ("timpani", 38, 0.24, 0.3, 0.6)]
+                   + [("trumpet", m, 0.25 * i, 0.28 if i < 3 else 2.2, 0.72 + 0.04 * i) for i, m in enumerate([62, 69, 74, 78])]
+                   + [("horn", m, 0.25 * i, 0.28 if i < 3 else 2.2, 0.6) for i, m in enumerate([50, 57, 62, 66])]
+                   + [("brass", m, 0.75, 2.2, 0.55) for m in (62, 66, 69)]
+                   + [("timpani", 38, 0.75, 1.5, 0.7)]
+                   + [("glock", m, 0.75 + 0.08 * i, 1.4, 0.4) for i, m in enumerate([86, 90, 93])],
+                   "notes_db": 7},
+    "player_fall": {"layers": [L("heavy-fall-into-wet-leaves", 0.35, 0)],
+                    "notes": [("cello", m, 0.45 * i, 0.5 if i < 4 else 2.2, 0.6 - 0.03 * i) for i, m in enumerate([57, 55, 53, 52, 50])]
+                    + [("oohs", m, 1.8, 2.2, 0.32) for m in (50, 53, 57)] + [("tubular", 38, 1.8, 2.5, 0.45)],
+                    "notes_db": 6, "macros": {"space": "cavern", "wetness": 0.5}},
+})
+
+# 12/22 場面ごとの合図 (いままでレベルアップと「挑戦の達成」の音を使い回していた所を分ける)
+SPECIAL.update({
+    "cue_discover": {"layers": [L("a-page-corner-unfolded", 0.6, 0)],
+                     "notes": [("harp", m, 0.07 * i, 1.6, 0.5) for i, m in enumerate([62, 66, 69, 74])] + [("celesta", 81, 0.3, 1.6, 0.5), ("celesta", 78, 0.5, 1.6, 0.42)],
+                     "notes_db": 4},
+    "cue_fish_rare": {"layers": [L("rowboat-at-reed-bank-arrival-splash", 0.5, 0)],
+                      "notes": [("glock", m, 0.15 + 0.06 * i, 1.2, 0.45) for i, m in enumerate([84, 88, 91, 96])] + [("harp", 60, 0.15, 1.8, 0.45), ("harp", 67, 0.2, 1.8, 0.4)],
+                      "notes_db": 3},
+    "cue_loot_epic": {"layers": [L("leather-strap-flex", 0.4, 0)],
+                      "notes": [("harp", m, 0.035 * i, 1.4, 0.45) for i, m in enumerate([57, 62, 66, 69, 74, 78, 81])]
+                      + [("horn", 62, 0.3, 0.5, 0.62), ("horn", 69, 0.55, 1.4, 0.68), ("glock", 86, 0.55, 1.2, 0.4)],
+                      "notes_db": 5},
+    "cue_loot_heroic": {"layers": [L("leather-strap-flex", 0.4, 0), L("goat-bell-swings-as-it-turns", 0.3, 0.6)],
+                        "notes": [("oohs", m, 0.0, 3.2, 0.42) for m in (62, 66, 69, 74)]
+                        + [("trumpet", m, 0.3 + 0.22 * i, 0.26 if i < 3 else 2.2, 0.72) for i, m in enumerate([62, 69, 74, 78])]
+                        + [("tubular", 74, 0.96, 3.0, 0.5)] + [("glock", m, 0.96 + 0.07 * i, 1.4, 0.4) for i, m in enumerate([86, 90, 93, 98])],
+                        "notes_db": 7},
+    "cue_dungeon_clear": {"layers": [L("book-cover-shut", 0.5, 0)],
+                          "notes": [("timpani", 38, 0.0 + 0.1 * i, 0.3, 0.45 + 0.05 * i) for i in range(4)]
+                          + [("horn", m, 0.45 + 0.25 * i, 0.3 if i < 2 else 2.0, 0.7) for i, m in enumerate([57, 62, 66])]
+                          + [("brass", m, 0.95, 2.0, 0.5) for m in (57, 62, 66)],
+                          "notes_db": 6},
+    "cue_dungeon_exit": {"layers": [L("autumn-meadow-edge-gust-peaks-over-camera", 0.6, 0)],
+                         "notes": [("harp", m, 0.1 + 0.06 * i, 1.4, 0.42) for i, m in enumerate([81, 78, 74, 69, 66, 62])],
+                         "notes_db": 3},
+    "cue_task_done": {"layers": [L("chisel-tapping-soft-wood", 0.8, 0)],
+                      "notes": [("dulcimer", 74, 0.0, 0.8, 0.55), ("dulcimer", 79, 0.08, 0.8, 0.5), ("dulcimer", 86, 0.16, 1.0, 0.5)],
+                      "notes_db": 0},
+    "cue_tour_step": {"layers": [L("a-page-corner-unfolded", 0.5, 0)],
+                      "notes": [("whistle", 81, 0.05, 0.22, 0.55), ("whistle", 86, 0.3, 0.6, 0.55)],
+                      "notes_db": 1},
+    "cue_trial_go": {"layers": [L("leather-strap-flex", 0.5, 0)],
+                     "notes": [("taiko", 41, 0.0, 0.8, 0.55), ("taiko", 41, 0.25, 0.8, 0.45)]
+                     + [("horn", m, 0.3 + 0.3 * i, 0.32 if i < 2 else 1.6, 0.7) for i, m in enumerate([57, 64, 69])],
+                     "notes_db": 5},
+    "cue_rebirth": {"layers": [L("goat-bell-swings-as-it-turns", 0.35, 0)],
+                    "notes": [("oohs", m, 0.0, 4.2, 0.45) for m in (50, 57, 62, 66)]
+                    + [("harp", m, 0.5 + 0.04 * i, 2.0, 0.42) for i, m in enumerate([62, 66, 69, 74, 78, 81, 86])]
+                    + [("tubular", 62, 0.5, 4.0, 0.5), ("tubular", 74, 1.5, 3.5, 0.42), ("celesta", 86, 1.5, 2.2, 0.4)],
+                    "notes_db": 7, "macros": {"space": "canyon_echo", "wetness": 0.5}},
+})

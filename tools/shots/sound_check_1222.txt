@@ -1,0 +1,89 @@
+# 12/22 足した音: 巨神の眠りの曲 (titan_end_* と tower_clear の場面で slumber)、ボスを倒した合図 (boss_clear)、倒れた合図 (player_fall)
+# ./gradlew runShots -Pscript=tools/shots/sound_check_1222.txt  (ログの music の行で playing / want を見る)
+world sound_check_1222 flat
+size 960 540
+timeout 900
+render 8
+wait 40
+respawn
+wait 40
+cmd skyabyss playtest skip opening
+wait 240
+cmd skyabyss cinematic stop
+cmd time set 6000
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+music master 0.01
+music auto
+cmd time set 18000
+wait 100
+music
+cmd time set 6000
+wait 100
+music
+cmd playsound skyabyss:cue_discover master @p
+wait 15
+cmd playsound skyabyss:cue_fish_rare master @p
+wait 15
+cmd playsound skyabyss:cue_loot_epic master @p
+wait 15
+cmd playsound skyabyss:cue_loot_heroic master @p
+wait 15
+cmd playsound skyabyss:cue_dungeon_clear master @p
+wait 15
+cmd playsound skyabyss:cue_dungeon_exit master @p
+wait 15
+cmd playsound skyabyss:cue_task_done master @p
+wait 15
+cmd playsound skyabyss:cue_tour_step master @p
+wait 15
+cmd playsound skyabyss:cue_trial_go master @p
+wait 15
+cmd playsound skyabyss:cue_rebirth master @p
+wait 15
+cmd skyabyss cinematic play titan_end_stone_whale
+wait 120
+music
+cmd skyabyss cinematic stop
+wait 80
+music
+cmd skyabyss cinematic play whale_first_sight
+wait 120
+music
+cmd skyabyss cinematic stop
+wait 60
+cmd skyabyss reel chapter_titan_whale
+wait 100
+music
+cmd skyabyss reel finale_end_calm
+wait 100
+music
+close
+wait 60
+cmd skyabyss cinematic play tower_clear
+wait 120
+music
+cmd skyabyss cinematic stop
+wait 60
+cmd gamemode survival
+cmd effect give @p minecraft:resistance 600 4 true
+cmd summon skyabyss:whalebone_captain 0.5 -60 6.5
+wait 20
+cmd damage @e[type=skyabyss:whalebone_captain,limit=1] 1 minecraft:player_attack by @p
+wait 60
+music
+cmd damage @e[type=skyabyss:whalebone_captain,limit=1] 99999 minecraft:player_attack by @p
+wait 4
+music
+wait 40
+music
+wait 120
+music
+cmd playsound skyabyss:player_fall music @p
+cmd playsound skyabyss:boss_clear music @p
+wait 40
+cmd effect clear @p
+cmd kill @p
+wait 30
+music
+music auto

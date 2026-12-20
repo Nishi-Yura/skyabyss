@@ -10,7 +10,7 @@
       "id": "p2",
       "motion": "left",
       "hold": 2.4,
-      "sound": "minecraft:entity.lightning_bolt.thunder"
+      "sound": "skyabyss:se.lightning_bolt_thunder"
     },
     {
       "id": "p3",

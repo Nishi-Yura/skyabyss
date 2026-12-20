@@ -471,6 +471,14 @@
 "rms": -18.8,
 "semis": 5.83
 },
+"skyabyss:boss_clear": {
+"T": 4.2,
+"loop": false,
+"name": "boss_clear",
+"old": null,
+"rms": -15.0,
+"semis": 0.0
+},
 "skyabyss:bubble_pop": {
 "T": 0.25,
 "loop": false,
@@ -677,6 +685,86 @@
 "name": "coral_thrall_wake",
 "old": "skyabyss/sounds/tide_mobs/coral_thrall_wake.ogg",
 "rms": -25.5,
+"semis": 0.0
+},
+"skyabyss:cue_discover": {
+"T": 2.2,
+"loop": false,
+"name": "cue_discover",
+"old": null,
+"rms": -18.0,
+"semis": 0.0
+},
+"skyabyss:cue_dungeon_clear": {
+"T": 3.4,
+"loop": false,
+"name": "cue_dungeon_clear",
+"old": null,
+"rms": -15.0,
+"semis": 0.0
+},
+"skyabyss:cue_dungeon_exit": {
+"T": 2.2,
+"loop": false,
+"name": "cue_dungeon_exit",
+"old": null,
+"rms": -19.0,
+"semis": 0.0
+},
+"skyabyss:cue_fish_rare": {
+"T": 2.4,
+"loop": false,
+"name": "cue_fish_rare",
+"old": null,
+"rms": -18.0,
+"semis": 0.0
+},
+"skyabyss:cue_loot_epic": {
+"T": 2.6,
+"loop": false,
+"name": "cue_loot_epic",
+"old": null,
+"rms": -17.0,
+"semis": 0.0
+},
+"skyabyss:cue_loot_heroic": {
+"T": 4.0,
+"loop": false,
+"name": "cue_loot_heroic",
+"old": null,
+"rms": -15.0,
+"semis": 0.0
+},
+"skyabyss:cue_rebirth": {
+"T": 5.0,
+"loop": false,
+"name": "cue_rebirth",
+"old": null,
+"rms": -15.0,
+"semis": 0.0
+},
+"skyabyss:cue_task_done": {
+"T": 1.2,
+"loop": false,
+"name": "cue_task_done",
+"old": null,
+"rms": -19.0,
+"semis": 0.0
+},
+"skyabyss:cue_tour_step": {
+"T": 1.3,
+"loop": false,
+"name": "cue_tour_step",
+"old": null,
+"rms": -19.0,
+"semis": 0.0
+},
+"skyabyss:cue_trial_go": {
+"T": 2.4,
+"loop": false,
+"name": "cue_trial_go",
+"old": null,
+"rms": -16.0,
 "semis": 0.0
 },
 "skyabyss:domain_hearth_core": {
@@ -1605,6 +1693,14 @@
 "name": "peak_scrape",
 "old": "skyabyss/sounds/sky_ch1/peak_scrape.ogg",
 "rms": -17.5,
+"semis": 0.0
+},
+"skyabyss:player_fall": {
+"T": 4.0,
+"loop": false,
+"name": "player_fall",
+"old": null,
+"rms": -19.0,
 "semis": 0.0
 },
 "skyabyss:quest_main": {

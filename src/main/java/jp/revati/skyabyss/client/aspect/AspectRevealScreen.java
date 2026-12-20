@@ -107,7 +107,7 @@ public class AspectRevealScreen extends Screen {
         flipAt = age;
         Minecraft mc = Minecraft.getInstance();
         int rarity = a == null ? 0 : a.rarity();
-        mc.getSoundManager().play(SimpleSoundInstance.forUI(rarity == Aspect.LEGENDARY ? jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get()
+        mc.getSoundManager().play(SimpleSoundInstance.forUI(rarity == Aspect.LEGENDARY ? jp.revati.skyabyss.registry.CueSounds.LOOT_HEROIC.get()
                 : jp.revati.skyabyss.registry.SeSounds.AMETHYST_BLOCK_CHIME.get(), rarity == Aspect.LEGENDARY ? 1.0f : 0.8f + 0.2f * rarity, 0.9f));
     }
 

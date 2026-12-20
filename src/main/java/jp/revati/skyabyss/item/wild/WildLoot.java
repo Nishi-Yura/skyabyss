@@ -232,8 +232,8 @@ public final class WildLoot {
         }
         Notice.gainItem(p, stack, Component.translatable("message.skyabyss.wild_drop", name));
         ServerLevel level = p.serverLevel();
-        level.playSound(null, p.getX(), p.getY(), p.getZ(), tier.atLeast(GearTier.HEROIC) ? jp.revati.skyabyss.registry.SeSounds.UI_TOAST_CHALLENGE_COMPLETE.get()
-                : tier.atLeast(GearTier.EPIC) ? jp.revati.skyabyss.registry.SeSounds.PLAYER_LEVELUP.get() : jp.revati.skyabyss.registry.SeSounds.ITEM_PICKUP.get(), SoundSource.PLAYERS, 0.7f, tier.atLeast(GearTier.EPIC) ? 1.2f : 1.0f);
+        level.playSound(null, p.getX(), p.getY(), p.getZ(), tier.atLeast(GearTier.HEROIC) ? jp.revati.skyabyss.registry.CueSounds.LOOT_HEROIC.get()
+                : tier.atLeast(GearTier.EPIC) ? jp.revati.skyabyss.registry.CueSounds.LOOT_EPIC.get() : jp.revati.skyabyss.registry.SeSounds.ITEM_PICKUP.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
         if (tier.atLeast(GearTier.RARE)) {
             level.sendParticles(jp.revati.skyabyss.fx.FxParticles.type(jp.revati.skyabyss.fx.FxParticles.Element.MOON, jp.revati.skyabyss.fx.FxParticles.Kind.GLOW), p.getX(), p.getY() + 1.2, p.getZ(),
                     tier.atLeast(GearTier.HEROIC) ? 40 : 12, 0.4, 0.8, 0.4, 0.05);

@@ -19,6 +19,26 @@ def bell(v, ps=-12, sp=0.6):
 
 # (正規表現, 関数(v, T) → 層)
 RULES = [
+    # 12/21 音階で鳴らされる音は楽器の 1 音 (はっきりした基音) に録音を少し重ねる
+    # 12/21 合図・音階の音は楽器で (F# は音符ブロックの基の高さ)
+    (r"^AMETHYST_BLOCK_RESONATE$", lambda v, T: {"layers": [L("fingertip-on-display-glass", 0.25, 0)], "notes": [("celesta", 76, 0.0, 2.2, 0.6), ("glock", 88, 0.0, 1.0, 0.25)], "notes_db": 9}),
+    (r"^BELL_RESONATE$", lambda v, T: {"layers": [L("ewe-shaking-a-neck-bell", 0.25, 0)], "notes": [("tubular", 66, 0.0, 3.2, 0.62), ("tubular", 78, 0.0, 2.4, 0.3)], "notes_db": 9}),
+    (r"^(BELL_BLOCK|NOTE_BLOCK_BELL)$", lambda v, T: {"layers": [L("sheep-bell-jingle", 0.2, 0)], "notes": [("tubular", 78, 0.0, 2.6, 0.65)], "notes_db": 9}),
+    (r"^NOTE_BLOCK_CHIME$", lambda v, T: {"layers": [L("fingertip-on-display-glass", 0.25, 0)], "notes": [("glock", 90, 0.0, 1.4, 0.55), ("celesta", 90, 0.0, 1.4, 0.4)], "notes_db": 10}),
+    (r"^NOTE_BLOCK_HARP$", lambda v, T: {"layers": [L("fingertip-on-display-glass", 0.25, 0)], "notes": [("harp", 66, 0.0, 1.2, 0.6)], "notes_db": 10}),
+    (r"^NOTE_BLOCK_(PLING|BIT)$", lambda v, T: {"layers": [L("fingertip-on-display-glass", 0.25, 0)], "notes": [("musicbox", 66, 0.0, 1.0, 0.6)], "notes_db": 10}),
+    (r"^NOTE_BLOCK_XYLOPHONE$", lambda v, T: {"layers": [L("fingertip-on-display-glass", 0.25, 0)], "notes": [("dulcimer", 78, 0.0, 0.8, 0.6)], "notes_db": 10}),
+    (r"^NOTE_BLOCK_FLUTE$", lambda v, T: {"layers": [L("fingertip-on-display-glass", 0.25, 0)], "notes": [("flute", 78, 0.0, 0.6, 0.6)], "notes_db": 10}),
+    (r"^NOTE_BLOCK_BASS$", lambda v, T: {"layers": [L("chisel-tapping-soft-wood", 0.3, 0, None, -8)], "notes": [("contrabass", 42, 0.0, 0.8, 0.7)], "notes_db": 8}),
+    (r"^NOTE_BLOCK_BASEDRUM$", lambda v, T: {"layers": [L("drive-fence-stake", 0.5, 0, None, -6)], "notes": [("taiko", 36, 0.0, 0.6, 0.7)], "notes_db": 6}),
+    (r"^NOTE_BLOCK_HAT$", lambda v, T: {"layers": [L("chisel-tapping-soft-wood", 0.6, 0, None, 6)], "notes": [("kit", 42, 0.0, 0.15, 0.6)], "notes_db": 2}),
+    (r"^(UI_TOAST_CHALLENGE_COMPLETE|PLAYER_LEVELUP|TOTEM_USE)$", lambda v, T: {"layers": [L("leather-strap-flex", 0.3, 0), L("goat-bell-swings-as-it-turns", 0.4, 0.3)], "notes": [("harp", m, 0.04 * i, 1.6, 0.45) for i, m in enumerate([62, 66, 69, 74, 78, 81])] + [("horn", 62, 0.25, 0.3, 0.7), ("horn", 69, 0.42, 0.3, 0.72), ("trumpet", 74, 0.6, 1.2, 0.7), ("horn", 66, 0.6, 1.2, 0.55), ("tubular", 74, 0.6, 2.2, 0.4)], "notes_db": 7}),
+    (r"^BEACON_(ACTIVATE|POWER_SELECT)$", lambda v, T: {"layers": [L(pick(["alpine-treeline-gust-peaks-over-camera", "cold-reed-shore-gust-peaks-over-camera", "autumn-meadow-edge-gust-peaks-over-camera"], v), 0.5, 0)], "notes": [("oohs", 62, 0.0, 1.8, 0.5), ("oohs", 69, 0.08, 1.7, 0.48), ("oohs", 76, 0.16, 1.6, 0.45), ("tubular", 74, 0.3, 2.0, 0.4)], "notes_db": 6}),
+    (r"^BEACON_DEACTIVATE$", lambda v, T: {"layers": [L("wind-pushing-through-a-narrow-rock-slot-wind-dying-away", 0.5, 0)], "notes": [("oohs", 69, 0.0, 0.9, 0.5), ("oohs", 62, 0.5, 1.4, 0.45)], "notes_db": 5}),
+    (r"^(CONDUIT_ACTIVATE|RESPAWN_ANCHOR_CHARGE|RESPAWN_ANCHOR_SET_SPAWN|COPPER_BULB_TURN_ON)$", lambda v, T: {"layers": [L("bubbles-rising-beside-a-submerged-wall-water-surging-in", 0.4, 0, 1.5)], "notes": [("oohs", 64, 0.0, 1.5, 0.45), ("celesta", 83, 0.2, 1.2, 0.45), ("celesta", 88, 0.35, 1.2, 0.4)], "notes_db": 5}),
+    (r"^(CONDUIT_DEACTIVATE|RESPAWN_ANCHOR_DEPLETE)$", lambda v, T: {"layers": [L("wind-pushing-through-a-narrow-rock-slot-wind-dying-away", 0.4, 0)], "notes": [("oohs", 64, 0.0, 0.8, 0.45), ("oohs", 59, 0.45, 1.2, 0.4)], "notes_db": 4}),
+    (r"^AMETHYST_BLOCK_CHIME$", lambda v, T: {"layers": [L("fingertip-on-display-glass", 0.6, 0)], "notes": [("celesta", 88, 0.0, 1.4, 0.6), ("glock", 88, 0.0, 0.9, 0.35)], "notes_db": 8}),
+    (r"^EXPERIENCE_ORB_PICKUP$", lambda v, T: {"layers": [L("coin-counter-coin-index", 0.8, 0)], "notes": [("glock", 93 - 2 * v, 0.0, 0.4, 0.5)], "notes_db": 2}),
     (r"^AMETHYST_(BLOCK_)?(CHIME|RESONATE)$", lambda v, T: [L("crystal-pickup-tick", 0.9, 0, None, -2 + v), L("healing-spell-bloom", 0.5, 0.02, max(0.6, T), 4)]),
     (r"^AMETHYST_(BLOCK|CLUSTER)_(BREAK|HIT|STEP|PLACE)$", lambda v, T: [L("arcade-glass-cluster-scattering", 0.9, 0, None, 2), L("crystal-pickup-tick", 0.6, 0.01, None)]),
     (r"^BELL_(RESONATE)$", lambda v, T: bell(v, -14, 0.4)),
@@ -121,7 +141,7 @@ MOB = {
     "SKELETON": P("hiss", -3, "bone", None, 0.4, "gravel"), "SKELETON_HORSE": P("horse", -4, "bone", None, 0.6, "gravel"),
     "SILVERFISH": P("insect", -2, "stone", None, 0.1, "stone"), "RAVAGER": P("beast", -8, "flesh", None, 0.9, "stone"),
     "IRON_GOLEM": P("bear", -12, "metal", None, 0.9, "metal"), "DROWNED": P("frog", -8, "water", "water", 0.45, "water"),
-    "SQUID": P("frog", -4, "water", "water", 0.3, "water"), "ELDER_GUARDIAN": P("moo", -10, "water", "water", 0.9, "water"),
+    "SQUID": P("frog", -4, "water", "water", 0.3, "water"), "ELDER_GUARDIAN": P("whale", -10, "water", "water", 0.9, "water"),
     "GUARDIAN": P("frog", -6, "water", "water", 0.5, "water"), "TURTLE": P("frog", -6, "shell", "water", 0.4, "sand"),
     "FROG": P("frog", 0, "water", None, 0.15, "mud"), "SLIME": P("frog", -4, "water", None, 0.3, "mud"),
     "MAGMA_CUBE": P("frog", -6, "ash", "fire", 0.3, "ash"), "BLAZE": P("hum", -4, "ash", "fire", 0.5, "ash"),
@@ -154,5 +174,5 @@ def layers_for(c, v, T):
         surf = STEP_OF.get(c[:-5], MOB[m]["surf"] if m else "stone")
         return mob_layers(P("hiss", 0, MOB[m]["mat"] if m else "stone", None, MOB[m]["big"] if m else 0.3, surf), "step", v, T, c.lower())
     if m:
-        return mob_layers(MOB[m], action_of(c.lower()), v, T, c.lower())
+        return mob_layers(MOB[m], action_of(c.lower()), v, T, c.lower(), m)
     return None
