@@ -37,8 +37,8 @@ public final class TtkAuditSelfTest {
     // 土地の番号ごとの目安のレベル {下, 上} (ContinentAreas の REGION_LEVELS と同じ)
     static final int[][] LEVELS = {{1, 4}, {1, 1}, {4, 12}, {12, 18}, {18, 24}, {24, 30}};
     // 主を倒すまでの秒の目安 (一人。崩しゲージ込みの見積もり BreakModel。docs/design/47 の 2.1): 中ボス・名のある敵
-    public static final double[] MID_BAND = {60, 90};
-    public static final double[] NAMED_BAND = {30, 45};
+    public static final double[] MID_BAND = FightPace.band(60, 90);
+    public static final double[] NAMED_BAND = FightPace.band(30, 45);
 
     private TtkAuditSelfTest() {
     }
@@ -132,7 +132,7 @@ public final class TtkAuditSelfTest {
             double dps = s.dps0() * strength * jp.revati.skyabyss.item.GearCurve.armorTaken(hit, le.getAttributeValue(Attributes.ARMOR),
                     le.getAttributeValue(Attributes.ARMOR_TOUGHNESS)) * (1 + HeartBalance.treeBonus(s.level()));
             double resist = PartyScale.typeResist(le);
-            BreakModel.Fight fight = BreakModel.fight(le.getMaxHealth(), dps * HeartBalance.UPTIME / resist, HeartBalance.UPTIME);
+            BreakModel.Fight fight = BreakModel.fight(le.getMaxHealth() * FightPace.HP_MID, dps * HeartBalance.UPTIME / resist, HeartBalance.UPTIME);
             SkyAbyss.LOGGER.info(String.format(Locale.ROOT, "SELFTEST ttk audit mid    %-28s hp %6.1f armor %4.1f resist %.2f | dps %5.2f at %s +0 | %5.1f s, %d breaks",
                     BuiltInRegistries.ENTITY_TYPE.getKey(le.getType()), le.getMaxHealth(), le.getAttributeValue(Attributes.ARMOR), resist, dps, stage, fight.seconds(),
                     fight.breaks()));
@@ -158,7 +158,7 @@ public final class TtkAuditSelfTest {
             List<Double> breaks = new ArrayList<>();
             for (double[] w : weapons) {
                 double dps = afterArmor(1 + w[0], foe) * w[1] * (1 + HeartBalance.treeBonus((LEVELS[region][0] + LEVELS[region][1]) / 2));
-                BreakModel.Fight fight = BreakModel.fight(hp, dps * HeartBalance.UPTIME, HeartBalance.UPTIME);
+                BreakModel.Fight fight = BreakModel.fight(hp * FightPace.HP_SHORT, dps * HeartBalance.UPTIME, HeartBalance.UPTIME);
                 secs.add(fight.seconds());
                 breaks.add((double) fight.breaks());
             }

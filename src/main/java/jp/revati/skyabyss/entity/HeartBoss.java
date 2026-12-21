@@ -422,6 +422,7 @@ public abstract class HeartBoss extends GuardMob {
     public void syncHardness() {
         jp.revati.skyabyss.combat.Hardness.set(this, "own", toughness() * HP_BONUS);
         jp.revati.skyabyss.combat.Hardness.set(this, "abyss", isAbyss() ? jp.revati.skyabyss.abyss.Abyss.HEART_HP : 1.0);
+        jp.revati.skyabyss.combat.FightPace.apply(this, jp.revati.skyabyss.combat.FightPace.HP_HEART);
     }
 
     @Override

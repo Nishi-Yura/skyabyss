@@ -36,7 +36,110 @@ import net.neoforged.neoforge.network.PacketDistributor;
 // 偽のプレイヤー (FakePlayer など ServerPlayer そのものでないもの) と、通信のない人は対象にしない
 @EventBusSubscriber(modid = SkyAbyss.MODID)
 public final class WeaponStrikes {
-    private record Pending(ServerPlayer player, int target, long clickAt, long strikeAt, int savedTicker, Item item, MoveSet set, int step) {
+    private record Pending(ServerPlayer player, int target, long clickAt, long strikeAt, int savedTicker, Item item, MoveSet set, int step, float weight, boolean strong) {
+    }
+
+    // 連撃の武器 (近接の職: 戦士・鍛冶師・暗殺者。構えられる武器と同じ)。溜めではなく段の重みで振る (docs/design/47 の 1.1)
+    // 開発用: 一撃ごとに段・重み・傷を記録に出す (SKYABYSS_STRIKE_LOG=1 bash tools/dev/mc_run.sh runShots ...)
+    static final boolean STRIKE_LOG = "1".equals(System.getenv("SKYABYSS_STRIKE_LOG"));
+
+    public static boolean combo(ItemStack stack) {
+        return jp.revati.skyabyss.combat.Guard.canGuardWith(stack);
+    }
+
+    // 連撃の間: 前の振りの始まりから、攻撃の間 (バニラの溜めの長さ) の 0.9 倍 (前の「満ちてから振る」と同じ速さ。段の重みの平均は 1.0)。
+    // クライアントはここまでクリックを預かる。サーバーは SLACK だけ早いものまで受ける (遅れのぶれ)
+    public static final double GAP_SHARE = 0.9;
+    public static final int SLACK = 3;
+    // 強攻撃になる長押し (tick)。振りの間が明けてから数える (client/combat/MoveKeysClient)
+    public static final int HEAVY_TICKS = 10;
+
+    // 強攻撃の長押し: 10 tick か連撃の間の半分の長いほう (遅い武器で強攻撃だけを繰り返すのが連撃より強くならないように)
+    public static int heavyTicks(int gap) {
+        return Math.max(HEAVY_TICKS, Math.round(gap * 0.5f));
+    }
+
+    public static int comboGap(net.minecraft.world.entity.player.Player p, int duration) {
+        return Math.max(duration, Math.round(p.getCurrentItemAttackStrengthDelay() * (float) GAP_SHARE));
+    }
+    // 人 → 前の振りの始まりの tick (連撃の武器)
+    private static final Map<UUID, Long> LAST_START = PlayerMaps.track(new HashMap<>());
+
+    // クライアント -> サーバー: 強攻撃 (target = 狙った敵の id、なければ -1)
+    public record Heavy(int target) implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+        public static final Type<Heavy> TYPE = new Type<>(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "heavy_attack"));
+        public static final net.minecraft.network.codec.StreamCodec<net.minecraft.network.RegistryFriendlyByteBuf, Heavy> STREAM_CODEC =
+                net.minecraft.network.codec.StreamCodec.composite(net.minecraft.network.codec.ByteBufCodecs.VAR_INT, Heavy::target, Heavy::new);
+
+        @Override
+        public Type<? extends net.minecraft.network.protocol.common.custom.CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    @SubscribeEvent
+    static void register(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent event) {
+        event.registrar("strike-1").playToServer(Heavy.TYPE, Heavy.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer p) {
+                heavy(p, payload.target());
+            }
+        }));
+    }
+
+    // 早すぎるクリックか (連撃の武器)。need = 前の振りの始まりから要る tick
+    static boolean tooSoon(ServerPlayer p, int need, long now) {
+        Long last = LAST_START.get(p.getUUID());
+        return last != null && now - last < need - SLACK;
+    }
+
+    static void started(ServerPlayer p, long now) {
+        LAST_START.put(p.getUUID(), now);
+    }
+
+    // 自己テスト用: 振りの始まりを忘れる
+    public static void forgetSwing(ServerPlayer p) {
+        LAST_START.remove(p.getUUID());
+        COMBO.remove(p.getUUID());
+    }
+
+    // 自己テスト用: このクリック・強攻撃が受けられるか (受けたら振りの始まりにする)
+    public static boolean acceptForTest(ServerPlayer p, boolean heavy, long now) {
+        MoveSet ms = setOf(p.getMainHandItem());
+        if (ms == null) {
+            return false;
+        }
+        int gap = comboGap(p, ms.durationFor(p.getAttributeValue(Attributes.ATTACK_SPEED)));
+        if (tooSoon(p, heavy ? gap + heavyTicks(gap) : gap, now)) {
+            return false;
+        }
+        started(p, now);
+        return true;
+    }
+
+    // 強攻撃: 締めの段を STRONG の重みで振る。連撃は締めの段にいることにする (次のクリックは 1 段目)
+    public static void heavy(ServerPlayer p, int targetId) {
+        if (!applies(p) || jp.revati.skyabyss.combat.Guard.guarding(p)) {
+            return;
+        }
+        ItemStack held = p.getMainHandItem();
+        MoveSet ms = setOf(held);
+        if (ms == null || !combo(held)) {
+            return;
+        }
+        long now = p.level().getGameTime();
+        int duration = ms.durationFor(p.getAttributeValue(Attributes.ATTACK_SPEED));
+        // 長押しは振りの間が明けてから数えるので、前の振りから gap + HEAVY_TICKS 要る (振りの合図はクライアントが送る)
+        int gap = comboGap(p, duration);
+        if (tooSoon(p, gap + heavyTicks(gap), now)) {
+            return;
+        }
+        started(p, now);
+        int step = ms.steps.size() - 1;
+        COMBO.put(p.getUUID(), new long[] {now, step});
+        if (targetId >= 0) {
+            QUEUE.add(new Pending(p, targetId, now, now + ms.strikeTick(duration), p.attackStrengthTicker, held.getItem(), ms, step,
+                    jp.revati.skyabyss.combat.MeleeHits.STRONG, true));
+        }
     }
 
     private static final List<Pending> QUEUE = new ArrayList<>();
@@ -89,6 +192,9 @@ public final class WeaponStrikes {
         int step = ComboTracker.next((int) c[1], (int) Math.min(Integer.MAX_VALUE, now - c[0]), duration, ms.window, ms.steps.size());
         c[0] = now;
         c[1] = step;
+        if (combo(p.getMainHandItem())) {
+            started(p, now);
+        }
         return step;
     }
 
@@ -104,8 +210,14 @@ public final class WeaponStrikes {
         Entity target = event.getTarget();
         long now = p.level().getGameTime();
         int duration = ms.durationFor(p.getAttributeValue(Attributes.ATTACK_SPEED));
-        int step = registerSwing(p, ms, duration, now);
-        QUEUE.add(new Pending(p, target.getId(), now, now + ms.strikeTick(duration), p.attackStrengthTicker, p.getMainHandItem().getItem(), ms, step));
+        boolean comboWeapon = combo(p.getMainHandItem());
+        if (comboWeapon && tooSoon(p, comboGap(p, duration), now)) {
+            event.setCanceled(true);
+            return;
+        }
+        int step = registerSwing(p, ms, comboWeapon ? comboGap(p, duration) : duration, now);
+        float weight = comboWeapon ? jp.revati.skyabyss.combat.MeleeHits.stepWeight(step, ms.steps.size()) : -1f;
+        QUEUE.add(new Pending(p, target.getId(), now, now + ms.strikeTick(duration), p.attackStrengthTicker, p.getMainHandItem().getItem(), ms, step, weight, false));
         // 預けたので、クライアントと同じに強さの数えを戻す
         p.attackStrengthTicker = 0;
         event.setCanceled(true);
@@ -119,7 +231,8 @@ public final class WeaponStrikes {
             if (applies(p) && p.swinging && p.swingTime == 0 && p.swingingArm == InteractionHand.MAIN_HAND) {
                 MoveSet ms = setOf(p.getMainHandItem());
                 if (ms != null) {
-                    registerSwing(p, ms, ms.durationFor(p.getAttributeValue(Attributes.ATTACK_SPEED)), now);
+                    int d = ms.durationFor(p.getAttributeValue(Attributes.ATTACK_SPEED));
+                    registerSwing(p, ms, combo(p.getMainHandItem()) ? comboGap(p, d) : d, now);
                 }
             }
         }
@@ -151,18 +264,29 @@ public final class WeaponStrikes {
         replaying = true;
         p.attackStrengthTicker = pe.savedTicker();
         try {
-            // 同じ敵を殴れる間・溜めの強さ・満ちていない一撃の回復は combat/MeleeHits が見る
-            jp.revati.skyabyss.combat.MeleeHits.attack(p, target);
+            // 同じ敵を殴れる間・溜めの強さ (連撃の武器は段の重み)・満ちていない一撃の回復は combat/MeleeHits が見る
+            if (pe.weight() >= 0f) {
+                jp.revati.skyabyss.combat.MeleeHits.attack(p, target, pe.weight(),
+                        pe.strong() || jp.revati.skyabyss.combat.MeleeHits.finisher(pe.step(), pe.set().steps.size()), pe.strong());
+            } else {
+                jp.revati.skyabyss.combat.MeleeHits.attack(p, target);
+            }
         } finally {
             replaying = false;
             // クリックからの経過に置き直す (クライアントがクリックで戻した数えと同じ)
             p.attackStrengthTicker = (int) Math.max(0, now - pe.clickAt());
         }
         boolean hit = target instanceof LivingEntity le && (le.getHealth() * 10f < before || !le.isAlive());
+        if (STRIKE_LOG && target instanceof LivingEntity le) {
+            SkyAbyss.LOGGER.info("[strike] step {} weight {} strong {} dealt {} at {}", pe.step(), pe.weight(), pe.strong(),
+                    String.format("%.2f", (before - le.getHealth() * 10f) / 10f), now);
+        }
         if (hit) {
             MoveSet.Step st = pe.set().step(pe.step());
-            if ((st.hitstop > 0 || st.shake > 0f) && !(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
-                PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new StrikePayload(p.getId(), pe.step(), st.hitstop, Math.round(st.shake * 100f)));
+            int stop = pe.strong() ? Math.max(st.hitstop, 4) : st.hitstop;
+            float shake = pe.strong() ? Math.max(st.shake, 0.8f) : st.shake;
+            if ((stop > 0 || shake > 0f) && !(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
+                PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new StrikePayload(p.getId(), pe.step(), stop, Math.round(shake * 100f)));
             }
         }
     }

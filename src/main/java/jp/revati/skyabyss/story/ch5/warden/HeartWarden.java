@@ -145,6 +145,7 @@ public class HeartWarden extends Monster implements GeoEntity {
         // 硬さ (TOUGH) と人数・段 (bulk) は体力に掛ける (2026-11-09。受ける傷を割るのをやめた)
         jp.revati.skyabyss.combat.Hardness.rebase(this, BASE_HP);
         jp.revati.skyabyss.combat.Hardness.set(this, "own", bulk / TOUGH);
+        jp.revati.skyabyss.combat.FightPace.apply(this, jp.revati.skyabyss.combat.FightPace.HP_LONG);
         setHealth(getMaxHealth());
     }
 

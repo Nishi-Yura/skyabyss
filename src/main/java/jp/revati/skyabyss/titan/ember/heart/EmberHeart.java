@@ -635,7 +635,7 @@ public class EmberHeart extends HeartBoss {
         actionTicks = 0;
         pair = null;
         int phase = getPhase();
-        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), isEnraged() ? GAP_FURY + random.nextInt(GAP_FURY_SPAN) : GAP_MIN[phase] + random.nextInt(GAP_SPAN[phase]));
+        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), isEnraged() ? jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + random.nextInt(GAP_FURY_SPAN), 3) : jp.revati.skyabyss.combat.FightPace.gap(GAP_MIN[phase] + random.nextInt(GAP_SPAN[phase]), phase));
     }
 
     // 技の組: 一つ目はそのまま、二つ目は offset tick 遅れて始まる (どの技も自分の tick を数え直して動く)
@@ -1683,7 +1683,7 @@ public class EmberHeart extends HeartBoss {
         }
         action[3] = (int) Math.round(meanLength(PAIRS_FURY));
         return new HeartBalance.Profile("ember", MAX_HEALTH, BASE_RESIST,
-                new int[] {GAP_MIN[0] + GAP_SPAN[0] / 2, GAP_MIN[1] + GAP_SPAN[1] / 2, GAP_MIN[2] + GAP_SPAN[2] / 2, GAP_FURY + GAP_FURY_SPAN / 2},
+                new int[] {jp.revati.skyabyss.combat.FightPace.gap(GAP_MIN[0] + GAP_SPAN[0] / 2, 0), jp.revati.skyabyss.combat.FightPace.gap(GAP_MIN[1] + GAP_SPAN[1] / 2, 1), jp.revati.skyabyss.combat.FightPace.gap(GAP_MIN[2] + GAP_SPAN[2] / 2, 2), jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + GAP_FURY_SPAN / 2, 3)},
                 action,
                 new double[] {0, COMBO_CHANCE[1], COMBO_CHANCE[2], 1.0},
                 new float[][] {

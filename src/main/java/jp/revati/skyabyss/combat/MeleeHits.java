@@ -55,6 +55,28 @@ public final class MeleeHits {
     // 今解いている一撃 (attack の中だけ。入れ子は前の値へ戻す)
     private static ServerPlayer swinging;
     private static float swingCharge = 1f;
+    // 連撃の段の重み (負 = 溜め² の決まり)。強攻撃の最中か (docs/design/47 の 1.1)
+    private static float swingWeight = -1f;
+    private static boolean swingStrong;
+    private static boolean swingHeavy;
+
+    // 連撃の段の重み: 2 段 = 0.8・1.3、3 段 = 0.7・0.85・1.45 (締めの段が重い)。強攻撃は STRONG
+    public static final float[] WEIGHTS_2 = {0.8f, 1.3f};
+    public static final float[] WEIGHTS_3 = {0.7f, 0.85f, 1.45f};
+    public static final float STRONG = 1.8f;
+
+    public static float stepWeight(int step, int steps) {
+        float[] w = steps >= 3 ? WEIGHTS_3 : WEIGHTS_2;
+        if (steps <= 1) {
+            return 1f;
+        }
+        return w[Math.min(w.length - 1, Math.floorMod(step, steps) * (w.length - 1) / Math.max(1, steps - 1))];
+    }
+
+    // 締めの段か (重い一撃)
+    public static boolean finisher(int step, int steps) {
+        return steps <= 1 || Math.floorMod(step, steps) == steps - 1;
+    }
 
     static boolean testAllowFake;
 
@@ -130,6 +152,82 @@ public final class MeleeHits {
         return true;
     }
 
+    // 連撃の一撃・強攻撃を解く (近接の職の武器。weapon/WeaponStrikes)。溜めの強さではなく段の重みで傷が決まる。
+    // 武器の効き目 (上乗せ・追加効果) はどの段でも起こる。重い一撃 (締めの段・強攻撃。fullHit) だけが回復・致命・勢い・満ちた一撃の技と要石・崩しの溜まり 1.0 を起こす
+    public static boolean attack(ServerPlayer p, Entity target, float weight, boolean heavy, boolean strong) {
+        if (!applies(p)) {
+            p.attack(target);
+            return true;
+        }
+        long now = p.level().getGameTime();
+        if (cooling(p, target)) {
+            if (!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new Miss());
+            }
+            return false;
+        }
+        ServerPlayer outer = swinging;
+        float outerCharge = swingCharge;
+        float outerWeight = swingWeight;
+        boolean outerStrong = swingStrong;
+        boolean outerHeavy = swingHeavy;
+        swinging = p;
+        // 連撃の段はどれも弱い一撃ではない (武器の効き目は全部起こる)。重い一撃かどうかは swingHeavy
+        swingCharge = 1f;
+        swingWeight = weight;
+        swingStrong = strong;
+        swingHeavy = heavy;
+        p.attackStrengthTicker = 1000;
+        try {
+            p.attack(target);
+        } finally {
+            swinging = outer;
+            swingCharge = outerCharge;
+            swingWeight = outerWeight;
+            swingStrong = outerStrong;
+            swingHeavy = outerHeavy;
+        }
+        Map<Integer, Long> m = NEXT.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+        if (m.size() > 32) {
+            m.values().removeIf(t -> t <= now);
+        }
+        m.put(target.getId(), now + cooldown(p));
+        return true;
+    }
+
+    // 連撃の段の重みで振っている最中の一撃を試す (自己テスト用)
+    public static void duringStep(ServerPlayer p, float weight, boolean heavy, boolean strong, Runnable r) {
+        ServerPlayer outer = swinging;
+        float oc = swingCharge;
+        float ow = swingWeight;
+        boolean os = swingStrong;
+        boolean oh = swingHeavy;
+        swinging = p;
+        swingCharge = 1f;
+        swingWeight = weight;
+        swingStrong = strong;
+        swingHeavy = heavy;
+        try {
+            r.run();
+        } finally {
+            swinging = outer;
+            swingCharge = oc;
+            swingWeight = ow;
+            swingStrong = os;
+            swingHeavy = oh;
+        }
+    }
+
+    // この人の近接の一撃の最中か (溜め・段を問わない)
+    public static boolean meleeHit(net.minecraft.world.entity.Entity who) {
+        return swinging != null && swinging == who;
+    }
+
+    // この人の強攻撃の最中か (崩しの溜まり ×2.0。BreakGauge)
+    public static boolean strongHit(Entity who) {
+        return swinging != null && swinging == who && swingStrong;
+    }
+
     // 溜めの手がかりの数え
     static void coach(ServerPlayer p, float charge, long now) {
         var pd = p.getPersistentData();
@@ -187,22 +285,26 @@ public final class MeleeHits {
     // 一撃の中で起きた、その人の傷に溜めの強さを掛ける (ほかの決まりの増減のあと)
     @SubscribeEvent(priority = EventPriority.LOWEST)
     static void onIncoming(LivingIncomingDamageEvent event) {
-        if (swinging != null && event.getSource().getEntity() == swinging && swingCharge < 1f) {
-            event.setAmount(event.getAmount() * chargeScale(swingCharge));
+        if (swinging != null && event.getSource().getEntity() == swinging) {
+            if (swingWeight >= 0f) {
+                event.setAmount(event.getAmount() * swingWeight);
+            } else if (swingCharge < 1f) {
+                event.setAmount(event.getAmount() * chargeScale(swingCharge));
+            }
         }
     }
 
     // 満ちていない一撃の中で起きる人の回復は起こらない (じかの回復も、再生の効き目を付けるのも)
     @SubscribeEvent(priority = EventPriority.HIGH)
     static void onHeal(LivingHealEvent event) {
-        if (swingingWeak() && event.getEntity() instanceof Player) {
+        if (healBlocked() && event.getEntity() instanceof Player) {
             event.setCanceled(true);
         }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
     static void onEffect(MobEffectEvent.Applicable event) {
-        if (swingingWeak() && event.getEntity() instanceof Player && event.getEffectInstance().getEffect().is(MobEffects.REGENERATION)) {
+        if (healBlocked() && event.getEntity() instanceof Player && event.getEffectInstance().getEffect().is(MobEffects.REGENERATION)) {
             event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
     }
@@ -226,6 +328,11 @@ public final class MeleeHits {
         }
     }
 
+    // 一撃の中の回復を止めるか: 満ちていない一撃と、連撃の軽い段 (11/04: 回復は重い一撃だけ)
+    public static boolean healBlocked() {
+        return swinging != null && (swingCharge <= FULL || (swingWeight >= 0f && !swingHeavy));
+    }
+
     public static boolean swingingWeak() {
         return swinging != null && swingCharge <= FULL;
     }
@@ -236,8 +343,9 @@ public final class MeleeHits {
         return swinging != null && swinging == who && swingCharge <= FULL;
     }
 
-    // この人の、満ちた近接の一撃の最中か (主の崩しゲージが溜まる。BreakGauge)
+    // この人の、重い近接の一撃の最中か: 溜めの武器は満ちた一撃、連撃の武器は締めの段と強攻撃
+    // (致命・勢い・崩しの溜まり 1.0・満ちた一撃の技と要石が見る)
     public static boolean fullHit(net.minecraft.world.entity.Entity who) {
-        return swinging != null && swinging == who && swingCharge > FULL;
+        return swinging != null && swinging == who && swingCharge > FULL && (swingWeight < 0f || swingHeavy);
     }
 }

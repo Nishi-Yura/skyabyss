@@ -40,6 +40,10 @@ public final class ModNetwork {
                         (payload, context) -> jp.revati.skyabyss.client.weapon.WeaponFeel.receiveStrike(payload))
                 .playToClient(jp.revati.skyabyss.combat.MeleeHits.Miss.TYPE, jp.revati.skyabyss.combat.MeleeHits.Miss.STREAM_CODEC,
                         (payload, context) -> jp.revati.skyabyss.client.weapon.ChargeRing.receiveMiss())
+                .playToClient(jp.revati.skyabyss.combat.Momentum.Payload.TYPE, jp.revati.skyabyss.combat.Momentum.Payload.STREAM_CODEC,
+                        (payload, context) -> jp.revati.skyabyss.client.combat.CombatFxClient.receiveMomentum(payload))
+                .playToClient(jp.revati.skyabyss.combat.CombatFx.Payload.TYPE, jp.revati.skyabyss.combat.CombatFx.Payload.STREAM_CODEC,
+                        (payload, context) -> jp.revati.skyabyss.client.combat.CombatFxClient.receive(payload))
                 .playToClient(jp.revati.skyabyss.combat.BreakGauge.Payload.TYPE, jp.revati.skyabyss.combat.BreakGauge.Payload.STREAM_CODEC,
                         (payload, context) -> jp.revati.skyabyss.client.combat.BreakGaugeClient.receive(payload))
                 .playToClient(jp.revati.skyabyss.combat.FoeStatus.Payload.TYPE, jp.revati.skyabyss.combat.FoeStatus.Payload.STREAM_CODEC,

@@ -649,9 +649,22 @@ public final class Telegraph {
         net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(b[0] - 1, floor - 1.5, b[1] - 1, b[2] + 1, floor + reach + 1, b[3] + 1);
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, box, victims)) {
             if (inside(current, p) && (piercing || !walled(level, current, floor, p)) && hit.add(p.getUUID())) {
-                onHit.hit(level, p);
+                boolean outer = JUMPING;
+                JUMPING = jumpClear > 0;
+                try {
+                    onHit.hit(level, p);
+                } finally {
+                    JUMPING = outer;
+                }
             }
         }
+    }
+
+    // 跳び越える技 (jumpClear) の傷を入れている最中か (combat/Guard: 構えで受けられない)
+    private static boolean JUMPING;
+
+    public static boolean jumpClearing() {
+        return JUMPING;
     }
 
     public boolean piercing() {

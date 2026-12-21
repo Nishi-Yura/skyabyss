@@ -193,6 +193,7 @@ public final class NamedFoes {
                 hp.addPermanentModifier(new AttributeModifier(HEALTH_ID, d.health() - 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             }
         }
+        jp.revati.skyabyss.combat.FightPace.apply(m, jp.revati.skyabyss.combat.FightPace.HP_SHORT);
         m.setHealth(m.getMaxHealth());
         // 棲み家のまわりの人数で強く (受ける傷を割る。47 の 2.6)
         jp.revati.skyabyss.combat.PartyScale.applyNearby(m, LAIR_NEAR);

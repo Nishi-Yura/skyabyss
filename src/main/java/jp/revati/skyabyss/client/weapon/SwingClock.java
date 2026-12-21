@@ -55,6 +55,8 @@ public final class SwingClock {
     public static volatile float forcedInspect = -1f;
 
     private static final Int2ObjectOpenHashMap<State> STATES = new Int2ObjectOpenHashMap<>();
+    // 次に始まる自分の振りの段 (強攻撃は締めの段。負 = 連撃の数え)
+    private static int nextStep = -1;
 
     private SwingClock() {
     }
@@ -110,9 +112,16 @@ public final class SwingClock {
             st.lastVanilla = swinging ? p.swingTime : -1;
             if (started) {
                 int duration = ms.durationFor(p.getAttributeValue(Attributes.ATTACK_SPEED));
-                st.step = ComboTracker.next(st.step, (int) Math.min(Integer.MAX_VALUE, now - st.lastStart), st.lastDuration, ms.window, ms.steps.size());
+                int span = jp.revati.skyabyss.weapon.WeaponStrikes.combo(p.getMainHandItem())
+                        ? jp.revati.skyabyss.weapon.WeaponStrikes.comboGap(p, duration) : duration;
+                if (nextStep >= 0 && p == mc.player) {
+                    st.step = nextStep;
+                    nextStep = -1;
+                } else {
+                    st.step = ComboTracker.next(st.step, (int) Math.min(Integer.MAX_VALUE, now - st.lastStart), st.lastDuration, ms.window, ms.steps.size());
+                }
                 st.lastStart = now;
-                st.lastDuration = duration;
+                st.lastDuration = span;
                 st.active = true;
                 st.elapsed = Math.max(0, p.swingTime);
                 st.duration = duration;
@@ -182,6 +191,17 @@ public final class SwingClock {
 
     private static Active make(MoveSet ms, MoveSet.Step step, float t, boolean inspect, int index) {
         return new Active(ms, step, t, step.weight(t), inspect, index);
+    }
+
+    // 自分の次の振りを、この段で始める (強攻撃)
+    public static void forceNextStep(int step) {
+        nextStep = step;
+    }
+
+    // この人がまだ振っている途中か (振りの share より前)。連撃のクリックはここまで預かる (client/combat/MoveKeysClient)
+    public static boolean busy(LivingEntity entity, float share) {
+        State st = STATES.get(entity.getId());
+        return st != null && st.active && st.elapsed < st.duration * share;
     }
 
     // ヒットストップ: 振りの時計を ticks だけ止める (StrikePayload)

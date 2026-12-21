@@ -235,6 +235,7 @@ public final class SkillActions {
         boolean hurt = deal(player, target, scaled, skill, false);
         if (hurt) {
             Gauges.onSkillHit(player, target, skill);
+            jp.revati.skyabyss.combat.Momentum.onSkillHit(player);
             int ripple = SkillManager.get(player).rank(Skill.RIPPLE);
             if (ripple > 0) {
                 SkillEffects.slow(target, SkillRules.rippleSlow(ripple) * (isLarge(target) ? 0.5 : 1.0), SkillRules.RIPPLE_TICKS);

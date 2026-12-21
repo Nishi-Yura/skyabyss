@@ -210,7 +210,7 @@ public class StormHeart extends HeartBoss {
     // action = 技の長さの平均 (組が割り込む分を入れる)。帯電の床の一撃は、円に 1.5 秒立ってしまった分 (3 回) とみる
     public static jp.revati.skyabyss.combat.HeartBalance.Profile balanceProfile() {
         return new jp.revati.skyabyss.combat.HeartBalance.Profile("thunder_wing", MAX_HEALTH, BASE_RESIST,
-                new int[] {GAP[0] + GAP_SPAN[0] / 2, GAP[1] + GAP_SPAN[1] / 2, GAP[2] + GAP_SPAN[2] / 2, GAP_FURY + GAP_FURY_SPAN / 2},
+                new int[] {jp.revati.skyabyss.combat.FightPace.gap(GAP[0] + GAP_SPAN[0] / 2, 0), jp.revati.skyabyss.combat.FightPace.gap(GAP[1] + GAP_SPAN[1] / 2, 1), jp.revati.skyabyss.combat.FightPace.gap(GAP[2] + GAP_SPAN[2] / 2, 2), jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + GAP_FURY_SPAN / 2, 3)},
                 new int[] {meanLength(PHASE_ONE, null, 0), meanLength(PHASE_TWO, PAIRS_TWO, COMBO_CHANCE[1]),
                         meanLength(PHASE_THREE, PAIRS_THREE, COMBO_CHANCE[2]), meanLength(null, PAIRS_FURY, 1.0)},
                 new double[] {0, COMBO_CHANCE[1], COMBO_CHANCE[2], 1.0},
@@ -697,7 +697,7 @@ public class StormHeart extends HeartBoss {
         updraftStopped = false;
         updraftStrong = false;
         // 次の技までの間 (段階 1 は 1.6〜2.05 秒、段階 2 は 1.1〜1.45 秒、段階 3 は 0.65〜0.8 秒、憤怒は 0.35〜0.5 秒)。予告の長さは変わらない
-        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), enraged ? GAP_FURY + random.nextInt(GAP_FURY_SPAN) : GAP[getPhase()] + random.nextInt(GAP_SPAN[getPhase()]));
+        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), enraged ? jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + random.nextInt(GAP_FURY_SPAN), 3) : jp.revati.skyabyss.combat.FightPace.gap(GAP[getPhase()] + random.nextInt(GAP_SPAN[getPhase()]), getPhase()));
     }
 
     // 技の組: 一つ目はそのまま、二つ目は offset tick 遅れて始まる (どちらの技も自分の tick を数え直して動く)

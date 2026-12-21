@@ -25,6 +25,8 @@ public final class KeyDefaults {
     public static final int WHEEL = 342; // 左 Alt 長押しで輪の選び画面 (クエスト・旅袋・技・地図…を選んで開く)
     public static final int[] SLOTS = {82, 71, 86, 90}; // R G V Z
     public static final int SWAP_SHOULDER = 295; // F6 三人称 (肩越し) の左右を替える
+    // 回避 (combat/Dodge)。C はバニラではクリエイティブのホットバー保存だが、この mod はアドベンチャーで遊ぶので、回避だけ重ねてよい (CREATIVE_ONLY)
+    public static final int DODGE = 67; // C
 
     private KeyDefaults() {
     }
@@ -47,6 +49,7 @@ public final class KeyDefaults {
         m.put("weapon_inspect", WEAPON_INSPECT);
         m.put("wheel", WHEEL);
         m.put("swap_shoulder", SWAP_SHOULDER);
+        m.put("dodge", DODGE);
         for (jp.revati.skyabyss.abyss.arts.AbyssArt art : jp.revati.skyabyss.abyss.arts.AbyssArt.values()) {
             m.put("abyss_art_" + art.id, art.key);
         }
@@ -67,6 +70,9 @@ public final class KeyDefaults {
             Map.entry(54, "6"), Map.entry(55, "7"), Map.entry(56, "8"), Map.entry(57, "9"), Map.entry(290, "F1"), Map.entry(292, "F3"),
             Map.entry(294, "F5"), Map.entry(300, "F11"));
 
+    // バニラのクリエイティブでしか働かないキー (ホットバーの保存と読み込み)。アドベンチャーでは何もしないので、回避のキーだけ重ねてよい
+    public static final java.util.Set<Integer> CREATIVE_ONLY = java.util.Set.of(67, 88);
+
     // 重なりの一覧 (空なら良い)
     public static List<String> conflicts() {
         List<String> out = new java.util.ArrayList<>();
@@ -77,7 +83,7 @@ public final class KeyDefaults {
                 out.add("default key " + e.getValue() + " is shared by " + prev + " and " + e.getKey());
             }
             String vanilla = VANILLA.get(e.getValue());
-            if (vanilla != null) {
+            if (vanilla != null && !(CREATIVE_ONLY.contains(e.getValue()) && "dodge".equals(e.getKey()))) {
                 out.add("default key " + e.getValue() + " of " + e.getKey() + " collides with vanilla " + vanilla);
             }
         }
