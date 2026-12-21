@@ -128,6 +128,29 @@ public final class CombatMovesSelfTest {
             Guard.forget(a);
             a.setHealth(a.getMaxHealth());
 
+            // 構え直しの待ち: 解いてすぐの構えは受けない。押したままの送り直し (fresh でない) は受けるが、弾きの間は開けない
+            net.minecraft.world.item.ItemStack before = a.getMainHandItem().copy();
+            a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(jp.revati.skyabyss.registry.ModItems.WATERWAY_FANG.get()));
+            Guard.set(a, true, true);
+            if (!Guard.guarding(a)) {
+                f.add("a fresh guard was not taken");
+            }
+            Guard.set(a, false, true);
+            Guard.set(a, true, true);
+            if (Guard.guarding(a)) {
+                f.add("a guard inside REGUARD was taken");
+            }
+            Guard.forget(a);
+            Guard.set(a, true, false);
+            if (!Guard.guarding(a)) {
+                f.add("a resent guard was not taken");
+            } else if (Guard.absorb(a, z.damageSources().mobAttack(z), 6f) <= 0f) {
+                f.add("a resent guard opened a parry window");
+            }
+            Guard.forget(a);
+            a.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, before);
+            a.setHealth(a.getMaxHealth());
+
             // 見積もり: 想定の人は、見切り・勢いを使わない人より短い
             // 連撃と強攻撃
             if (Math.abs(MeleeHits.stepWeight(0, 3) - 0.7f) > 1e-4 || Math.abs(MeleeHits.stepWeight(1, 3) - 0.85f) > 1e-4

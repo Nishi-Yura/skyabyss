@@ -130,6 +130,29 @@ public final class WeaponClient {
         }
     }
 
+    // 一人称: 構え。手元を少し上げて内へ寄せ、刃を体の中心へ倒して前に立てる (三人称の WeaponArmPoses.guard と同じ形)。
+    // 照準は空けておく: 型ごとに寄せ方・倒し方を変え、長い刃・重い頭ほど控えめにする。{横 (内へ負), 上, 前, 倒す度, 起こす度}
+    static float[] guardShape(WeaponKind kind) {
+        if (kind == null) {
+            return new float[] {-0.08f, 0.16f, 0.02f, 42f, 16f};
+        }
+        return switch (kind) {
+            case FANG, CLAW -> new float[] {-0.08f, 0.12f, 0.02f, 45f, 16f};
+            case GREATSWORD -> new float[] {0.04f, 0.12f, 0.02f, 28f, 12f};
+            case HAMMER, AXE -> new float[] {0.06f, 0.10f, 0.04f, 24f, 12f};
+            case PIKE, GLAIVE, POKER -> new float[] {0.02f, 0.12f, 0.02f, 30f, 12f};
+        };
+    }
+
+    private static void applyGuard(PoseStack pose, int i, WeaponKind kind, float g) {
+        float[] s = guardShape(kind);
+        pose.translate(i * s[0] * g, s[1] * g, s[2] * g);
+        pose.mulPose(Axis.ZP.rotationDegrees(i * s[3] * g));
+        pose.mulPose(Axis.XP.rotationDegrees(s[4] * g));
+        WeaponFeel.fpTrail = 0f;
+        WeaponFeel.fpGlow = 0f;
+    }
+
     // 一人称: 待機のゆれ (呼吸)
     private static void applyIdle(PoseStack pose, int i, MoveSet ms, LocalPlayer player, float partialTick) {
         float ph = (player.tickCount + partialTick) / 20f * ms.swayHz * Mth.TWO_PI;
@@ -304,7 +327,12 @@ public final class WeaponClient {
             if (a != null) {
                 applyStep(pose, i, a, SwingClock.frozen(player), player.tickCount, fpDamp(id));
             } else if (ms != null) {
-                applyIdle(pose, i, ms, player, partialTick);
+                float g = stack == player.getMainHandItem() ? jp.revati.skyabyss.client.combat.GuardPose.weight(player, partialTick) : 0f;
+                if (g > 0f) {
+                    applyGuard(pose, i, kind, g);
+                } else {
+                    applyIdle(pose, i, ms, player, partialTick);
+                }
             }
             return true;
         }

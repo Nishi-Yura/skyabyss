@@ -52,14 +52,41 @@ public final class Guard {
     public static final int REGUARD = 8;
     static final ResourceLocation SLOW_ID = ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "guard_slow");
 
-    // クライアント -> サーバー: 構えた (true) / 解いた (false)
-    public record Hold(boolean on) implements CustomPacketPayload {
+    // クライアント -> サーバー: 構えた (true) / 解いた (false)。fresh = 今押した (false = 押したままの送り直し。弾きの間は開けない)
+    public record Hold(boolean on, boolean fresh) implements CustomPacketPayload {
         public static final Type<Hold> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "guard"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Hold> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Hold::on, Hold::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, Hold> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Hold::on, ByteBufCodecs.BOOL, Hold::fresh, Hold::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
             return TYPE;
+        }
+    }
+
+    // サーバー -> クライアント: この人が構えた / 解いた (姿は client/combat/GuardPose。自分にも送る: 構えの崩れ・構え直しの待ちで解けたことを知らせる)
+    public record Shown(int entityId, boolean on) implements CustomPacketPayload {
+        public static final Type<Shown> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "guard_shown"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Shown> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Shown::entityId, ByteBufCodecs.BOOL, Shown::on, Shown::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    static void show(ServerPlayer p, boolean on) {
+        if (p.connection != null && !(p instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new Shown(p.getId(), on));
+        }
+    }
+
+    // あとから見えるようになった人にも、今の構えを送る (見えない間に解いた人が、構えたまま残らないように。一度も構えていない人は送らない)
+    @SubscribeEvent
+    static void onStartTracking(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking event) {
+        if (event.getTarget() instanceof Player target && STATES.containsKey(target.getUUID()) && event.getEntity() instanceof ServerPlayer watcher
+                && watcher.connection != null && !(watcher instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(watcher, new Shown(target.getId(), guarding(target)));
         }
     }
 
@@ -79,7 +106,7 @@ public final class Guard {
         event.registrar("combat-1")
                 .playToServer(Hold.TYPE, Hold.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
                     if (context.player() instanceof ServerPlayer p) {
-                        set(p, payload.on());
+                        set(p, payload.on(), payload.fresh());
                     }
                 }))
                 .playToServer(Dodge.Request.TYPE, Dodge.Request.STREAM_CODEC, (payload, context) -> context.enqueueWork(() -> {
@@ -100,6 +127,11 @@ public final class Guard {
     }
 
     public static void set(ServerPlayer p, boolean on) {
+        set(p, on, true);
+    }
+
+    // fresh でない構え (押したまま、構え直しの待ち・構えの崩れが明けた) は、弾きの間を過ぎたところから始める
+    public static void set(ServerPlayer p, boolean on, boolean fresh) {
         State s = STATES.computeIfAbsent(p.getUUID(), k -> new State());
         long now = p.level().getGameTime();
         if (on) {
@@ -107,12 +139,14 @@ public final class Guard {
                 return;
             }
             s.on = true;
-            s.since = now;
+            s.since = fresh ? now : now - PARRY_TICKS - 1;
             slow(p, true);
+            show(p, true);
         } else if (s.on) {
             s.on = false;
             s.releasedAt = now;
             slow(p, false);
+            show(p, false);
         }
     }
 
@@ -255,6 +289,9 @@ public final class Guard {
     // 自己テスト用
     static void forget(Player p) {
         STATES.remove(p.getUUID());
+        if (p instanceof ServerPlayer sp) {
+            slow(sp, false);
+        }
     }
 
     // ago tick 前に構えたことにする (武器を見ない)

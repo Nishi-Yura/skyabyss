@@ -122,7 +122,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 - 心臓の近くの絵（段 1〜3 × 前・斜め・後ろ）: 台本 `tools/shots/{swh,tide,storm,ember}_close_1215.txt` → `python -I tools/shots/close_sheet.py <shotsName> <出力.png>` で 1 枚に
 - ゲームのフォルダは `run/shots/<台本の名前>/`、撮った絵と記録は `run/shots/<台本の名前>/shots/<台本の名前>/` (`*.png` と `shots.log`)。台本ごとにフォルダが分かれるので、同じ worktree で別の台本を同時に動かしても混ざらない。同じ台本を 2 本同時に動かすときは `-PshotsName=<別名>` を付ける
 - `-PshotsName=<名>` を付けると、ゲームのフォルダは `run/shots/<名>/` だが、撮った絵と `shots.log` は `run/shots/<名>/shots/<台本の名前>/` に出る（同じ名で別の台本を流したら、台本の名前のフォルダを見る）
-- 連撃・強攻撃の確かめ: 台本の `attackdown`・`attackup` で攻撃のキーを押す・放す（`attack` は新しい入力の道を通らない）。`SKYABYSS_STRIKE_LOG=1 bash tools/dev/mc_run.sh runShots ...` で記録に `[strike] step 重み strong 傷`。見本 `tools/shots/combo_heavy.txt`
+- 連撃・強攻撃の確かめ: 台本の `attackdown`・`attackup` で攻撃のキーを押す・放す（`attack` は新しい入力の道を通らない）。`SKYABYSS_STRIKE_LOG=1 bash tools/dev/mc_run.sh runShots ...` で記録に `[strike] step 重み strong 傷`。見本 `tools/shots/combo_heavy.txt`。構え（右クリック）は `use`・`stopuse`、型ごとの一人称と三人称の見本 `tools/shots/guard_pose.txt`
 - `shots.log` の最後の行が `SHOTS OK <枚数> shots` なら成功、`SHOTS FAILED: <理由>` なら失敗。コマンドの返事もここに出る (チャットには出さない)
 - 敵の Lv（12/05）: `summon ... {NeoForgeData:{skyabyss_foe_level:N}}` でその Lv の敵を出せる（個体差なし）。`/skyabyss dev foelevel <対象>` は Lv・個体差・体力の倍率を返事に、`/skyabyss dev levelscale <対象> <想定の Lv>` はまわりの人の Lv で主を固くする。`dev foelead <対象>` は群れの頭にする。`/skyabyss dev foeland <土地 0-5> <near|far>` はその土地の町の近く（150〜400）か外れの帯へ跳ぶ（本当の大陸で土地の Lv を見る）。見本 `tools/shots/foe_level_check.txt`
 - `skyabyss play quest set` は id の「/」を受けない。`ch1/…` などの段は `skyabyss quest stage @s "ch1/whale_town" guide`（始めるのは `quest start @s "<id>"`）。台本ごとにゲームのフォルダが分かれるので、前の台本の世界を使うときは `-PshotsName=<前の台本の名>`

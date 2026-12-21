@@ -42,6 +42,8 @@ public final class ModNetwork {
                         (payload, context) -> jp.revati.skyabyss.client.weapon.ChargeRing.receiveMiss())
                 .playToClient(jp.revati.skyabyss.combat.Momentum.Payload.TYPE, jp.revati.skyabyss.combat.Momentum.Payload.STREAM_CODEC,
                         (payload, context) -> jp.revati.skyabyss.client.combat.CombatFxClient.receiveMomentum(payload))
+                .playToClient(jp.revati.skyabyss.combat.Guard.Shown.TYPE, jp.revati.skyabyss.combat.Guard.Shown.STREAM_CODEC,
+                        (payload, context) -> jp.revati.skyabyss.client.combat.GuardPose.receive(payload))
                 .playToClient(jp.revati.skyabyss.combat.CombatFx.Payload.TYPE, jp.revati.skyabyss.combat.CombatFx.Payload.STREAM_CODEC,
                         (payload, context) -> jp.revati.skyabyss.client.combat.CombatFxClient.receive(payload))
                 .playToClient(jp.revati.skyabyss.combat.BreakGauge.Payload.TYPE, jp.revati.skyabyss.combat.BreakGauge.Payload.STREAM_CODEC,
