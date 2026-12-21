@@ -38,6 +38,13 @@ public final class TideHeartSelfTest {
         }
     }
 
+    public static void unload(MinecraftServer server) {
+        ServerLevel back = server.getLevel(TideTravel.TIDE_BACK);
+        if (back != null) {
+            forceArenaChunks(back, false);
+        }
+    }
+
     // 心臓の間と前室のチャンク (中心から ±2 チャンク)
     private static void forceArenaChunks(ServerLevel back, boolean on) {
         int cx = TideHeartArena.CX >> 4;
@@ -59,10 +66,7 @@ public final class TideHeartSelfTest {
             failures.add("crashed: " + e);
         }
         // load で掴んだ区画を外す (外さないと全部の段が終わるまで残る)
-        ServerLevel back = server.getLevel(TideTravel.TIDE_BACK);
-        if (back != null) {
-            forceArenaChunks(back, false);
-        }
+        unload(server);
         if (failures.isEmpty()) {
             SkyAbyss.LOGGER.info("SELFTEST tide_heart PASSED ({})", String.join("; ", notes));
         } else {

@@ -42,6 +42,10 @@ public final class HeartOrphanSelfTest {
         List<SelfTestRunner.Step> steps = new ArrayList<>();
         steps.add(SelfTestRunner.Step.once("heart orphan (load)", HeartOrphanSelfTest::load));
         steps.add(new SelfTestRunner.Step("heart orphan", 60, HeartOrphanSelfTest::run));
+        steps.add(SelfTestRunner.Step.once("heart orphan (unload)", server -> {
+            SelfTestRunner.unforce(server.overworld(), X >> 4, Z >> 4);
+            jp.revati.skyabyss.titan.tide.heart.TideHeartSelfTest.unload(server);
+        }));
         return steps;
     }
 

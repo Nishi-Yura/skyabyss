@@ -246,6 +246,12 @@ public final class StorySelfTest {
         return chunkReady(server, 40);
     }
 
+    // chunkReady で掴んだ区画を外す
+    public static void chunkRelease(MinecraftServer server, int offset) {
+        BlockPos spawn = server.overworld().getSharedSpawnPos();
+        jp.revati.skyabyss.SelfTestRunner.unforce(server.overworld(), (spawn.getX() + offset) >> 4, (spawn.getZ() + offset) >> 4);
+    }
+
     private static void check(boolean ok, String what, List<String> f) {
         if (!ok) {
             f.add(what);

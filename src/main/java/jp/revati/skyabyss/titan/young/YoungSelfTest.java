@@ -56,7 +56,8 @@ public final class YoungSelfTest {
         return List.of(
                 SelfTestRunner.Step.once("young (load)", YoungSelfTest::load),
                 SelfTestRunner.Step.until("young", YoungSelfTest::tick),
-                SelfTestRunner.Step.once("young rules", 5, YoungSelfTest::rules));
+                SelfTestRunner.Step.once("young rules", 5, YoungSelfTest::rules),
+                SelfTestRunner.Step.once("young (unload)", YoungSelfTest::unload));
     }
 
     private static void check(boolean ok, String message) {
@@ -82,6 +83,17 @@ public final class YoungSelfTest {
         Voyages.state(f).readyAt = 0;
         YoungCarriers.testPlayer(f, true);
         return f;
+    }
+
+    private static void unload(MinecraftServer server) {
+        if (platform == null) {
+            return;
+        }
+        for (int dx = -3; dx <= 15; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                SelfTestRunner.unforce(server.overworld(), (platform.getX() >> 4) + dx, (platform.getZ() >> 4) + dz);
+            }
+        }
     }
 
     private static void load(MinecraftServer server) {
