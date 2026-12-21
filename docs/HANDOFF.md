@@ -5,7 +5,7 @@
 ## 今
 - 12/20〜21 音を全部作り直した（コミット済み 5738a4a0f・b83fadd43・05c3c6404）。効果音は lumina-sfx（`tools/README.md` の「lumina-sfx の効果音と BGM の敷き」）、BGM は `tools/gen/music/build_all.py`（聞き比べの書き出し `docs/review/music/` は作り直せるので git に入れない）。耳での確かめはユーザー待ち。
 - 1.1.8 は 12/19 に main へ出した（PR #28）。00 の未決は空。
-- 12/21 の見直しで残った小さな点: `quick_check` の `check_generators` が 492 秒かかる／`tools/gen/music/check.py` を引数なしで呼ぶと落ちる／自己テストの終わりに強制読み込みの塊が 25 個残る（`SelfTestRunner` が解放はする）／夜の曲 4 本が昼より約 3 dB 小さい。
+- 12/21 の見直しの直し: `check_generators` は読まない素材を写さず 8 分半 → 1 分半（`SKIP_DIRS`）。潮殻の巨神は掴んだ先の区画を保存し、再起動のあとも外せるように（`TideShellEntity` の `AheadChunks`）。自己テストの終わりの「forced chunk(s) left」は、runner の出現地点と `tide_heart` の外し忘れだった（直した。段ごとの増減は `changed forced chunks` の行に出る）。夜の曲が昼より 3 dB 小さいのは `night.py` の決め（`target_rms_db=-22`）なのでそのまま。ペットの絵の直しはゲーム内で見た（`docs/review/heart_pet_up/pets_paint_ingame_1221.png`。山猫の頬の房は遠目にまだ淡い）。自己テスト `tide raid` が揺れて落ちていたのは 2 つの不具合だった（直した。3 回続けて通過）: ①雷翼・余燼の背の建て直し・リセット（`resetGroup` → `TrialRoute.finish`）が、別の背で進む同じ組のレイドまで終わらせ、建てた部屋の箱をリセットした側の世界で消していた → `RaidRun.BUILT_IN` で部屋のある背を覚え、別の背からは触らない。②TR1 の持ち手の灯りは頭の高さが飾りでふさがると置かれなかった → 一つ上・足元の空気にも置く（`TidePearlRoom.moveLight`）。
 - 残り: 心臓 12 体は 7.5〜8.5 点（`docs/review/heart_pet_up/hearts_score_1215.md`）、灰の鍛冶を基準に残すかは未決、人が通しで遊ぶ試遊（14 の既知の問題 2・3・13〜15）。
 - 12/06〜12/21 の記録（心臓・ペット・灰の鍛冶・頼み・順路・1.1.8・音）は `docs/history/handoff_now_2026-12-06_to_21.md`（名前で Grep）。
 

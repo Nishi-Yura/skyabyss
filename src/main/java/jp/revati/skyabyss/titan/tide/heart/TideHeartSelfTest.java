@@ -34,17 +34,17 @@ public final class TideHeartSelfTest {
     public static void load(MinecraftServer server) {
         ServerLevel back = server.getLevel(TideTravel.TIDE_BACK);
         if (back != null) {
-            forceArenaChunks(back);
+            forceArenaChunks(back, true);
         }
     }
 
     // 心臓の間と前室のチャンク (中心から ±2 チャンク)
-    private static void forceArenaChunks(ServerLevel back) {
+    private static void forceArenaChunks(ServerLevel back, boolean on) {
         int cx = TideHeartArena.CX >> 4;
         int cz = TideHeartArena.CZ >> 4;
         for (int dx = -2; dx <= 2; dx++) {
             for (int dz = -2; dz <= 2; dz++) {
-                back.setChunkForced(cx + dx, cz + dz, true);
+                back.setChunkForced(cx + dx, cz + dz, on);
             }
         }
     }
@@ -57,6 +57,11 @@ public final class TideHeartSelfTest {
         } catch (RuntimeException e) {
             SkyAbyss.LOGGER.error("SELFTEST tide_heart crashed", e);
             failures.add("crashed: " + e);
+        }
+        // load で掴んだ区画を外す (外さないと全部の段が終わるまで残る)
+        ServerLevel back = server.getLevel(TideTravel.TIDE_BACK);
+        if (back != null) {
+            forceArenaChunks(back, false);
         }
         if (failures.isEmpty()) {
             SkyAbyss.LOGGER.info("SELFTEST tide_heart PASSED ({})", String.join("; ", notes));
@@ -79,7 +84,7 @@ public final class TideHeartSelfTest {
         }
         checkAssets(failures);
         // 部屋は区画 0 番の枠の封じた一室 (中心 CX, CZ。trial/raid/InstanceArenas)。人がいないので、部屋のチャンクを読み込んだままにする
-        forceArenaChunks(back);
+        forceArenaChunks(back, true);
         checkArena(back, failures);
         checkFlood(back, failures);
         checkBattle(back, failures, notes);

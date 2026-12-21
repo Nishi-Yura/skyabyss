@@ -84,6 +84,14 @@ public final class RaidRun {
     private static final Map<UUID, Run> RUNS = new HashMap<>();
     // 建てた部屋の箱 (グループごと。順路が終わると空気に戻す)
     private static final Map<UUID, List<AABB>> BUILT = new HashMap<>();
+    // その部屋を建てた背 (グループごと)。別の背の建て直し・リセットが、この順路を終わらせたり、別の世界の同じ座標を消したりしないため
+    private static final Map<UUID, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>> BUILT_IN = new HashMap<>();
+
+    // そのグループの順路の部屋がある背 (部屋をまだ建てていなければ null)
+    @Nullable
+    public static net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> backOf(UUID group) {
+        return BUILT_IN.get(group);
+    }
 
     @Nullable
     public static Run of(UUID group) {
@@ -133,6 +141,7 @@ public final class RaidRun {
             return false;
         }
         BUILT.computeIfAbsent(group, k -> new ArrayList<>()).add(ctx.cell().bounds());
+        BUILT_IN.put(group, back.dimension());
         Run run = new Run(room, ctx, step, false);
         run.until = back.getGameTime() + READY_TICKS;
         RUNS.put(group, run);
@@ -182,6 +191,7 @@ public final class RaidRun {
             return false;
         }
         BUILT.computeIfAbsent(group, k -> new ArrayList<>()).add(ctx.cell().bounds());
+        BUILT_IN.put(group, back.dimension());
         Run run = new Run(room, ctx, MID_STEP, true);
         run.until = back.getGameTime() + READY_TICKS;
         RUNS.put(group, run);
@@ -527,6 +537,11 @@ public final class RaidRun {
 
     // 順路が終わった (TrialRoute.finish から): 部屋を片付ける
     public static void onFinish(ServerLevel back, UUID group) {
+        net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> in = BUILT_IN.get(group);
+        if (in != null && in != back.dimension()) {
+            return; // このグループの順路は別の背にある
+        }
+        BUILT_IN.remove(group);
         Run run = RUNS.remove(group);
         if (run != null) {
             safeEnd(run);
@@ -659,6 +674,7 @@ public final class RaidRun {
     public static void clearAll() {
         RUNS.clear();
         BUILT.clear();
+        BUILT_IN.clear();
         STRAY.clear();
         RaidKit.clearAll();
     }

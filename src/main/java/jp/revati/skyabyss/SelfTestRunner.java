@@ -724,11 +724,25 @@ public final class SelfTestRunner {
         }
         SkyAbyss.LOGGER.info("SELFTEST runner: {} took {} ms in {} tick(s), longest tick {} ms", step.name(), stepNanos / 1_000_000, stepTicks,
                 stepLongest / 1_000_000);
+        // 強制読み込みの数が段の前後で変わったら書く (終わりに残った分がどの段のものかを探すため。「… load」の段は次の段のために掴むのが正しい)
+        int forcedNow = forcedCount(event.getServer());
+        if (forcedNow != forcedBefore) {
+            SkyAbyss.LOGGER.info("SELFTEST runner: {} changed forced chunks {} -> {}", step.name(), forcedBefore, forcedNow);
+            forcedBefore = forcedNow;
+        }
         current = null;
         if (QUEUE.isEmpty()) {
             SkyAbyss.LOGGER.info("SELFTEST runner: all steps done in {} s, slowest tick {} ms ({})", (System.nanoTime() - startedAt) / 1_000_000_000L,
                     slowestTick / 1_000_000, slowestStep);
             if (haltWhenDone) {
+                // 「continent spawn (wait)」で掴んだ出現地点の 5 × 5 は runner のもの。先に外し、残りの警告は段の外し忘れだけにする
+                var over = event.getServer().overworld();
+                var spawn = over.getSharedSpawnPos();
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        over.setChunkForced((spawn.getX() >> 4) + dx, (spawn.getZ() >> 4) + dz, false);
+                    }
+                }
                 releaseForced(event.getServer());
                 event.getServer().halt(false);
             }
@@ -739,6 +753,16 @@ public final class SelfTestRunner {
 
     // 止める前に、段が外し忘れた強制読み込みを全部外す (残っていると、止めるときの塊の片づけが終わらないことがあった。
     // 2026-10-22 の全部の流しで「Saving worlds」のあと ChunkMap.scheduleUnload が回り続けた)。外した数を書く
+    private static int forcedBefore;
+
+    private static int forcedCount(net.minecraft.server.MinecraftServer server) {
+        int n = 0;
+        for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+            n += level.getForcedChunks().size();
+        }
+        return n;
+    }
+
     static void releaseForced(net.minecraft.server.MinecraftServer server) {
         for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
             it.unimi.dsi.fastutil.longs.LongSet forced = new it.unimi.dsi.fastutil.longs.LongOpenHashSet(level.getForcedChunks());

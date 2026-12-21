@@ -248,7 +248,8 @@ public final class TideRaidSelfTest {
                 put(b, o.offset(-12, 1, -10));
                 if (r.carrierOf(0) != null && r.carrierOf(0).equals(a.getUUID()) && r.lit(a.getUUID()) && ticks >= 6) {
                     int near = back.getBrightness(LightLayer.BLOCK, a.blockPosition().above());
-                    check(near >= 10, "the carrier does not light the hall: block light " + near);
+                    check(near >= 10, "the carrier does not light the hall: block light " + near + " (block at the head: "
+                            + back.getBlockState(a.blockPosition().above()) + ")");
                     int far = back.getBrightness(LightLayer.BLOCK, o.offset(-12, 2, -10));
                     check(far <= 8, "the whole hall is lit by one carrier: " + far);
                     next();

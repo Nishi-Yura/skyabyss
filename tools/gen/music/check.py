@@ -134,6 +134,8 @@ def loop_report(y):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        sys.exit("使い方: python tools/gen/music/check.py <曲.ogg> <図.png> [track_capital]")
     y, sr = sf.read(sys.argv[1])
     assert sr == S.SR
     pitch_report()
