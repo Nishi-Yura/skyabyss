@@ -55,7 +55,7 @@ public final class StuckEscape {
     public static boolean ask(ServerPlayer p) {
         long now = p.serverLevel().getGameTime();
         Long last = LAST.get(p.getUUID());
-        if (last != null && now - last < COOLDOWN) {
+        if (last != null && now >= last && now - last < COOLDOWN) { // now < last = 別のワールドへ入った
             Notice.bar(p, ModText.deny("message.skyabyss.stuck.cooldown", (COOLDOWN - (now - last) + 19) / 20));
             return false;
         }

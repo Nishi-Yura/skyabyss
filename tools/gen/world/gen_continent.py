@@ -393,12 +393,27 @@ def build(key=CHOSEN, seed=7):
         biome[mm] = B[SUB_BIOMES[kind]]
     biome[river & land & (height < SEA_LEVEL)] = B['river']
     sea = ~land
-    biome[sea] = np.where(inland[sea], B['lukewarm_ocean'], np.where(depth[sea] > 18, B['deep_ocean'], B['ocean']))
+    # 内海と外の海の境: 円のまま切らず、大きくうねらせて幅 100 ほどの粒で移り変わらせる (海の色が線で変わらないように)
+    # (陸の岸からの近さは数えない。外の海までの遠さだけ)
+    away = ndimage.distance_transform_edt(~(sea & ~inland))
+    side = np.where(inland, away, -ndimage.distance_transform_edt(~inland))
+    grain = np.random.default_rng(seed + 77).random(inland.shape)
+    warm = side + 16 * fbm(seed + 71, octaves=3, base=12, n=SIZE) + 26 * (grain - 0.5) > 0
+    warm = np.where(np.abs(side) < 40, warm, inland)
+    biome[sea] = np.where(warm[sea], B['lukewarm_ocean'], np.where(depth[sea] > 18, B['deep_ocean'], B['ocean']))
     biome[small] = B['river']
     # 土地の番号 (敵の強さ): REGION_IDS の並び。海も近い土地の番号
     reg = np.zeros((SIZE, SIZE), dtype=np.uint8)
     for i, k in enumerate(kinds):
         reg[region == i] = REGION_IDS.index(k)
+    # 陸の生物群系の境: 草木の色が線で切り替わらないよう、うねりと粒 (およそ 25 ブロック) で入り組ませる。
+    # 同じ土地の中だけ (敵の表は土地と群系で引く)。雪の群系・岸・川・海は動かさない
+    free = land & ~np.isin(biome, [B[k] for k in ('beach', 'river', 'snowy_slopes', 'ocean', 'deep_ocean', 'lukewarm_ocean')])
+    iz, ix = np.mgrid[0:SIZE, 0:SIZE]
+    rng = np.random.default_rng(seed + 78)
+    sz = np.clip(np.rint(iz + 7 * fbm(seed + 72, octaves=3, base=60, n=SIZE) + 5 * (rng.random(biome.shape) + rng.random(biome.shape) - 1)), 0, SIZE - 1).astype(int)
+    sx = np.clip(np.rint(ix + 7 * fbm(seed + 73, octaves=3, base=60, n=SIZE) + 5 * (rng.random(biome.shape) + rng.random(biome.shape) - 1)), 0, SIZE - 1).astype(int)
+    biome = np.where(free & free[sz, sx] & (reg == reg[sz, sx]), biome[sz, sx], biome)
     return lay, height, biome, reg
 
 

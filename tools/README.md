@@ -288,6 +288,9 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 - 岩鯨の `build_tile` は最後に `_fill_pits` で見える穴と 2 段の段差を土で埋める（町・建物と水のそば・道・巨神の体の下は触らない）。check_land の穴の数には大きな木の幹の真下（見えない）も入る。
 - 地下のあるダンジョンの入口（見どころ `dungeon_*`）の坑と入口の間は組んだ土地では埋まっている。ゲームが建ったあと一度 `ContinentPois.fixMouth`（印 `mouth_v4`）で部品の地下を置き直す。
 - `land.py` は巨神の体の下と祠の広場（`lairs.py`）・生成器の平らに残す所（都・町・船着き場）・章の跡地から 160 を書き出しの地面のまま守り、縁を 16 でなじませる。守る所を変えると岩山などの置き場が土地全体でずれるので、1 枚だけでなく土地全体を組み直す。ゲームが動いている間に組むときは `SKYABYSS_AUTHORED_OUT=<仮の置き場>` で書いてから写す（動いているゲームがあると processResources が失敗する）。
+- **全土の仕上げ** (`land.py` のあと。山なみと谷・境目の混ぜ・崖の岩・道の切れ目): `python -u -X utf8 tools/gen/world/authored/polish.py plan|ground|apply <作業フォルダ>`（45 秒＋25 秒＋100 秒。元は git の版 `BASE` から取るので何度流しても重ならない。`land.py` で組み直したらコミットして `BASE` を替える）。土地ごとの山の高さは `SHAPE`、道の切れ目は `PAVE`、守る所は `holds`（変えたら作業フォルダの `prep.npz` を、`survey.py` を変えたら `raw.npz` も消す）。`apply` の 3 つ目に出力先を渡すと仮に書ける。確かめは `check_land.py`、全土の数値は `survey.py <出力.npz>`、撮影は `tools/shots/polish_look.txt`。
+  - 直したあとは `python -X utf8 tools/gen/world/authored/check_columns.py <作業フォルダ>` (約 60 秒) で、浮いた草花と岩の下の薄いすき間が前の版より増えていないかを全土で見る。
+- 区画の頭の `roofs` は、地下の広間の屋根が歩く地面の列（`ContinentAuthored.Tile.roofs`。無いと入口の上の道が穴の底と読まれる）。
 - 看板の比べ: `sign_check.py gen` → `SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_signs.txt -PshotsName=land_signs` → `sign_check.py cmp`（元の看板は `run/shots/land_<土地>/dumps` の書き出し。x, z で合わせる）。
 - 組み直したあとに後の絵を撮り直すときは、先に `run/shots/land_<土地>_after/saves/land_<土地>_after` を消す（残っていると前の地形のまま）。
 - 書き出しの世界で外れの集落が建たないときは、木の房 (歪んだ菌の塊) を地面と見ていないか (`SiteJob.solidGround`) を見る。
@@ -296,6 +299,7 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 
 ## 旅の地図の絵 (ブロックを写す。`dev/MapDump` → `tools/gen/world/map/render_map.py`)
 
+- **組んだ土地だけを変えたとき**は書き出しは要らない: `python -X utf8 tools/gen/world/map/from_tiles.py`（区画から `.smap` を直す。約 1 分）→ `python -I tools/gen/world/map/render_map.py --tiles`。
 - 書き出し: `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/map_dump.txt -PshotsName=map_dump`（64 区画、約 20 分。`/skyabyss dev mapdump <名> x0 z0 x1 z1` → `dumps/<名>.smap`）。絵にする: `python -I tools/gen/world/map/render_map.py --tiles`（`textures/gui/map/blocks/all_1024.png` の一枚。4 ブロックで 1 点で、地図はどの縮尺でもこれを使う。道の線は重ねない。出た海の色を `TravelMapScreen.SEA_COLOR` へ）。ゲームで見る: `tools/shots/map_blocks.txt`（`SKYABYSS_OPENING_SITES=1`）。土地を変えたら書き出しからやり直す。
 
 ## 構造をデータで確かめる (`dev/StructureDump` と `tools/structure/`)
