@@ -62,6 +62,8 @@ BEDS = {
 }
 PITCH = {"boss": -10, "heart": -12, "abyss": -6, "dungeon": -4, "finale": -10, "awe": -6}  # 低く沈める曲
 XF = 2.0
+PROCS = 3  # 同時に流す曲の数
+REVIEW = os.path.join(B.ROOT, "docs", "review", "music")
 
 
 def render_bed(lumina, tid, length):
@@ -71,7 +73,7 @@ def render_bed(lumina, tid, length):
         spec = {"id": "bed-%s-%d" % (tid.replace("_", "-"), ch),
                 "layers": [B.se_map.L(i, g, 0, length + XF, PITCH.get(tid, 0)) for i, g in layers]}
         jobs.append({"out": os.path.join(B.WORK, "bed_%s_%d.wav" % (tid, ch)), "seed": 11 + ch * 7, "spec": spec})
-    p = os.path.join(B.WORK, "bed_jobs.json")
+    p = os.path.join(B.WORK, "bed_jobs_%s.json" % tid)
     os.makedirs(B.WORK, exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:
         json.dump(jobs, f)
@@ -93,20 +95,26 @@ def render_bed(lumina, tid, length):
     return np.stack(out, axis=1)
 
 
-def main(argv):
-    if not argv:
-        sys.exit(__doc__)
-    lumina = os.path.abspath(argv[0])
-    ids = argv[1:] or list(BEDS)
+def one(job):
+    """1 曲: 音を作り、伴奏だけで和音との合い方を検め、空気を敷いて ogg に。(id, 書いた所, 検めの文) を返す"""
+    lumina, tid = job
+    import contextlib
+    import io
     import gm
-    import install
     import synth as S
     import check
-    gm.use_soundfont()
-    args = []
-    for tid in ids:
+    log = io.StringIO()
+    with contextlib.redirect_stdout(log):
+        gm.use_soundfont()
         mod = importlib.import_module("track_" + tid)
+        acc = mod.build(mute=getattr(mod, "MELODY_GROUPS", ("melody",)))
+        log.seek(0)
+        log.truncate()
+        check.harmony_report(acc, mod)
+        del acc
         y = mod.build()
+        os.makedirs(REVIEW, exist_ok=True)
+        S.write_ogg(os.path.join(REVIEW, tid + ".ogg"), y, S.QUALITY)
         y = np.asarray(y, dtype=np.float64)
         if y.ndim == 1:
             y = np.stack([y, y], axis=1)
@@ -123,9 +131,23 @@ def main(argv):
             mix *= 0.98 / pk
         out = os.path.join(B.WORK, "music_%s.ogg" % tid)
         S.write_ogg(out, mix.astype(np.float32), S.QUALITY)
-        print("== %s %.1f s 曲 %.1f dB / 敷き %.1f dB" % (tid, len(y) / S.SR, mus, mus + BEDS[tid][1]))
+        print("%.1f s 曲 %.1f dB / 敷き %.1f dB" % (len(y) / S.SR, mus, mus + BEDS[tid][1]))
+        check.level_report(mix, os.path.join(REVIEW, tid + ".png"))
         check.loop_report(mix)
-        args += [tid, out]
+    return tid, out, log.getvalue()
+
+
+def main(argv):
+    if not argv:
+        sys.exit(__doc__)
+    import install
+    from multiprocessing import Pool
+    lumina = os.path.abspath(argv[0])
+    args = []
+    with Pool(PROCS, maxtasksperchild=1) as pool:  # 1 曲ごとに記憶を返す (音源の控えが 1 GB を超える)
+        for tid, out, log in pool.imap(one, [(lumina, t) for t in argv[1:] or list(BEDS)]):
+            print("== %s\n%s" % (tid, log), flush=True)
+            args += [tid, out]
     install.main(args)
 
 

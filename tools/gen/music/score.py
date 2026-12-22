@@ -46,8 +46,21 @@ def melody(text, beats_per_bar, start_bar=0):
 QUAL = {
     "": [0, 4, 7], "m": [0, 3, 7], "7": [0, 4, 7, 10], "m7": [0, 3, 7, 10], "maj7": [0, 4, 7, 11],
     "sus4": [0, 5, 7], "sus2": [0, 2, 7], "add9": [0, 4, 7, 14], "madd9": [0, 3, 7, 14], "dim": [0, 3, 6],
-    "6": [0, 4, 7, 9], "m6": [0, 3, 7, 9], "5": [0, 7],
+    "6": [0, 4, 7, 9], "m6": [0, 3, 7, 9], "5": [0, 7], "7sus4": [0, 5, 7, 10],
+    "q": [0, 5, 10, 3],  # 4 度を積んだ和音 (長調でも短調でもない響き)
 }
+
+
+def shift(text, semis):
+    """旋律・和音の並びの文字を semis 半音ずらす ("D5:2" → "E5:2"、"D/F#" → "E/G#")"""
+    names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+
+    def rep(m):
+        if m.group(2):
+            p = pitch(m.group(0)) + semis
+            return "%s%d" % (names[p % 12], p // 12 - 1)
+        return names[(pitch(m.group(1) + "4") + semis) % 12]
+    return re.sub(r"([A-G][#b]?)(-?\d(?=:|~))?", rep, text)
 
 
 def chord(name):
@@ -74,6 +87,9 @@ def nearest(pc, around):
 def voicing(name, center=57, count=4):
     """和音を center のまわりに count 音で積む (閉じた並び)"""
     _, tones = chord(name)
+    if re.match(r"[A-G][#b]?q", name):  # 4 度の積みは詰めずに並べる
+        base = nearest(tones[0], center - 6)
+        return [base + 5 * i for i in range(count)]
     notes = sorted({nearest(pc, center) for pc in tones})
     while len(notes) < count:
         notes.append(notes[len(notes) - len(tones)] + 12 if len(notes) >= len(tones) else notes[-1] + 12)

@@ -11,14 +11,14 @@ INTRO, A1, B, A3, TURN, BARS = 0, 2, 10, 18, 24, 26
 
 INTRO_CH = "Dm | Dm"
 A_CH = "Dm | G | Dm | C | Dm | F | Am | Dm"
-B_CH = "Bb | F | C | Dm | Bb | F | G | A"
+B_CH = "Dm | Am | C | F | Bb | Am | G | Asus4"
 A3_CH = "Dm | G | Dm | C | Am | Dm"
-TURN_CH = "Bb | A"
+TURN_CH = "Bb | Asus4"
 A_MEL = ("D5:1 A5:1 D6:1 | B5:2 A5:1 | F5:1 E5:1 D5:1 | E5:3 | "
          "D5:1 A5:1 D6:1 | F6:2 E6:1 | C6:1 A5:1 E5:1 | D5:3")
 A3_MEL = "D5:1 A5:1 D6:1 | B5:2 A5:1 | F5:1 E5:1 D5:1 | E5:3 | C6:1 A5:1 E5:1 | D5:3"
 B_MEL = ("F3:2 D3:1 | C3:2 A2:1 | E3:2 G3:1 | F3:3 | D3:1 F3:1 Bb3:1 | A3:2 C4:1 | B3:2 G3:1 | A3:3")
-TURN_MEL = "D5:2 F5:1 | E5:2 C#5:1"
+TURN_MEL = "D5:2 F5:1 | E5:2 D5:1"
 
 CHORD_PLAN = [(INTRO_CH, INTRO), (A_CH, A1), (B_CH, B), (A3_CH, A3), (TURN_CH, TURN)]
 MELODY_GROUPS = ("melody", "second")

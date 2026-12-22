@@ -11,15 +11,15 @@ A1, A2, BRK, B, A3, BARS = 0, 8, 16, 18, 26, 34
 
 A_CH = "Am | Am/G | D/F# | D | C | G | Em | Am"
 BRK_CH = "Am | Am"
-B_CH = "C | G | Am | Em | F | C | Dm | E"
+B_CH = "C | G/B | C | Am | D | D/F# | G | Em"
 A_MEL = ("A4:1 B4:1 C5:1 E5:2 A4:1 | G4:2 A4:1 C5:2 E5:1 | F#5:2 E5:1 D5:2 A4:1 | F#4:3 A4:3 | "
          "E5:1 D5:1 C5:1 G4:2 C5:1 | D5:2 B4:1 G4:2 B4:1 | E5:1 F#5:1 G5:1 B5:2 G5:1 | A5:3 E5:2 C5:1")
 CALL = ("A4:1 B4:1 C5:1 E5:2 A4:1 | r:6 | F#5:2 E5:1 D5:2 A4:1 | r:6 | "
         "E5:1 D5:1 C5:1 G4:2 C5:1 | r:6 | E5:1 F#5:1 G5:1 B5:2 G5:1 | r:6")
 ANSWER = ("r:6 | G4:2 A4:1 C5:2 E5:1 | r:6 | F#4:3 A4:3 | "
           "r:6 | D5:2 B4:1 G4:2 B4:1 | r:6 | A4:3 E4:2 C4:1")
-B_MEL = ("E5:2 G5:1 C6:2 G5:1 | D5:2 G5:1 B5:2 G5:1 | A5:2 E5:1 C5:2 E5:1 | B4:3 G4:3 | "
-         "A4:2 C5:1 F5:2 C5:1 | E5:2 G5:1 C5:2 E5:1 | F5:2 D5:1 A4:2 D5:1 | E5:3 G#4:3")
+B_MEL = ("E5:2 G5:1 C6:2 G5:1 | D5:2 G5:1 B5:2 G5:1 | E5:2 C5:1 G5:2 E5:1 | C5:3 A4:3 | "
+         "F#5:2 A5:1 D5:2 F#5:1 | A5:2 F#5:1 D5:2 F#5:1 | G5:2 D5:1 B4:2 D5:1 | E5:3 B4:3")
 
 CHORD_PLAN = [(A_CH, A1), (A_CH, A2), (BRK_CH, BRK), (B_CH, B), (A_CH, A3)]
 MELODY_GROUPS = ("melody", "fiddle")

@@ -71,7 +71,9 @@ public final class SeSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> BOOK_PAGE_TURN = register("se.book_page_turn");
     public static final DeferredHolder<SoundEvent, SoundEvent> BOTTLE_FILL = register("se.bottle_fill");
     public static final DeferredHolder<SoundEvent, SoundEvent> BREEZE_DEFLECT = register("se.breeze_deflect");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BREEZE_IDLE_GROUND = register("se.breeze_idle_ground");
     public static final DeferredHolder<SoundEvent, SoundEvent> BREEZE_JUMP = register("se.breeze_jump");
+    public static final DeferredHolder<SoundEvent, SoundEvent> BREEZE_WHIRL = register("se.breeze_whirl");
     public static final DeferredHolder<SoundEvent, SoundEvent> BREEZE_WIND_CHARGE_BURST = register("se.breeze_wind_charge_burst");
     public static final DeferredHolder<SoundEvent, SoundEvent> BUBBLE_COLUMN_BUBBLE_POP = register("se.bubble_column_bubble_pop");
     public static final DeferredHolder<SoundEvent, SoundEvent> BUBBLE_COLUMN_UPWARDS_AMBIENT = register("se.bubble_column_upwards_ambient");
@@ -137,7 +139,9 @@ public final class SeSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> FIREWORK_ROCKET_BLAST = register("se.firework_rocket_blast");
     public static final DeferredHolder<SoundEvent, SoundEvent> FIRE_AMBIENT = register("se.fire_ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> FIRE_EXTINGUISH = register("se.fire_extinguish");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FISHING_BOBBER_RETRIEVE = register("se.fishing_bobber_retrieve");
     public static final DeferredHolder<SoundEvent, SoundEvent> FISHING_BOBBER_SPLASH = register("se.fishing_bobber_splash");
+    public static final DeferredHolder<SoundEvent, SoundEvent> FLINTANDSTEEL_USE = register("se.flintandsteel_use");
     public static final DeferredHolder<SoundEvent, SoundEvent> FROG_AMBIENT = register("se.frog_ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> FROG_DEATH = register("se.frog_death");
     public static final DeferredHolder<SoundEvent, SoundEvent> FROG_HURT = register("se.frog_hurt");

@@ -1,24 +1,25 @@
 # -*- coding: utf-8 -*-
-"""汐守の港 (town_tide)。ハ長調 6/8 (8 分音符 = 180)。浜の港の舟歌 (12/21 書き直し)。
-形: A 8 (アコーディオン。G7 からイ短調へ落ちる) → B 8 (クラリネットがイ短調で歌う)
-→ A' 8 (全音上のニ長調へ上がる。フルートとアコーディオン、ハープの波) → 戻り 2 (Am7 | G7 でハ長調へ帰る)
+"""汐守の港 (town_tide)。ハ長調 6/8 (8 分音符 = 180)。浜の港の舟歌 (12/23 和音と旋律を書き直し。前は C-Am-F-G の進行だった)。
+低音が C-B-(D)-C-F-E-D-G と隣の音へ歩く (和音が跳ばない)。B はイ短調のまま F# を使い、古い舟歌の明るさにする。
+形: A 8 (アコーディオン) → B 8 (クラリネット。Am と D を行き来する) → A' 8 (全音上のニ長調へ上がる。フルートとアコーディオン、ハープの波)
+→ 戻り 2 (Em7 | G でハ長調へ帰る)
 拍は 8 分音符で数える (一小節 6)
 """
 from arrange import HAND_TO, Song
+from score import shift
 
 BPM, BAR = 180, 6
 A, B, A2, TURN, BARS = 0, 8, 16, 24, 26
 
-A_CH = "C | Am | F | G | C | E7 | Am | G7"
-B_CH = "Am | Dm | G | C | F | Dm | E | E7"
-A2_CH = "D | Bm | G | A | D | F#7 | Bm | A7"
-TURN_CH = "Am7 | G7"
-A_MEL = ("E5:3 D5:2 C5:1 | C5:3 A4:3 | A4:2 C5:1 F5:2 E5:1 | D5:6 | "
-         "E5:2 G5:1 C6:2 G5:1 | G#5:3 B4:3 | C5:2 A4:1 E5:2 C5:1 | B4:3 D5:3")
-B_MEL = "A4:2 C5:1 E5:3 | F5:2 D5:1 A4:3 | B4:2 D5:1 G5:3 | E5:6 | A4:2 C5:1 F5:3 | D5:2 F5:1 A5:3 | G#5:3 E5:3 | D5:3 B4:3"
-A2_MEL = ("F#5:3 E5:2 D5:1 | D5:3 B4:3 | B4:2 D5:1 G5:2 F#5:1 | E5:6 | "
-          "F#5:2 A5:1 D6:2 A5:1 | A#5:3 C#5:3 | D5:2 B4:1 F#5:2 D5:1 | C#5:3 E5:3")
-TURN_MEL = "C5:3 E5:3 | D5:3 B4:3"
+A_CH = "C | G/B | Dm | C | F | C/E | Dm | G"
+B_CH = "Am | D/A | Am | Em | C | G | Em | A"
+A2_CH = shift(A_CH, 2)
+TURN_CH = "Em7 | G"
+A_MEL = ("E5:3 D5:2 C5:1 | D5:3 B4:3 | A4:2 D5:1 F5:2 E5:1 | C5:6 | "
+         "A4:2 C5:1 F5:2 A5:1 | G5:3 E5:3 | F5:2 D5:1 A4:2 D5:1 | B4:3 D5:3")
+B_MEL = "A4:2 C5:1 E5:3 | F#5:2 D5:1 A4:3 | C5:2 E5:1 A5:3 | G5:3 E5:3 | E5:2 G5:1 C6:3 | B5:2 G5:1 D5:3 | E5:2 G5:1 B5:3 | A5:3 E5:3"
+A2_MEL = shift(A_MEL, 2)
+TURN_MEL = "B4:3 E5:3 | D5:3 B4:3"
 
 CHORD_PLAN = [(A_CH, A), (B_CH, B), (A2_CH, A2), (TURN_CH, TURN)]
 MELODY_GROUPS = ("melody", "second")

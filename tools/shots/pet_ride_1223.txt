@@ -1,0 +1,209 @@
+# 乗り物 11 体に人が乗った姿（前・後ろ・走り）と、夜の灯り（12/23）。
+# ./gradlew runShots -Pscript=tools/shots/pet_ride_1223.txt
+world pet_ride_1223 flat
+size 960 600
+timeout 900
+render 6
+clouds off
+wait 60
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+camera minecraft:overworld 0 -60 -2 0 8
+waitchunks
+wait 120
+cmd skyabyss cinematic stop
+chat clear
+hud off
+
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo horn_beast
+wait 12
+look 0 14
+perspective front
+wait 12
+shot horn_beast_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot horn_beast_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo ash_deer
+wait 12
+look 0 14
+perspective front
+wait 12
+shot ash_deer_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot ash_deer_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo great_lizard
+wait 12
+look 0 14
+perspective front
+wait 12
+shot great_lizard_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot great_lizard_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo whale_calf
+wait 12
+look 0 14
+perspective front
+wait 12
+shot whale_calf_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot whale_calf_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo shell_tortoise
+wait 12
+look 0 14
+perspective front
+wait 12
+shot shell_tortoise_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot shell_tortoise_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo storm_chick
+wait 12
+look 0 14
+perspective front
+wait 12
+shot storm_chick_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot storm_chick_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo ember_fox
+wait 12
+look 0 14
+perspective front
+wait 12
+shot ember_fox_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot ember_fox_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo abyss_gecko
+wait 12
+look 0 14
+perspective front
+wait 12
+shot abyss_gecko_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot abyss_gecko_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo star_lynx
+wait 12
+look 0 14
+perspective front
+wait 12
+shot star_lynx_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot star_lynx_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo sky_ray
+wait 12
+look 0 14
+perspective front
+wait 12
+shot sky_ray_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot sky_ray_run
+walk off
+wait 3
+cmd tp @s 0 -60 -2 0 0
+wait 3
+cmd skyabyss facility mount demo carriage
+wait 12
+look 0 14
+perspective front
+wait 12
+shot carriage_front
+look 0 22
+perspective back
+wait 8
+walk on
+wait 16
+shot carriage_run
+walk off
+wait 3
+cmd kill @e[type=skyabyss:mount]
+perspective first
+cmd time set midnight
+cmd tp @s 0 -59 -6 0 8
+cmd skyabyss facility mount demo
+wait 3
+cmd execute as @e[type=skyabyss:mount] run data merge entity @s {NoAI:1b}
+wait 40
+shot row_night
+quit

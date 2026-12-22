@@ -70,6 +70,17 @@ public enum MountLook {
         return "mount.skyabyss.look." + id;
     }
 
+    // 声と足音 (tools/gen/lumina/add_events.py の mount_<id>_*)
+    public net.minecraft.sounds.SoundEvent sound(String kind) {
+        return net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.get(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(jp.revati.skyabyss.SkyAbyss.MODID, "mount_" + id + "_" + kind));
+    }
+
+    // 特性の名前と説明 (説明は .desc)。働きは MountTraits
+    public String traitKey() {
+        return "mount.skyabyss.trait." + id;
+    }
+
     @Nullable
     public static MountLook byId(String id) {
         String s = id.toLowerCase(Locale.ROOT);

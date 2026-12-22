@@ -1,7 +1,5 @@
 # -*- coding: utf-8 -*-
-"""角の荷獣のメッシュの絵（12/07）。3D の位置と面の向きから画素の色を決める（ノイズ・ぼかし・ディザなし）。
-色は 12/03 の箱のまま: 栗色の毛・濃い茶のたてがみ・淡い鼻面・象牙の角・黒い蹄・焦げ茶の革の鞍・朱の布・真鍮。光る所はない。
-"""
+"""角の荷獣の絵（12/23）。栗毛の長い毛。背と脚の先へ濃くなり、鼻面だけ淡い。差し色は朱の毛布。光る所はない。skinkit の陰（petkit.Coat）。"""
 from __future__ import annotations
 
 import sys
@@ -10,76 +8,123 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import meshkit as K  # noqa: E402
+import mhb_gen as G  # noqa: E402
+import petkit as T  # noqa: E402
 
-L = K._unit([-0.45, 0.8, -0.55])
 PICK = 1
 STAGE = 1
-
 PALETTES = {
-    1: {'name': '1 栗毛・朱の布',
-        'fu': [(58, 30, 22), (88, 48, 32), (122, 70, 44), (156, 98, 62), (186, 128, 86)],
-        'ma': [(30, 18, 16), (48, 30, 24), (70, 46, 34)],
-        'mu': [(120, 92, 76), (160, 128, 106), (196, 166, 140)],
-        'ho': [(118, 104, 82), (170, 156, 128), (214, 202, 174), (240, 232, 210)],
-        'hf': [(22, 18, 18), (40, 34, 32), (62, 54, 50)],
-        'le': [(44, 26, 18), (70, 42, 28), (100, 64, 42), (132, 90, 60)],
-        'cl': [(96, 22, 24), (140, 36, 32), (184, 58, 44), (214, 98, 66)],
-        'me': [(110, 80, 30), (176, 136, 58), (226, 196, 110)],
-        'ey': [(14, 12, 14), (40, 36, 40)]},
+    1: {'name': '1 栗毛・朱の毛布',
+        'fu': [(48, 25, 21), (74, 39, 28), (105, 58, 36), (138, 82, 50), (172, 113, 72)],
+        'ma': [(27, 17, 17), (42, 26, 23), (62, 40, 32)],
+        'mu': [(122, 92, 76), (164, 131, 108), (202, 172, 146)],
+        'ho': [(74, 62, 52), (150, 134, 106), (204, 190, 158), (238, 230, 206)],
+        'le': [(40, 24, 18), (66, 40, 27), (98, 62, 40), (134, 91, 58)],
+        'cl': [(88, 20, 26), (134, 34, 32), (182, 58, 42), (222, 170, 92)],
+        'wk': [(84, 58, 32), (132, 98, 54), (178, 142, 86)],
+        'me': [(104, 74, 30), (172, 132, 56), (232, 202, 118)],
+        'ey': [(14, 10, 12), (52, 40, 38), (236, 230, 220)]},
 }
+PALETTES[1]['hf'] = PALETTES[1]['ma']
+_C = [None]
 
 
-def _lv(n, steps, bias=0.0):
-    lum = 0.36 + 0.54 * np.maximum(0.0, n @ L) + 0.10 * n[:, 1] + bias
-    return np.clip(np.round(lum * (steps - 1)), 0, steps - 1).astype(int)
+def prepare(parts):
+    _C[0] = T.Coat(parts)
+
+
+def fur(c):
+    R, M = c.R['fu'], c.R['ma']
+    j = c.coat.tuft(c.u, c.v)
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 5, .0, .45)
+    col = R[lv]
+    x, y, z = np.abs(c.X[:, 0]), c.X[:, 1], c.X[:, 2]
+    dark = np.zeros(c.k, bool)
+    if c.nm == 'torso':
+        dark = x < 2.0 + 1.5 * j                                      # 背筋
+        col[(y < 17.0 + 2.2 * j) & (c.n[1] < .1)] = R[0]
+    elif c.nm.startswith(('shin', 'thigh')):
+        dark = y < 8.4 + 3.4 * j                                      # 脚は先へ濃い
+    elif c.nm.startswith('lock'):
+        dark = c.u > .6 + 1.6 * j
+    elif c.nm == 'skull':
+        dark = (y > 37.2 + j) | ((x < 1.3 + .8 * j) & (z > -28.6) & (c.n[1] > .1))   # 額から鼻筋
+        ring = (np.hypot(y - 35.0, (z + 26.0)) < 1.9) & (x > 3)
+        col[ring] = R[np.clip(lv[ring] - 1, 0, 4)]
+    elif c.nm.startswith('ear'):
+        inner = c.n[1] < -.2
+        col[inner] = c.R['mu'][np.clip(lv[inner] // 2, 0, 2)]
+    col[dark] = M[np.clip(np.round((lv[dark] - .6) * .6), 0, 2).astype(int)]
+    return col, None
+
+
+def mane(c):
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .06, .7, w=.75)
+    return c.R['ma'][lv], None
+
+
+def muzzle(c):
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .05)
+    col = c.R['mu'][lv]
+    if c.nm == 'muzzle':
+        x, y, z = np.abs(c.X[:, 0]), c.X[:, 1], c.X[:, 2]
+        nos = (np.hypot((x - 1.7) * .8, y - 32.0) < .75) & (z < -31.0)
+        col[nos] = c.R['ma'][0]
+        col[(np.abs(y - 29.6 - .15 * x) < .3) & (z < -29.8)] = c.R['fu'][0]
+        col[(z > -29.8) & (c.n[1] > -.3)] = c.R['fu'][2]
+    return col, None
+
+
+def horn(c):
+    R = c.R['ho']
+    lv = np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, .05) , 1, 3)
+    col = R[lv]
+    x = np.abs(c.X[:, 0])
+    s = np.where(c.X[:, 1] < 40.4, x, 13 + (c.X[:, 1] - 40.4))
+    ring = (np.abs(s % 1.9 - .95) < .26) & (s < 13.5)                 # 根の輪
+    col[ring] = R[np.clip(lv[ring] - 1, 0, 3)]
+    col[c.X[:, 1] > 44.6 + .8 * np.sin(c.v * 2)] = R[0]               # 黒い先
+    return col, None
+
+
+def cloth(c):
+    R = c.R['cl']
+    lv = np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, -.12), 0, 2)
+    col = R[lv]
+    if c.nm == 'blanket':
+        hem = np.abs(c.d - 1.1) < .3
+        col[hem] = R[3]
+        y, z = c.X[:, 1], c.X[:, 2] - 2.3
+        dia = np.abs(z) % 3.0
+        m = (np.abs(np.abs(dia - 1.5) + np.abs(y - 24.6) - 1.4) < .28) & (c.d > 1.6)
+        col[m] = R[3]
+        col[(np.abs(y - 24.6) + np.abs(dia - 1.5) < .55) & (c.d > 1.6)] = c.R['ma'][0]
+    elif c.nm == 'roll':
+        x = np.abs(c.X[:, 0])
+        col[(np.abs(x % 2.6 - 1.3) < .3) & (x < 6.4)] = R[3]
+        end = x > 7.0
+        r = np.hypot(c.X[:, 1] - 32.6, c.X[:, 2] - 11.2)
+        col[end & (np.floor(r * 1.6) % 2 == 0)] = R[0]
+    return col, None
+
+
+def wicker(c):
+    R = c.R['wk']
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .05)
+    r = np.floor(c.X[:, 1] / 1.0).astype(int)
+    k = np.floor(c.v / 1.5 + .5 * (r % 2))
+    f = (c.v / 1.5 + .5 * (r % 2)) - k
+    lv = lv - (f < .34) - ((c.X[:, 1] % 1.0) < .5) * (f < .67)
+    return R[np.clip(lv, 0, 2)], None
+
+
+def eye(c):
+    col = np.repeat(c.R['ey'][:1], c.k, 0)
+    y, z = c.X[:, 1], c.X[:, 2]
+    col[(y < 34.7)] = c.R['ey'][1]
+    col[(np.abs(y - 35.4) < .3) & (np.abs(z + 26.5) < .3)] = c.R['ey'][2]
+    return col, None
 
 
 def painter_for(pal, stage=None):
-    def paint(p, X, n, d, fi):
-        k = len(X)
-        n = np.asarray(n, float).reshape(-1, 3) if np.ndim(n) > 1 else np.tile(np.asarray(n, float), (k, 1))
-        d = np.asarray(d, float) * np.ones(k)
-        mat, nm = p.mat, p.name
-        ramp = np.array(pal.get(mat, pal['fu']))
-        top = len(ramp) - 1
-        lv = _lv(n, len(ramp))
-        if mat == 'fu':
-            # 毛: 面の明るさ 3 段、腹は淡い鼻面の色、背筋は濃いたてがみの色（木目の筋は木に見えた）
-            lv = np.clip(np.where(n @ L > 0.35, 3, np.where(n @ L > -0.05, 2, 1)), 0, top)
-            col = ramp[lv]
-            belly = n[:, 1] < -0.45
-            col[belly] = np.array(pal['mu'])[np.clip(lv[belly] - 1, 0, 2)]
-            spine = (np.abs(X[:, 0]) < 1.3) & (n[:, 1] > 0.6)
-            col[spine] = np.array(pal['ma'])[np.clip(lv[spine] - 1, 0, 2)]
-            col[(d < 0.2) & (n[:, 1] > 0.3)] = ramp[np.clip(lv[(d < 0.2) & (n[:, 1] > 0.3)] + 1, 0, top)]
-        elif mat == 'ma':
-            col = ramp[np.clip(lv, 0, top)]
-            tuft = np.abs((X[:, 0] * 1.4 + X[:, 2] * 0.4) % 1.6 - 0.8) > 0.62
-            col[tuft] = ramp[np.clip(lv[tuft] + 1, 0, top)]
-        elif mat == 'mu':
-            col = ramp[np.clip(lv, 0, top)]
-            if nm == 'muzzle':
-                nostril = (X[:, 2] < -32.0) & (np.abs(np.abs(X[:, 0]) - 1.4) < 0.6) & (np.abs(X[:, 1] - 31.6) < 0.7)
-                col[nostril] = (40, 26, 24)
-                mouth = (X[:, 1] < 29.4) & (X[:, 2] < -30.5)
-                col[mouth] = ramp[0]
-        elif mat == 'ho':
-            col = ramp[np.clip(lv, 0, top)]
-            ring = np.abs((np.linalg.norm(X - np.array([0, 37.2, -22.0]), axis=1) * 1.1) % 1.8 - 0.9) > 0.72
-            col[ring] = ramp[np.clip(lv[ring] - 1, 0, top)]
-        elif mat == 'cl':
-            col = ramp[np.clip(lv, 0, top)]
-            # 布の縁の金の帯と、菱の繰り返し
-            hem = X[:, 1] < 27.0
-            col[hem] = np.array(pal['me'])[np.clip(lv[hem], 0, 2)]
-            dia = (np.abs((X[:, 2] - 2.8) % 3.0 - 1.5) + np.abs((X[:, 1] - 29.0) % 3.0 - 1.5)) < 0.55
-            col[dia & ~hem] = ramp[np.clip(lv[dia & ~hem] + 1, 0, top)]
-        elif mat == 'le':
-            col = ramp[np.clip(lv, 0, top)]
-            stitch = (d < 0.12)
-            col[stitch] = ramp[np.clip(lv[stitch] + 1, 0, top)]
-        else:
-            col = ramp[np.clip(lv, 0, top)]
-        return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), np.zeros(k, bool)
-    return paint
+    return T.painter(lambda: _C[0], pal, dict(fu=fur, ma=mane, mu=muzzle, ho=horn, cl=cloth, wk=wicker, le=T.leather('wk'), me=T.metal(), ey=eye))

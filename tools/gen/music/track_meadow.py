@@ -12,7 +12,7 @@ INTRO, A, A2, B, A3, TURN, BARS = 0, 2, 10, 18, 26, 34, 36
 INTRO_CH = "F | Fmaj7"
 A_CH = "F | C/E | Dm | Dm/C | Bb | F/A | Gm7 | C7"
 A2_CH = "F | C/E | Dm | D7 | Gm | Bbm | F/C | C7"
-B_CH = "Dm | Am | Bb | F | Gm | Dm | Bbmaj7 | Csus4 C"
+B_CH = "Dm | Gm/D | Dm | Am | Bb | F/A | Gm7 | Csus4 C"
 TURN_CH = "Bbmaj7 | Csus4 C7"
 A_MEL = ("r:1 C4:.5 F4:.5 A4:1.5 G4:.5 | G4:2 E4:1 r:1 | F4:.5 G4:.5 A4:1 D5:1.5 C5:.5 | C5:3 r:1 | "
          "Bb4:1 D5:1 F5:1.5 D5:.5 | C5:2 A4:1 F4:1 | G4:1 Bb4:.5 A4:.5 G4:1 F4:1 | E4:2 G4:1 r:1")
@@ -20,7 +20,7 @@ A2_MEL = ("r:1 C4:.5 F4:.5 A4:1.5 G4:.5 | G4:2 E4:1 r:1 | F4:.5 G4:.5 A4:1 D5:1.
           "G4:1 Bb4:1 D5:1.5 C5:.5 | Db5:2 Bb4:1 F4:1 | C5:1.5 A4:.5 F4:1 A4:1 | G4:3 r:1")
 # フルートの合いの手 (ホルンの休みに答える)
 ANSWER = "A5:.5 C6:.5 r:3 | r:3 G5:.5 Bb5:.5 | r:4 | r:3 A5:1 | r:4 | r:4 | r:4 | r:3 E5:.5 G5:.5"
-B_MEL = "A4:2 D5:2 | E5:3 C5:1 | D5:2 F5:1.5 D5:.5 | C5:4 | Bb4:2 D5:2 | F5:2 A5:1.5 F5:.5 | D5:2 A4:2 | G4:2 E4:2"
+B_MEL = "A4:2 D5:2 | D5:3 Bb4:1 | D5:2 F5:1.5 D5:.5 | C5:4 | Bb4:2 D5:2 | F5:2 A5:1.5 F5:.5 | D5:2 Bb4:2 | G4:2 E4:2"
 TURN_MEL = "r:2 D5:1 C5:1 | Bb4:1 A4:1 G4:1 C4:1"
 
 CHORD_PLAN = [(INTRO_CH, INTRO), (A_CH, A), (A2_CH, A2), (B_CH, B), (A2_CH, A3), (TURN_CH, TURN)]

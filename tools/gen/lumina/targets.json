@@ -1591,6 +1591,270 @@
 "rms": -25,
 "semis": -6.17
 },
+"skyabyss:mount_abyss_gecko_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_abyss_gecko_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_abyss_gecko_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_abyss_gecko_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_abyss_gecko_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_abyss_gecko_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_ash_deer_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_ash_deer_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_ash_deer_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_ash_deer_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_ash_deer_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_ash_deer_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_carriage_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_carriage_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_carriage_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_carriage_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_carriage_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_carriage_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_ember_fox_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_ember_fox_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_ember_fox_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_ember_fox_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_ember_fox_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_ember_fox_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_great_lizard_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_great_lizard_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_great_lizard_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_great_lizard_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_great_lizard_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_great_lizard_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_horn_beast_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_horn_beast_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_horn_beast_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_horn_beast_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_horn_beast_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_horn_beast_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_shell_tortoise_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_shell_tortoise_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_shell_tortoise_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_shell_tortoise_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_shell_tortoise_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_shell_tortoise_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_sky_ray_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_sky_ray_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_sky_ray_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_sky_ray_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_sky_ray_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_sky_ray_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_star_lynx_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_star_lynx_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_star_lynx_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_star_lynx_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_star_lynx_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_star_lynx_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_storm_chick_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_storm_chick_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_storm_chick_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_storm_chick_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_storm_chick_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_storm_chick_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
+"skyabyss:mount_whale_calf_ambient": {
+"T": 1.4,
+"loop": false,
+"name": "mount_whale_calf_ambient",
+"old": null,
+"rms": -24,
+"semis": 0.0
+},
+"skyabyss:mount_whale_calf_hurt": {
+"T": 0.45,
+"loop": false,
+"name": "mount_whale_calf_hurt",
+"old": null,
+"rms": -17,
+"semis": 0.0
+},
+"skyabyss:mount_whale_calf_step": {
+"T": 0.3,
+"loop": false,
+"name": "mount_whale_calf_step",
+"old": null,
+"rms": -25,
+"semis": 0.0
+},
 "skyabyss:opening_bell": {
 "T": 6.0,
 "loop": false,
@@ -7069,6 +7333,16 @@
 "semis": 0,
 "subtitle": "subtitles.entity.breeze.deflect"
 },
+"vanilla:BREEZE_IDLE_GROUND": {
+"T": 2.74,
+"event": "entity.breeze.idle_ground",
+"loop": false,
+"name": "BREEZE_IDLE_GROUND",
+"old": "vanilla:minecraft/sounds/mob/breeze/idle1.ogg",
+"rms": -27.0,
+"semis": 0,
+"subtitle": "subtitles.entity.breeze.idle_ground"
+},
 "vanilla:BREEZE_JUMP": {
 "T": 1.733,
 "event": "entity.breeze.jump",
@@ -7078,6 +7352,16 @@
 "rms": -19.4,
 "semis": 0,
 "subtitle": "subtitles.entity.breeze.jump"
+},
+"vanilla:BREEZE_WHIRL": {
+"T": 2.626,
+"event": "entity.breeze.whirl",
+"loop": false,
+"name": "BREEZE_WHIRL",
+"old": "vanilla:minecraft/sounds/mob/breeze/whirl.ogg",
+"rms": -51.4,
+"semis": 0,
+"subtitle": "subtitles.entity.breeze.whirl"
 },
 "vanilla:BREEZE_WIND_CHARGE_BURST": {
 "T": 0.8,
@@ -7729,6 +8013,16 @@
 "semis": 0,
 "subtitle": "subtitles.block.fire.extinguish"
 },
+"vanilla:FISHING_BOBBER_RETRIEVE": {
+"T": 0.315,
+"event": "entity.fishing_bobber.retrieve",
+"loop": false,
+"name": "FISHING_BOBBER_RETRIEVE",
+"old": "vanilla:minecraft/sounds/entity/bobber/retrieve1.ogg",
+"rms": -34.4,
+"semis": 0,
+"subtitle": "subtitles.entity.fishing_bobber.retrieve"
+},
 "vanilla:FISHING_BOBBER_SPLASH": {
 "T": 2.165,
 "event": "entity.fishing_bobber.splash",
@@ -7738,6 +8032,16 @@
 "rms": -13.9,
 "semis": 0,
 "subtitle": "subtitles.entity.fishing_bobber.splash"
+},
+"vanilla:FLINTANDSTEEL_USE": {
+"T": 0.426,
+"event": "item.flintandsteel.use",
+"loop": false,
+"name": "FLINTANDSTEEL_USE",
+"old": "vanilla:minecraft/sounds/fire/ignite.ogg",
+"rms": -23.9,
+"semis": 0,
+"subtitle": "subtitles.item.flintandsteel.use"
 },
 "vanilla:FROG_AMBIENT": {
 "T": 0.75,

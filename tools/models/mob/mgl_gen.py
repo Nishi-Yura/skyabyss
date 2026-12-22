@@ -1,13 +1,7 @@
 # -*- coding: utf-8 -*-
-"""乗り物「大蜥蜴」mount_great_lizard のメッシュの出発点（12/07。敵の水準へ。道具は lordmesh.py）。
-
-  python -I tools/models/mob/mgl_gen.py bb <出力.bbmodel>
-形は 12/03 の箱のモデルの大きさと骨のまま。鞍の上面は y 25.0（MountLook.seat 1.512）。
-低く平たい胴、横へ張り出して下へ折れる脚、重い顎、背の黄色い鱗の稜（鞍の前後だけ）、3 節の太い尾。前は -Z。
-"""
-from __future__ import annotations
-
-import json
+"""乗り物「大トカゲ」mount_great_lizard のメッシュの出発点（12/23 作り直し。道具は petkit.py・pets.py）。
+岩場を這い登る大蜥蜴。首から尾まで棘の櫛、喉の垂れ、鉤爪の長い指。鞍の脇に登りの縄と鉤。前の版は足首と足が離れていた。
+座の上面は y 25.0（MountLook.seat 1.512）。前は -Z。"""
 import math
 import sys
 from pathlib import Path
@@ -16,135 +10,100 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import meshkit as K  # noqa: E402
+import petkit as T  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[3]
-GEO = ROOT / 'src/main/resources/assets/skyabyss/geo/entity/mount_great_lizard_lowpoly.geo.json'
-VIEW_C = (0, 18, -2)
-STAGE = 1
-SEAT_TOP = 25.0
-
-
-def P(*a):
-    return np.array(a, float)
+NAME, VIEW_C, STAGE, SEAT_TOP, P = 'mount_great_lizard', (0, 16, 0), 1, 25.0, T.P
+BODY = T.Body([(-20.0, 3.4, 22.8, 16.4), (-17.6, 5.6, 23.6, 14.8), (-13.0, 7.2, 23.8, 13.4), (-7.0, 7.9, 23.2, 12.2), (-1.0, 7.8, 23.0, 12.0),
+               (4.0, 6.8, 23.0, 13.2), (8.4, 5.4, 22.0, 14.4), (10.8, 3.8, 20.8, 15.4)])
 
 
 def skeleton(stage=None):
-    bones = json.loads(GEO.read_text(encoding='utf-8'))['minecraft:geometry'][0]['bones']
-    return [{'name': b['name'], 'parent': b.get('parent'), 'pivot': [float(x) for x in b.get('pivot', [0, 0, 0])]} for b in bones]
+    return T.skeleton(NAME)
 
 
 def body_parts():
-    out = []
-    # 胴: 横に広く上下に平たい。腹は地面へ垂れる
-    def fn(p, d):
-        q = p.copy()
-        if d[1] > 0.3:
-            q[1] -= 0.8 * d[1] * abs(d[0])           # 背の両肩が落ちて、稜が立つ
-        return q
-    out.append(K.blob('torso', 'body', 'sc', P(0, 19.4, -3.0), [7.0, 5.6, 13.0], 12, 8, fn=fn))
-    out.append(K.blob('hips', 'body', 'sc', P(0, 19.0, 6.4), [6.6, 5.0, 4.6], 10, 6))
-    # 鞍（焦げ茶の革）と黄銅の縁。上面 = SEAT_TOP
-    out.append(K.blob('saddle', 'body', 'le', P(0, SEAT_TOP - 1.0, -3.8), [5.4, 1.0, 4.4], 10, 4))
-    out.append(K.tube('pommel', 'body', 'le', [P(0, SEAT_TOP - 0.7, -7.6), P(0, SEAT_TOP + 0.9, -8.0)], [1.3, 0.9], 6))
-    out.append(K.tube('cantle', 'body', 'le', [P(-4.0, SEAT_TOP - 0.5, -0.4), P(0, SEAT_TOP + 0.8, 0.1), P(4.0, SEAT_TOP - 0.5, -0.4)], [0.8, 1.0, 0.8], 5))
-    out.append(K.blob('saddlecloth', 'body', 'cl', P(0, 23.6, -3.8), [6.8, 1.4, 5.0], 12, 4))
-    out.append(K.tube('girth', 'body', 'le', [P(-6.9, 23.0, -3.6), P(-7.4, 18.0, -3.6), P(-5.0, 14.0, -3.6), P(0, 13.4, -3.6), P(5.0, 14.0, -3.6), P(7.4, 18.0, -3.6), P(6.9, 23.0, -3.6)],
-                      [0.5] * 7, 5, flat=0.5))
-    # 背の稜: 鞍の前と後ろに、黄色い三角の鱗板（前後に寝かせる）
-    for i, (z, h) in enumerate(((-15.0, 2.2), (-11.6, 2.6), (3.6, 2.8), (7.4, 2.4), (11.0, 2.0))):
-        y0 = 24.2 if z < 0 else 23.6
-        out.append(K.tube('ridge_%d' % i, 'body', 'ri', [P(0, y0 - 1.2, z + 0.6), P(0, y0 + h * 0.5, z), P(0, y0 + h, z + 0.9)], [1.3, 0.9, 0.0], 4, flat=0.4, tip1=True))
+    out = [BODY.part('torso', 'body', 'sc', 14)]
+    for i, (z, h) in enumerate(((-19.0, 2.6), (-16.4, 3.2), (-13.8, 3.4), (-11.4, 2.8), (-9.2, 2.2), (6.6, 2.6), (8.6, 2.6), (10.4, 2.3))):
+        out.append(T.spike('comb_%d' % i, 'body', 'ri', (0, BODY.at(z)[1], z), h, 1.25, 1.2))
+    out.append(BODY.drape('hide', 'body', 'cl', -7.4, 4.8, 0, 180, .1, .55, 4, 10, lambda u, v: (.9 * math.sin(v * 25), 0, 0)))
+    for s in (-1, 1):
+        sd = 'l' if s > 0 else 'r'
+        m = lambda d: d if s > 0 else 180 - d
+        a0, a1 = sorted((m(26), m(70)))
+        out.append(BODY.drape('flap_' + sd, 'body', 'le', -3.4, 1.2, a0, a1, .6, .5, 2, 3))
+        out += T.stirrup(sd, 'body', BODY.pt(-2.2, m(34), .9), P(9.6 * s, 15.2, -2.6), s)
+    # 登りの縄（右の脇に巻いて掛ける）と、左の二股の鉄の鉤
+    c = BODY.pt(-7.6, 176, 1.0) + P(0, -1.4, 0)
+    for i, (r, dz) in enumerate(((3.0, 0), (2.6, .5), (3.1, -.5))):
+        out.append(T.torus('coil_%d' % i, 'body', 'ro', c + P(-.35 * i - .2, -.2 * i, dz), r, .5, e1=(0, 0, 1), e2=(.12, 1, 0), nu=11, nv=4))
+    out.append(BODY.drape('coiltie', 'body', 'le', -8.2, -7.0, 118, 178, .3, .5, 1, 3))
+    h = BODY.pt(-7.4, 6, .9)
+    out.append(T.limb('hook_shaft', 'body', 'me', [(h + P(.2, 2.4, 0), .4, .4), (h + P(.5, -3.4, 0), .4, .4)], 5))
+    for k in (-1, 1):
+        out.append(K.tube('hook_%d' % (k > 0), 'body', 'me', [h + P(.5, -3.2, 0), h + P(.6, -4.4, 1.2 * k), h + P(.6, -3.6, 2.5 * k), h + P(.6, -2.2, 2.7 * k)], [.5, .5, .4, 0], 5, tip1=True))
+    out.append(T.torus('hook_ring', 'body', 'me', h + P(.2, 2.9, 0), .75, .25, e1=(0, 0, 1), nu=8, nv=4))
+    out.append(T.saddle('saddle', 'body', 'le', SEAT_TOP, -1.0, [(z * .9, w * .92, y, d) for z, w, y, d in
+                        ((-5.0, 1.5, 1.7, .4), (-4.2, 2.4, 2.2, .9), (-2.8, 3.6, .8, 1.5), (-.8, 4.5, 0, 1.8), (1.6, 4.9, .1, 1.8), (3.4, 5.0, 1.0, 1.7), (4.6, 4.4, 1.9, 1.5), (5.3, 3.8, 1.6, 1.3))], 1.6))
+    out.append(BODY.strap('girth_a', 'body', 'le', -3.9, 20, -200, .6, .05, .5, 12))
+    out.append(BODY.strap('girth_b', 'body', 'le', 1.6, 20, -200, .6, .05, .5, 12))
     return out
 
 
 def head_parts():
-    out = []
-    out.append(K.tube('neck', 'neck', 'sc', [P(0, 19.8, -14.0), P(0, 20.6, -18.6), P(0, 21.6, -23.4), P(0, 22.0, -25.6)], [5.4, 4.8, 4.3, 3.8], 10))
-    out.append(K.tube('neck_ridge', 'neck', 'ri', [P(0, 24.4, -15.6), P(0, 26.0, -18.8), P(0, 26.6, -22.6)], [1.0, 0.8, 0.0], 4, flat=0.4, tip1=True))
-    # 頭: 平たい鉄床形。目の上が張り出す
-    def fn(p, d):
-        q = p.copy()
-        if d[2] < -0.3:
-            q[0] *= 1.0 - 0.18 * (-d[2])
-        return q
-    out.append(K.blob('skull', 'head', 'sc', P(0, 22.6, -27.6), [4.6, 3.4, 5.4], 10, 7, fn=fn))
-    out.append(K.blob('snout', 'head', 'sc', P(0, 21.6, -33.0), [3.2, 2.2, 3.6], 9, 5))
+    out = [T.limb('neck', 'neck', 'sc', [(P(0, 19.2, -14.8), 4.6, 4.3), (P(0, 20.4, -19.2), 4.5, 4.2), (P(0, 21.8, -23.0), 3.9, 3.6), (P(0, 22.2, -25.4), 3.3, 2.9)], 12)]
+    for i, (y, z, h) in enumerate(((24.2, -20.4, 2.8), (25.0, -22.8, 2.4))):
+        out.append(T.spike('combn_%d' % i, 'neck', 'ri', (0, y, z), h, 1.2, 1.2))
+    # 喉の垂れ（薄い膜。骨の筋が透ける）
+    out.append(T.limb('dewlap', 'neck', 'be', [(P(0, 17.4, -16.4), .8, 1.0), (P(0, 15.0, -19.6), .55, 2.4), (P(0, 14.8, -23.0), .5, 2.8), (P(0, 16.8, -26.2), .5, 1.6)], 8, tip1=1.0))
+    out.append(T.limb('skull', 'head', 'sc', [(P(0, 22.6, -22.0), 3.0, 2.6), (P(0, 23.0, -24.8), 5.0, 3.3), (P(0, 23.0, -27.6), 4.7, 3.2), (P(0, 22.4, -30.6), 3.5, 2.3), (P(0, 22.0, -33.6), 3.0, 1.9), (P(0, 21.7, -35.8), 2.2, 1.4)], 12, tip1=.7))
+    out.append(T.limb('jaw', 'jaw', 'be', [(P(0, 20.4, -22.8), 2.8, 1.3), (P(0, 19.6, -26.0), 4.2, 1.5), (P(0, 19.5, -30.4), 3.0, 1.2), (P(0, 19.9, -34.6), 2.1, .8)], 10, tip1=.7))
+    for i, (x, z) in enumerate(((2.9, -29.4), (2.7, -31.6), (2.3, -33.8), (1.1, -35.6))):   # 上あごの縁から覗く歯
+        for s in (-1, 1):
+            out.append(T.limb('tooth_%d%d' % (i, s > 0), 'head', 'te', [(P(x * s, 21.0, z), .42, .42), (P(x * s, 20.4, z), .34, .34)], 4, tip1=.8))
     for s in (-1, 1):
-        sd = 'l' if s < 0 else 'r'
-        out.append(K.blob('brow_' + sd, 'head', 'ri', P(3.4 * s, 25.0, -27.6), [1.5, 0.9, 2.2], 6, 3))
-        out.append(K.blob('eye_' + sd, 'head', 'ey', P(4.2 * s, 23.6, -27.2), [0.7, 0.9, 1.0], 6, 4))
-        out.append(K.blob('nostril_' + sd, 'head', 'no', P(1.5 * s, 22.9, -36.0), [0.5, 0.4, 0.5], 5, 3))
-    # 下顎（顎の骨）: 黄色い喉、上へ並ぶ歯
-    out.append(K.blob('jaw', 'jaw', 'be', P(0, 18.8, -29.8), [3.6, 1.6, 5.8], 10, 5))
-    for i, x in enumerate((-2.4, -0.8, 0.8, 2.4)):
-        out.append(K.tube('tooth_%d' % i, 'jaw', 'te', [P(x, 19.6, -34.0 + abs(x) * 0.4), P(x, 21.0, -34.2 + abs(x) * 0.4)], [0.45, 0.0], 4, tip1=True))
+        sd = 'l' if s > 0 else 'r'
+        out.append(K.blob('eye_' + sd, 'head', 'ey', P(4.35 * s, 24.0, -26.6), [.9, 1.15, 1.25], 8, 5))
+        out.append(T.limb('brow_' + sd, 'head', 'ri', [(P(3.6 * s, 25.4, -23.8), 1.1, .6), (P(4.1 * s, 25.6, -26.4), 1.3, .75), (P(3.4 * s, 25.0, -28.8), .8, .5)], 7, tip0=1.4, tip1=.8))
+        for j, (y, z, h) in enumerate(((22.8, -22.6, 2.4), (20.8, -22.4, 2.0))):   # 頬の後ろへ流れる棘
+            b = P(4.4 * s, y, z)
+            out.append(T.limb('cheek_%s%d' % (sd, j), 'head', 'ri', [(b - P(1.0 * s, 0, .8), .9, .9), (b + P(.6 * s, .1, .6), .7, .7)], 5, side=(0, 1, 0), tip1=h))
+        out.append(K.blob('nostril_' + sd, 'head', 'no', P(1.35 * s, 23.0, -35.6), [.5, .42, .55], 6, 4))
     return out
 
 
 def tail_parts():
-    out = []
-    out.append(K.tube('tail1', 'tail', 'sc', [P(0, 19.2, 7.0), P(0, 18.4, 11.6), P(0, 17.2, 16.6)], [5.0, 4.2, 3.4], 10))
-    out.append(K.tube('tail2', 'tail2', 'sc', [P(0, 17.4, 15.6), P(0, 16.4, 21.0), P(0, 15.6, 25.8)], [3.5, 2.7, 2.1], 8))
-    out.append(K.tube('tail3', 'tail3', 'sc', [P(0, 15.8, 25.0), P(0, 14.8, 29.6), P(0, 14.2, 34.6)], [2.2, 1.3, 0.0], 7, tip1=True))
-    for i, (bone, z, y, h) in enumerate((('tail', 12.2, 22.2, 1.6), ('tail2', 19.0, 19.6, 1.3), ('tail2', 23.6, 18.0, 1.0), ('tail3', 28.4, 16.2, 0.8))):
-        out.append(K.tube('tail_ridge_%d' % i, bone, 'ri', [P(0, y - 1.0, z + 0.5), P(0, y + h, z + 0.9)], [0.9, 0.0], 4, flat=0.4, tip1=True))
+    out = [T.limb('tail1', 'tail', 'sc', [(P(0, 18.4, 6.0), 4.3, 3.8), (P(0, 18.0, 11.4), 4.2, 3.6), (P(0, 17.0, 17.4), 3.4, 3.0)], 11),
+           T.limb('tail2', 'tail2', 'sc', [(P(0, 17.3, 15.4), 3.4, 3.0), (P(0, 16.4, 21.0), 2.8, 2.5), (P(0, 15.6, 26.6), 2.1, 1.9)], 10),
+           T.limb('tail3', 'tail3', 'sc', [(P(0, 15.8, 24.6), 2.1, 1.9), (P(0, 14.8, 30.0), 1.4, 1.3), (P(0, 14.4, 35.4), .7, .7)], 8, tip1=3.0)]
+    for i, (bn, y, z, h) in enumerate((('tail', 21.4, 10.8, 2.3), ('tail', 20.6, 13.8, 2.1), ('tail2', 19.8, 16.8, 1.9), ('tail2', 18.8, 20.0, 1.7), ('tail2', 17.8, 23.4, 1.5), ('tail3', 17.0, 26.8, 1.3), ('tail3', 16.2, 30.0, 1.1))):
+        out.append(T.spike('combt_%d' % i, bn, 'ri', (0, y, z), h, 1.1 - .06 * i, 1.0))
     return out
 
 
 def leg_parts():
     out = []
-    for nm, x, z, kx, kz in (('fl', 4.6, -13.6, 10.0, -14.6), ('fr', -4.6, -13.6, -10.0, -14.6), ('bl', 4.6, 3.6, 10.2, 3.0), ('br', -4.6, 3.6, -10.2, 3.0)):
-        up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
-        s = np.sign(x)
-        fr = nm[0] == 'f'
-        top = P(x * 0.6, 18.4, z)
-        knee = P(kx, 12.4, kz)
-        # 12/15 作り直し: 太さの変わらない棒が真下へ下りる机の脚だったので、蜥蜴の這う脚にした。
-        # 上: 肩（腰）の筋の瘤が胴の脇から張り出し、肘（膝）へ細る。後ろ脚の腿は前より太い
-        out.append(K.tube('upper_' + nm, up, 'sc', [top, P(x + 2.4 * s, 17.3, z - 0.3), P(kx - 1.7 * s, 14.8, kz), knee + P(0.6 * s, 0.4, 0)],
-                          [3.7, 3.5, 2.8, 2.3] if fr else [4.4, 4.1, 3.1, 2.5], 8))
-        # 肘は後ろへ、膝は前へ尖る（関節の向きで前脚と後ろ脚が見分けられる）
-        out.append(K.blob('elbow_' + nm, lo, 'sc', knee + P(0.5 * s, 0.4, 0.7 if fr else -0.7), [2.3, 2.1, 2.6], 8, 5))
-        # 下: 肘から外・前（後ろ脚は外・後ろ）へ斜めに下り、手首で細る
-        wrist = P(kx + 1.5 * s, 2.7, kz + (-1.7 if fr else 1.3))
-        out.append(K.tube('fore_' + nm, lo, 'sc', [knee + P(0, -0.4, 0), P(kx + 1.0 * s, 7.3, kz + (-0.5 if fr else 1.0)), wrist], [2.5, 2.05, 1.3], 7))
-        # 足: 平たく広い掌を外へ 18 度開き、4 本の長い指を扇に広げる。爪は長く下へ曲がる
-        fc = wrist + P(0.3 * s, -1.6, -1.2)
-        out.append(K.blob('foot_' + nm, lo, 'sc', fc, [2.4, 0.95, 2.7], 8, 4))
-        for j, (deg, ln) in enumerate(((-46, 2.0), (-15, 2.7), (15, 2.9), (46, 2.3))):
-            t = math.radians(deg * s + 18 * s)
-            dv = P(math.sin(t), 0, -math.cos(t))
-            b0 = fc + dv * 1.5 + P(0, 0.05, 0)
-            tip = b0 + dv * ln + P(0, -0.25, 0)
-            out.append(K.tube('toe_%s%d' % (nm, j), lo, 'sc', [b0, tip], [0.72, 0.5], 5))
-            out.append(K.tube('claw_%s%d' % (nm, j), lo, 'te', [tip - dv * 0.2, tip + dv * 1.3 + P(0, -0.55, 0)], [0.48, 0.0], 4, tip1=True))
+    for s, sd in ((1, 'l'), (-1, 'r')):
+        for fr in (True, False):
+            nm = ('f' if fr else 'b') + sd
+            up, lo = 'leg_' + nm, 'leg_' + nm + '_lo'
+            z = -13.6 if fr else 3.6
+            X = lambda x, y, dz: P(x * s, y, z + dz)
+            k = 1.0 if fr else 1.14
+            out.append(T.limb('upper_' + nm, up, 'sc', [(X(2.4, 18.6, .2), 3.0 * k, 2.6), (X(6.0, 18.0, 0), 3.5 * k, 3.1 * k), (X(8.8, 15.6, -.6 if fr else -.9), 2.9 * k, 2.8 * k), (X(10.4, 12.2, -1.0), 2.0 * k, 2.1 * k)], 10, side=(0, 0, 1)))
+            fz = -2.6 if fr else .8
+            out.append(T.limb('fore_' + nm, lo, 'sc', [(X(9.7, 14.0, -.8), 1.9 * k, 1.9 * k), (X(11.0, 11.4, -.7 if fr else -.6), 2.4 * k, 2.4 * k), (X(11.9, 7.4, -1.6 if fr else .7), 2.0 * k, 2.0 * k), (X(12.4, 3.6, fz), 1.5, 1.6), (X(12.7, 1.5, fz - .6), 2.2, 2.5), (X(12.8, .3, fz - .9), 2.3, 2.7)], 10, side=(0, 0, 1)))
+            c = X(12.8, 1.0, fz - 1.2)
+            for j, (deg, ln) in enumerate(((-50, 3.2), (-18, 4.3), (12, 4.6), (42, 4.0), (86, 2.8))):
+                t = math.radians((deg + 16) * s) if s > 0 else math.radians((-deg - 16))
+                d = P(math.sin(t), 0, -math.cos(t))
+                out += T.toe('%s%d' % (nm, j), lo, 'sc', 'te', c + d * .8, c + d * ln + P(0, -.25, 0), .85, 2.0, .7)
+            out.append(T.spike('elbow_' + nm, lo, 'ri', X(11.8, 12.0, .9 if fr else -1.4), 2.0, .8, 1.0 if fr else -1.0))
     return out
 
 
-HAND = ROOT / 'tools/sources/mount_great_lizard_mesh/hand_1215.json'   # Blockbench で動かした頂点の位置（正本 mgl_hand1 + mgl_legs_hand1 と同じ）
-
-
 def build(v=None, stage=None):
-    F = body_parts() + head_parts() + tail_parts() + leg_parts()
-    # 12/15: Blockbench の手直しを表から入れ、設計と正本の差を 0 にする（設計から作り直しても手直しが残る）。
-    # 形を変えて頂点の数が変わった部品は表と合わないので止まる（その部品の行を表から消して、手直しをやり直す）
-    if HAND.exists():
-        tab = json.loads(HAND.read_text(encoding='utf-8'))
-        for p in F:
-            t = tab.get(p.name)
-            if t:
-                assert t['n'] == len(p.V) and abs(t['s'] - float(np.abs(p.V).sum())) < 0.02, 'hand_1215.json: %s の頂点の数が違う' % p.name
-                for i, x, y, z in t['v']:
-                    p.V[int(i)] = (x, y, z)
-    return F
-
-
-def tri_count(F):
-    return sum(len(p.tris()) for p in F)
+    return T.hands(body_parts() + head_parts() + tail_parts() + leg_parts(), T.hand_file(NAME))
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'bb':
-        F = build()
-        K.to_bb(F, skeleton(), sys.argv[2], name='mount_great_lizard')
-        print('parts', len(F), 'tris', tri_count(F))
+    T.main(globals(), NAME)

@@ -21,7 +21,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -41,20 +40,20 @@ public final class PlaceDeeds {
     static final double SEE = 72;
 
     // spots = {x, z} (部品の座標)、rise = 光の色の元、mark = 済んだ所に残る粒、sound = 済んだときの音
-    public record Deed(String place, int[][] spots, FxParticles.Element element, ParticleOptions mark, SoundEvent sound) {
+    public record Deed(String place, int[][] spots, FxParticles.Element element, ParticleOptions mark, java.util.function.Supplier<SoundEvent> sound) {
     }
 
     public static final Map<String, Deed> ALL = Map.of(
             // 苔の立石の足もとの灯
-            "moss_barrow", new Deed("moss_barrow", new int[][]{{5, 13}, {3, -14}, {-14, 0}}, FxParticles.Element.EMBER, ParticleTypes.FLAME, SoundEvents.FIRECHARGE_USE),
+            "moss_barrow", new Deed("moss_barrow", new int[][]{{5, 13}, {3, -14}, {-14, 0}}, FxParticles.Element.EMBER, ParticleTypes.FLAME, jp.revati.skyabyss.registry.SeSounds.FIRECHARGE_USE),
             // 鯨の頭の岩の左の目・右の目・うしろの背
-            "whale_nostril", new Deed("whale_nostril", new int[][]{{-15, -7}, {15, -7}, {0, -37}}, FxParticles.Element.STONE, ParticleTypes.CLOUD, SoundEvents.BREEZE_IDLE_GROUND),
+            "whale_nostril", new Deed("whale_nostril", new int[][]{{-15, -7}, {15, -7}, {0, -37}}, FxParticles.Element.STONE, ParticleTypes.CLOUD, jp.revati.skyabyss.registry.SeSounds.BREEZE_IDLE_GROUND),
             // 小屋のまわりへ流された網
-            "net_huts", new Deed("net_huts", new int[][]{{-13, 5}, {12, -8}, {3, 15}}, FxParticles.Element.WATER, ParticleTypes.SPLASH, SoundEvents.FISHING_BOBBER_RETRIEVE),
+            "net_huts", new Deed("net_huts", new int[][]{{-13, 5}, {12, -8}, {3, 15}}, FxParticles.Element.WATER, ParticleTypes.SPLASH, jp.revati.skyabyss.registry.SeSounds.FISHING_BOBBER_RETRIEVE),
             // 風になびく岩の刃の根もと
-            "windcut_barrow", new Deed("windcut_barrow", new int[][]{{-14, -8}, {14, -7}, {0, -15}}, FxParticles.Element.STORM, ParticleTypes.CLOUD, SoundEvents.BREEZE_WHIRL),
+            "windcut_barrow", new Deed("windcut_barrow", new int[][]{{-14, -8}, {14, -7}, {0, -15}}, FxParticles.Element.STORM, ParticleTypes.CLOUD, jp.revati.skyabyss.registry.SeSounds.BREEZE_WHIRL),
             // 灰の像の両の手の前と、正面
-            "idol_mine", new Deed("idol_mine", new int[][]{{-10, 15}, {10, 15}, {0, 18}}, FxParticles.Element.EMBER, ParticleTypes.SMALL_FLAME, SoundEvents.FLINTANDSTEEL_USE));
+            "idol_mine", new Deed("idol_mine", new int[][]{{-10, 15}, {10, 15}, {0, 18}}, FxParticles.Element.EMBER, ParticleTypes.SMALL_FLAME, jp.revati.skyabyss.registry.SeSounds.FLINTANDSTEEL_USE));
 
     private static final Map<UUID, int[]> HELD = PlayerMaps.track(new HashMap<>()); // {所, 立っている刻}
 
@@ -188,7 +187,7 @@ public final class PlaceDeeds {
             HELD.remove(p.getUUID());
             if (finish(p, d, on)) {
                 level.sendParticles(p, d.mark, true, at.getX() + 0.5, at.getY() + 0.7, at.getZ() + 0.5, 18, 0.35, 0.4, 0.35, 0.03);
-                level.playSound(null, at, d.sound, SoundSource.PLAYERS, 0.8f, 1.0f);
+                level.playSound(null, at, d.sound.get(), SoundSource.PLAYERS, 0.8f, 1.0f);
             }
         }
     }

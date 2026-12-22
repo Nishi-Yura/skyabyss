@@ -170,10 +170,6 @@
       {
         "name": "skyabyss:se/finale/beam_caught_1",
         "volume": 0.8
-      },
-      {
-        "name": "skyabyss:se/finale/beam_caught_2",
-        "volume": 0.8
       }
     ]
   },
@@ -771,10 +767,6 @@
     "sounds": [
       {
         "name": "skyabyss:se/finale/moon_pull_1",
-        "volume": 0.7
-      },
-      {
-        "name": "skyabyss:se/finale/moon_pull_2",
         "volume": 0.7
       }
     ]

@@ -57,6 +57,19 @@ public final class MountClient {
             this.shadowRadius = 0.8f;
         }
 
+        // 壁登り (灯り守の大守宮): 頭を上に、腹を壁に向ける。回す中心は席と同じ (MountEntity.climbSeat)
+        @Override
+        protected void applyRotations(MountEntity entity, com.mojang.blaze3d.vertex.PoseStack pose, float age, float yaw, float partialTick, float nativeScale) {
+            super.applyRotations(entity, pose, age, yaw, partialTick, nativeScale);
+            float k = entity.climbPose(partialTick);
+            if (k > 0) {
+                float c = entity.getBbWidth() / 2;
+                pose.translate(0, c, 0);
+                pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(k * MountEntity.CLIMB_TILT));
+                pose.translate(0, -c, 0);
+            }
+        }
+
         // 絆 III (MountData.bond): 鞍の左右に飾りの房 (朱の房と金の結び目。歩くと揺れる。見た目だけ)
         @Override
         public void render(MountEntity entity, float entityYaw, float partialTick, com.mojang.blaze3d.vertex.PoseStack pose,

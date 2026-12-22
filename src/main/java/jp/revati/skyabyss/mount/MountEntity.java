@@ -50,6 +50,9 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.mount.walk");
     private static final RawAnimation RUN = RawAnimation.begin().thenLoop("animation.mount.run");
     private static final RawAnimation JUMP = RawAnimation.begin().thenPlayAndHold("animation.mount.jump");
+    // 特性の姿: 雷の雛の滑空・岩の子鯨の泳ぎ (その見た目のアニメにだけある)
+    private static final RawAnimation GLIDE = RawAnimation.begin().thenLoop("animation.mount.glide");
+    private static final RawAnimation SWIM = RawAnimation.begin().thenLoop("animation.mount.swim");
     // 歩き・駆けの境 (ブロック/tick)。乗って前へ進むと 0.3〜0.55 になる
     private static final double WALK_FROM = 0.012;
     private static final double RUN_FROM = 0.2;
@@ -78,6 +81,17 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
     private double travelO;
     private double gaitSpeed;
     private int airTicks;
+    // 特性 (MountTraits) の途中の状態。climbing・letGo は操る側、climbPose は両側 (壁に付いたときの体の傾き 0..1)
+    boolean climbing;
+    int letGo;
+    private float climbPose;
+    private float climbPoseO;
+    @Nullable
+    ServerPlayer nightEyes;
+    @Nullable
+    Vec3 shoveFrom;
+    int glideTicks;
+    final java.util.Map<Integer, Integer> shoved = new java.util.HashMap<>();
 
     public MountEntity(EntityType<? extends MountEntity> type, Level level) {
         super(type, level);
@@ -152,6 +166,7 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
         getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(MountStats.speed(data.tier(MountStats.SPEED)));
         getAttribute(Attributes.JUMP_STRENGTH).setBaseValue(MountStats.jump(data.tier(MountStats.JUMP)));
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(MountStats.FIXED_HEALTH);
+        MountTraits.apply(this);
         if (healFull) {
             setHealth(getMaxHealth());
         } else if (getMaxHealth() > oldMax) {
@@ -173,6 +188,11 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
             double[] c = CARRIAGE_SEATS[Math.max(0, Math.min(CARRIAGE_SEATS.length - 1, i))];
             return new Vec3(c[0] * scale, c[1] * scale, c[2] * scale).yRot(-yBodyRot * Mth.DEG_TO_RAD);
         }
+        if (climbPose > 0) {
+            // 壁に付いた大守宮: 席も体の傾きに合わせる
+            Vec3 on = climbSeat(new Vec3(0, seat.y, i <= 0 ? 0 : -look().width * TANDEM_BACK * scale), climbPose);
+            return on.yRot(-yBodyRot * Mth.DEG_TO_RAD);
+        }
         if (i <= 0) {
             return seat;
         }
@@ -186,6 +206,20 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
             off = new Vec3(0, 0.06, -back * 2);
         }
         return seat.add(off.yRot(-yBodyRot * Mth.DEG_TO_RAD));
+    }
+
+    // 壁に付いたときの傾き (度) と、回す中心の高さ (= 体の半分の幅。足の面が壁に付く)
+    public static final float CLIMB_TILT = 72f;
+
+    public float climbPose(float partialTick) {
+        return Mth.lerp(partialTick, climbPoseO, climbPose);
+    }
+
+    private Vec3 climbSeat(Vec3 at, float k) {
+        double a = k * CLIMB_TILT * Mth.DEG_TO_RAD;
+        double c = getBbWidth() / 2;
+        double up = at.y - c;
+        return new Vec3(0, c + up * Math.cos(a) + at.z * Math.sin(a), at.z * Math.cos(a) - up * Math.sin(a));
     }
 
     // 席は乗れる人数まで (持ち主と、後ろに seats - 1 人)
@@ -224,15 +258,21 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
         if (!level().isClientSide) {
             tidyRiders();
             unstickStep();
+            MountTraits.serverTick(this);
         }
+        MountTraits.floatUp(this);
+        boolean wall = MountTraits.onWall(this);
+        climbPoseO = climbPose;
+        climbPose = Mth.clamp(climbPose + (wall ? 0.2f : -0.25f), 0f, 1f);
         if (level().isClientSide) {
             double dx = getX() - xo;
             double dz = getZ() - zo;
-            double v = Math.min(1.5, Math.sqrt(dx * dx + dz * dz));
+            double dy = wall || MountTraits.swimming(this) ? getY() - yo : 0; // 壁登りと泳ぎは上下も脚の運びに入れる
+            double v = Math.min(1.5, Math.sqrt(dx * dx + dy * dy + dz * dz));
             travelO = travel;
             travel += v;
             gaitSpeed = gaitSpeed * 0.6 + v * 0.4;
-            airTicks = onGround() || isInWater() || isInLava() ? 0 : airTicks + 1;
+            airTicks = onGround() || isInWater() || isInLava() || wall ? 0 : airTicks + 1;
         }
         // 飛ぶ乗り物は、人が乗っているあいだ落ちない (降りると地面へ下りる。落下では傷つかない)
         boolean fly = flying();
@@ -292,7 +332,9 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
     @Override
     public void travel(Vec3 input) {
         if (!flying() || !(getControllingPassenger() instanceof Player p)) {
-            super.travel(input);
+            if (!(getControllingPassenger() instanceof Player rider && MountTraits.travel(this, rider, input))) {
+                super.travel(input);
+            }
             return;
         }
         double speed = getAttributeValue(Attributes.MOVEMENT_SPEED) * FLY_SCALE;
@@ -321,7 +363,9 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
     @Override
     public void onPlayerJump(int power) {
         if (!look().flies() || !isVehicle()) {
-            super.onPlayerJump(power);
+            if (!MountTraits.jump(this, power)) {
+                super.onPlayerJump(power);
+            }
             return;
         }
         double k = Mth.clamp(power, 0, 100) / 100.0;
@@ -330,7 +374,33 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
             Vec3 v = getDeltaMovement();
             setDeltaMovement(v.x, Math.max(v.y, 0) + FLAP * (0.5 + 0.5 * k) * (0.6 + getAttributeValue(Attributes.JUMP_STRENGTH)), v.z);
         }
-        playSound(jp.revati.skyabyss.registry.SeSounds.PHANTOM_FLAP.get(), 0.5f, 1.2f);
+    }
+
+    // ---------------------------------------------------------------- 特性 (MountTraits)
+
+    @Override
+    public boolean canStandOnFluid(net.minecraft.world.level.material.FluidState fluid) {
+        return MountTraits.standsOn(look(), fluid) || super.canStandOnFluid(fluid);
+    }
+
+    @Override
+    public boolean isPushedByFluid(net.neoforged.neoforge.fluids.FluidType type) {
+        return look() != MountLook.SHELL_TORTOISE && look() != MountLook.EMBER_FOX && super.isPushedByFluid(type);
+    }
+
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        climbing = false;
+        if (passenger == nightEyes) {
+            MountTraits.endNight(this);
+        }
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        MountTraits.endNight(this);
+        super.remove(reason);
     }
 
     // 描画用: 歩いた距離 (部分 tick で補間)
@@ -434,22 +504,37 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
     @Nullable
     @Override
     protected SoundEvent getAmbientSound() {
-        return null;
+        return isVehicle() ? null : look().sound("ambient"); // 乗っているあいだは鳴かない
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 700;
+    }
+
+    // 跳び (サーバーが鳴らす): 飛ぶ乗り物は羽ばたき、ほかは踏み切る足音
+    @Override
+    protected void playJumpSound() {
+        if (look().flies()) {
+            playSound(jp.revati.skyabyss.registry.SeSounds.PHANTOM_FLAP.get(), 0.5f, 1.2f);
+        } else {
+            playSound(look().sound("step"), 0.4f, 0.85f);
+        }
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        return jp.revati.skyabyss.registry.SeSounds.GOAT_HURT.get();
+        return look().sound("hurt");
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return jp.revati.skyabyss.registry.SeSounds.GOAT_DEATH.get();
+        return look().sound("hurt");
     }
 
     @Override
     protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
-        playSound(jp.revati.skyabyss.registry.SeSounds.GOAT_STEP.get(), 0.15f, 1.0f);
+        playSound(look().sound("step"), 0.15f, 0.95f + random.nextFloat() * 0.1f);
     }
 
     // ---------------------------------------------------------------- GeckoLib
@@ -459,6 +544,12 @@ public class MountEntity extends AbstractHorse implements GeoEntity {
         // 宙 (跳び・落ち) → 跳び、速い → 駆け、動いている → 歩き、止まる → 待機。脚の運びは歩いた距離で進む (アニメの式の variable.mount_dist)
         controllers.add(new AnimationController<>(this, "move", 4, state -> {
             // 飛ぶ乗り物は宙にいるのがふつうなので、跳びの姿にはしない (待機・歩き・駆け = ゆっくり・ふつう・強い羽ばたき)
+            if (MountTraits.swimming(this)) {
+                return state.setAndContinue(SWIM);
+            }
+            if (airTicks > 4 && look() == MountLook.STORM_CHICK && isVehicle() && getY() - yo < -0.02) {
+                return state.setAndContinue(GLIDE);
+            }
             if (airTicks > 2 && !look().flies()) {
                 return state.setAndContinue(JUMP);
             }

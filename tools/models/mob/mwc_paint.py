@@ -1,98 +1,152 @@
 # -*- coding: utf-8 -*-
-"""鯨の子のメッシュの絵（12/07）。3D の位置と面の向きから画素の色を決める（ノイズ・ぼかし・ディザなし）。
-色は 12/03 の箱のまま: 深い青の背・淡い灰青の腹と畝・白い貝・焦げ茶の鞍・麻の縄。光るのは潮吹きの穴と目の光だけ（水色）。
-"""
-from __future__ import annotations
-
+"""岩の子鯨の絵（12/23）。背は岩の青鼠、腹と下あごは淡く、喉のひだが後ろへ流れる。淡い星斑が背に大きく散る。光は潮吹きの穴だけ。skinkit の陰（petkit.Coat）。"""
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import meshkit as K  # noqa: E402
+import mwc_gen as G  # noqa: E402
+import petkit as T  # noqa: E402
 
-L = K._unit([-0.45, 0.8, -0.55])
-PICK = 1
-STAGE = 1
-
+PICK = STAGE = 1
 PALETTES = {
-    1: {'name': '1 深い青・淡い腹',
-        'sk': [(28, 42, 60), (40, 60, 84), (52, 78, 106), (68, 100, 132), (90, 124, 156)],
-        'be': [(120, 134, 146), (158, 170, 180), (197, 207, 214), (220, 228, 232)],
-        'ba': [(140, 140, 132), (186, 186, 176), (222, 222, 212)],
-        'le': [(44, 26, 18), (70, 42, 28), (100, 64, 42), (132, 90, 60)],
-        'cl': [(30, 60, 78), (44, 86, 104), (64, 116, 132), (96, 150, 160)],
-        'ro': [(110, 92, 60), (150, 128, 86), (186, 166, 120)],
-        'ey': [(14, 18, 26), (30, 40, 54)],
-        'gl': [(146, 221, 241), (185, 235, 248), (220, 248, 255)]},
+    1: {'name': '1 岩の青鼠・淡い腹',
+        'sk': [(28, 40, 58), (42, 60, 82), (58, 82, 108), (80, 110, 136), (114, 144, 166)],
+        'be': [(112, 126, 138), (156, 168, 176), (198, 206, 208), (230, 234, 230)],
+        'rk': [(56, 58, 60), (86, 90, 88), (122, 128, 120), (92, 122, 72)],
+        'le': [(46, 28, 20), (74, 46, 32), (108, 72, 48), (146, 106, 72)],
+        'cl': [(32, 72, 80), (48, 100, 106), (74, 132, 134)],
+        'ro': [(96, 78, 50), (144, 120, 78), (192, 168, 118)],
+        'me': [(150, 118, 58), (208, 172, 96)],
+        'fl': [(38, 110, 100), (78, 162, 144), (156, 216, 196)],
+        'gl': [(146, 221, 241), (190, 238, 249), (228, 250, 255)]},
 }
+PALETTES[1].update(ba=PALETTES[1]['be'], no=PALETTES[1]['sk'], ey=PALETTES[1]['sk'], wd=PALETTES[1]['le'])
+_C = [None]
+# 淡い斑（z, 角度, 半径）。体の面の大きな丸
+PATCH = [(-11.6, 36, 1.9), (-12.6, 14, 1.2), (-3.0, 24, 1.0), (11.0, 40, 1.8), (13.0, 14, 1.3), (9.6, 0, 1.0), (-11.0, 150, 2.0), (-13.0, 172, 1.2), (12.0, 146, 1.6), (10.0, 176, 1.2)]
+HPATCH = [(-19.0, 48, 2.0), (-24.6, 40, 1.3), (-17.4, 20, 1.2), (-20.0, 138, 1.6), (-16.6, 158, 1.7), (-25.0, 148, 1.2)]
+PT = [G.BODY.pt(z, d, 0) for z, d, r in PATCH]
+HPT = [G.HEAD.pt(z, d, 0) for z, d, r in HPATCH]
 
 
-def _lv(n, steps, bias=0.0):
-    lum = 0.36 + 0.54 * np.maximum(0.0, n @ L) + 0.10 * n[:, 1] + bias
-    return np.clip(np.round(lum * (steps - 1)), 0, steps - 1).astype(int)
+def prepare(parts):
+    _C[0] = T.Coat(parts)
+
+
+def skin(c):
+    R, B = c.R['sk'], c.R['be']
+    x, y, z = c.X.T
+    j = c.coat.tuft(z, x + y, .9)
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 5, .05)
+    col = R[lv]
+    pale = np.zeros(c.k, bool)
+    if c.nm in ('torso', 'dome'):
+        for q, (_, _, r) in zip(PT if c.nm == 'torso' else HPT, PATCH if c.nm == 'torso' else HPATCH):
+            d = np.linalg.norm(c.X - q, axis=1)
+            m = d < r
+            col[m] = R[np.clip(lv[m] + 1, 0, 4)]
+            col[(d >= r) & (d < r + .45)] = R[np.clip(lv[(d >= r) & (d < r + .45)] - 1, 0, 4)]
+        if c.nm == 'torso':
+            line = 15.8 + .12 * np.maximum(z, 0) + .8 * j
+            pale = y < line
+            fold = (np.abs(((np.degrees(np.arctan2(y - 20, x)) + 360) % 9.0) - 4.5) < .85) & (z < 6)
+        else:
+            pale = y < 16.0 + .4 * j
+            fold = np.zeros(c.k, bool)
+            lip = np.abs(y - (16.5 + .012 * (z + 22) ** 2)) < .45
+            col[lip] = R[0]
+        col[pale] = B[np.clip(lv[pale], 0, 3)]
+        f = pale & fold
+        col[f] = B[np.clip(lv[f] - 1, 0, 3)]
+    elif c.nm.startswith('tail'):
+        pale = y < 19.2 + .7 * j
+        col[pale] = B[np.clip(lv[pale], 0, 3)]
+    elif c.nm.startswith('fluke'):
+        if c.n[1] < -.2:
+            col = B[np.clip(lv, 0, 3)]
+        col[c.d < .5] = R[0]
+    elif c.nm.startswith('lower'):
+        pale = y < 1.7 + .4 * j
+        col[pale] = B[np.clip(lv[pale], 0, 3)]
+        w = (np.abs(y - 9.2 - .1 * np.abs(z)) < .3) | (np.abs(y - 4.4) < .3)
+        col[w] = R[np.clip(lv[w] - 1, 0, 4)]
+    return col, None
+
+
+def pale(c):
+    B = c.R['be']
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, .12)
+    if c.nm == 'jaw':
+        x, y, z = c.X.T
+        a = np.degrees(np.arctan2(y - 16.5, x))
+        f = np.abs(((a + 360) % 9.0) - 4.5) < .85                     # 喉のひだ（下あごの先まで）
+        lv = np.where(f & (y < 14.8), lv - 1, lv)
+        col = B[np.clip(lv, 0, 3)]
+        top = y > 15.7
+        col[top] = c.R['sk'][1]
+        return col, None
+    return B[np.clip(lv, 0, 3)], None
+
+
+def rock(c):
+    R = c.R['rk']
+    lv = np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .02, rim=.8), 0, 2)
+    col = R[lv]
+    j = c.coat.tuft(c.u, c.v, .5)
+    top = c.X[:, 1] > c.p.V[:, 1].max() - 1.0 + .5 * j
+    if c.n[1] > .1:
+        col[top] = R[3]
+    return col, None
+
+
+def net(c):
+    """敷き布の上に菱の網目"""
+    R, O = c.R['cl'], c.R['ro']
+    lv = np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .02), 0, 2)
+    col = R[lv]
+    a = np.arctan2(c.X[:, 1] - 20, c.X[:, 0]) * 13
+    z = c.X[:, 2]
+    m = (np.abs((a + z) % 3.4 - 1.7) < .30) | (np.abs((a - z) % 3.4 - 1.7) < .30)
+    col[m] = O[np.clip(lv[m], 0, 2)]
+    return col, None
+
+
+def rope(c):
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .05)
+    tw = np.floor(c.X[:, 1] * 1.4 + c.X[:, 0] * 1.4 + c.X[:, 2]) % 2 == 0
+    return c.R['ro'][np.clip(lv - tw * (lv > 0), 0, 2)], None
+
+
+def glass(c):
+    lv = np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .1), 0, 2)
+    col = c.R['fl'][lv]
+    q = c.p.V.mean(0)
+    s = np.sign(q[0])
+    hi = np.linalg.norm(c.X - (q + P3(s) * np.ptp(c.p.V[:, 1]) / 2), axis=1) < .75
+    col[hi] = c.R['be'][3]
+    return col, None
+
+
+def P3(s):
+    v = np.array([.75 * s, .5, -.43])
+    return v / np.linalg.norm(v)
+
+
+def eye(c):
+    y, z = c.X[:, 1], c.X[:, 2]
+    col = np.repeat(c.R['sk'][:1], c.k, 0)
+    r = np.hypot(y - 19.5, z + 23.0)
+    col[(r > .85) & (r < 1.35)] = c.R['ro'][1]
+    col[(np.abs(y - 20.1) < .5) & (np.abs(z + 23.4) < .3)] = c.R['be'][3]
+    return col, None
+
+
+def wood(c):
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, .1, rim=.6)
+    return c.R['le'][np.clip(lv, 0, 3)], None
 
 
 def painter_for(pal, stage=None):
-    def paint(p, X, n, d, fi):
-        k = len(X)
-        n = np.asarray(n, float).reshape(-1, 3) if np.ndim(n) > 1 else np.tile(np.asarray(n, float), (k, 1))
-        d = np.asarray(d, float) * np.ones(k)
-        mat, nm = p.mat, p.name
-        ramp = np.array(pal.get(mat, pal['sk']))
-        top = len(ramp) - 1
-        lv = _lv(n, len(ramp))
-        glow = np.zeros(k, bool)
-        if mat == 'sk':
-            lv = np.clip(np.where(n @ L > 0.35, 3, np.where(n @ L > -0.05, 2, 1)), 0, top)
-            col = ramp[lv]
-            # 腹は淡く、喉から腹へ縦の畝（x に沿って 2.2 の周期）
-            belly = (n[:, 1] < -0.35) & nm.startswith(('torso', 'rear', 'dome', 'jaw', 'tail', 'flipper'))
-            be = np.array(pal['be'])
-            col[belly] = be[np.clip(lv[belly], 0, 3)]
-            groove = belly & (np.abs(X[:, 0] % 2.2 - 1.1) < 0.3)
-            col[groove] = be[np.clip(lv[groove] - 1, 0, 3)]
-            # 脇の下半分も淡い（波打つ境目）。横から見て背と腹が分かれる
-            if nm.startswith(('torso', 'dome')):
-                edge_y = 17.2 + 0.9 * np.sin(X[:, 2] / 3.2)
-                flank = (X[:, 1] < edge_y) & (n[:, 1] < 0.3)
-                col[flank] = be[np.clip(lv[flank], 0, 3)]
-                # 口の線: 吻の先から目の下へ上がる
-                if nm.startswith('dome'):
-                    my = 16.6 + 0.3 * (X[:, 2] + 29.0)
-                    mouth = (np.abs(X[:, 1] - my) < 0.32) & (X[:, 2] < -19.0) & (n[:, 1] < 0.6)
-                    col[mouth] = ramp[0]
-                # 古い掻き傷（脇に 3 本の淡い斜め線）
-                for (z0, y0) in ((-4.0, 25.0), (-2.6, 24.0), (5.0, 26.6)):
-                    t = (X[:, 2] - z0) * 0.7 + (X[:, 1] - y0)
-                    scar = (np.abs(t) < 0.22) & (np.abs(X[:, 2] - z0) < 2.4) & (np.abs(X[:, 0]) > 9.0)
-                    col[scar] = ramp[np.clip(lv[scar] + 1, 0, top)]
-            # 背の淡い斑（いくつかの丸）
-            for c in ((5.0, 30.0, -10.0), (-6.0, 27.0, 10.0), (3.0, 29.0, -24.0), (-4.0, 30.0, -16.0)):
-                spot = (np.linalg.norm(X - np.array(c), axis=1) < 1.3) & (n[:, 1] > 0.2)
-                col[spot] = ramp[np.clip(lv[spot] + 1, 0, top)]
-        elif mat == 'ba':
-            col = ramp[np.clip(lv, 0, top)]
-            hole = d > 0.8
-            col[hole] = ramp[0]
-        elif mat == 'ey':
-            col = ramp[np.clip(lv, 0, top)]
-            hi = (X[:, 1] > np.mean(X[:, 1]) + 0.4) & (X[:, 2] < np.mean(X[:, 2]))
-            col[hi] = pal['gl'][2]
-            glow[hi] = True
-        elif mat == 'gl':
-            col = np.array(pal['gl'])[np.clip(lv, 0, 2)]
-            glow[:] = True
-        elif mat == 'le':
-            col = ramp[np.clip(lv, 0, top)]
-            stitch = (d < 0.12)
-            col[stitch] = ramp[np.clip(lv[stitch] + 1, 0, top)]
-        elif mat == 'cl':
-            col = ramp[np.clip(lv, 0, top)]
-            hem = X[:, 1] < 31.0
-            col[hem] = np.array(pal['be'])[np.clip(lv[hem], 0, 3)]
-        else:
-            col = ramp[np.clip(lv, 0, top)]
-        return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
-    return paint
+    return T.painter(lambda: _C[0], pal, dict(sk=skin, be=pale, ba=pale, rk=rock, cl=net, ro=rope, fl=glass, ey=eye, wd=wood, le=T.leather('ro'), me=T.metal(), no=lambda c: (np.repeat(c.R['sk'][:1], c.k, 0), None)))

@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""はじまりの島 (island、土地 1)。ト長調 6/8 (8 分音符 = 192)。朝の目覚め (12/21 書き直し)。
+"""はじまりの島 (island、土地 1)。ト長調 6/8 (8 分音符 = 192)。朝の目覚め (12/23 和音と旋律を書き直し。前は G-D-Em-C の進行だった)。
+低い G がとどまり、C へ傾いては戻る。A' で F (七つ目を下げた和音) が一度だけ差し、外の海が見える。終わりは C から G へ静かに着く。
 形: 夜明け 2 (ハープだけ) → A 8 (笛とギター、まだ薄い) → B 6 (6 小節の句。フルートと弦がホ短調へ陰る)
-→ A' 8 (笛にクラリネットの長い対旋律、振り物) → 余韻 4 (Cmaj7 から笛のこだまだけ残して夜明けへ戻る)
+→ A' 8 (笛にクラリネットの長い対旋律、振り物) → 余韻 4 (笛のこだまだけ残して夜明けへ戻る)
 拍は 8 分音符で数える (一小節 6)
 """
 from arrange import Song
@@ -9,18 +10,18 @@ from arrange import Song
 BPM, BAR = 192, 6
 DAWN, A, B, A2, TAG, BARS = 0, 2, 10, 16, 24, 28
 
-DAWN_CH = "G | Cmaj7"
-A_CH = "G | D/F# | Em | C | G/B | Am7 | Dsus4 D | G"
-B_CH = "Em | Bm | C | G | Am | D"
-A2_CH = "G | D/F# | Em | C | Am | Bm | C D | G"
-TAG_CH = "Cmaj7 | Bm7 | Am7 | Dsus4 D"
-A_MEL = ("D4:2 G4:1 B4:2 D5:1 | A4:3 F#4:2 D4:1 | E4:2 G4:1 B4:2 G4:1 | E4:3 r:3 | "
-         "D4:2 G4:1 B4:2 D5:1 | E5:2 C5:1 A4:2 C5:1 | D5:3 C5:2 A4:1 | G4:6")
-B_MEL = "B4:3 E5:3 | F#5:2 D5:1 B4:3 | E5:2 G5:1 E5:2 C5:1 | D5:6 | C5:2 E5:1 A5:2 E5:1 | F#5:3 A5:3"
-A2_MEL = ("D4:2 G4:1 B4:2 D5:1 | A4:3 F#4:2 D4:1 | E4:2 G4:1 B4:2 G4:1 | E4:3 G4:3 | "
-          "C5:2 A4:1 E5:2 C5:1 | D5:2 B4:1 F#4:3 | E4:2 G4:1 A4:2 F#4:1 | G4:6")
-COUNTER = "B3:6 | A3:6 | G3:6 | G3:6 | A3:6 | B3:6 | C4:3 A3:3 | B3:6"
-ECHO = "r:3 B4:3 | A4:3 F#4:3 | E4:3 C5:3 | A4:6"
+DAWN_CH = "G | C/G"
+A_CH = "G | C/G | G | Am | Em | D | C | G"
+B_CH = "Em | Am | Em | C | Bm | D"
+A2_CH = "G | C/G | G | Am | F | C | D | G"
+TAG_CH = "C/G | G | C/G | G"
+A_MEL = ("D4:2 G4:1 B4:2 D5:1 | C5:3 G4:2 E4:1 | D4:2 G4:1 B4:2 G4:1 | A4:3 r:3 | "
+         "B4:2 E5:1 G5:2 E5:1 | D5:2 A4:1 F#4:2 A4:1 | G4:2 C5:1 E5:2 C5:1 | B4:6")
+B_MEL = "B4:3 E5:3 | C5:2 E5:1 A5:3 | G5:2 E5:1 B4:3 | G4:2 C5:1 E5:3 | D5:2 F#5:1 B5:3 | A5:6"
+A2_MEL = ("D4:2 G4:1 B4:2 D5:1 | C5:3 G4:2 E4:1 | D4:2 G4:1 B4:2 G4:1 | A4:3 E4:3 | "
+          "A4:2 F4:1 C5:2 A4:1 | G4:2 C5:1 E5:2 C5:1 | D5:2 A4:1 F#4:2 A4:1 | G4:6")
+COUNTER = "B3:6 | C4:6 | B3:6 | C4:6 | C4:6 | G3:6 | A3:6 | B3:6"
+ECHO = "r:3 C5:3 | B4:3 D5:3 | C5:3 E5:3 | D5:6"
 
 CHORD_PLAN = [(DAWN_CH, DAWN), (A_CH, A), (B_CH, B), (A2_CH, A2), (TAG_CH, TAG)]
 MELODY_GROUPS = ("melody", "flute", "counter")

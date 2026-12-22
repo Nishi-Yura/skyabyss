@@ -178,6 +178,7 @@ public class MountShopScreen extends Screen implements O3Stage.Marked {
         if (mode == LOOKS) {
             MountLook look = MountLook.byOrdinal(focusLook);
             out.addAll(O3Stage.wrap(font, Component.literal(Component.translatable(look.nameKey()).getString() + " ── " + lookState(look).getString()), sk.ink));
+            out.addAll(O3Stage.wrap(font, Component.translatable("gui.skyabyss.mount.trait", Component.translatable(look.traitKey()), Component.translatable(look.traitKey() + ".desc")), sk.acc));
             out.addAll(O3Stage.wrap(font, Component.translatable(look.nameKey() + ".desc"), sk.ink));
             out.addAll(O3Stage.wrap(font, Component.translatable("gui.skyabyss.mount.seats_max", Component.translatable(view.owns(look) ? "gui.skyabyss.mount.owned_short" : "gui.skyabyss.mount.for_sale"), look.maxSeats), sk.soft));
         } else {

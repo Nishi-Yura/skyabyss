@@ -224,6 +224,40 @@ public final class MobSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> UI_WHEEL = register("ui_wheel");
     public static final DeferredHolder<SoundEvent, SoundEvent> UI_SLOT = register("ui_slot");
 
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_HORN_BEAST_AMBIENT = register("mount_horn_beast_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_HORN_BEAST_HURT = register("mount_horn_beast_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_HORN_BEAST_STEP = register("mount_horn_beast_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_ASH_DEER_AMBIENT = register("mount_ash_deer_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_ASH_DEER_HURT = register("mount_ash_deer_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_ASH_DEER_STEP = register("mount_ash_deer_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_GREAT_LIZARD_AMBIENT = register("mount_great_lizard_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_GREAT_LIZARD_HURT = register("mount_great_lizard_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_GREAT_LIZARD_STEP = register("mount_great_lizard_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_WHALE_CALF_AMBIENT = register("mount_whale_calf_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_WHALE_CALF_HURT = register("mount_whale_calf_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_WHALE_CALF_STEP = register("mount_whale_calf_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_SHELL_TORTOISE_AMBIENT = register("mount_shell_tortoise_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_SHELL_TORTOISE_HURT = register("mount_shell_tortoise_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_SHELL_TORTOISE_STEP = register("mount_shell_tortoise_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_STORM_CHICK_AMBIENT = register("mount_storm_chick_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_STORM_CHICK_HURT = register("mount_storm_chick_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_STORM_CHICK_STEP = register("mount_storm_chick_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_EMBER_FOX_AMBIENT = register("mount_ember_fox_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_EMBER_FOX_HURT = register("mount_ember_fox_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_EMBER_FOX_STEP = register("mount_ember_fox_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_ABYSS_GECKO_AMBIENT = register("mount_abyss_gecko_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_ABYSS_GECKO_HURT = register("mount_abyss_gecko_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_ABYSS_GECKO_STEP = register("mount_abyss_gecko_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_STAR_LYNX_AMBIENT = register("mount_star_lynx_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_STAR_LYNX_HURT = register("mount_star_lynx_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_STAR_LYNX_STEP = register("mount_star_lynx_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_SKY_RAY_AMBIENT = register("mount_sky_ray_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_SKY_RAY_HURT = register("mount_sky_ray_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_SKY_RAY_STEP = register("mount_sky_ray_step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_CARRIAGE_AMBIENT = register("mount_carriage_ambient");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_CARRIAGE_HURT = register("mount_carriage_hurt");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MOUNT_CARRIAGE_STEP = register("mount_carriage_step");
+
     private MobSounds() {
     }
 

@@ -5,7 +5,7 @@
   python -I tools/models/mob/hand_table.py make <短い名> <mount の id> <正本.bbmodel>[,...]
 
 cmp は部品ごとに、動いた頂点の数といちばん大きい差を出す（終わりの行が合計。0 なら設計と正本は同じ）。
-make は表なしの設計と正本を比べ、違う頂点の位置を tools/sources/mount_<id>_mesh/hand_1215.json に書く。
+make は表なしの設計と正本を比べ、違う頂点の位置を tools/sources/mount_<id>_mesh/hand_1223.json に書く。
 設計の build() がこの表を読むので、設計から作り直しても Blockbench の手直しが残る。
 正本を何枚か渡すと、後ろの書き出しが同じ名前の部品を置き換える（lordmesh.py の make と同じ）。
 """
@@ -28,6 +28,8 @@ def load(short, hands, plain):
     G = importlib.import_module(short + '_gen')
     if plain and hasattr(G, 'HAND'):
         G.HAND = Path('no-table')   # 表なしの設計
+    if plain and hasattr(G, 'T'):
+        G.T.hand_file = lambda name: Path('no-table')   # petkit の設計（12/23）
     A = {p.name: p for p in G.build()}
     B = {}
     for h in hands.split(','):
@@ -62,7 +64,7 @@ def make(short, mid, hands):
         idx = [int(i) for i in np.where(np.linalg.norm(a - b, axis=1) > 1e-4)[0]]
         if idx:
             tab[n] = {'n': int(len(a)), 's': round(float(np.abs(a).sum()), 3), 'v': [[i] + [round(float(x), 4) for x in b[i]] for i in idx]}
-    out = ROOT / ('tools/sources/mount_%s_mesh/hand_1215.json' % mid)
+    out = ROOT / ('tools/sources/mount_%s_mesh/hand_1223.json' % mid)
     io.open(out, 'w', encoding='utf-8', newline='\n').write(json.dumps(tab, separators=(',', ':')) + '\n')
     print(short, 'parts', len(tab), 'verts', sum(len(t['v']) for t in tab.values()), '->', out.relative_to(ROOT))
 
