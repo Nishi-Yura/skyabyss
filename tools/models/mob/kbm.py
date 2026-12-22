@@ -23,6 +23,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import foe_skin  # noqa: E402
 import meshkit as K  # noqa: E402
 import kbm_gen as G  # noqa: E402
 import kbm_paint as KP  # noqa: E402
@@ -76,7 +77,7 @@ def make(bbs, work):
         P = cycle_parts(parts, c)
         sk = cycle_skeleton(c)
         crack = [warp_point(q, WARP[c]) for q in CRACK] if c >= 1 else None
-        atlas, glow, uvs = K.bake(P, KP.painter_for(pal, crack), 2.0, (512, 512))
+        atlas, glow, uvs = K.bake(P, foe_skin.wrap(KP.painter_for(pal, crack), pal, foe_skin.prepare(P), getattr(KP, 'SKIN', {})), 2.0, (512, 512))
         mask = Image.new('RGBA', atlas.size, (0, 0, 0, 0))
         a = np.asarray(atlas).copy()
         a[~glow] = 0

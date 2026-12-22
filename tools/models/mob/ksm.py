@@ -23,6 +23,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import foe_skin  # noqa: E402
 import meshkit as K  # noqa: E402
 import ksm_gen as G  # noqa: E402
 import ksm_paint as KP  # noqa: E402
@@ -72,7 +73,7 @@ def make(bbs, work):
         nm = 'king_salt_c%d' % c
         P = cycle_parts(parts, c)
         sk = cycle_skeleton(c)
-        atlas, glow, uvs = K.bake(P, KP.painter_for(pal), 2.0, (512, 512))
+        atlas, glow, uvs = K.bake(P, foe_skin.wrap(KP.painter_for(pal), pal, foe_skin.prepare(P), getattr(KP, 'SKIN', {})), 2.0, (512, 512))
         mask = Image.new('RGBA', atlas.size, (0, 0, 0, 0))
         a = np.asarray(atlas).copy()
         a[~glow] = 0

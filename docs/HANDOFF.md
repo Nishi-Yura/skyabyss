@@ -3,6 +3,9 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/23 敵の模型の総点検: 220 体を見て、直す所の表は `docs/review/foe_audit_1223.md`（全部済み）。作り直し 28 体（深淵の 9 種 × 3 段と見る者）、変な部品の作り直し 12 体（煤の番・余燼もぐら・雷羊・影の脚長・骨の衛兵の盾・灯喰いなど）、段 1・2 に形の違いを足したのが 17 体、付け根の沈め方や余分な部品の整理が 17 体、塗りだけ 80 体、変えていないのが 66 体（心臓 12・巨神 4 を含む）。
+  - 見比べ `docs/review/foe_1223_before_after.png`、ゲーム内 `docs/review/foe_1223_ingame_*.jpg`。道具と流し方は `tools/README.md` の「敵の総点検と直し（12/23）」。検査 `mesh_audit` は 10 件 → 0 件、動きのがくつき 3 → 0 本。Java は 1 行だけ（心臓の番の鍵が闇で見えていたのを `WardenRenderer` で直した）。
+  - 形の土台はスクリプトで作り、Blockbench では一部の頂点・部品を手で直した。次はユーザーの見た目の返事待ち。
 - 12/22 夜 地形の残り・クエスト・UI・HP の帯・全ダンジョンの見直し:
   - 地形: 見どころの情景と野の自然物（`scenes.py`・`wild.py` ほか、`tools/README.md` の「見どころの情景と小さな自然物」）。`ContinentRegen.VERSION` 21。
   - ダンジョン: 36 層を全部建て直し（55 の 5.1）。確かめは `dungeon_check.py`（直す所 0）と `tools/audit/check_reach.py`（0 件）。部屋を直したら `build_dungeons.py <id>`・`build_mini_dungeons.py`、入口の部品が変わったら `restamp.py`。

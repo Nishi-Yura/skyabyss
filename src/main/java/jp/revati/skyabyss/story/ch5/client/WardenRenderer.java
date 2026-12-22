@@ -20,7 +20,8 @@ public final class WardenRenderer extends LowPolyGeoRenderer<HeartWarden> {
     static final String NAME = "heart_warden";
     // 描く大きさ (2026-10-28「もうすこし大きくていい」。当たりの箱は WardenSetup で同じ割合に)
     static final float SCALE = 1.35f;
-    private static final String[] BONES = {"root", "body", "ribs", "heart", "head", "arm_l", "arm_r", "leg_l", "leg_r"};
+    private static final String[] BONES = {"root", "body", "ribs", "heart", "head", "arm_l", "arm_r", "leg_l", "leg_r",
+            "socket_main"};  // 手の鍵 (別メッシュ)。入れないと闇で鍵だけ見える
     private static final String HEART = "heart";
 
     // 今描いている分で決める (preRender で決め、描画の途中の autoGlow が読む)
