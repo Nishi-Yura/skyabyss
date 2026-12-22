@@ -200,7 +200,7 @@ public final class RiftTicker {
         if (a && b) {
             doorUntil = gt + DOOR_HOLD;
         }
-        boolean want = gt < doorUntil;
+        boolean want = gt < doorUntil && doorUntil - gt <= DOOR_HOLD; // 後ろは、前のワールドの期限が残っているとき
         if (want != doorOpen || !doorSynced) {
             doorSynced = true;
             door(level, want);

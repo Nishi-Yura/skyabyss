@@ -66,6 +66,24 @@ public final class MoveKeysClient {
         }
     }
 
+    // ワールドを出たら時刻を全部忘れる (別のワールドは時刻が小さいので、残すと「まだ振れない・まだ避けられない」のままになる)
+    static void forget() {
+        guarding = false;
+        pushLeft = 0;
+        java.util.Arrays.fill(READY, 0L);
+        guardSentAt = Long.MIN_VALUE / 2;
+        guardPressAt = Long.MIN_VALUE / 2;
+        releasedAt = Long.MIN_VALUE / 2;
+        lastSwing = Long.MIN_VALUE / 2;
+        pressAt = -1;
+        buffered = false;
+    }
+
+    @SubscribeEvent
+    static void onLeave(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        forget();
+    }
+
     // 使える回避の回数 (帯の横の点)
     public static int charges() {
         Minecraft mc = Minecraft.getInstance();
@@ -191,8 +209,7 @@ public final class MoveKeysClient {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
-            guarding = false;
-            pushLeft = 0;
+            forget();
             return;
         }
         while (DODGE_KEY.consumeClick()) {

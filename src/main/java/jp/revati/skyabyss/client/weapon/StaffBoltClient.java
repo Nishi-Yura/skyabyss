@@ -40,7 +40,8 @@ public final class StaffBoltClient {
             return;
         }
         long now = mc.level.getGameTime();
-        if (now - lastSent < StaffBolts.MIN_GAP_CLIENT) {
+        // now < lastSent = 別のワールドへ移った
+        if (now >= lastSent && now - lastSent < StaffBolts.MIN_GAP_CLIENT) {
             return;
         }
         lastSent = now;

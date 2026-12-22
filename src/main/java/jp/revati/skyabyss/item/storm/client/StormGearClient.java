@@ -62,6 +62,9 @@ public final class StormGearClient {
         // 押し始め (地面で押した跳躍は onGround なので数えない)
         long now = p.level().getGameTime();
         // サーバーの待ちが届くまでの間に二度跳ばないよう、手元でも待つ
+        if (now < lastDash) {
+            lastDash = Long.MIN_VALUE / 2; // 別のワールドへ移った
+        }
         if (down && !jumpWasDown && now - lastDash >= jp.revati.skyabyss.item.storm.StormGear.DASH_COOLDOWN && StormGearEvents.canDash(p)) {
             lastDash = now;
             p.setDeltaMovement(StormGearEvents.dashVelocity(p));

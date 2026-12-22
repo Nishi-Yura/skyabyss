@@ -120,6 +120,13 @@ public final class CombatMovesSelfTest {
             if (BreakGauge.fill(z) < Guard.PARRY_FILL * 0.95) {
                 f.add("a parry did not fill the boss gauge (" + BreakGauge.fill(z) + ")");
             }
+            // 同じ弾きの間に続けて当たる技: 傷は消えるが、崩しは一度分だけ
+            if (Guard.absorb(a, z.damageSources().mobAttack(z), 6f) > 0f || Guard.absorb(a, z.damageSources().mobAttack(z), 6f) > 0f) {
+                f.add("a repeated hit inside the parry window was not cancelled");
+            }
+            if (BreakGauge.fill(z) > Guard.PARRY_FILL * 1.5) {
+                f.add("one parry filled the boss gauge more than once (" + BreakGauge.fill(z) + ")");
+            }
             Guard.forceForTest(a, Guard.PARRY_TICKS + 4);
             float taken = Guard.absorb(a, z.damageSources().mobAttack(z), 6f);
             if (taken <= 0 || taken >= 6f * 0.95f) {

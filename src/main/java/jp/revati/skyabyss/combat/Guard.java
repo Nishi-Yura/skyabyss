@@ -94,6 +94,9 @@ public final class Guard {
         boolean on;
         long since;
         long releasedAt = Long.MIN_VALUE / 2;
+        // 今の弾きの間 (始まりの tick) に弾いた相手。同じ相手から勢い・崩しをもらうのは一度だけ
+        long parrySince = Long.MIN_VALUE / 2;
+        final java.util.Set<Integer> parried = new java.util.HashSet<>();
     }
 
     private static final Map<UUID, State> STATES = PlayerMaps.track(new HashMap<>());
@@ -221,7 +224,15 @@ public final class Guard {
         long now = p.level().getGameTime();
         long since = weaponGuard ? s.since : shield;
         if (now - since <= PARRY_TICKS) {
-            parry(p, owner);
+            // 続けて当たる技の傷は全部弾くが、ほうびは一つの構えで相手ごとに一度 (Dodge の見切りと同じ)
+            State st = STATES.computeIfAbsent(p.getUUID(), k -> new State());
+            if (Math.abs(since - st.parrySince) > 1) { // 盾の使い始めは tick の中の順で 1 ぶれる
+                st.parrySince = since;
+                st.parried.clear();
+            }
+            if (st.parried.add(owner.getId())) {
+                parry(p, owner);
+            }
             return 0f;
         }
         if (weaponGuard) {

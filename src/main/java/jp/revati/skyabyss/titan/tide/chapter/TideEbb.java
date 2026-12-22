@@ -62,7 +62,7 @@ public final class TideEbb {
     public static final int STAKES_ARRIVE = 6;
     // 杭のそばで大干潮を呼べなかった (島がまだ・道を通せない) ときの、次に試すまでの間 (tick)
     static final int STAKES_RETRY = 200;
-    private static final java.util.Map<java.util.UUID, Long> STAKES_TRIED = new java.util.HashMap<>();
+    private static final java.util.Map<java.util.UUID, Long> STAKES_TRIED = jp.revati.skyabyss.util.PlayerMaps.track(new java.util.HashMap<>());
     public static final String SIGNAL_WALKED = "ch2_ebb_walked";
     public static final String QUEST = "ch2/ebb_road";
     // 大干潮が始まったとき二章の人に立てる会話の印 (クエストの start_when が見る)

@@ -3,6 +3,8 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/22 全土の見直し（コミット済み）: 地形の仕上げ `tools/gen/world/authored/polish.py`（起伏・境目の混ぜ・氷の原の縁・道の途切れ・町の縁。海と草木の色の境は `gen_continent.py`。流し方は `tools/README.md` の「全土の仕上げ」）、`ContinentRegen` 19 で既存の世界も作り直す。使わない絵・記録の掃除。別のワールドへ移ると連撃・回避・魔弾・雷のダッシュ・大事件が止まる不具合と、弾きのほうびの重複を直した。
+- 12/22 の残り: 雷の槌（`storm_hammer`）の先の石が持ち手の上へ 3 出ている（`model_check`。Blockbench が要る）。
 - 12/21 戦いの作り直し（47 の 1・1.1・1.2・2.1、コミット済み 350a9f7e5 とその次）: 崩し主役（ゲージ 0.12・致命 20%）・勢い・回避（C）・構えと弾き（右クリック）・`FightPace`（想定の人で前の 0.6 倍、主の体力 ×2.1/×1.84/×1.68）はできた。連撃と強攻撃もできた（近接の職の武器。連撃の間 = 攻撃の間 ×0.9 で毎秒の傷は前と同じ、長押しは間が明けてから。`WeaponStrikes.comboGap`・`heavyTicks`、`MoveKeysClient.attackKeys`）。台本 `tools/shots/combo_heavy.txt` で 3 段（0.7・0.85・1.45）と強攻撃（1.8）が当たり、帯が満ちて金に残るのを確かめた。全部の自己テスト 439 段: 落ちた 2 つを直した（心臓の人形の深淵は地形しだい、2 回流して通る）。12/22 構えの姿（`client/combat/GuardPose`、三人称 `WeaponArmPoses.guard`・一人称 `WeaponClient.guardShape`）と、サーバーが構えを受けなかったときの送り直し（弾きの間は開けない）、冒険でブロックを狙っても連撃・強攻撃が出るようにした。8 つの型の絵 `docs/review/guard_pose_1222.png`（台本 `tools/shots/guard_pose.txt`）。**まだ: ユーザーの試遊（手ざわり・ほかの人から見た構え）**。心臓はユーザーの選びで「攻撃の間を詰める」（`FightPace.TEMPO`）。間だけでは足りず、心臓の長さは前の 0.8 倍・体力 ×2.67 にした（`HIT_SCALE` を上げると 2.3 の公平の決まりが外れた）。
 - 12/20〜21 音を全部作り直した（コミット済み 5738a4a0f・b83fadd43・05c3c6404）。効果音は lumina-sfx（`tools/README.md` の「lumina-sfx の効果音と BGM の敷き」）、BGM は `tools/gen/music/build_all.py`（聞き比べの書き出し `docs/review/music/` は作り直せるので git に入れない）。耳での確かめはユーザー待ち。
 - 1.1.8 は 12/19 に main へ出した（PR #28）。00 の未決は空。
