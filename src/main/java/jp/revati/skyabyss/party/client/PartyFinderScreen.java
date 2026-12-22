@@ -39,12 +39,10 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
     private int ticks;
     // 撮影の見本 (一覧を求めない)
     private boolean demo;
-    // 動き (docs/design/56 の 2.1「動き」): 開くと題が入り、札が一枚ずつ配られる。募集を出すと帯に「募集中」の判が押される
+    // 動き (docs/design/56 の 2.1「動き」): 開くと題が入り、札が一枚ずつ配られる。
     private final long openedAt = net.minecraft.Util.getMillis();
     private long dealAt = openedAt;
     private int lastHot = -1;
-    private Boolean postedSeen;
-    private long postedAt = -100000;
 
     private float since(long from, long delay, float ms) {
         // 開くときの入り・札を一枚ずつ配る動きはやめた (docs/design/56 の 2.1「動き」)
@@ -183,9 +181,9 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
         float h0 = jp.revati.skyabyss.rpg.client.skill.SkillStage.out(since(openedAt, 0, 240));
         PartyStage.skin().gem(g, PartyStage.HEAD_X - 8, 15, 2, PartyStage.skin().acc);
         int tx = PartyStage.HEAD_X + Math.round((1f - h0) * -12f);
-        jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, title, tx, 10, PartyStage.HEAD_W, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_HI, h0));
+        jp.revati.skyabyss.rpg.client.skill.SkillStage.big(g, font, title, tx, 10, PartyStage.HEAD_W, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(jp.revati.skyabyss.client.ui.PlaceSkin.forScreen().acc, h0));
         Component count = Component.translatable("gui.skyabyss.party.finder.count", f.rows().size());
-        jp.revati.skyabyss.rpg.client.skill.SkillStage.stamp(g, font, count, tx + font.width(title) * 2 + 8, 12, jp.revati.skyabyss.rpg.client.skill.SkillStage.clamp01(since(openedAt, 120, 260)), true);
+        g.drawString(font, count, PartyStage.HEAD_X + PartyStage.HEAD_W - font.width(count), 11, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_SOFT, h0), false);
         if (f.inParty()) {
             FitText.draw(g, font, Component.translatable("gui.skyabyss.party.finder.in_party"), PartyStage.HEAD_X, 32, PartyStage.HEAD_W, jp.revati.skyabyss.rpg.client.skill.SkillStage.fade(Paper.ON_BLACK_SOFT, h0), false);
         }
@@ -230,17 +228,6 @@ public final class PartyFinderScreen extends Screen implements jp.revati.skyabys
                 : f.myGoal().isEmpty() ? Component.translatable("gui.skyabyss.party.finder.mine_none")
                 : Component.translatable("gui.skyabyss.party.finder.mine", Component.translatable("gui.skyabyss.party.goal." + f.myGoal()));
         int y = PartyStage.STRIP_Y;
-        // 募集を出した: 帯の上に「募集中」の判を押す (出した瞬間は大きく浮いて押される)
-        boolean posted = !f.myGoal().isEmpty();
-        if (postedSeen != null && posted && !postedSeen) {
-            postedAt = net.minecraft.Util.getMillis();
-        }
-        postedSeen = posted;
-        if (posted) {
-            float press = net.minecraft.Util.getMillis() - postedAt > 400 ? 1f : jp.revati.skyabyss.rpg.client.skill.SkillStage.clamp01((net.minecraft.Util.getMillis() - postedAt) / 260f);
-            jp.revati.skyabyss.rpg.client.skill.SkillStage.stamp(g, font, Component.translatable("gui.skyabyss.party.finder.posted"), PartyStage.STRIP_X, y, Math.max(press, 0.06f), true);
-            y += 18;
-        }
         for (FormattedCharSequence line : JpWrap.split(font, Component.literal(state.getString()), PartyStage.STRIP_W - 4)) {
             g.drawString(font, line, PartyStage.STRIP_X, y, f.myGoal().isEmpty() ? Paper.INK_SOFT : Paper.INK_HEAD, false);
             y += 11;

@@ -149,7 +149,7 @@ public class RecordsHubScreen extends Screen implements jp.revati.skyabyss.clien
             g.drawString(font, wrapped.get(i), LIST.x() + Golden.S8, Golden.textY(y, LINE_H), Golden.TEXT, false);
         }
         panel.end(g);
-        panel.drawBar(g, 0xFF1C1A26, 0x88C48A44);
+        panel.drawBar(g);
         for (net.minecraft.client.gui.components.Renderable r : renderables) {
             r.render(g, mx, my, partialTick);
         }

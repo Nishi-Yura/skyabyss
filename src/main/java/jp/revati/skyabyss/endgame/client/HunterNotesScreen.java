@@ -228,7 +228,7 @@ public class HunterNotesScreen extends Screen implements jp.revati.skyabyss.clie
             int numW = font.width(num);
             Component nm = Component.literal(name(e).getString());
             int ty = y + 3;
-            jp.revati.skyabyss.client.ui.FitText.draw(g, font, nm, LIST_X + 8, ty, LIST_W - 12 - numW, on ? LedgerStage.ON_PINK : !known(e) ? 0x6C7084 : Paper.INK, false);
+            jp.revati.skyabyss.client.ui.FitText.draw(g, font, nm, LIST_X + 8, ty, LIST_W - 12 - numW, on ? LedgerStage.ON_PINK : !known(e) ? 0x9094A6 : Paper.INK, false);
             g.drawString(font, num, LIST_X + LIST_W - numW, ty, on ? LedgerStage.ON_PINK : familiar ? Paper.INK_HEAD : Paper.INK_SOFT, false);
             if (familiar && !on) {
                 LedgerStage.skin().gem(g, LIST_X + 3, y + 6, 1, LedgerStage.skin().acc);
@@ -240,8 +240,7 @@ public class HunterNotesScreen extends Screen implements jp.revati.skyabyss.clie
             int knobH = Math.max(8, barH * ROWS / l.size());
             int knobY = LIST_Y + (barH - knobH) * scroll / Math.max(1, l.size() - ROWS);
             int bx = LedgerStage.INDEX_X + LedgerStage.INDEX_W - 2;
-            g.fill(bx, LIST_Y, bx + 1, LIST_Y + barH, Paper.CREAM_LO);
-            g.fill(bx - 1, knobY, bx + 2, knobY + knobH, Paper.PINK);
+            LedgerStage.skin().scrollBar(g, bx - 1, LIST_Y, 3, barH, knobY, knobH);
         }
     }
 

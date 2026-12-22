@@ -387,15 +387,14 @@ public class ProfileScreen extends Screen {
             } else if (hover) {
                 LedgerStage.hover(g, y, ROW);
             }
-            FitText.draw(g, font, Component.literal(shown), BODY_X, y + 3, BODY_R - BODY_X - 4, sel ? LedgerStage.ON_PINK : has ? Paper.INK : 0x6C7084, false);
+            FitText.draw(g, font, Component.literal(shown), BODY_X, y + 3, BODY_R - BODY_X - 4, sel ? LedgerStage.ON_PINK : has ? Paper.INK : 0x9094A6, false);
         }
         if (total > LIST_ROWS) {
             int barH = LIST_ROWS * ROW;
             int knob = Math.max(10, barH * LIST_ROWS / total);
             int ky = LIST_Y + (barH - knob) * scroll / Math.max(1, total - LIST_ROWS);
             int bx = LedgerStage.INDEX_X + LedgerStage.INDEX_W - 2;
-            g.fill(bx, LIST_Y, bx + 1, LIST_Y + barH, Paper.CREAM_LO);
-            g.fill(bx - 1, ky, bx + 2, ky + knob, Paper.PINK);
+            LedgerStage.skin().scrollBar(g, bx - 1, LIST_Y, 3, barH, ky, knob);
         }
         FitText.draw(g, font, Component.translatable("gui.skyabyss.profile.count", Long.bitCount(d.unlocked()), RebirthTitles.MAX), BODY_X, 203,
                 BODY_R - BODY_X, Paper.INK_SOFT, false);

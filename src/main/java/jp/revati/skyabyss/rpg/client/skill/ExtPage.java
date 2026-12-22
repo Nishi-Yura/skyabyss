@@ -373,7 +373,7 @@ final class ExtPage {
             }
         }
         shelf.end(g);
-        shelf.drawBar(g, 0xFF000000 | GearPanel.mixRgb(sk.face, sk.edge, 0.5f), 0xFF000000 | sk.acc);
+        shelf.drawBar(g);
         if (job == null) {
             FitText.draw(g, font, Component.translatable("gui.skyabyss.aspect.no_job"), rx, vy + 4, rw, 0xFF000000 | sk.soft, false);
         }

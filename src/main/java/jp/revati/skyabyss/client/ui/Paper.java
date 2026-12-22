@@ -39,7 +39,7 @@ public final class Paper {
     public static final int ON_BLACK_PINK = 0xF2C47C;
     // 黒い紙の上の目立つ字 (夜空の空色の代わり) と、まだ使えないものの字
     public static final int ON_BLACK_HI = 0xFFF6EA;
-    public static final int ON_BLACK_DIM = 0x6C7084;
+    public static final int ON_BLACK_DIM = 0x9094A6;
     // 黒い紙の上の細い縁 (升・枠)
     public static final int EDGE = 0xFF2A3044;
 

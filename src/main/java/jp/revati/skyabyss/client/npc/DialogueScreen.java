@@ -311,6 +311,9 @@ public class DialogueScreen extends Screen {
             if (hover >= 0) {
                 selected = hover;
             }
+            if (!opts.isEmpty()) {
+                skin.veil(g, CHOICE_X - 11, optionY(0) - 6, CHOICE_W + 21, BUBBLE_BOTTOM - optionY(0) + 6);
+            }
             for (int i = 0; i < opts.size(); i++) {
                 NpcNetwork.OptionView o = opts.get(i);
                 boolean on = i == selected;

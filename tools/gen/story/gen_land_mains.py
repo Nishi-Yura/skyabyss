@@ -83,6 +83,21 @@ def kill(targets, count):
     return {'id': 'kill', 'type': 'kill', 'targets': ['skyabyss:' + t for t in targets], 'count': count}
 
 
+def deed(slug, count=3):
+    """その場所でする事 (quest/PlaceDeeds.java)"""
+    return {'id': 'deed', 'type': 'signal', 'target': 'deed:' + slug, 'count': count}
+
+
+def foes(slug, targets, count):
+    """着いたら、する事のじゃまをする敵を足す"""
+    return {'type': 'poi_foes', 'poi': slug, 'targets': ['skyabyss:' + t for t in targets], 'count': count}
+
+
+def with_foes(st, slug, targets, count):
+    st['do'] = [foes(slug, targets, count)]
+    return st
+
+
 def lore(oid, entry):
     return {'id': oid, 'type': 'lore', 'targets': [entry]}
 
@@ -143,8 +158,8 @@ quest('ch2/harbor_light', 'titan_tide', 21, 'guest_town_guide_tide',
 quest('ch2/torn_nets', 'titan_tide', 22, 'guest_tide_ferryman',
       all_of(chapter_stage(1), done('ch2/harbor_light'), not_started('ch2/ebb_boat')),
       [stage('ask', [talk('talk', 'guest_tide_ferryman', 'ch2m_f1')], 20),
-       stage('huts', [reach('net_huts')], 30),
-       stage('clear', [kill(['reef_scuttler'], 5)], 40)],
+       with_foes(stage('huts', [reach('net_huts')], 30), 'net_huts', ['reef_scuttler'], 4),
+       stage('nets', [deed('net_huts')], 40)],
       20, [coins(15)])
 quest('ch2/mio_camp', 'titan_tide', 26, 'guest_tide_ferryman',
       all_of(chapter_stage(1), done('ch2/torn_nets')),
@@ -158,7 +173,8 @@ quest('ch3/kite_village', 'titan_storm', 31, 'guest_town_guide_storm',
       all_of(chapter_stage(2), {'type': 'quest', 'quest': 'main_thunder', 'is': 'started'}, not_started('ch3/lightning_pillars')),
       [stage('arrive', [town('storm')], 20),
        stage('elder', [talk('talk', 'guest_storm_elder', 'ch3m_e1')], 20),
-       stage('barrow', [reach('windcut_barrow')], 30),
+       stage('barrow', [reach('windcut_barrow')], 20),
+       stage('blades', [deed('windcut_barrow')], 10),
        stage('isana', [talk('talk', 'whale_chaser', 'ch3_wait_offer')], 20,
              skip=any_of(flag('c_ch3_asked', WC), {'type': 'quest', 'quest': 'ch3/sub_isana_wait', 'is': 'started'}))],
       40, [coins(10)])
@@ -194,8 +210,8 @@ quest('ch4/iron_camp', 'titan_ember', 42, 'guest_ember_watch',
       20, [coins(25)])
 quest('ch4/idol_mine', 'titan_ember', 44, 'guest_ember_survivor',
       all_of(chapter_stage(3), done('ch4/ash_village'), any_of(stage_is('ch4/fire_draught', 'show'), done('ch4/fire_draught'))),
-      [stage('mine', [reach('idol_mine')], 10),
-       stage('clear', [kill(['basalt_scorpion', 'ember_spitter'], 4)], 20)],
+      [with_foes(stage('mine', [reach('idol_mine')], 10), 'idol_mine', ['basalt_scorpion', 'ember_spitter'], 4),
+       stage('lights', [deed('idol_mine')], 20)],
       20, [coins(25)])
 quest('ch4/ash_return', 'titan_ember', 46, 'guest_ember_survivor',
       all_of({'type': 'stilled', 'titan': 'ember'}, {'type': 'stage', 'min': 4, 'max': 4}, {'type': 'not', 'of': done('main_key')}),
@@ -222,8 +238,8 @@ quest('ch1/koishi_camp', 'titan_whale', 14, 'guest_town_guide_whale',
       5, [coins(20)])
 quest('ch1/moss_barrow', 'titan_whale', 15, 'guest_town_guide_whale',
       all_of(chapter_stage(0), done('ch1/koishi_camp')),
-      [stage('barrow', [reach('moss_barrow')], 10),
-       stage('clear', [kill(BONE_OR_MOSS, 4)], 10)],
+      [with_foes(stage('barrow', [reach('moss_barrow')], 10), 'moss_barrow', BONE_OR_MOSS, 4),
+       stage('lights', [deed('moss_barrow')], 10)],
       5, [coins(20), {'item': 'skyabyss:town_bread', 'count': 2}])
 quest('ch1/northwatch', 'titan_whale', 16, 'whale_chaser',
       all_of(chapter_stage(0), done('ch1/whale_town'), any_of(*[stage_is('main_song', s) for s in SONG_ON[1:]])),
@@ -234,8 +250,8 @@ quest('ch1/northwatch', 'titan_whale', 16, 'whale_chaser',
 quest('ch1/whale_nostril', 'titan_whale', 17, 'artisan',
       all_of(chapter_stage(0), any_of(*[stage_is('main_song', s) for s in SONG_SITE])),
       [stage('ask', [talk('talk', 'artisan', 'ch1m_a1')], 0),
-       stage('cave', [reach('whale_nostril')], 10),
-       stage('clear', [kill(BONE_OR_MOSS, 4)], 10)],
+       with_foes(stage('cave', [reach('whale_nostril')], 10), 'whale_nostril', BONE_OR_MOSS, 4),
+       stage('breath', [deed('whale_nostril')], 10)],
       5, [coins(25)])
 
 NS = {'ch1': 'skyabyss_ch1', 'ch2': 'skyabyss_ch2', 'ch3': 'skyabyss_ch3', 'ch4': 'skyabyss_ch4'}
@@ -472,14 +488,14 @@ q_text('ch1/koishi_camp', ('小石の野営', 'Koishi\'s Camp'),
 q_text('ch1/moss_barrow', ('苔塚の火', 'The Fire at the Moss Barrow'),
        ('小石の野営から、東の苔塚のあたりに煙が見えた。墓守のいない塚で、だれが火を焚いているのか見に行く。',
         'From Koishi\'s Camp you saw smoke near the Moss Barrow to the east. Find out who keeps a fire at a barrow with no keeper.'),
-       ('塚の火のそばに、鯨見の結び方で縛った薪の束があった。町のだれかが、まだ火を絶やさずにいる。\n背から戻る人が、この火を目印に帰ってこられるように。',
-        'By the fire lay a bundle of firewood tied with a Kujirami knot. Someone from town still keeps it burning,\nso that anyone returning from the whale\'s back can find their way home by it.'),
+       ('三つめの灯のそばに、鯨見の結び方で縛った薪の束があった。町のだれかが、まだ火を絶やさずにいる。\n背から戻る人が、この火を目印に帰ってこられるように。',
+        'By the third lamp lay a bundle of firewood tied with a Kujirami knot. Someone from town still keeps it burning,\nso that anyone returning from the whale\'s back can find their way home by it.'),
        {'barrow.journal': ('野営から東を見ると、苔塚のあたりに細い煙が上がっていた。\n塚の墓守は、ずっと前にいなくなったはずだ。',
                            'Looking east from the camp, you saw a thin line of smoke above the Moss Barrow.\nThe barrow\'s keeper is supposed to have left long ago.'),
         'barrow.reach': ('野営の東の、苔塚へ行こう', 'Go to the Moss Barrow'),
-        'clear.journal': ('塚のまわりで、骸の兵が起きだしてくる。火のそばを片づけよう。',
-                          'Bone soldiers are stirring around the barrow. Clear the area by the fire.'),
-        'clear.kill': ('苔塚のまわりの敵を払おう', 'Clear the foes around the barrow')})
+        'lights.journal': ('塚を囲む苔の立石に、灯が三つ消えている。だれかがともして回っていたらしい。\n塚のまわりでは、骸の兵が起きだしている。払いながら、灯をともして回ろう。',
+                           'Three lamps on the mossy standing stones have gone out. Someone used to light them.\nBone soldiers are stirring around the barrow. Fight them off and light the lamps again.'),
+        'lights.deed': ('立石の足もとに立ち、灯をともそう', 'Light the lamps by the stones')})
 
 q_text('ch1/northwatch', ('北見の塔', 'The Northwatch Tower'),
        ('イサナの頼み。町の西の北見の塔に、昔の見張りが岩鯨のことを刻んだ壁がある。読みに行く。',
@@ -513,9 +529,9 @@ q_text('ch1/whale_nostril', ('鯨の鼻の洞', 'The Whale\'s Nostril'),
                          'The artisan says a cave that breathes lies northeast of the Titan Ribs.\nLocals call it the Whale\'s Nostril.'),
         'cave.reach': ('巨神の肋骨の北東の、鯨の鼻の洞へ行こう', 'Go to the Whale\'s Nostril'),
         'cave.lead': ('職人「洞は巨神の肋骨の北東だ。耳をすませて行け」', 'Artisan: "The cave is northeast of the Titan Ribs. Keep your ears open."'),
-        'clear.journal': ('洞の中に、骸の兵がいる。静かにさせないと、息が聞こえない。',
-                          'Bone soldiers are inside the cave. You can\'t hear it breathe until they\'re dealt with.'),
-        'clear.kill': ('鯨の鼻の洞の敵を払おう', 'Clear the foes in the cave')})
+        'breath.journal': ('洞の岩は、地面から顔を出した鯨の頭の形をしている。左の目、右の目、うしろの背。\n三つの所で耳をすませば、息の間が分かるはずだ。骸の兵には気をつけよう。',
+                           'The rock is shaped like a whale\'s head rising from the ground: the left eye, the right eye, the back behind.\nListen at all three to learn the rhythm of its breath. Watch out for bone soldiers.'),
+        'breath.deed': ('鯨の岩のそばで、息を聞こう', 'Listen to the whale rock breathe')})
 d_text('artisan', {
     'ch1m_a1': ('巨神の肋骨から北東へ行くと、鯨の鼻と呼ばれる洞がある。\n洞が息をする、と土地の者は言う。', 'Northeast of the Titan Ribs there\'s a cave they call the Whale\'s Nostril.\nThe locals say it breathes.'),
     'ch1m_a2': ('洞の息は、上の岩鯨の息と同じ間で揺れるそうだ。俺の耳じゃ、もう聞き分けられん。\n背に上る前に、あんたの耳で聞いておけ。骸が入りこんでいるから、気をつけろ。',
@@ -560,18 +576,19 @@ q_text('ch2/salt_road', None, None,
                          'The lightkeeper said you can\'t cross to the island unless you can read the tide.\nWhite posts line the beach. They are called the salt road, and each is carved with tide marks. Follow five and you reach the sunken salt store.')})
 
 q_text('ch2/torn_nets', ('網干し小屋', 'The Net-Dryer Huts'),
-       ('渡し守は小舟を貸してくれた。その代わりに、跡地へ向かう道の途中の網干し小屋から、磯走りを払う。',
-        'The ferryman lends you a skiff. In return, clear the reef scuttlers from his net huts on the way to the ruins.'),
-       ('小屋のまわりは静かになった。これで渡し守が網と櫂を取りに来られる。\n小屋の碑には「網に首がかかった。西の砂に返した」とあった。',
-        'The huts are quiet. The ferryman can fetch his nets and oars now.\nThe stone by the huts read: "A head came up in the net. We gave it back to the western sand."'),
+       ('渡し守は小舟を貸してくれた。その代わりに、跡地へ向かう道の途中の網干し小屋で、散らばった網を集める。',
+        'The ferryman lends you a skiff. In return, gather his scattered nets at the huts on the way to the ruins.'),
+       ('網は小屋の柱に掛けておいた。これで渡し守が取りに来られる。\n小屋の碑には「網に首がかかった。西の砂に返した」とあった。',
+        'You hung the nets on the hut posts, ready for the ferryman to fetch.\nThe stone by the huts read: "A head came up in the net. We gave it back to the western sand."'),
        {'ask.journal': ('島へ渡るには、沖へ出る舟もいる。\n港の渡し守に頼んでみよう。',
                         'To reach the island you will also need a boat to go out to sea.\nAsk the ferryman at the harbor.'),
         'ask.talk': ('渡し守に、舟を借りられないか頼もう', 'Ask the ferryman to lend you a boat'),
         'huts.journal': ('渡し守の網と櫂は、港の北東の網干し小屋に置いたままだという。浜の白い柱へ向かう道の途中だ。\n小屋に磯走りが群れていて、渡し守は近づけないらしい。',
                          'The ferryman left his nets and oars at the net huts northeast of the harbor, on the way to the white posts.\nReef scuttlers have swarmed the huts, and the old man can\'t get near.'),
         'huts.reach': ('港の北東の、網干し小屋へ行こう', 'Go to the Net-Dryer Huts'),
-        'clear.journal': ('小屋のまわりの浜を、磯走りが走り回っている。', 'Reef scuttlers are running all over the beach by the huts.'),
-        'clear.kill': ('網干し小屋の磯走りを払おう', 'Drive off the reef scuttlers')})
+        'nets.journal': ('渡し守の網が、小屋のまわりに三つ散らばっている。磯走りが引きずっていったらしい。\n磯走りを追い払いながら、網を集めよう。',
+                         'Three of the ferryman\'s nets lie scattered around the huts. The reef scuttlers must have dragged them off.\nDrive the scuttlers away and gather the nets.'),
+        'nets.deed': ('散らばった網を集めよう', 'Gather the scattered nets')})
 d_text('guest_tide_ferryman', {
     'ch2m_f1': ('舟を貸せ、だと？　……持っていけ。島へ渡ろうって顔だ。\n沈めるなよ。返さなくていい、とは言っとらんぞ。',
                 'Lend you a boat? ...Take it. You have the look of someone crossing to the island.\nDon\'t sink it. I never said you could keep it.'),
@@ -628,6 +645,9 @@ q_text('ch3/kite_village', ('風待の里', 'Kazamachi'),
         'barrow.journal': ('里の長が言っていた。里の西の風切り塚に立てば、風がどこを指すか分かる、と。',
                            'The elder said that standing on the Windcut Barrow west of the village shows you where the wind points.'),
         'barrow.reach': ('里の西の、風切り塚へ行こう', 'Go to the Windcut Barrow'),
+        'blades.journal': ('塚を囲む岩の刃は、みな同じほうへなびいている。根もとに立てば、風の通り道が分かりそうだ。',
+                           'The blades of rock around the barrow all lean the same way. Stand at their roots and you may feel where the wind runs.'),
+        'blades.deed': ('岩の刃の根もとで、風の向きを確かめよう', 'Feel the wind under the blades'),
         'isana.journal': ('塚の碑には「風が指している」とあった。風は、峰のほうへ流れていた。\nイサナは里の焚き火のそばにいる。見たことを話そう。',
                           'The barrow stone said "the wind points." It was flowing toward the peaks.\nIsana is by the village campfire. Tell Isana what you saw.'),
         'isana.talk': ('火のそばのイサナと話そう', 'Talk to Isana by the fire')})
@@ -748,13 +768,14 @@ d_text('guest_ember_watch', {
 q_text('ch4/idol_mine', ('灰像の坑道', 'The Idol Mine'),
        ('灰の民が拝んだ像が、東の坑道に埋まっている。生き残りの話を確かめに、坑道へ入る。',
         'The idols the ash folk prayed to lie buried in a mine to the east. Go in and see what the survivor meant.'),
-       ('坑道の奥の像は、どれも下を向いていた。\n拝む者の顔ではなく、足もとの、ずっと下を。',
-        'Every idol deep in the mine faced downward.\nNot toward those who prayed to them, but toward the ground, far below.'),
+       ('坑道の奥の小さな像も、どれも下を向いていた。\n拝む者の顔ではなく、足もとの、ずっと下を。',
+        'The small idols deep in the mine all faced downward too.\nNot toward those who prayed to them, but toward the ground, far below.'),
        {'mine.journal': ('灰の民の生き残りが言っていた。東の灰像の坑道に、灰の民の像が埋まったままだ、と。\n跡地へ向かう道の途中にある。',
                          'The ash folk survivor said their idols still lie buried in the Idol Mine to the east.\nIt is on the way to the ruins.'),
         'mine.reach': ('村の東の、灰像の坑道へ行こう', 'Go to the Idol Mine'),
-        'clear.journal': ('坑道の口に、黒石の甲殻と熾吐きが群れている。', 'Basalt scorpions and ember spitters crowd the mine\'s mouth.'),
-        'clear.kill': ('坑道の黒石の甲殻と熾吐きを払おう', 'Clear the scorpions and spitters')})
+        'lights.journal': ('坑道の上に、灰に胸まで埋まった大きな像があった。手の前に、消えた灯が三つ残っている。\n灰の民がしていたように、灯をともそう。黒石の甲殻と熾吐きが寄ってくる。',
+                           'Above the mine sits a great idol, buried to its chest in ash. Three dead lamps lie before its hands.\nLight them as the ash folk did. Basalt scorpions and ember spitters are closing in.'),
+        'lights.deed': ('像の手の前に、灯をともそう', 'Light the lamps before the idol')})
 
 q_text('ch4/fire_draught', None, None, None,
        {'town.lead': ('焼けた砦の見張り「炉の山へ行くなら、火除けの薬を持っていけ。灰の民のやり方は、村の薬師が知っとる」',
@@ -815,13 +836,26 @@ q_text('main_key', None,
 
 
 # 前の版で書いて、今は使わない文 (網干し小屋で渡し守へ戻る段をやめた)
-REMOVED = ['quest.skyabyss.ch2.torn_nets.back.journal', 'quest.skyabyss.ch2.torn_nets.back.talk',
+HINTS = {
+    'moss_barrow': [('一つめの灯がついた。', 'The first lamp is lit.'), ('二つめの灯がついた。塚の影が濃くなる。', 'The second lamp is lit. The barrow\'s shadow deepens.'), ('三つめの灯がついた。', 'The third lamp is lit.')],
+    'whale_nostril': [('吸う音がする。長い。', 'It draws in a breath. A long one.'), ('間があく。吐く音はまだ来ない。', 'A pause. It has not breathed out yet.'), ('吐いた。空の鯨と、同じ間だ。', 'It breathes out, in time with the whale in the sky.')],
+    'net_huts': [('一つめの網を拾った。貝がからんでいる。', 'You picked up the first net. It is tangled with shells.'), ('二つめの網を拾った。', 'You picked up the second net.'), ('三つめの網を拾った。これで全部だ。', 'You picked up the third net. That is all of them.')],
+    'windcut_barrow': [('風は東から来ている。', 'The wind comes from the east.'), ('ここでも同じ向きだ。', 'It blows the same way here.'), ('どの刃も、峰のほうを指している。', 'Every blade points toward the peaks.')],
+    'idol_mine': [('一つめの灯がついた。', 'The first lamp is lit.'), ('二つめの灯がついた。像の顔が見える。', 'The second lamp is lit. You can see the idol\'s face.'), ('三つめの灯がついた。像は、足もとを見ていた。', 'The third lamp is lit. The idol was looking at the ground.')],
+}
+for _place, _lines in HINTS.items():
+    for _k, _v in enumerate(_lines):
+        T[f'message.skyabyss.deed.{_place}.{_k + 1}'] = _v
+
+REMOVED = [f'quest.skyabyss.{q}.{k}' for q in ('ch1.moss_barrow', 'ch1.whale_nostril', 'ch2.torn_nets', 'ch4.idol_mine') for k in ('clear.journal', 'clear.kill')] + ['quest.skyabyss.ch2.torn_nets.back.journal', 'quest.skyabyss.ch2.torn_nets.back.talk',
            'dialogue.skyabyss.guest_tide_ferryman.ch2m_f2', 'dialogue.skyabyss.guest_tide_ferryman.ch2m_f2b',
            'dialogue.skyabyss.guest_tide_ferryman.ch2m_f2b.ok', 'dialogue.skyabyss.guest_tide_ferryman.ch2m_f1b.ok']
 
 # ---------------------------------------------------------------- 書く
 def ns_of(key):
     rest = key.split('.', 2)[2]
+    if key.startswith('message.'):
+        return 'skyabyss_story'
     if key.startswith('quest.skyabyss.main_'):
         return 'skyabyss_story'
     if key.startswith('dialogue.skyabyss.'):

@@ -13,30 +13,14 @@
 import math
 
 import build_dungeons as B
+import dungeon_arch as A
 import dungeon_kit as K
 import dungeons_more as D
+import dungeon_rooms as R
 from dungeon_kit import AIR, CHAIN_Y, fence, hsh, lantern, logs, slab, stair
 
 # ====================================================================== 崩れた見張りの砦 (岩鯨、Lv 15)
-FT_WALL = ["minecraft:stone", "minecraft:andesite", "minecraft:tuff", "minecraft:stone", "minecraft:cobblestone", "minecraft:mossy_cobblestone"]
-FT_FLOOR = ["minecraft:coarse_dirt", "minecraft:gravel", "minecraft:grass_block", "minecraft:packed_mud", "minecraft:coarse_dirt"]
 FT_BRICK = ["minecraft:stone_bricks", "minecraft:cracked_stone_bricks", "minecraft:mossy_stone_bricks", "minecraft:stone_bricks", "minecraft:cobblestone"]
-
-
-def fort_theme(seed):
-    def wall(x, y, z, band, fossil):
-        if fossil > 0.86:
-            return "minecraft:bone_block[axis=y]"
-        return FT_WALL[int(band * 3.0 * len(FT_WALL) + y * 0.2) % len(FT_WALL)]
-
-    def floor(x, y, z, band, fossil):
-        if hsh(x, y, z, seed + 9) < 0.15:
-            return K.pick(FT_FLOOR, x, y, z, seed + 7)
-        return "minecraft:coarse_dirt" if (band * 3) % 1 < 0.5 else "minecraft:grass_block"
-
-    def ceil(x, y, z, band, fossil):
-        return K.pick(["minecraft:stone", "minecraft:andesite", "minecraft:tuff", "minecraft:moss_block"], x, y, z, seed + 8)
-    return {"wall": wall, "floor": floor, "ceil": ceil}
 
 
 def brick(x, y, z, seed=5):
@@ -71,11 +55,13 @@ def stair_run(cv, x, z0, y0, n, facing, step_dz, mat="stone_brick", fill="minecr
 def deep_fort_1():
     """一層: 崩れた砦の中庭 (大きな洞の中に建つ)。入口 → 坂道 → 中庭 (A: 野盗と弓手、壁の上にも弓手) → 城壁の歩廊へ石段 →
     歩廊 (B: 鍵持ちの野盗の頭、骨垣の狼煙台) → 扉 → 天守の内の段 → 頂の門 (次へ)"""
-    cv = K.Cave(-40, 40, -4, 34, -10, 110, 5011)
+    cv = A.Hall(-40, 40, -4, 34, -10, 110, 5011)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (0, 1, 14), (0, 2, 22)], 2.4, 4.6, seed=12)
     cv.room(0, 56, 30, 30, 26, 2, seed=13, wall_h=10)
-    cv.paint(fort_theme(5011))
+    R.shape("deep_fort_1", cv)
+    cv.paint(R.theme("deep_fort_1", R.fort(5011)))
+    R.dress("deep_fort_1", cv)
     # 坂道から中庭への口 (洞の縁の段差 2 を均す)
     for x in range(-3, 4):
         for z in range(22, 31):
@@ -159,51 +145,19 @@ def D_finish(cv, seed):
     cv.floor_scatter(["minecraft:short_grass", "minecraft:fern", "minecraft:dead_bush"], 0.02, seed + 3)
 
 
-def deep_fort_boss():
-    """主の間: 天守の頂の平屋根。胸壁に囲まれた広い屋上、四隅に見張りの小屋、真ん中に骨鎧の野盗王"""
-    cv = K.Cave(-30, 30, -6, 26, -30, 30, 5031)
-    cv.room(0, 0, 19, 18, 18, 0, seed=31, wall_h=8)
-    cv.tunnel([(0, 0, 17), (0, 0, 27)], 2.0, 4.2, seed=32)
-    cv.paint(fort_theme(5031))
-    for x in range(-17, 18):
-        for z in range(-17, 18):
-            if (x, -1, z) in cv.mats or not cv.is_air(x, -1, z):
-                if cv.is_air(x, 0, z):
-                    cv.mats[(x, -1, z)] = brick(x, -1, z, 9)
-    for x in range(-16, 17):
-        for z in range(-16, 17):
-            if abs(x) == 16 or abs(z) == 16:
-                if cv.is_air(x, 0, z) and not (abs(x) <= 1 and z == 16):
-                    cv.put(x, 0, z, brick(x, 0, z, 9))
-                    if (x + z) % 2 == 0:
-                        cv.put(x, 1, z, brick(x, 1, z, 9))
-    for (x, z) in ((-13, -13), (13, -13), (-13, 13), (13, 13)):
-        for y in range(0, 3):
-            for dx in (-1, 1):
-                cv.put(x + dx, y, z, "minecraft:stripped_spruce_log[axis=y]")
-        cv.put(x, 3, z, slab("spruce", "bottom"))
-        cv.put(x, 2, z, lantern(True))
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, -14)
-    cv.mark("view_lair", 7, 4, 15)
-    cv.mark("view_lair_to", -2, 2, -6)
-    D_finish(cv, 5031)
-    return cv
-
-
 # ====================================================================== 沈んだ神殿 (潮殻、Lv 21)
 def temple_1():
     """一層: 列柱の回廊 (A) → 満ち引きで沈む下の回廊 (tide_1) → 祭壇の間 (B、鍵持ちの磯の番人) → 扉 → 潮の門"""
-    cv = K.Cave(-36, 36, -12, 22, -12, 110, 6011)
+    cv = A.Hall(-36, 36, -12, 22, -12, 110, 6011)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (0, -1, 16)], 2.4, 4.4, seed=12)
     cv.room(0, 34, 12, 16, 9, -1, seed=13, wall_h=5)
     cv.tunnel([(0, -1, 50), (0, -4, 56), (0, -4, 66), (0, -1, 72)], 2.4, 3.6, seed=14)
     cv.room(0, 86, 14, 12, 10, -1, seed=15, wall_h=5)
     cv.tunnel([(0, -1, 98), (0, -1, 104)], 2.2, 4.2, seed=16)
-    cv.paint(D.tide_theme(6011))
+    R.shape("deep_temple_1", cv)
+    cv.paint(R.theme("deep_temple_1", R.tide(6011)))
+    R.dress("deep_temple_1", cv)
     D.common_marks(cv)
     # 回廊の列柱 (海晶の柱) と床の海晶の敷石
     for z in range(22, 48, 5):
@@ -247,50 +201,7 @@ def temple_1():
     return cv
 
 
-def temple_boss():
-    """主の間: 沈んだ大聖堂。縁は浅い水、列柱の輪、真ん中に珊瑚に呑まれた祭司"""
-    cv = K.Cave(-30, 30, -6, 24, -30, 30, 6031)
-    cv.room(0, 0, 19, 18, 15, 0, seed=31, wall_h=7)
-    cv.tunnel([(0, 0, 17), (0, 0, 27)], 2.0, 4.2, seed=32)
-    cv.paint(D.tide_theme(6031))
-    for k in range(10):
-        a = math.radians(k * 36)
-        x, z = int(round(14 * math.cos(a))), int(round(13 * math.sin(a)))
-        if z < 14:
-            for y in range(0, 8):
-                cv.put(x, y, z, "minecraft:prismarine_bricks" if y % 3 else "minecraft:dark_prismarine")
-            cv.put(x, 8, z, "minecraft:sea_lantern")
-    for x in range(-19, 20):
-        for z in range(-18, 14):
-            d = math.hypot(x / 18, z / 17)
-            if 0.84 < d < 1.0 and (x, -1, z) in cv.mats and cv.is_air(x, 0, z):
-                cv.mats[(x, -1, z)] = "minecraft:water[level=0]"
-                cv.mats[(x, -2, z)] = "minecraft:prismarine"
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, -14)
-    cv.mark("view_lair", 7, 4, 15)
-    cv.mark("view_lair_to", -2, 2, -6)
-    D.tide_finish(cv, 6031)
-    return cv
-
-
 # ====================================================================== 吹雪の氷穴 (雷翼、Lv 27)
-ICE = ["minecraft:packed_ice", "minecraft:blue_ice", "minecraft:packed_ice", "minecraft:snow_block", "minecraft:calcite"]
-
-
-def ice_theme(seed):
-    def wall(x, y, z, band, fossil):
-        return K.pick(["minecraft:packed_ice", "minecraft:snow_block", "minecraft:calcite", "minecraft:packed_ice", "minecraft:deepslate"], x, y, z, seed)
-
-    def floor(x, y, z, band, fossil):
-        # 滑る床 (青氷) の筋と、固めた氷・雪
-        return "minecraft:blue_ice" if (band * 4) % 1 < 0.35 else "minecraft:packed_ice" if (band * 4) % 1 < 0.75 else "minecraft:snow_block"
-
-    def ceil(x, y, z, band, fossil):
-        return K.pick(["minecraft:packed_ice", "minecraft:snow_block", "minecraft:blue_ice"], x, y, z, seed + 1)
-    return {"wall": wall, "floor": floor, "ceil": ceil}
 
 
 def ice_spire(cv, x, y, z, h):
@@ -312,7 +223,7 @@ def ice_finish(cv, seed):
 
 def ice_1():
     """一層: 滑る青氷の洞 (A) → 吹き抜けの氷の段を登る (段は詰めた雪の上の石段) → 氷の棚 (B、鍵持ちの焼けた羽守) → 扉 → 氷の門"""
-    cv = K.Cave(-36, 36, -6, 34, -12, 110, 7011)
+    cv = A.Hall(-36, 36, -6, 34, -12, 110, 7011)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (0, 0, 18)], 2.4, 4.4, seed=12)
     cv.room(0, 36, 16, 16, 10, 0, seed=13, wall_h=6)
@@ -321,7 +232,9 @@ def ice_1():
     cv.tunnel([(0, 0, 46), (0, 0, 60)], 2.2, 4.0, seed=19)
     cv.room(0, 80, 14, 12, 8, 12, seed=15, wall_h=5)
     cv.tunnel([(0, 12, 90), (0, 12, 100)], 2.2, 4.2, seed=16)
-    cv.paint(ice_theme(7011))
+    R.shape("deep_ice_1", cv)
+    cv.paint(R.theme("deep_ice_1", R.ice(7011)))
+    R.dress("deep_ice_1", cv)
     D.common_marks(cv)
     cv.mark("room_a", 0, 0, 36)
     for n, (x, z, kind) in enumerate(((-6, 30, "tortoise"), (6, 32, "jelly"), (-8, 42, "slinger"), (8, 44, "wolf"), (0, 48, "slinger")), 1):
@@ -345,36 +258,19 @@ def ice_1():
     return cv
 
 
-def ice_boss():
-    """主の間: 凍った大穴。床は滑る青氷の輪と固めた氷、壁ぎわに氷柱の林、真ん中に氷鎧の大熊"""
-    cv = K.Cave(-30, 30, -6, 24, -30, 30, 7031)
-    cv.room(0, 0, 19, 18, 16, 0, seed=31, wall_h=7)
-    cv.tunnel([(0, 0, 17), (0, 0, 27)], 2.0, 4.2, seed=32)
-    cv.paint(ice_theme(7031))
-    for k in range(9):
-        a = math.radians(200 + k * 18)
-        ice_spire(cv, int(round(15 * math.cos(a))), 0, int(round(14 * math.sin(a))), 6 + k % 3)
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, -14)
-    cv.mark("view_lair", 7, 4, 15)
-    cv.mark("view_lair_to", -2, 2, -6)
-    ice_finish(cv, 7031)
-    return cv
-
-
 # ====================================================================== 熔岩の管の坑 (余燼、Lv 33)
 def lava_1():
     """一層: 熔岩の管 (丸い管の坑道) → 管の大洞 (A) → 入れ替わる熔岩の渡り (lava_1_a / b) → 冷えた岩棚 (B、鍵持ちの古い灰被り) → 扉 → 管の口"""
-    cv = K.Cave(-36, 36, -8, 24, -12, 120, 8011)
+    cv = A.Hall(-36, 36, -8, 24, -12, 120, 8011)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (3, 0, 14), (0, 0, 24)], 3.0, 5.0, rough=0.08, seed=12)
     cv.room(0, 40, 15, 14, 10, 0, seed=13, wall_h=6)
     cv.tunnel([(0, 0, 54), (0, 0, 74)], 3.2, 5.0, rough=0.08, seed=14)
     cv.room(0, 90, 13, 12, 9, 0, seed=15, wall_h=5)
     cv.tunnel([(0, 0, 102), (0, 0, 110)], 2.4, 4.4, seed=16)
-    cv.paint(D.ember_theme(8011))
+    R.shape("deep_lava_1", cv)
+    cv.paint(R.theme("deep_lava_1", R.ember(8011)))
+    R.dress("deep_lava_1", cv)
     D.common_marks(cv)
     cv.mark("room_a", 0, 0, 40)
     for n, (x, z, kind) in enumerate(((-6, 34, "scorpion"), (6, 36, "spitter"), (-8, 46, "jackal"), (8, 46, "jackal"), (0, 50, "whirl")), 1):
@@ -412,28 +308,6 @@ def lava_1():
     return cv
 
 
-def lava_boss():
-    """主の間: 熔岩の湖の岸。半分は熔岩の湖 (主はそこから上体を出す)、手前は冷えた岩の床"""
-    cv = K.Cave(-30, 30, -6, 24, -30, 30, 8031)
-    cv.room(0, 0, 19, 18, 16, 0, seed=31, wall_h=7)
-    cv.tunnel([(0, 0, 17), (0, 0, 27)], 2.0, 4.2, seed=32)
-    cv.paint(D.ember_theme(8031))
-    for x in range(-19, 20):
-        for z in range(-18, 18):
-            d = math.hypot(x / 18, z / 17)
-            if d < 1.0 and z < -8 and (x, -1, z) in cv.mats and cv.is_air(x, 0, z) and abs(x) > 4:
-                cv.mats[(x, -1, z)] = "minecraft:lava[level=0]"
-                cv.mats[(x, -2, z)] = "minecraft:magma_block"
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, 10)
-    cv.mark("view_lair", 7, 4, 15)
-    cv.mark("view_lair_to", -2, 2, -6)
-    D.ember_finish(cv, 8031)
-    return cv
-
-
 def _floor2(name):
     def build():
         import dungeons_deep2
@@ -443,10 +317,10 @@ def _floor2(name):
 
 # 層は一層・二層 (中ボスの間で終わる。dungeons_deep2.py)・主の間 (2026-11-09 の声「1層と2層にしてほしい」「ボスの前の中ボス」)
 BUILDERS = {
-    "deep_fort": [("1", deep_fort_1), ("2", _floor2("deep_fort")), ("boss", deep_fort_boss)],
-    "deep_temple": [("1", temple_1), ("2", _floor2("deep_temple")), ("boss", temple_boss)],
-    "deep_ice": [("1", ice_1), ("2", _floor2("deep_ice")), ("boss", ice_boss)],
-    "deep_lava": [("1", lava_1), ("2", _floor2("deep_lava")), ("boss", lava_boss)],
+    "deep_fort": [("1", deep_fort_1), ("2", _floor2("deep_fort"))],
+    "deep_temple": [("1", temple_1), ("2", _floor2("deep_temple"))],
+    "deep_ice": [("1", ice_1), ("2", _floor2("deep_ice"))],
+    "deep_lava": [("1", lava_1), ("2", _floor2("deep_lava"))],
 }
 
 
@@ -474,22 +348,22 @@ def _entrances():
     def none(c, cv):
         pass
     return {
-        "deep_fort": lambda: E.entrance("deep_fort", fort_theme(2500), 2500,
+        "deep_fort": lambda: E.entrance("deep_fort", R.fort(2500), 2500,
                                         E.themed_mouth(fort_layers, [("minecraft:coarse_dirt", 3), ("minecraft:gravel", 2), ("minecraft:mossy_cobblestone", 1)],
                                                        "minecraft:stripped_spruce_log[axis=y]", "minecraft:stripped_spruce_log[axis=x]", "minecraft:stone_bricks", 2501),
                                         E.themed_hall("minecraft:stone_bricks", "minecraft:polished_andesite", "minecraft:mossy_stone_bricks", False,
                                                       logs("stripped_spruce_log"), none), "stone_brick", "minecraft:stone_bricks"),
-        "deep_temple": lambda: E.entrance("deep_temple", D.tide_theme(2600), 2600,
+        "deep_temple": lambda: E.entrance("deep_temple", R.tide(2600), 2600,
                                           E.themed_mouth(tide_layers, [("minecraft:sand", 4), ("minecraft:prismarine", 1), ("minecraft:gravel", 2)],
                                                          "minecraft:prismarine_bricks", "minecraft:dark_prismarine", "minecraft:prismarine_bricks", 2601),
                                           E.themed_hall("minecraft:prismarine_bricks", "minecraft:dark_prismarine", "minecraft:prismarine_bricks", False,
                                                         "minecraft:prismarine_bricks", E.tide_hall_decor), "prismarine_brick", "minecraft:prismarine_bricks"),
-        "deep_ice": lambda: E.entrance("deep_ice", ice_theme(2700), 2700,
+        "deep_ice": lambda: E.entrance("deep_ice", R.ice(2700), 2700,
                                        E.themed_mouth(ice_layers, [("minecraft:snow_block", 3), ("minecraft:packed_ice", 2), ("minecraft:gravel", 1)],
                                                       "minecraft:stripped_spruce_log[axis=y]", "minecraft:stripped_spruce_log[axis=x]", "minecraft:packed_ice", 2701),
                                        E.themed_hall("minecraft:packed_ice", "minecraft:polished_deepslate", "minecraft:calcite", True,
                                                      "minecraft:calcite", ice_hall_decor), "stone_brick", "minecraft:polished_deepslate"),
-        "deep_lava": lambda: E.entrance("deep_lava", D.ember_theme(2800), 2800,
+        "deep_lava": lambda: E.entrance("deep_lava", R.ember(2800), 2800,
                                         E.themed_mouth(lava_layers, [("minecraft:blackstone", 3), ("minecraft:basalt[axis=y]", 2), ("minecraft:magma_block", 1)],
                                                        "minecraft:dark_oak_log[axis=y]", "minecraft:dark_oak_log[axis=x]", "minecraft:polished_blackstone_bricks", 2801),
                                         E.themed_hall("minecraft:polished_blackstone_bricks", "minecraft:polished_blackstone", "minecraft:chiseled_polished_blackstone", True,

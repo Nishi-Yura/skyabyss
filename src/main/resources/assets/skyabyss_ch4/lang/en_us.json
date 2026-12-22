@@ -260,11 +260,9 @@
   "dialogue.skyabyss.guest_ember_watch.ch4m_w4.ok": "...Maybe.",
   "quest.skyabyss.ch4.idol_mine.title": "The Idol Mine",
   "quest.skyabyss.ch4.idol_mine.summary": "The idols the ash folk prayed to lie buried in a mine to the east. Go in and see what the survivor meant.",
-  "quest.skyabyss.ch4.idol_mine.done": "Every idol deep in the mine faced downward.\nNot toward those who prayed to them, but toward the ground, far below.",
+  "quest.skyabyss.ch4.idol_mine.done": "The small idols deep in the mine all faced downward too.\nNot toward those who prayed to them, but toward the ground, far below.",
   "quest.skyabyss.ch4.idol_mine.mine.journal": "The ash folk survivor said their idols still lie buried in the Idol Mine to the east.\nIt is on the way to the ruins.",
   "quest.skyabyss.ch4.idol_mine.mine.reach": "Go to the Idol Mine",
-  "quest.skyabyss.ch4.idol_mine.clear.journal": "Basalt scorpions and ember spitters crowd the mine's mouth.",
-  "quest.skyabyss.ch4.idol_mine.clear.kill": "Clear the scorpions and spitters",
   "quest.skyabyss.ch4.fire_draught.ash.kill": "Defeat three ash draggers or cinder mites",
   "dialogue.skyabyss.artisan.ch4m_a1": "A page... I don't read words. I read the marks of hands.",
   "dialogue.skyabyss.artisan.ch4m_a2": "The hand that wrote this was closing a forge. Not putting out a fire. Giving it back.\n...And after that, it meant to go down somewhere.",
@@ -275,5 +273,7 @@
   "quest.skyabyss.ch4.ash_return.tell.journal": "The Ember's heart has stopped. The ash has ceased and the mountain sleeps.\nTell the survivor in Hairo.",
   "quest.skyabyss.ch4.ash_return.tell.talk": "Tell the survivor it sleeps",
   "quest.skyabyss.ch4.ash_return.forge.journal": "The survivor asked you to return a pinch of ash from its back to the ash folk's last forge.\nThe Soot Forge is south of the village.",
-  "quest.skyabyss.ch4.ash_return.forge.reach": "Go to the Soot Forge"
+  "quest.skyabyss.ch4.ash_return.forge.reach": "Go to the Soot Forge",
+  "quest.skyabyss.ch4.idol_mine.lights.journal": "Above the mine sits a great idol, buried to its chest in ash. Three dead lamps lie before its hands.\nLight them as the ash folk did. Basalt scorpions and ember spitters are closing in.",
+  "quest.skyabyss.ch4.idol_mine.lights.deed": "Light the lamps before the idol"
 }

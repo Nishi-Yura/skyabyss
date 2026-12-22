@@ -115,7 +115,7 @@ public class NoticeLogScreen extends Screen implements jp.revati.skyabyss.client
             g.drawString(font, r.text(), list.x() + TIME_W, ty, r.color(), false);
         }
         list.end(g);
-        list.drawBar(g, EDGE_IN, 0x88C48A44);
+        list.drawBar(g);
         fit.end(g);
     }
 

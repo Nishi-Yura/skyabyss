@@ -1394,7 +1394,8 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 int need = jp.revati.skyabyss.rpg.skill.Gauges.ARCH_POINTS;
                 boolean on = pts >= need;
                 if (a3 > 0.3f) {
-                    Paper.draw(g, "skcov_g" + (on ? 1 : 0), "", x + dx3, yy + 1, 7, 7, p -> p.diamond(3, 3, 3, on ? Paper.PINK : Paper.EDGE, on ? Paper.PINK_HI : Paper.GREY_LO));
+                    jp.revati.skyabyss.client.ui.PlaceSkin gsk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+                    gsk.gem(g, x + dx3 + 3, yy + 4, 2, on ? gsk.acc : gsk.unlit() & 0xFFFFFF);
                 }
                 Component gn = Component.translatable(gk.nameKey());
                 g.drawString(font, gn, x + dx3 + 11, yy, SkillStage.fade(on ? Paper.ON_BLACK_PINK : Paper.ON_BLACK, a3), false);
@@ -1402,7 +1403,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
                 if (a3 > 0.3f) {
                     int bx = x + CW - need * 5 + 1;
                     for (int k = 0; k < need; k++) {
-                        g.fill(bx + k * 5, yy + 3, bx + k * 5 + 3, yy + 6, k < pts ? Paper.PINK : Paper.EDGE);
+                        g.fill(bx + k * 5, yy + 3, bx + k * 5 + 3, yy + 6, k < pts ? Paper.PINK : jp.revati.skyabyss.client.ui.PlaceSkin.forScreen().unlit());
                     }
                 }
                 if (mx >= x && mx < x + CW && my >= yy - 2 && my < yy + 10) {
@@ -1630,7 +1631,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
         info.end(g);
         info.setContentHeight(bottom - info.top());
         needBottom = info.y() + (bottom - info.top()) - top;
-        info.drawBar(g, 0x30181C28, 0xFFC48A44);
+        info.drawBar(g);
     }
 
     // 逸品の書き換えの行を出すか (その武器を主の手に持っているか、もう選んでいるとき)
@@ -2764,7 +2765,7 @@ public class SkillScreen extends Screen implements jp.revati.skyabyss.client.ui.
             for (int i = 0; i < SkillRules.BASE_SLOTS; i++) {
                 boolean on = i < actives;
                 Paper.draw(g, "skill_pip_" + (on ? 1 : 0), "", px + i * 11, py, 11, 11,
-                        p -> p.diamond(5, 5, 5, on ? Paper.PINK : Paper.CREAM_LO, on ? Paper.PINK_HI : Paper.CREAM_LO));
+                        p -> p.diamond(5, 5, 5, on ? Paper.PINK : 0xFF6E7080, on ? Paper.PINK_HI : 0xFF6E7080));
             }
             bodyY += LH + 4;
         }

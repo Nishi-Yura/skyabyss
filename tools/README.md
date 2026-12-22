@@ -286,9 +286,12 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 - 岩鯨より後の土地は `land.py` の `LANDS` で `style: relief`（書き出しの地面・木・草を列ごと上下させて起伏をつけ、岩山・池・岩の門は `subst` で土地の石に読み替える）。撮る場所は `gen_land_shots.py` が `run/shots/land_<土地>/feats.json` から選ぶ。二つの土地にまたがる区画は、ゲームが列ごとにその地域の土地の列を使う。
 - 確かめ（ゲームなし）: `python -I tools/gen/world/authored/check_land.py <土地> ...`（道の 2 段以上・自己テストの穴の見本の所・巨神の体の下と祠の台）。
 - 岩鯨の `build_tile` は最後に `_fill_pits` で見える穴と 2 段の段差を土で埋める（町・建物と水のそば・道・巨神の体の下は触らない）。check_land の穴の数には大きな木の幹の真下（見えない）も入る。
+- **見どころの情景と小さな自然物** (`polish.py apply` のあと必ず): `python -X utf8 tools/gen/world/authored/scenes.py <区画のフォルダ> <作業フォルダ>`。中で順に、見どころの部品を焼き込み（`bake.py`）→ 大きな情景（`scenes_small.py`・`scenes_new.py`）→ 野の自然物（`wild.py`）→ 灰の地の岩の下の低いすき間を埋める（`lowgap.py`。1 つだけなら `lowgap.py <区画のフォルダ>`）。地面の細部の手直しは `touch.py`（`polish.py` が呼ぶ）、区画の読み書きは `world.py`、ゲームなしの下見は `eye.py`。
+- 見どころの部品 (`opening/poi_*.json`) だけを作り直したときは、変わったマスだけ入れ直す: `python -X utf8 tools/gen/world/authored/restamp.py <区画のフォルダ> <前の部品のフォルダ> <部品の名 ...>`（前の部品を先に写しておく）。どちらも `ContinentRegen.VERSION` を上げる。
 - 地下のあるダンジョンの入口（見どころ `dungeon_*`）の坑と入口の間は組んだ土地では埋まっている。ゲームが建ったあと一度 `ContinentPois.fixMouth`（印 `mouth_v4`）で部品の地下を置き直す。
 - `land.py` は巨神の体の下と祠の広場（`lairs.py`）・生成器の平らに残す所（都・町・船着き場）・章の跡地から 160 を書き出しの地面のまま守り、縁を 16 でなじませる。守る所を変えると岩山などの置き場が土地全体でずれるので、1 枚だけでなく土地全体を組み直す。ゲームが動いている間に組むときは `SKYABYSS_AUTHORED_OUT=<仮の置き場>` で書いてから写す（動いているゲームがあると processResources が失敗する）。
 - **全土の仕上げ** (`land.py` のあと。山なみと谷・境目の混ぜ・崖の岩・道の切れ目): `python -u -X utf8 tools/gen/world/authored/polish.py plan|ground|apply <作業フォルダ>`（45 秒＋25 秒＋100 秒。元は git の版 `BASE` から取るので何度流しても重ならない。`land.py` で組み直したらコミットして `BASE` を替える）。土地ごとの山の高さは `SHAPE`、道の切れ目は `PAVE`、守る所は `holds`（変えたら作業フォルダの `prep.npz` を、`survey.py` を変えたら `raw.npz` も消す）。`apply` の 3 つ目に出力先を渡すと仮に書ける。確かめは `check_land.py`、全土の数値は `survey.py <出力.npz>`、撮影は `tools/shots/polish_look.txt`。
+  - 斜面の段のそろいは `plan` の最後に `ledges.py` が崩す（岩棚の高さは `st`、登り道は `way`、岩のかたまりの大きさは `chunk` の 3.6）。`plan` の記録の `climb`（道から 1 段ずつで行ける割合）が前より 1% を超えて下がらないこと、`cut off places` が最後に 0 になることを見る。
   - 直したあとは `python -X utf8 tools/gen/world/authored/check_columns.py <作業フォルダ>` (約 60 秒) で、浮いた草花と岩の下の薄いすき間が前の版より増えていないかを全土で見る。
 - 区画の頭の `roofs` は、地下の広間の屋根が歩く地面の列（`ContinentAuthored.Tile.roofs`。無いと入口の上の道が穴の底と読まれる）。
 - 看板の比べ: `sign_check.py gen` → `SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_signs.txt -PshotsName=land_signs` → `sign_check.py cmp`（元の看板は `run/shots/land_<土地>/dumps` の書き出し。x, z で合わせる）。
@@ -296,6 +299,13 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 - 書き出しの世界で外れの集落が建たないときは、木の房 (歪んだ菌の塊) を地面と見ていないか (`SiteJob.solidGround`) を見る。
 - 書き出し `SKYABYSS_AUTHORED=0 SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/whale_authored_dump.txt -PshotsName=whale_authored` → `python -I tools/gen/world/authored/whale_town.py` → `data/skyabyss/continent/authored/whale_town.sbd`（`index.json` に名前）。ゲームは既定で読む。組む前の世界を書き出す・見るときは `SKYABYSS_AUTHORED=0`。上から見る `preview.py <.sbd> <png>`、比べの台本 `gen_whale_shots.py`、比べ絵 `cmp_sheet.py`。
 - 書き出しは観戦者だと見どころが建たない（創造で町に立って待つ）。範囲は `forceload` を 256 チャンク以下ずつ。書き出しの header の `sites` が、建て直さない町・見どころ・祠の記録。
+
+## 地下のダンジョンの層 (`tools/gen/world/dungeon_*.py`)
+
+- 書き出し（そのフォルダで）: `python -X utf8 build_dungeons.py [id ...]`（中ダンジョンと外れの奥。入口の部品も書く）、`python -X utf8 build_mini_dungeons.py`（章の跡地の六つ）。出すのは `data/skyabyss/dungeon/<id>_<1|2|boss>.json`。
+- 分担: `dungeon_kit.py` = 彫る・塗る・書く土台、`dungeon_arch.py` = 大きな部屋の部品（`Hall`: 円天井・アーチ・柱・梯子 `ladder`／`ladder_near`・見えない灯り `glow`）、`dungeon_rooms.py` = 層ごとの石の貼り方・形・飾り（`SHAPE`・`DRESS`・`LIGHT`・`ZONES`）、`dungeon_halls.py` = 主の間 14、`dungeon_minis.py` = 小ダンジョンの道中 6。印（`mark`）の座標は遊びの中身が使うので動かさない。
+- 手すりのある足場・歩廊には必ず上がる道（`ladder`）を付ける。
+- 確かめ: `python -X utf8 tools/gen/world/dungeon_check.py`（約 30 秒）、`python -X utf8 tools/audit/check_reach.py`（上がれない足場）、下見 `dungeon_look.py`、ゲーム内の絵 `tools/shots/dungeon_views_big.txt`・`dungeon_views_mini.txt`。
 
 ## 旅の地図の絵 (ブロックを写す。`dev/MapDump` → `tools/gen/world/map/render_map.py`)
 
@@ -471,6 +481,7 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 ## 自己テスト
 
+- 自己テストのサーバーや撮影のゲームが動いている間は、`src/` を直してからビルドや次の撮影を始めない（資源の置き場 `build/resources` が書き直され、動いているゲームから lang などが一瞬消えて段が落ちる）。
 `bash tools/dev/selftest_fresh.sh ["<段>"]` で新しい大陸のワールドに流す (全段で 20〜30 分。最後に `[selftest_fresh] SELFTEST PASSED / FAILED` のまとめを出し、落ちた段があれば終了コード 1。段の絞り方は下の「開発の速い回し方」)。この書類の `SKYABYSS_SELFTEST=1 … ./gradlew runServer` も、`bash tools/dev/mc_run.sh runServer` (枠を通す) で流す。
 入口は `src/main/java/jp/revati/skyabyss/SelfTestRunner.java`。段を 1 tick に 1 つずつ流し、重い段のあとはサーバーが追いつくのを待つので、`max-tick-time` は既定の 60000 のままでよい。ログの `SELFTEST <名前> PASSED / FAILED` を見る (全部済むと `SELFTEST runner: all steps done`。サーバーは段が落ちても 0 で終わるので、合否は FAILED の行で数える)。`SELFTEST runner:` の行に段ごとの時間。
 

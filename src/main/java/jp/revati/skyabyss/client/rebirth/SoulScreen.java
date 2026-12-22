@@ -400,7 +400,7 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
         }
         terms.end(g);
         terms.setContentHeight(y - terms.top());
-        terms.drawBar(g, 0xFF0F121A, 0xAAC48A44);
+        terms.drawBar(g);
     }
 
     private boolean fx(GuiGraphics g, int x, int y, String key, double value, int decimals) {
@@ -434,12 +434,9 @@ public class SoulScreen extends Screen implements jp.revati.skyabyss.client.ui.T
         g.drawString(font, Component.translatable("gui.skyabyss.rebirth.board_title"), RIGHT.x() + 4, Golden.textY(RIGHT.y() + 2, ROW), GOLD, false);
         // 中心: 転生の回数
         int tint = 0xFF000000 | Rebirth.tierColor(n, ms);
-        g.fill(cx - 7, cy - 1, cx + 7, cy + 1, tint & 0x80FFFFFF | 0x40000000);
-        g.fill(cx - 1, cy - 7, cx + 1, cy + 7, tint & 0x80FFFFFF | 0x40000000);
-        g.fill(cx - 4, cy - 4, cx + 4, cy + 4, 0xFF10141B);
-        g.renderOutline(cx - 4, cy - 4, 8, 8, tint);
+        LedgerStage.skin().gem(g, cx, cy, 10, 0x10141B);
         String num = String.valueOf(n);
-        g.drawString(font, num, cx - font.width(num) / 2 + 1, cy - 3, tint, false);
+        g.drawString(font, num, cx - font.width(num) / 2 + 1, cy - 4, tint, false);
         for (SoulArm a : SoulArm.values()) {
             double ang = Math.toRadians(-90 + 60 * a.ordinal());
             double dx = Math.cos(ang);

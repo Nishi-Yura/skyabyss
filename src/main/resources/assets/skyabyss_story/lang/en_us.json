@@ -174,5 +174,20 @@
   "quest.skyabyss.main_ember.prepare.ready": "Get ready for the mountain of fire",
   "quest.skyabyss.main_thunder.rumor.town": "Or go to Kazamachi",
   "quest.skyabyss.main_ember.rumor.town": "Or go to Hairo",
-  "quest.skyabyss.main_key.show.isana": "Or show it to Isana in Kujirami"
+  "quest.skyabyss.main_key.show.isana": "Or show it to Isana in Kujirami",
+  "message.skyabyss.deed.moss_barrow.1": "The first lamp is lit.",
+  "message.skyabyss.deed.moss_barrow.2": "The second lamp is lit. The barrow's shadow deepens.",
+  "message.skyabyss.deed.moss_barrow.3": "The third lamp is lit.",
+  "message.skyabyss.deed.whale_nostril.1": "It draws in a breath. A long one.",
+  "message.skyabyss.deed.whale_nostril.2": "A pause. It has not breathed out yet.",
+  "message.skyabyss.deed.whale_nostril.3": "It breathes out, in time with the whale in the sky.",
+  "message.skyabyss.deed.net_huts.1": "You picked up the first net. It is tangled with shells.",
+  "message.skyabyss.deed.net_huts.2": "You picked up the second net.",
+  "message.skyabyss.deed.net_huts.3": "You picked up the third net. That is all of them.",
+  "message.skyabyss.deed.windcut_barrow.1": "The wind comes from the east.",
+  "message.skyabyss.deed.windcut_barrow.2": "It blows the same way here.",
+  "message.skyabyss.deed.windcut_barrow.3": "Every blade points toward the peaks.",
+  "message.skyabyss.deed.idol_mine.1": "The first lamp is lit.",
+  "message.skyabyss.deed.idol_mine.2": "The second lamp is lit. You can see the idol's face.",
+  "message.skyabyss.deed.idol_mine.3": "The third lamp is lit. The idol was looking at the ground."
 }

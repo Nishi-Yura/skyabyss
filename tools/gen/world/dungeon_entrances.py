@@ -11,6 +11,7 @@ import math
 import numpy as np
 
 import build_dungeons as B
+import dungeon_rooms as R  # noqa: E402
 import dungeon_kit as K
 from dungeon_kit import AIR, CHAIN_Y, lantern, logs, stair
 
@@ -221,7 +222,7 @@ def bone_pit_hall(c, cv):
 
 
 ENTRANCES = {
-    "bone_pit": lambda: entrance("bone_pit", B.bone_theme(2100), 2100, bone_pit_mouth, bone_pit_hall),
+    "bone_pit": lambda: entrance("bone_pit", R.bone(2100), 2100, bone_pit_mouth, bone_pit_hall),
 }
 
 
@@ -329,17 +330,17 @@ def _entrances():
     ember_layers = [(1, ["minecraft:blackstone", "minecraft:basalt[axis=y]", "minecraft:tuff"]), (4, ["minecraft:basalt[axis=y]", "minecraft:blackstone", "minecraft:smooth_basalt"]),
                     (99, ["minecraft:basalt[axis=y]", "minecraft:smooth_basalt", "minecraft:blackstone"])]
     return {
-        "tide_cave": lambda: entrance("tide_cave", D.tide_theme(2200), 2200,
+        "tide_cave": lambda: entrance("tide_cave", R.tide(2200), 2200,
                                       themed_mouth(tide_layers, [("minecraft:sand", 4), ("minecraft:gravel", 2), ("minecraft:sandstone", 1)],
                                                    "minecraft:stripped_spruce_log[axis=y]", "minecraft:stripped_spruce_log[axis=x]", "minecraft:smooth_sandstone", 2201),
                                       themed_hall("minecraft:prismarine_bricks", "minecraft:dark_prismarine", "minecraft:prismarine_bricks", False,
                                                   logs("stripped_spruce_log"), tide_hall_decor), "sandstone", "minecraft:smooth_sandstone"),
-        "storm_hollow": lambda: entrance("storm_hollow", D.storm_theme(2300), 2300,
+        "storm_hollow": lambda: entrance("storm_hollow", R.storm(2300), 2300,
                                          themed_mouth(storm_layers, [("minecraft:cobbled_deepslate", 3), ("minecraft:gravel", 2), ("minecraft:tuff", 2)],
                                                       "minecraft:oxidized_cut_copper", "minecraft:oxidized_cut_copper", "minecraft:polished_deepslate", 2301),
                                          themed_hall("minecraft:amethyst_block", "minecraft:polished_deepslate", "minecraft:oxidized_cut_copper", True,
                                                      "minecraft:oxidized_cut_copper", storm_hall_decor), "deepslate_brick", "minecraft:polished_deepslate"),
-        "molten_mine": lambda: entrance("molten_mine", D.ember_theme(2400), 2400,
+        "molten_mine": lambda: entrance("molten_mine", R.ember(2400), 2400,
                                         themed_mouth(ember_layers, [("minecraft:blackstone", 3), ("minecraft:coarse_dirt", 2), ("minecraft:basalt[axis=y]", 1)],
                                                      "minecraft:dark_oak_log[axis=y]", "minecraft:dark_oak_log[axis=x]", "minecraft:polished_blackstone_bricks", 2401),
                                         themed_hall("minecraft:polished_blackstone_bricks", "minecraft:polished_blackstone", "minecraft:chiseled_polished_blackstone", True,

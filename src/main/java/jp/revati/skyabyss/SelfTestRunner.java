@@ -422,6 +422,7 @@ public final class SelfTestRunner {
         steps.add(Step.once("fragment pull", jp.revati.skyabyss.story.FragmentPullSelfTest::run));
         // 一章の土地のメイン 5 本 (鯨見の町・小石の野営・苔塚・北見の塔・鯨の鼻の洞。docs/design/42 の 2 章)。SKYABYSS_SELFTEST_ONLY="ch1 land"
         steps.add(Step.once("ch1 land", jp.revati.skyabyss.story.Ch1LandSelfTest::run));
+        steps.add(Step.once("place deeds", jp.revati.skyabyss.quest.PlaceDeedsSelfTest::run));
         // 五章からの物語の厚み (門のイサナ・月の問いと地上の答え・終章の見送りと結末のあと・雲の島のこだま)。SKYABYSS_SELFTEST_ONLY="story late"
         steps.add(Step.once("story late", jp.revati.skyabyss.story.StoryLateSelfTest::run));
         // 今日・今週 (クエストログの時計の頁。quest/Clocks)。SKYABYSS_SELFTEST_ONLY="clocks"

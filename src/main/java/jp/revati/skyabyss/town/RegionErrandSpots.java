@@ -87,7 +87,7 @@ public final class RegionErrandSpots {
                         out.putIfAbsent(def.id() + "/" + st.id(), at);
                         out.put(def.id() + "/" + st.id() + "#" + i, at);
                         found = true;
-                        last = signal.startsWith("poi:") ? at : null;
+                        last = signal.startsWith("poi:") || signal.startsWith(jp.revati.skyabyss.quest.PlaceDeeds.PREFIX) ? at : null;
                     }
                 }
                 if (land && !found && last != null && st.objectives().stream().allMatch(o -> o.type().equals("kill") || o.type().equals("lore"))) {
@@ -131,7 +131,9 @@ public final class RegionErrandSpots {
             RegionFolk.Folk f = RegionFolk.byId(signal.substring("town_hand:guest_".length()));
             return f == null ? null : standOf(over, f);
         }
-        if (signal.startsWith("poi:@")) {
+        // その場所でする事の段は、その場所を指す
+        boolean deed = signal.startsWith(jp.revati.skyabyss.quest.PlaceDeeds.PREFIX);
+        if (signal.startsWith("poi:@") || deed) {
             String name = signal.substring(5);
             List<ContinentPois.Poi> all = ContinentPois.all();
             for (int i = 0; i < all.size(); i++) {

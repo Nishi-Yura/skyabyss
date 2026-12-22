@@ -277,11 +277,9 @@
   "quest.skyabyss.ch1.koishi_camp.letter.read": "野営の手紙を読もう",
   "quest.skyabyss.ch1.moss_barrow.title": "苔塚の火",
   "quest.skyabyss.ch1.moss_barrow.summary": "小石の野営から、東の苔塚のあたりに煙が見えた。墓守のいない塚で、だれが火を焚いているのか見に行く。",
-  "quest.skyabyss.ch1.moss_barrow.done": "塚の火のそばに、鯨見の結び方で縛った薪の束があった。町のだれかが、まだ火を絶やさずにいる。\n背から戻る人が、この火を目印に帰ってこられるように。",
+  "quest.skyabyss.ch1.moss_barrow.done": "三つめの灯のそばに、鯨見の結び方で縛った薪の束があった。町のだれかが、まだ火を絶やさずにいる。\n背から戻る人が、この火を目印に帰ってこられるように。",
   "quest.skyabyss.ch1.moss_barrow.barrow.journal": "野営から東を見ると、苔塚のあたりに細い煙が上がっていた。\n塚の墓守は、ずっと前にいなくなったはずだ。",
   "quest.skyabyss.ch1.moss_barrow.barrow.reach": "野営の東の、苔塚へ行こう",
-  "quest.skyabyss.ch1.moss_barrow.clear.journal": "塚のまわりで、骸の兵が起きだしてくる。火のそばを片づけよう。",
-  "quest.skyabyss.ch1.moss_barrow.clear.kill": "苔塚のまわりの敵を払おう",
   "quest.skyabyss.ch1.northwatch.title": "北見の塔",
   "quest.skyabyss.ch1.northwatch.summary": "イサナの頼み。町の西の北見の塔に、昔の見張りが岩鯨のことを刻んだ壁がある。読みに行く。",
   "quest.skyabyss.ch1.northwatch.done": "「北の丘が一晩で形を変えた。岩鯨が寝返った」\n岩鯨は眠るとき、丘ごと寝返るのかもしれない。昔の見張りは、それを見ていたのだ。",
@@ -303,9 +301,11 @@
   "quest.skyabyss.ch1.whale_nostril.cave.journal": "職人の話では、巨神の肋骨の北東に、息をする洞がある。\n土地の人は、鯨の鼻の洞と呼ぶ。",
   "quest.skyabyss.ch1.whale_nostril.cave.reach": "巨神の肋骨の北東の、鯨の鼻の洞へ行こう",
   "quest.skyabyss.ch1.whale_nostril.cave.lead": "職人「洞は巨神の肋骨の北東だ。耳をすませて行け」",
-  "quest.skyabyss.ch1.whale_nostril.clear.journal": "洞の中に、骸の兵がいる。静かにさせないと、息が聞こえない。",
-  "quest.skyabyss.ch1.whale_nostril.clear.kill": "鯨の鼻の洞の敵を払おう",
   "dialogue.skyabyss.artisan.ch1m_a1": "巨神の肋骨から北東へ行くと、鯨の鼻と呼ばれる洞がある。\n洞が息をする、と土地の者は言う。",
   "dialogue.skyabyss.artisan.ch1m_a2": "洞の息は、上の岩鯨の息と同じ間で揺れるそうだ。俺の耳じゃ、もう聞き分けられん。\n背に上る前に、あんたの耳で聞いておけ。骸が入りこんでいるから、気をつけろ。",
-  "dialogue.skyabyss.artisan.ch1m_a2.ok": "聞いてくる。"
+  "dialogue.skyabyss.artisan.ch1m_a2.ok": "聞いてくる。",
+  "quest.skyabyss.ch1.moss_barrow.lights.journal": "塚を囲む苔の立石に、灯が三つ消えている。だれかがともして回っていたらしい。\n塚のまわりでは、骸の兵が起きだしている。払いながら、灯をともして回ろう。",
+  "quest.skyabyss.ch1.moss_barrow.lights.deed": "立石の足もとに立ち、灯をともそう",
+  "quest.skyabyss.ch1.whale_nostril.breath.journal": "洞の岩は、地面から顔を出した鯨の頭の形をしている。左の目、右の目、うしろの背。\n三つの所で耳をすませば、息の間が分かるはずだ。骸の兵には気をつけよう。",
+  "quest.skyabyss.ch1.whale_nostril.breath.deed": "鯨の岩のそばで、息を聞こう"
 }

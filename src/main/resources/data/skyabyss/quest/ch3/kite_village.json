@@ -55,13 +55,25 @@
     },
     {
       "id": "barrow",
-      "xp": 30,
+      "xp": 20,
       "objectives": [
         {
           "id": "reach",
           "type": "signal",
           "target": "poi:@windcut_barrow",
           "party": false
+        }
+      ]
+    },
+    {
+      "id": "blades",
+      "xp": 10,
+      "objectives": [
+        {
+          "id": "deed",
+          "type": "signal",
+          "target": "deed:windcut_barrow",
+          "count": 3
         }
       ]
     },

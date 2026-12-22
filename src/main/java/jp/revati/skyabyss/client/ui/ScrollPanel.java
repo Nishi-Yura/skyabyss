@@ -152,13 +152,12 @@ public final class ScrollPanel {
     }
 
     // 右の細い目盛り (中身が枠に入りきらないときだけ)。track: 地の色、thumb: つまみの色 (0xAARRGGBB)
-    public void drawBar(GuiGraphics g, int track, int thumb) {
+    public void drawBar(GuiGraphics g) {
         if (!scrollable()) {
             return;
         }
         int bx = x + w - BAR_W;
-        g.fill(bx, y, bx + BAR_W, y + h, track);
-        g.fill(bx, thumbY(), bx + BAR_W, thumbY() + thumbH(), thumb);
+        PlaceSkin.forScreen().scrollBar(g, bx, y, BAR_W, h, thumbY(), thumbH());
     }
 
     private boolean inBar(double mx, double my) {

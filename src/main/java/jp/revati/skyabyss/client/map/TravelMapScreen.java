@@ -67,7 +67,7 @@ public class TravelMapScreen extends Screen {
     record Palette(int text, int dim, int accent, int pale, int ring, int ringStrong, int road, int rim, int lost) {
     }
 
-    static final Palette SLATE = new Palette(0xFFE2D9C2, 0xFF8E8A7C, 0xFF7FD6D0, 0xFF9FE8FF, 0xFF2A5E6A, 0xFF4E9AA4, 0xCC9FE8FF, 0xFFC4BAA0, 0xFF6A6862);
+    static final Palette SLATE = new Palette(0xFFE2D9C2, 0xFF8E8A7C, 0xFF7FD6D0, 0xFF9FE8FF, 0xFF2A5E6A, 0xFF4E9AA4, 0xCC9FE8FF, 0xFFC4BAA0, 0xFF9A968C);
     static final Palette PARCH = new Palette(0xFF3B2A1A, 0xFF7A6448, 0xFF2E5E60, 0xFF1F4E58, 0x996B5236, 0xCC5A4228, 0xCC5A4228, 0xFF3B2A1A, 0xFF9A8A70);
     static final Palette INK = new Palette(0xFFCFE6E4, 0xFF6F8A8C, 0xFF7FD6D0, 0xFF9FE8FF, 0x664A9AA0, 0xAA6FC4C8, 0xAA9FE8FF, 0xFF7FD6D0, 0xFF55605F);
 

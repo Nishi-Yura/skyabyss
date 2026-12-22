@@ -260,11 +260,9 @@
   "dialogue.skyabyss.guest_ember_watch.ch4m_w4.ok": "……そうかもしれない。",
   "quest.skyabyss.ch4.idol_mine.title": "灰像の坑道",
   "quest.skyabyss.ch4.idol_mine.summary": "灰の民が拝んだ像が、東の坑道に埋まっている。生き残りの話を確かめに、坑道へ入る。",
-  "quest.skyabyss.ch4.idol_mine.done": "坑道の奥の像は、どれも下を向いていた。\n拝む者の顔ではなく、足もとの、ずっと下を。",
+  "quest.skyabyss.ch4.idol_mine.done": "坑道の奥の小さな像も、どれも下を向いていた。\n拝む者の顔ではなく、足もとの、ずっと下を。",
   "quest.skyabyss.ch4.idol_mine.mine.journal": "灰の民の生き残りが言っていた。東の灰像の坑道に、灰の民の像が埋まったままだ、と。\n跡地へ向かう道の途中にある。",
   "quest.skyabyss.ch4.idol_mine.mine.reach": "村の東の、灰像の坑道へ行こう",
-  "quest.skyabyss.ch4.idol_mine.clear.journal": "坑道の口に、黒石の甲殻と熾吐きが群れている。",
-  "quest.skyabyss.ch4.idol_mine.clear.kill": "坑道の黒石の甲殻と熾吐きを払おう",
   "quest.skyabyss.ch4.fire_draught.ash.kill": "灰ひきずりか熾り蟲を三体倒そう",
   "dialogue.skyabyss.artisan.ch4m_a1": "ページか。……字は読まん。俺が見るのは、手の跡だ。",
   "dialogue.skyabyss.artisan.ch4m_a2": "これを書いた手は、炉を閉じる手だった。火を消す手じゃない。返す手だ。\n……返したあとで、どこかへ降りるつもりだったんだろう。",
@@ -275,5 +273,7 @@
   "quest.skyabyss.ch4.ash_return.tell.journal": "余燼の心臓が止まった。灰は止み、山は眠った。\n灰炉の村の生き残りに知らせよう。",
   "quest.skyabyss.ch4.ash_return.tell.talk": "灰の民の生き残りに、山が眠ったと知らせよう",
   "quest.skyabyss.ch4.ash_return.forge.journal": "生き残りは、背の灰をひとつまみ、灰の民の最後の炉に返してほしいと言った。\n煤の炉は、村の南にある。",
-  "quest.skyabyss.ch4.ash_return.forge.reach": "村の南の、煤の炉へ行こう"
+  "quest.skyabyss.ch4.ash_return.forge.reach": "村の南の、煤の炉へ行こう",
+  "quest.skyabyss.ch4.idol_mine.lights.journal": "坑道の上に、灰に胸まで埋まった大きな像があった。手の前に、消えた灯が三つ残っている。\n灰の民がしていたように、灯をともそう。黒石の甲殻と熾吐きが寄ってくる。",
+  "quest.skyabyss.ch4.idol_mine.lights.deed": "像の手の前に、灯をともそう"
 }

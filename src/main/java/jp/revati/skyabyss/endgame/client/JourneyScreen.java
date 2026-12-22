@@ -189,7 +189,7 @@ public class JourneyScreen extends Screen {
                 int tw = FitText.draw(g, font, tier, x + 16, y2, 68, t >= RegionFame.STEPS.length ? GOLD : t > 0 ? TEXT : DIM, false);
                 int bx = x + 16 + Math.max(tw, 55) + 6;
                 int bw = right - 14 - bx;
-                bar(g, bx, y2 + 3, bw, progress(fame, t), t >= RegionFame.STEPS.length, false);
+                bar(g, bx, y2 + 3, bw, progress(fame, t), t >= RegionFame.STEPS.length);
                 if (!l.getString("flag").isEmpty()) {
                     // 今週の旗 (自分の組合なら桃色)
                     flag(g, right - 8, y2 + 8, l.getBoolean("mine") ? Paper.PINK : Paper.GREY);
@@ -226,14 +226,10 @@ public class JourneyScreen extends Screen {
         return (float) (fame - lo) / Math.max(1, RegionFame.STEPS[t] - lo);
     }
 
-    // 細い帯 (高さ 3。満ちれば明るい色)。cream = 生成りの帯の上
-    private static void bar(GuiGraphics g, int x, int y, int w, float frac, boolean full, boolean cream) {
-        g.fill(x, y, x + w, y + 3, cream ? Paper.CREAM_LO : Paper.EDGE);
-        g.fill(x + 1, y + 1, x + w - 1, y + 2, cream ? Paper.CREAM : Paper.BLACK_LO);
-        int fill = Math.max(0, Math.min(w - 2, Math.round((w - 2) * frac)));
-        if (fill > 0) {
-            g.fill(x + 1, y + 1, x + 1 + fill, y + 2, full ? (cream ? Paper.PINK_LO : 0xFFFFF6EA) : Paper.PINK);
-        }
+    // 細い帯 (高さ 4。満ちれば明るい色)
+    private static void bar(GuiGraphics g, int x, int y, int w, float frac, boolean full) {
+        jp.revati.skyabyss.client.ui.PlaceSkin skin = jp.revati.skyabyss.client.ui.LedgerStage.skin();
+        skin.gauge(g, x, y, w, 4, Math.max(0f, Math.min(1f, frac)), full ? 0xFFF6EA : skin.acc);
     }
 
     // 土地の印 (菱形の結晶。土地の色は意味の色)
@@ -280,7 +276,7 @@ public class JourneyScreen extends Screen {
         y += 12;
         FitText.draw(g, font, Component.translatable("gui.skyabyss.journey.codex_foes", foes, foesTotal), x, y, w, TEXT, false);
         y += 13;
-        bar(g, x, y, w, foesTotal == 0 ? 0f : (float) foes / foesTotal, foesTotal > 0 && foes >= foesTotal, true);
+        bar(g, x, y, w, foesTotal == 0 ? 0f : (float) foes / foesTotal, foesTotal > 0 && foes >= foesTotal);
         y += 8;
         for (FormattedCharSequence line : jp.revati.skyabyss.client.ui.JpWrap.split(font, Component.translatable("gui.skyabyss.journey.codex_open"), w)) {
             if (y + 9 > CODEX_BOTTOM) {
@@ -323,7 +319,7 @@ public class JourneyScreen extends Screen {
         FitText.draw(g, font, Component.translatable(job.nameKey()), x, y, w - sw - 5, TEXT, false);
         g.drawString(font, step, x + w - sw, y, t >= JobMastery.TIERS ? GOLD : TEXT, false);
         y += 12;
-        bar(g, x, y, w, (float) JobMastery.progress(xp), t >= JobMastery.TIERS, true);
+        bar(g, x, y, w, (float) JobMastery.progress(xp), t >= JobMastery.TIERS);
         y += 8;
         boolean capped = jp.revati.skyabyss.rpg.Growth.get(minecraft.player).level >= jp.revati.skyabyss.rpg.GrowthRules.MAX_LEVEL;
         for (FormattedCharSequence line : jp.revati.skyabyss.client.ui.JpWrap.split(font,
