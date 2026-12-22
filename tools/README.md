@@ -289,6 +289,7 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 - 地下のあるダンジョンの入口（見どころ `dungeon_*`）の坑と入口の間は組んだ土地では埋まっている。ゲームが建ったあと一度 `ContinentPois.fixMouth`（印 `mouth_v4`）で部品の地下を置き直す。
 - `land.py` は巨神の体の下と祠の広場（`lairs.py`）・生成器の平らに残す所（都・町・船着き場）・章の跡地から 160 を書き出しの地面のまま守り、縁を 16 でなじませる。守る所を変えると岩山などの置き場が土地全体でずれるので、1 枚だけでなく土地全体を組み直す。ゲームが動いている間に組むときは `SKYABYSS_AUTHORED_OUT=<仮の置き場>` で書いてから写す（動いているゲームがあると processResources が失敗する）。
 - **全土の仕上げ** (`land.py` のあと。山なみと谷・境目の混ぜ・崖の岩・道の切れ目): `python -u -X utf8 tools/gen/world/authored/polish.py plan|ground|apply <作業フォルダ>`（45 秒＋25 秒＋100 秒。元は git の版 `BASE` から取るので何度流しても重ならない。`land.py` で組み直したらコミットして `BASE` を替える）。土地ごとの山の高さは `SHAPE`、道の切れ目は `PAVE`、守る所は `holds`（変えたら作業フォルダの `prep.npz` を、`survey.py` を変えたら `raw.npz` も消す）。`apply` の 3 つ目に出力先を渡すと仮に書ける。確かめは `check_land.py`、全土の数値は `survey.py <出力.npz>`、撮影は `tools/shots/polish_look.txt`。
+  - 斜面の段のそろいは `plan` の最後に `ledges.py` が崩す（岩棚の高さは `st`、登り道は `way`、岩のかたまりの大きさは `chunk` の 3.6）。`plan` の記録の `climb`（道から 1 段ずつで行ける割合）が前より 1% を超えて下がらないこと、`cut off places` が最後に 0 になることを見る。
   - 直したあとは `python -X utf8 tools/gen/world/authored/check_columns.py <作業フォルダ>` (約 60 秒) で、浮いた草花と岩の下の薄いすき間が前の版より増えていないかを全土で見る。
 - 区画の頭の `roofs` は、地下の広間の屋根が歩く地面の列（`ContinentAuthored.Tile.roofs`。無いと入口の上の道が穴の底と読まれる）。
 - 看板の比べ: `sign_check.py gen` → `SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_signs.txt -PshotsName=land_signs` → `sign_check.py cmp`（元の看板は `run/shots/land_<土地>/dumps` の書き出し。x, z で合わせる）。

@@ -10,6 +10,7 @@
    山なみ・谷・崖の帯・低いうねりを大きな模様で置く。動かさない所から離れるほど大きく動かせる
 2. 列の動かし方: 地面の皮 (上の 4 段) はそのまま、その下の石を足し引きする。木は幹の列の高さで一本まるごと動かす。
    宙に浮いた岩・岩の門は塊ごと同じ高さで動かす
+   最後に ledges.py で、斜面の段のそろいを岩棚と岩のかたまりに崩す
 3. 地面の混ぜ: 土地の境のそばでは、地面の皮を少し離れた列から写す。離れ方は境に近いほど大きく、混ざり方がなだらかに変わる
 """
 from __future__ import annotations
@@ -31,6 +32,7 @@ from scipy import ndimage as nd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import alib  # noqa: E402
 import lairs as LAIRS  # noqa: E402
+import ledges as LEDGES  # noqa: E402
 import shapes as S  # noqa: E402
 import survey as V  # noqa: E402
 
@@ -518,6 +520,23 @@ def heights(w, work):
     P = np.pad(np.where(land, H, -999), 1, mode="edge")
     peak1 = np.maximum.reduce([P[1:-1, 2:], P[1:-1, :-2], P[2:, 1:-1], P[:-2, 1:-1]])
     H = np.where(tidy & (d_line < 8) & (H >= peak1 + 1) & (peak1 > -900), peak1, H)
+    # 斜面を岩棚と岩のかたまりに崩す。見どころの台は、建物から 6 より外の丸い縁だけ動かす
+    ring = ride & (nd.distance_transform_edt(w["made"] == 0) > 6) & ~grow(w["over"] | w["cave"], 3)
+    before = H
+    fix = ~land | hold | (rigid & ~ring)
+    # 都の部品は四角い敷地 (角が holds の円から出る)
+    cx, cz = json.loads((ROOT / "src/main/resources/data/skyabyss/continent/layout.json").read_text(encoding="utf-8"))["capital"]
+    fix[cz - ORG - 154:cz - ORG + 155, cx - ORG - 154:cx - ORG + 155] = True
+    H = LEDGES.ledges(H, land, fix, w["trunk"], ORG).astype(np.int32)
+    # 幹の列は木と一緒に動くので、埋めない
+    can = ~fix & ~w["trunk"]
+    H = LEDGES.fill_pits(H, land, can)
+    H = LEDGES.fill_pits(LEDGES.reconnect(before, H, land, road & land, ~fix), land, can)
+    tick("ledges")
+    see = land & free
+    for n_, a in (("before", before), ("after", H)):
+        print(f"  climb {n_}: {100 * LEDGES.reach(a, land, road & land)[see].mean():.1f}% of the free land from the roads by 1-steps", flush=True)
+    tick("climb")
     return H, dict(hold=hold, whole=ride & free, road=road, site=site, wet=wet, land=land, band=band, d_hold=d_hold, d_line=d_line)
 
 
@@ -760,6 +779,20 @@ _W = None
 _LINES = None
 
 
+def dress(raw, p, out):
+    """草の土手の茶色い横縞を切る: 段の縁の草を、まだらに苔と荒れた土にする"""
+    names = [str(s) for s in raw["names"]]
+    H = np.where(p["land"], p["H"], 9999).astype(np.int32)
+    low = np.where(p["land"], H, -9999) - cross(H, np.minimum, 9999)
+    grass = np.isin(out["skin"][..., 0], [i for i, n in enumerate(names) if n.startswith("minecraft:grass_block")]) & ~p["rock"] & p["land"] & ~p["hold"] & (raw["made"] == 0)
+    zs, xs = np.mgrid[ORG:ORG + SIZE, ORG:ORG + SIZE].astype(np.float32)
+    a = N.fbm(xs, zs, 9, 822, 2) + 0.30 * (np.random.default_rng(821).random((SIZE, SIZE), np.float32) - 0.5)
+    edge = grass & (low >= 1)
+    for m, s in ((edge & (a > 0.44), "minecraft:moss_block"), (edge & (a < 0.33), "minecraft:coarse_dirt")):
+        out["skin"][..., 0][m] = names.index(s)
+        out["moved"] |= m
+
+
 def share(work):
     """区画ごとの処理が読む図を .npy に (プロセスどうしで写さずに読む)"""
     work = Path(work)
@@ -768,10 +801,11 @@ def share(work):
     lift = np.where(p["land"], p["H"].astype(np.int32) - g, 0)
     # 木のかかった列は、いちばん近い幹の高さで動かす
     d, (iz, ix) = nd.distance_transform_edt(~raw["trunk"], return_indices=True)
-    canopy = np.where((d <= 9) & raw["tree"], lift[iz, ix], lift)
+    canopy = np.where((d <= 16) & raw["tree"], lift[iz, ix], lift)
     sz, sx = p["sz"].astype(np.int32), p["sx"].astype(np.int32)
     out = dict(g=g.astype(np.int16), lift=lift.astype(np.int16), canopy=canopy.astype(np.int16), skin=raw["skin"][sz, sx], owner=raw["owner"], biome=raw["biome"],
                region=raw["region"], roof=raw["roof"], made=raw["made"], rock=p["rock"], land=p["land"], whole=p["whole"], moved=(sz != np.arange(SIZE)[:, None]) | (sx != np.arange(SIZE)[None]))
+    dress(raw, p, out)
     (work / "share").mkdir(exist_ok=True)
     for k, v in out.items():
         np.save(work / "share" / f"{k}.npy", v)

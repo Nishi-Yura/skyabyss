@@ -76,7 +76,9 @@ public final class ContinentRegen {
     //      動かし尽くして元の場所に強行して建てる集落 (潮垣の砦村) の台の縁を、まわりの地形へなだらかに下ろす)
     // 19 = 2026-12-22 (全土の仕上げ: 山なみと谷の起伏を大きく・境目の地面を混ぜる・急な所は岩の面・西門の前の墓地に道を通す・
     //      雪で途切れた道をつなぐ・地下の広間の上を地面として扱う。tools/gen/world/authored/polish.py)
-    public static final int VERSION = 19;
+    // 20 = 2026-12-22 (斜面の段のそろいを崩す: 棚田のような段々を、高さも幅もまちまちの岩棚と岩のかたまりに。
+    //      ユーザー「山とか斜めのところが、きれいにブロック積上がりすぎて変」。tools/gen/world/authored/ledges.py)
+    public static final int VERSION = 20;
     static final String FILE = "skyabyss/continent_version.txt";
     static final String BACKUP = "skyabyss_backup";
     // 人の永続データ: その人が入ったときの大陸の版 (倒れて消えても、埋まっていなければ何もしないので害はない)

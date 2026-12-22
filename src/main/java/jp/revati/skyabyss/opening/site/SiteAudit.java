@@ -88,9 +88,9 @@ public final class SiteAudit {
         Report rep = new Report();
         // 乾いた陸に建てる。水・人の建物で建てられなかった (SiteJob が諦めて消した) ら、東へずらして最大 TRIES 回やり直す
         for (int attempt = 0; attempt < TRIES; attempt++) {
-            for (int tries = 0; tries < 10 && !dry(level, x, z); tries++) {
-                x += 40;
-            }
+            BlockPos land = nearLand(level, Blueprint.get(name), x, z);
+            x = land.getX();
+            z = land.getZ();
             SiteData tmp = new SiteData();
             BlockPos start = new BlockPos(x, level.getSeaLevel() + 8, z);
             SiteData.Entry e = tmp.add("audit", 0, start, yaw);
@@ -107,6 +107,7 @@ public final class SiteAudit {
                 x += 97;
                 continue;
             }
+            USED.add(job.origin);
             auditPlaced(level, Blueprint.get(name), job.rot, job.mirror, job.origin, "site:" + name + " yaw" + yaw, rep);
             return rep;
         }
@@ -114,11 +115,39 @@ public final class SiteAudit {
         return rep;
     }
 
+    // 試し建てした部品の場所。次の部品を重ねない
+    private static final List<BlockPos> USED = new ArrayList<>();
+
+    // (x, z) から 40 おきに近い順で 400 まで (都に入らないよう z 300 から南だけ)、地図の名所から離れ、乾いていて、本物の場所選びが選ぶ平らさの所。
+    // 平らさ: 小さな物は敷地の高低差 6 まで (ChapterPlanner.STAGES の 2 段目)、大きな物は 40 まで (SiteJob.relocate と同じ)。無ければ元の点
+    private static BlockPos nearLand(ServerLevel level, Blueprint bp, int x, int z) {
+        int[] r = bp.worldRect(0, false, BlockPos.ZERO);
+        int half = Math.max(r[2] - r[0], r[3] - r[1]) / 2 + 1;
+        int range = half >= 16 ? 40 : ChapterPlanner.STAGES[1][0];
+        SiteFinder.Probe probe = new SiteFinder.Probe(level);
+        for (int ring = 0; ring <= 10; ring++) {
+            for (int i = -ring; i <= ring; i++) {
+                for (int[] d : new int[][] {{i, -ring}, {i, ring}, {-ring, i}, {ring, i}}) {
+                    int nx = x + d[0] * 40;
+                    int nz = z + d[1] * 40;
+                    if (nz >= 300 && USED.stream().noneMatch(p -> Math.hypot(p.getX() - nx, p.getZ() - nz) < half + 30)
+                            && !jp.revati.skyabyss.world.continent.ContinentAuthored.nearBuiltPoi(nx, nz, half + 40) && dry(level, nx, nz)
+                            && SiteFinder.area(probe, nx, nz, half, half, range, false, false).ok()) {
+                        return new BlockPos(nx, 0, nz);
+                    }
+                }
+            }
+        }
+        return new BlockPos(x, 0, z);
+    }
+
     // 中心の 25x25 に、水・木が建物の邪魔をする所が無いか (水面と海底の高さが同じ = 水が無い)。
     // 読み込み済みのチャンクには地形生成用 (_WG) の高さ図が残っていない ("Unprimed heightmap" の ERROR になる) ので、ふつうの高さ図で見る
     private static boolean dry(ServerLevel level, int x, int z) {
         for (int dx = -12; dx <= 12; dx += 6) {
             for (int dz = -12; dz <= 12; dz += 6) {
+                // 読み込んでいない区画の高さは世界の底になり、必ず「陸でない」になる
+                level.getChunk((x + dx) >> 4, (z + dz) >> 4);
                 int a = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x + dx, z + dz);
                 int b = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR, x + dx, z + dz);
                 if (a != b || a <= level.getSeaLevel()) {
