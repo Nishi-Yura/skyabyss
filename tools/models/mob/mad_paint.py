@@ -1,112 +1,128 @@
 # -*- coding: utf-8 -*-
-"""灰の鹿のメッシュの絵（12/07）。3D の位置と面の向きから画素の色を決める（ノイズ・ぼかし・ディザなし）。
-色は 12/03 の箱のまま: 黒に近い灰茶の毛・淡い灰の喉と敷物・骨色の角・黒い蹄と鼻・焦げ茶の鞍。
-光るのは背の燠の割れ目と、角の枝先だけ（橙）。
-"""
-from __future__ import annotations
-
+"""灰色の鹿の絵（12/23）。背は炭、脇は灰、腹と喉は灰白へ毛先で移る。光は背と首の燠の割れ目・角の先・目だけ。skinkit の陰（petkit.Coat）。"""
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import meshkit as K  # noqa: E402
+import mad_gen as G  # noqa: E402
+import petkit as T  # noqa: E402
 
-L = K._unit([-0.45, 0.8, -0.55])
-PICK = 1
-STAGE = 1
-
+PICK = STAGE = 1
 PALETTES = {
-    1: {'name': '1 灰の毛・燠',
-        'fu': [(26, 22, 20), (38, 32, 29), (54, 46, 41), (74, 64, 57), (98, 88, 80)],
-        'pe': [(96, 92, 86), (137, 132, 125), (184, 178, 170), (206, 200, 191)],
-        'as': [(70, 66, 62), (110, 106, 100), (150, 146, 140)],
-        'an': [(104, 96, 84), (150, 142, 126), (196, 188, 168), (226, 220, 202)],
-        'hf': [(16, 14, 14), (32, 28, 27), (50, 44, 42)],
-        'no': [(14, 12, 12), (34, 30, 30)],
-        'le': [(36, 22, 16), (58, 36, 24), (84, 54, 36), (112, 76, 50)],
-        'ey': [(214, 116, 50), (246, 176, 90)],
-        'gl': [(215, 116, 50), (231, 153, 75), (247, 200, 120)]},
+    1: {'name': '1 炭と灰・燠',
+        'fu': [(24, 22, 25), (41, 38, 41), (64, 60, 61), (92, 87, 85), (124, 117, 112), (156, 149, 142)],
+        'pe': [(112, 106, 104), (152, 146, 140), (190, 184, 175), (222, 217, 207)],
+        'an': [(66, 56, 52), (112, 100, 88), (164, 152, 132), (212, 202, 180)],
+        'hf': [(17, 15, 18), (33, 30, 33), (56, 51, 52)],
+        'le': [(38, 25, 22), (62, 40, 31), (92, 61, 44), (126, 88, 62)],
+        'cl': [(72, 26, 24), (116, 42, 30), (164, 66, 38), (206, 104, 56)],
+        'me': [(92, 70, 40), (156, 122, 66), (214, 184, 118)],
+        'gl': [(214, 92, 38), (244, 146, 62), (255, 208, 128)]},
 }
+PALETTES[1]['no'] = PALETTES[1]['hf']
+_C = [None]
 
 
-def _lv(n, steps, bias=0.0):
-    lum = 0.36 + 0.54 * np.maximum(0.0, n @ L) + 0.10 * n[:, 1] + bias
-    return np.clip(np.round(lum * (steps - 1)), 0, steps - 1).astype(int)
+def prepare(parts):
+    _C[0] = T.Coat(parts)
+
+
+def fur(c):
+    R, W, g = c.R['fu'], c.R['pe'], c.R['gl']
+    x, y, z = np.abs(c.X[:, 0]), c.X[:, 1], c.X[:, 2]
+    j = c.coat.tuft(c.u, c.v)
+    glow = np.zeros(c.k, bool)
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 5, .04, .4)          # 0..4
+    tone = np.ones(c.k, int)                                    # 毛の色の帯: 0 = 炭、1 = 灰、2 = 淡い灰
+    if c.nm == 'torso':
+        t = (y - 15.0) / 13.0 + .10 * j
+        tone = np.where(t > .82, 0, np.where(t > .30, 1, 2))
+        # 鹿の子: 脇に並ぶ淡い斑（背と平行な 2 列）
+        for y0, off in ((24.6, 0.0), (22.0, 1.7)):
+            q = (z + off) % 3.4 - 1.7
+            m = (np.hypot(q * .9, y - y0 - .3 * np.sin(z)) < .72) & (z > -10) & (np.abs(c.n[0]) > .4)
+            tone[m] = 3
+        dist = np.min([T.seg(c.X, s) for s in G.CRACKS], 0)
+    elif c.nm == 'neck':
+        tone = np.where(c.n[2] + .35 * c.n[1] > .25 + .3 * j, 0, 1)
+        dist = T.seg(c.X, G.NECKC)
+    elif c.nm.startswith(('thigh', 'shin')):
+        tone = np.where(y < 13.0 + 3.0 * j, 0, 1)
+        band = (y < 4.7 + .5 * j) & (y > 2.9)                   # 球節の淡い輪
+        tone[band] = 2
+        tone[c.nm.startswith('thigh_b') & (z > 11.0 + j) & (y > 17)] = 2   # 尻の白
+    elif c.nm == 'skull':
+        tone = np.where((y > 35.4 + .6 * j) & (x < 1.7 + .5 * j) | (z < -26.6 + .6 * j), 0, 1)
+        tone[(np.hypot(y - 35.6, z + 21.6) < 1.75) & (x > 1.6)] = 2
+    elif c.nm.startswith('ear'):
+        tone = np.where((c.n[2] < -.2) & (x < 6.4), 2, np.where(x > 6.0 + .6 * j, 0, 1))
+    elif c.nm.startswith('lid'):
+        tone[:] = 0
+    col = np.where((tone == 0)[:, None], R[np.clip(lv - 1, 0, 2)], R[np.clip(lv + 1, 1, 4)])
+    pale = tone == 2
+    col[pale] = np.where((lv[pale] < 2)[:, None], R[4], W[np.clip(lv[pale] - 1, 0, 3)])
+    col[tone == 3] = np.where((lv[tone == 3] < 2)[:, None], R[4], R[5])
+    if c.nm in ('torso', 'neck'):
+        core = dist < .34
+        edge = (dist < .85) & ~core
+        col[edge] = R[0]
+        col[core] = g[np.clip((lv[core] + 1) // 2, 0, 2)]
+        glow = core
+    return col, glow
+
+
+def pale(c):
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, .08, .5)
+    return c.R['pe'][lv], None
+
+
+def antler(c):
+    R, g = c.R['an'], c.R['gl']
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, .05)
+    col = R[lv]
+    groove = (np.floor(c.v * 2) % 3 == 0) & (np.abs(c.v % 1.5) < .5)
+    col[groove] = R[np.clip(lv[groove] - 1, 0, 3)]
+    u = c.u - np.max((c.p.V - c.p.V.mean(0)) @ c.coat.fr[id(c.p)][1])
+    end = c.p.V[-1]
+    r = np.linalg.norm(c.X - end, axis=1)
+    hot = r < 1.5
+    warm = (r < 2.4) & ~hot
+    if c.nm.startswith('burr'):
+        hot[:] = warm[:] = False
+    col[warm] = R[0]
+    col[hot] = g[np.where(r[hot] < .8, 2, 1)]
+    return col, hot
+
+
+def felt(c):
+    R = c.R['cl']
+    if c.nm == 'felt':
+        W = c.R['fu']
+        lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, 0)
+        col = W[np.clip(lv + 1, 1, 5)]
+        hem = np.abs(c.d - 1.0) < .28
+        col[hem | (c.d < .5)] = R[np.clip(lv[hem | (c.d < .5)], 0, 3)]
+        z = c.X[:, 2] - 1.7
+        y = c.X[:, 1]
+        m = (np.abs(np.abs(z) + (y - 19.4) * .55 - 1.4) < .28) & (y < 23) & (c.d > 1.4)   # 裾の山形の刺し縫い
+        col[m] = R[3]
+        return col, None
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, .05, .6)
+    return R[lv], None
+
+
+def eye(c):
+    y, z = c.X[:, 1], c.X[:, 2]
+    col = np.repeat(c.R['gl'][1:2], c.k, 0)
+    pup = np.hypot((y - 35.7) * 1.6, z + 21.8) < .55
+    rim = np.hypot(y - 35.7, z + 21.6) > .78
+    col[rim] = c.R['fu'][0]
+    col[pup] = c.R['fu'][0]
+    return col, ~(pup | rim)
 
 
 def painter_for(pal, stage=None):
-    def paint(p, X, n, d, fi):
-        k = len(X)
-        n = np.asarray(n, float).reshape(-1, 3) if np.ndim(n) > 1 else np.tile(np.asarray(n, float), (k, 1))
-        d = np.asarray(d, float) * np.ones(k)
-        mat, nm = p.mat, p.name
-        ramp = np.array(pal.get(mat, pal['fu']))
-        top = len(ramp) - 1
-        lv = _lv(n, len(ramp))
-        glow = np.zeros(k, bool)
-        if mat == 'fu':
-            # 毛: 面の明るさ 3 段、腹と喉は淡い灰、背筋は一段暗い
-            lv = np.clip(np.where(n @ L > 0.35, 3, np.where(n @ L > -0.05, 2, 1)), 0, top)
-            col = ramp[lv]
-            belly = n[:, 1] < -0.5
-            col[belly] = np.array(pal['pe'])[np.clip(lv[belly] - 2, 0, 3)]
-            spine = (np.abs(X[:, 0]) < 1.0) & (n[:, 1] > 0.7)
-            col[spine] = ramp[np.clip(lv[spine] - 1, 0, top)]
-            # 尻の白い斑（鹿の目印）
-            rump = (X[:, 2] > 10.0) & (X[:, 1] > 21.0) & (n[:, 2] > 0.3)
-            col[rump] = np.array(pal['pe'])[np.clip(lv[rump], 0, 3)]
-            pe = np.array(pal['pe'])
-            # 背と脇に灰の斑（ずらした格子の淡い点。腹へ向かうほど消える）
-            if nm in ('torso', 'haunch'):
-                # 12/14: 斑が 1 画素で遠目に消えていたので、格子を広げ点を大きく・不揃いに（背は大きく、腹へ小さく）
-                gx = (X[:, 2] + 60.0) / 3.6
-                gy = (X[:, 1] + 60.0) / 3.0 + 0.5 * (np.floor(gx) % 2)
-                cx, cy = np.floor(gx), np.floor(gy)
-                jit = ((cx * 7 + cy * 13) % 5) / 5.0
-                rad = 0.18 + 0.10 * jit + 0.03 * np.clip(X[:, 1] - 23.0, 0, 3)
-                keep = jit < 0.65
-                dap = keep & (np.hypot(gx % 1.0 - 0.5 - 0.15 * (jit - 0.5), gy % 1.0 - 0.5) < rad) & (X[:, 1] > 21.0) & (np.abs(X[:, 0]) > 1.6) & (n[:, 1] > -0.4) & (n[:, 1] < 0.8)
-                col[dap] = pe[np.clip(lv[dap] - 1, 0, 3)]
-            # 脚: 管骨は一段暗い靴下、球節の上に淡い輪
-            if nm.startswith('shin'):
-                sock = X[:, 1] < 8.6
-                col[sock] = ramp[np.clip(lv[sock] - 1, 0, top)]
-                ring = (X[:, 1] > 3.0) & (X[:, 1] < 4.2)
-                col[ring] = pe[np.clip(lv[ring] - 1, 0, 3)]
-            # 顔: 鼻面の先と目の輪が淡い
-            if nm.startswith('snout'):
-                tip = X[:, 2] < -26.2
-                col[tip] = pe[np.clip(lv[tip] - 1, 0, 3)]
-            if nm.startswith('skull'):
-                er = (np.abs(np.hypot(np.abs(X[:, 0]) - 2.9, X[:, 1] - 35.4) - 1.25) < 0.35) & (X[:, 2] < -19.4)
-                col[er] = pe[np.clip(lv[er] - 1, 0, 3)]
-        elif mat == 'pe':
-            col = ramp[np.clip(lv, 0, top)]
-            tuft = np.abs((X[:, 0] * 1.3 + X[:, 2] * 0.5) % 1.8 - 0.9) > 0.68
-            col[tuft] = ramp[np.clip(lv[tuft] - 1, 0, top)]
-        elif mat == 'an':
-            col = ramp[np.clip(lv, 0, top)]
-            # 角の先は燠のように赤く光る（枝の先 1/4 だけ）
-            if nm.startswith('tine') or nm.startswith('antler'):
-                hot = X[:, 1] > (51.0 if nm.startswith('antler') else 0.0)
-                if nm.startswith('tine'):
-                    hot = X[:, 1] > (43.4, 48.4, 51.4)[int(nm[-1])]
-                g = np.array(pal['gl'])
-                col[hot] = g[np.clip(lv[hot], 0, 2)]
-                glow |= hot
-        elif mat == 'gl':
-            col = np.array(pal['gl'])[np.clip(lv, 0, 2)]
-            glow[:] = True
-        elif mat == 'ey':
-            col = ramp[np.clip(lv, 0, top)]
-            glow[:] = True
-        elif mat == 'le':
-            col = ramp[np.clip(lv, 0, top)]
-            stitch = (d < 0.12)
-            col[stitch] = ramp[np.clip(lv[stitch] + 1, 0, top)]
-        else:
-            col = ramp[np.clip(lv, 0, top)]
-        return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
-    return paint
+    pal = dict(pal, ey=pal['gl'])
+    return T.painter(lambda: _C[0], pal, dict(fu=fur, pe=pale, an=antler, cl=felt, le=T.leather('me'), me=T.metal(), ey=eye))

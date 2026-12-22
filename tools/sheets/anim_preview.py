@@ -7,6 +7,7 @@
 
 行 = 動き。列 = 時刻 (一度だけの動きは、いちばん大きく動く打つ瞬間とその直後を必ず入れる)。横の線は地面。
 札の「下 n」は、体のいちばん低い点が地面より n/16 ブロック下にあること。"""
+import os
 import json
 import math
 import re
@@ -136,7 +137,7 @@ class Model:
 
 
 def draw(m, W, size, cen, span, view):
-    yaw, pit = math.radians(view), math.radians(12)
+    yaw, pit = math.radians(view), math.radians(float(os.environ.get('SHEET_PITCH', '12')))
     # ゲームの向き (前 = -Z) を正面にして、少し横・上から
     R = np.array([[1, 0, 0], [0, math.cos(pit), -math.sin(pit)], [0, math.sin(pit), math.cos(pit)]]) @ np.array(
         [[math.cos(yaw), 0, math.sin(yaw)], [0, 1, 0], [-math.sin(yaw), 0, math.cos(yaw)]]) @ np.diag([-1, 1, -1])

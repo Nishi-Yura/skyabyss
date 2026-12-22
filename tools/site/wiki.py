@@ -44,7 +44,7 @@ PAGES = [
     ("wiki-endgame.html", "エンドコンテンツ", "物語のあとの遊びの全部（塔・裏ボス・巡り路・神器・秘伝など）"),
     ("wiki-shops.html", "店", "店ごとの品と値段"),
     ("wiki-places.html", "場所", "土地・町・見どころ・ダンジョン・巨神の居場所"),
-    ("wiki-mounts.html", "乗り物", "見た目と値段"),
+    ("wiki-mounts.html", "乗り物", "見た目・特性・値段"),
     ("wiki-titles.html", "称号", "称号と手に入れ方"),
     ("wiki-deeds.html", "記し", "この mod の進捗"),
     ("wiki-lore.html", "伝承の書", "伝承の全部のページ（ネタばれ）"),
@@ -676,11 +676,12 @@ def mounts_page():
         lid, stage, price = m.group(1), int(m.group(2)), int(m.group(3))
         nm = lang("mount.skyabyss.look." + lid)
         rows.append('<tr id="mount-%s"><th scope="row">%s</th><td>%s</td><td class="num">%s</td><td>%s</td></tr>' % (
-            lid, esc(nm), when.get(stage, stage), "最初から持つ" if price == 0 else price, esc(lang("mount.skyabyss.look.%s.desc" % lid))))
+            lid, esc(nm), when.get(stage, stage), "最初から持つ" if price == 0 else price, "<b>%s</b>: %s<br>%s" % (
+                esc(lang("mount.skyabyss.trait." + lid)), esc(lang("mount.skyabyss.trait.%s.desc" % lid)), esc(lang("mount.skyabyss.look.%s.desc" % lid)))))
         add_search(nm, "乗り物", "wiki-mounts.html#mount-" + lid)
-    body = section("looks", "見た目（%d）" % len(rows), '<div class="tablewrap"><table><thead><tr><th scope="col">見た目</th><th scope="col">開く時</th><th scope="col">鐘銭</th><th scope="col">姿</th></tr></thead><tbody>%s</tbody></table></div>' % "".join(rows),
+    body = section("looks", "見た目（%d）" % len(rows), '<div class="tablewrap"><table><thead><tr><th scope="col">見た目</th><th scope="col">開く時</th><th scope="col">鐘銭</th><th scope="col">特性と姿</th></tr></thead><tbody>%s</tbody></table></div>' % "".join(rows),
                    "都の子の止まり木で買います。見た目は一度買えば、性能の段はどの見た目にも付きます。")
-    wiki_page("wiki-mounts.html", "乗り物", "乗り笛で呼ぶ乗り物の見た目と値段。", body, count="%d" % len(rows))
+    wiki_page("wiki-mounts.html", "乗り物", "乗り笛で呼ぶ乗り物の見た目・特性・値段。", body, count="%d" % len(rows))
 
 
 def titles_page():

@@ -9,14 +9,14 @@ BPM, BAR = 76, 3
 A1, B, A3, CODA, BARS = 0, 8, 16, 22, 26
 
 A_CH = "Dm | Gm | C | F | Bb | Gm | A7 | Dm"
-B_CH = "F | C | Dm | Bb | Gm | Dm | E7 | A"
+B_CH = "F | C/E | F | Bb | Gm | Dm | E7 | A"
 TURN_CH = "Gm | A7"
 A6_CH = "Dm | Gm | C | F | A7 | Dm"
 CODA_CH = "Gm | Dm/F | Gm6 | A7"
 CODA_MEL = "r:3 | r:3 | Bb3:1 C4:1 D4:1 | C#4:2 E4:1"
 A_MEL = ("A3:2 D4:1 | D4:1.5 C4:.5 Bb3:1 | C4:1 E4:1 G4:1 | F4:3 | "
          "F4:1 D4:1 Bb3:1 | G4:1.5 F4:.5 D4:1 | E4:1 C#4:1 A3:1 | D4:3")
-B_MEL = ("A4:2 C5:1 | G4:2 E4:1 | F4:1 A4:1 D5:1 | D5:2 Bb4:1 | "
+B_MEL = ("A4:2 C5:1 | G4:2 E4:1 | F4:1 A4:1 C5:1 | D5:2 Bb4:1 | "
          "Bb4:1 A4:1 G4:1 | F4:1.5 E4:.5 D4:1 | G#4:2 B4:1 | A4:3")
 TURN_MEL = "Bb3:1 C4:1 D4:1 | C#4:2 E4:1"
 

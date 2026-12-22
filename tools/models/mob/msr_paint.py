@@ -1,112 +1,134 @@
 # -*- coding: utf-8 -*-
-"""空の鱏のメッシュの絵（12/07）。3D の位置と面の向きから画素の色を決める（ノイズ・ぼかし・ディザなし）。
-色は 12/03 の箱のまま: 背は深い空の青、腹は淡い灰白（翼の縁まで）、背に淡い斑、焦げ茶の鞍。
-光るのは翼の芯の 1 本の線と、目だけ（空の水色）。
-"""
-from __future__ import annotations
-
+"""空鱏の絵（12/23）。背は空の藍、縁へ向けて淡く、輪の斑が翼の先へ小さくなる。腹は白くえらが五筋。光は翼の筋と目だけ。skinkit の陰（petkit.Coat）。"""
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import meshkit as K  # noqa: E402
 import msr_gen as G  # noqa: E402
+import petkit as T  # noqa: E402
 
-L = K._unit([-0.45, 0.8, -0.55])
-PICK = 1
-STAGE = 1
-
+PICK = STAGE = 1
 PALETTES = {
-    1: {'name': '1 空の青・淡い腹',
-        'sk': [(22, 40, 64), (32, 57, 89), (44, 76, 112), (57, 94, 136), (80, 120, 162)],
-        'be': [(140, 152, 164), (176, 188, 198), (206, 215, 222), (228, 234, 238)],
-        'fn': [(40, 70, 104), (60, 96, 136), (86, 126, 166), (120, 160, 196)],
-        'bk': [(150, 160, 170), (200, 210, 218), (232, 238, 242)],
-        'le': [(44, 26, 18), (70, 42, 28), (100, 64, 42), (132, 90, 60)],
-        'cl': [(90, 100, 112), (130, 140, 150), (170, 180, 188), (206, 215, 222)],
-        'mo': [(14, 22, 34), (24, 36, 52), (36, 52, 72)],
-        'ey': [(126, 202, 244), (165, 220, 248)],
-        'gl': [(126, 202, 244), (165, 220, 248), (210, 240, 252)]},
+    1: {'name': '1 空の藍・白い腹',
+        'sk': [(20, 34, 58), (30, 52, 86), (42, 74, 114), (62, 102, 146), (98, 140, 178)],
+        'be': [(124, 140, 158), (170, 184, 198), (208, 218, 226), (238, 242, 246)],
+        'fn': [(54, 90, 130), (94, 138, 176), (146, 186, 212)],
+        'le': [(46, 28, 20), (74, 46, 30), (108, 70, 46), (144, 104, 68)],
+        'cl': [(112, 54, 34), (158, 82, 44), (204, 122, 64)],
+        'me': [(82, 64, 38), (148, 114, 60), (214, 178, 100)],
+        'gl': [(126, 202, 244), (176, 226, 250), (226, 246, 254)]},
 }
+PALETTES[1].update(mo=PALETTES[1]['sk'], ey=PALETTES[1]['sk'])
+_C = [None]
+# 翼の筋（弦の 0.36 の所。骨のしなりと一緒に動く）
+_X = [9.0, 12.0, 16.0, 20.0, 24.0, 28.0, 33.0, 38.0, 43.0, 47.0]
+VEIN = [np.array([(x * s, G.top_y(x, G.plan(x)[0] + .36 * (G.plan(x)[1] - G.plan(x)[0])), G.plan(x)[0] + .36 * (G.plan(x)[1] - G.plan(x)[0])) for x in _X]) for s in (1, -1)]
+# 斑（|x|, 弦の位置, 半径, 輪か）
+SPOTS = [(10.6, .70, 1.5, 1), (14.4, .20, 1.2, 1), (15.0, .74, 1.3, 1), (19.0, .16, .9, 0), (19.6, .72, 1.5, 1), (23.6, .20, .8, 0), (24.6, .70, 1.2, 1), (29.4, .72, 1.1, 1), (34.0, .70, .9, 0), (38.4, .70, .8, 0), (42.6, .68, .7, 0),
+         (3.0, .16, .9, 0), (7.2, .22, 1.1, 1), (3.4, .84, .9, 0)]
 
 
-def _lv(n, steps, bias=0.0):
-    lum = 0.36 + 0.54 * np.maximum(0.0, n @ L) + 0.10 * n[:, 1] + bias
-    return np.clip(np.round(lum * (steps - 1)), 0, steps - 1).astype(int)
+def prepare(parts):
+    _C[0] = T.Coat(parts)
+
+
+def skin(c):
+    R, B, F, Gl = c.R['sk'], c.R['be'], c.R['fn'], c.R['gl']
+    x, y, z = c.X.T
+    ax = np.abs(x)
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 5, .03)
+    col = R[lv]
+    glow = np.zeros(c.k, bool)
+    if c.nm.startswith(('disc', 'wing')):
+        le, te = np.interp(ax, G.PX, G.PLE), np.interp(ax, G.PX, G.PTE)
+        t = (z - le) / np.maximum(te - le, .1)
+        if c.n[1] > -.02:
+            jag = .5 * c.coat.tuft(z, ax, .8)
+            e = np.minimum(z - le, te - z)
+            rim = e < 1.0 + jag                                     # 縁の淡い帯
+            col[rim] = F[np.clip(lv[rim] - 2, 0, 2)]
+            dk = (e >= 1.0 + jag) & (e < 1.6 + jag)
+            col[dk] = R[np.clip(lv[dk] - 1, 0, 4)]
+            for (sx, st, sr, ring) in SPOTS:
+                L, E = np.interp(sx, G.PX, G.PLE), np.interp(sx, G.PX, G.PTE)
+                r = np.hypot(ax - sx, z - (L + st * (E - L)))
+                if ring:
+                    m = np.abs(r - sr) < .42
+                    col[m] = F[np.clip(lv[m] - 1, 1, 2)]
+                    col[r < sr - .42] = R[1]
+                else:
+                    m = r < sr
+                    col[m] = F[np.clip(lv[m] - 1, 1, 2)]
+            v = T.seg(c.X, VEIN[0 if x.mean() > 0 else 1]) < .44
+            col[v] = Gl[0]
+            glow = v
+        else:
+            col = B[np.clip(lv + 1, 0, 3)]
+            g = np.zeros(c.k, bool)
+            for i in range(5):                                      # えら
+                g |= (np.abs(z - (-8.6 + 2.0 * i + .18 * (ax - 5.5) ** 2)) < .30) & (ax > 3.6) & (ax < 7.8)
+            col[g] = R[1]
+            edge = (z - le < .8) | (te - z < .8)
+            col[edge] = R[np.clip(lv[edge] + 1, 0, 3)]
+    elif c.nm.startswith('lobe'):
+        s = np.sign(c.p.V[:, 0].mean())
+        if c.n[0] * s < -.2:
+            col = B[np.clip(lv, 0, 3)]
+        tip = z < -22.6 + .4 * c.coat.tuft(c.u, c.v, .5)
+        col[tip] = R[np.clip(lv[tip] - 2, 0, 1)]
+    elif c.nm == 'brow':
+        if c.n[1] < -.35:
+            col = B[np.clip(lv + 1, 0, 3)]
+        m = (np.abs(ax - (1.4 + .22 * (z + 17))) < .45) & (c.n[1] > .1) & (z > -16.6)
+        col[m] = F[np.clip(lv[m] - 1, 0, 2)]
+    elif c.nm in ('tail', 'whip'):
+        if c.n[1] < -.4:
+            col = B[np.clip(lv, 0, 3)]
+        else:
+            m = np.abs((z - 9.0) % 4.0 - 2.0) < .5
+            col[m] = F[np.clip(lv[m] - 1, 0, 1)]
+    return col, glow
+
+
+def fin(c):
+    F = c.R['fn']
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .02, rim=.7)
+    ray = np.floor(c.v * 2) % 3 == 0
+    return F[np.clip(lv - ray, 0, 2)], None
+
+
+def cloth(c):
+    R, M = c.R['cl'], c.R['me']
+    lv = np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .02), 0, 2)
+    col = R[lv]
+    if c.nm == 'cloth':
+        x, z = np.abs(c.X[:, 0]), c.X[:, 2]
+        e = c.d < .5
+        for z0 in (-4.6, 4.2):                                      # 波の飾り帯
+            w = np.abs(z - z0 - .5 * np.sin(c.X[:, 0] * 2.1)) < .3
+            col[w] = M[2]
+        col[e] = M[1]
+    else:
+        fr = c.coat.fr[id(c.p)]
+        u = c.u - float((c.p.V[:6].mean(0) - fr[0]) @ fr[1])
+        band = (np.abs(np.abs(u) - 3.2) < .5) | (np.abs(np.abs(u) - 4.9) < .3)
+        col[band] = M[2]
+    return col, None
+
+
+def eye(c):
+    s = np.sign(c.p.V[:, 0].mean())
+    y, z = c.X[:, 1], c.X[:, 2]
+    r = np.hypot(y - 21.7, z + 13.6)
+    col = np.repeat(c.R['sk'][:1], c.k, 0)
+    iris = (r > .5) & (r < 1.0)
+    col[iris] = c.R['gl'][0]
+    hi = (np.abs(y - 22.2) < .28) & (np.abs(z + 13.9) < .28)
+    col[hi] = c.R['be'][3]
+    return col, iris & ~hi
 
 
 def painter_for(pal, stage=None):
-    def paint(p, X, n, d, fi):
-        k = len(X)
-        n = np.asarray(n, float).reshape(-1, 3) if np.ndim(n) > 1 else np.tile(np.asarray(n, float), (k, 1))
-        d = np.asarray(d, float) * np.ones(k)
-        mat, nm = p.mat, p.name
-        ramp = np.array(pal.get(mat, pal['sk']))
-        top = len(ramp) - 1
-        lv = _lv(n, len(ramp))
-        glow = np.zeros(k, bool)
-        g = np.array(pal['gl'])
-        if mat == 'sk':
-            lv = np.clip(np.where(n @ L > 0.35, 3, np.where(n @ L > -0.05, 2, 1)), 0, top)
-            col = ramp[lv]
-            be = np.array(pal['be'])
-            ax = np.abs(X[:, 0])
-            le = np.interp(ax, G.PX, G.PLE)
-            te = np.interp(ax, G.PX, G.PTE)
-            u = (X[:, 2] - le) / np.maximum(te - le, 1e-3)   # 弦の位置 0 前縁 → 1 後縁
-            up = n[:, 1] > 0.15
-            belly = n[:, 1] < -0.2
-            col[belly] = be[np.clip(lv[belly], 0, 3)]
-            if nm.startswith(('disc', 'wing')):
-                # 前縁は 1 段明るい縁、後縁は濃い縁（翼の輪郭が遠目に立つ）
-                rim = up & (u < 0.07)
-                col[rim] = ramp[np.clip(lv[rim] + 2, 0, top)]
-                trail = up & (u > 0.9)
-                col[trail] = ramp[0]
-                # 肩の雲の帯: 付け根から外へ流れる淡い山形 2 本（|x| 8〜22 の背だけ）
-                for off in (0.0, 2.6):
-                    zb = -4.0 + off + (ax - 8.0) * 0.42
-                    band = up & (ax > 8.0) & (ax < 22.0 - off * 2) & (np.abs(X[:, 2] - zb) < 0.75)
-                    col[band] = be[np.clip(lv[band] - 1, 0, 3)]
-                # 腹のえら（左右 5 本の暗い切れ目）と口
-                for gk in range(5):
-                    gx = 5.0 + gk * 1.3
-                    gill = belly & (np.abs(ax - gx) < 0.42) & (X[:, 2] > -9.0 + gk * 0.5) & (X[:, 2] < -5.6 + gk * 0.5)
-                    col[gill] = ramp[1]
-                # 腹の縁は翼の後ろ寄りと先で灰に沈む（腹も輪郭が読める）、腹の真ん中に暗い斑を少し
-                margin = belly & ((u > 0.8) | (ax > 38.0))
-                col[margin] = be[0]
-                for c in ((2.6, -2.0), (-3.4, 0.6), (1.2, 3.4), (-1.0, -4.6), (4.4, 2.2), (-5.6, 4.0), (6.8, -1.4), (-2.2, 6.6)):
-                    spot = belly & (np.hypot(X[:, 0] - c[0], X[:, 2] - c[1]) < 1.1)
-                    col[spot] = ramp[1]
-                mouth = belly & (ax < 4.2) & (np.abs(X[:, 2] - (le + 1.2)) < 0.4)
-                col[mouth] = ramp[0]
-                # 背の濃い斑（左右で同じ、翼の付け根から先へ小さくなる）
-                for sx, sz, sr in ((16.0, 3.6, 1.3), (21.0, 7.4, 1.2), (26.0, 4.2, 1.0), (31.0, 9.6, 0.9), (36.5, 12.0, 0.8), (12.5, 6.2, 1.0)):
-                    dot = up & ~rim & (np.hypot(ax - sx, X[:, 2] - sz) < sr)
-                    col[dot] = ramp[0]
-            if nm.startswith('wing'):
-                zc = np.interp(ax, G.WX, G.WZ)
-                line = (np.abs(X[:, 2] - zc) < 0.45) & (n[:, 1] > 0.5) & (ax > 14.0) & (ax < 45.0)
-                col[line] = g[1]
-                glow |= line
-            if nm.startswith('ridge'):
-                top_l = n[:, 1] > 0.8
-                col[top_l] = ramp[np.clip(lv[top_l] + 1, 0, top)]
-        elif mat == 'ey':
-            col = ramp[np.clip(lv, 0, top)]
-            glow[:] = True
-        elif mat == 'le':
-            col = ramp[np.clip(lv, 0, top)]
-            stitch = (d < 0.12)
-            col[stitch] = ramp[np.clip(lv[stitch] + 1, 0, top)]
-        elif mat == 'cl':
-            col = ramp[np.clip(lv, 0, top)]
-            hem = X[:, 1] < 24.0
-            col[hem] = np.array(pal['sk'])[np.clip(lv[hem], 0, 4)]
-        else:
-            col = ramp[np.clip(lv, 0, top)]
-        return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
-    return paint
+    return T.painter(lambda: _C[0], pal, dict(sk=skin, fn=fin, cl=cloth, le=T.leather('me'), me=T.metal(), ey=eye, mo=lambda c: (np.repeat(c.R['sk'][:1], c.k, 0), None)))

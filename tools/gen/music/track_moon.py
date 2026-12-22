@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
 """月 (moon)。ホ・リディア (E F# G# A# B C# D#) 3/4、66。浮遊感: オルゴールの旋律、合唱 (ウー) の敷き、ハープの分散和音、
-(12/21 書き直し) 形: 月の出 4 (ハープだけ、E | C#m7 | Amaj7 | B) → A 8 (オルゴールと合唱の敷き) → B 8 (合唱が歌い、グロッケンがきらめく) → A' 8 (オルゴール + チェレスタ + ハープ) → 戻り 2 (F#/E | B)
+(12/21 書き直し) 形: 月の出 4 (ハープだけ、E と F#/E を行き来する。12/23) → A 8 (オルゴールと合唱の敷き) → B 8 (合唱が歌い、グロッケンがきらめく) → A' 8 (オルゴール + チェレスタ + ハープ) → 戻り 2 (F#/E | B)
 """
 from arrange import Song
 
 BPM, BAR = 66, 3
 RISE, A1, B, A3, TURN, BARS = 0, 4, 12, 20, 28, 30
 
-A_CH = "E | F#/E | G#m | F# | E | F#/E | C#m7 | B"
-B_CH = "C#m | G#m | E | F# | C#m | G#m | E | B"
-TURN_CH = "F#/E | B"
-RISE_CH = "E | C#m7 | Amaj7 | B"
+A_CH = "E | F#/E | G#m | F# | E | F#/E | C#m7 | F#/E"
+B_CH = "C#m | G#m | E | F# | C#m | G#m | F#/E | D#m"
+TURN_CH = "F#/E | E"
+RISE_CH = "E | F#/E | E | F#/E"
 A_MEL = ("B5:2 G#5:1 | A#5:2 C#6:1 | B5:1 D#6:1 B5:1 | A#5:3 | E6:2 D#6:1 | C#6:2 A#5:1 | B5:1 G#5:1 E5:1 | F#5:3")
-B_MEL = ("E6:2 C#6:1 | D#6:2 B5:1 | G#5:1 B5:1 E6:1 | C#6:3 | G#5:2 E5:1 | B5:2 G#5:1 | A#5:1 B5:1 G#5:1 | F#5:3")
-TURN_MEL = "A#5:3 | B5:2 D#5:1"
+B_MEL = ("E6:2 C#6:1 | D#6:2 B5:1 | G#5:1 B5:1 E6:1 | C#6:3 | G#5:2 E5:1 | B5:2 G#5:1 | A#5:1 C#6:1 A#5:1 | F#5:3")
+TURN_MEL = "A#5:3 | B5:2 G#5:1"
 
 CHORD_PLAN = [(RISE_CH, RISE), (A_CH, A1), (B_CH, B), (A_CH, A3), (TURN_CH, TURN)]
 MELODY_GROUPS = ("melody", "second", "sparkle")

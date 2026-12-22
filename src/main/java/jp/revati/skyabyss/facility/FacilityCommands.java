@@ -168,7 +168,9 @@ public final class FacilityCommands {
                         .then(Commands.literal("brew").executes(c -> FacilityActions.brewLesson(c.getSource().getPlayerOrException()) ? 1 : 0))
                         .then(Commands.literal("mount")
                                 .executes(c -> jp.revati.skyabyss.mount.MountService.open(c.getSource().getPlayerOrException(), null) ? 1 : 0)
-                                .then(Commands.literal("demo").executes(c -> jp.revati.skyabyss.mount.MountService.demo(c.getSource().getPlayerOrException())))
+                                .then(Commands.literal("demo").executes(c -> jp.revati.skyabyss.mount.MountService.demo(c.getSource().getPlayerOrException()))
+                                        .then(Commands.argument("look", StringArgumentType.word())
+                                                .executes(c -> jp.revati.skyabyss.mount.MountService.demoRide(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "look")))))
                                 // ride <ブロック>: 乗った距離を足す (絆の段の確かめ。docs/design/38 の 8)
                                 .then(Commands.literal("ride").then(Commands.argument("blocks", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100000))
                                         .executes(c -> {

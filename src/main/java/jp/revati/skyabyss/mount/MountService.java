@@ -489,4 +489,22 @@ public final class MountService {
         }
         return all.length;
     }
+
+    // 開発用 (OP): その見た目を自分のものにして呼び、すぐに乗る (特性・乗った姿の撮影)
+    public static int demoRide(ServerPlayer player, String id) {
+        MountLook look = MountLook.byId(id);
+        if (look == null) {
+            return 0;
+        }
+        player.stopRiding();
+        MountData d = data(player);
+        d.own(look);
+        d.choose(look);
+        MountEntity m = summon(player);
+        if (m == null) {
+            return 0;
+        }
+        m.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0f);
+        return player.startRiding(m, true) ? 1 : 0;
+    }
 }

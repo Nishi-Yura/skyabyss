@@ -23,11 +23,13 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fx  # noqa: E402
 import se_map  # noqa: E402
 import vanilla_map  # noqa: E402
 
@@ -35,6 +37,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets")
 SR = 44100
 SKIP_NS = {"skyabyss_cinematic"}
+PROCS = 3  # 同時に流す数 (多くすると記憶が足りなくなる)
 WORK = os.path.join(ROOT, "build", "lumina_se")
 STRICT = os.environ.get("LUMINA_STRICT") == "1"  # 1 なら録音のない素材があると止める
 REVIEW = os.path.join(ROOT, "docs", "review", "sound_lumina")
@@ -116,6 +119,32 @@ def shift_spec(spec, semis):
         m["pitchShift"] = round(max(-24, min(24, m.get("pitchShift", 0) + semis)), 2)
         out.append(dict(lay, macros=m))
     return dict(spec, layers=out)
+
+
+def limit_pitch(spec, lo, hi=9):
+    """録音を下げすぎるとこもった「作り物の低音」になるので、下げ幅に底を置く"""
+    out = []
+    for lay in spec["layers"]:
+        m = lay.get("macros", {})
+        if "pitchShift" in m:
+            lay = dict(lay, macros=dict(m, pitchShift=round(max(lo, min(hi, m["pitchShift"])), 2)))
+        out.append(lay)
+    return dict(spec, layers=out)
+
+
+def add_fx(y, spec, v):
+    """fx.py の層を重ねる。lumina の層のいちばん大きい gain を基準に、gain の比で混ぜる"""
+    if spec.get("lead"):
+        y = np.concatenate([np.zeros(int(spec["lead"] * SR)), y])
+    top = max([lay.get("gain", 1.0) for lay in spec["layers"]] or [1.0])
+    ry = (np.sqrt(np.mean(y[np.abs(y) > np.abs(y).max() * 0.02] ** 2)) + 1e-9) if len(y) else 1.0
+    for f in spec["fx"]:
+        x = fx.render(f["kind"], f["T"], f["name"], v, f["ps"]) * ry * f["gain"] / (top if spec["layers"] else 1.0)
+        a = int(f["at"] * SR)
+        if len(y) < a + len(x):
+            y = np.concatenate([y, np.zeros(a + len(x) - len(y))])
+        y[a:a + len(x)] += x
+    return y
 
 
 TARGETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "targets.json")
@@ -220,7 +249,7 @@ def plan(data, only):
         for c in re.findall(r"SeSounds\.([A-Z0-9_]+)", jf.read_text(encoding="utf-8", errors="ignore")):
             uses[c] = uses.get(c, 0) + 1
     for ns, ev, rec in todo:
-        if only and not any(o in ns + ":" + ev for o in only):
+        if only and not any(o == "=" + ns + ":" + ev or o in ns + ":" + ev for o in only):  # "=名前空間:出来事" はちょうど同じ名前だけ
             continue
         T, semis = rec["T"], rec["semis"]
         vanilla = ev.startswith("se.")
@@ -244,7 +273,10 @@ def plan(data, only):
             else:
                 spec, _, _ = se_map.spec_for(ns, key, v, TT)
             spec = se_map.clean_spec(spec, "%s:%s:%d" % (ns, ev, v), rec["T"])
+            if act != "special" and not vanilla:  # 前の借り物の音の高さなので、声の高さ (PROFILES の vp) を決めた今は少しだけ残す
+                semis = max(-2.0, min(2.0, semis))
             spec = shift_spec(spec, semis + ((0, -1, 1)[v] if vanilla else 0))
+            spec = limit_pitch(spec, -18 if act == "special" or se_map.PROFILES[se_map.owner_of(ns, ev)]["big"] >= 0.85 else -11)
             stem = ev[3:] if vanilla else ev
             sub = "vanilla" if vanilla else ns_short(ns)
             spec["id"] = re.sub(r"[^a-z0-9]+", "-", ("%s-%s-%d" % (sub, stem, v)).lower()).strip("-")
@@ -366,6 +398,22 @@ def check_ids(jobs, lumina):
                     lay["durationSec"] = round(lim, 3)
 
 
+def finish_job(j):
+    """1 本: lumina の書き出しに fx・楽器を重ね、長さ・大きさをそろえて ogg に"""
+    wav = os.path.join(WORK, j["rel"].replace("/", "__") + ".wav")
+    if j["spec"]["layers"] and not os.path.exists(wav):
+        return None
+    y = read_mono(wav) if j["spec"]["layers"] else np.zeros(0)
+    if j["spec"]["fx"]:
+        y = add_fx(y, j["spec"], j["v"])
+    if j["spec"].get("notes"):
+        y = add_notes(y, j["spec"]["notes"], j["spec"].get("notes_db", 0.0))
+    y = finish(y, j["T"], j["loop"], j["rms"])
+    write_ogg(os.path.join(ASSETS, "skyabyss", "sounds", j["rel"] + ".ogg"), y)
+    return dict(ns=j["ns"], ev=j["ev"], rel=j["rel"], act=j["act"], subtitle=j.get("subtitle"), dur=round(len(y) / SR, 2), T=round(j["T"], 2),
+                loop=j["loop"], old=j["old"], layers=[lay["id"] for lay in j["spec"]["layers"]] + ["fx:" + f["kind"] for f in j["spec"]["fx"]])
+
+
 def main(argv):
     if not argv or argv[0].startswith("-"):
         sys.exit(__doc__)
@@ -382,32 +430,35 @@ def main(argv):
         return
     os.makedirs(WORK, exist_ok=True)
     jl = [dict(out=os.path.join(WORK, j["rel"].replace("/", "__") + ".wav"), seed=j["v"],
-               spec={k: v for k, v in j["spec"].items() if k not in ("notes", "notes_db")}) for j in jobs]
+               spec={k: v for k, v in j["spec"].items() if k not in ("notes", "notes_db", "fx", "lead")}) for j in jobs if j["spec"]["layers"]]
+    os.makedirs(fx.SRC, exist_ok=True)
+    jl += [dict(out=os.path.join(fx.SRC, n + ".wav"), seed=0, spec=dict(id=n + "-raw", layers=[dict(id=n)], macros={})) for n in fx.GRAINS
+           if not os.path.exists(os.path.join(fx.SRC, n + ".wav"))]
     for x in jl:  # 前の回の書き出しが残っていると、作れなかった音に古い音を使ってしまう
         if os.path.exists(x["out"]):
             os.remove(x["out"])
-    with open(os.path.join(WORK, "jobs.json"), "w", encoding="utf-8") as f:
-        json.dump(jl, f)
-    r = subprocess.run(["node", "--experimental-strip-types", "--disable-warning=ExperimentalWarning",
-                        os.path.join(os.path.dirname(os.path.abspath(__file__)), "render.mjs"), lumina, os.path.join(WORK, "jobs.json")],
-                       capture_output=True, text=True, encoding="utf-8")
-    lines = [x for x in r.stdout.splitlines() if x.strip()]
-    for x in lines[:-1][:20]:
-        print("  ", x[:200])
-    print(lines[-1] if lines else r.stderr[-800:])
+    ps = []
+    for i in range(PROCS):  # 音は 1 つずつ独立なので、分けて同時に書き出す (結果は 1 つずつのときと同じ)
+        jp = os.path.join(WORK, "jobs_%d.json" % i)
+        with open(jp, "w", encoding="utf-8") as f:
+            json.dump(jl[i::PROCS], f)
+        log = open(os.path.join(WORK, "jobs_%d.log" % i), "w+", encoding="utf-8")
+        ps.append((log, subprocess.Popen(["node", "--experimental-strip-types", "--disable-warning=ExperimentalWarning",
+                                          os.path.join(os.path.dirname(os.path.abspath(__file__)), "render.mjs"), lumina, jp], stdout=log, stderr=subprocess.STDOUT)))
+    for log, p in ps:
+        code = p.wait()
+        log.seek(0)
+        lines = [x for x in log.read().splitlines() if x.strip()]
+        log.close()
+        for x in lines[:-1][:20]:
+            print("  ", x[:200])
+        print(lines[-1][:800] if lines else "node: %d" % code)
     # 整えて書く
-    report = []
-    for j, jj in zip(jobs, jl):
-        if not os.path.exists(jj["out"]):
-            continue
-        y = read_mono(jj["out"])
-        if j["spec"].get("notes"):
-            y = add_notes(y, j["spec"]["notes"], j["spec"].get("notes_db", 0.0))
-        y = finish(y, j["T"], j["loop"], j["rms"])
-        out = os.path.join(ASSETS, "skyabyss", "sounds", j["rel"] + ".ogg")
-        write_ogg(out, y)
-        report.append(dict(ns=j["ns"], ev=j["ev"], rel=j["rel"], act=j["act"], subtitle=j.get("subtitle"), dur=round(len(y) / SR, 2), T=round(j["T"], 2),
-                           loop=j["loop"], old=j["old"], layers=[lay["id"] for lay in j["spec"]["layers"]]))
+    with ProcessPoolExecutor(PROCS) as ex:
+        report = [x for x in ex.map(finish_job, jobs, chunksize=8) if x]
+    lost = len(jobs) - len(report)
+    if lost:
+        print("作れなかった: %d 本 (前の音のまま)" % lost)
     # sounds.json を書き換える
     by_ev = {}
     for j in report:

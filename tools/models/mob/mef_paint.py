@@ -1,89 +1,125 @@
 # -*- coding: utf-8 -*-
-"""余燼の狐のメッシュの絵（12/07）。3D の位置と面の向きから画素の色を決める（ノイズ・ぼかし・ディザなし）。
-色は 12/03 の箱のまま: 朱の毛・白い襟と腹と口元・黒い靴下と耳の先・焦げ茶の鞍。
-光るのは尾の先の炎と、尾の毛先へ向かう 1 本の燠の筋だけ（橙）。
-"""
-from __future__ import annotations
-
+"""炉の狐の絵（12/23）。煉瓦色の毛に濃い背、白い襟と頬、黒い足袋。尾の先へ向けて橙→灼けた黄に変わり、先だけ光る。skinkit の陰（petkit.Coat）。"""
 import sys
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import meshkit as K  # noqa: E402
+import mef_gen as G  # noqa: E402
+import petkit as T  # noqa: E402
 
-L = K._unit([-0.45, 0.8, -0.55])
-PICK = 1
-STAGE = 1
-
+PICK = STAGE = 1
 PALETTES = {
-    1: {'name': '1 朱の毛・白い襟',
-        'fu': [(96, 36, 14), (128, 50, 18), (158, 61, 21), (192, 77, 25), (220, 110, 48)],
-        'tf': [(128, 50, 18), (158, 61, 21), (192, 77, 25), (224, 120, 56)],
-        'cr': [(150, 142, 132), (186, 178, 168), (215, 208, 198), (236, 232, 224)],
-        'so': [(22, 16, 14), (36, 28, 24), (54, 42, 36)],
-        'no': [(14, 10, 10), (30, 24, 22)],
-        'le': [(44, 26, 18), (70, 42, 28), (100, 64, 42), (132, 90, 60)],
-        'cl': [(40, 36, 44), (56, 50, 62), (76, 70, 84), (100, 94, 110)],
-        'ey': [(238, 164, 90), (249, 204, 122)],
-        'gl': [(227, 124, 58), (238, 164, 90), (249, 204, 122)]},
+    1: {'name': '1 煉瓦色の毛・灼けた尾',
+        'fu': [(72, 28, 18), (112, 42, 20), (156, 60, 24), (194, 82, 32), (224, 118, 56)],
+        'cr': [(134, 116, 108), (186, 170, 156), (224, 214, 200), (246, 240, 228)],
+        'so': [(20, 15, 18), (36, 28, 32), (58, 46, 48)],
+        'le': [(38, 26, 26), (62, 44, 40), (94, 68, 56), (132, 98, 74)],
+        'cl': [(34, 38, 52), (50, 56, 74), (74, 82, 104)],
+        'me': [(58, 52, 56), (104, 92, 88), (168, 148, 126)],
+        'gl': [(238, 150, 60), (252, 204, 100), (255, 238, 176)]},
 }
+PALETTES[1].update(tf=PALETTES[1]['fu'], no=PALETTES[1]['so'], ey=PALETTES[1]['gl'])
+_C = [None]
 
 
-def _lv(n, steps, bias=0.0):
-    lum = 0.36 + 0.54 * np.maximum(0.0, n @ L) + 0.10 * n[:, 1] + bias
-    return np.clip(np.round(lum * (steps - 1)), 0, steps - 1).astype(int)
+def prepare(parts):
+    _C[0] = T.Coat(parts)
+
+
+def fur(c):
+    R, W, S = c.R['fu'], c.R['cr'], c.R['so']
+    x, y, z = c.X.T
+    j = c.coat.tuft(c.u, c.v, .5)
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 5, .04, .4)
+    col = R[lv]
+    white = np.zeros(c.k, bool)
+    dark = np.zeros(c.k, bool)
+    if c.nm == 'torso':
+        dark = (np.abs(x) < 1.7 + .5 * j) & (c.n[1] > .3)                         # 背の濃い筋
+        white = (y < 15.6 + .9 * j + .10 * (z + 6)) | ((z < -12.4 - .6 * j) & (y < 24.0))
+    elif c.nm == 'neck':
+        dark = (np.abs(x) < 1.5 + .5 * j) & (c.n[1] > .2) & (z > -14.5)
+        white = (z < -13.0 + (y - 24) * -.55 + .6 * j) & (y < 28.5)
+    elif c.nm == 'skull':
+        white = (y < 28.9 + .3 * j - .10 * (z + 20)) & (z < -15.4)
+        dark = (np.abs(np.abs(x) - 1.35 - .20 * (z + 24)) < .42) & (z > -24.6) & (z < -20.4) & (y > 28.9)      # 鼻筋の両脇の線
+    elif c.nm.startswith('ear'):
+        dark = y > 36.6 + .7 * j
+    elif c.nm.startswith('upper'):
+        dark = y < 11.6 + .9 * j
+        col[dark] = S[np.clip(lv[dark] - 1, 0, 2)]
+        return col, None
+    if c.nm.startswith('ear'):
+        col[dark] = S[np.clip(lv[dark] - 1, 0, 2)]
+    else:
+        col[dark] = R[np.clip(lv[dark] - 1, 0, 1)]
+    if white.any():
+        col[white] = W[np.clip(lv[white] - 1 + (c.n[1] > -.5), 0, 3)]
+    return col, None
+
+
+def tail(c):
+    """根元 煉瓦 → 橙 → 灼けた黄。境目は炎の舌の山形。"""
+    R, Gm = c.R['fu'], c.R['gl']
+    x, y, z = c.X.T
+    j = c.coat.tuft(c.u, c.v, .8)
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 5, .02, .3)
+    col = R[lv]
+    k = c.nm.split('_')[1][0]
+    y0 = 40.6 if k == 'c' else 35.2
+    h = y + 1.5 * j - y0
+    if c.nm.startswith('tail') and not c.nm.endswith('2'):
+        return col, None
+    hot = h > 0
+    col[hot] = R[np.clip(lv[hot] + 1, 2, 4)]
+    a = h > 3.4
+    col[a] = Gm[0]
+    b = h > 6.2
+    col[b] = Gm[1]
+    w = h > 9.4
+    col[w] = Gm[2]
+    return col, a
+
+
+def cream(c):
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 4, .18, .35)
+    if c.nm.startswith('earin'):
+        lv = np.clip(lv - (c.d > .5), 0, 3)
+    return c.R['cr'][lv], None
+
+
+def sock(c):
+    lv = c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .12, .3)
+    col = c.R['so'][lv]
+    if c.nm.startswith('lower'):
+        j = c.coat.tuft(c.u, c.v, .5)
+        top = c.X[:, 1] > 9.6 + .9 * j
+        col[top] = c.R['fu'][np.clip(lv[top], 0, 2)]
+    return col, None
+
+
+def cloth(c):
+    R, B = c.R['cl'], c.R['cr']
+    lv = np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, 0), 0, 2)
+    col = R[lv]
+    e = c.d
+    col[e < .5] = B[1]
+    q = np.abs(((c.X[:, 2] + .6) % 2.6) - 1.3) + np.abs((np.abs(c.X[:, 0]) * .7 + c.X[:, 1]) - 21.6)     # 裾の菱の並び
+    m = q < .95
+    col[m] = c.R['gl'][0]
+    return col, None
+
+
+def eye(c):
+    x, y, z = c.X.T
+    col = np.repeat(c.R['gl'][1:2], c.k, 0)
+    pup = np.abs(z + 20.5) < .28
+    rim = np.hypot(y - 30.6, (z + 20.3) * .8) > .78
+    col[pup | rim] = c.R['so'][0]
+    return col, ~(pup | rim)
 
 
 def painter_for(pal, stage=None):
-    def paint(p, X, n, d, fi):
-        k = len(X)
-        n = np.asarray(n, float).reshape(-1, 3) if np.ndim(n) > 1 else np.tile(np.asarray(n, float), (k, 1))
-        d = np.asarray(d, float) * np.ones(k)
-        mat, nm = p.mat, p.name
-        ramp = np.array(pal.get(mat, pal['fu']))
-        top = len(ramp) - 1
-        lv = _lv(n, len(ramp))
-        glow = np.zeros(k, bool)
-        g = np.array(pal['gl'])
-        cr = np.array(pal['cr'])
-        if mat == 'fu':
-            lv = np.clip(np.where(n @ L > 0.35, 3, np.where(n @ L > -0.05, 2, 1)), 0, top)
-            col = ramp[lv]
-            belly = (n[:, 1] < -0.45) & nm.startswith(('torso', 'neck', 'snout', 'tail'))
-            col[belly] = cr[np.clip(lv[belly], 0, 3)]
-            if nm.startswith('ear'):
-                tipm = X[:, 1] > 35.4
-                col[tipm] = np.array(pal['so'])[np.clip(lv[tipm] - 1, 0, 2)]
-                inner = (n[:, 2] < -0.5) & ~tipm
-                col[inner] = cr[np.clip(lv[inner], 0, 3)]
-        elif mat == 'tf':
-            col = ramp[np.clip(lv, 0, top)]
-            # 尾の毛の房（長さ方向に流れる明るい筋）と、上面を走る 1 本の燠の筋
-            streak = np.abs((X[:, 0] * 1.1 - X[:, 1] * 0.6) % 1.8 - 0.9) < 0.22
-            col[streak] = ramp[np.clip(lv[streak] + 1, 0, top)]
-            vein = (n[:, 1] > 0.75) & (d < 0.25)
-            col[vein] = g[1]
-            glow |= vein
-        elif mat == 'gl':
-            col = g[np.clip(lv, 0, 2)]
-            glow[:] = True
-        elif mat == 'ey':
-            col = ramp[np.clip(lv, 0, top)]
-            pupil = np.abs(X[:, 1] - np.mean(X[:, 1])) < 0.6
-            pupil &= np.abs(X[:, 2] - np.mean(X[:, 2])) < 0.18
-            col[pupil] = (20, 12, 8)
-            glow[~pupil] = True
-        elif mat == 'le':
-            col = ramp[np.clip(lv, 0, top)]
-            stitch = (d < 0.12)
-            col[stitch] = ramp[np.clip(lv[stitch] + 1, 0, top)]
-        elif mat == 'cl':
-            col = ramp[np.clip(lv, 0, top)]
-            hem = X[:, 1] < 24.0
-            col[hem] = g[np.clip(lv[hem] - 1, 0, 1)]
-        else:
-            col = ramp[np.clip(lv, 0, top)]
-        return np.concatenate([col, np.full((k, 1), 255)], 1).astype(np.uint8), glow
-    return paint
+    return T.painter(lambda: _C[0], pal, dict(fu=fur, tf=tail, cr=cream, so=sock, cl=cloth, le=T.leather('cr'), me=T.metal(), ey=eye, no=lambda c: (c.R['so'][np.clip(c.coat.lv(c.p, c.X, c.n, c.d, c.fi, 3, .2), 0, 2)], None)))

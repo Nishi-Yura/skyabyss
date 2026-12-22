@@ -17,6 +17,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 // 乗り物 (docs/design/38) の自己テスト。SKYABYSS_SELFTEST_ONLY="mount"。
@@ -102,6 +103,7 @@ public final class MountSelfTest {
             assets(f);
             shop(f, p);
             summon(f, level, p);
+            traits(f, level, p);
             refusal(f, server);
             save(f);
             bondAndSprint(f, level, p);
@@ -114,7 +116,7 @@ public final class MountSelfTest {
             p.getInventory().clearContent();
         }
         if (f.isEmpty()) {
-            SkyAbyss.LOGGER.info("SELFTEST mount PASSED (assets, buy look/tier with coins, chapter wall, summon/dismiss, stats applied, refusal in backs/abyss, far dismiss, ride, tandem (party only, seats start at one and grow with the seats tier up to the look's maximum, the covered wagon's six seats, owner steers), fall immunity, save, shop session, whistle, bond stages and naming)");
+            SkyAbyss.LOGGER.info("SELFTEST mount PASSED (assets, buy look/tier with coins, chapter wall, summon/dismiss, stats applied, refusal in backs/abyss, far dismiss, ride, tandem (party only, seats start at one and grow with the seats tier up to the look's maximum, the covered wagon's six seats, owner steers), fall immunity, one trait per look, save, shop session, whistle, bond stages and naming)");
         } else {
             f.forEach(m -> SkyAbyss.LOGGER.error("SELFTEST mount FAILED: {}", m));
         }
@@ -352,6 +354,155 @@ public final class MountSelfTest {
             check(f, !hurt.hurt(level.damageSources().playerAttack(p), 5f) && hurt.getHealth() == hp, "other players cannot hurt it");
             MountService.dismiss(p, false);
         }
+    }
+
+    // 特性 (MountTraits): 見た目ごとに一つ。動きは手元と同じ travel を直に呼んで確かめる
+    private static void traits(List<String> f, ServerLevel level, FakePlayer p) {
+        try (java.io.InputStream in = MountSelfTest.class.getResourceAsStream("/assets/skyabyss_mount/lang/ja_jp.json")) {
+            String lang = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            for (MountLook l : MountLook.values()) {
+                for (String kind : new String[] {"ambient", "hurt", "step"}) {
+                    check(f, l.sound(kind) != null, "sound " + kind + " of " + l.id);
+                }
+                check(f, lang.contains("\"" + l.traitKey() + "\"") && lang.contains("\"" + l.traitKey() + ".desc\""), "trait text of " + l.id);
+            }
+        } catch (java.io.IOException e) {
+            f.add("trait texts: " + e);
+        }
+        MountData d = MountService.data(p);
+        MountLook before = d.chosen();
+        BlockPos at = p.blockPosition();
+        List<BlockPos> placed = new ArrayList<>();
+        MountEntity m = null;
+        try {
+            for (MountLook l : MountLook.values()) {
+                d.own(l);
+            }
+            d.choose(MountLook.ASH_DEER);
+            m = MountService.summon(p);
+            if (m == null) {
+                f.add("traits: summon returned null");
+                return;
+            }
+            double jump = MountStats.jump(d.tier(MountStats.JUMP));
+            check(f, Math.abs(m.getAttributeValue(Attributes.JUMP_STRENGTH) - jump * MountTraits.DEER_JUMP) < 1e-6, "the deer does not leap higher");
+            wear(m, d, MountLook.GREAT_LIZARD);
+            check(f, m.getAttributeValue(Attributes.STEP_HEIGHT) > 2 && Math.abs(m.getAttributeValue(Attributes.JUMP_STRENGTH) - jump) < 1e-6, "the lizard does not climb two-block ledges");
+            wear(m, d, MountLook.SHELL_TORTOISE);
+            check(f, m.getAttributeValue(Attributes.STEP_HEIGHT) == 1.0, "the step height stayed after a change of look");
+            var water = net.minecraft.world.level.material.Fluids.WATER.defaultFluidState();
+            var lava = net.minecraft.world.level.material.Fluids.LAVA.defaultFluidState();
+            check(f, m.canStandOnFluid(water) && !m.canStandOnFluid(lava), "the tortoise does not stand on water (only)");
+            wear(m, d, MountLook.EMBER_FOX);
+            check(f, m.canStandOnFluid(lava) && !m.canStandOnFluid(water) && m.isInvulnerableTo(level.damageSources().lava()), "the fox does not stand on lava (only) unhurt");
+            wear(m, d, MountLook.HORN_BEAST);
+            check(f, !m.canStandOnFluid(lava) && !m.canStandOnFluid(water), "the starter stands on fluids");
+            // 夜目
+            wear(m, d, MountLook.STAR_LYNX);
+            p.startRiding(m, true);
+            double day = m.getAttributeValue(Attributes.MOVEMENT_SPEED);
+            MountTraits.night(m, true);
+            check(f, Math.abs(m.getAttributeValue(Attributes.MOVEMENT_SPEED) / day - 1 - MountTraits.NIGHT_SPEED) < 1e-6
+                    && p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION), "the lynx is not faster at night, or its rider sees nothing");
+            MountTraits.night(m, false);
+            check(f, m.getAttributeValue(Attributes.MOVEMENT_SPEED) == day && !p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION), "the night eyes stay by day");
+            // 滑空: ゆっくり落ちて、前へ進む (サーバーは人の乗った乗り物をふつうの travel で動かさないので、特性の動きだけを見る)
+            Vec3 high = new Vec3(at.getX() + 0.5, level.getMaxBuildHeight() + 20, at.getZ() + 0.5);
+            Vec3 wing = fall(m, d, p, MountLook.STORM_CHICK, high);
+            check(f, wing.y > -12 && wing.y < -3 && wing.horizontalDistance() > 4, "the chick does not glide: " + wing);
+            wear(m, d, MountLook.HORN_BEAST);
+            check(f, !MountTraits.travel(m, p, new Vec3(0, 0, 1)), "the starter has a way of moving of its own");
+            // 壁登り: 4 段の壁の前で前へ押すと、上へ越える
+            BlockPos wall = BlockPos.containing(high.x, level.getMaxBuildHeight() - 12, high.z);
+            for (int x = -2; x <= 2; x++) {
+                for (int z = -2; z <= 5; z++) {
+                    put(level, placed, wall.offset(x, 0, z));
+                    for (int y = 1; z >= 3 && y <= 4; y++) {
+                        put(level, placed, wall.offset(x, y, z));
+                    }
+                }
+            }
+            Vec3 foot = Vec3.atBottomCenterOf(wall.above());
+            wear(m, d, MountLook.ABYSS_GECKO);
+            m.moveTo(foot.x, foot.y, wall.getZ() + 3 - m.getBbWidth() / 2 - 0.05, 0, 0);
+            m.setDeltaMovement(Vec3.ZERO);
+            p.setYRot(0);
+            p.setXRot(0);
+            double up = 0;
+            for (int i = 0; i < 60 && MountTraits.travel(m, p, new Vec3(0, 0, 1)); i++) {
+                up = Math.max(up, m.getY() - foot.y);
+            }
+            check(f, up >= 3.9 && m.getDeltaMovement().z > 0.2, "the gecko went " + up + " blocks up a four-block wall");
+            // 泳ぎ: 水の中で見下ろして進むと潜る。息は減らない
+            for (BlockPos q : placed) {
+                level.setBlock(q, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 2 | 16);
+            }
+            for (int x = -2; x <= 2; x++) {
+                for (int z = -2; z <= 2; z++) {
+                    for (int y = 1; y <= 6; y++) {
+                        BlockPos q = wall.offset(x, y, z);
+                        level.setBlock(q, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 2 | 16);
+                        placed.add(q);
+                    }
+                }
+            }
+            wear(m, d, MountLook.WHALE_CALF);
+            m.moveTo(foot.x, foot.y + 3, foot.z, 0, 0);
+            m.setDeltaMovement(Vec3.ZERO);
+            m.baseTick();
+            p.setXRot(80);
+            check(f, MountTraits.swimming(m), "the calf does not swim in deep water");
+            for (int i = 0; i < 10; i++) {
+                m.travel(new Vec3(0, 0, 1));
+            }
+            p.setAirSupply(20);
+            MountTraits.serverTick(m);
+            check(f, m.getY() < foot.y + 2.4 && p.getAirSupply() == p.getMaxAirSupply(), "the calf did not dive, or its rider runs out of breath: " + (m.getY() - foot.y));
+            // 押し通り: 小さな敵だけ・傷なし
+            wear(m, d, MountLook.HORN_BEAST);
+            m.moveTo(high.x, high.y, high.z, 0, 0);
+            var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            foe.moveTo(high.x + 0.3, high.y, high.z + 1.2, 0, 0);
+            level.addFreshEntity(foe);
+            float hp = foe.getHealth();
+            m.shoveFrom = high.add(0, 0, -0.4);
+            MountTraits.serverTick(m);
+            check(f, foe.getDeltaMovement().horizontalDistance() > 0.3 && foe.getHealth() == hp, "the hauler does not shove a small foe aside unhurt");
+            foe.discard();
+        } finally {
+            for (BlockPos q : placed) {
+                level.setBlock(q, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+            }
+            p.stopRiding();
+            p.setXRot(0);
+            p.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+            MountService.dismiss(p, false);
+            d.choose(before);
+        }
+    }
+
+    private static void put(ServerLevel level, List<BlockPos> placed, BlockPos q) {
+        level.setBlock(q, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2 | 16);
+        placed.add(q);
+    }
+
+    private static void wear(MountEntity m, MountData d, MountLook look) {
+        d.choose(look);
+        m.apply(d, true);
+    }
+
+    // 1.5 秒ぶん前へ押しながら落ちて、動いた分を返す
+    private static Vec3 fall(MountEntity m, MountData d, FakePlayer p, MountLook look, Vec3 from) {
+        wear(m, d, look);
+        m.moveTo(from.x, from.y, from.z, 0, 0);
+        m.setOnGround(false);
+        m.setDeltaMovement(new Vec3(0, -0.5, 0));
+        p.setYRot(0);
+        p.setXRot(0);
+        for (int i = 0; i < 30; i++) {
+            m.travel(new Vec3(0, 0, 1));
+        }
+        return m.position().subtract(from);
     }
 
     private static void refusal(List<String> f, MinecraftServer server) {

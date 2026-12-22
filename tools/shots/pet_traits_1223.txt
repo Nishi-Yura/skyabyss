@@ -1,0 +1,166 @@
+# 乗り物の特性（12/23）: 水渡り・溶岩渡り・壁登り・泳ぎ・滑空・段差・夜目。位置は shots.log に出る。
+# ./gradlew runShots -Pscript=tools/shots/pet_traits_1223.txt
+world pet_traits_1223 flat
+size 960 600
+timeout 900
+render 6
+clouds off
+wait 60
+cmd skyabyss cinematic stop
+wait 10
+cmd skyabyss cinematic stop
+cmd time set noon
+cmd weather clear
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+cmd gamemode creative
+camera minecraft:overworld 0 -60 -2 0 8
+waitchunks
+wait 120
+cmd skyabyss cinematic stop
+chat clear
+hud off
+
+cmd fill 20 -63 0 28 -61 60 water
+cmd fill 40 -63 0 48 -61 60 lava
+cmd fill -24 -60 12 -16 -48 14 stone
+cmd fill -50 -60 0 -38 -50 40 barrier
+cmd fill -49 -60 1 -39 -50 39 water
+cmd fill 70 -30 0 74 -30 6 stone
+cmd fill 100 -60 8 104 -59 40 stone
+cmd fill 100 -58 14 104 -57 40 stone
+cmd fill 100 -56 20 104 -55 40 stone
+wait 20
+cmd tp @s 24 -60 -3 0 0
+waitchunks
+wait 5
+cmd skyabyss facility mount demo shell_tortoise
+wait 10
+look 0 18
+perspective back
+wait 6
+walk on
+wait 45
+shot tortoise_water
+cmd data get entity @s Pos
+walk off
+wait 4
+perspective front
+wait 8
+shot tortoise_front
+cmd tp @s 44 -60 -3 0 0
+waitchunks
+wait 5
+cmd skyabyss facility mount demo ember_fox
+wait 10
+look 0 18
+perspective back
+wait 6
+walk on
+wait 45
+shot fox_lava
+cmd data get entity @s Pos
+walk off
+wait 4
+perspective front
+wait 8
+shot fox_front
+cmd tp @s -20 -60 6 0 0
+waitchunks
+wait 5
+cmd skyabyss facility mount demo abyss_gecko
+wait 10
+look 0 5
+perspective back
+wait 6
+walk on
+wait 26
+shot gecko_wall
+cmd data get entity @s Pos
+wait 14
+shot gecko_wall2
+cmd data get entity @s Pos
+wait 30
+cmd data get entity @s Pos
+shot gecko_top
+walk off
+cmd tp @s -44 -54 6 0 0
+waitchunks
+wait 5
+cmd skyabyss facility mount demo whale_calf
+wait 10
+look 0 12
+perspective back
+wait 6
+walk on
+wait 30
+shot whale_swim
+cmd data get entity @s Pos
+walk off
+look 0 40
+wait 4
+walk on
+wait 20
+cmd data get entity @s Pos
+walk off
+look 0 10
+perspective front
+wait 8
+shot whale_front
+cmd tp @s 72 -29 2 0 0
+waitchunks
+wait 5
+cmd skyabyss facility mount demo storm_chick
+wait 10
+look 0 20
+perspective back
+wait 6
+walk on
+wait 24
+shot chick_glide
+cmd data get entity @s Pos
+wait 10
+perspective front
+wait 4
+shot chick_front
+cmd data get entity @s Pos
+perspective back
+wait 60
+cmd data get entity @s Pos
+walk off
+cmd tp @s 102 -60 3 0 0
+waitchunks
+wait 5
+cmd skyabyss facility mount demo great_lizard
+wait 10
+look 0 18
+perspective back
+wait 6
+walk on
+wait 60
+shot lizard_steps
+cmd data get entity @s Pos
+walk off
+cmd kill @e[type=skyabyss:mount]
+cmd time set midnight
+cmd tp @s 0 -60 -2 0 0
+waitchunks
+wait 5
+cmd skyabyss facility mount demo star_lynx
+wait 10
+look 0 18
+perspective back
+wait 6
+wait 20
+shot lynx_night
+cmd data get entity @s active_effects
+cmd ride @s dismount
+wait 15
+cmd data get entity @s active_effects
+cmd time set noon
+perspective first
+open mount_demo
+wait 10
+shot shop
+close
+quit

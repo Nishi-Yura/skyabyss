@@ -5829,6 +5829,9 @@
     "sounds": [
       {
         "name": "skyabyss:se/vanilla/phantom_flap_1"
+      },
+      {
+        "name": "skyabyss:se/vanilla/phantom_flap_2"
       }
     ],
     "subtitle": "subtitles.entity.phantom.flap"
@@ -7530,5 +7533,454 @@
         "name": "skyabyss:se/main/cue_rebirth_1"
       }
     ]
+  },
+  "mount_horn_beast_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_horn_beast_ambient"
+  },
+  "mount_horn_beast_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_horn_beast_hurt"
+  },
+  "mount_horn_beast_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_horn_beast_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_horn_beast_step"
+  },
+  "mount_ash_deer_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_ash_deer_ambient"
+  },
+  "mount_ash_deer_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_ash_deer_hurt"
+  },
+  "mount_ash_deer_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ash_deer_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_ash_deer_step"
+  },
+  "mount_great_lizard_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_great_lizard_ambient"
+  },
+  "mount_great_lizard_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_great_lizard_hurt"
+  },
+  "mount_great_lizard_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_great_lizard_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_great_lizard_step"
+  },
+  "mount_whale_calf_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_whale_calf_ambient"
+  },
+  "mount_whale_calf_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_whale_calf_hurt"
+  },
+  "mount_whale_calf_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_whale_calf_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_whale_calf_step"
+  },
+  "mount_shell_tortoise_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_shell_tortoise_ambient"
+  },
+  "mount_shell_tortoise_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_shell_tortoise_hurt"
+  },
+  "mount_shell_tortoise_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_shell_tortoise_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_shell_tortoise_step"
+  },
+  "mount_storm_chick_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_storm_chick_ambient"
+  },
+  "mount_storm_chick_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_storm_chick_hurt"
+  },
+  "mount_storm_chick_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_storm_chick_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_storm_chick_step"
+  },
+  "mount_ember_fox_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_ember_fox_ambient"
+  },
+  "mount_ember_fox_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_ember_fox_hurt"
+  },
+  "mount_ember_fox_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_ember_fox_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_ember_fox_step"
+  },
+  "mount_abyss_gecko_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_abyss_gecko_ambient"
+  },
+  "mount_abyss_gecko_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_abyss_gecko_hurt"
+  },
+  "mount_abyss_gecko_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_abyss_gecko_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_abyss_gecko_step"
+  },
+  "mount_star_lynx_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_star_lynx_ambient"
+  },
+  "mount_star_lynx_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_star_lynx_hurt"
+  },
+  "mount_star_lynx_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_step_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_step_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_star_lynx_step_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_star_lynx_step"
+  },
+  "mount_sky_ray_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_sky_ray_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_sky_ray_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_sky_ray_ambient"
+  },
+  "mount_sky_ray_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_sky_ray_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_sky_ray_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_sky_ray_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_sky_ray_hurt"
+  },
+  "mount_sky_ray_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_sky_ray_step_1"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_sky_ray_step"
+  },
+  "mount_carriage_ambient": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_carriage_ambient_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_carriage_ambient_2"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_carriage_ambient"
+  },
+  "mount_carriage_hurt": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_carriage_hurt_1"
+      },
+      {
+        "name": "skyabyss:se/main/mount_carriage_hurt_2"
+      },
+      {
+        "name": "skyabyss:se/main/mount_carriage_hurt_3"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_carriage_hurt"
+  },
+  "mount_carriage_step": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/main/mount_carriage_step_1"
+      }
+    ],
+    "subtitle": "subtitles.skyabyss.mount_carriage_step"
+  },
+  "se.breeze_idle_ground": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/breeze_idle_ground_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.breeze.idle_ground"
+  },
+  "se.breeze_whirl": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/breeze_whirl_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.breeze.whirl"
+  },
+  "se.fishing_bobber_retrieve": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/fishing_bobber_retrieve_1"
+      }
+    ],
+    "subtitle": "subtitles.entity.fishing_bobber.retrieve"
+  },
+  "se.flintandsteel_use": {
+    "sounds": [
+      {
+        "name": "skyabyss:se/vanilla/flintandsteel_use_1"
+      }
+    ],
+    "subtitle": "subtitles.item.flintandsteel.use"
   }
 }
