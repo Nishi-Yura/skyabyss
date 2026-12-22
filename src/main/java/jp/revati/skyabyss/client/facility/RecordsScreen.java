@@ -127,8 +127,8 @@ public class RecordsScreen extends Screen {
                 if (r.modsTotal() > 0) {
                     int bx = x + 166;
                     int bw = Golden.S34;
-                    g.fill(bx, ry + 5, bx + bw, ry + 8, 0xFF2A3044);
-                    g.fill(bx, ry + 5, bx + Math.min(bw, bw * r.modsSeen() / r.modsTotal()), ry + 8, 0xFFC48A44);
+                    jp.revati.skyabyss.client.ui.PlaceSkin sk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+                    sk.gauge(g, bx, ry + 4, bw, 5, Math.min(1f, r.modsSeen() / (float) r.modsTotal()), sk.acc);
                     g.drawString(font, r.modsSeen() + "/" + r.modsTotal(), bx + bw + 4, Golden.textY(ry, ROW_H), FacilityUi.DIM, false);
                 }
                 if (r.goals() > 0) {
@@ -136,7 +136,7 @@ public class RecordsScreen extends Screen {
                 }
             }
             rows.end(g);
-            rows.drawBar(g, 0xFF0F121A, 0xFFC48A44);
+            rows.drawBar(g);
         }
         fit.end(g);
     }

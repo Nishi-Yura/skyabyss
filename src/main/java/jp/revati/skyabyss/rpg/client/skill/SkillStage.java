@@ -48,7 +48,7 @@ public final class SkillStage {
         return font.lineHeight * sc;
     }
 
-    // 判子: 少し傾けた桃色の紙に字。press = 0..1 (0 で大きく浮き、1 で押されて止まる)。描いた幅を返す
+    // 判の札: 場所の皮の小さな札に字 (pink なら縁が差し色)。press = 0..1 (0 で大きく浮き、1 で押されて止まる)。描いた幅を返す
     public static int stamp(GuiGraphics g, Font font, Component text, int x, int y, float press, boolean pink) {
         int tw = font.width(text) + 10;
         if (press <= 0.05f) {
@@ -59,9 +59,9 @@ public final class SkillStage {
         g.pose().translate(x + tw / 2f, y + 6, 0);
         float sc = 1f + (1f - st) * 0.5f;
         g.pose().scale(sc, sc, 1f);
-        Paper.cut(g, "skst_" + (pink ? "p" : "g") + tw, Paper.quad(-tw / 2f, -6, tw, 12, 1, -1, 1, -1),
-                pink ? Paper.PINK : Paper.GREY_LO, pink ? Paper.PINK_LO : Paper.BLACK_LO, 2, 2);
-        g.drawString(font, text, -tw / 2 + 5, -4, 0xFF000000 | Paper.ON_BLACK_HI, false);
+        jp.revati.skyabyss.client.ui.PlaceSkin sk = jp.revati.skyabyss.client.ui.PlaceSkin.forScreen();
+        sk.tagPlate(g, -tw / 2, -6, tw, 12, pink);
+        g.drawString(font, text, -tw / 2 + 5, -4, 0xFF000000 | (pink ? sk.ink : sk.soft), false);
         g.pose().popPose();
         return tw;
     }

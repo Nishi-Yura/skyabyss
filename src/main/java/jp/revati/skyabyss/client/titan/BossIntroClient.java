@@ -30,6 +30,12 @@ public final class BossIntroClient {
     private BossIntroClient() {
     }
 
+    // 登場の見出し (黒い帯・名前) を出しているあいだ。頭の上の帯はそのあいだ引っ込む
+    public static boolean showing() {
+        float t = now() - start;
+        return phase >= 0 && t >= -40 && t <= ticks;
+    }
+
     private static float now() {
         Minecraft mc = Minecraft.getInstance();
         return mc.level == null ? 0f : mc.level.getGameTime() + mc.getTimer().getGameTimeDeltaPartialTick(false);

@@ -169,7 +169,7 @@ public class TownGuideScreen extends Screen {
             y += lh;
         }
         rows.end(g);
-        rows.drawBar(g, 0xFF0F121A, FacilityUi.TEAL);
+        rows.drawBar(g);
         if (shown != null) {
             // 乗せた行 (なければ案内中の行) のひとことを、右の欄の手引きの下に
             int dy = hy + 6;

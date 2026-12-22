@@ -59,17 +59,14 @@
       ]
     },
     {
-      "id": "clear",
+      "id": "lights",
       "xp": 20,
       "objectives": [
         {
-          "id": "kill",
-          "type": "kill",
-          "targets": [
-            "skyabyss:basalt_scorpion",
-            "skyabyss:ember_spitter"
-          ],
-          "count": 4
+          "id": "deed",
+          "type": "signal",
+          "target": "deed:idol_mine",
+          "count": 3
         }
       ]
     }

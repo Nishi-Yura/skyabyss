@@ -477,7 +477,12 @@ public class ShopScreen extends Screen {
             }
             sub = Component.literal(kind);
         }
-        FitText.draw(g, font, sub, x, y2, px - 8 - x, 0xFF000000 | skin.soft, false);
+        // 長い説明は縮めずに 2 行へ
+        int ly = y2;
+        for (net.minecraft.util.FormattedCharSequence l : jp.revati.skyabyss.client.ui.Marquee.joinRest(jp.revati.skyabyss.client.ui.JpWrap.split(font, sub, px - 8 - x), 2)) {
+            jp.revati.skyabyss.client.ui.Marquee.draw(g, font, l, x, ly, px - 8 - x, 0xFF000000 | skin.soft, false);
+            ly += 10;
+        }
     }
 
     // 銭と数を右寄せで (右の端 px)。左の端を返す

@@ -186,15 +186,14 @@ public final class RebirthScreen extends Screen implements jp.revati.skyabyss.cl
             } else if (hover) {
                 LedgerStage.hover(g, y, ROW);
             }
-            FitText.draw(g, font, Component.literal(shown), LX, y + 3, LW, sel ? LedgerStage.ON_PINK : has ? Paper.INK : 0x6C7084, false);
+            FitText.draw(g, font, Component.literal(shown), LX, y + 3, LW, sel ? LedgerStage.ON_PINK : has ? Paper.INK : 0x9094A6, false);
         }
         if (total > ROWS) {
             int barH = ROWS * ROW;
             int knob = Math.max(10, barH * ROWS / total);
             int ky = LIST_Y + (barH - knob) * scroll / Math.max(1, total - ROWS);
             int bx = LedgerStage.INDEX_X + LedgerStage.INDEX_W - 2;
-            g.fill(bx, LIST_Y, bx + 1, LIST_Y + barH, Paper.CREAM_LO);
-            g.fill(bx - 1, ky, bx + 2, ky + knob, Paper.PINK);
+            LedgerStage.skin().scrollBar(g, bx - 1, LIST_Y, 3, barH, ky, knob);
         }
     }
 

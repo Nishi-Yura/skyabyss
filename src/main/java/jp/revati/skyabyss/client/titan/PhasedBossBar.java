@@ -52,16 +52,72 @@ public final class PhasedBossBar {
         int barY = y + ICON + 2;
         g.blit(ResourceLocation.fromNamespaceAndPath(SkyAbyss.MODID, "textures/gui/boss/" + style.frame() + "_frame_p" + n + ".png"),
                 x, barY, 0, 0, WIDTH, FRAME_HEIGHT, WIDTH, FRAME_HEIGHT);
-        float progress = Math.max(0f, Math.min(1f, boss.getProgress()));
-        int fill = Math.round(TRACK_W * progress);
-        if (fill > 0) {
-            int left = x + TRACK_X;
-            int top = barY + TRACK_Y;
-            g.fill(left, top, left + fill, top + TRACK_H, 0xFF000000 | style.fill()[p]);
-            g.fill(left, top, left + fill, top + 1, 0xFF000000 | style.fillTop()[p]);
-        }
+        track(g, boss, x + TRACK_X, barY + TRACK_Y, TRACK_W, TRACK_H, style.fill()[p], style.fillTop()[p]);
         drawHp(g, mc, boss, x, barY + TRACK_Y + TRACK_H / 2);
     }
+
+    // 帯の中身 (主の全部で共通。docs/design/56 の 5): 塗りは上の一行が光・下の一行が影・先の 1 画素が明るい。減った分は明るい影で残り、
+    // HOLD_MS 待ってから縮む。減った瞬間は、減った分が白く光る
+    public static void track(GuiGraphics g, BossEvent boss, int x, int y, int w, int h, int color, int light) {
+        float p = Math.max(0f, Math.min(1f, boss.getProgress()));
+        long now = net.minecraft.Util.getMillis();
+        if (GHOSTS.size() > 32) {
+            GHOSTS.values().removeIf(old -> now - old.at > 10000);
+        }
+        Ghost gh = GHOSTS.computeIfAbsent(boss.getId(), id -> new Ghost(p, now));
+        // 長く描いていなかった帯・満ち直した帯は、いまの長さから
+        if (now - gh.at > 2000 || p > gh.shown) {
+            gh.shown = p;
+            gh.last = p;
+        }
+        if (p < gh.last - 1e-4f) {
+            gh.hitAt = now;
+        }
+        gh.last = p;
+        if (now - gh.hitAt > HOLD_MS && gh.shown > p) {
+            float dt = Math.min(0.1f, (now - gh.at) / 1000f);
+            gh.shown = Math.max(p, gh.shown - Math.max(0.12f, (gh.shown - p) * 3f) * dt);
+        }
+        gh.at = now;
+        int fill = p <= 0 ? 0 : Math.max(1, Math.round(w * p));
+        int back = Math.round(w * gh.shown);
+        int c = 0xFF000000 | color;
+        int hi = 0xFF000000 | light;
+        if (back > fill) {
+            float flash = Math.max(0f, 1f - (now - gh.hitAt) / (float) FLASH_MS);
+            int body = jp.revati.skyabyss.client.ui.Plate.mix(jp.revati.skyabyss.client.ui.Plate.mix(c, 0xFFFFFFFF, 0.55f), 0xFFFFFFFF, flash);
+            g.fill(x + fill, y, x + back, y + h, body);
+            g.fill(x + fill, y + h - 1, x + back, y + h, jp.revati.skyabyss.client.ui.Plate.mix(body, 0xFF000000, 0.30f));
+        }
+        if (fill > 0) {
+            g.fill(x, y, x + fill, y + h, c);
+            g.fill(x, y, x + fill, y + 1, hi);
+            g.fill(x, y + 1, x + fill, y + 2, jp.revati.skyabyss.client.ui.Plate.mix(c, hi, 0.45f));
+            g.fill(x, y + h - 2, x + fill, y + h - 1, jp.revati.skyabyss.client.ui.Plate.mix(c, 0xFF000000, 0.18f));
+            g.fill(x, y + h - 1, x + fill, y + h, jp.revati.skyabyss.client.ui.Plate.mix(c, 0xFF000000, 0.40f));
+            if (fill < w) {
+                g.fill(x + fill - 1, y, x + fill, y + h, jp.revati.skyabyss.client.ui.Plate.mix(hi, 0xFFFFFFFF, 0.5f));
+            }
+        }
+    }
+
+    static final long HOLD_MS = 350;
+    static final long FLASH_MS = 160;
+
+    private static final class Ghost {
+        float shown;
+        float last;
+        long hitAt;
+        long at;
+
+        Ghost(float p, long now) {
+            shown = p;
+            last = p;
+            at = now;
+        }
+    }
+
+    private static final java.util.Map<java.util.UUID, Ghost> GHOSTS = new java.util.HashMap<>();
 
     // 体力の数を、帯の真ん中に小さく重ねる (一段目の名前・段の名と重ならないように。2026-11-08 の画面で「第一段階」と数が重なっていた)
     // 描いたバーの下の端 (崩しゲージ client/combat/BreakGaugeClient がこのすぐ下に帯を描く。バーごと、描くたびに入れ直す)

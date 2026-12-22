@@ -210,9 +210,7 @@ public class SkyInventoryScreen extends AbstractContainerScreen<InventoryMenu> i
     }
 
     private void slot(GuiGraphics g, int x, int y) {
-        g.fill(x, y, x + 18, y + 18, 0xFF000000 | mix(skin.face, skin.edge, 0.45f));
-        g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF000000 | mix(skin.face, skin.edge, 0.22f));
-        g.fill(x + 1, y + 1, x + 17, y + 2, 0xFF000000 | mix(skin.face, skin.edge, 0.35f));
+        GearPanel.slot(g, skin, x, y);
     }
 
     private static void outline(GuiGraphics g, int x, int y, int w, int h, int c) {

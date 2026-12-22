@@ -116,6 +116,52 @@ public enum PlaceSkin {
         });
     }
 
+    // 目盛り (経験値・数の進み): 面に彫った暗い溝に、差し色の塗り。塗りの上の辺と先の 1 画素だけ明るい
+    public void gauge(GuiGraphics g, int x, int y, int w, int h, float frac, int rgb) {
+        int well = 0xFF000000 | mix(edge, 0x000000, 0.45f);
+        int fill = Math.max(frac > 0 ? 1 : 0, Math.min(w - 2, Math.round((w - 2) * frac)));
+        batch(g, () -> {
+            g.fill(x, y, x + w, y + h, 0xFF000000 | mix(face, edge, 0.75f));
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 1, well);
+            hl(g, x + 1, y + h - 1, w - 1, mix(face, 0xFFFFFF, 0.12f));
+            if (fill > 0) {
+                g.fill(x + 1, y + 1, x + 1 + fill, y + h - 1, 0xFF000000 | rgb);
+                if (h >= 4) {
+                    hl(g, x + 1, y + 1, fill, mix(rgb, 0xFFFFFF, 0.35f));
+                }
+                g.fill(x + fill, y + 1, x + 1 + fill, y + h - 1, 0xFF000000 | mix(rgb, 0xFFFFFF, 0.55f));
+            }
+        });
+    }
+
+    // 送り棒 (一覧の右の辺): 溝とつまみ
+    public void scrollBar(GuiGraphics g, int x, int y, int w, int h, int knobY, int knobH) {
+        g.fill(x, y, x + w, y + h, 0xFF000000 | mix(face, edge, 0.75f));
+        g.fill(x, knobY, x + w, knobY + knobH, 0xFF000000 | mix(acc, face, 0.25f));
+    }
+
+    // 小さな札 (種類・基礎の名)。on なら縁が差し色
+    public void tagPlate(GuiGraphics g, int x, int y, int w, int h, boolean on) {
+        rounded(g, x, y, w, h, 2, 0xFF000000 | (on ? mix(acc, face, 0.2f) : cardEdge));
+        rounded(g, x + 1, y + 1, w - 2, h - 2, 1, 0xFF000000 | mix(face, edge, 0.5f));
+    }
+
+    // まだ取っていない升・目盛りの色 (面の上で見える、静かな色)
+    public int unlit() {
+        return 0xFF000000 | mix(face, soft, 0.42f);
+    }
+
+    // 世界の上に書く文の後ろに敷く、薄い暗い幕 (字のまとまりだけ。箱にはしない)
+    public void veil(GuiGraphics g, int x, int y, int w, int h) {
+        // 透ける色なので一段ずつ、重ねずに塗る
+        int c = 0x96000000 | mix(edge, 0x000000, 0.35f);
+        g.fill(x + 2, y, x + w - 2, y + 1, c);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, c);
+        g.fill(x, y + 2, x + w, y + h - 2, c);
+        g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, c);
+        g.fill(x + 2, y + h - 1, x + w - 2, y + h, c);
+    }
+
     // 菱 (縁の外の線つき)。rgb は面の色
     public void gem(GuiGraphics g, int cx, int cy, int r, int rgb) {
         batch(g, () -> gem0(g, cx, cy, r, rgb));

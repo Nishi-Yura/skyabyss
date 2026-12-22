@@ -35,6 +35,7 @@ import lairs as LAIRS  # noqa: E402
 import ledges as LEDGES  # noqa: E402
 import shapes as S  # noqa: E402
 import survey as V  # noqa: E402
+import touch as TOUCH  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[4]
 REL = "src/main/resources/data/skyabyss/continent/authored"
@@ -46,6 +47,7 @@ MEADOW, OUTSKIRTS, WHALE, TIDE, STORM, EMBER = range(6)
 PLANTS = ("short_grass", "tall_grass", "fern", "bush", "dandelion", "poppy", "azure_bluet", "daisy", "cornflower", "allium", "orchid",
           "lily", "tulip", "petals", "moss_carpet", "peony", "lilac", "rose", "sunflower", "torchflower", "pitcher", "mushroom", "sapling",
           "roots", "sprouts", "fungus", "eyeblossom", "leaf_litter", "wildflowers", "firefly")
+AQUATIC = ("seagrass", "tall_seagrass", "kelp", "kelp_plant", "sea_pickle")
 TRUNKS = ("mangrove_roots", "mushroom_stem", "mushroom_block")  # 名前は草でも木の幹や根
 SOIL = ("grass_block", "podzol", "dirt", "moss_block", "mud", "mycelium", "farmland", "clay")
 ROCK_WORDS = ("stone", "andesite", "diorite", "granite", "tuff", "calcite", "basalt", "terracotta", "deepslate", "sandstone")
@@ -531,13 +533,18 @@ def heights(w, work):
     # 幹の列は木と一緒に動くので、埋めない
     can = ~fix & ~w["trunk"]
     H = LEDGES.fill_pits(H, land, can)
+    H, tarn = TOUCH.tarns(H, land, ~fix, w, d_line, wet, ORG)
+    pond = grow(tarn > NONE, 2)
+    can &= ~pond
+    fix |= pond
+    H = TOUCH.despike(TOUCH.pads(H, land & ~pond, w, d_line, wet, ORG, N.fbm), land & ~pond, w, wet)
     H = LEDGES.fill_pits(LEDGES.reconnect(before, H, land, road & land, ~fix), land, can)
     tick("ledges")
     see = land & free
     for n_, a in (("before", before), ("after", H)):
         print(f"  climb {n_}: {100 * LEDGES.reach(a, land, road & land)[see].mean():.1f}% of the free land from the roads by 1-steps", flush=True)
     tick("climb")
-    return H, dict(hold=hold, whole=ride & free, road=road, site=site, wet=wet, land=land, band=band, d_hold=d_hold, d_line=d_line)
+    return H, dict(hold=hold, whole=ride & free, road=road, site=site, wet=wet, land=land, band=band, d_hold=d_hold, d_line=d_line, tarn=tarn)
 
 
 # ---------------------------------------------------------------- 3. 地面の混ぜ
@@ -758,7 +765,7 @@ def plan(work, base_rev):
     print("heights", round(time.time() - t0, 1))
     preview(w, H, f, Path(work) / "after.png")
     report(w, H, f)
-    np.savez(Path(work) / "H.npz", H=H.astype(np.int16), **{k: f[k] for k in ("land", "hold", "road", "whole")})
+    np.savez(Path(work) / "H.npz", H=H.astype(np.int16), **{k: f[k] for k in ("land", "hold", "road", "whole", "tarn")})
     print("shape done", round(time.time() - t0, 1))
 
 
@@ -769,7 +776,7 @@ def plan2(work):
     f = dict(np.load(Path(work) / "H.npz"))
     H = f["H"].astype(np.int32)
     sz, sx, rock, slope, edge = skins(w, H, f)
-    np.savez(Path(work) / "plan.npz", H=H.astype(np.int16), sz=sz, sx=sx, rock=rock, land=f["land"], hold=f["hold"], whole=f["whole"], slope=slope.astype(np.int16), edge=edge)
+    np.savez(Path(work) / "plan.npz", H=H.astype(np.int16), sz=sz, sx=sx, rock=rock, land=f["land"], tarn=f["tarn"], hold=f["hold"], whole=f["whole"], slope=slope.astype(np.int16), edge=edge)
     (Path(work) / "rock.json").write_text(json.dumps(rock_table(w, H), ensure_ascii=False, indent=1), encoding="utf-8")
     print("done", round(time.time() - t0, 1))
 
@@ -806,6 +813,15 @@ def share(work):
     out = dict(g=g.astype(np.int16), lift=lift.astype(np.int16), canopy=canopy.astype(np.int16), skin=raw["skin"][sz, sx], owner=raw["owner"], biome=raw["biome"],
                region=raw["region"], roof=raw["roof"], made=raw["made"], rock=p["rock"], land=p["land"], whole=p["whole"], moved=(sz != np.arange(SIZE)[:, None]) | (sx != np.arange(SIZE)[None]))
     dress(raw, p, out)
+    # 陸になった海底の土は岩の面に。池の底は砂と砂利
+    names = [str(s) for s in raw["names"]]
+    out["rock"] = out["rock"] | TOUCH.sea_soil(names, out["skin"][..., 0], p["H"].astype(np.int32), p["land"], raw["made"], raw["owner"], (MEADOW, OUTSKIRTS, WHALE, STORM))
+    out["tarn"] = p["tarn"]
+    bed = p["tarn"] > NONE
+    out["rock"] &= ~bed
+    pick = np.random.default_rng(871).random((SIZE, SIZE))
+    for m, s in ((bed & (pick < 0.55), "minecraft:sand"), (bed & (pick >= 0.55) & (pick < 0.85), "minecraft:gravel"), (bed & (pick >= 0.85), "minecraft:clay")):
+        out["skin"][m] = names.index(s)
     (work / "share").mkdir(exist_ok=True)
     for k, v in out.items():
         np.save(work / "share" / f"{k}.npy", v)
@@ -874,11 +890,15 @@ def apply_tile(job):
     x0, x1, z0, z1 = max(0, X0), min(SIZE, X0 + T), max(0, Z0), min(SIZE, Z0 + T)
     q = (slice(z0, z1), slice(x0, x1))
     pad = ((z0 - Z0, Z0 + T - z1), (x0 - X0, X0 + T - x1))
-    w = {k: np.pad(np.asarray(_W[k][q]), pad + (((0, 0),) if k == "skin" else ())) for k in ("g", "lift", "canopy", "skin", "owner", "biome", "region", "rock", "land", "whole", "moved", "roof", "made")}
+    w = {k: np.pad(np.asarray(_W[k][q]), pad + (((0, 0),) if k == "skin" else ())) for k in ("g", "lift", "canopy", "skin", "owner", "biome", "region", "rock", "land", "whole", "moved", "tarn", "roof", "made")}
     w = {k: v.reshape(T * T, *v.shape[2:]) for k, v in w.items()}
     mine = have & (w["owner"] == V.LANDS.index(land)) & w["land"]
     g, d, cd = w["g"].astype(np.int32) - y0, w["lift"].astype(np.int32), w["canopy"].astype(np.int32)
-    todo = mine & ((d != 0) | (cd != 0) | w["rock"] | w["moved"])
+    todo = mine & ((d != 0) | (cd != 0) | w["rock"] | w["moved"] | (w["tarn"] > SEA))
+    # 陸になった列に残った海の草 (水を含むので、崖に水が張り付いて見える)
+    aqua = {i for i, s in enumerate(base) if s in AQUATIC}
+    if aqua:
+        todo |= mine & np.array([bool(r) and any(i in aqua for _, i in r) for r in cols])
     c = np.nonzero(todo)[0]
     new = list(cols)
     SY = int(max(lens.max(), 1) + max(0, d[todo].max(initial=0), cd[todo].max(initial=0)) + 2)
@@ -975,6 +995,16 @@ def apply_tile(job):
             stone = pid("minecraft:stone")
             src = Y - dd[wh]
             res[wh] = np.where(src < 0, stone, np.take_along_axis(old[wh], np.clip(src, 0, SY - 1), 1))
+        if aqua:
+            res[np.isin(res, list(aqua)) & (Y > H)] = air
+        # 池: 地面の上から水面まで水、その上の草花は取る
+        tn = w["tarn"][c].astype(np.int32) - y0
+        pd = np.nonzero(w["tarn"][c] > SEA)[0]
+        if len(pd):
+            a = res[pd]
+            a = np.where((Y > H[pd]) & (Y <= tn[pd, None]), pid("minecraft:water[level=0]"), a)
+            a = np.where((Y > tn[pd, None]) & (Y <= tn[pd, None] + 3) & np.isin(a, [i for i, s in enumerate(pal) if any(k in s for k in PLANTS)]), air, a)
+            res[pd] = a
         _write(res, c, new, air)
     # 道のつなぎと門
     fx = [(k, p) for p in PAVE for k in range(T * T) if mine[k] and p[1][0] <= k % T + tx * T <= p[1][2] and p[1][1] <= k // T + tz * T <= p[1][3]] \

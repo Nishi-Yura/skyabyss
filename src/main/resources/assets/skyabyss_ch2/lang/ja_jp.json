@@ -191,14 +191,12 @@
   "dialogue.skyabyss.guest_tide_lightkeeper.ch2m_k3": "浜に白い柱が並んでおるだろう。塩の道だ。昔の潮の民が、塩を運んだ道でな。\n柱の刻みを五つたどれ。道の先の沈んだ蔵に、潮の読み方が残っとるはずだ。",
   "dialogue.skyabyss.guest_tide_lightkeeper.ch2m_k3.ok": "塩の道をたどってみる。",
   "quest.skyabyss.ch2.torn_nets.title": "網干し小屋",
-  "quest.skyabyss.ch2.torn_nets.summary": "渡し守は小舟を貸してくれた。その代わりに、跡地へ向かう道の途中の網干し小屋から、磯走りを払う。",
-  "quest.skyabyss.ch2.torn_nets.done": "小屋のまわりは静かになった。これで渡し守が網と櫂を取りに来られる。\n小屋の碑には「網に首がかかった。西の砂に返した」とあった。",
+  "quest.skyabyss.ch2.torn_nets.summary": "渡し守は小舟を貸してくれた。その代わりに、跡地へ向かう道の途中の網干し小屋で、散らばった網を集める。",
+  "quest.skyabyss.ch2.torn_nets.done": "網は小屋の柱に掛けておいた。これで渡し守が取りに来られる。\n小屋の碑には「網に首がかかった。西の砂に返した」とあった。",
   "quest.skyabyss.ch2.torn_nets.ask.journal": "島へ渡るには、沖へ出る舟もいる。\n港の渡し守に頼んでみよう。",
   "quest.skyabyss.ch2.torn_nets.ask.talk": "渡し守に、舟を借りられないか頼もう",
   "quest.skyabyss.ch2.torn_nets.huts.journal": "渡し守の網と櫂は、港の北東の網干し小屋に置いたままだという。浜の白い柱へ向かう道の途中だ。\n小屋に磯走りが群れていて、渡し守は近づけないらしい。",
   "quest.skyabyss.ch2.torn_nets.huts.reach": "港の北東の、網干し小屋へ行こう",
-  "quest.skyabyss.ch2.torn_nets.clear.journal": "小屋のまわりの浜を、磯走りが走り回っている。",
-  "quest.skyabyss.ch2.torn_nets.clear.kill": "網干し小屋の磯走りを払おう",
   "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1": "舟を貸せ、だと？　……持っていけ。島へ渡ろうって顔だ。\n沈めるなよ。返さなくていい、とは言っとらんぞ。",
   "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1b": "代わりに頼みがある。網と櫂を、北東の網干し小屋に置いたままでな。\n磯走りが群れて、わしの足じゃ近づけん。浜の柱へ行く道の途中だ、払ってきてくれ。",
   "quest.skyabyss.ch2.ebb_road.plate.journal": "海の底の道の先で、割れた船の名板を拾った。読めるのは一文字だけ。「勇」。\n港のイサナに見せよう。",
@@ -214,5 +212,7 @@
   "quest.skyabyss.ch2.mio_camp.letter.journal": "武器の棚のそばに、板が立ててある。誰かがミオに宛てた手紙だ。",
   "quest.skyabyss.ch2.mio_camp.letter.read": "野営の手紙を読もう",
   "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1c": "それと、もう一つ。跡地の西の浜の澪の野営の連中が、渡しの荷を奪っていく。\n沖へ出るなら、あいつらに気をつけろ。",
-  "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1c.ok": "小屋を空けてくる。"
+  "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1c.ok": "小屋を空けてくる。",
+  "quest.skyabyss.ch2.torn_nets.nets.journal": "渡し守の網が、小屋のまわりに三つ散らばっている。磯走りが引きずっていったらしい。\n磯走りを追い払いながら、網を集めよう。",
+  "quest.skyabyss.ch2.torn_nets.nets.deed": "散らばった網を集めよう"
 }

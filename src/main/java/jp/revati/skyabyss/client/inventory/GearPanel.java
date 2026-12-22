@@ -74,9 +74,10 @@ public final class GearPanel {
 
     // 品の枠 (18 角。x, y は枠の左上) を皮の面に彫った窪みとして
     public static void slot(GuiGraphics g, jp.revati.skyabyss.client.ui.PlaceSkin skin, int x, int y) {
-        g.fill(x, y, x + 18, y + 18, 0xFF000000 | mixRgb(skin.face, skin.edge, 0.45f));
-        g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF000000 | mixRgb(skin.face, skin.edge, 0.22f));
-        g.fill(x + 1, y + 1, x + 17, y + 2, 0xFF000000 | mixRgb(skin.face, skin.edge, 0.35f));
+        // 縁は面より明るい線、中は面より暗い窪み (空の升も一つずつ見える)
+        g.fill(x, y, x + 18, y + 18, 0xFF000000 | mixRgb(skin.face, skin.soft, 0.26f));
+        g.fill(x + 1, y + 1, x + 17, y + 17, 0xFF000000 | mixRgb(skin.face, 0x000000, 0.38f));
+        g.fill(x + 1, y + 1, x + 17, y + 2, 0xFF000000 | mixRgb(skin.face, 0x000000, 0.58f));
     }
 
     // 枠の縁 (x, y は枠の左上、18 角)

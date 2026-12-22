@@ -122,10 +122,19 @@ public final class BreakGaugeClient {
     }
 
     static void draw(GuiGraphics g, int x, int y, Shown s, long now) {
-        g.fill(x - 1, y - 1, x + WIDTH + 1, y + HEIGHT + 1, 0xB0000000);
+        // 銅の細い縁の溝 (体力の帯の下にぶら下がる形)。四分の一ごとに目盛り
+        jp.revati.skyabyss.client.ui.Plate.Pal pal = jp.revati.skyabyss.client.ui.Plate.pal();
+        g.fill(x - 1, y - 1, x + WIDTH + 1, y + HEIGHT + 1, 0xFF07080C);
+        g.fill(x - 2, y - 1, x - 1, y + HEIGHT + 1, pal.f);
+        g.fill(x + WIDTH + 1, y - 1, x + WIDTH + 2, y + HEIGHT + 1, pal.fLo);
+        g.fill(x - 1, y + HEIGHT + 1, x + WIDTH + 1, y + HEIGHT + 2, pal.fLo);
+        g.fill(x, y, x + WIDTH, y + HEIGHT, pal.well);
         if (s.broken() > 0) {
             int w = Math.round(WIDTH * Mth.clamp(s.broken(), 0f, 1f));
-            g.fill(x, y, x + w, y + HEIGHT, 0xFFFFE9A8);
+            float t = 0.5f + 0.5f * Mth.sin(now / 110f);
+            g.fill(x, y, x + w, y + HEIGHT, lerp(0xFFFFD870, 0xFFFFF6D8, t));
+            g.fill(x, y + HEIGHT - 1, x + w, y + HEIGHT, 0xFFD9962E);
+            label(g, x, y, pal);
         } else if (s.fill() > 0) {
             int w = Math.max(1, Math.round(WIDTH * Mth.clamp(s.fill(), 0f, 1f)));
             int color = 0xFFC9822A;
@@ -134,12 +143,34 @@ public final class BreakGaugeClient {
                 color = lerp(0xFFD9962E, 0xFFFFE070, t);
             }
             g.fill(x, y, x + w, y + HEIGHT, color);
+            g.fill(x, y, x + w, y + 1, lerp(color, 0xFFFFFFFF, 0.35f));
+            g.fill(x, y + HEIGHT - 1, x + w, y + HEIGHT, lerp(color, 0xFF000000, 0.35f));
+            for (int i = 1; i < 4; i++) {
+                g.fill(x + WIDTH * i / 4, y, x + WIDTH * i / 4 + 1, y + HEIGHT, 0x70000000);
+            }
         }
         long since = now - s.flashAt();
         if (s.flashAt() > 0 && since < FLASH_MS) {
             int a = Math.round(255 * (1f - since / (float) FLASH_MS));
             g.fill(x - 1, y - 2, x + WIDTH + 1, y + HEIGHT + 2, (a << 24) | 0xFFFFFF);
         }
+    }
+
+    // 崩れの間だけ、帯の右の外に「崩れ」の札 (Lv の札と同じ作り)。体力の帯の高さにそろえる
+    private static void label(GuiGraphics g, int x, int y, jp.revati.skyabyss.client.ui.Plate.Pal pal) {
+        Minecraft mc = Minecraft.getInstance();
+        net.minecraft.network.chat.Component t = net.minecraft.network.chat.Component.translatable("gui.skyabyss.boss.broken");
+        int x0 = x + WIDTH + 5;
+        int x1 = x0 + mc.font.width(t) + 8;
+        int y1 = y + HEIGHT + 2;
+        int y0 = y1 - 13;
+        g.fill(x0, y0, x1, y1, 0xFF07080C);
+        g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 2, pal.fHi);
+        g.fill(x0 + 1, y0 + 2, x0 + 2, y1 - 1, pal.f);
+        g.fill(x1 - 2, y0 + 2, x1 - 1, y1 - 1, pal.fLo);
+        g.fill(x0 + 2, y1 - 2, x1 - 1, y1 - 1, pal.fLo);
+        g.fill(x0 + 2, y0 + 2, x1 - 2, y1 - 2, pal.slab);
+        g.drawString(mc.font, t, x0 + 4, y0 + 3, 0xFFFFE9A8, true);
     }
 
     static int lerp(int a, int b, float t) {

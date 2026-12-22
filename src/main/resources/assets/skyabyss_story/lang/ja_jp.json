@@ -174,5 +174,20 @@
   "quest.skyabyss.main_ember.prepare.ready": "火除けの薬と炉跡で、火の山への支度をしよう",
   "quest.skyabyss.main_thunder.rumor.town": "または、風待の里へ行こう",
   "quest.skyabyss.main_ember.rumor.town": "または、灰炉の村へ行こう",
-  "quest.skyabyss.main_key.show.isana": "または、鯨見のイサナに見せよう"
+  "quest.skyabyss.main_key.show.isana": "または、鯨見のイサナに見せよう",
+  "message.skyabyss.deed.moss_barrow.1": "一つめの灯がついた。",
+  "message.skyabyss.deed.moss_barrow.2": "二つめの灯がついた。塚の影が濃くなる。",
+  "message.skyabyss.deed.moss_barrow.3": "三つめの灯がついた。",
+  "message.skyabyss.deed.whale_nostril.1": "吸う音がする。長い。",
+  "message.skyabyss.deed.whale_nostril.2": "間があく。吐く音はまだ来ない。",
+  "message.skyabyss.deed.whale_nostril.3": "吐いた。空の鯨と、同じ間だ。",
+  "message.skyabyss.deed.net_huts.1": "一つめの網を拾った。貝がからんでいる。",
+  "message.skyabyss.deed.net_huts.2": "二つめの網を拾った。",
+  "message.skyabyss.deed.net_huts.3": "三つめの網を拾った。これで全部だ。",
+  "message.skyabyss.deed.windcut_barrow.1": "風は東から来ている。",
+  "message.skyabyss.deed.windcut_barrow.2": "ここでも同じ向きだ。",
+  "message.skyabyss.deed.windcut_barrow.3": "どの刃も、峰のほうを指している。",
+  "message.skyabyss.deed.idol_mine.1": "一つめの灯がついた。",
+  "message.skyabyss.deed.idol_mine.2": "二つめの灯がついた。像の顔が見える。",
+  "message.skyabyss.deed.idol_mine.3": "三つめの灯がついた。像は、足もとを見ていた。"
 }

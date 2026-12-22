@@ -82,20 +82,14 @@
       ]
     },
     {
-      "id": "clear",
+      "id": "breath",
       "xp": 10,
       "objectives": [
         {
-          "id": "kill",
-          "type": "kill",
-          "targets": [
-            "skyabyss:bone_footman",
-            "skyabyss:bone_bowman",
-            "skyabyss:bone_standard",
-            "skyabyss:moss_crawler",
-            "skyabyss:moss_dead"
-          ],
-          "count": 4
+          "id": "deed",
+          "type": "signal",
+          "target": "deed:whale_nostril",
+          "count": 3
         }
       ]
     }

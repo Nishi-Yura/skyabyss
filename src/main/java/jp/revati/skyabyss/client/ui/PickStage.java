@@ -81,6 +81,13 @@ public final class PickStage {
     public static int para(GuiGraphics g, Font font, Component text, int x, int y, int w, int maxLines, int rgb) {
         java.util.List<FormattedCharSequence> lines = JpWrap.split(font, text, w);
         int n = Math.min(maxLines, lines.size());
+        if (n > 0) {
+            int wide = 0;
+            for (int i = 0; i < n; i++) {
+                wide = Math.max(wide, font.width(lines.get(i)));
+            }
+            skin().veil(g, x - 5, y - 3, Math.min(w, wide) + 10, n * 11 + 4);
+        }
         for (int i = 0; i < n; i++) {
             if (i == n - 1 && n < lines.size()) {
                 StringBuilder sb = new StringBuilder();

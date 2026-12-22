@@ -45,6 +45,15 @@ ALLOW = [
     # 都: 城壁の歩廊 (立つ高さ 13) は門のそばの段と塔の通り抜けで行ける (tools/capital/rampart_stairs.py)。
     # それ以外 (北の砦 = 心臓を二つ止めると開く、その屋上、門楼の頂、屋上の手すり) は飾り
     ('capital', lambda sample, h: abs(h - 13) > 0.01, 'gated north fort, gatehouse tops and roof parapets (not the wall walk)'),
+    # 小ダンジョン: 木の天井の外側 (層の外。中からは見えない)
+    ('ch1_bone_pit_1', lambda sample, h: h >= 9, 'outer side of the timber ceiling'),
+    # 塩の蔵の書庫の棚の上・見張り塔の詰め所の机・炉の坑の鞴の上
+    ('ch2_salt_vault_1', lambda sample, h: h == 6.5, 'tops of the archive shelves'),
+    ('ch3_scorched_watch_1', (4, 1, 16), 'guardroom table'),
+    ('ch4_dead_forge_pit_1', lambda sample, h: sample[2] == 82, 'tops of the bellows'),
+    # 砦: 大広間の小屋梁、屋上の飾り
+    ('deep_fort_2', lambda sample, h: h in (9, 10), 'tie beams of the great hall and the keep'),
+    ('deep_fort_boss', (13, 11, 17), 'beam on the roof turret'),
 ]
 
 CLIMB = ('ladder', 'vine', 'scaffolding', 'twisting_vines', 'weeping_vines', 'cave_vines')

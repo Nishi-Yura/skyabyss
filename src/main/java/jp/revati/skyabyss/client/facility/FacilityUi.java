@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 // 都の施設の画面 (店・ギルド・取引・厩舎・記録・町の案内) の絵柄: 板と欄は黄金比の板 (client/ui/Golden) と同じ。frame は旅の地図の枠 (半分の画素) として残す
 public final class FacilityUi {
     public static final int TEXT = 0xFFECE8DC;
-    public static final int DIM = 0xFF6C7084;
+    public static final int DIM = 0xFF9094A6;
     public static final int TEAL = 0xFFFFF6EA;
     public static final int GOLD = 0xFFF2C47C;
     public static final int LACK = 0xFFD9779A;

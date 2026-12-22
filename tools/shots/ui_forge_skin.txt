@@ -1,6 +1,6 @@
 # 作業台の型 (箱の画面 GlassChestScreen・共鳴の炉 ResonanceForgeScreen) を場所の皮で (docs/design/56 の 2.1)
 # SKYABYSS_UI_SKIN=a SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/ui_forge_skin.txt -PshotsName=land_mains
-world land_mains continent
+world ui_forge_skin flat
 size 1920 1080
 timeout 900
 guiscale 4
@@ -12,19 +12,14 @@ cmd time set noon
 cmd weather clear
 cmd effect give @s night_vision 1800 0 true
 hud on
-cmd spreadplayers -120 -760 0 3 false @s
-wait 100
-waitchunks 400
+cmd fill -8 119 -8 8 119 8 minecraft:spruce_planks
+cmd tp @s 0 120 0 0 40
 cmd skyabyss cinematic stop
 close
-wait 100
+wait 60
 chat clear
-cmd execute at @e[type=skyabyss:attendant,limit=1,sort=nearest,nbt={Role:"tool_merchant"}] run tp @p ~ ~ ~2.8 180 12
-wait 20
-chat clear
-
-cmd execute at @s run setblock ^ ^ ^1 chest
-look 180 50
+cmd setblock 0 120 2 chest
+look 0 40
 wait 10
 use
 wait 6
@@ -33,7 +28,7 @@ wait 30
 shot fg_chest
 close
 wait 10
-cmd execute at @s run setblock ^ ^ ^1 skyabyss:resonance_forge
+cmd setblock 0 120 2 skyabyss:resonance_forge
 wait 10
 use
 wait 6
@@ -43,7 +38,7 @@ shot fg_forge
 close
 wait 10
 shopskin abyss
-cmd execute at @s run setblock ^ ^ ^1 chest
+cmd setblock 0 120 2 chest
 wait 10
 use
 wait 6
@@ -52,7 +47,7 @@ wait 30
 shot fg_chest_abyss
 close
 wait 10
-cmd execute at @s run setblock ^ ^ ^1 skyabyss:resonance_forge
+cmd setblock 0 120 2 skyabyss:resonance_forge
 wait 10
 use
 wait 6

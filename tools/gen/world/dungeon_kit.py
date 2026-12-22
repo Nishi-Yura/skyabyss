@@ -10,6 +10,7 @@
 """
 import json
 import math
+import time
 from pathlib import Path
 
 import numpy as np
@@ -270,6 +271,7 @@ class Cave:
         cells.update(self.blk)
         settle_gravity(cells)
         remove_crumbs(cells)
+        seal(cells)
         palette, index, runs = [], {}, []
         rows = {}
         for (x, y, z), s in cells.items():
@@ -298,7 +300,15 @@ class Cave:
                 "rect": [self.x0, self.z0, self.x1, self.z1]}
         out = Path(out)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        for k in range(20):        # ゲームやエディタが開いているあいだは書けないことがある
+            try:
+                out.write_text(text, encoding="utf-8")
+                break
+            except OSError:
+                if k == 19:
+                    raise
+                time.sleep(0.5)
         return out.stat().st_size // 1024, len(cells), len(runs)
 
 
@@ -319,6 +329,28 @@ def _supported(below):
         return False
     return not any(k in name for k in ("fence", "lantern", "torch", "button", "carpet", "coral", "pickle", "lichen", "vine", "mushroom",
                                        "bars", "chain", "dripstone", "bud", "cluster", "cobweb", "flower", "grass", "kelp", "rod"))
+
+
+OPEN = ("air", "cave_air", "light", "water", "lava")
+SIDES = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+
+
+def seal(cells):
+    """空き・液の隣で何も書いていない所を、そばの石でふさぐ (層の外の虚空が見えない・落ちない)"""
+    def name(s):
+        return s.split("[")[0].split(":")[1]
+    todo = {}
+    for (x, y, z), s in cells.items():
+        if name(s) in OPEN:
+            for dx, dy, dz in SIDES:
+                q = (x + dx, y + dy, z + dz)
+                if q not in cells:
+                    todo[q] = (x, y, z)
+    for q, at in todo.items():
+        near = [cells[c] for c in ((q[0] + dx, q[1] + dy, q[2] + dz) for dx in (0, 1, -1) for dy in (0, 1, -1) for dz in (0, 1, -1)) if c in cells]
+        near = [s for s in near if name(s) not in OPEN and "[" not in s and not name(s).endswith(("glass", "carpet", "sand", "gravel", "powder"))]
+        cells[q] = near[0] if near else "minecraft:deepslate"
+    return len(todo)
 
 
 def settle_gravity(cells):

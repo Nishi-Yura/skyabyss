@@ -52,7 +52,7 @@ public final class Plate {
     // 鐘の銅: 深い石の板・銅の縁 (明 → 暗)・緑青・骨色の字・鐘の金の見出し・碑文の青緑の値
     private static final Pal BRONZE = new Pal(0xFF07080C, 0xFF181C28, 0xFF252B3C, 0xFF0F121A, 0xFF10131C, 0xFF08090E, 0xFF2A3044,
             0xFFF2C47C, 0xFFC48A44, 0xFF83502A, 0xFF4C2C1A, 0xFF5FB8A8, 0xFF2F8076,
-            0xECE6D6, 0xA9ABB8, 0x6C7084, 0xF2C47C, 0x8FE0D0, 0xECE6D6, 0xA9ABB8, 0xF2C47C);
+            0xECE6D6, 0xA9ABB8, 0x9094A6, 0xF2C47C, 0x8FE0D0, 0xECE6D6, 0xA9ABB8, 0xF2C47C);
     public static Pal pal() {
         return BRONZE;
     }
@@ -399,7 +399,7 @@ public final class Plate {
     private static int[] colors(Motif m, Pal p) {
         return switch (m) {
             case BONE -> new int[] {0xFFECE6D6, 0xFFB8AE96, 0xFF6E6656, p.pat};
-            case STELE -> new int[] {0xFFA4A8B4, 0xFF6C7084, 0xFF3A3E4C, p.pat};
+            case STELE -> new int[] {0xFFA4A8B4, 0xFF9094A6, 0xFF3A3E4C, p.pat};
             default -> new int[] {p.fHi, p.f, p.fLo, p.pat};
         };
     }

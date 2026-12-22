@@ -277,11 +277,9 @@
   "quest.skyabyss.ch1.koishi_camp.letter.read": "Read the letter at the camp",
   "quest.skyabyss.ch1.moss_barrow.title": "The Fire at the Moss Barrow",
   "quest.skyabyss.ch1.moss_barrow.summary": "From Koishi's Camp you saw smoke near the Moss Barrow to the east. Find out who keeps a fire at a barrow with no keeper.",
-  "quest.skyabyss.ch1.moss_barrow.done": "By the fire lay a bundle of firewood tied with a Kujirami knot. Someone from town still keeps it burning,\nso that anyone returning from the whale's back can find their way home by it.",
+  "quest.skyabyss.ch1.moss_barrow.done": "By the third lamp lay a bundle of firewood tied with a Kujirami knot. Someone from town still keeps it burning,\nso that anyone returning from the whale's back can find their way home by it.",
   "quest.skyabyss.ch1.moss_barrow.barrow.journal": "Looking east from the camp, you saw a thin line of smoke above the Moss Barrow.\nThe barrow's keeper is supposed to have left long ago.",
   "quest.skyabyss.ch1.moss_barrow.barrow.reach": "Go to the Moss Barrow",
-  "quest.skyabyss.ch1.moss_barrow.clear.journal": "Bone soldiers are stirring around the barrow. Clear the area by the fire.",
-  "quest.skyabyss.ch1.moss_barrow.clear.kill": "Clear the foes around the barrow",
   "quest.skyabyss.ch1.northwatch.title": "The Northwatch Tower",
   "quest.skyabyss.ch1.northwatch.summary": "Isana's request. The Northwatch Tower west of town has a wall where an old lookout carved notes on the stone whale. Go and read it.",
   "quest.skyabyss.ch1.northwatch.done": "\"The northern hill changed shape in one night. The stone whale rolled over.\"\nPerhaps the whale rolls over, hills and all, when it sleeps. The old lookout saw it happen.",
@@ -303,9 +301,11 @@
   "quest.skyabyss.ch1.whale_nostril.cave.journal": "The artisan says a cave that breathes lies northeast of the Titan Ribs.\nLocals call it the Whale's Nostril.",
   "quest.skyabyss.ch1.whale_nostril.cave.reach": "Go to the Whale's Nostril",
   "quest.skyabyss.ch1.whale_nostril.cave.lead": "Artisan: \"The cave is northeast of the Titan Ribs. Keep your ears open.\"",
-  "quest.skyabyss.ch1.whale_nostril.clear.journal": "Bone soldiers are inside the cave. You can't hear it breathe until they're dealt with.",
-  "quest.skyabyss.ch1.whale_nostril.clear.kill": "Clear the foes in the cave",
   "dialogue.skyabyss.artisan.ch1m_a1": "Northeast of the Titan Ribs there's a cave they call the Whale's Nostril.\nThe locals say it breathes.",
   "dialogue.skyabyss.artisan.ch1m_a2": "They say its breath sways in time with the whale above. My ears can't tell anymore.\nListen with your own before you climb the back. Bones have crept inside, so be careful.",
-  "dialogue.skyabyss.artisan.ch1m_a2.ok": "I'll go listen."
+  "dialogue.skyabyss.artisan.ch1m_a2.ok": "I'll go listen.",
+  "quest.skyabyss.ch1.moss_barrow.lights.journal": "Three lamps on the mossy standing stones have gone out. Someone used to light them.\nBone soldiers are stirring around the barrow. Fight them off and light the lamps again.",
+  "quest.skyabyss.ch1.moss_barrow.lights.deed": "Light the lamps by the stones",
+  "quest.skyabyss.ch1.whale_nostril.breath.journal": "The rock is shaped like a whale's head rising from the ground: the left eye, the right eye, the back behind.\nListen at all three to learn the rhythm of its breath. Watch out for bone soldiers.",
+  "quest.skyabyss.ch1.whale_nostril.breath.deed": "Listen to the whale rock breathe"
 }

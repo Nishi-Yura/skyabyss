@@ -191,14 +191,12 @@
   "dialogue.skyabyss.guest_tide_lightkeeper.ch2m_k3": "See the white posts on the beach? That's the salt road. The old tide folk carried salt along it.\nFollow five of the carved posts. The sunken store at the end should still hold how to read the tide.",
   "dialogue.skyabyss.guest_tide_lightkeeper.ch2m_k3.ok": "I'll follow the salt road.",
   "quest.skyabyss.ch2.torn_nets.title": "The Net-Dryer Huts",
-  "quest.skyabyss.ch2.torn_nets.summary": "The ferryman lends you a skiff. In return, clear the reef scuttlers from his net huts on the way to the ruins.",
-  "quest.skyabyss.ch2.torn_nets.done": "The huts are quiet. The ferryman can fetch his nets and oars now.\nThe stone by the huts read: \"A head came up in the net. We gave it back to the western sand.\"",
+  "quest.skyabyss.ch2.torn_nets.summary": "The ferryman lends you a skiff. In return, gather his scattered nets at the huts on the way to the ruins.",
+  "quest.skyabyss.ch2.torn_nets.done": "You hung the nets on the hut posts, ready for the ferryman to fetch.\nThe stone by the huts read: \"A head came up in the net. We gave it back to the western sand.\"",
   "quest.skyabyss.ch2.torn_nets.ask.journal": "To reach the island you will also need a boat to go out to sea.\nAsk the ferryman at the harbor.",
   "quest.skyabyss.ch2.torn_nets.ask.talk": "Ask the ferryman to lend you a boat",
   "quest.skyabyss.ch2.torn_nets.huts.journal": "The ferryman left his nets and oars at the net huts northeast of the harbor, on the way to the white posts.\nReef scuttlers have swarmed the huts, and the old man can't get near.",
   "quest.skyabyss.ch2.torn_nets.huts.reach": "Go to the Net-Dryer Huts",
-  "quest.skyabyss.ch2.torn_nets.clear.journal": "Reef scuttlers are running all over the beach by the huts.",
-  "quest.skyabyss.ch2.torn_nets.clear.kill": "Drive off the reef scuttlers",
   "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1": "Lend you a boat? ...Take it. You have the look of someone crossing to the island.\nDon't sink it. I never said you could keep it.",
   "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1b": "In return, a favor. My nets and oars are still at the net huts to the northeast.\nReef scuttlers swarm the place and my legs won't get me past them. It's on the way to the posts on the beach. Clear them for me.",
   "quest.skyabyss.ch2.ebb_road.plate.journal": "At the end of the seabed road you picked up a broken ship's nameplate. Only the first letters can be read: “ISA”.\nShow it to Isana at the harbor.",
@@ -214,5 +212,7 @@
   "quest.skyabyss.ch2.mio_camp.letter.journal": "A board stands by the weapon rack. It is a letter someone wrote to Mio.",
   "quest.skyabyss.ch2.mio_camp.letter.read": "Read the letter at the camp",
   "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1c": "One more thing. The gang at Mio's Camp, on the beach west of the ruins, keeps taking the ferry's cargo.\nIf you're going out to sea, watch out for them.",
-  "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1c.ok": "I'll clear the huts."
+  "dialogue.skyabyss.guest_tide_ferryman.ch2m_f1c.ok": "I'll clear the huts.",
+  "quest.skyabyss.ch2.torn_nets.nets.journal": "Three of the ferryman's nets lie scattered around the huts. The reef scuttlers must have dragged them off.\nDrive the scuttlers away and gather the nets.",
+  "quest.skyabyss.ch2.torn_nets.nets.deed": "Gather the scattered nets"
 }

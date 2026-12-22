@@ -7,7 +7,9 @@
 """
 import math
 
+import dungeon_arch as A
 import dungeon_kit as K
+import dungeon_rooms as R
 from dungeon_kit import AIR, CHAIN_Y, fence, frame, hsh, lantern, logs, slab, stair
 import build_dungeons as B
 
@@ -40,29 +42,6 @@ def common_marks(cv, entry=(0, 0, -2), cp=(3, 0, -4), leave=(-3, 0, -4)):
 
 
 # ====================================================================== 潮の洞 (潮の浜、Lv 16)
-TC_WALL = ["minecraft:calcite", "minecraft:diorite", "minecraft:stone", "minecraft:tuff", "minecraft:calcite", "minecraft:smooth_basalt", "minecraft:diorite"]
-
-
-def tide_theme(seed):
-    def wall(x, y, z, band, fossil):
-        if fossil > 0.82:
-            return "minecraft:prismarine" if hsh(x, y, z, seed) < 0.6 else "minecraft:dark_prismarine"
-        if hsh(x, y, z, seed + 5) < 0.02:
-            return "minecraft:sea_lantern"
-        return TC_WALL[int(band * 3.2 * len(TC_WALL) + y * 0.18) % len(TC_WALL)]
-
-    def floor(x, y, z, band, fossil):
-        # 砂を主に、砂利・粘土・方解石の斑 (濃い泥と苔は使わない。筋が目立つ)
-        if hsh(x, y, z, seed + 9) < 0.08:
-            return K.pick(["minecraft:gravel", "minecraft:clay", "minecraft:sand"], x, y, z, seed + 7)
-        k = (band * 2.0) % 1.0
-        return ("minecraft:sand" if k < 0.55 else "minecraft:gravel" if k < 0.72 else "minecraft:clay" if k < 0.86 else "minecraft:smooth_sandstone")
-
-    def ceil(x, y, z, band, fossil):
-        if fossil > 0.84:
-            return "minecraft:prismarine"
-        return K.pick(["minecraft:calcite", "minecraft:diorite", "minecraft:dripstone_block", "minecraft:tuff"], x, y, z, seed + 8)
-    return {"wall": wall, "floor": floor, "ceil": ceil}
 
 
 def tide_finish(cv, seed):
@@ -79,23 +58,26 @@ def kelp_in(cv, x, z, y0, y1):
 
 def tide_cave_1():
     """一層目: 満ち引きの洞。入口 → 坑道 → 潮だまりの大洞 (A) → 満ち引きで沈む低い抜け道 (tide_1) → 岩棚の洞 (B、鍵持ちの磯の番人) → 扉 → 海の門"""
-    cv = K.Cave(-36, 44, -12, 24, -12, 120, 2011)
+    cv = A.Hall(-36, 44, -12, 24, -12, 120, 2011)
     cv.room(0, 0, 7, 6, 6, 0, seed=11)
     t1 = [(0, 0, 4), (4, -1, 14), (2, -2, 24), (0, -3, 32)]
     cv.tunnel(t1, 2.0, 4.4, seed=12)
     cv.room(0, 46, 16, 13, 12, -3, seed=13, wall_h=5)
     # 潮だまり (いつも水の飾りのたまり)
-    cv.fill_air(-7, 7, -6, -4, 41, 51)
+    # ふちの曲がった、すり鉢の池
+    cv.carve(lambda X, Y, Z: (X / 8.6) ** 2 + ((Z - 46) / 6.4) ** 2 + (A.vnoise(X, 0 * Y, Z, 4.0, 77) - 0.5) * 0.9 <= 1.0 - (-4 - Y) * 0.24, y0=-6, y1=-4)
     # 低い抜け道 (潮が満ちると沈む)
     low = [(0, -3, 57), (0, -6, 62), (0, -6, 70), (2, -3, 75)]
     cv.tunnel(low, 2.0, 3.4, seed=14)
     cv.room(4, 88, 13, 11, 13, -3, seed=15, wall_h=5)
     cv.tunnel([(4, -3, 98), (4, -3, 106)], 2.2, 4.4, seed=16)
     cv.room(4, 112, 6, 5, 7, -3, seed=17)
-    cv.paint(tide_theme(2011))
+    R.shape("tide_cave_1", cv)
+    cv.paint(R.theme("tide_cave_1", R.tide(2011)))
+    R.dress("tide_cave_1", cv)
     common_marks(cv)
     # 潮だまりの水と昆布
-    water_basin(cv, -7, 7, -6, -4, 41, 51)
+    cv.fill(-11, 11, -6, -4, 37, 55, lambda x, y, z: A.WATER if cv.is_air(x, y, z) else None)
     for (x, z) in ((-4, 44), (3, 48), (5, 43), (-2, 50)):
         kelp_in(cv, x, z, -6, -4)
     cv.mark("room_a", 0, -3, 46)
@@ -117,7 +99,7 @@ def tide_cave_1():
         for z in range(80, 96):
             for y in range(-3, 1):
                 if cv.is_air(x, y, z):
-                    cv.put(x, y, z, K.pick(TC_WALL, x, y, z, 77))
+                    cv.put(x, y, z, "minecraft:" + ("calcite" if y % 3 else "prismarine_bricks"))
     cv.mark("room_b", 4, -3, 88)
     cv.mark("foe_b_1_warden_key", 12, 1, 88)
     cv.mark("foe_b_2_scuttler", 0, -3, 84)
@@ -181,7 +163,7 @@ def wreck(cv, x0, z0, z1, y, lean=1):
 
 def tide_cave_2():
     """二層目: 沈んだ船の淵。着き場 → 船の沈む大洞 (海の湖、船の甲板が道) → 満ち引きの抜け道 (tide_1) → 中ボスの洞 (潮招きの大蟹) → 扉 → 海の門"""
-    cv = K.Cave(-42, 42, -12, 30, -40, 76, 2021)
+    cv = A.Hall(-42, 42, -12, 30, -40, 76, 2021)
     cv.room(0, -30, 7, 6, 6, 0, seed=21)
     cv.tunnel([(0, 0, -26), (0, 0, -18)], 2.2, 4.4, seed=22)
     cv.room(0, 0, 22, 17, 18, 0, seed=23, wall_h=6)
@@ -191,7 +173,9 @@ def tide_cave_2():
     cv.room(0, 48, 13, 11, 11, 0, seed=25, wall_h=5)
     cv.tunnel([(0, 0, 58), (0, 0, 66)], 2.0, 4.2, seed=26)
     cv.room(0, 70, 6, 5, 7, 0, seed=27)
-    cv.paint(tide_theme(2021))
+    R.shape("tide_cave_2", cv)
+    cv.paint(R.theme("tide_cave_2", R.tide(2021)))
+    R.dress("tide_cave_2", cv)
     common_marks(cv, (0, 0, -32), (3, 0, -34), (-3, 0, -34))
     # 海の湖と沈んだ船 (甲板が道になる)
     water_basin(cv, -20, -2, -4, -1, -12, 14)
@@ -225,60 +209,7 @@ def tide_cave_2():
     return cv
 
 
-def tide_cave_boss():
-    """主の間: 海の大きな岩屋。縁に浅い水の輪と珊瑚、真ん中に殻負いの大蛸"""
-    cv = K.Cave(-30, 30, -6, 22, -30, 30, 2031)
-    cv.room(0, 0, 19, 18, 14, 0, seed=31, wall_h=6)
-    cv.tunnel([(0, 0, 17), (0, 0, 27)], 2.0, 4.2, seed=32)
-    cv.paint(tide_theme(2031))
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, -14)
-    cv.mark("view_lair", 7, 4, 15)
-    cv.mark("view_lair_to", -2, 2, -6)
-    # 縁の浅い水 (床を一段掘って水)
-    for x in range(-20, 21):
-        for z in range(-20, 21):
-            d = math.hypot(x / 19, z / 18)
-            if 0.82 < d < 1.0 and (x, -1, z) in cv.mats and cv.is_air(x, 0, z) and z < 15:
-                cv.mats[(x, -1, z)] = "minecraft:water[level=0]"
-                cv.mats[(x, -2, z)] = "minecraft:sand"
-    for k in range(12):
-        a = math.radians(k * 30 + 8)
-        x, z = int(round(15 * math.cos(a))), int(round(14 * math.sin(a)))
-        if z < 14:
-            B.stones(cv, x, z, 0, 1, ("minecraft:calcite", "minecraft:prismarine", "minecraft:dark_prismarine"))
-    tide_finish(cv, 2031)
-    return cv
-
-
 # ====================================================================== 雷晶の空洞 (嵐の高地、Lv 22)
-SH_WALL = ["minecraft:deepslate", "minecraft:cobbled_deepslate", "minecraft:tuff", "minecraft:deepslate", "minecraft:smooth_basalt", "minecraft:calcite"]
-
-
-def storm_theme(seed):
-    def wall(x, y, z, band, fossil):
-        if fossil > 0.8:
-            return "minecraft:amethyst_block"
-        if fossil > 0.76:
-            return "minecraft:calcite"
-        if hsh(x, y, z, seed + 5) < 0.015:
-            return "minecraft:copper_ore"
-        return SH_WALL[int(band * 3.0 * len(SH_WALL) + y * 0.2) % len(SH_WALL)]
-
-    def floor(x, y, z, band, fossil):
-        if hsh(x, y, z, seed + 9) < 0.08:
-            return "minecraft:amethyst_block"
-        k = (band * 3.0) % 1.0
-        return ("minecraft:cobbled_deepslate" if k < 0.35 else "minecraft:tuff" if k < 0.55 else "minecraft:gravel" if k < 0.7
-                else "minecraft:polished_deepslate" if k < 0.85 else "minecraft:calcite")
-
-    def ceil(x, y, z, band, fossil):
-        if fossil > 0.78:
-            return "minecraft:amethyst_block"
-        return K.pick(["minecraft:deepslate", "minecraft:tuff", "minecraft:calcite", "minecraft:smooth_basalt"], x, y, z, seed + 8)
-    return {"wall": wall, "floor": floor, "ceil": ceil}
 
 
 def storm_drip(n):
@@ -318,7 +249,7 @@ def spire(cv, x, y, z, h, lean=(0.0, 0.0)):
 
 def storm_hollow_1():
     """一層目: 晶の回廊。入口 → 晶の柱の坑道 → 晶の間 (A、結晶二つで扉 1) → 坑道 (雷の罠) → 銅の装置の洞 (B、鍵持ちの焦げた番人) → 扉 2 → 昇り台"""
-    cv = K.Cave(-36, 44, -10, 26, -12, 122, 3011)
+    cv = A.Hall(-36, 44, -10, 26, -12, 122, 3011)
     cv.room(0, 0, 7, 6, 6, 0, seed=11)
     t1 = [(0, 0, 4), (-4, 0, 14), (-2, 1, 24), (0, 1, 32)]
     cv.tunnel(t1, 2.2, 4.8, seed=12)
@@ -329,7 +260,9 @@ def storm_hollow_1():
     cv.room(6, 90, 13, 11, 14, 0, seed=16, wall_h=5)
     cv.tunnel([(6, 0, 100), (6, 0, 108)], 2.2, 4.6, seed=17)
     cv.room(6, 114, 6, 5, 8, 0, seed=18)
-    cv.paint(storm_theme(3011))
+    R.shape("storm_hollow_1", cv)
+    cv.paint(R.theme("storm_hollow_1", R.storm(3011)))
+    R.dress("storm_hollow_1", cv)
     common_marks(cv)
     for (x, z, h) in ((-6, 12, 5), (4, 22, 4), (-10, 40, 8), (10, 52, 7), (-8, 54, 6)):
         fy = cv.floor_y(x, z, 1, 4)
@@ -387,7 +320,7 @@ def geode(cv, cx, cy, cz, r, seed):
 
 def storm_hollow_2():
     """二層目: 鳴る大晶。着き場 → 大きな晶洞 (結晶二つで扉 3、真ん中に大晶の柱) → 坑道 → 中ボスの洞 (雷角の大羊) → 扉 4 → 昇り台"""
-    cv = K.Cave(-40, 40, -8, 32, -40, 78, 3021)
+    cv = A.Hall(-40, 40, -8, 32, -40, 78, 3021)
     cv.room(0, -30, 7, 6, 6, 0, seed=21)
     cv.tunnel([(0, 0, -26), (0, 0, -18)], 2.2, 4.4, seed=22)
     cv.room(0, 0, 20, 18, 22, 0, seed=23, wall_h=8)
@@ -395,7 +328,9 @@ def storm_hollow_2():
     cv.room(0, 48, 13, 11, 12, 0, seed=25, wall_h=5)
     cv.tunnel([(0, 0, 58), (0, 0, 66)], 2.0, 4.2, seed=26)
     cv.room(0, 70, 6, 5, 7, 0, seed=27)
-    cv.paint(storm_theme(3021))
+    R.shape("storm_hollow_2", cv)
+    cv.paint(R.theme("storm_hollow_2", R.storm(3021)))
+    R.dress("storm_hollow_2", cv)
     geode(cv, 0, 8, 0, 20, 3022)
     common_marks(cv, (0, 0, -32), (3, 0, -34), (-3, 0, -34))
     spire(cv, 0, 0, 0, 16)
@@ -428,49 +363,7 @@ def storm_hollow_2():
     return cv
 
 
-def storm_hollow_boss():
-    """主の間: 晶洞の大きな丸屋根。四方に結晶の台 (満たすと大蜥蜴の背の溜まりが抜ける)、真ん中に背晶の大蜥蜴"""
-    cv = K.Cave(-30, 30, -6, 24, -30, 30, 3031)
-    cv.room(0, 0, 19, 18, 16, 0, seed=31, wall_h=7)
-    cv.tunnel([(0, 0, 17), (0, 0, 27)], 2.0, 4.2, seed=32)
-    cv.paint(storm_theme(3031))
-    geode(cv, 0, 6, 0, 18, 3032)
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, -14)
-    cv.mark("view_lair", 7, 4, 15)
-    cv.mark("view_lair_to", -2, 2, -6)
-    for k, (x, z) in enumerate(((-13, -8), (13, -8), (-13, 8), (13, 8))):
-        crystal(cv, f"crystal_{k + 1}_b", x, 0, z)
-    for (x, z, h) in ((-16, 0, 9), (16, 0, 9), (0, -16, 8)):
-        spire(cv, x, 0, z, h)
-    storm_finish(cv, 3031)
-    return cv
-
-
 # ====================================================================== 熔けた坑道 (灰の荒野、Lv 28)
-MM_WALL = ["minecraft:basalt[axis=y]", "minecraft:blackstone", "minecraft:smooth_basalt", "minecraft:basalt[axis=y]", "minecraft:tuff", "minecraft:blackstone"]
-
-
-def ember_theme(seed):
-    def wall(x, y, z, band, fossil):
-        if fossil > 0.84:
-            return "minecraft:magma_block"
-        if hsh(x, y, z, seed + 5) < 0.012:
-            return "minecraft:gilded_blackstone"
-        return MM_WALL[int(band * 3.0 * len(MM_WALL) + y * 0.2) % len(MM_WALL)]
-
-    def floor(x, y, z, band, fossil):
-        k = (band * 3.0) % 1.0
-        return ("minecraft:blackstone" if k < 0.34 else "minecraft:smooth_basalt" if k < 0.52 else "minecraft:tuff" if k < 0.66
-                else "minecraft:cobbled_deepslate" if k < 0.82 else "minecraft:polished_blackstone")
-
-    def ceil(x, y, z, band, fossil):
-        if fossil > 0.82:
-            return "minecraft:magma_block"
-        return K.pick(["minecraft:basalt[axis=y]", "minecraft:blackstone", "minecraft:smooth_basalt"], x, y, z, seed + 8)
-    return {"wall": wall, "floor": floor, "ceil": ceil}
 
 
 def ember_finish(cv, seed):
@@ -500,7 +393,7 @@ def forge_ruin(cv, x, y, z):
 
 def molten_mine_1():
     """一層目: 灰の民の坑。入口 → 黒い樫の坑道 → 古い鍛冶場の洞 (A) → 溶岩の入れ替わる渡り (lava_1_a / b) → 鎖の洞 (B、鍵持ちの古き熾の者) → 扉 → 昇降機"""
-    cv = K.Cave(-36, 44, -10, 26, -12, 124, 4011)
+    cv = A.Hall(-36, 44, -10, 26, -12, 124, 4011)
     cv.room(0, 0, 7, 6, 6, 0, seed=11)
     t1 = [(0, 0, 4), (3, 0, 14), (-2, -1, 24), (0, -1, 32)]
     cv.tunnel(t1, 2.0, 4.4, seed=12)
@@ -510,7 +403,9 @@ def molten_mine_1():
     cv.room(4, 90, 13, 11, 13, -1, seed=15, wall_h=5)
     cv.tunnel([(4, -1, 100), (4, -1, 108)], 2.2, 4.4, seed=16)
     cv.room(4, 114, 6, 5, 8, -1, seed=17)
-    cv.paint(ember_theme(4011))
+    R.shape("molten_mine_1", cv)
+    cv.paint(R.theme("molten_mine_1", R.ember(4011)))
+    R.dress("molten_mine_1", cv)
     common_marks(cv)
     B.frames_along(cv, t1, 5, 2, 4, wood="dark_oak")
     cv.mark("room_a", 0, -1, 44)
@@ -565,7 +460,7 @@ def molten_mine_1():
 
 def molten_mine_2():
     """二層目: 熔けた溝。着き場 → 溶岩の川の大洞 (二本の橋、片方は入れ替わる区間) → 中ボスの洞 (灰被りの大蜥蜴) → 扉 → 昇降機"""
-    cv = K.Cave(-42, 42, -10, 30, -40, 78, 4021)
+    cv = A.Hall(-42, 42, -10, 30, -40, 78, 4021)
     cv.room(0, -30, 7, 6, 6, 0, seed=21)
     cv.tunnel([(0, 0, -26), (0, 0, -18)], 2.2, 4.4, seed=22)
     cv.room(0, 0, 22, 18, 16, 0, seed=23, wall_h=6)
@@ -573,7 +468,9 @@ def molten_mine_2():
     cv.room(0, 48, 13, 11, 11, 0, seed=25, wall_h=5)
     cv.tunnel([(0, 0, 58), (0, 0, 66)], 2.0, 4.2, seed=26)
     cv.room(0, 70, 6, 5, 7, 0, seed=27)
-    cv.paint(ember_theme(4021))
+    R.shape("molten_mine_2", cv)
+    cv.paint(R.theme("molten_mine_2", R.ember(4021)))
+    R.dress("molten_mine_2", cv)
     common_marks(cv, (0, 0, -32), (3, 0, -34), (-3, 0, -34))
     # 溶岩の川 (東西に流れる溝 z -3..3)。橋は x -9..-7 (いつも渡れる・遠回りの横穴の先) と x -1..1 (入れ替わる)
     for x in range(-22, 23):
@@ -618,36 +515,8 @@ def molten_mine_2():
     return cv
 
 
-def molten_mine_boss():
-    """主の間: 鍛冶の大広間。縁に溶岩の堀と低い壁、壁ぎわに古い溶鉱炉、真ん中に炉負いの巨人"""
-    cv = K.Cave(-30, 30, -6, 24, -30, 30, 4031)
-    cv.room(0, 0, 19, 18, 16, 0, seed=31, wall_h=7)
-    cv.tunnel([(0, 0, 17), (0, 0, 27)], 2.0, 4.2, seed=32)
-    cv.paint(ember_theme(4031))
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, -14)
-    cv.mark("view_lair", 7, 4, 15)
-    cv.mark("view_lair_to", -2, 3, -6)
-    for x in range(-20, 21):
-        for z in range(-20, 21):
-            d = math.hypot(x / 19, z / 18)
-            if 0.86 < d < 1.0 and (x, -1, z) in cv.mats and cv.is_air(x, 0, z) and z < 14:
-                cv.mats[(x, -1, z)] = "minecraft:lava[level=0]"
-                cv.mats[(x, -2, z)] = "minecraft:magma_block"
-                cv.mats[(x, -3, z)] = "minecraft:blackstone"
-            elif 0.80 < d <= 0.86 and cv.is_air(x, 0, z) and z < 14:
-                cv.put(x, 0, z, "minecraft:polished_blackstone_brick_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]")
-    for k in range(6):
-        a = math.radians(200 + k * 28)
-        forge_ruin(cv, int(round(12 * math.cos(a))), 0, int(round(11 * math.sin(a))))
-    ember_finish(cv, 4031)
-    return cv
-
-
 BUILDERS = {
-    "tide_cave": [("1", tide_cave_1), ("2", tide_cave_2), ("boss", tide_cave_boss)],
-    "storm_hollow": [("1", storm_hollow_1), ("2", storm_hollow_2), ("boss", storm_hollow_boss)],
-    "molten_mine": [("1", molten_mine_1), ("2", molten_mine_2), ("boss", molten_mine_boss)],
+    "tide_cave": [("1", tide_cave_1), ("2", tide_cave_2)],
+    "storm_hollow": [("1", storm_hollow_1), ("2", storm_hollow_2)],
+    "molten_mine": [("1", molten_mine_1), ("2", molten_mine_2)],
 }

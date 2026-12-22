@@ -19,7 +19,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dungeon_arch as A  # noqa: E402
 import dungeon_kit as K  # noqa: E402
+import dungeon_rooms as ROOMS  # noqa: E402
 from dungeon_kit import AIR, CHAIN_Y, fence, frame, hsh, lantern, logs, rail, slab, stair  # noqa: E402
 
 OUT = K.ROOT / "src/main/resources/data/skyabyss/dungeon"
@@ -27,36 +29,6 @@ NOTE = "tools/gen/world/build_dungeons.py が書く。手で直さない"
 
 
 # ====================================================================== 鯨骨の坑 (岩鯨の丘陵、Lv 10)
-BP_WALL = ["minecraft:stone", "minecraft:andesite", "minecraft:tuff", "minecraft:stone", "minecraft:cobblestone", "minecraft:andesite", "minecraft:stone"]
-BP_FLOOR = ["minecraft:coarse_dirt", "minecraft:gravel", "minecraft:stone", "minecraft:packed_mud", "minecraft:cobblestone", "minecraft:coarse_dirt"]
-BP_CEIL = ["minecraft:stone", "minecraft:andesite", "minecraft:tuff", "minecraft:dripstone_block"]
-
-
-def bone_theme(seed):
-    def wall(x, y, z, band, fossil):
-        if fossil > 0.80:
-            return "minecraft:bone_block[axis=y]"
-        if hsh(x, y, z, seed + 5) < 0.025:
-            return "minecraft:coal_ore"
-        if hsh(x, y, z, seed + 6) < 0.012:
-            return "minecraft:iron_ore"
-        return BP_WALL[int(band * 3.2 * len(BP_WALL) + y * 0.15) % len(BP_WALL)]
-
-    def floor(x, y, z, band, fossil):
-        # まとまった斑 (帯のノイズの段で材料を決め、ところどころ混ぜる)
-        if fossil > 0.86:
-            return "minecraft:bone_block[axis=y]"
-        if hsh(x, y, z, seed + 9) < 0.12:
-            return K.pick(BP_FLOOR, x, y, z, seed + 7)
-        k = (band * 3.0) % 1.0
-        return ("minecraft:coarse_dirt" if k < 0.34 else "minecraft:gravel" if k < 0.52 else
-                "minecraft:packed_mud" if k < 0.68 else "minecraft:stone" if k < 0.86 else "minecraft:cobblestone")
-
-    def ceil(x, y, z, band, fossil):
-        if fossil > 0.82:
-            return "minecraft:bone_block[axis=y]"
-        return K.pick(BP_CEIL, x, y, z, seed + 8)
-    return {"wall": wall, "floor": floor, "ceil": ceil}
 
 
 def drip(n):
@@ -176,6 +148,17 @@ def bars(cv, name, x0, x1, y0, y1, z0, z1):
                            else "minecraft:iron_bars[east=false,north=true,south=true,waterlogged=false,west=false]")
     cv.mark(f"{name}_lo", x0, y0, z0)
     cv.mark(f"{name}_hi", x1, y1, z1)
+    # 坑道が格子より広い所は、まわりを枠の石でふさぐ (横や上をすり抜けられない)
+    todo = [(x, y, z) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) for z in range(z0, z1 + 1)]
+    seen = set(todo)
+    for (x, y, z) in todo:
+        for du, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + du, y + dy, z) if z0 == z1 else (x, y + dy, z + du)
+            if q not in seen and cv.is_air(*q) and len(seen) < 160:
+                seen.add(q)
+                todo.append(q)
+                near = [cv.mats.get((q[0] + a, q[1] + b, q[2] + c)) for a in (0, 1, -1) for b in (0, -1, 1) for c in (0, 1, -1)]
+                cv.put(*q, next((m for m in near if m and "[" not in m and "lava" not in m and "water" not in m), "minecraft:deepslate_bricks"))
 
 
 def chest(cv, name, x, y, z, facing="north"):
@@ -228,7 +211,7 @@ def finish_common(cv, seed, light_step=7, light_level=11, drips=0.035, lichen=0.
 
 def bone_pit_1():
     """一層目: 掘り場と木組みの足場。入口の間 → 坑道 → 掘り場 (A) → 落石の坑道 → 足場の大部屋 (B、鍵を持つ旗手) → 扉 → トロッコ乗り場"""
-    cv = K.Cave(-34, 46, -8, 26, -12, 122, 1011)
+    cv = A.Hall(-34, 46, -8, 26, -12, 122, 1011)
     # 入口の間
     cv.room(0, 0, 7, 6, 6, 0, seed=11)
     # 坑道 1
@@ -249,7 +232,9 @@ def bone_pit_1():
     # 下りの坑 (乗り場から南へ暗く下る)
     cv.tunnel([(20, -1, 114), (20, -4, 119), (20, -6, 121)], 1.6, 3.6, seed=19)
 
-    cv.paint(bone_theme(1011))
+    ROOMS.shape("bone_pit_1", cv)
+    cv.paint(ROOMS.theme("bone_pit_1", ROOMS.bone(1011)))
+    ROOMS.dress("bone_pit_1", cv)
 
     # ---- 入口の間
     cv.mark("entry", 0, 0, -2)
@@ -357,7 +342,7 @@ def bone_pit_1():
 
 def bone_pit_2():
     """二層目: 骨の層を貫く大縦坑。上の縁のトロッコの着き場 → 縦坑の壁をらせんに下る道 (横穴 2・骨の棘の罠) → 底の広場 (中ボス 岩背の大猪) → 扉 → 主の間への坑"""
-    cv = K.Cave(-36, 36, -6, 46, -44, 44, 1021)
+    cv = A.Hall(-36, 36, -6, 46, -44, 44, 1021)
     R = 13
     # 縦坑
     cv.shaft(0, 0, R, 0, 44, seed=21)
@@ -387,7 +372,9 @@ def bone_pit_2():
     tb = [(0, 0, 17), (0, 0, 30), (3, -1, 38), (3, -1, 42)]
     cv.tunnel(tb, 2.0, 4.4, seed=28)
 
-    cv.paint(bone_theme(1021))
+    ROOMS.shape("bone_pit_2", cv)
+    cv.paint(ROOMS.theme("bone_pit_2", ROOMS.bone(1021)))
+    ROOMS.dress("bone_pit_2", cv)
 
     # 着き場
     cv.mark("entry", 0, 36, -23)
@@ -419,7 +406,7 @@ def bone_pit_2():
     cv.put(-6, 17, 7, lantern(True, True))
     # 横穴の敵と宝箱
     cv.mark("room_g1", g1[0], g1[1], g1[2])
-    cv.mark("foe_g1_1_footman", g1[0] + 2, g1[1], g1[2])
+    cv.mark("foe_g1_1_footman", g1[0] - 1, g1[1], g1[2])
     cv.mark("foe_g1_2_bowman", g1[0] - 2, g1[1], g1[2] + 1)
     cv.mark("foe_g1_3_miner", g1[0], g1[1], g1[2] - 2)
     chest(cv, "chest_1", g1[0] + int(math.copysign(4, g1[0])), g1[1], g1[2], "north")
@@ -466,53 +453,8 @@ def bone_pit_2():
     return cv
 
 
-def bone_pit_boss():
-    """主の間: 骨の壁の丸い大洞。壁に六つの掘り穴 (主が潜っては出る)。南に入口、北に帰りの光"""
-    cv = K.Cave(-30, 30, -4, 22, -30, 30, 1031)
-    cv.room(0, 0, 19, 19, 15, 0, seed=31, wall_h=6)
-    cv.tunnel([(0, 0, 18), (0, 0, 27)], 2.0, 4.2, seed=32)
-    holes = []
-    for k in range(6):
-        a = math.radians(30 + k * 60)
-        x0, z0 = 17 * math.cos(a), 17 * math.sin(a)
-        x1, z1 = 25 * math.cos(a), 25 * math.sin(a)
-        cv.tunnel([(x0, 0, z0), (x1, 1, z1)], 2.4, 4.8, seed=33 + k)
-        holes.append((int(round(19 * math.cos(a))), 0, int(round(19 * math.sin(a)))))
-
-    def theme_boss(seed):
-        base = bone_theme(seed)
-
-        def wall(x, y, z, band, fossil):
-            if fossil > 0.62 or (y + int(band * 6)) % 7 == 0:
-                return "minecraft:bone_block[axis=y]"
-            return base["wall"](x, y, z, band, fossil)
-        return {"wall": wall, "floor": base["floor"], "ceil": base["ceil"]}
-
-    cv.paint(theme_boss(1031))
-    cv.mark("entry", 0, 0, 22)
-    cv.mark("cp", 0, 0, 22)
-    cv.mark("boss", 0, 0, -3)
-    cv.mark("exit", 0, 0, -14)
-    cv.mark("view_lair", 6, 4, 16)
-    cv.mark("view_lair_to", -2, 2, -6)
-    for k, h in enumerate(holes):
-        cv.mark(f"burrow_{k + 1}", *h)
-    # 床の骨の山と頭骨、壁ぎわの巨神の肋骨
-    for k in range(10):
-        a = math.radians(k * 36 + 10)
-        bone_pile(cv, int(round(13 * math.cos(a))), 0, int(round(13 * math.sin(a))), 80 + k)
-    for z in (-10, 10):
-        rib(cv, 0, z, 0, 17, "x", 1, 0.75)
-    for (x, z) in ((-4, 16), (4, 16)):
-        cv.put(x, 0, z, logs("spruce_log"))
-        cv.put(x, 1, z, logs("spruce_log"))
-        cv.put(x, 2, z, lantern())
-    finish_common(cv, 1031, light_step=6, light_level=11, drips=0.05)
-    return cv
-
-
 BUILDERS = {
-    "bone_pit": [("1", bone_pit_1), ("2", bone_pit_2), ("boss", bone_pit_boss)],
+    "bone_pit": [("1", bone_pit_1), ("2", bone_pit_2)],
 }
 
 
@@ -521,10 +463,13 @@ if __name__ == "__main__":
     import dungeons_deep
     BUILDERS.update(dungeons_more.BUILDERS)
     BUILDERS.update(dungeons_deep.BUILDERS)
+    import dungeon_halls
     names = sys.argv[1:] or list(BUILDERS)
     for name in names:
-        for part, fn in BUILDERS[name]:
+        for part, fn in BUILDERS[name] + [("boss", lambda name=name: dungeon_halls.build(name))]:   # 主の間は dungeon_halls.py
             cv = fn()
+            if part != "boss":
+                cv.fix_views()
             kb, cells, runs = cv.write(OUT / f"{name}_{part}.json", NOTE)
             print(f"{name}_{part}", kb, "KB", cells, "cells", runs, "runs", len(cv.marks), "marks", flush=True)
         import dungeon_entrances as E

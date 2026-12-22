@@ -173,5 +173,7 @@
   "quest.skyabyss.ch3.tsumuji_camp.letter.journal": "A board stands by the weapon rack. It is a letter someone wrote to Tsumuji.",
   "quest.skyabyss.ch3.tsumuji_camp.letter.read": "Read the letter at the camp",
   "quest.skyabyss.ch3.tsumuji_camp.tower.journal": "Copper has been stripped from the Strike Tower near the camp.\nGo and see what state it is in.",
-  "quest.skyabyss.ch3.tsumuji_camp.tower.reach": "Go to the Strike Tower"
+  "quest.skyabyss.ch3.tsumuji_camp.tower.reach": "Go to the Strike Tower",
+  "quest.skyabyss.ch3.kite_village.blades.journal": "The blades of rock around the barrow all lean the same way. Stand at their roots and you may feel where the wind runs.",
+  "quest.skyabyss.ch3.kite_village.blades.deed": "Feel the wind under the blades"
 }

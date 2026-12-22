@@ -78,7 +78,9 @@ public final class ContinentRegen {
     //      雪で途切れた道をつなぐ・地下の広間の上を地面として扱う。tools/gen/world/authored/polish.py)
     // 20 = 2026-12-22 (斜面の段のそろいを崩す: 棚田のような段々を、高さも幅もまちまちの岩棚と岩のかたまりに。
     //      ユーザー「山とか斜めのところが、きれいにブロック積上がりすぎて変」。tools/gen/world/authored/ledges.py)
-    public static final int VERSION = 20;
+    // 21 = 2026-12-22 (洞・坑・塚・集落・ダンジョンの口に、話に合わせた大きな目印を組む。行き先の無い土地に 12 か所足す。野に倒木・岩・泉。
+    //      崖の上の渡し場に海までの階段の塔。名所の台の平らさ・崖の海底の砂・山の池を直す。tools/gen/world/authored/scenes.py・touch.py)
+    public static final int VERSION = 21;
     static final String FILE = "skyabyss/continent_version.txt";
     static final String BACKUP = "skyabyss_backup";
     // 人の永続データ: その人が入ったときの大陸の版 (倒れて消えても、埋まっていなければ何もしないので害はない)

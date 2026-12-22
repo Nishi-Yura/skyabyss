@@ -328,12 +328,30 @@ public class BoxScreen extends Screen implements jp.revati.skyabyss.client.ui.Te
 
     // 文の行 (行 11、縁取りの字で世界の上に)。maxY を越える行は描かない。描いた下端を返す
     private int lines(GuiGraphics g, List<Component> lines, int x, int y, int w, int maxY, int color) {
+        // 字のまとまりの後ろに薄い暗い幕 (空や家の上でも読める)
+        int rows = 0;
+        int wide = 0;
+        for (Component c : lines) {
+            for (FormattedCharSequence s : jp.revati.skyabyss.client.ui.JpWrap.split(font, c, w)) {
+                if (y + rows * 11 + 9 <= maxY) {
+                    rows++;
+                    wide = Math.max(wide, font.width(s));
+                }
+            }
+        }
+        if (rows > 0) {
+            PickStage.skin().veil(g, x - 6, y - 5, wide + 12, rows * 11 + 8);
+        }
         for (Component c : lines) {
             for (FormattedCharSequence s : jp.revati.skyabyss.client.ui.JpWrap.split(font, c, w)) {
                 if (y + 9 > maxY) {
                     return y;
                 }
                 int rgb = c.getStyle().getColor() != null ? c.getStyle().getColor().getValue() : color;
+                // 暗い灰の添え書きも読める明るさまで上げる
+                if (Math.max(rgb >> 16 & 0xFF, Math.max(rgb >> 8 & 0xFF, rgb & 0xFF)) < 0x90) {
+                    rgb = 0x9A9AA6;
+                }
                 PickStage.say(g, font, s, x, y, rgb);
                 y += 11;
             }

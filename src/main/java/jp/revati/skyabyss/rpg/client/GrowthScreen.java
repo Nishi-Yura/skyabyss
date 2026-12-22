@@ -164,18 +164,14 @@ public class GrowthScreen extends Screen implements jp.revati.skyabyss.client.ui
         boolean max = d.level >= GrowthRules.MAX_LEVEL;
         g.drawString(font, Component.translatable("gui.skyabyss.growth.hud_level", d.level), sx, 16, GOLD, false);
         float fraction = max ? 1f : (float) d.xp / Math.max(1, d.xpNeed());
-        g.fill(BAR_X, BAR_Y, BAR_X + BAR_W, BAR_Y + BAR_H, Paper.CREAM_LO);
-        g.fill(BAR_X + 1, BAR_Y + 1, BAR_X + BAR_W - 1, BAR_Y + BAR_H - 1, Paper.CREAM);
-        int fill = Mth.clamp(Math.round((BAR_W - 2) * fraction), 0, BAR_W - 2);
-        if (fill > 0) {
-            g.fill(BAR_X + 1, BAR_Y + 1, BAR_X + 1 + fill, BAR_Y + BAR_H - 1, max ? Paper.PINK_LO : Paper.PINK);
-        }
+        jp.revati.skyabyss.client.ui.PlaceSkin skin = jp.revati.skyabyss.client.ui.LedgerStage.skin();
+        skin.gauge(g, BAR_X, BAR_Y, BAR_W, BAR_H, Mth.clamp(fraction, 0f, 1f), skin.acc);
         Component xpText = max ? Component.translatable("gui.skyabyss.growth.max")
                 : Component.translatable("gui.skyabyss.growth.xp", d.xp, d.xpNeed());
         int ty = BAR_Y + BAR_H + 4;
         FitText.draw(g, font, xpText, sx, ty, sw, SOFT, false);
         ty += 16;
-        g.fill(sx, ty - 4, sx + sw, ty - 3, Paper.CREAM_LO);
+        skin.groove(g, sx, ty - 4, sw);
         // 職と、基礎の上がり方 (木の節)
         jp.revati.skyabyss.rpg.skill.Job job = jp.revati.skyabyss.rpg.skill.Job.byId(jp.revati.skyabyss.rpg.skill.SkillManager.get(minecraft.player).curJob);
         Component jobLine = Component.translatable("gui.skyabyss.growth.job_line",

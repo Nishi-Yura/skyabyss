@@ -94,14 +94,7 @@ public final class AshSmithClient {
         }
         int barY = y + ICON + 2;
         g.blit(FRAME_TEX, x, barY, 0, 0, WIDTH, FRAME_HEIGHT, WIDTH, FRAME_HEIGHT);
-        float progress = Math.max(0f, Math.min(1f, boss.getProgress()));
-        int fill = Math.round(TRACK_W * progress);
-        if (fill > 0) {
-            int left = x + TRACK_X;
-            int top = barY + TRACK_Y;
-            g.fill(left, top, left + fill, top + TRACK_H, 0xFF000000 | (smith.isWeak() ? FILL_WEAK : FILL));
-            g.fill(left, top, left + fill, top + 1, 0xFF000000 | FILL_TOP);
-        }
+        jp.revati.skyabyss.client.titan.PhasedBossBar.track(g, boss, x + TRACK_X, barY + TRACK_Y, TRACK_W, TRACK_H, smith.isWeak() ? FILL_WEAK : FILL, FILL_TOP);
         g.blit(NOTCH_TEX, x, barY, 0, 0, WIDTH, FRAME_HEIGHT, WIDTH, FRAME_HEIGHT);
         jp.revati.skyabyss.client.titan.PhasedBossBar.drawHp(g, mc, boss, x, barY + TRACK_Y + TRACK_H / 2);
     }

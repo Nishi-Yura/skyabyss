@@ -12,8 +12,10 @@
 import math
 
 import build_dungeons as B
+import dungeon_arch as A
 import dungeon_kit as K
 import dungeons_more as D
+import dungeon_rooms as R
 from dungeon_kit import AIR, CHAIN_Y, fence, hsh, lantern, logs, slab, stair
 
 
@@ -35,7 +37,7 @@ def pillar(cv, x, z, y0, y1, mat, cap=None):
 # ====================================================================== 崩れた見張りの砦: 天守の内
 def deep_fort_2():
     import dungeons_deep as F
-    cv = K.Cave(-40, 40, -4, 30, -10, 132, 5021)
+    cv = A.Hall(-40, 40, -4, 30, -10, 132, 5021)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (0, 0, 20)], 2.2, 4.4, seed=12)
     cv.room(0, 36, 13, 15, 10, 0, seed=13, wall_h=8)
@@ -44,7 +46,9 @@ def deep_fort_2():
     cv.tunnel([(0, 0, 88), (0, 0, 98)], 2.2, 4.4, seed=16)
     cv.room(0, 112, 16, 13, 11, 0, seed=17, wall_h=9)
     cv.tunnel([(0, 0, 124), (0, 0, 131)], 1.6, 3.8, seed=18)
-    cv.paint(F.fort_theme(5021))
+    R.shape("deep_fort_2", cv)
+    cv.paint(R.theme("deep_fort_2", R.fort(5021)))
+    R.dress("deep_fort_2", cv)
     D.common_marks(cv)
     # 大広間: 石の床、二列の柱 (丸太と灯)、長い卓と腰掛け、奥に旗
     for x in range(-12, 13):
@@ -111,7 +115,7 @@ def deep_fort_2():
 
 # ====================================================================== 沈んだ神殿: 水の書庫
 def deep_temple_2():
-    cv = K.Cave(-36, 36, -12, 24, -10, 132, 6021)
+    cv = A.Hall(-36, 36, -12, 24, -10, 132, 6021)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (0, -1, 18)], 2.4, 4.4, seed=12)
     cv.room(0, 36, 13, 16, 10, -1, seed=13, wall_h=7)
@@ -121,7 +125,9 @@ def deep_temple_2():
     cv.tunnel([(0, -1, 90), (0, -1, 98)], 2.2, 4.2, seed=16)
     cv.room(0, 112, 16, 13, 10, -1, seed=17, wall_h=7)
     cv.tunnel([(0, -1, 124), (0, -1, 131)], 1.6, 3.8, seed=18)
-    cv.paint(D.tide_theme(6021))
+    R.shape("deep_temple_2", cv)
+    cv.paint(R.theme("deep_temple_2", R.tide(6021)))
+    R.dress("deep_temple_2", cv)
     D.common_marks(cv)
     # 身廊: 海晶の柱の二列、真ん中は満ち引きで水の張る下がった床 (tide_2)
     for z in range(22, 52, 5):
@@ -178,7 +184,7 @@ def deep_temple_2():
 # ====================================================================== 吹雪の氷穴: 凍った大滝
 def deep_ice_2():
     import dungeons_deep as F
-    cv = K.Cave(-36, 36, -6, 40, -10, 132, 7021)
+    cv = A.Hall(-36, 36, -6, 40, -10, 132, 7021)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (0, 0, 20)], 2.4, 4.4, seed=12)
     cv.room(0, 38, 15, 16, 11, 0, seed=13, wall_h=7)
@@ -191,7 +197,9 @@ def deep_ice_2():
     cv.tunnel([(0, 12, 96), (0, 12, 106)], 2.2, 4.2, seed=20)
     cv.room(0, 112, 16, 13, 12, 12, seed=17, wall_h=8)
     cv.tunnel([(0, 12, 124), (0, 12, 131)], 1.6, 3.8, seed=18)
-    cv.paint(F.ice_theme(7021))
+    R.shape("deep_ice_2", cv)
+    cv.paint(R.theme("deep_ice_2", R.ice(7021)))
+    R.dress("deep_ice_2", cv)
     D.common_marks(cv)
     # 氷柱の原
     for (x, z, h) in ((-11, 30, 6), (10, 34, 7), (-9, 46, 5), (12, 46, 6), (-3, 52, 4)):
@@ -240,7 +248,7 @@ def deep_ice_2():
 
 # ====================================================================== 熔岩の管の坑: 熔岩の大管
 def deep_lava_2():
-    cv = K.Cave(-36, 36, -8, 26, -12, 132, 8021)
+    cv = A.Hall(-36, 36, -8, 26, -12, 132, 8021)
     cv.room(0, 0, 6, 5, 5, 0, seed=11)
     cv.tunnel([(0, 0, 4), (-3, 0, 14), (0, 0, 22)], 3.0, 5.0, rough=0.08, seed=12)
     cv.room(0, 38, 15, 14, 10, 0, seed=13, wall_h=6)
@@ -249,7 +257,9 @@ def deep_lava_2():
     cv.tunnel([(0, 0, 96), (0, 0, 100)], 2.4, 4.4, seed=16)
     cv.room(0, 113, 16, 13, 11, 0, seed=17, wall_h=7)
     cv.tunnel([(0, 0, 125), (0, 0, 131)], 1.6, 3.8, seed=18)
-    cv.paint(D.ember_theme(8021))
+    R.shape("deep_lava_2", cv)
+    cv.paint(R.theme("deep_lava_2", R.ember(8021)))
+    R.dress("deep_lava_2", cv)
     D.common_marks(cv)
     # 管の合流: 壁の熔岩の筋 (床の外の溝) と玄武岩の柱
     D.lava_trench(cv, -14, -11, 30, 46, 0)
@@ -272,6 +282,7 @@ def deep_lava_2():
             for z in range(z0, z0 + 4):
                 cv.mats.pop((x, -1, z), None)
                 cv.blk.pop((x, -1, z), None)
+        cv.fill_air(-1, 1, -1, -1, z0, z0 + 3)
         D.box_mark(cv, name, -1, 1, -1, -1, z0, z0 + 3)
         for zz in (z0 - 1, z0 + 4):
             for x in range(-1, 2):
