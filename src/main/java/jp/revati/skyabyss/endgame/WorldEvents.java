@@ -148,6 +148,14 @@ public final class WorldEvents {
         return !(p instanceof FakePlayer) && Coins.chapter(p) >= MIN_CHAPTER;
     }
 
+    // ワールドを閉じたら忘れる (一人用で別のワールドへ入ると、前のワールドの次の時刻や途中の大事件が残り、大事件が起きなくなっていた)
+    @SubscribeEvent
+    static void onStopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
+        current = null;
+        nextAt = -1;
+        TEST.clear();
+    }
+
     // ---------------------------------------------------------------- 毎秒
     @SubscribeEvent
     static void onServerTick(ServerTickEvent.Post event) {
@@ -435,7 +443,7 @@ public final class WorldEvents {
                 m.discard();
             }
         }
-        for (Entity en : level.getAllEntities()) {
+        for (Entity en : com.google.common.collect.Lists.newArrayList(level.getAllEntities())) { // discard で一覧から外れるので写してから
             if (en.getTags().contains(ADD_TAG) && en.isAlive() && en.distanceToSqr(e.spot.getX(), e.spot.getY(), e.spot.getZ()) < 96 * 96) {
                 en.discard();
             }

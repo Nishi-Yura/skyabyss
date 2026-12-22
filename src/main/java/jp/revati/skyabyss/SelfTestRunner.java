@@ -276,9 +276,11 @@ public final class SelfTestRunner {
         // 1 章を 4 体分で (順番・乗る資格・上限・天の鍵・メインクエストの続き)。docs/design/14_beta.md
         steps.add(Step.until("story (load)", jp.revati.skyabyss.story.StorySelfTest::ready));
         steps.add(Step.once("story", jp.revati.skyabyss.story.StorySelfTest::runSelfTest));
+        steps.add(Step.once("story (unload)", server -> jp.revati.skyabyss.story.StorySelfTest.chunkRelease(server, 40)));
         // 序盤の語り: 野営地の帳面から宿り・空の影・イサナまで、新しい伝承 6 つ、道すがらの見聞
         steps.add(Step.until("opening story (load)", jp.revati.skyabyss.story.OpeningStorySelfTest::ready));
         steps.add(Step.once("opening story", jp.revati.skyabyss.story.OpeningStorySelfTest::runSelfTest));
+        steps.add(Step.once("opening story (unload)", server -> jp.revati.skyabyss.story.StorySelfTest.chunkRelease(server, 0)));
         // 序盤の拍子 B0〜B10: 判断の流し込み (新しいワールド・雨・洞窟・寝た人・戦闘・村なし・マルチ)、本物の人での確認
         steps.add(Step.once("opening", jp.revati.skyabyss.opening.OpeningSelfTest::runSelfTest));
         // 雷翼の伝承とクエスト (碑文・囁き・伝承の項目・嵐を渡る翼・背の周回)。docs/design/12_thunder_wing.md の 11.2 節 担当 6
@@ -318,14 +320,23 @@ public final class SelfTestRunner {
         steps.add(Step.once("storm_heart", 30, jp.revati.skyabyss.titan.storm.heart.StormHeartSelfTest::runSelfTest));
         steps.add(Step.once("titan end (reset after storm_heart)", jp.revati.skyabyss.titan.end.TitanEndSelfTest::resetAll));
         steps.add(Step.once("storm_heart (light)", 40, jp.revati.skyabyss.titan.storm.heart.StormHeartSelfTest::checkLight));
+        steps.add(Step.once("storm_heart (unload)", jp.revati.skyabyss.titan.storm.heart.StormHeartSelfTest::unload));
         // 心臓の登場と倒れる演出・高さの固定 (四つの心臓の共通部分 HeartBoss)
         steps.add(Step.once("heart_cinematic (load)", jp.revati.skyabyss.entity.HeartCinematicSelfTest::load));
         steps.add(Step.once("heart_cinematic", 20, jp.revati.skyabyss.entity.HeartCinematicSelfTest::runSelfTest));
+        steps.add(Step.once("heart_cinematic (unload)", server -> unforce(server.overworld(), 0, 0)));
         // 顔のアップの間は主を止める (BossIntro.hold)。SKYABYSS_SELFTEST_ONLY="boss hold"
         steps.addAll(jp.revati.skyabyss.combat.BossHoldSelfTest.steps());
         // 心臓四体は「一方向に回り続けるだけ」では倒せない (回る人形は負け、予告を読む人形は生き残る) と、心臓の領域・技の名前。SKYABYSS_SELFTEST_ONLY="heart bots"
         steps.add(Step.once("heart bots (load)", jp.revati.skyabyss.combat.HeartBotSelfTest::load));
         steps.add(Step.once("heart bots", 40, jp.revati.skyabyss.combat.HeartBotSelfTest::runSelfTest));
+        steps.add(Step.once("heart bots (unload)", server -> {
+            for (int cx = 58; cx <= 66; cx++) {
+                for (int cz = 58; cz <= 66; cz++) {
+                    unforce(server.overworld(), cx, cz);
+                }
+            }
+        }));
         // 予告 (Telegraph): 当たる範囲と印が同じ形・予告 0.8 秒以上・番兵長と岩鯨の心臓の技・人数で増える。docs/design/02 の 5.4
         steps.addAll(jp.revati.skyabyss.combat.TelegraphSelfTest.steps());
         // 余燼のレイドの三つの部屋 (熾火運び・鍛冶の手順・炉を守る)。SKYABYSS_SELFTEST_ONLY="ember raid"
@@ -505,6 +516,7 @@ public final class SelfTestRunner {
         steps.addAll(jp.revati.skyabyss.combat.TreeKeystoneSelfTest.steps());
         // 近接の一撃 (2026-11-04): 同じ敵を殴れる間・溜めの強さ・回復は満ちた一撃だけ。SKYABYSS_SELFTEST_ONLY="melee hits"
         steps.addAll(jp.revati.skyabyss.combat.MeleeHitsSelfTest.steps());
+        steps.addAll(jp.revati.skyabyss.combat.CombatMovesSelfTest.steps());
         // 魔法使いの魔弾 (左クリックで遠くの敵へ。2026-11-06)
         steps.addAll(jp.revati.skyabyss.combat.StaffBoltSelfTest.steps());
         steps.addAll(jp.revati.skyabyss.combat.HexMarkSelfTest.steps());
@@ -724,11 +736,25 @@ public final class SelfTestRunner {
         }
         SkyAbyss.LOGGER.info("SELFTEST runner: {} took {} ms in {} tick(s), longest tick {} ms", step.name(), stepNanos / 1_000_000, stepTicks,
                 stepLongest / 1_000_000);
+        // 強制読み込みの数が段の前後で変わったら書く (終わりに残った分がどの段のものかを探すため。「… load」の段は次の段のために掴むのが正しい)
+        int forcedNow = forcedCount(event.getServer());
+        if (forcedNow != forcedBefore) {
+            SkyAbyss.LOGGER.info("SELFTEST runner: {} changed forced chunks {} -> {}", step.name(), forcedBefore, forcedNow);
+            forcedBefore = forcedNow;
+        }
         current = null;
         if (QUEUE.isEmpty()) {
             SkyAbyss.LOGGER.info("SELFTEST runner: all steps done in {} s, slowest tick {} ms ({})", (System.nanoTime() - startedAt) / 1_000_000_000L,
                     slowestTick / 1_000_000, slowestStep);
             if (haltWhenDone) {
+                // 「continent spawn (wait)」で掴んだ出現地点の 5 × 5 は runner のもの。先に外し、残りの警告は段の外し忘れだけにする
+                var over = event.getServer().overworld();
+                var spawn = over.getSharedSpawnPos();
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        over.setChunkForced((spawn.getX() >> 4) + dx, (spawn.getZ() >> 4) + dz, false);
+                    }
+                }
                 releaseForced(event.getServer());
                 event.getServer().halt(false);
             }
@@ -739,6 +765,27 @@ public final class SelfTestRunner {
 
     // 止める前に、段が外し忘れた強制読み込みを全部外す (残っていると、止めるときの塊の片づけが終わらないことがあった。
     // 2026-10-22 の全部の流しで「Saving worlds」のあと ChunkMap.scheduleUnload が回り続けた)。外した数を書く
+    private static int forcedBefore;
+
+    // 段が掴んだ区画を外す。runner が掴んでいる出現地点のまわり 5 × 5 (地上) は外さない (読み込みは数えず 1 つの印なので、外すと runner の分も消える)
+    public static void unforce(net.minecraft.server.level.ServerLevel level, int cx, int cz) {
+        if (level.dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+            var spawn = level.getSharedSpawnPos();
+            if (Math.abs(cx - (spawn.getX() >> 4)) <= 2 && Math.abs(cz - (spawn.getZ() >> 4)) <= 2) {
+                return;
+            }
+        }
+        level.setChunkForced(cx, cz, false);
+    }
+
+    private static int forcedCount(net.minecraft.server.MinecraftServer server) {
+        int n = 0;
+        for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+            n += level.getForcedChunks().size();
+        }
+        return n;
+    }
+
     static void releaseForced(net.minecraft.server.MinecraftServer server) {
         for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
             it.unimi.dsi.fastutil.longs.LongSet forced = new it.unimi.dsi.fastutil.longs.LongOpenHashSet(level.getForcedChunks());

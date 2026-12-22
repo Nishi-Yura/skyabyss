@@ -3,7 +3,7 @@
  "animations": {
   "animation.moss_dead.idle": {
    "loop": true,
-   "animation_length": 3.0,
+   "animation_length": 18.0,
    "bones": {
     "body": {
      "rotation": [
@@ -63,7 +63,7 @@
   },
   "animation.moss_dead.walk": {
    "loop": true,
-   "animation_length": 1.4,
+   "animation_length": 1.0,
    "bones": {
     "leg_l": {
      "rotation": [

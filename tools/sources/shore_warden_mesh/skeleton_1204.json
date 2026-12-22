@@ -60,9 +60,9 @@
     "name": "socket_main",
     "parent": "forearm_r",
     "pivot": [
-     -4.5,
-     13.8,
-     3
+     -5.5,
+     10.0,
+     0.6
     ],
     "rotation": [
      -150,

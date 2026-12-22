@@ -3,7 +3,7 @@
  "animations": {
   "animation.tower_master.idle": {
    "loop": true,
-   "animation_length": 10.0,
+   "animation_length": 180.0,
    "bones": {
     "body": {
      "rotation": [

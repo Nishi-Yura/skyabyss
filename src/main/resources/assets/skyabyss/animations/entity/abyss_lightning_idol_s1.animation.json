@@ -3,7 +3,7 @@
  "animations": {
   "animation.lightning_idol.idle": {
    "loop": true,
-   "animation_length": 4.0,
+   "animation_length": 8.0,
    "bones": {
     "body": {
      "rotation": [

@@ -20,13 +20,13 @@ public final class HeartBalance {
     // 人数による強さ: 受ける傷を (1 + PARTY_STEP × (人数 − 1)) で割る。一人あたりの戦いの長さがほぼ同じになる値
     public static final double PARTY_STEP = 0.85;
     public static final int MAX_PARTY = 6;
-    // 一人のときの戦いの長さの帯 (秒)。2026-11-04 の表 3-3: 序盤は短く、後ろの心臓ほど少し長く (崩しゲージ込み。BreakModel)
+    // 一人のときの戦いの長さの帯 (秒)。2026-11-04 の表 3-3 (序盤は短く、後ろの心臓ほど少し長く) × FightPace.LENGTH_HEART (崩しゲージ・致命・勢い込み。BreakModel)
     public static double[] band(String stage) {
         return switch (stage) {
-            case "stone_whale" -> new double[] {150, 180};
-            case "tide_shell" -> new double[] {170, 200};
-            case "thunder_wing" -> new double[] {190, 220};
-            default -> new double[] {210, 240};
+            case "stone_whale" -> FightPace.heartBand(150, 180);
+            case "tide_shell" -> FightPace.heartBand(170, 200);
+            case "thunder_wing" -> FightPace.heartBand(190, 220);
+            default -> FightPace.heartBand(210, 240);
         };
     }
     // 最大体力 (属性の上限 1024 の下)。実質の体力はこれに基本の硬さ (resist) を掛けた値
@@ -124,7 +124,7 @@ public final class HeartBalance {
     // 崩しゲージ込みの戦い (BreakModel)。基本の硬さと人数の強さは受ける傷を割るので、体力の削りの速さを割る
     public static BreakModel.Fight fight(Profile p, int players, double weaponMultiplier) {
         double hps = playerDps(p.stage(), weaponMultiplier) * players * partyUptime(players) / (p.resist() * partyScale(players));
-        return BreakModel.fight(p.maxHp(), hps, partyUptime(players));
+        return BreakModel.fight(p.maxHp() * FightPace.HP_HEART, hps, partyUptime(players));
     }
 
     // 倒すまでの秒 (咆哮などの傷を受けない時間込み)

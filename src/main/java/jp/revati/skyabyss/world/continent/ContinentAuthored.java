@@ -57,6 +57,7 @@ public final class ContinentAuthored {
         final int[] off; // 列ごとの runs の始まり (-1 = 組んでいない)
         final short[] runs; // (数, パレット) の並び
         final long[] chunkMask = new long[4]; // 16×16 チャンクの組んだ印
+        final java.util.BitSet roofs = new java.util.BitSet(); // 地下の広間の屋根が地面の列 (道の張り出しと違い、上のほうが歩く地面)
 
         Tile(int x0, int z0, int y0, BlockState[] palette, int[] off, short[] runs) {
             this.x0 = x0;
@@ -146,7 +147,7 @@ public final class ContinentAuthored {
                 }
                 yy += len;
             }
-            if (gapFrom != Integer.MIN_VALUE && last - gapFrom < 24) {
+            if (gapFrom != Integer.MIN_VALUE && last - gapFrom < 24 && !roofs.get((z - z0) * TILE + (x - x0))) {
                 return below;
             }
             return last;
@@ -188,7 +189,9 @@ public final class ContinentAuthored {
                 || s.is(Blocks.POLISHED_BLACKSTONE) || s.is(Blocks.POLISHED_BLACKSTONE_BRICKS) || s.is(Blocks.MUD_BRICKS)
                 || s.is(Blocks.POLISHED_DEEPSLATE) || s.is(Blocks.DEEPSLATE_BRICKS) || s.is(Blocks.DEEPSLATE_TILES)
                 // 岩鯨の土地の道に敷いた骨 (骨の上を歩くので地面。数えないと道に 2 段の段があるように見えた)
-                || s.is(Blocks.BONE_BLOCK);
+                || s.is(Blocks.BONE_BLOCK)
+                // 嵐の高地の氷の原 (厚さ 3。数えないと、敵や目印が氷の中の高さに出る)
+                || s.is(Blocks.PACKED_ICE) || s.is(Blocks.BLUE_ICE);
     }
 
     private static volatile List<Land> lands;
@@ -473,6 +476,7 @@ public final class ContinentAuthored {
             total = Math.max(total, 0) + p.runs.length;
         }
         ContinentMap map = ContinentMap.get();
+        java.util.BitSet roofs = new java.util.BitSet();
         int[] off = new int[TILE * TILE];
         short[] runs = new short[total];
         int pos = 0;
@@ -495,6 +499,7 @@ public final class ContinentAuthored {
                 continue;
             }
             Tile p = parts.get(best);
+            roofs.set(c, p.roofs.get(c));
             int o = p.off[c];
             int n = p.runs[o] & 0xFFFF;
             off[c] = pos;
@@ -504,7 +509,9 @@ public final class ContinentAuthored {
                 runs[pos++] = (short) remap[best][p.runs[o + 2 + i * 2] & 0xFFFF];
             }
         }
-        return new Tile(a.x0, a.z0, a.y0, pal.toArray(new BlockState[0]), off, java.util.Arrays.copyOf(runs, pos));
+        Tile out = new Tile(a.x0, a.z0, a.y0, pal.toArray(new BlockState[0]), off, java.util.Arrays.copyOf(runs, pos));
+        out.roofs.or(roofs);
+        return out;
     }
 
     // 区画を読んだ数とかかった時間 (計測用。client/dev/ShotRunner の perf が差を記録に書く)
@@ -589,7 +596,16 @@ public final class ContinentAuthored {
                     }
                 }
             }
-            return new Tile(tx * TILE, tz * TILE, y0, palette, off, runs);
+            Tile tile = new Tile(tx * TILE, tz * TILE, y0, palette, off, runs);
+            // 屋根が地面の列: [始まり, 数, 始まり, 数, ...] (列の番号 = z * 256 + x。tools/gen/world/authored/polish.py が書く)
+            if (head.has("roofs")) {
+                JsonArray r = head.getAsJsonArray("roofs");
+                for (int i = 0; i + 1 < r.size(); i += 2) {
+                    int from = r.get(i).getAsInt();
+                    tile.roofs.set(from, from + r.get(i + 1).getAsInt());
+                }
+            }
+            return tile;
         } catch (IOException | RuntimeException e) {
             SkyAbyss.LOGGER.error("authored lands: cannot read {}", path, e);
             return null;

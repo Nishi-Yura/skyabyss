@@ -45,13 +45,17 @@ public final class BreakGauge {
     public static final float NORMAL = 0.8f;
     public static final float BROKEN = 2.0f;
     public static final double SKILL = 0.7;
+    // 連撃の軽い一撃 (締めでない段)・強攻撃の溜まり (docs/design/47 の 1.1)
+    // 溜まりは傷にも比例するので、強攻撃 (傷 ×1.8) は 1.2 で一撃あたり 2.2 ほど
+    public static final double LIGHT = 0.8;
+    public static final double STRONG = 1.2;
     public static final double OPENING = 3.0;
     public static final double BACK = 1.5;
     public static final double BACK_COS = -0.5;
     public static final double SOLVED = 0.5;
     public static final int DECAY_AFTER = 80;
     public static final double DECAY = 0.08;
-    public static final double SIZE = 0.22;
+    public static final double SIZE = 0.12;
     public static final double[] GROW = {1.0, 1.25, 1.5};
     public static final int BREAK_TICKS = 100;
     static final int SYNC_EVERY = 5;
@@ -80,6 +84,8 @@ public final class BreakGauge {
         long lastFill;
         long lastTouch;
         boolean flash;
+        // この崩れで致命が入ったか (Deathblow)
+        boolean blown;
 
         State(LivingEntity boss) {
             this.boss = boss;
@@ -119,8 +125,16 @@ public final class BreakGauge {
         if (MeleeHits.weakHit(attacker)) {
             return 0;
         }
+        boolean melee = direct == attacker && MeleeHits.meleeHit(attacker);
         boolean full = MeleeHits.fullHit(attacker) && direct == attacker;
-        double k = full ? 1.0 : SKILL;
+        double k;
+        if (!melee) {
+            k = SKILL;
+        } else if (MeleeHits.strongHit(attacker)) {
+            k = STRONG;
+        } else {
+            k = full ? 1.0 : LIGHT;
+        }
         // 灰の契り (鍛冶師の型の要): 満ちた一撃で帯がよく溜まる
         if (full && ashPact(attacker)) {
             k *= jp.revati.skyabyss.rpg.skill.SkillRules.KEY_ASH_BREAK_FILL;
@@ -151,7 +165,11 @@ public final class BreakGauge {
     // ---------------------------------------------------------------- 溜める・崩す
 
     static State state(LivingEntity boss) {
-        State st = STATES.computeIfAbsent(boss.getUUID(), k -> new State(boss));
+        State st = STATES.get(boss.getUUID());
+        if (st == null) {
+            st = new State(boss);
+            STATES.put(boss.getUUID(), st);
+        }
         st.lastTouch = boss.level().getGameTime();
         return st;
     }
@@ -172,6 +190,12 @@ public final class BreakGauge {
         return false;
     }
 
+    // 大きさの割合 frac を一度に溜める (見切り・弾き。docs/design/47 の 1.1)。崩れたら true
+    public static boolean addShare(LivingEntity boss, double frac) {
+        State st = state(boss);
+        return add(boss, size(boss, st.breaks) * frac);
+    }
+
     // 主ごとの仕掛けを解いた (心臓の領域など): 大きさの SOLVED を一度に。大きな隙も開ける
     public static void solved(LivingEntity boss) {
         solved(boss, BossOpenings.BIG_OPEN_TICKS);
@@ -189,6 +213,7 @@ public final class BreakGauge {
         st.fill = 0;
         st.breaks++;
         st.brokenUntil = now + BREAK_TICKS;
+        st.blown = false;
         st.flash = true;
         Telegraph.cancelAll(boss);
         if (boss.level() instanceof ServerLevel level) {
@@ -230,7 +255,13 @@ public final class BreakGauge {
             return;
         }
         double k = share(boss, attacker, event.getSource().getDirectEntity());
-        state(boss);
+        State st0 = state(boss);
+        // 致命: 崩れの間の、最初の重い一撃 (Deathblow)
+        if (broken(boss) && !st0.blown && attacker instanceof ServerPlayer by && Deathblow.heavy(attacker, event.getSource().getDirectEntity())) {
+            st0.blown = true;
+            Deathblow.deliver(boss, by);
+            return;
+        }
         if (k > 0 && event.getNewDamage() > 0) {
             add(boss, event.getNewDamage() * k);
             if (attacker instanceof ServerPlayer sp && !sp.getPersistentData().getBoolean(TIP_KEY)) {

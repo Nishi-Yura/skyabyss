@@ -3,7 +3,7 @@
  "animations": {
   "animation.ceiling_walker.idle": {
    "loop": true,
-   "animation_length": 2.0,
+   "animation_length": 4.5,
    "bones": {
     "head": {
      "rotation": [
@@ -30,7 +30,7 @@
   },
   "animation.ceiling_walker.walk": {
    "loop": true,
-   "animation_length": 0.8,
+   "animation_length": 0.8571,
    "bones": {
     "leg_l": {
      "rotation": [
@@ -74,7 +74,7 @@
   },
   "animation.ceiling_walker.freeze": {
    "loop": true,
-   "animation_length": 1.0,
+   "animation_length": 1.2,
    "bones": {
     "arm_l": {
      "rotation": [
@@ -98,12 +98,12 @@
     "arm_l": {
      "rotation": {
       "0.00": [
-       0,
+       0.0,
        0,
        0
       ],
       "0.30": [
-       150,
+       -150.0,
        0,
        -40
       ]
@@ -112,12 +112,12 @@
     "arm_r": {
      "rotation": {
       "0.00": [
-       0,
+       0.0,
        0,
        0
       ],
       "0.30": [
-       150,
+       -150.0,
        0,
        40
       ]

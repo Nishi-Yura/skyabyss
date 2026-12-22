@@ -68,7 +68,7 @@ public final class TowerFight {
     static final double MOON_HOVER = 1.5;
     static final String PHLEGM_TAG = "skyabyss_tower_phlegm";
     static final int PHLEGM_TICKS = 160;
-    static final Map<UUID, Long> PHLEGM = new HashMap<>();
+    static final Map<UUID, Long> PHLEGM = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
     static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1.0f, 0.82f, 0.4f), 1.6f);
     static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.6f, 0.35f, 1.0f), 1.6f);
     static final DustParticleOptions WHITE = new DustParticleOptions(new Vector3f(1.0f, 0.97f, 0.9f), 1.6f);

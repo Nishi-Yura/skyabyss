@@ -3,7 +3,7 @@
  "animations": {
   "animation.ash_dragger.idle": {
    "loop": true,
-   "animation_length": 3.0,
+   "animation_length": 4.0,
    "bones": {
     "head": {
      "rotation": [
@@ -23,7 +23,7 @@
   },
   "animation.ash_dragger.walk": {
    "loop": true,
-   "animation_length": 0.5,
+   "animation_length": 1.0,
    "bones": {
     "leg_l1": {
      "rotation": [

@@ -12,6 +12,7 @@ import os
 import json
 import math
 import struct
+import time
 import sys
 from pathlib import Path
 
@@ -280,7 +281,17 @@ def read_tile(land: str, tx: int, tz: int):
     k = (land, tx, tz)
     if k in _TILE_CACHE:
         return _TILE_CACHE[k]
-    head, cols = decode_tile(gzip.decompress((OUT_DIR / land / f"{tx}_{tz}.bin").read_bytes()))
+    for n in range(20):  # 書いた直後は検査ソフトなどが一瞬つかんでいて開けないことがある
+        try:
+            data = (OUT_DIR / land / f"{tx}_{tz}.bin").read_bytes()
+            break
+        except FileNotFoundError:
+            raise
+        except OSError:
+            if n == 19:
+                raise
+            time.sleep(0.5)
+    head, cols = decode_tile(gzip.decompress(data))
     _TILE_CACHE[k] = (head["y0"], head["palette"], cols)
     return _TILE_CACHE[k]
 

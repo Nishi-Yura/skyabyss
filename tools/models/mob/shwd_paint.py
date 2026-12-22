@@ -31,6 +31,10 @@ PALETTES = {
             sk=[(70, 86, 96), (92, 110, 120), (116, 134, 142), (142, 158, 164)],
             cl=[(18, 48, 52), (26, 64, 68), (36, 82, 86), (60, 118, 116)],
             co=[(120, 26, 36), (160, 38, 46), (196, 58, 60), (232, 110, 100)],
+            # 銛（12/22）: 流木・縄・錆びた鉄
+            wd=[(58, 42, 32), (82, 60, 44), (108, 82, 60), (138, 110, 82)],
+            rp=[(112, 98, 76), (146, 130, 102), (176, 160, 130), (204, 190, 160)],
+            fe=[(50, 46, 46), (74, 66, 62), (104, 90, 80), (140, 118, 98)],
             band=(204, 112, 56), dark=(22, 26, 30), eye=(210, 236, 230), gl=(220, 250, 255)),
     2: dict(name='2 黒い岩の鎧・砂の貝・緑の肌・橙の珊瑚',
             ar=[(44, 46, 50), (62, 64, 70), (84, 86, 92), (110, 112, 118)],
@@ -93,6 +97,21 @@ def painter_for(pal, stage=None):
             col[X[:, 1] > X[:, 1].min() + 0.75 * (X[:, 1].max() - X[:, 1].min())] = np.array(ramp[3])
             if nm.startswith('finger'):
                 col[X[:, 1] < X[:, 1].min() + 0.35 * (X[:, 1].max() - X[:, 1].min())] = np.array(ramp[3])
+        if nm.startswith('hp_'):     # 銛: 長い軸に沿う位置 v と、横 u で段をつける
+            import shwd_harpoon_1222 as H
+            L = H.local(X)
+            u, v, w = L[:, 0], L[:, 1], L[:, 2]
+            if mat == 'wd':          # 木目の筋と節
+                col[(np.abs((v + 1.6 * u) % 4.6 - 2.3) < 0.24)] = np.array(ramp[0])
+            if mat == 'rp' and nm != 'hp_cord':   # 斜めに巻いた縄
+                col[((v + 0.5 * u) % 0.9) < 0.3] = np.array(ramp[0])
+            if mat == 'fe':          # 錆の縁
+                col[d < 0.14] = np.array(ramp[3])
+            if nm == 'hp_butt':      # 巻貝の橙の帯（兜と同じ）
+                col[((v * 0.62 + np.degrees(np.arctan2(u, w)) / 90.0) % 2.0) < 0.5] = np.array(pal['band'])
+            if nm == 'hp_blade':     # 刃の縁は明るく、峰の溝は暗い
+                col[np.abs(u) > 0.62 * np.abs(u).max() * np.clip((36.4 - v) / 12.8, 0.2, 1.0)] = np.array(ramp[3])
+                col[(np.abs(u) < 0.32) & (v < 30.5)] = np.array(ramp[0])
         if mat == 'cl' and nm.startswith('cloth'):
             yb = X[:, 1].min()
             col[X[:, 1] < yb + 0.7] = np.array(ramp[3])

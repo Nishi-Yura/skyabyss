@@ -46,15 +46,15 @@ public final class ChapterCards {
     }
 
     // 題字を出す待ち (章が替わったのを見た時刻。保存しない。ログインのたびに数え直す)
-    private static final Map<UUID, Long> TITLE_SINCE = new HashMap<>();
+    private static final Map<UUID, Long> TITLE_SINCE = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
     private static final Map<UUID, Chapters> TITLE_FOR = new HashMap<>();
     // 預かっている余韻
     private static final Map<UUID, List<Pending>> HELD = new HashMap<>();
     // 余韻の札を出した時刻と、章の終わりの語り・歌が終わる時刻 (どちらも今回のログインの間だけ)
-    private static final Map<UUID, Long> CLOSED_AT = new HashMap<>();
-    private static final Map<UUID, Long> EPILOGUE_END = new HashMap<>();
+    private static final Map<UUID, Long> CLOSED_AT = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
+    private static final Map<UUID, Long> EPILOGUE_END = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
     // 報酬の画面で待たされはじめた時刻
-    private static final Map<UUID, Long> BLOCKED_SINCE = new HashMap<>();
+    private static final Map<UUID, Long> BLOCKED_SINCE = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
 
     private ChapterCards() {
     }

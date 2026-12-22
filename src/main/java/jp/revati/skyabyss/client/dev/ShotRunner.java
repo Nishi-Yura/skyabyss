@@ -839,6 +839,17 @@ public final class ShotRunner {
                 mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
                 return true;
             }
+            case "attackdown" -> {
+                // attackdown : 攻撃のキーを押す (左クリックの押し始め。連撃・強攻撃の確かめ用。OS の入力ではない)
+                press(mc, mc.options.keyAttack.getName());
+                mc.options.keyAttack.setDown(true);
+                return true;
+            }
+            case "attackup" -> {
+                // attackup : 攻撃のキーを放す (連撃の武器はここで一撃か強攻撃が出る)
+                mc.options.keyAttack.setDown(false);
+                return true;
+            }
             case "mainhand" -> {
                 // mainhand left|right : 利き手の設定 (左利きの鏡写しの確認用)
                 mc.options.mainHand().set(line.arg(0).equalsIgnoreCase("left") ? net.minecraft.world.entity.HumanoidArm.LEFT : net.minecraft.world.entity.HumanoidArm.RIGHT);

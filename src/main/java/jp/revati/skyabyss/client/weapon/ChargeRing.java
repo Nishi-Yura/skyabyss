@@ -86,7 +86,20 @@ public final class ChargeRing {
             last = 1f;
             return;
         }
-        float f = p.getAttackStrengthScale(0f);
+        float f = charge(p, 0f);
+        boolean combo = jp.revati.skyabyss.weapon.WeaponStrikes.combo(p.getMainHandItem());
+        // 連撃の武器: 長押しの間だけ帯を出す (強攻撃の溜め)
+        if (combo) {
+            if (f < 0f) {
+                if (flashAge < 0 && missAge < 0) {
+                    active = false;
+                }
+                f = 0f;
+            } else if (!active && f < 1f) {
+                active = true;
+                flashAge = -1;
+            }
+        }
         // 溜めが戻った = 振った (持ち替えでも戻る)
         if (f < last - 0.05f) {
             active = true;
@@ -99,16 +112,25 @@ public final class ChargeRing {
             }
         } else if (flashAge >= 0 && ++flashAge > FLASH) {
             flashAge = -1;
-            active = false;
+            // 強攻撃が満ちたまま押している間は、金の帯のまま残す
+            active = combo && f >= 1f;
         }
         if (missAge >= 0 && ++missAge > MISS) {
             missAge = -1;
         }
         // 満ちたまま空振りの揺れだけ出た
-        if (active && f >= 1f && flashAge < 0 && missAge < 0) {
+        if (active && f >= 1f && flashAge < 0 && missAge < 0 && !combo) {
             active = false;
         }
         last = f;
+    }
+
+    // 帯の溜め: 連撃の武器は強攻撃の長押し (押していなければ負)、ほかは振りの溜め
+    static float charge(LocalPlayer p, float partial) {
+        if (jp.revati.skyabyss.weapon.WeaponStrikes.combo(p.getMainHandItem())) {
+            return jp.revati.skyabyss.client.combat.MoveKeysClient.heavyFill(partial);
+        }
+        return p.getAttackStrengthScale(partial);
     }
 
     static boolean visible(Minecraft mc) {
@@ -158,7 +180,11 @@ public final class ChargeRing {
             bar(g, cx, y, BAR_W + Math.round(t * 4) * 2, 1f, (a << 24) | GOLD, 0, (Math.round(0x60 * (1f - t)) << 24));
             return;
         }
-        float f = mc.player.getAttackStrengthScale(partial);
+        float f = Math.max(0f, charge(mc.player, partial));
+        if (f >= 1f && missAge < 0 && jp.revati.skyabyss.weapon.WeaponStrikes.combo(mc.player.getMainHandItem())) {
+            bar(g, cx, y, BAR_W, 1f, 0xFF000000 | GOLD, TRACK, SHADOW);
+            return;
+        }
         if (missAge >= 0) {
             int dx = missAge >= MISS - 2 ? 0 : (missAge % 2 == 0 ? 1 : -1);
             bar(g, cx + dx, y, BAR_W, f, GREY, TRACK, SHADOW);

@@ -265,7 +265,7 @@ def from_bb(path, skeleton=None, tol=0.01):
             walk(g, None)
     if skeleton:
         for b in skeleton:
-            if b['name'] in gorig:
+            if b['name'] in gorig and b['name'] in owner.values():  # 部品の無い群の位置は結果に響かない
                 o = gorig[b['name']]
                 if max(abs(-o[0] - b['pivot'][0]), abs(o[1] - b['pivot'][1]), abs(o[2] - b['pivot'][2])) > tol:
                     raise SystemExit('group origin moved: %s %s vs %s' % (b['name'], o, b['pivot']))

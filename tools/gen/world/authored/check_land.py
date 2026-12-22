@@ -30,7 +30,8 @@ WINDOWS = ((-324, 444), (1184, 224), (-512, 812), (300, 1100), (-100, -600))
 
 GROUND_WORDS = ("dirt", "grass_block", "podzol", "mycelium", "stone", "granite", "diorite", "andesite", "tuff", "deepslate",
                 "sand", "gravel", "moss_block", "snow_block", "calcite", "cobblestone", "dirt_path", "packed_mud", "clay", "mud",
-                "bedrock", "terracotta", "blackstone", "basalt", "rooted_dirt", "polished_", "smooth_stone", "mud_bricks", "stone_bricks", "bone_block")
+                "bedrock", "terracotta", "blackstone", "basalt", "rooted_dirt", "polished_", "smooth_stone", "mud_bricks", "stone_bricks", "bone_block",
+                "packed_ice", "blue_ice")  # 嵐の高地の氷の原
 NOT_GROUND = ("stairs", "slab", "wall", "button", "pressure", "mud_brick")
 
 
@@ -59,6 +60,10 @@ def read_tile(land, tx, tz):
     rock = np.array([any(w in s.split("[")[0] for w in OVER_ROCK) for s in pal])
     under = np.array([is_ground(s) or s.split("[")[0].endswith("_log") for s in pal])
     ground = np.full((T, T), -10**6, dtype=np.int32)
+    roofs = np.zeros(T * T, dtype=bool)  # 地下の広間の屋根が地面の列 (ContinentAuthored.Tile.roofs)
+    rf = head.get("roofs", [])
+    for a, n in zip(rf[::2], rf[1::2]):
+        roofs[a:a + n] = True
     for c in range(T * T):
         runs = cols[c]
         if runs is None:
@@ -85,7 +90,7 @@ def read_tile(land, tx, tz):
             elif air[pid]:
                 air_n += int(ln)
             yy += int(ln)
-        ground[c // T, c % T] = below if gap_from is not None and last - gap_from < 24 else last
+        ground[c // T, c % T] = below if gap_from is not None and last - gap_from < 24 and not roofs[c] else last
     return ground
 
 

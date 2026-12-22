@@ -362,8 +362,8 @@ public final class Circuits {
     }
 
     // 自己テスト用: 最後の報いで引いた数と、受け取った鐘銭 (印の分 + 引いた鐘銭)
-    static final java.util.Map<UUID, Integer> LAST_PULLS = new java.util.HashMap<>();
-    static final java.util.Map<UUID, Integer> LAST_COINS = new java.util.HashMap<>();
+    static final java.util.Map<UUID, Integer> LAST_PULLS = jp.revati.skyabyss.util.PlayerMaps.track(new java.util.HashMap<>());
+    static final java.util.Map<UUID, Integer> LAST_COINS = jp.revati.skyabyss.util.PlayerMaps.track(new java.util.HashMap<>());
 
     static void giveBox(ServerPlayer p, @Nullable BoxKind kind) {
         var item = kind == null ? null : LootBoxSetup.item(kind);

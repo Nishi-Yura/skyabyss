@@ -3,7 +3,7 @@
  "animations": {
   "animation.ash_trail.idle": {
    "loop": true,
-   "animation_length": 2.5,
+   "animation_length": 12.0,
    "bones": {
     "head": {
      "rotation": [

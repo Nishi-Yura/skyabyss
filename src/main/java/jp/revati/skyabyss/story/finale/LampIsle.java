@@ -64,7 +64,7 @@ public final class LampIsle {
     private static final DustParticleOptions BEAM = new DustParticleOptions(new Vector3f(1.0f, 0.93f, 0.7f), 1.6f);
     // 人 → 筋の中に続けている tick・灯されている終わりの時刻
     private static final Map<UUID, Integer> HELD = new HashMap<>();
-    private static final Map<UUID, Long> LIT = new HashMap<>();
+    private static final Map<UUID, Long> LIT = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
     // ともった漁の灯 → 消える時刻
     private static final Map<BlockPos, Long> LAMP_ON = new HashMap<>();
 

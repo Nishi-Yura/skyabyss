@@ -172,15 +172,23 @@
     },
     "tail": {
      "rotation": {
-      "0.25": {
+      "0.0000": {
+       "vector": [
+        0.0,
+        -8.66,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "0.2500": {
        "vector": [
         0.0,
         -10.0,
         0.0
        ],
-       "easing": "easeInOutSine"
+       "easing": "linear"
       },
-      "1.75": {
+      "1.7500": {
        "vector": [
         0.0,
         10.0,
@@ -188,13 +196,45 @@
        ],
        "easing": "easeInOutSine"
       },
-      "3.25": {
+      "2.0000": {
        "vector": [
         0.0,
-        -10.0,
+        8.66,
         0.0
        ],
-       "easing": "easeInOutSine"
+       "easing": "linear"
+      },
+      "2.2500": {
+       "vector": [
+        0.0,
+        5.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "2.5000": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "2.7500": {
+       "vector": [
+        0.0,
+        -5.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "3.0000": {
+       "vector": [
+        0.0,
+        -8.66,
+        0.0
+       ],
+       "easing": "linear"
       }
      }
     },
@@ -259,7 +299,7 @@
   },
   "animation.sand_burrower.walk": {
    "loop": true,
-   "animation_length": 1.0,
+   "animation_length": 0.6667,
    "bones": {
     "body": {
      "rotation": [

@@ -31,3 +31,14 @@
 | 雷翼 | 8 | 8.5 | 8 | 変わらず |
 
 正本の並び（`lordmesh.py make` に渡す順）: 余燼 段 2 `ember2_hand2,ember2_smalls_hand1,ember2_melt_hand1,ember2_front_hand1,ember2_front3_hand2`（作業 `ember_work/w2h`）。潮殻 `tide1_hand4,tide1_smalls_hand2,tide1_front_hand1,tide1_horns_hand1`（o1h）・`tide2_hand8,tide2_smalls_hand2,tide2_front_hand1,tide2_horns_hand1`（o2h）・`tide3_hand7,tide3_smalls_hand2,tide3_front_hand1,tide3_horns_gen`（o3h）。mesh_audit は 4 つとも 0。
+
+## 3 巡目のあと（12/22。下絵 `hearts_before_after_1222.png` と、ゲーム内 `hearts_ingame_1222.png` で見た点）
+
+| 体 | 段 1 | 段 2 | 段 3 | 足した形／まだ 9 に届かない所 |
+|---|---|---|---|---|
+| 余燼 | 8（触らず） | 8 | 8 | 落ちた板の枠が焦げて残る・欠けた柱の角。前から見た変わり方は小さい。段 2 の輪の横はまだ広い面 |
+| 潮殻 | 8.5 | 8 | 8 | 芯を下から抱く殻の萼（段 1 は 6 枚 → 4 → 2）。小さな目 2 つは萼の間から見える。段 3 の後ろは寂しい |
+| 岩鯨 | 8.5 | 8.5 | 8.5 | 顎の内側の歯・継ぎの輪・殻を回る石の段（段 2 は途切れる）。板の面はまだ少し大きい |
+| 雷翼 | 8 | 8.5 | 8.5 | 肋と翼の骨を太く・腕の骨に節の棘・竜骨の先を沈めた。段 1 は翼に隠れて変化が小さい |
+
+正本の並び（`lordmesh.py make` に渡す順）: `form22/w_<体><段>/<名前>_p<段>_painted.bbmodel`（今入っている全部の部品）。直しは変える部品だけをその後ろに足す。手直し済みの足し形は `form22/<体><段>_form_hand1.bbmodel`。

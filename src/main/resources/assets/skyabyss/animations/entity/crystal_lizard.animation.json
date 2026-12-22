@@ -3,7 +3,7 @@
  "animations": {
   "animation.crystal_lizard.idle": {
    "loop": true,
-   "animation_length": 3.4,
+   "animation_length": 6.8,
    "bones": {
     "body": {
      "position": [

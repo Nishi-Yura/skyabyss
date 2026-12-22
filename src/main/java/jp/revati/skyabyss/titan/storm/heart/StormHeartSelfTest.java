@@ -53,6 +53,21 @@ public final class StormHeartSelfTest {
 
     // 心臓の間 (区画 0 番の枠の封じた一室。trial/raid/InstanceArenas) のチャンクを読み込んだままにする。
     // 光の段 (checkLight) は 40 tick あとに測るので、そのあいだ部屋が下ろされないように
+    // 光の段のあとに掴んだ区画を外す
+    public static void unload(MinecraftServer server) {
+        ServerLevel back = StormHeartBattle.back(server);
+        if (back == null) {
+            return;
+        }
+        int cx = StormHeartArena.CX >> 4;
+        int cz = StormHeartArena.CZ >> 4;
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                back.setChunkForced(cx + dx, cz + dz, false);
+            }
+        }
+    }
+
     private static void forceChunks(ServerLevel back) {
         int cx = StormHeartArena.CX >> 4;
         int cz = StormHeartArena.CZ >> 4;

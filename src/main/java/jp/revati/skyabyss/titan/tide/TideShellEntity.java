@@ -931,6 +931,13 @@ public class TideShellEntity extends Entity implements GeoEntity, TravelTitan, j
         hasTarget = false;
         forcedTicks = 0;
         approachTicks = 0;
+        // 先の区画は前の個体のもの。外し損ねていてもここで外し、この個体は新しく掴み直す
+        if (level() instanceof ServerLevel sl) {
+            for (long k : aheadChunks) {
+                sl.setChunkForced(ChunkPos.getX(k), ChunkPos.getZ(k), false);
+            }
+        }
+        aheadChunks.clear();
     }
 
     // ---------------------------------------------------------------- 巨神での移動 (TravelTitan)
@@ -1149,6 +1156,11 @@ public class TideShellEntity extends Entity implements GeoEntity, TravelTitan, j
         requester = tag.hasUUID("Requester") ? tag.getUUID("Requester") : null;
         requesterName = tag.getString("RequesterName");
         requestWindow = tag.contains("RequestWindow") ? tag.getLong("RequestWindow") : Long.MIN_VALUE;
+        // 掴んでいた先の区画。強制読み込みは世界に保存されるので、覚えておかないと再起動のあと外せずに残り続ける
+        aheadChunks.clear();
+        for (long k : tag.getLongArray("AheadChunks")) {
+            aheadChunks.add(k);
+        }
     }
 
     @Override
@@ -1168,6 +1180,7 @@ public class TideShellEntity extends Entity implements GeoEntity, TravelTitan, j
         }
         tag.putString("RequesterName", requesterName);
         tag.putLong("RequestWindow", requestWindow);
+        tag.putLongArray("AheadChunks", aheadChunks.stream().mapToLong(Long::longValue).toArray());
         if (hasLastRest) {
             tag.putDouble("LastRestX", lastRestX);
             tag.putDouble("LastRestZ", lastRestZ);

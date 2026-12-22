@@ -223,7 +223,7 @@ public final class ValleyTicker {
             nestAt = level.getGameTime();
             return;
         }
-        if (level.getGameTime() - nestAt < 600) {
+        if (level.getGameTime() >= nestAt && level.getGameTime() - nestAt < 600) { // 時刻が戻った = 別のワールド
             return;
         }
         for (int i = 0; i < 4; i++) {

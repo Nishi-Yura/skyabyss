@@ -33,7 +33,7 @@ public final class AbyssHorror {
     static final int WATCH_STAGE = 2;
     // 足音の一続き (歩くたびに一歩ずつ、最大 8 歩)
     static final int STEPS = 8;
-    private static final Map<UUID, Integer> STEPS_LEFT = new HashMap<>();
+    private static final Map<UUID, Integer> STEPS_LEFT = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
     private static final Map<UUID, Double> LAST_WALK = PlayerMaps.track(new HashMap<>());
     private static int watcherId = 1_000_000;
 

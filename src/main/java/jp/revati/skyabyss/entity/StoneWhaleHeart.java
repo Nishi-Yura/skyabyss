@@ -394,7 +394,7 @@ public class StoneWhaleHeart extends HeartBoss {
         }
         action = Action.NONE;
         actionTicks = 0;
-        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), enraged ? GAP_FURY + random.nextInt(GAP_FURY_SPAN) : GAP[getPhase()] + random.nextInt(GAP_SPAN[getPhase()]));
+        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), enraged ? jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + random.nextInt(GAP_FURY_SPAN), 3) : jp.revati.skyabyss.combat.FightPace.gap(GAP[getPhase()] + random.nextInt(GAP_SPAN[getPhase()]), getPhase()));
     }
 
     // 技の組: 一つ目はそのまま、二つ目は offset tick 遅れて始まる (どの技も自分の tick を数え直して動く)
@@ -580,7 +580,7 @@ public class StoneWhaleHeart extends HeartBoss {
     // 手ごたえの数 (HeartBalance / 自己テスト用)。段階 1 / 2 / 3 / 憤怒。action = 技の長さ (組が割り込む分を平均に入れた) の平均 tick
     public static jp.revati.skyabyss.combat.HeartBalance.Profile balanceProfile() {
         return new jp.revati.skyabyss.combat.HeartBalance.Profile("stone_whale", jp.revati.skyabyss.combat.HeartBalance.MAX_HP, BASE_RESIST,
-                new int[] {GAP[0] + GAP_SPAN[0] / 2, GAP[1] + GAP_SPAN[1] / 2, GAP[2] + GAP_SPAN[2] / 2, GAP_FURY + GAP_FURY_SPAN / 2},
+                new int[] {jp.revati.skyabyss.combat.FightPace.gap(GAP[0] + GAP_SPAN[0] / 2, 0), jp.revati.skyabyss.combat.FightPace.gap(GAP[1] + GAP_SPAN[1] / 2, 1), jp.revati.skyabyss.combat.FightPace.gap(GAP[2] + GAP_SPAN[2] / 2, 2), jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + GAP_FURY_SPAN / 2, 3)},
                 new int[] {55, 54, 62, 71},
                 new double[] {0, COMBO_CHANCE[1], COMBO_CHANCE[2], 1.0},
                 new float[][] {

@@ -213,6 +213,12 @@ public final class TrialRoute {
             TrialSlot.release(back, r);
             reset(r);
         }
+        // 順路の部屋が別の背にあるなら、ここまで (この背の記録だけ戻す)。グループで引く待ち・部屋はその背の順路のもの
+        net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> active = jp.revati.skyabyss.trial.raid.RaidRun.backOf(group);
+        if (active != null && active != back.dimension()) {
+            sync(back, group);
+            return;
+        }
         jp.revati.skyabyss.trial.raid.RaidRun.onFinish(back, group);
         PENDING.remove(group);
         ABANDON.remove(group);

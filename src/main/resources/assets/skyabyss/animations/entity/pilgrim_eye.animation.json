@@ -3,7 +3,7 @@
  "animations": {
   "animation.pilgrim_eye.idle": {
    "loop": true,
-   "animation_length": 10.0,
+   "animation_length": 360.0,
    "bones": {
     "eye": {
      "rotation": [
@@ -86,7 +86,7 @@
   },
   "animation.pilgrim_eye.walk": {
    "loop": true,
-   "animation_length": 10.0,
+   "animation_length": 360.0,
    "bones": {
     "eye": {
      "rotation": [

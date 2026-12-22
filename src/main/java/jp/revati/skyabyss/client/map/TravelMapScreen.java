@@ -199,7 +199,6 @@ public class TravelMapScreen extends Screen {
         anchorX = inDisc ? ax : cx;
         anchorY = inDisc ? ay : cy;
         target = next;
-        click(steps > 0 ? 1.3f : 1.0f);
     }
 
     // 毎フレーム: 縮尺を寄せる先へなめらかに (寄る点の下の世界の場所は動かさない)
@@ -1165,7 +1164,6 @@ public class TravelMapScreen extends Screen {
             anchorY = cy;
             panX = 0;
             panZ = 0;
-            click(1.1f);
             return true;
         }
         return super.keyPressed(key, scan, mods);
@@ -1197,12 +1195,10 @@ public class TravelMapScreen extends Screen {
             }
         }
         if (button == 0 && inside(mouseX, mouseY, minusX(), btnY, ZB, BTN_H)) {
-            click(0.9f);
             zoomBy(-1, cx, cy);
             return true;
         }
         if (button == 0 && inside(mouseX, mouseY, plusX(), btnY, ZB, BTN_H)) {
-            click(1.1f);
             zoomBy(1, cx, cy);
             return true;
         }

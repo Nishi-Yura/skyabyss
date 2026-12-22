@@ -1,0 +1,119 @@
+# 2026-12-21: 構えの姿 (client/combat/GuardPose・weapon/WeaponArmPoses・WeaponClient)。構えられる型ごとに一人称と三人称の正面、すぐ構え直したとき (サーバーの待ちのあと送り直す)
+# bash tools/dev/mc_run.sh runShots --no-daemon -Pscript=tools/shots/guard_pose.txt -PshotsName=guard_pose
+world guard_pose flat
+size 1600 900
+timeout 900
+guiscale 3
+wait 100
+cmd skyabyss cinematic stop
+close
+cmd time set 6000
+cmd gamemode survival
+hud on
+cmd item replace entity @s weapon.mainhand with skyabyss:waterway_fang
+cmd tp @s 0.5 -60 0.5 180 10
+wait 100
+chat clear
+wait 20
+shot f0_idle
+cmd item replace entity @s weapon.mainhand with skyabyss:waterway_fang
+wait 30
+use
+wait 12
+shot fp_waterway_fang
+perspective front
+wait 6
+shot tp_waterway_fang
+perspective first
+stopuse
+wait 10
+cmd item replace entity @s weapon.mainhand with skyabyss:raiju_claw
+wait 30
+use
+wait 12
+shot fp_raiju_claw
+perspective front
+wait 6
+shot tp_raiju_claw
+perspective first
+stopuse
+wait 10
+cmd item replace entity @s weapon.mainhand with skyabyss:whalebone_greatsword
+wait 30
+use
+wait 12
+shot fp_whalebone_greatsword
+perspective front
+wait 6
+shot tp_whalebone_greatsword
+perspective first
+stopuse
+wait 10
+cmd item replace entity @s weapon.mainhand with skyabyss:captain_pike
+wait 30
+use
+wait 12
+shot fp_captain_pike
+perspective front
+wait 6
+shot tp_captain_pike
+perspective first
+stopuse
+wait 10
+cmd item replace entity @s weapon.mainhand with skyabyss:warden_glaive
+wait 30
+use
+wait 12
+shot fp_warden_glaive
+perspective front
+wait 6
+shot tp_warden_glaive
+perspective first
+stopuse
+wait 10
+cmd item replace entity @s weapon.mainhand with skyabyss:ember_war_axe
+wait 30
+use
+wait 12
+shot fp_ember_war_axe
+perspective front
+wait 6
+shot tp_ember_war_axe
+perspective first
+stopuse
+wait 10
+cmd item replace entity @s weapon.mainhand with skyabyss:smith_hammer
+wait 30
+use
+wait 12
+shot fp_smith_hammer
+perspective front
+wait 6
+shot tp_smith_hammer
+perspective first
+stopuse
+wait 10
+cmd item replace entity @s weapon.mainhand with skyabyss:thrall_poker
+wait 30
+use
+wait 12
+shot fp_thrall_poker
+perspective front
+wait 6
+shot tp_thrall_poker
+perspective first
+stopuse
+wait 10
+# 放してすぐ構え直す (構え直しの待ちの中)。押したままの送り直しで構えに戻る
+use
+wait 2
+stopuse
+wait 2
+use
+wait 20
+perspective front
+wait 4
+shot t2_reguard_front
+stopuse
+wait 10
+quit

@@ -51,7 +51,7 @@
   },
   "animation.bone_hauler.walk": {
    "loop": true,
-   "animation_length": 0.6,
+   "animation_length": 1.0,
    "bones": {
     "body": {
      "rotation": [

@@ -33,6 +33,16 @@ COPY = ["tools", "src/main/resources", "docs/design"]
 # docs/design の表 (07 など) は生成物の写しなので見ない (データが正)。
 WATCH = ["src/main/resources/data", ":(glob)src/main/resources/assets/*/lang/**"]
 RESTORE = ["src", "docs"]
+# 写さないもの: 生成スクリプトが読まない大きな素材 (12/21 に開いたファイルを記録して確かめた。写すと 8 分かかっていた)。
+# 生成スクリプトが新しくここを読むようになったら外す
+SKIP_DIRS = {"tools/sources", "tools/models", "tools/rough", "tools/shots", "tools/sheets"}
+SKIP_NAMES = {"sounds", "lowpoly", "animations", "geo", "__pycache__"}
+
+
+def _ignore(src, names):
+    rel = os.path.relpath(src, ROOT).replace(os.sep, "/")
+    out = {n for n in names if n in SKIP_NAMES or n.endswith(".pyc") or f"{rel}/{n}" in SKIP_DIRS}
+    return out
 
 
 def sh(args, cwd, **kw):
@@ -124,7 +134,7 @@ def main():
             tmp.mkdir(parents=True, exist_ok=True)
             for c in COPY:
                 if (ROOT / c).exists():
-                    shutil.copytree(ROOT / c, tmp / c, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+                    shutil.copytree(ROOT / c, tmp / c, dirs_exist_ok=True, ignore=_ignore)
             lf(tmp)
             sh(["git", "init", "-q"], tmp)
             sh(["git", "config", "core.autocrlf", "false"], tmp)

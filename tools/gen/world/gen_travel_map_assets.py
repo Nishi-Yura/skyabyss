@@ -6,7 +6,6 @@
     - marks.png  1024x64  印 32x32 (画面では 16x16)。0 行目 = 印の体、32 行目 = 縁取りの型 (白。画面で巨神の色に染める)
                           並び (MapSprites.java と同じ): 町・野営地・足跡・骨・碑・章の場所・巨神・墓・仲間・目的・噂・自分・はじまりの地・祠・光の輪・積み石
     - paper.png  384x128  地の模様 128x128 を 3 つ (A 石板の粒・B 羊皮紙・C 墨の紙)。画面では繰り返して貼る
-    - disc_a.png 512x512  A の丸い海図 (海図の画面 chart.png と同じ雲の海のまだら。縁の外は透明)
 
 色は共鳴の炉の画面 (tools/gen/items/gen_forge_assets.py) の石と骨、碑文の青緑は伝承の書と同じ。何度実行しても同じ物ができる (乱数の種を固定)。
 """
@@ -382,27 +381,6 @@ def paper():
     return img
 
 
-def disc_a():
-    """A の丸い海図 (海図の画面 chart.png の雲の海と同じ色)。半径 250 画素、縁は描かない (画面で骨の輪を描く)"""
-    n, R = 512, 250
-    rng = np.random.default_rng(20261018)
-    ys, xs = np.mgrid[0:n, 0:n]
-    c = n / 2
-    dist = np.hypot(xs + 0.5 - c, ys + 0.5 - c)
-    t = np.clip(dist / R, 0, 1)
-    blob = np.zeros((n, n))
-    for _ in range(90):
-        bx, by, br = rng.uniform(c - R, c + R), rng.uniform(c - R, c + R), rng.uniform(18, 54)
-        blob += np.exp(-((xs - bx) ** 2 + (ys - by) ** 2) / (2 * br * br))
-    blob = np.clip(blob * 0.45 - 0.15, 0, 1)
-    base = np.array([18, 44, 56]) * (1 - t[..., None] * 0.5) + np.array([10, 22, 30]) * t[..., None] * 0.5
-    col = base + blob[..., None] * np.array([20, 34, 36]) + rng.normal(0, 1.5, (n, n))[..., None]
-    a = np.zeros((n, n, 4), dtype=np.uint8)
-    a[..., :3] = np.clip(col, 0, 255).astype(np.uint8)
-    a[..., 3] = np.where(dist <= R, 255, 0)
-    return Image.fromarray(a, "RGBA")
-
-
 def preview(m):
     """確かめ用: 印を 4 倍で並べた絵 (docs/review/map_roughs/marks_preview.png)"""
     n = len(SPRITES)
@@ -425,7 +403,6 @@ def build():
     m = marks()
     m.save(OUT / "marks.png")
     paper().save(OUT / "paper.png")
-    disc_a().save(OUT / "disc_a.png")
     rev = REPO / "docs/review/map_roughs"
     rev.mkdir(parents=True, exist_ok=True)
     preview(m).convert("RGB").save(rev / "marks_preview.png")

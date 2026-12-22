@@ -44,7 +44,7 @@ public final class JobActions {
     // 飛んでいる熾火の玉
     private static final List<Orb> ORBS = new ArrayList<>();
     // 霧隠れの最中の人 (消えている期限)。最初の一撃で解ける
-    private static final Map<UUID, Long> VEIL = new HashMap<>();
+    private static final Map<UUID, Long> VEIL = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
 
     private static final class Orb {
         final ServerLevel level;

@@ -42,7 +42,7 @@ public final class EmberFinaleClient {
         }
         double t = mc.level.getGameTime() + event.getPartialTick();
         double left = shakeUntil - t;
-        if (left <= 0) {
+        if (left <= 0 || left > SHAKE_TICKS + 1) { // 後ろは別のワールドへ移ったとき
             shakeUntil = -1;
             return;
         }

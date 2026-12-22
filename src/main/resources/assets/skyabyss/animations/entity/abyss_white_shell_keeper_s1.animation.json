@@ -181,7 +181,7 @@
   },
   "animation.white_shell_keeper.open": {
    "loop": true,
-   "animation_length": 1.6,
+   "animation_length": 3.2,
    "bones": {
     "body": {
      "rotation": [

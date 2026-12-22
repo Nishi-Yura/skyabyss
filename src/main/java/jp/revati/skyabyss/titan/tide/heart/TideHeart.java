@@ -469,7 +469,7 @@ public class TideHeart extends HeartBoss {
         action = Action.NONE;
         actionTicks = 0;
         int phase = getPhase();
-        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), enraged ? GAP_FURY + random.nextInt(GAP_FURY_SPAN) : GAP[phase] + random.nextInt(GAP_SPAN[phase]));
+        cooldown = jp.revati.skyabyss.abyss.Abyss.gap(isAbyss(), enraged ? jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + random.nextInt(GAP_FURY_SPAN), 3) : jp.revati.skyabyss.combat.FightPace.gap(GAP[phase] + random.nextInt(GAP_SPAN[phase]), phase));
     }
 
     // 技の組: 一つ目はそのまま、二つ目は offset tick 遅れて始まる (どちらも自分の tick を数え直して動く)。両方が終わったら終わり
@@ -1332,7 +1332,7 @@ public class TideHeart extends HeartBoss {
     // 段階 3: 引き潮 112・大波 86・雨 44、組 86/60。最終段階: 組 94/87/86/60)。泡の牢は 4 回ぶんを一撃とみる
     public static jp.revati.skyabyss.combat.HeartBalance.Profile balanceProfile() {
         return new jp.revati.skyabyss.combat.HeartBalance.Profile("tide_shell", MAX_HEALTH, BASE_RESIST,
-                new int[] {GAP[0] + GAP_SPAN[0] / 2, GAP[1] + GAP_SPAN[1] / 2, GAP[2] + GAP_SPAN[2] / 2, GAP_FURY + GAP_FURY_SPAN / 2},
+                new int[] {jp.revati.skyabyss.combat.FightPace.gap(GAP[0] + GAP_SPAN[0] / 2, 0), jp.revati.skyabyss.combat.FightPace.gap(GAP[1] + GAP_SPAN[1] / 2, 1), jp.revati.skyabyss.combat.FightPace.gap(GAP[2] + GAP_SPAN[2] / 2, 2), jp.revati.skyabyss.combat.FightPace.gap(GAP_FURY + GAP_FURY_SPAN / 2, 3)},
                 new int[] {56, 67, 77, 82},
                 new double[] {COMBO_CHANCE[0], COMBO_CHANCE[1], COMBO_CHANCE[2], 1.0},
                 new float[][] {

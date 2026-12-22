@@ -61,6 +61,16 @@ public final class FacilitySelfTest {
     }
 
     // 読み込んだ 3 × 3 のチャンクがすべて生き物の動く状態か (訓練場の的は試しの場所から 6 ずれた隣のチャンクに置く)
+    static void unload(net.minecraft.server.MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        BlockPos base = testBase(level);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                SelfTestRunner.unforce(level, (base.getX() >> 4) + dx, (base.getZ() >> 4) + dz);
+            }
+        }
+    }
+
     static boolean ready(ServerLevel level) {
         BlockPos base = testBase(level);
         for (int dx = -1; dx <= 1; dx++) {
@@ -93,7 +103,8 @@ public final class FacilitySelfTest {
                     FacilityExtrasSelfTest.run(server);
                     return true;
                 }),
-                SelfTestRunner.Step.once("facility trade", jp.revati.skyabyss.facility.trade.TradeSelfTest::run));
+                SelfTestRunner.Step.once("facility trade", jp.revati.skyabyss.facility.trade.TradeSelfTest::run),
+                SelfTestRunner.Step.once("facility (unload)", FacilitySelfTest::unload));
     }
 
     static void check(List<String> f, boolean ok, String what) {

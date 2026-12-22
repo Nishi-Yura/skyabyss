@@ -84,7 +84,7 @@ public final class BoardReadiness {
 
     private static final Flow FLOW = new Flow();
     // 緑・黄のときの一行を最後に出した時刻
-    private static final Map<UUID, Long> NOTED = new HashMap<>();
+    private static final Map<UUID, Long> NOTED = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
 
     private BoardReadiness() {
     }

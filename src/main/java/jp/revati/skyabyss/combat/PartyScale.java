@@ -53,6 +53,7 @@ public final class PartyScale {
     // 硬さを書く (1 なら消す)
     public static void resist(LivingEntity boss, double k) {
         Hardness.set(boss, "resist", k);
+        FightPace.apply(boss, FightPace.HP_LONG);
     }
 
     // 型ごとの硬さ (なければ 1)
@@ -70,6 +71,7 @@ public final class PartyScale {
     public static void clearForTest(LivingEntity e) {
         Hardness.set(e, "party", 1);
         Hardness.set(e, "resist", 1);
+        Hardness.set(e, FightPace.FACTOR, 1);
     }
 
     // 型ごとの硬さは、湧いたときに体力へ掛ける
@@ -79,6 +81,7 @@ public final class PartyScale {
             double t = typeResist(e);
             if (t > 1) {
                 Hardness.set(e, "type", t);
+                FightPace.apply(e, FightPace.HP_MID);
             }
         }
     }

@@ -368,8 +368,20 @@ public final class TidePearlRoom extends RaidRoom {
     // 灯り: 持ち手の目の高さの空気のブロックに光のブロックを置く
     private void moveLight(RaidCtx ctx, ServerPlayer p) {
         ServerLevel level = ctx.level();
-        BlockPos want = BlockPos.containing(p.getX(), p.getEyeY(), p.getZ());
-        if (want.equals(lights.get(p.getUUID())) || !level.getBlockState(want).isAir()) {
+        // 目の高さが飾り (珊瑚など) でふさがっていたら、一つ上・足元の空気に置く (置けないと灯りが前の場所に残る)
+        BlockPos eye = BlockPos.containing(p.getX(), p.getEyeY(), p.getZ());
+        BlockPos have = lights.get(p.getUUID());
+        BlockPos want = null;
+        for (BlockPos c : new BlockPos[] {eye, eye.above(), eye.below()}) {
+            if (c.equals(have)) {
+                return;
+            }
+            if (level.getBlockState(c).isAir()) {
+                want = c;
+                break;
+            }
+        }
+        if (want == null) {
             return;
         }
         removeLight(ctx, p.getUUID());

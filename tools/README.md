@@ -122,6 +122,7 @@ python tools/install/install_lowpoly.py bone_sentinel --gear docs/review/lowpoly
 - 心臓の近くの絵（段 1〜3 × 前・斜め・後ろ）: 台本 `tools/shots/{swh,tide,storm,ember}_close_1215.txt` → `python -I tools/shots/close_sheet.py <shotsName> <出力.png>` で 1 枚に
 - ゲームのフォルダは `run/shots/<台本の名前>/`、撮った絵と記録は `run/shots/<台本の名前>/shots/<台本の名前>/` (`*.png` と `shots.log`)。台本ごとにフォルダが分かれるので、同じ worktree で別の台本を同時に動かしても混ざらない。同じ台本を 2 本同時に動かすときは `-PshotsName=<別名>` を付ける
 - `-PshotsName=<名>` を付けると、ゲームのフォルダは `run/shots/<名>/` だが、撮った絵と `shots.log` は `run/shots/<名>/shots/<台本の名前>/` に出る（同じ名で別の台本を流したら、台本の名前のフォルダを見る）
+- 連撃・強攻撃の確かめ: 台本の `attackdown`・`attackup` で攻撃のキーを押す・放す（`attack` は新しい入力の道を通らない）。`SKYABYSS_STRIKE_LOG=1 bash tools/dev/mc_run.sh runShots ...` で記録に `[strike] step 重み strong 傷`。見本 `tools/shots/combo_heavy.txt`。構え（右クリック）は `use`・`stopuse`、型ごとの一人称と三人称の見本 `tools/shots/guard_pose.txt`
 - `shots.log` の最後の行が `SHOTS OK <枚数> shots` なら成功、`SHOTS FAILED: <理由>` なら失敗。コマンドの返事もここに出る (チャットには出さない)
 - 敵の Lv（12/05）: `summon ... {NeoForgeData:{skyabyss_foe_level:N}}` でその Lv の敵を出せる（個体差なし）。`/skyabyss dev foelevel <対象>` は Lv・個体差・体力の倍率を返事に、`/skyabyss dev levelscale <対象> <想定の Lv>` はまわりの人の Lv で主を固くする。`dev foelead <対象>` は群れの頭にする。`/skyabyss dev foeland <土地 0-5> <near|far>` はその土地の町の近く（150〜400）か外れの帯へ跳ぶ（本当の大陸で土地の Lv を見る）。見本 `tools/shots/foe_level_check.txt`
 - `skyabyss play quest set` は id の「/」を受けない。`ch1/…` などの段は `skyabyss quest stage @s "ch1/whale_town" guide`（始めるのは `quest start @s "<id>"`）。台本ごとにゲームのフォルダが分かれるので、前の台本の世界を使うときは `-PshotsName=<前の台本の名>`
@@ -287,6 +288,9 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 - 岩鯨の `build_tile` は最後に `_fill_pits` で見える穴と 2 段の段差を土で埋める（町・建物と水のそば・道・巨神の体の下は触らない）。check_land の穴の数には大きな木の幹の真下（見えない）も入る。
 - 地下のあるダンジョンの入口（見どころ `dungeon_*`）の坑と入口の間は組んだ土地では埋まっている。ゲームが建ったあと一度 `ContinentPois.fixMouth`（印 `mouth_v4`）で部品の地下を置き直す。
 - `land.py` は巨神の体の下と祠の広場（`lairs.py`）・生成器の平らに残す所（都・町・船着き場）・章の跡地から 160 を書き出しの地面のまま守り、縁を 16 でなじませる。守る所を変えると岩山などの置き場が土地全体でずれるので、1 枚だけでなく土地全体を組み直す。ゲームが動いている間に組むときは `SKYABYSS_AUTHORED_OUT=<仮の置き場>` で書いてから写す（動いているゲームがあると processResources が失敗する）。
+- **全土の仕上げ** (`land.py` のあと。山なみと谷・境目の混ぜ・崖の岩・道の切れ目): `python -u -X utf8 tools/gen/world/authored/polish.py plan|ground|apply <作業フォルダ>`（45 秒＋25 秒＋100 秒。元は git の版 `BASE` から取るので何度流しても重ならない。`land.py` で組み直したらコミットして `BASE` を替える）。土地ごとの山の高さは `SHAPE`、道の切れ目は `PAVE`、守る所は `holds`（変えたら作業フォルダの `prep.npz` を、`survey.py` を変えたら `raw.npz` も消す）。`apply` の 3 つ目に出力先を渡すと仮に書ける。確かめは `check_land.py`、全土の数値は `survey.py <出力.npz>`、撮影は `tools/shots/polish_look.txt`。
+  - 直したあとは `python -X utf8 tools/gen/world/authored/check_columns.py <作業フォルダ>` (約 60 秒) で、浮いた草花と岩の下の薄いすき間が前の版より増えていないかを全土で見る。
+- 区画の頭の `roofs` は、地下の広間の屋根が歩く地面の列（`ContinentAuthored.Tile.roofs`。無いと入口の上の道が穴の底と読まれる）。
 - 看板の比べ: `sign_check.py gen` → `SKYABYSS_OPENING_SITES=1 bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/land_signs.txt -PshotsName=land_signs` → `sign_check.py cmp`（元の看板は `run/shots/land_<土地>/dumps` の書き出し。x, z で合わせる）。
 - 組み直したあとに後の絵を撮り直すときは、先に `run/shots/land_<土地>_after/saves/land_<土地>_after` を消す（残っていると前の地形のまま）。
 - 書き出しの世界で外れの集落が建たないときは、木の房 (歪んだ菌の塊) を地面と見ていないか (`SiteJob.solidGround`) を見る。
@@ -295,6 +299,7 @@ python tools/audit/check_light.py        # 都の街路・広場・階段の明�
 
 ## 旅の地図の絵 (ブロックを写す。`dev/MapDump` → `tools/gen/world/map/render_map.py`)
 
+- **組んだ土地だけを変えたとき**は書き出しは要らない: `python -X utf8 tools/gen/world/map/from_tiles.py`（区画から `.smap` を直す。約 1 分）→ `python -I tools/gen/world/map/render_map.py --tiles`。
 - 書き出し: `bash tools/dev/mc_run.sh runShots -Pscript=tools/shots/map_dump.txt -PshotsName=map_dump`（64 区画、約 20 分。`/skyabyss dev mapdump <名> x0 z0 x1 z1` → `dumps/<名>.smap`）。絵にする: `python -I tools/gen/world/map/render_map.py --tiles`（`textures/gui/map/blocks/all_1024.png` の一枚。4 ブロックで 1 点で、地図はどの縮尺でもこれを使う。道の線は重ねない。出た海の色を `TravelMapScreen.SEA_COLOR` へ）。ゲームで見る: `tools/shots/map_blocks.txt`（`SKYABYSS_OPENING_SITES=1`）。土地を変えたら書き出しからやり直す。
 
 ## 構造をデータで確かめる (`dev/StructureDump` と `tools/structure/`)
@@ -526,6 +531,14 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 ## 文字のはみ出しの検査 (`python tools/audit/check_text_fit.py`)
 
 日本語・英語の画面・HUD の文を、字体の幅の表で箱 (幅・行数) と照らす。GUI 倍率 2・3・4 (1920x1080 の窓)。箱の登録簿 `BOXES` は画面のコードから写した値なので、画面の寸法を変えたらここも直す。知らせ (`Notice.*`) は Java のソースから経路を拾って、字幕 3 行・中央 2 行・札 3 行・アクションバー 1 行などに照らす。失敗が 1 件でもあれば終了コード 1。引数の `%s` は 2 字、名前が入る箇所は余裕を見て箱を決めてある。
+
+## 敵の動きの検査と直し (12/22)
+
+- 検査 3 本（どれも 1 分以内）: `python -X utf8 tools/audit/check_anim_loops.py [--fix]`（輪の終わりと始まりの跳び・ずらした鍵の途切れ）、`check_anim_jitter.py [--list]`（がくつき・回転の巻き戻し）、`check_strike_time.py`（ダメージの時刻と振りの速い所のずれ。光線・待機・出し直す技は数に出てよい）。
+- 絵で見る: `python -X utf8 tools/sheets/anim_preview.py <出力.png> <敵>:<動き[@当たりの秒],…> … [--size 170] [--frames 8] [--view 80]`（80 = 真横、右が前。赤い字は地面に沈んだ量）。
+- 直しの正本は `tools/gen/anim/swing_front.py` の `SPEC`（引数なしで全部。土台は `BASE` の版なので何度流しても同じ）。腕の x は、geo の `root` が `[0,180,0]` の体だけ + が前・上、それ以外は - が前・上（体・頭の前かがみは +）。
+- ゲーム内で撮るとき: 雲の敵（`CloudMob`）は高さ 20 より下で消えるので高い台に置く。王・領主は `dev anim` では動かず `skyabyss abyss bossdo <技> 30` → `strike_<技>`。武器は右手の側（カメラを -X、向き -90）から見る。
+- `bbpass.py done … --dropped <箱の名前,…>`: Blockbench で消した箱を取り込みで消してよいと伝える。
 
 ## 武器の動き (`tools/gen/items/gen_weapon_moves.py`・`tools/sheets/weapon_moves_sheet.py`)
 

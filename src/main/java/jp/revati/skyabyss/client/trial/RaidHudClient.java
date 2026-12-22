@@ -28,7 +28,7 @@ public final class RaidHudClient {
     @Nullable
     public static String line(Minecraft mc) {
         RaidHudNet.Hud h = hud;
-        if (h.cellId().isEmpty() || mc.level == null || mc.level.getGameTime() - at > STALE_TICKS) {
+        if (h.cellId().isEmpty() || mc.level == null || mc.level.getGameTime() < at || mc.level.getGameTime() - at > STALE_TICKS) {
             return null;
         }
         String line = text(h);

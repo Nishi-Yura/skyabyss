@@ -97,12 +97,16 @@ public final class WeaponArmPoses {
         SwingClock.Active a = SwingClock.current(entity, partial);
         // 待機のゆれ: 腕がゆっくり呼吸する (動きの間は混ぜない)
         if (a == null) {
+            float g = jp.revati.skyabyss.client.combat.GuardPose.weight(entity, partial);
             float ph = (entity.tickCount + partial) / 20f * ms.swayHz * Mth.TWO_PI + entity.getId();
-            float s = Mth.sin(ph) * ms.sway;
+            float s = Mth.sin(ph) * ms.sway * (1f - g);
             main.xRot += s;
-            main.zRot += sg * Mth.cos(ph * 0.7f) * ms.sway * 0.5f;
+            main.zRot += sg * Mth.cos(ph * 0.7f) * ms.sway * 0.5f * (1f - g);
             if (offFree && !Float.isNaN(ms.idleOX)) {
                 off.xRot += s * 0.8f;
+            }
+            if (g > 0f) {
+                guard(model, main, off, sg, offFree, g);
             }
             return;
         }
@@ -128,6 +132,33 @@ public final class WeaponArmPoses {
         model.leftArm.yRot += twist;
         // 突くとき、利き腕の肩ごと前へ出す
         main.z += st.get(MoveSet.PZ, t, 0f) * w;
+    }
+
+    // 構え (受けと弾き): 利き腕を胸の前へ上げて刃を前に立て、空いた手は柄の先へ添える。胴は少しだけ利き腕の側を引く
+    static final float GUARD_MX = -1.25f;
+    static final float GUARD_MY = -0.55f;
+    static final float GUARD_MZ = 0.25f;
+    static final float GUARD_OX = -1.05f;
+    static final float GUARD_OY = 0.6f;
+    static final float GUARD_BY = -0.18f;
+
+    private static void guard(HumanoidModel<?> model, ModelPart main, ModelPart off, float sg, boolean offFree, float g) {
+        main.xRot = Mth.lerp(g, main.xRot, GUARD_MX);
+        main.yRot = Mth.lerp(g, main.yRot, sg * GUARD_MY);
+        main.zRot = Mth.lerp(g, main.zRot, sg * GUARD_MZ);
+        if (offFree) {
+            off.xRot = Mth.lerp(g, off.xRot, GUARD_OX);
+            off.yRot = Mth.lerp(g, off.yRot, sg * GUARD_OY);
+            off.zRot = Mth.lerp(g, off.zRot, 0f);
+        }
+        float twist = sg * GUARD_BY * g;
+        model.body.yRot = twist;
+        model.rightArm.z = Mth.sin(twist) * 5f;
+        model.rightArm.x = -Mth.cos(twist) * 5f;
+        model.leftArm.z = -Mth.sin(twist) * 5f;
+        model.leftArm.x = Mth.cos(twist) * 5f;
+        model.rightArm.yRot += twist;
+        model.leftArm.yRot += twist;
     }
 
     private static void applyBow(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {

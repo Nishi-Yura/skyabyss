@@ -3,7 +3,7 @@
  "animations": {
   "animation.ash_whirl.idle": {
    "loop": true,
-   "animation_length": 4.0,
+   "animation_length": 12.0,
    "bones": {
     "spin": {
      "position": [
@@ -37,7 +37,7 @@
   },
   "animation.ash_whirl.walk": {
    "loop": true,
-   "animation_length": 4.0,
+   "animation_length": 12.0,
    "bones": {
     "spin": {
      "position": [
@@ -71,7 +71,7 @@
   },
   "animation.ash_whirl.spin": {
    "loop": true,
-   "animation_length": 1.2,
+   "animation_length": 3.6,
    "bones": {
     "ring1": {
      "rotation": [
@@ -97,7 +97,7 @@
     "spin": {
      "position": [
       "0",
-      "math.min(query.anim_time, 1.2) * 1.0",
+      1.2,
       "0"
      ]
     }

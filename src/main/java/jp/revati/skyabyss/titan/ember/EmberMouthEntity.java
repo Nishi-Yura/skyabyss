@@ -32,7 +32,7 @@ public class EmberMouthEntity extends Entity implements jp.revati.skyabyss.titan
     @Nullable
     private UUID titanId;
     // 口に立って渡らなかった人をログに書いた時刻 (書きすぎない)
-    private static final java.util.Map<UUID, Long> LOGGED = new java.util.HashMap<>();
+    private static final java.util.Map<UUID, Long> LOGGED = jp.revati.skyabyss.util.PlayerMaps.track(new java.util.HashMap<>());
 
     public EmberMouthEntity(EntityType<? extends EmberMouthEntity> type, Level level) {
         super(type, level);

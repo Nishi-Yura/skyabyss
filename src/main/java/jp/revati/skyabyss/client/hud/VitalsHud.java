@@ -149,6 +149,7 @@ public final class VitalsHud {
         boolean flash = jp.revati.skyabyss.rpg.client.skill.SkillClient.manaFlash > 0;
         bar(g, mc.font, r, 1, (float) (mana / max), 0, (int) Math.floor(mana) + "/" + (int) Math.ceil(max), flash, false);
         drawGauge(g, mc, p, r);
+        jp.revati.skyabyss.client.combat.CombatFxClient.drawMomentum(g, p, BandHud.gaugeBox(r));
     }
 
     // 型の溜まるもの (rpg/skill/Gauges): マナの帯のすぐ上の細い帯。小さい数は点、大きい数は帯。満ちると明るく脈打つ。

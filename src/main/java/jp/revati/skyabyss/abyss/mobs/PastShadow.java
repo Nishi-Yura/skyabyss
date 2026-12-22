@@ -35,7 +35,7 @@ public class PastShadow extends AbyssMobB {
     public static final double MIRROR_RANGE = 3.5;
     private static final int MIRROR_TELL = 10;
     private static final int MIRROR_COOLDOWN = 30;
-    private static final Map<UUID, Long> ATTACKED = new HashMap<>();
+    private static final Map<UUID, Long> ATTACKED = jp.revati.skyabyss.util.PlayerMaps.track(new HashMap<>());
     private final Deque<Vec3> trail = new ArrayDeque<>();
     private int mirrorWind = -1;
     private int mirrorCooldown;

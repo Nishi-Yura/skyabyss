@@ -676,9 +676,9 @@ public final class EmberHeartSelfTest {
             float t0 = two.getHealth();
             two.hurt(two.damageSources().magic(), 27f);
             // 硬さ (基本 × 人数 × 一人の上乗せ) は最大体力に掛かる。傷はそのまま (2026-11-09)
-            double wantMax = EmberHeart.MAX_HEALTH * EmberHeart.toughnessFor(3) * jp.revati.skyabyss.entity.HeartBoss.HP_BONUS * jp.revati.skyabyss.combat.Hardness.get(two, "armor");
+            double wantMax = EmberHeart.MAX_HEALTH * EmberHeart.toughnessFor(3) * jp.revati.skyabyss.entity.HeartBoss.HP_BONUS * jp.revati.skyabyss.combat.Hardness.get(two, "armor") * jp.revati.skyabyss.combat.FightPace.HP_HEART;
             check(Math.abs(two.toughness() - EmberHeart.toughnessFor(3)) < 1e-4 && Math.abs((t0 - two.getHealth()) - 27f) < 0.3f
-                    && Math.abs(two.getMaxHealth() - wantMax) < 1.0, "3 challengers should multiply the max health by 2.29 x 2.7 x 1.25 x armor (max " + two.getMaxHealth() + ", want " + wantMax + ", took " + (t0 - two.getHealth()) + ")", f);
+                    && Math.abs(two.getMaxHealth() - wantMax) < 1.0, "3 challengers should multiply the max health by 2.29 x 2.7 x 1.25 x armor x pace (max " + two.getMaxHealth() + ", want " + wantMax + ", took " + (t0 - two.getHealth()) + ")", f);
             EmberHeartBattle.abandon(back);
         }
         notes.add("phases 66/33 + fury 15%, roar 3 s invulnerable, exposed x1.2, abandon after 3 s");

@@ -487,7 +487,7 @@ public final class RegionSpawner {
     public static final int PATROL_ODDS = 6;
     public static final double PATROL_ROAD = 48;
     public static final String PATROL_TAG = "skyabyss_patrol";
-    private static final Map<UUID, Long> PATROL_NEXT = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> PATROL_NEXT = jp.revati.skyabyss.util.PlayerMaps.track(new ConcurrentHashMap<>());
 
     static int patrol(ServerLevel level, ServerPlayer player) {
         long now = level.getGameTime();
