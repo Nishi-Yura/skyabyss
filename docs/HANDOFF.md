@@ -3,6 +3,7 @@
 今の作業の状態と、防具・武器の模型の作り方だけを書く。古い記録は `docs/history/`（11/18〜12/01 の本文は `handoff_2026-11-18_to_12-01.md`、11/30 夜の見直しの中身は `gear_review_2026-11-30_night.md`）。
 
 ## 今
+- 12/22 午後 試遊の前の確認（コミット済み）: 自己テスト全段 439 段・失敗 0（前に落ちた `site cave`・`frontier hamlets` も合格）、`quick_check` 全部 OK、大陸の版 18 → 19 の作り直し OK（`regen_check.txt`。都のカメラを直し、鯨見の北の門を足した）、本番の形（サーバー・一人遊び・新しい世界）でエラー 0、人のデータは 132 項目とも残る。自己テスト `mount` の区画の外し忘れを直した。`prod_check.txt` の世界の名前は `opening_…`（この名前でないと撮影では始まりの島を建てない）。遊び方の戦いの説明を新しい操作に直した。**次: ユーザーの試遊（`docs/review/playtest_1222.md`）→ 出た声を直す → 1.1.9**。
 - 12/22 全土の見直し（コミット済み）: 地形の仕上げ `tools/gen/world/authored/polish.py`（起伏・境目の混ぜ・氷の原の縁・道の途切れ・町の縁。海と草木の色の境は `gen_continent.py`。流し方は `tools/README.md` の「全土の仕上げ」）、`ContinentRegen` 19 で既存の世界も作り直す。使わない絵・記録の掃除。別のワールドへ移ると連撃・回避・魔弾・雷のダッシュ・大事件が止まる不具合と、弾きのほうびの重複を直した。
 - 12/22 模型と動きの見直し（コミット済み）: 雷の槌の先の石を外した。敵の技 147 本を直した（背中側への振り下ろし・一瞬の振り上げ・当たりの時刻とのずれ・輪の途切れ。`tools/gen/anim/swing_front.py` の `SPEC` が正本、比べは `docs/review/anim_1222/before_after.png`）。心臓 11 体に形を足した（`tools/models/mob/hearts_1222.py` → Blockbench で手直し。正本と点は `hearts_score_1215.md` の末尾、比べは `hearts_before_after_1222.png`）。
 - 12/22 ゲーム内の確かめ（コミット済み）: 心臓 12 体は崩れなし（`docs/review/heart_pet_up/hearts_ingame_1222.png`）。直した敵 21 体と王・領主 8 体の技も前へ出ている（`docs/review/anim_1222/ingame.png`、台本 `tools/shots/look_1222.txt`・`look_1222b.txt`）。潮の番人（`shore_warden`）の銛が 12/04 から抜けていたので作って持たせた（`tools/models/mob/shwd_harpoon_1222.py` → Blockbench。受け口の支点は拳の中心へ移した）。
