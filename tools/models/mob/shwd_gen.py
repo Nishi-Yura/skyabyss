@@ -5,7 +5,7 @@
   python -I tools/models/mob/shwd_gen.py bb <案> <出力.bbmodel>
 モチーフ（shore_warden_final.py）: 沈んだ塩の蔵の主（名づき）。珊瑚憑きの変種で、銛を突き（thrust）、満ち潮の輪で床を水に沈める（ring）。
 座標は geo のまま: 前は +Z（root が Y に 180° 回る）、左（arm_l）は +X。右の前腕（骨 forearm_r）は休みで前へ 70° 上がる。
-ここでは回す前の形（垂れた前腕）で組む。受け口 socket_main に銛の別メッシュが付く（銛はここで作らない）。
+ここでは回す前の形（垂れた前腕）で組む。受け口 socket_main の銛は shwd_harpoon_1222.py（取り込みで別のメッシュに分かれる）。
 形: まっすぐ立つ太い胴の番人。頭は高い巻貝の兜（螺旋の段が後ろへ上がる。口の暗い覗きに小さな目）・兜の両脇から枝分かれする赤い珊瑚の角
 （左が大きく右が小さい）・左肩に大きな二枚貝の肩当て（右は藤壺の小さな肩）・胸に帆立の板・だらりと長い左手（珊瑚の指）・右手は銛を握る拳・
 腰布・背の後ろに浮く潮の輪（貝と真珠が 8 つ、体に付かない）。
@@ -29,6 +29,8 @@ ROOT = Path(__file__).resolve().parents[3]
 SKEL = json.loads((ROOT / 'tools/sources/shore_warden_mesh/skeleton_1204.json').read_text(encoding='utf-8'))
 VIEW_C = (0, 27, 0)
 PICK_V = 'C'
+# 敵の武器（受け口の骨の形）は体と別のメッシュにする（lordmesh install → install_lowpoly.py --split。LowPolyGeoRenderer の OwnWeaponLayer が描く）
+SPLIT = ('socket_main',)
 STAGE = 0
 UX = np.array((1.0, 0.0, 0.0))
 UY = np.array((0.0, 1.0, 0.0))

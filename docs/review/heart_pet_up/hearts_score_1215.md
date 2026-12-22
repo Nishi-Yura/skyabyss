@@ -32,7 +32,7 @@
 
 正本の並び（`lordmesh.py make` に渡す順）: 余燼 段 2 `ember2_hand2,ember2_smalls_hand1,ember2_melt_hand1,ember2_front_hand1,ember2_front3_hand2`（作業 `ember_work/w2h`）。潮殻 `tide1_hand4,tide1_smalls_hand2,tide1_front_hand1,tide1_horns_hand1`（o1h）・`tide2_hand8,tide2_smalls_hand2,tide2_front_hand1,tide2_horns_hand1`（o2h）・`tide3_hand7,tide3_smalls_hand2,tide3_front_hand1,tide3_horns_gen`（o3h）。mesh_audit は 4 つとも 0。
 
-## 3 巡目のあと（12/22。下絵 `hearts_before_after_1222.png` で見た仮の点。ゲーム内の絵ではまだ見ていない）
+## 3 巡目のあと（12/22。下絵 `hearts_before_after_1222.png` と、ゲーム内 `hearts_ingame_1222.png` で見た点）
 
 | 体 | 段 1 | 段 2 | 段 3 | 足した形／まだ 9 に届かない所 |
 |---|---|---|---|---|

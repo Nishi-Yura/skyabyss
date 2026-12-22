@@ -81,8 +81,10 @@ SPEC = {
         "wave": dict(warp=[(0, 0), (.69, .35), (.73, .5), (.80, .6), (1.03, .7), (1.4, 1.4)],
                      arm_r="0:0 .12:12 .42:-150o .54:-164 .6:-168l .7:-52i .78:-40 .98:-46 1.4:0"),
     },
-    "shore_warden": {"ring": dict(warp=[(0, 0), (1.15, 1.02), (1.23, 1.1), (1.30, 1.2), (1.70, 1.68), (2.1, 2.1)], inv="arm_r,arm_l,forearm_r,forearm_l,body,head,leg_r,leg_l"),
-                     "thrust": dict(warp=[(0, 0), (1.10, 1.0), (1.20, 1.1), (1.9, 1.9)], inv="body,head,leg_r,leg_l")},
+    "shore_warden": {"ring": dict(warp=[(0, 0), (1.15, 1.02), (1.23, 1.1), (1.30, 1.2), (1.70, 1.68), (2.1, 2.1)], inv="arm_r,arm_l,forearm_r,forearm_l,body,head,leg_r,leg_l",
+                                  socket_main="0:0 .44:-133 1.08:-133 1.2:-180 1.3:-208 1.7:-212 2.1:0"),
+                     "thrust": dict(warp=[(0, 0), (1.10, 1.0), (1.20, 1.1), (1.9, 1.9)], inv="body,head,leg_r,leg_l",
+                                    socket_main="0:0 .3:-52 .98:-54 1.1:-114 1.15:-69l 1.2:-75 1.35:-36 1.6:-15 1.9:0")},
     "ash_striker": {"slam": dict(inv="arm_r,arm_l,hammer,body,head")},
     "net_caster": {"cast": dict(inv="arm_r,arm_l,body,head"), "strike": dict(inv="arm_r,arm_l,body"),
                    "notice": dict(inv="arm_r,arm_l"), "fidget": dict(inv="arm_r,arm_l")},
@@ -200,7 +202,7 @@ def edit(a, spec):
                 on_x(bones[n]["rotation"], lambda t, x: max(lo, min(hi, x)))
         elif b not in ("warp", "len"):
             n, _, c = b.partition("@")
-            assert n in bones or n in ("hammer", "sword", "staff"), n
+            assert n in bones or n in ("hammer", "sword", "staff", "socket_main"), n
             bones.setdefault(n, {})["position" if c else "rotation"] = keys(ch)
 
 

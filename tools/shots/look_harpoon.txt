@@ -1,0 +1,81 @@
+# 潮の番人の銛（12/22）: 立ち姿・突き・満ち潮の輪
+world look_harpoon flat
+size 1280 720
+timeout 3000
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -57 17.5 180 2
+waitchunks 300
+wait 100
+camera 0.5 -58 6.5 180 0
+wait 3
+cmd summon skyabyss:shore_warden 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 40
+cmd skyabyss cinematic stop
+wait 5
+shot front
+camera -5.0 -58.2 1.0 -90 0
+wait 5
+shot right
+camera 0.5 -58 -5.5 0 0
+wait 5
+shot back
+camera -3.6 -58 4.8 -138 2
+wait 5
+shot quarter
+camera -6.2 -58.0 1.6 -90 0
+wait 5
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 14
+shot thrust_070
+wait 32
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 20
+shot thrust_100
+wait 26
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 22
+shot thrust_110
+wait 24
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 25
+shot thrust_125
+wait 21
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 30
+shot thrust_150
+wait 16
+cmd skyabyss dev anim @e[tag=anim] ring
+wait 16
+shot ring_080
+wait 34
+cmd skyabyss dev anim @e[tag=anim] ring
+wait 22
+shot ring_110
+wait 28
+cmd skyabyss dev anim @e[tag=anim] ring
+wait 24
+shot ring_120
+wait 26
+cmd skyabyss dev anim @e[tag=anim] ring
+wait 28
+shot ring_140
+wait 22
+cmd skyabyss dev anim @e[tag=anim] ring
+wait 34
+shot ring_170
+wait 16
+cmd time set midnight
+camera -3.6 -58 4.8 -138 2
+wait 20
+shot night

@@ -537,6 +537,7 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 - 検査 3 本（どれも 1 分以内）: `python -X utf8 tools/audit/check_anim_loops.py [--fix]`（輪の終わりと始まりの跳び・ずらした鍵の途切れ）、`check_anim_jitter.py [--list]`（がくつき・回転の巻き戻し）、`check_strike_time.py`（ダメージの時刻と振りの速い所のずれ。光線・待機・出し直す技は数に出てよい）。
 - 絵で見る: `python -X utf8 tools/sheets/anim_preview.py <出力.png> <敵>:<動き[@当たりの秒],…> … [--size 170] [--frames 8] [--view 80]`（80 = 真横、右が前。赤い字は地面に沈んだ量）。
 - 直しの正本は `tools/gen/anim/swing_front.py` の `SPEC`（引数なしで全部。土台は `BASE` の版なので何度流しても同じ）。腕の x は、geo の `root` が `[0,180,0]` の体だけ + が前・上、それ以外は - が前・上（体・頭の前かがみは +）。
+- ゲーム内で撮るとき: 雲の敵（`CloudMob`）は高さ 20 より下で消えるので高い台に置く。王・領主は `dev anim` では動かず `skyabyss abyss bossdo <技> 30` → `strike_<技>`。武器は右手の側（カメラを -X、向き -90）から見る。
 - `bbpass.py done … --dropped <箱の名前,…>`: Blockbench で消した箱を取り込みで消してよいと伝える。
 
 ## 武器の動き (`tools/gen/items/gen_weapon_moves.py`・`tools/sheets/weapon_moves_sheet.py`)

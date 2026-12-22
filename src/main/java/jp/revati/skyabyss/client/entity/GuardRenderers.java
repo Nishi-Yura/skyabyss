@@ -53,11 +53,11 @@ public final class GuardRenderers {
         event.registerEntityRenderer(ModEntities.SPINE_HARE.get(), ctx -> noTilt(ctx, "spine_hare"));
         event.registerEntityRenderer(ModEntities.BONE_HAULER.get(), ctx -> noTilt(ctx, "bone_hauler"));
         event.registerEntityRenderer(ModEntities.ELDER_SENTRY.get(), ctx -> noTilt(ctx, "elder_sentry"));
-        // 二章の地上の敵 (P12)。潮の番人の銛は別メッシュ (受け口 socket_main)
+        // 二章の地上の敵 (P12)
         event.registerEntityRenderer(ModEntities.TIDEPOOL_CLAM.get(), ctx -> noTilt(ctx, "tidepool_clam"));
         event.registerEntityRenderer(ModEntities.SAND_BURROWER.get(), ctx -> noTilt(ctx, "sand_burrower"));
         event.registerEntityRenderer(ModEntities.DRIFT_HERMIT.get(), ctx -> noTilt(ctx, "drift_hermit"));
-        // 銛は箱の模型の socket_main の骨に組み込み済み（12/02。前の別メッシュは tools/sources/lowpoly_retired/shore_harpoon/）
+        // 銛は体と別のメッシュ lowpoly/shore_warden__socket_main.json (12/22。OwnWeaponLayer が描く。元は tools/models/mob/shwd_harpoon_1222.py)
         event.registerEntityRenderer(ModEntities.SHORE_WARDEN.get(), ctx -> noTilt(ctx, "shore_warden"));
         // 大陸の新しい敵 (docs/design/44)
         event.registerEntityRenderer(ModEntities.BANDIT.get(), ctx -> noTilt(ctx, "bandit"));

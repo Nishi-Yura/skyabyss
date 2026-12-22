@@ -1,0 +1,558 @@
+# 直した敵の動きの実機の確かめ 2（12/22）。右手の側から。溜め W・当たり C・振り抜き F は 1 枚ずつ技を出し直す。王・領主は bossdo
+world look_1222b flat
+size 1280 720
+timeout 3000
+render 8
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -57 17.5 180 2
+waitchunks 300
+wait 100
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss lord_salt 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo charge 30
+wait 26
+shot b_lord_salt_charge_W
+wait 4
+cmd skyabyss abyss bossdo strike_charge
+wait 3
+shot b_lord_salt_charge_C
+wait 6
+shot b_lord_salt_charge_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss lord_salt 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo slam 30
+wait 26
+shot b_lord_salt_slam_W
+wait 4
+cmd skyabyss abyss bossdo strike_slam
+wait 3
+shot b_lord_salt_slam_C
+wait 6
+shot b_lord_salt_slam_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss lord_rib 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo slam 30
+wait 26
+shot b_lord_rib_slam_W
+wait 4
+cmd skyabyss abyss bossdo strike_slam
+wait 3
+shot b_lord_rib_slam_C
+wait 6
+shot b_lord_rib_slam_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss lord_storm 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo sweep 30
+wait 26
+shot b_lord_storm_sweep_W
+wait 4
+cmd skyabyss abyss bossdo strike_sweep
+wait 3
+shot b_lord_storm_sweep_C
+wait 6
+shot b_lord_storm_sweep_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss king_bone 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo slam 30
+wait 26
+shot b_king_bone_slam_W
+wait 4
+cmd skyabyss abyss bossdo strike_slam
+wait 3
+shot b_king_bone_slam_C
+wait 6
+shot b_king_bone_slam_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss king_bone 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo sweep 30
+wait 26
+shot b_king_bone_sweep_W
+wait 4
+cmd skyabyss abyss bossdo strike_sweep
+wait 3
+shot b_king_bone_sweep_C
+wait 6
+shot b_king_bone_sweep_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss king_ash 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo sweep 30
+wait 26
+shot b_king_ash_sweep_W
+wait 4
+cmd skyabyss abyss bossdo strike_sweep
+wait 3
+shot b_king_ash_sweep_C
+wait 6
+shot b_king_ash_sweep_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss king_salt 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo bolts 30
+wait 26
+shot b_king_salt_bolts_W
+wait 4
+cmd skyabyss abyss bossdo strike_bolts
+wait 3
+shot b_king_salt_bolts_C
+wait 6
+shot b_king_salt_bolts_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss king_storm 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo charge 30
+wait 26
+shot b_king_storm_charge_W
+wait 4
+cmd skyabyss abyss bossdo strike_charge
+wait 3
+shot b_king_storm_charge_C
+wait 6
+shot b_king_storm_charge_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera 0.5 -59 12.5 180 -6
+wait 2
+cmd skyabyss abyss boss king_shadow 0 - 40 9
+wait 5
+camera -11 -57 0.5 -90 0
+wait 18
+cmd skyabyss abyss bossdo slam 30
+wait 26
+shot b_king_shadow_slam_W
+wait 4
+cmd skyabyss abyss bossdo strike_slam
+wait 3
+shot b_king_shadow_slam_C
+wait 6
+shot b_king_shadow_slam_F
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -3.1 -58.9 1.0 -90 2
+wait 3
+cmd summon skyabyss:bandit 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] swing
+wait 10
+shot m_bandit_swing_W
+wait 26
+cmd skyabyss dev anim @e[tag=anim] swing
+wait 15
+shot m_bandit_swing_C
+wait 21
+cmd skyabyss dev anim @e[tag=anim] swing
+wait 19
+shot m_bandit_swing_F
+wait 17
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -4.5 -58.6 1.0 -90 2
+wait 3
+cmd summon skyabyss:elder_thrall 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] wave
+wait 14
+shot m_elder_thrall_wave_W
+wait 21
+cmd skyabyss dev anim @e[tag=anim] wave
+wait 21
+shot m_elder_thrall_wave_C
+wait 14
+cmd skyabyss dev anim @e[tag=anim] wave
+wait 24
+shot m_elder_thrall_wave_F
+wait 11
+cmd skyabyss dev anim @e[tag=anim] crack
+wait 21
+shot m_elder_thrall_crack_W
+wait 27
+cmd skyabyss dev anim @e[tag=anim] crack
+wait 31
+shot m_elder_thrall_crack_C
+wait 17
+cmd skyabyss dev anim @e[tag=anim] crack
+wait 34
+shot m_elder_thrall_crack_F
+wait 14
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -3.1 -58.9 1.0 -90 2
+wait 3
+cmd summon skyabyss:bolt_slinger 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] throw
+wait 11
+shot m_bolt_slinger_throw_W
+wait 21
+cmd skyabyss dev anim @e[tag=anim] throw
+wait 17
+shot m_bolt_slinger_throw_C
+wait 15
+cmd skyabyss dev anim @e[tag=anim] throw
+wait 20
+shot m_bolt_slinger_throw_F
+wait 12
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -5.5 -58.2 1.0 -90 2
+wait 3
+cmd summon skyabyss:waning_blade 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] slash
+wait 13
+shot m_waning_blade_slash_W
+wait 23
+cmd skyabyss dev anim @e[tag=anim] slash
+wait 19
+shot m_waning_blade_slash_C
+wait 17
+cmd skyabyss dev anim @e[tag=anim] slash
+wait 23
+shot m_waning_blade_slash_F
+wait 13
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 14
+shot m_waning_blade_thrust_W
+wait 30
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 21
+shot m_waning_blade_thrust_C
+wait 23
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 24
+shot m_waning_blade_thrust_F
+wait 20
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -6.0 -58.2 1.0 -90 2
+wait 3
+cmd summon skyabyss:pit_foreman 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 11
+shot m_pit_foreman_sweep_W
+wait 24
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 17
+shot m_pit_foreman_sweep_C
+wait 18
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 21
+shot m_pit_foreman_sweep_F
+wait 14
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -4.5 -58.6 1.0 -90 2
+wait 3
+cmd summon skyabyss:elder_sentinel 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 6
+shot m_elder_sentinel_attack_W
+wait 16
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 10
+shot m_elder_sentinel_attack_C
+wait 12
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 13
+shot m_elder_sentinel_attack_F
+wait 9
+cmd skyabyss dev anim @e[tag=anim] stomp
+wait 14
+shot m_elder_sentinel_stomp_W
+wait 21
+cmd skyabyss dev anim @e[tag=anim] stomp
+wait 21
+shot m_elder_sentinel_stomp_C
+wait 14
+cmd skyabyss dev anim @e[tag=anim] stomp
+wait 24
+shot m_elder_sentinel_stomp_F
+wait 11
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -4.5 -58.6 1.0 -90 2
+wait 3
+cmd summon skyabyss:elder_sentry 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 13
+shot m_elder_sentry_attack_W
+wait 25
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 19
+shot m_elder_sentry_attack_C
+wait 19
+cmd skyabyss dev anim @e[tag=anim] attack
+wait 22
+shot m_elder_sentry_attack_F
+wait 16
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -3.5 -59 1.0 -90 2
+wait 3
+cmd summon skyabyss:nameless_shape 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] shoot
+wait 14
+shot m_nameless_shape_shoot_W
+wait 23
+cmd skyabyss dev anim @e[tag=anim] shoot
+wait 21
+shot m_nameless_shape_shoot_C
+wait 16
+cmd skyabyss dev anim @e[tag=anim] shoot
+wait 24
+shot m_nameless_shape_shoot_F
+wait 13
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -4.5 -58.6 1.0 -90 2
+wait 3
+cmd summon skyabyss:shore_warden 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 16
+shot m_shore_warden_thrust_W
+wait 30
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 24
+shot m_shore_warden_thrust_C
+wait 22
+cmd skyabyss dev anim @e[tag=anim] thrust
+wait 27
+shot m_shore_warden_thrust_F
+wait 19
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -4.5 -58.6 1.0 -90 2
+wait 3
+cmd summon skyabyss:shadow_stitcher 0.5 -60 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+cmd setblock 0 -59 3 minecraft:light[level=15]
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] reach
+wait 11
+shot m_shadow_stitcher_reach_W
+wait 23
+cmd skyabyss dev anim @e[tag=anim] reach
+wait 16
+shot m_shadow_stitcher_reach_C
+wait 18
+cmd skyabyss dev anim @e[tag=anim] reach
+wait 20
+shot m_shadow_stitcher_reach_F
+wait 14
+cmd fill -12 39 -12 12 39 12 minecraft:grass_block
+wait 5
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -6.0 42 1.0 -90 2
+wait 3
+cmd summon skyabyss:rewinder 0.5 40 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 13
+shot m_rewinder_sweep_W
+wait 23
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 19
+shot m_rewinder_sweep_C
+wait 17
+cmd skyabyss dev anim @e[tag=anim] sweep
+wait 22
+shot m_rewinder_sweep_F
+wait 14
+cmd skyabyss dev anim @e[tag=anim] slam
+wait 17
+shot m_rewinder_slam_W
+wait 31
+cmd skyabyss dev anim @e[tag=anim] slam
+wait 25
+shot m_rewinder_slam_C
+wait 23
+cmd skyabyss dev anim @e[tag=anim] slam
+wait 28
+shot m_rewinder_slam_F
+wait 20
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -4.5 41.4 1.0 -90 2
+wait 3
+cmd summon skyabyss:ash_striker 0.5 40 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] slam
+wait 12
+shot m_ash_striker_slam_W
+wait 24
+cmd skyabyss dev anim @e[tag=anim] slam
+wait 18
+shot m_ash_striker_slam_C
+wait 18
+cmd skyabyss dev anim @e[tag=anim] slam
+wait 21
+shot m_ash_striker_slam_F
+wait 15
+cmd tp @e[type=!minecraft:player] 0 -300 0
+cmd kill @e[type=!minecraft:player]
+wait 5
+cmd time set noon
+camera -3.7 41.2 1.0 -90 2
+wait 3
+cmd summon skyabyss:net_caster 0.5 40 0.5 {Rotation:[0f,0f],NoAI:1b,PersistenceRequired:1b,Tags:["anim"]}
+wait 30
+cmd skyabyss cinematic stop
+wait 5
+cmd skyabyss dev anim @e[tag=anim] cast
+wait 12
+shot m_net_caster_cast_W
+wait 24
+cmd skyabyss dev anim @e[tag=anim] cast
+wait 18
+shot m_net_caster_cast_C
+wait 18
+cmd skyabyss dev anim @e[tag=anim] cast
+wait 21
+shot m_net_caster_cast_F
+wait 15
+cmd skyabyss dev anim @e[tag=anim] strike
+wait 7
+shot m_net_caster_strike_W
+wait 17
+cmd skyabyss dev anim @e[tag=anim] strike
+wait 10
+shot m_net_caster_strike_C
+wait 14
+cmd skyabyss dev anim @e[tag=anim] strike
+wait 14
+shot m_net_caster_strike_F
+wait 10
