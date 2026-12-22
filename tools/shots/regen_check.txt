@@ -17,7 +17,7 @@ cmd gamemode spectator
 hud off
 chat clear
 # 都 (作り直したら建て直す)
-cmd skyabyss dev opening at shelter 0 0 0 4 180 5
+cmd skyabyss dev opening at shelter 0 0 70 175 180 24
 waitchunks 600
 wait 600
 shot r01_capital_plaza
@@ -31,6 +31,11 @@ cmd tp @s -120 150 -650 180 55
 waitchunks 400
 wait 1500
 shot r03_whale_gate_air
+# 鯨見の北の門 (町が建ち直った後)
+cmd tp @s -120 126 -850 0 28
+waitchunks 600
+wait 200
+shot r04_whale_north_gate
 cmd skyabyss admin version
 wait 20
 echo done

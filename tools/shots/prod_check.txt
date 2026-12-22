@@ -1,6 +1,7 @@
 # 本番の jar の確かめ (docs/release.md の 2): 本番のクライアント (tools/dev/prod_client.py) で一人遊びの大陸の世界を作り、
 # はじまりの流れ・HUD・地図・肩越しを撮る。開発用のコマンドは使わない (本番では隠れる)
-world prodcheck continent
+# 名前が opening で始まらないと、撮影では始まりの島の野営地を建てない (opening/site/SiteBuilds)
+world opening_prodcheck continent
 size 1600 900
 timeout 1200
 guiscale 2

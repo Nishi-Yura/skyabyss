@@ -28,7 +28,8 @@ public final class MountSelfTest {
 
     public static List<SelfTestRunner.Step> steps() {
         return List.of(SelfTestRunner.Step.once("mount (load)", MountSelfTest::load),
-                SelfTestRunner.Step.once("mount", 40, MountSelfTest::run));
+                SelfTestRunner.Step.once("mount", 40, MountSelfTest::run),
+                SelfTestRunner.Step.once("mount (unload)", MountSelfTest::unload));
     }
 
     private static BlockPos base(ServerLevel level) {
@@ -43,6 +44,16 @@ public final class MountSelfTest {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 level.setChunkForced((b.getX() >> 4) + dx, (b.getZ() >> 4) + dz, true);
+            }
+        }
+    }
+
+    private static void unload(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        BlockPos b = base(level);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                SelfTestRunner.unforce(level, (b.getX() >> 4) + dx, (b.getZ() >> 4) + dz);
             }
         }
     }
