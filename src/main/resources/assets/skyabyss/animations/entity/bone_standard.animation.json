@@ -3,7 +3,7 @@
  "animations": {
   "animation.bone_standard.idle": {
    "loop": true,
-   "animation_length": 3.0,
+   "animation_length": 36.0,
    "bones": {
     "body": {
      "rotation": [
@@ -63,7 +63,7 @@
   },
   "animation.bone_standard.walk": {
    "loop": true,
-   "animation_length": 1.15,
+   "animation_length": 23.0,
    "bones": {
     "leg_l": {
      "rotation": [
@@ -121,7 +121,7 @@
     },
     "left_forearm": {
      "rotation": [
-      "-6 + math.sin(query.anim_time * 313.043) * 4.0",
+      "-6 + math.sin(query.anim_time * 313.043478) * 4.0",
       "0",
       "0"
      ]

@@ -44,7 +44,7 @@
   },
   "animation.storyteller.walk": {
    "loop": true,
-   "animation_length": 1.2,
+   "animation_length": 6.0,
    "bones": {
     "legL": {
      "rotation": [

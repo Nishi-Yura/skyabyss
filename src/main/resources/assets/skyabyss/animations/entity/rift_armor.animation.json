@@ -3,7 +3,7 @@
  "animations": {
   "animation.rift_armor.idle": {
    "loop": true,
-   "animation_length": 5.0,
+   "animation_length": 180.0,
    "bones": {
     "chest": {
      "rotation": [

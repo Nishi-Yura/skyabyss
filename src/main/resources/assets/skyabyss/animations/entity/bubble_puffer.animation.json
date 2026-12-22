@@ -820,7 +820,7 @@
    "loop": "hold_on_last_frame"
   },
   "animation.bubble_puffer.inflated": {
-   "animation_length": 1.0,
+   "animation_length": 2.0,
    "bones": {
     "body": {
      "scale": [

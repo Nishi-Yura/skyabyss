@@ -4,7 +4,7 @@
 
   python -I bbpass.py prep <id> <work>   → <work>/<id>.geo.json (箱) と <id>_tex.png、メッシュがあれば <id>_mesh.json を書き、
                                             Blockbench で打つ手順を出す
-  python -I bbpass.py done <id> <work> [--edited]  → <work>/out_<id>.bbmodel (Blockbench の書き出し) の箱に名前と UV を戻し、
+  python -I bbpass.py done <id> <work> [--edited] [--dropped <取り除いた箱の名,…>]  → <work>/out_<id>.bbmodel (Blockbench の書き出し) の箱に名前と UV を戻し、
                                             元の模型と形・絵が同じか確かめてから取り込む (違えば止まる)
 
 Blockbench (MCP) の手順: create_project(free) → from_geo_json(<id>.geo.json の絶対パス) → メッシュがあれば place_mesh(<id>_mesh.json の中身)
@@ -78,6 +78,10 @@ else:
             fc['texture'] = 0
     if ADDED:
         print('足した箱', [e['name'] for e in ADDED])
+    # --dropped <名,名>: Blockbench で取り除いた箱
+    DROP = sys.argv[sys.argv.index('--dropped') + 1].split(',') if '--dropped' in sys.argv else []
+    assert set(DROP) <= {o['name'] for o in OC}, DROP
+    OC = [o for o in OC if o['name'] not in DROP]
     assert len(OC) == len(NC), f'cubes {len(OC)} -> {len(NC)}'
     assert sorted(OM) == sorted(NM), 'mesh names'
 
@@ -98,7 +102,8 @@ else:
         for fn, fc in o['faces'].items():
             e['faces'][fn]['uv'] = fc['uv']
             e['faces'][fn]['texture'] = 0   # the project has the one texture made in Blockbench (create_texture); faces point at it
-    ALLOW = '--edited' in sys.argv   # Blockbench の中で形を直した (箱の対応はいちばん近い箱で取る。取り込みの形の比べはしない)
+    assert not DROP or '--edited' in sys.argv or worst < 0.05, '残りの箱が元と合わない (取り除いた箱が違う)'
+    ALLOW = '--edited' in sys.argv or bool(DROP)   # Blockbench の中で形を直した (箱の対応はいちばん近い箱で取る。取り込みの形の比べはしない)
     assert ALLOW or worst < 0.05, f'a cube moved by {worst}'
     # --rebuilt <名>: その部品は組み直した (頂点の対応を取らず、元の UV の範囲 (1 色の帯など) の四隅を面ごとに貼る)
     REBUILT = sys.argv[sys.argv.index('--rebuilt') + 1].split(',') if '--rebuilt' in sys.argv else []

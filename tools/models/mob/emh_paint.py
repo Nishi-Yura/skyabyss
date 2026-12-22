@@ -101,6 +101,11 @@ def painter_for(pal, stage=None):
             col[rim] = ramp[np.clip(lv[rim] + 1, 0, top)]
             # 割れ目の熱: 内の半径の近く（板の側面の根）は光る。段 2 の垂れる板は外まで熱い
             hot = r < RI + (0.9 if stage == 1 else 1.6)
+            if nm.startswith(('frame', 'fnode')):   # 落ちた板の焦げた枠: 光る芯の上の暗い格子。面取りの縁だけ明るい
+                hot = np.zeros(k, bool)
+                lv = np.clip(lv - (n[:, 1] < -0.2), 0, top)
+                col = ramp[lv]
+                col[(d < 0.2) & (n @ L > 0.1)] = ramp[top]
             col[hot] = gl[np.where(r[hot] < RI + 0.2, 1, 0)]
             glow[hot] = True
         elif mat == 'as':

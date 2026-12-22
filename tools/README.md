@@ -532,6 +532,13 @@ python tools/gen/sound/gen_cinematic_voice.py --review                     # 3 �
 
 日本語・英語の画面・HUD の文を、字体の幅の表で箱 (幅・行数) と照らす。GUI 倍率 2・3・4 (1920x1080 の窓)。箱の登録簿 `BOXES` は画面のコードから写した値なので、画面の寸法を変えたらここも直す。知らせ (`Notice.*`) は Java のソースから経路を拾って、字幕 3 行・中央 2 行・札 3 行・アクションバー 1 行などに照らす。失敗が 1 件でもあれば終了コード 1。引数の `%s` は 2 字、名前が入る箇所は余裕を見て箱を決めてある。
 
+## 敵の動きの検査と直し (12/22)
+
+- 検査 3 本（どれも 1 分以内）: `python -X utf8 tools/audit/check_anim_loops.py [--fix]`（輪の終わりと始まりの跳び・ずらした鍵の途切れ）、`check_anim_jitter.py [--list]`（がくつき・回転の巻き戻し）、`check_strike_time.py`（ダメージの時刻と振りの速い所のずれ。光線・待機・出し直す技は数に出てよい）。
+- 絵で見る: `python -X utf8 tools/sheets/anim_preview.py <出力.png> <敵>:<動き[@当たりの秒],…> … [--size 170] [--frames 8] [--view 80]`（80 = 真横、右が前。赤い字は地面に沈んだ量）。
+- 直しの正本は `tools/gen/anim/swing_front.py` の `SPEC`（引数なしで全部。土台は `BASE` の版なので何度流しても同じ）。腕の x は、geo の `root` が `[0,180,0]` の体だけ + が前・上、それ以外は - が前・上（体・頭の前かがみは +）。
+- `bbpass.py done … --dropped <箱の名前,…>`: Blockbench で消した箱を取り込みで消してよいと伝える。
+
 ## 武器の動き (`tools/gen/items/gen_weapon_moves.py`・`tools/sheets/weapon_moves_sheet.py`)
 
 - 武器ごとの動き (構え・連撃の各段のキーフレーム・当たる瞬間・ヒットストップ・画面の揺れ・軌跡・点検) は `src/main/resources/assets/skyabyss/weapon_moves/<品の id>.json`。**正は `tools/gen/items/gen_weapon_moves.py`** (直して `python tools/gen/items/gen_weapon_moves.py` で書き出す)。ゲームの読み込みは `weapon/MoveSet.java`、サーバーの「当たる tick」は `weapon/WeaponStrikes.java`

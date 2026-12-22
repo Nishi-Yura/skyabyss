@@ -251,7 +251,7 @@
   },
   "animation.storm_ram.walk": {
    "loop": true,
-   "animation_length": 0.8,
+   "animation_length": 1.0,
    "bones": {
     "body": {
      "rotation": [

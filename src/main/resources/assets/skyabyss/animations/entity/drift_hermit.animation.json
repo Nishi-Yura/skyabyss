@@ -209,7 +209,7 @@
   },
   "animation.drift_hermit.walk": {
    "loop": true,
-   "animation_length": 0.5,
+   "animation_length": 1.0,
    "bones": {
     "body": {
      "position": [

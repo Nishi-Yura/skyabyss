@@ -116,15 +116,31 @@
     },
     "antennae": {
      "rotation": {
-      "0.10": {
+      "0.0000": {
+       "vector": [
+        3.0,
+        0.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "0.0500": {
+       "vector": [
+        5.196,
+        0.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "0.1000": {
        "vector": [
         6.0,
         0.0,
         0.0
        ],
-       "easing": "easeInOutSine"
+       "easing": "linear"
       },
-      "0.40": {
+      "0.4000": {
        "vector": [
         -6.0,
         0.0,
@@ -132,13 +148,37 @@
        ],
        "easing": "easeInOutSine"
       },
-      "0.70": {
+      "0.4500": {
        "vector": [
-        6.0,
+        -5.196,
         0.0,
         0.0
        ],
-       "easing": "easeInOutSine"
+       "easing": "linear"
+      },
+      "0.5000": {
+       "vector": [
+        -3.0,
+        0.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "0.5500": {
+       "vector": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "0.6000": {
+       "vector": [
+        3.0,
+        0.0,
+        0.0
+       ],
+       "easing": "linear"
       }
      }
     }

@@ -3,7 +3,7 @@
  "animations": {
   "animation.lamp_eye.idle": {
    "loop": true,
-   "animation_length": 8.0,
+   "animation_length": 180.0,
    "bones": {
     "cage": {
      "rotation": [
@@ -28,7 +28,7 @@
   },
   "animation.lamp_eye.walk": {
    "loop": true,
-   "animation_length": 4.0,
+   "animation_length": 18.0,
    "bones": {
     "cage": {
      "rotation": [

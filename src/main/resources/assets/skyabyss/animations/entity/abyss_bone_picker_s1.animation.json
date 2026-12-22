@@ -3,7 +3,7 @@
  "animations": {
   "animation.bone_picker.idle": {
    "loop": true,
-   "animation_length": 2.4,
+   "animation_length": 4.8,
    "bones": {
     "body": {
      "rotation": [

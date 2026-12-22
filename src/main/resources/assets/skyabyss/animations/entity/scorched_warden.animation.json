@@ -2,7 +2,7 @@
  "format_version": "1.8.0",
  "animations": {
   "animation.scorched_warden.idle": {
-   "animation_length": 4.0,
+   "animation_length": 360.0,
    "bones": {
     "body": {
      "rotation": [
@@ -64,32 +64,32 @@
    "loop": true
   },
   "animation.scorched_warden.walk": {
-   "animation_length": 1.1,
+   "animation_length": 3960.0,
    "bones": {
     "leg_r": {
      "rotation": [
-      "-(24 * math.sin(327 * query.anim_time + 0))",
+      "-(24 * math.sin(327.272727 * query.anim_time + 0))",
       "0",
       "0"
      ]
     },
     "leg_l": {
      "rotation": [
-      "-(-24 * math.sin(327 * query.anim_time + 0))",
+      "-(-24 * math.sin(327.272727 * query.anim_time + 0))",
       "0",
       "0"
      ]
     },
     "arm_l": {
      "rotation": [
-      "-(-18 * math.sin(327 * query.anim_time + 0))",
+      "-(-18 * math.sin(327.272727 * query.anim_time + 0))",
       "0",
       "0"
      ]
     },
     "arm_r": {
      "rotation": [
-      "-(6 * math.sin(327 * query.anim_time + 180))",
+      "-(6 * math.sin(327.272727 * query.anim_time + 180))",
       "0",
       "0"
      ]
@@ -97,25 +97,25 @@
     "body": {
      "rotation": [
       "-(3)",
-      "3 * math.sin(327 * query.anim_time + 0)",
+      "3 * math.sin(327.272727 * query.anim_time + 0)",
       "0"
      ],
      "position": [
       "0",
-      "0.4 * math.abs(math.sin(327 * query.anim_time))",
+      "0.4 * math.abs(math.sin(327.272727 * query.anim_time))",
       "0"
      ]
     },
     "cloak_r": {
      "rotation": [
-      "-(-6 * math.sin(327 * query.anim_time + 0))",
+      "-(-6 * math.sin(327.272727 * query.anim_time + 0))",
       "0",
       "-(-4)"
      ]
     },
     "cloak_l": {
      "rotation": [
-      "-(6 * math.sin(327 * query.anim_time + 0))",
+      "-(6 * math.sin(327.272727 * query.anim_time + 0))",
       "0",
       "-(4)"
      ]
@@ -136,7 +136,7 @@
     },
     "forearm_l": {
      "rotation": [
-      "-6 + math.sin(query.anim_time * 327.273) * 4.0",
+      "-6 + math.sin(query.anim_time * 327.272727) * 4.0",
       "0",
       "0"
      ]
@@ -1415,7 +1415,7 @@
    "loop": "hold_on_last_frame"
   },
   "animation.scorched_warden.dive": {
-   "animation_length": 0.4,
+   "animation_length": 360.0,
    "bones": {
     "body": {
      "rotation": [
@@ -1498,7 +1498,7 @@
    "loop": true
   },
   "animation.scorched_warden.stunned": {
-   "animation_length": 1.5,
+   "animation_length": 360.0,
    "bones": {
     "body": {
      "rotation": [

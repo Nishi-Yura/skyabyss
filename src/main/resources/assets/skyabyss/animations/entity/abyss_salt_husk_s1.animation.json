@@ -56,7 +56,7 @@
   },
   "animation.salt_husk.walk": {
    "loop": true,
-   "animation_length": 1.2,
+   "animation_length": 2.4,
    "bones": {
     "leg_l": {
      "rotation": [

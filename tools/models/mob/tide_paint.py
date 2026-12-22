@@ -157,6 +157,17 @@ def painter_for(pal, stage=None):
                 col[crack] = gl[0]
                 col[off < 0.17] = gl[2]
             glow[crack] = True
+        elif mat == 'sh' and nm.startswith('calyx'):
+            # 芯を抱く殻の萼: 下を向く面なので一段明るく取り、付け根は珊瑚の赤へ沈む。成長の筋は高さの線
+            lv = _lv(n, len(ramp), 0.3)
+            col = ramp[np.clip(lv, 1, top)]
+            y0, y1 = p.V[:, 1].min(), p.V[:, 1].max()
+            t = (X[:, 1] - y0) / (y1 - y0)
+            line = np.abs((t * 5.0) % 1.0 - 0.5) > 0.42
+            col[line] = ramp[np.clip(lv[line] - 1, 0, top)]
+            col[d < 0.25] = ramp[top]
+            root = t < 0.16
+            col[root] = np.array(pal['co'])[np.clip(lv[root] - 1, 0, 3)]
         elif mat == 'sh':
             rel = _rel(p, X)   # 節の中の 0〜1（割れて外れた欠片でも段 1 の同じ節と同じ絵）
             seed = float(sum(map(ord, nm)))

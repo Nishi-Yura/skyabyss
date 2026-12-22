@@ -3,7 +3,7 @@
  "animations": {
   "animation.light_swarm.idle": {
    "loop": true,
-   "animation_length": 6.0,
+   "animation_length": 72.0,
    "bones": {
     "ring_f": {
      "rotation": [
@@ -42,7 +42,7 @@
   },
   "animation.light_swarm.walk": {
    "loop": true,
-   "animation_length": 3.0,
+   "animation_length": 36.0,
    "bones": {
     "ring_f": {
      "rotation": [

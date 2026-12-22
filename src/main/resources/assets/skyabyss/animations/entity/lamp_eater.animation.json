@@ -3,7 +3,7 @@
  "animations": {
   "animation.lamp_eater.idle": {
    "loop": true,
-   "animation_length": 2.5,
+   "animation_length": 2.5714,
    "bones": {
     "wing_l": {
      "rotation": [
@@ -42,7 +42,7 @@
   },
   "animation.lamp_eater.walk": {
    "loop": true,
-   "animation_length": 0.5,
+   "animation_length": 0.6667,
    "bones": {
     "wing_l": {
      "rotation": [

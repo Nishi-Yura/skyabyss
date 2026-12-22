@@ -3,7 +3,7 @@
  "animations": {
   "animation.dust_crawler.idle": {
    "loop": true,
-   "animation_length": 2.0,
+   "animation_length": 9.0,
    "bones": {
     "head": {
      "rotation": [
@@ -72,7 +72,7 @@
   },
   "animation.dust_crawler.walk": {
    "loop": true,
-   "animation_length": 0.5,
+   "animation_length": 1.0,
    "bones": {
     "leg_l1": {
      "rotation": [

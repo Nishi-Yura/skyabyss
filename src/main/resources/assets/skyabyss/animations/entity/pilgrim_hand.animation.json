@@ -3,7 +3,7 @@
  "animations": {
   "animation.pilgrim_hand.idle": {
    "loop": true,
-   "animation_length": 8.0,
+   "animation_length": 72.0,
    "bones": {
     "wrist": {
      "rotation": [
@@ -51,7 +51,7 @@
   },
   "animation.pilgrim_hand.walk": {
    "loop": true,
-   "animation_length": 8.0,
+   "animation_length": 72.0,
    "bones": {
     "wrist": {
      "rotation": [

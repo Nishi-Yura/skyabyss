@@ -3,7 +3,7 @@
  "animations": {
   "animation.lightning_gleaner.idle": {
    "loop": true,
-   "animation_length": 8.0,
+   "animation_length": 24.0,
    "bones": {
     "neck": {
      "rotation": [

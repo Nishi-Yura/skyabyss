@@ -3,7 +3,7 @@
  "animations": {
   "animation.elder_sentry.idle": {
    "loop": true,
-   "animation_length": 3.0,
+   "animation_length": 360.0,
    "bones": {
     "body": {
      "rotation": [
@@ -63,7 +63,7 @@
   },
   "animation.elder_sentry.walk": {
    "loop": true,
-   "animation_length": 1.0,
+   "animation_length": 360.0,
    "bones": {
     "leg_l": {
      "rotation": [
@@ -160,7 +160,7 @@
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       },
       "0.7000": {
        "vector": [
@@ -168,7 +168,7 @@
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       },
       "0.8000": {
        "vector": [
@@ -176,63 +176,39 @@
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       },
       "0.8900": {
        "vector": [
-        29.128,
+        -46.0,
         0.0,
         0.0
        ],
-       "easing": "easeInQuad"
+       "easing": "easeInCubic"
       },
       "0.9900": {
        "vector": [
-        23.371,
+        -38.0,
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       },
-      "1.0400": {
+      "1.1000": {
        "vector": [
-        44.093,
-        5.0,
-        5.0
-       ],
-       "easing": "linear"
-      },
-      "1.0800": {
-       "vector": [
-        46.382,
+        -41.0,
         0.0,
         0.0
        ],
-       "easing": "linear"
-      },
-      "1.1500": {
-       "vector": [
-        82.828,
-        0.0,
-        0.0
-       ],
-       "easing": "easeOutQuad"
-      },
-      "1.1800": {
-       "vector": [
-        44.48,
-        0.0,
-        0.0
-       ],
-       "easing": "easeOutQuad"
+       "easing": "easeInOutSine"
       },
       "1.2500": {
        "vector": [
-        20.0,
+        -32.0,
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       },
       "1.5000": {
        "vector": [
@@ -240,7 +216,7 @@
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       }
      }
     },
@@ -1466,79 +1442,55 @@
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       },
-      "0.3500": {
+      "0.3000": {
        "vector": [
-        40.8,
+        18.0,
         0.0,
         0.0
        ],
        "easing": "easeInOutSine"
       },
-      "1.0000": {
+      "0.9500": {
        "vector": [
-        -170.0,
+        -165.0,
         0.0,
         0.0
        ],
        "easing": "easeOutCubic"
       },
-      "1.1500": {
+      "1.0800": {
        "vector": [
-        -186.8,
+        -178.0,
+        0.0,
+        0.0
+       ],
+       "easing": "linear"
+      },
+      "1.2000": {
+       "vector": [
+        -52.0,
+        0.0,
+        0.0
+       ],
+       "easing": "easeInCubic"
+      },
+      "1.3000": {
+       "vector": [
+        -42.0,
         0.0,
         0.0
        ],
        "easing": "easeInOutSine"
       },
-      "1.2000": {
+      "1.5000": {
        "vector": [
-        30.964,
+        -46.0,
         0.0,
         0.0
        ],
-       "easing": "easeInQuad"
-      },
-      "1.3000": {
-       "vector": [
-        23.964,
-        0.0,
-        0.0
-       ],
-       "easing": "linear"
-      },
-      "1.3500": {
-       "vector": [
-        32.042,
-        5.0,
-        5.0
-       ],
-       "easing": "linear"
-      },
-      "1.3900": {
-       "vector": [
-        31.894,
-        0.0,
-        0.0
-       ],
-       "easing": "linear"
-      },
-      "1.4600": {
-       "vector": [
-        56.156,
-        0.0,
-        0.0
-       ],
-       "easing": "easeOutQuad"
-      },
-      "1.6000": {
-       "vector": [
-        -10.0,
-        0.0,
-        0.0
-       ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       },
       "2.0000": {
        "vector": [
@@ -1546,7 +1498,7 @@
         0.0,
         0.0
        ],
-       "easing": "linear"
+       "easing": "easeInOutSine"
       }
      }
     },

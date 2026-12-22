@@ -2,7 +2,7 @@
  "format_version": "1.8.0",
  "animations": {
   "animation.raiju.idle": {
-   "animation_length": 2.4,
+   "animation_length": 4.8,
    "bones": {
     "body": {
      "position": [
@@ -61,56 +61,56 @@
    "bones": {
     "leg_fl": {
      "rotation": [
-      "-(28 * math.sin(514 * query.anim_time + 0))",
+      "-(28 * math.sin(514.285714 * query.anim_time + 0))",
       "0",
       "0"
      ]
     },
     "leg_br": {
      "rotation": [
-      "-(24 * math.sin(514 * query.anim_time + 0))",
+      "-(24 * math.sin(514.285714 * query.anim_time + 0))",
       "0",
       "0"
      ]
     },
     "leg_fr": {
      "rotation": [
-      "-(28 * math.sin(514 * query.anim_time + 180))",
+      "-(28 * math.sin(514.285714 * query.anim_time + 180))",
       "0",
       "0"
      ]
     },
     "leg_bl": {
      "rotation": [
-      "-(24 * math.sin(514 * query.anim_time + 180))",
+      "-(24 * math.sin(514.285714 * query.anim_time + 180))",
       "0",
       "0"
      ]
     },
     "leg_fl_lo": {
      "rotation": [
-      "-(-10 + 18 * math.sin(514 * query.anim_time + 90))",
+      "-(-10 + 18 * math.sin(514.285714 * query.anim_time + 90))",
       "0",
       "0"
      ]
     },
     "leg_fr_lo": {
      "rotation": [
-      "-(-10 + 18 * math.sin(514 * query.anim_time + 270))",
+      "-(-10 + 18 * math.sin(514.285714 * query.anim_time + 270))",
       "0",
       "0"
      ]
     },
     "leg_bl_lo": {
      "rotation": [
-      "-(10 + 16 * math.sin(514 * query.anim_time + 90))",
+      "-(10 + 16 * math.sin(514.285714 * query.anim_time + 90))",
       "0",
       "0"
      ]
     },
     "leg_br_lo": {
      "rotation": [
-      "-(10 + 16 * math.sin(514 * query.anim_time + 270))",
+      "-(10 + 16 * math.sin(514.285714 * query.anim_time + 270))",
       "0",
       "0"
      ]
@@ -118,18 +118,18 @@
     "body": {
      "position": [
       "0",
-      "0.8 * math.abs(math.sin(514 * query.anim_time))",
+      "0.8 * math.abs(math.sin(514.285714 * query.anim_time))",
       "0"
      ],
      "rotation": [
-      "-(3 * math.sin(1028 * query.anim_time + 0))",
+      "-(3 * math.sin(1028.571429 * query.anim_time + 0))",
       "0",
       "0"
      ]
     },
     "head": {
      "rotation": [
-      "-(-4 * math.sin(1028 * query.anim_time + 0))",
+      "-(-4 * math.sin(1028.571429 * query.anim_time + 0))",
       "0",
       "0"
      ]
@@ -137,29 +137,29 @@
     "tail": {
      "rotation": [
       "-(5)",
-      "10 * math.sin(514 * query.anim_time + 0)",
+      "10 * math.sin(514.285714 * query.anim_time + 0)",
       "0"
      ]
     },
     "tail_2": {
      "rotation": [
       "0",
-      "10 * math.sin(514 * query.anim_time + 60)",
+      "10 * math.sin(514.285714 * query.anim_time + 60)",
       "0"
      ]
     },
     "mane": {
      "rotation": [
-      "math.sin(query.anim_time * 514.286 + 0) * 5.0",
+      "math.sin(query.anim_time * 514.285714 + 0) * 5.0",
       "0",
-      "math.cos(query.anim_time * 514.286 + 0) * 3.0"
+      "math.cos(query.anim_time * 514.285714 + 0) * 3.0"
      ]
     }
    },
    "loop": true
   },
   "animation.raiju.perch": {
-   "animation_length": 2.0,
+   "animation_length": 4.0,
    "bones": {
     "body": {
      "rotation": [
