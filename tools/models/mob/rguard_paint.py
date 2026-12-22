@@ -56,7 +56,7 @@ def painter_for(pal, stage=None):
             if p.name == 'spine':
                 hot = hot | (n[2] > 0.3) & ((X[:, 1] % 1.8) < 0.6)  # 背骨の節の間が光る
             elif p.name == 'skull':
-                hot = hot | (n[1] > 0.6)
+                hot = hot | (n[1] > 0.6) & (X[:, 1] > p.V[:, 1].max() - 0.9) & (X[:, 2] > -4.0)  # 割れ口だけ（鼻先の上まで光らせない）
             else:
                 hot = hot | (n[1] < -0.6)
         col = np.array(ramp)[np.clip(lv, 0, len(ramp) - 1)]

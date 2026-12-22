@@ -1,0 +1,2098 @@
+# foe_lineup
+world mob_mesh_lords flat
+size 960 720
+timeout 1500
+render 6
+clouds off
+wait 40
+cmd skyabyss playtest skip opening
+wait 60
+cmd skyabyss cinematic stop
+cmd gamemode spectator
+cmd time set noon
+cmd gamerule doDaylightCycle false
+cmd gamerule doMobSpawning false
+hud off
+chat clear
+camera 0.5 -58 9.5 180 5
+waitchunks 300
+wait 100
+cmd kill @e[type=!minecraft:player]
+wait 10
+camera 0.5 102 8 180 10
+waitchunks 200
+cmd fill -9 99 -9 9 99 9 minecraft:stone
+camera 40.5 102 8 180 10
+waitchunks 200
+cmd fill 31 99 -9 49 99 9 minecraft:stone
+camera 80.5 102 8 180 10
+waitchunks 200
+cmd fill 71 99 -9 89 99 9 minecraft:stone
+camera 120.5 102 8 180 10
+waitchunks 200
+cmd fill 111 99 -9 129 99 9 minecraft:stone
+camera 160.5 102 8 180 10
+waitchunks 200
+cmd fill 151 99 -9 169 99 9 minecraft:stone
+camera 200.5 102 8 180 10
+waitchunks 200
+cmd fill 191 99 -9 209 99 9 minecraft:stone
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_flute 0.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+wait 8
+camera 1.55 99.05 2.02 145 12.4
+wait 10
+shot abyss_bone_flute_s1__f
+camera -0.55 99.05 -1.02 -35 12.4
+wait 3
+shot abyss_bone_flute_s1__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_flute 80.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.55 99.10 2.02 145 12.4
+wait 10
+shot abyss_bone_flute_s2__f
+camera 79.45 99.10 -1.02 -35 12.4
+wait 3
+shot abyss_bone_flute_s2__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_flute 160.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.55 99.14 2.02 145 12.4
+wait 10
+shot abyss_bone_flute_s3__f
+camera 159.45 99.14 -1.02 -35 12.4
+wait 3
+shot abyss_bone_flute_s3__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_picker 200.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.14 98.82 1.43 145 12.4
+wait 10
+shot abyss_bone_picker_s1__f
+camera 199.86 98.82 -0.43 -35 12.4
+wait 3
+shot abyss_bone_picker_s1__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_picker 120.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.14 98.82 1.43 145 12.4
+wait 10
+shot abyss_bone_picker_s2__f
+camera 119.86 98.82 -0.43 -35 12.4
+wait 3
+shot abyss_bone_picker_s2__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_picker 40.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.15 98.86 1.44 145 12.4
+wait 10
+shot abyss_bone_picker_s3__f
+camera 39.85 98.86 -0.44 -35 12.4
+wait 3
+shot abyss_bone_picker_s3__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:charged_moth 0.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.53 98.96 1.98 145 12.4
+wait 10
+shot abyss_charged_moth_s1__f
+camera -0.53 98.96 -0.98 -35 12.4
+wait 3
+shot abyss_charged_moth_s1__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:charged_moth 80.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.53 98.99 1.98 145 12.4
+wait 10
+shot abyss_charged_moth_s2__f
+camera 79.47 98.99 -0.98 -35 12.4
+wait 3
+shot abyss_charged_moth_s2__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:charged_moth 160.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.63 98.93 2.12 145 12.4
+wait 10
+shot abyss_charged_moth_s3__f
+camera 159.37 98.93 -1.12 -35 12.4
+wait 3
+shot abyss_charged_moth_s3__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:lightning_idol 200.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.35 100.32 3.16 145 12.4
+wait 10
+shot abyss_lightning_idol_s1__f
+camera 198.65 100.32 -2.16 -35 12.4
+wait 3
+shot abyss_lightning_idol_s1__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:lightning_idol 120.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.35 100.32 3.16 145 12.4
+wait 10
+shot abyss_lightning_idol_s2__f
+camera 118.65 100.32 -2.16 -35 12.4
+wait 3
+shot abyss_lightning_idol_s2__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:lightning_idol 40.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.46 100.47 3.33 145 12.4
+wait 10
+shot abyss_lightning_idol_s3__f
+camera 38.54 100.47 -2.33 -35 12.4
+wait 3
+shot abyss_lightning_idol_s3__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:rib_guard 0.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.94 99.87 2.57 145 12.4
+wait 10
+shot abyss_rib_guard_s1__f
+camera -0.94 99.87 -1.57 -35 12.4
+wait 3
+shot abyss_rib_guard_s1__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:rib_guard 80.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.94 99.87 2.57 145 12.4
+wait 10
+shot abyss_rib_guard_s2__f
+camera 79.06 99.87 -1.57 -35 12.4
+wait 3
+shot abyss_rib_guard_s2__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:rib_guard 160.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.02 99.92 2.68 145 12.4
+wait 10
+shot abyss_rib_guard_s3__f
+camera 158.98 99.92 -1.68 -35 12.4
+wait 3
+shot abyss_rib_guard_s3__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:salt_husk 200.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.96 99.83 2.61 145 12.4
+wait 10
+shot abyss_salt_husk_s1__f
+camera 199.04 99.83 -1.61 -35 12.4
+wait 3
+shot abyss_salt_husk_s1__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:salt_husk 120.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.00 99.87 2.66 145 12.4
+wait 10
+shot abyss_salt_husk_s2__f
+camera 119.00 99.87 -1.66 -35 12.4
+wait 3
+shot abyss_salt_husk_s2__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:salt_husk 40.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.11 99.97 2.82 145 12.4
+wait 10
+shot abyss_salt_husk_s3__f
+camera 38.89 99.97 -1.82 -35 12.4
+wait 3
+shot abyss_salt_husk_s3__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:scorched_bird 0.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.98 99.31 2.62 145 12.4
+wait 10
+shot abyss_scorched_bird_s1__f
+camera -0.98 99.31 -1.62 -35 12.4
+wait 3
+shot abyss_scorched_bird_s1__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:scorched_bird 80.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.98 99.31 2.62 145 12.4
+wait 10
+shot abyss_scorched_bird_s2__f
+camera 79.02 99.31 -1.62 -35 12.4
+wait 3
+shot abyss_scorched_bird_s2__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:scorched_bird 160.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.05 99.34 2.74 145 12.4
+wait 10
+shot abyss_scorched_bird_s3__f
+camera 158.95 99.34 -1.74 -35 12.4
+wait 3
+shot abyss_scorched_bird_s3__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:tide_hands 200.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.78 99.35 2.34 145 12.4
+wait 10
+shot abyss_tide_hands_s1__f
+camera 199.22 99.35 -1.34 -35 12.4
+wait 3
+shot abyss_tide_hands_s1__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:tide_hands 120.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.87 99.48 2.47 145 12.4
+wait 10
+shot abyss_tide_hands_s2__f
+camera 119.13 99.48 -1.47 -35 12.4
+wait 3
+shot abyss_tide_hands_s2__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:tide_hands 40.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.00 99.49 2.66 145 12.4
+wait 10
+shot abyss_tide_hands_s3__f
+camera 39.00 99.49 -1.66 -35 12.4
+wait 3
+shot abyss_tide_hands_s3__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:white_shell_keeper 0.5 100 0.5 {abyss_stage:1,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.90 99.60 2.51 145 12.4
+wait 10
+shot abyss_white_shell_keeper_s1__f
+camera -0.90 99.60 -1.51 -35 12.4
+wait 3
+shot abyss_white_shell_keeper_s1__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:white_shell_keeper 80.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.99 99.63 2.64 145 12.4
+wait 10
+shot abyss_white_shell_keeper_s2__f
+camera 79.01 99.63 -1.64 -35 12.4
+wait 3
+shot abyss_white_shell_keeper_s2__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:white_shell_keeper 160.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.99 99.73 2.64 145 12.4
+wait 10
+shot abyss_white_shell_keeper_s3__f
+camera 159.01 99.73 -1.64 -35 12.4
+wait 3
+shot abyss_white_shell_keeper_s3__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_dragger 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.66 99.06 2.17 145 12.4
+wait 10
+shot ash_dragger__f
+camera 199.34 99.06 -1.17 -35 12.4
+wait 3
+shot ash_dragger__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_husk 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.23 100.18 2.99 145 12.4
+wait 10
+shot ash_husk__f
+camera 118.77 100.18 -1.99 -35 12.4
+wait 3
+shot ash_husk__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_lizard 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 44.37 100.60 6.07 145 12.4
+wait 10
+shot ash_lizard__f
+camera 36.63 100.60 -5.07 -35 12.4
+wait 3
+shot ash_lizard__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_smith 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 4.73 102.68 6.58 145 12.4
+wait 10
+shot ash_smith__f
+camera -3.73 102.68 -5.58 -35 12.4
+wait 3
+shot ash_smith__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_striker 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.15 100.09 2.88 145 12.4
+wait 10
+shot ash_striker__f
+camera 78.85 100.09 -1.88 -35 12.4
+wait 3
+shot ash_striker__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_striker 160.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.15 100.09 2.88 145 12.4
+wait 10
+shot ash_striker_s1__f
+camera 158.85 100.09 -1.88 -35 12.4
+wait 3
+shot ash_striker_s1__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_striker 200.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.18 100.10 2.92 145 12.4
+wait 10
+shot ash_striker_s2__f
+camera 198.82 100.10 -1.92 -35 12.4
+wait 3
+shot ash_striker_s2__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_thrall 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.33 100.36 3.14 145 12.4
+wait 10
+shot ash_thrall__f
+camera 118.67 100.36 -2.14 -35 12.4
+wait 3
+shot ash_thrall__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_trail 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.88 99.17 2.48 145 12.4
+wait 10
+shot ash_trail__f
+camera 39.12 99.17 -1.48 -35 12.4
+wait 3
+shot ash_trail__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_trail 0.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.88 99.17 2.48 145 12.4
+wait 10
+shot ash_trail_s1__f
+camera -0.88 99.17 -1.48 -35 12.4
+wait 3
+shot ash_trail_s1__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_trail 80.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.88 99.17 2.48 145 12.4
+wait 10
+shot ash_trail_s2__f
+camera 79.12 99.17 -1.48 -35 12.4
+wait 3
+shot ash_trail_s2__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:ash_whirl 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.89 99.80 2.51 145 12.4
+wait 10
+shot ash_whirl__f
+camera 159.11 99.80 -1.51 -35 12.4
+wait 3
+shot ash_whirl__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:backfire 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.65 99.53 2.15 145 12.4
+wait 10
+shot backfire__f
+camera 199.35 99.53 -1.15 -35 12.4
+wait 3
+shot backfire__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:backfire 120.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.66 99.53 2.17 145 12.4
+wait 10
+shot backfire_s1__f
+camera 119.34 99.53 -1.17 -35 12.4
+wait 3
+shot backfire_s1__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:backfire 40.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.73 99.61 2.26 145 12.4
+wait 10
+shot backfire_s2__f
+camera 39.27 99.61 -1.26 -35 12.4
+wait 3
+shot backfire_s2__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:bandit 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.03 99.98 2.70 145 12.4
+wait 10
+shot bandit__f
+camera -1.03 99.98 -1.70 -35 12.4
+wait 3
+shot bandit__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:bandit_archer 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.16 100.13 2.88 145 12.4
+wait 10
+shot bandit_archer__f
+camera 78.84 100.13 -1.88 -35 12.4
+wait 3
+shot bandit_archer__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:bandit_chief 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.63 100.68 3.57 145 12.4
+wait 10
+shot bandit_chief__f
+camera 158.37 100.68 -2.57 -35 12.4
+wait 3
+shot bandit_chief__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:basalt_scorpion 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.08 99.60 2.77 145 12.4
+wait 10
+shot basalt_scorpion__f
+camera 198.92 99.60 -1.77 -35 12.4
+wait 3
+shot basalt_scorpion__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:bell_hare 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.69 99.44 2.21 145 12.4
+wait 10
+shot bell_hare__f
+camera 119.31 99.44 -1.21 -35 12.4
+wait 3
+shot bell_hare__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:bell_hermit 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 43.23 100.84 4.42 145 12.4
+wait 10
+shot bell_hermit__f
+camera 37.77 100.84 -3.42 -35 12.4
+wait 3
+shot bell_hermit__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:bell_mourner 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.08 100.04 2.78 145 12.4
+wait 10
+shot bell_mourner__f
+camera -1.08 100.04 -1.78 -35 12.4
+wait 3
+shot bell_mourner__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:bellows_imp 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.83 99.72 2.42 145 12.4
+wait 10
+shot bellows_imp__f
+camera 79.17 99.72 -1.42 -35 12.4
+wait 3
+shot bellows_imp__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:bolt_slinger 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.98 99.89 2.63 145 12.4
+wait 10
+shot bolt_slinger__f
+camera 159.02 99.89 -1.63 -35 12.4
+wait 3
+shot bolt_slinger__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:bolt_weasel 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.92 99.48 2.54 145 12.4
+wait 10
+shot bolt_weasel__f
+camera 199.08 99.48 -1.54 -35 12.4
+wait 3
+shot bolt_weasel__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_bowman 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.07 100.05 2.76 145 12.4
+wait 10
+shot bone_bowman__f
+camera 118.93 100.05 -1.76 -35 12.4
+wait 3
+shot bone_bowman__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_centipede 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 52.31 106.53 17.49 145 12.4
+wait 10
+shot bone_centipede__f
+camera 28.69 106.53 -16.49 -35 12.4
+wait 3
+shot bone_centipede__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_footman 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.13 100.10 2.84 145 12.4
+wait 10
+shot bone_footman__f
+camera -1.13 100.10 -1.84 -35 12.4
+wait 3
+shot bone_footman__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_gull 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.47 99.41 3.34 145 12.4
+wait 10
+shot bone_gull__f
+camera 78.53 99.41 -2.34 -35 12.4
+wait 3
+shot bone_gull__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_hauler 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.89 99.68 2.51 145 12.4
+wait 10
+shot bone_hauler__f
+camera 159.11 99.68 -1.51 -35 12.4
+wait 3
+shot bone_hauler__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_lancer 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 204.06 101.92 5.62 145 12.4
+wait 10
+shot bone_lancer__f
+camera 196.94 101.92 -4.62 -35 12.4
+wait 3
+shot bone_lancer__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_mortar 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.25 100.06 3.02 145 12.4
+wait 10
+shot bone_mortar__f
+camera 118.75 100.06 -2.02 -35 12.4
+wait 3
+shot bone_mortar__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_roller 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.78 99.24 2.34 145 12.4
+wait 10
+shot bone_roller__f
+camera 39.22 99.24 -1.34 -35 12.4
+wait 3
+shot bone_roller__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_sentinel 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.11 100.05 2.82 145 12.4
+wait 10
+shot bone_sentinel__f
+camera -1.11 100.05 -1.82 -35 12.4
+wait 3
+shot bone_sentinel__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:bone_standard 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.79 100.91 3.79 145 12.4
+wait 10
+shot bone_standard__f
+camera 78.21 100.91 -2.79 -35 12.4
+wait 3
+shot bone_standard__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:bubble_puffer 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.64 99.23 2.15 145 12.4
+wait 10
+shot bubble_puffer__f
+camera 159.36 99.23 -1.15 -35 12.4
+wait 3
+shot bubble_puffer__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:cave_jelly 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.87 99.88 2.47 145 12.4
+wait 10
+shot cave_jelly__f
+camera 199.13 99.88 -1.47 -35 12.4
+wait 3
+shot cave_jelly__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:ceiling_walker 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.98 99.85 2.63 145 12.4
+wait 10
+shot ceiling_walker__f
+camera 119.02 99.85 -1.63 -35 12.4
+wait 3
+shot ceiling_walker__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:cinder_mite 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.24 98.88 1.57 145 12.4
+wait 10
+shot cinder_mite__f
+camera 39.76 98.88 -0.57 -35 12.4
+wait 3
+shot cinder_mite__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:cinder_roller 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.88 99.07 2.48 145 12.4
+wait 10
+shot cinder_roller__f
+camera -0.88 99.07 -1.48 -35 12.4
+wait 3
+shot cinder_roller__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:circuit_stake 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.88 100.93 3.93 145 12.4
+wait 10
+shot circuit_stake__f
+camera 78.12 100.93 -2.93 -35 12.4
+wait 3
+shot circuit_stake__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:cliff_creeper 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.49 99.27 1.92 145 12.4
+wait 10
+shot cliff_creeper__f
+camera 159.51 99.27 -0.92 -35 12.4
+wait 3
+shot cliff_creeper__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:cliff_creeper 200.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.50 99.28 1.94 145 12.4
+wait 10
+shot cliff_creeper_s1__f
+camera 199.50 99.28 -0.94 -35 12.4
+wait 3
+shot cliff_creeper_s1__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:cliff_creeper 120.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.57 99.37 2.03 145 12.4
+wait 10
+shot cliff_creeper_s2__f
+camera 119.43 99.37 -1.03 -35 12.4
+wait 3
+shot cliff_creeper_s2__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:coral_thrall 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.35 100.39 3.16 145 12.4
+wait 10
+shot coral_thrall__f
+camera 38.65 100.39 -2.16 -35 12.4
+wait 3
+shot coral_thrall__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:core_shard 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.76 100.43 2.31 145 12.4
+wait 10
+shot core_shard__f
+camera -0.76 100.43 -1.31 -35 12.4
+wait 3
+shot core_shard__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:crag_tortoise 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.76 99.40 2.32 145 12.4
+wait 10
+shot crag_tortoise__f
+camera 79.24 99.40 -1.32 -35 12.4
+wait 3
+shot crag_tortoise__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:crystal_eye 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.71 99.81 2.24 145 12.4
+wait 10
+shot crystal_eye__f
+camera 159.29 99.81 -1.24 -35 12.4
+wait 3
+shot crystal_eye__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:crystal_lizard 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 208.40 104.13 11.87 145 12.4
+wait 10
+shot crystal_lizard__f
+camera 192.60 104.13 -10.87 -35 12.4
+wait 3
+shot crystal_lizard__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:drift_hermit 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.29 99.06 1.63 145 12.4
+wait 10
+shot drift_hermit__f
+camera 119.71 99.06 -0.63 -35 12.4
+wait 3
+shot drift_hermit__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:drowned_sailor 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.18 100.14 2.91 145 12.4
+wait 10
+shot drowned_sailor__f
+camera 38.82 100.14 -1.91 -35 12.4
+wait 3
+shot drowned_sailor__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:dust_crawler 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.20 99.24 2.95 145 12.4
+wait 10
+shot dust_crawler__f
+camera -1.20 99.24 -1.95 -35 12.4
+wait 3
+shot dust_crawler__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:dust_crawler 80.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.20 99.26 2.95 145 12.4
+wait 10
+shot dust_crawler_s1__f
+camera 78.80 99.26 -1.95 -35 12.4
+wait 3
+shot dust_crawler_s1__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:dust_crawler 160.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.20 99.29 2.95 145 12.4
+wait 10
+shot dust_crawler_s2__f
+camera 158.80 99.29 -1.95 -35 12.4
+wait 3
+shot dust_crawler_s2__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:elder_sentinel 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.53 100.49 3.43 145 12.4
+wait 10
+shot elder_sentinel__f
+camera 198.47 100.49 -2.43 -35 12.4
+wait 3
+shot elder_sentinel__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:elder_sentry 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.30 100.26 3.09 145 12.4
+wait 10
+shot elder_sentry__f
+camera 118.70 100.26 -2.09 -35 12.4
+wait 3
+shot elder_sentry__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:elder_thrall 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.23 100.18 2.99 145 12.4
+wait 10
+shot elder_thrall__f
+camera 38.77 100.18 -1.99 -35 12.4
+wait 3
+shot elder_thrall__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:ember_jackal 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.81 99.56 2.38 145 12.4
+wait 10
+shot ember_jackal__f
+camera -0.81 99.56 -1.38 -35 12.4
+wait 3
+shot ember_jackal__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:ember_keeper 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.99 99.90 2.64 145 12.4
+wait 10
+shot ember_keeper__f
+camera 79.01 99.90 -1.64 -35 12.4
+wait 3
+shot ember_keeper__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:ember_mole 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.66 99.20 2.17 145 12.4
+wait 10
+shot ember_mole__f
+camera 159.34 99.20 -1.17 -35 12.4
+wait 3
+shot ember_mole__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:ember_moth 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.76 99.41 2.31 145 12.4
+wait 10
+shot ember_moth__f
+camera 199.24 99.41 -1.31 -35 12.4
+wait 3
+shot ember_moth__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:ember_spitter 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.47 99.16 1.89 145 12.4
+wait 10
+shot ember_spitter__f
+camera 119.53 99.16 -0.89 -35 12.4
+wait 3
+shot ember_spitter__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:fallen_plume 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.55 100.66 3.45 145 12.4
+wait 10
+shot fallen_plume__f
+camera 38.45 100.66 -2.45 -35 12.4
+wait 3
+shot fallen_plume__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:feather_warden 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.45 100.42 3.31 145 12.4
+wait 10
+shot feather_warden__f
+camera -1.45 100.42 -2.31 -35 12.4
+wait 3
+shot feather_warden__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:feral_dog 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.77 99.47 2.33 145 12.4
+wait 10
+shot feral_dog__f
+camera 79.23 99.47 -1.33 -35 12.4
+wait 3
+shot feral_dog__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:forge_giant 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 166.77 104.92 9.52 145 12.4
+wait 10
+shot forge_giant__f
+camera 154.23 104.92 -8.52 -35 12.4
+wait 3
+shot forge_giant__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:fort_warlord 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 207.11 105.66 10.00 145 12.4
+wait 10
+shot fort_warlord__f
+camera 193.89 105.66 -9.00 -35 12.4
+wait 3
+shot fort_warlord__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:founder 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.48 100.56 3.34 145 12.4
+wait 10
+shot founder__f
+camera 118.52 100.56 -2.34 -35 12.4
+wait 3
+shot founder__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:full_keeper 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 43.98 102.20 5.51 145 12.4
+wait 10
+shot full_keeper__f
+camera 37.02 102.20 -4.51 -35 12.4
+wait 3
+shot full_keeper__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:geode_golem 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 3.48 101.44 4.79 145 12.4
+wait 10
+shot geode_golem__f
+camera -2.48 101.44 -3.79 -35 12.4
+wait 3
+shot geode_golem__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:grain_rat 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.82 99.26 2.40 145 12.4
+wait 10
+shot grain_rat__f
+camera 79.18 99.26 -1.40 -35 12.4
+wait 3
+shot grain_rat__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:heart_warden 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 164.16 102.45 5.77 145 12.4
+wait 10
+shot heart_warden__f
+camera 156.84 102.45 -4.77 -35 12.4
+wait 3
+shot heart_warden__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:heartbeat_mimic 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.47 99.23 1.89 145 12.4
+wait 10
+shot heartbeat_mimic__f
+camera 199.53 99.23 -0.89 -35 12.4
+wait 3
+shot heartbeat_mimic__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:horn_beetle 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.25 99.67 3.02 145 12.4
+wait 10
+shot horn_beetle__f
+camera 118.75 99.67 -2.02 -35 12.4
+wait 3
+shot horn_beetle__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:ice_lord 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 46.43 104.25 9.02 145 12.4
+wait 10
+shot ice_lord__f
+camera 34.57 104.25 -8.02 -35 12.4
+wait 3
+shot ice_lord__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:jelly_priestess 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 3.98 102.60 5.50 145 12.4
+wait 10
+shot jelly_priestess__f
+camera -2.98 102.60 -4.50 -35 12.4
+wait 3
+shot jelly_priestess__b
+camera 80.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_ash 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 85.26 103.41 7.35 145 12.4
+wait 10
+shot king_ash_c0__f
+camera 75.74 103.41 -6.35 -35 12.4
+wait 3
+shot king_ash_c0__b
+camera 160.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_ash 1 - 40 9
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 167.06 105.44 9.94 145 12.4
+wait 10
+shot king_ash_c1__f
+camera 153.94 105.44 -8.94 -35 12.4
+wait 3
+shot king_ash_c1__b
+camera 200.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_ash 2 - 40 9
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 209.07 107.70 12.82 145 12.4
+wait 10
+shot king_ash_c2__f
+camera 191.93 107.70 -11.82 -35 12.4
+wait 3
+shot king_ash_c2__b
+camera 120.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_bone 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 124.47 102.71 6.21 145 12.4
+wait 10
+shot king_bone_c0__f
+camera 116.53 102.71 -5.21 -35 12.4
+wait 3
+shot king_bone_c0__b
+camera 40.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_bone 1 - 40 9
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 45.94 104.45 8.33 145 12.4
+wait 10
+shot king_bone_c1__f
+camera 35.06 104.45 -7.33 -35 12.4
+wait 3
+shot king_bone_c1__b
+camera 0.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_bone 2 - 40 9
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 7.55 106.38 10.64 145 12.4
+wait 10
+shot king_bone_c2__f
+camera -6.55 106.38 -9.64 -35 12.4
+wait 3
+shot king_bone_c2__b
+camera 80.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_salt 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 84.43 102.89 6.16 145 12.4
+wait 10
+shot king_salt_c0__f
+camera 76.57 102.89 -5.16 -35 12.4
+wait 3
+shot king_salt_c0__b
+camera 160.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_salt 1 - 40 9
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 165.97 104.73 8.36 145 12.4
+wait 10
+shot king_salt_c1__f
+camera 155.03 104.73 -7.36 -35 12.4
+wait 3
+shot king_salt_c1__b
+camera 200.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_salt 2 - 40 9
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 207.67 106.79 10.82 145 12.4
+wait 10
+shot king_salt_c2__f
+camera 193.33 106.79 -9.82 -35 12.4
+wait 3
+shot king_salt_c2__b
+camera 120.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_shadow 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 125.52 103.65 7.73 145 12.4
+wait 10
+shot king_shadow_c0__f
+camera 115.48 103.65 -6.73 -35 12.4
+wait 3
+shot king_shadow_c0__b
+camera 40.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_shadow 1 - 40 9
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 47.42 105.77 10.46 145 12.4
+wait 10
+shot king_shadow_c1__f
+camera 33.58 105.77 -9.46 -35 12.4
+wait 3
+shot king_shadow_c1__b
+camera 0.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_shadow 2 - 40 9
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 9.52 108.13 13.47 145 12.4
+wait 10
+shot king_shadow_c2__f
+camera -8.52 108.13 -12.47 -35 12.4
+wait 3
+shot king_shadow_c2__b
+camera 80.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_storm 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 84.98 103.36 6.95 145 12.4
+wait 10
+shot king_storm_c0__f
+camera 76.02 103.36 -5.95 -35 12.4
+wait 3
+shot king_storm_c0__b
+camera 160.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_storm 1 - 40 9
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 166.72 105.39 9.45 145 12.4
+wait 10
+shot king_storm_c1__f
+camera 154.28 105.39 -8.45 -35 12.4
+wait 3
+shot king_storm_c1__b
+camera 200.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss king_storm 2 - 40 9
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 208.72 107.67 12.32 145 12.4
+wait 10
+shot king_storm_c2__f
+camera 192.28 107.67 -11.32 -35 12.4
+wait 3
+shot king_storm_c2__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:lamp_eater 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.17 99.56 2.90 145 12.4
+wait 10
+shot lamp_eater__f
+camera 118.83 99.56 -1.90 -35 12.4
+wait 3
+shot lamp_eater__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:lamp_eye 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.89 100.86 3.94 145 12.4
+wait 10
+shot lamp_eye__f
+camera 38.11 100.86 -2.94 -35 12.4
+wait 3
+shot lamp_eye__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:lamp_moth 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.81 99.55 2.38 145 12.4
+wait 10
+shot lamp_moth__f
+camera -0.81 99.55 -1.38 -35 12.4
+wait 3
+shot lamp_moth__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:last_bellkeeper 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 83.63 101.85 5.01 145 12.4
+wait 10
+shot last_bellkeeper__f
+camera 77.37 101.85 -4.01 -35 12.4
+wait 3
+shot last_bellkeeper__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:lava_slug 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.15 99.56 2.87 145 12.4
+wait 10
+shot lava_slug__f
+camera 158.85 99.56 -1.87 -35 12.4
+wait 3
+shot lava_slug__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:lava_toad 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 203.37 101.20 4.63 145 12.4
+wait 10
+shot lava_toad__f
+camera 197.63 101.20 -3.63 -35 12.4
+wait 3
+shot lava_toad__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:lava_wyrm 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 125.64 103.76 7.90 145 12.4
+wait 10
+shot lava_wyrm__f
+camera 115.36 103.76 -6.90 -35 12.4
+wait 3
+shot lava_wyrm__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:light_swarm 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.51 100.10 1.96 145 12.4
+wait 10
+shot light_swarm__f
+camera 39.49 100.10 -0.96 -35 12.4
+wait 3
+shot light_swarm__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:lightning_gleaner 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.96 99.84 2.60 145 12.4
+wait 10
+shot lightning_gleaner__f
+camera -0.96 99.84 -1.60 -35 12.4
+wait 3
+shot lightning_gleaner__b
+camera 80.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss lord_ash 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 86.00 104.53 8.42 145 12.4
+wait 10
+shot lord_ash__f
+camera 75.00 104.53 -7.42 -35 12.4
+wait 3
+shot lord_ash__b
+camera 160.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss lord_rib 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 166.20 104.92 8.70 145 12.4
+wait 10
+shot lord_rib__f
+camera 154.80 104.92 -7.70 -35 12.4
+wait 3
+shot lord_rib__b
+camera 200.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss lord_salt 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 206.58 104.02 9.25 145 12.4
+wait 10
+shot lord_salt__f
+camera 194.42 104.02 -8.25 -35 12.4
+wait 3
+shot lord_salt__b
+camera 120.5 101.6 9.5 180 0
+wait 3
+cmd skyabyss abyss boss lord_storm 0 - 40 9
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 60
+camera 125.93 103.87 8.31 145 12.4
+wait 10
+shot lord_storm__f
+camera 115.07 103.87 -7.31 -35 12.4
+wait 3
+shot lord_storm__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:mirror_bearer 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.04 99.75 2.72 145 12.4
+wait 10
+shot mirror_bearer__f
+camera 38.96 99.75 -1.72 -35 12.4
+wait 3
+shot mirror_bearer__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:mist_angler 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.13 100.08 2.84 145 12.4
+wait 10
+shot mist_angler__f
+camera -1.13 100.08 -1.84 -35 12.4
+wait 3
+shot mist_angler__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:mist_bird 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.41 99.74 3.25 145 12.4
+wait 10
+shot mist_bird__f
+camera 78.59 99.74 -2.25 -35 12.4
+wait 3
+shot mist_bird__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:mist_bird 160.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.41 99.74 3.24 145 12.4
+wait 10
+shot mist_bird_s1__f
+camera 158.59 99.74 -2.24 -35 12.4
+wait 3
+shot mist_bird_s1__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:mist_bird 200.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.57 99.80 3.47 145 12.4
+wait 10
+shot mist_bird_s2__f
+camera 198.43 99.80 -2.47 -35 12.4
+wait 3
+shot mist_bird_s2__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:moon_core 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.90 102.21 3.95 145 12.4
+wait 10
+shot moon_core__f
+camera 118.10 102.21 -2.95 -35 12.4
+wait 3
+shot moon_core__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:moon_leaper 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.80 99.53 2.37 145 12.4
+wait 10
+shot moon_leaper__f
+camera 39.20 99.53 -1.37 -35 12.4
+wait 3
+shot moon_leaper__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:moon_scale 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 5.01 102.64 6.99 145 12.4
+wait 10
+shot moon_scale__f
+camera -4.01 102.64 -5.99 -35 12.4
+wait 3
+shot moon_scale__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:moss_crawler 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.24 99.59 3.01 145 12.4
+wait 10
+shot moss_crawler__f
+camera 78.76 99.59 -2.01 -35 12.4
+wait 3
+shot moss_crawler__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:moss_dead 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.22 100.19 2.97 145 12.4
+wait 10
+shot moss_dead__f
+camera 158.78 100.19 -1.97 -35 12.4
+wait 3
+shot moss_dead__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:moss_roller 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.53 99.28 1.98 145 12.4
+wait 10
+shot moss_roller__f
+camera 199.47 99.28 -0.98 -35 12.4
+wait 3
+shot moss_roller__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:nameless_shape 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.84 99.63 2.43 145 12.4
+wait 10
+shot nameless_shape__f
+camera 119.16 99.63 -1.43 -35 12.4
+wait 3
+shot nameless_shape__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:net_caster 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.98 99.92 2.62 145 12.4
+wait 10
+shot net_caster__f
+camera 39.02 99.92 -1.62 -35 12.4
+wait 3
+shot net_caster__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:net_caster 0.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 1.98 99.92 2.62 145 12.4
+wait 10
+shot net_caster_s1__f
+camera -0.98 99.92 -1.62 -35 12.4
+wait 3
+shot net_caster_s1__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:net_caster 80.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.98 99.92 2.62 145 12.4
+wait 10
+shot net_caster_s2__f
+camera 79.02 99.92 -1.62 -35 12.4
+wait 3
+shot net_caster_s2__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:ox_smith 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 163.35 101.35 4.60 145 12.4
+wait 10
+shot ox_smith__f
+camera 157.65 101.35 -3.60 -35 12.4
+wait 3
+shot ox_smith__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:past_shadow 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.91 99.83 2.52 145 12.4
+wait 10
+shot past_shadow__f
+camera 199.09 99.83 -1.52 -35 12.4
+wait 3
+shot past_shadow__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:peak_fledgling 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.70 99.27 2.23 145 12.4
+wait 10
+shot peak_fledgling__f
+camera 119.30 99.27 -1.23 -35 12.4
+wait 3
+shot peak_fledgling__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:pearl_otter 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.75 99.28 2.29 145 12.4
+wait 10
+shot pearl_otter__f
+camera 39.25 99.28 -1.29 -35 12.4
+wait 3
+shot pearl_otter__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:pilgrim_eye 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 4.19 102.81 5.81 145 12.4
+wait 10
+shot pilgrim_eye__f
+camera -3.19 102.81 -4.81 -35 12.4
+wait 3
+shot pilgrim_eye__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:pilgrim_hand 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 84.24 104.13 5.89 145 12.4
+wait 10
+shot pilgrim_hand__f
+camera 76.76 104.13 -4.89 -35 12.4
+wait 3
+shot pilgrim_hand__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:pilgrim_moon 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 163.39 103.07 4.66 145 12.4
+wait 10
+shot pilgrim_moon__f
+camera 157.61 103.07 -3.66 -35 12.4
+wait 3
+shot pilgrim_moon__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:pilgrim_plume 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 204.05 102.39 5.60 145 12.4
+wait 10
+shot pilgrim_plume__f
+camera 196.95 102.39 -4.60 -35 12.4
+wait 3
+shot pilgrim_plume__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:pit_digger 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.00 99.93 2.65 145 12.4
+wait 10
+shot pit_digger__f
+camera 119.00 99.93 -1.65 -35 12.4
+wait 3
+shot pit_digger__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:pit_foreman 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 43.28 101.19 4.50 145 12.4
+wait 10
+shot pit_foreman__f
+camera 37.72 101.19 -3.50 -35 12.4
+wait 3
+shot pit_foreman__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:plume_warden 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.57 100.61 3.47 145 12.4
+wait 10
+shot plume_warden__f
+camera -1.57 100.61 -2.47 -35 12.4
+wait 3
+shot plume_warden__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:push_stone 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.89 99.79 2.51 145 12.4
+wait 10
+shot push_stone__f
+camera 79.11 99.79 -1.51 -35 12.4
+wait 3
+shot push_stone__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:push_stone 160.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.84 99.73 2.43 145 12.4
+wait 10
+shot push_stone_s1__f
+camera 159.16 99.73 -1.43 -35 12.4
+wait 3
+shot push_stone_s1__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:push_stone 200.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.70 99.74 2.23 145 12.4
+wait 10
+shot push_stone_s2__f
+camera 199.30 99.74 -1.23 -35 12.4
+wait 3
+shot push_stone_s2__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:raiju 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 126.15 102.48 8.62 145 12.4
+wait 10
+shot raiju__f
+camera 114.85 102.48 -7.62 -35 12.4
+wait 3
+shot raiju__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:reef_scuttler 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.51 99.14 1.96 145 12.4
+wait 10
+shot reef_scuttler__f
+camera 39.49 99.14 -0.96 -35 12.4
+wait 3
+shot reef_scuttler__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:rewinder 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 3.08 101.12 4.21 145 12.4
+wait 10
+shot rewinder__f
+camera -2.08 101.12 -3.21 -35 12.4
+wait 3
+shot rewinder__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:rib_archer 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.88 99.82 2.48 145 12.4
+wait 10
+shot rib_archer__f
+camera 79.12 99.82 -1.48 -35 12.4
+wait 3
+shot rib_archer__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:rift_armor 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.59 100.65 3.51 145 12.4
+wait 10
+shot rift_armor__f
+camera 158.41 100.65 -2.51 -35 12.4
+wait 3
+shot rift_armor__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:rift_serpent 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.18 100.07 2.91 145 12.4
+wait 10
+shot rift_serpent__f
+camera 198.82 100.07 -1.91 -35 12.4
+wait 3
+shot rift_serpent__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:rift_wing 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.98 100.77 4.06 145 12.4
+wait 10
+shot rift_wing__f
+camera 118.02 100.77 -3.06 -35 12.4
+wait 3
+shot rift_wing__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:rift_wing 40.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.98 100.77 4.06 145 12.4
+wait 10
+shot rift_wing_s1__f
+camera 38.02 100.77 -3.06 -35 12.4
+wait 3
+shot rift_wing_s1__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:rift_wing 0.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.98 100.77 4.06 145 12.4
+wait 10
+shot rift_wing_s2__f
+camera -1.98 100.77 -3.06 -35 12.4
+wait 3
+shot rift_wing_s2__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:rock_boar 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.56 100.40 3.47 145 12.4
+wait 10
+shot rock_boar__f
+camera 78.44 100.40 -2.47 -35 12.4
+wait 3
+shot rock_boar__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:rock_shell_beetle 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.65 99.20 2.16 145 12.4
+wait 10
+shot rock_shell_beetle__f
+camera 159.35 99.20 -1.16 -35 12.4
+wait 3
+shot rock_shell_beetle__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:rope_hanger 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.61 100.65 3.54 145 12.4
+wait 10
+shot rope_hanger__f
+camera 198.39 100.65 -2.54 -35 12.4
+wait 3
+shot rope_hanger__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:sand_burrower 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.13 99.23 2.85 145 12.4
+wait 10
+shot sand_burrower__f
+camera 118.87 99.23 -1.85 -35 12.4
+wait 3
+shot sand_burrower__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:scorched_warden 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 42.44 100.44 3.29 145 12.4
+wait 10
+shot scorched_warden__f
+camera 38.56 100.44 -2.29 -35 12.4
+wait 3
+shot scorched_warden__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:shade_strider 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.96 100.98 4.04 145 12.4
+wait 10
+shot shade_strider__f
+camera -1.96 100.98 -3.04 -35 12.4
+wait 3
+shot shade_strider__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:shadow_embracer 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 83.73 101.85 5.14 145 12.4
+wait 10
+shot shadow_embracer__f
+camera 77.27 101.85 -4.14 -35 12.4
+wait 3
+shot shadow_embracer__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:shadow_stitcher 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.34 100.35 3.15 145 12.4
+wait 10
+shot shadow_stitcher__f
+camera 158.66 100.35 -2.15 -35 12.4
+wait 3
+shot shadow_stitcher__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:shell_hare 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.42 99.21 1.82 145 12.4
+wait 10
+shot shell_hare__f
+camera 199.58 99.21 -0.82 -35 12.4
+wait 3
+shot shell_hare__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:shell_hare 120.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.42 99.21 1.82 145 12.4
+wait 10
+shot shell_hare_s1__f
+camera 119.58 99.21 -0.82 -35 12.4
+wait 3
+shot shell_hare_s1__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:shell_hare 40.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.44 99.21 1.85 145 12.4
+wait 10
+shot shell_hare_s2__f
+camera 39.56 99.21 -0.85 -35 12.4
+wait 3
+shot shell_hare_s2__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:shell_octopus 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 8.00 103.83 11.29 145 12.4
+wait 10
+shot shell_octopus__f
+camera -7.00 103.83 -10.29 -35 12.4
+wait 3
+shot shell_octopus__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:shore_warden 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.87 100.94 3.90 145 12.4
+wait 10
+shot shore_warden__f
+camera 78.13 100.94 -2.90 -35 12.4
+wait 3
+shot shore_warden__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:soot_child 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 161.14 98.89 1.42 145 12.4
+wait 10
+shot soot_child__f
+camera 159.86 98.89 -0.42 -35 12.4
+wait 3
+shot soot_child__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:soot_child 200.5 100 0.5 {abyss_stage:2,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 201.14 98.89 1.42 145 12.4
+wait 10
+shot soot_child_s1__f
+camera 199.86 98.89 -0.42 -35 12.4
+wait 3
+shot soot_child_s1__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:soot_child 120.5 100 0.5 {abyss_stage:3,abyss_y:100d,NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.14 98.89 1.42 145 12.4
+wait 10
+shot soot_child_s2__f
+camera 119.86 98.89 -0.42 -35 12.4
+wait 3
+shot soot_child_s2__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:spine_hare 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.64 99.45 2.14 145 12.4
+wait 10
+shot spine_hare__f
+camera 39.36 99.45 -1.14 -35 12.4
+wait 3
+shot spine_hare__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:static_moth 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.28 99.57 3.06 145 12.4
+wait 10
+shot static_moth__f
+camera -1.28 99.57 -2.06 -35 12.4
+wait 3
+shot static_moth__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:static_puff 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 81.75 99.63 2.30 145 12.4
+wait 10
+shot static_puff__f
+camera 79.25 99.63 -1.30 -35 12.4
+wait 3
+shot static_puff__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:storm_jelly 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.43 100.94 3.28 145 12.4
+wait 10
+shot storm_jelly__f
+camera 158.57 100.94 -2.28 -35 12.4
+wait 3
+shot storm_jelly__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:storm_ram 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 202.51 100.41 3.40 145 12.4
+wait 10
+shot storm_ram__f
+camera 198.49 100.41 -2.40 -35 12.4
+wait 3
+shot storm_ram__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:stray_wisp 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 121.58 99.89 2.05 145 12.4
+wait 10
+shot stray_wisp__f
+camera 119.42 99.89 -1.05 -35 12.4
+wait 3
+shot stray_wisp__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:temple_keeper 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 45.79 103.86 8.11 145 12.4
+wait 10
+shot temple_keeper__f
+camera 35.21 103.86 -7.11 -35 12.4
+wait 3
+shot temple_keeper__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:thunder_owl 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 4.07 102.18 5.64 145 12.4
+wait 10
+shot thunder_owl__f
+camera -3.07 102.18 -4.64 -35 12.4
+wait 3
+shot thunder_owl__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:thunder_supplicant 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 82.59 100.59 3.51 145 12.4
+wait 10
+shot thunder_supplicant__f
+camera 78.41 100.59 -2.51 -35 12.4
+wait 3
+shot thunder_supplicant__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:thunder_wolf 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 162.04 99.83 2.72 145 12.4
+wait 10
+shot thunder_wolf__f
+camera 158.96 99.83 -1.72 -35 12.4
+wait 3
+shot thunder_wolf__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:tide_beckoner 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 206.94 103.51 9.76 145 12.4
+wait 10
+shot tide_beckoner__f
+camera 194.06 103.51 -8.76 -35 12.4
+wait 3
+shot tide_beckoner__b
+camera 120.5 101.6 9.5 180 0
+cmd summon skyabyss:tide_crab 120.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.69 100.22 3.65 145 12.4
+wait 10
+shot tide_crab__f
+camera 118.31 100.22 -2.65 -35 12.4
+wait 3
+shot tide_crab__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:tidepool_clam 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 41.33 98.95 1.69 145 12.4
+wait 10
+shot tidepool_clam__f
+camera 39.67 98.95 -0.69 -35 12.4
+wait 3
+shot tidepool_clam__b
+camera 0.5 101.6 9.5 180 0
+cmd summon skyabyss:tower_eye 0.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 2.81 100.87 3.83 145 12.4
+wait 10
+shot tower_eye__f
+camera -1.81 100.87 -2.83 -35 12.4
+wait 3
+shot tower_eye__b
+camera 80.5 101.6 9.5 180 0
+cmd summon skyabyss:tower_master 80.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=-20,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 105.58 133.48 36.58 145 12.4
+wait 10
+shot tower_master__f
+camera 55.42 133.48 -35.58 -35 12.4
+wait 3
+shot tower_master__b
+camera 160.5 101.6 9.5 180 0
+cmd summon skyabyss:tower_moon 160.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=60,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 164.55 104.11 6.33 145 12.4
+wait 10
+shot tower_moon__f
+camera 156.45 104.11 -5.33 -35 12.4
+wait 3
+shot tower_moon__b
+camera 200.5 101.6 9.5 180 0
+cmd summon skyabyss:waning_blade 200.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=140,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 203.68 101.55 5.07 145 12.4
+wait 10
+shot waning_blade__f
+camera 197.32 101.55 -4.07 -35 12.4
+wait 3
+shot waning_blade__b
+camera 120.5 101.6 9.5 180 0
+watcher 120.5 100 0.5 0
+cmd execute as @e[type=!minecraft:player,x=180,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 122.23 100.24 2.99 145 12.4
+wait 10
+shot watcher__f
+camera 118.77 100.24 -1.99 -35 12.4
+wait 3
+shot watcher__b
+camera 40.5 101.6 9.5 180 0
+cmd summon skyabyss:whalebone_captain 40.5 100 0.5 {NoAI:1b,Tags:["anim"],Rotation:[0f,0f],PersistenceRequired:1b}
+cmd execute as @e[type=!minecraft:player,x=100,y=90,z=-20,dx=39,dy=40,dz=40] at @s run tp @s ~ -300 ~
+wait 8
+camera 43.30 101.24 4.52 145 12.4
+wait 10
+shot whalebone_captain__f
+camera 37.70 101.24 -3.52 -35 12.4
+wait 3
+shot whalebone_captain__b
+quit

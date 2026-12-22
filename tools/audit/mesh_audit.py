@@ -57,6 +57,7 @@ DEGEN_AREA = 1e-4
 GEO_LIMIT = 0.002    # キューブ geo の光線 2000 本のうち裏面が先に当たる割合 (0.2% = 4 本) を超えたら失敗。乱数の光線の取りこぼしを許す
 # 付け根の曲げ検査を蝶番のまわりだけで見る骨 (メッシュ名, 骨)。いまは該当なし (水路の顎は消えた)
 HINGE_ONLY = set()
+HINGE_ONLY |= {("abyss_tide_hands_s%d" % st, "a%d" % a) for st in (1, 2, 3) for a in (1, 2, 3, 4)}  # 水から生える腕: 水面の線に近い点は曲げれば水から出て当然
 # 浮いて回る飾り (メッシュ名, 骨): 宙の粒・輪・籠の中の目・頭の上の印・杭の冠。親から離れて動くのが形なので付け根を見ない (issue #16)
 FLOATERS = {("light_swarm", "ring_t"), ("moon_core", "ring_b"), ("stray_wisp", "mote_a"), ("stray_wisp", "mote_b"), ("lamp_eye", "eye"),
             ("tower_eye", "eye"), ("tower_master", "sigil"), ("circuit_stake", "crown"), ("crystal_eye", "ring")}  # 目のまわりを回る浮く結晶の輪
@@ -66,7 +67,7 @@ FLOATERS |= {("king_bone_c%d" % c, n) for c in range(3) for n in ["arm_l", "arm_
 FLOATERS |= {("king_salt_c%d" % c, n) for c in range(3) for n in ["arm_l", "arm_r", "fore_l", "fore_r", "crown"]}  # 浮く手と頭の上を回る晶の冠
 # 岩鯨の心臓: 殻の板・継ぎ目の光・鉢の板は肉のまわりに浮いて開く殻（支点は心臓の中心、12/06）
 FLOATERS |= {("stone_whale_heart_p%d" % s, n) for s in (1, 2, 3) for n in ["plate_%d" % i for i in range(8)] + ["seam_%d" % i for i in range(8)] + ["crack_%d" % i for i in range(8)] + ["bowl_%d" % i for i in range(8)] + ["bowl_seam_%d" % i for i in range(8)]}
-FLOATERS |= {("ember_heart_p%d" % s, n) for s in (1, 2, 3) for n in ("crust", "drips", "ash_shell")}  # 心臓を包む殻の板と垂れる熔岩（板の根は心臓に沈むが、殻の形は付け根の 200 点の深さで測れない）
+FLOATERS |= {("ember_heart_p%d" % s, n) for s in (1, 2, 3) for n in ("crust", "drips", "ash_shell", "heart_crust")} | {("watcher", "mist")}  # 心臓を包む殻の板と垂れる熔岩（板の根は心臓に沈むが、殻の形は付け根の 200 点の深さで測れない）
 SEE_LIMIT = 0.002    # 裏面透けの画素が全体の 0.2% を超えたらゲートの失敗 (重なった面の z 競合の数画素は許す)
 
 

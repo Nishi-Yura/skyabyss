@@ -108,6 +108,10 @@ class Model:
         fa = A / f'animations/entity/{name}.animation.json'
         if not fa.exists():  # 段のある敵 (心臓 _p1.._p3、王 _c0.._c2) は動きが 1 つ
             fa = A / f"animations/entity/{re.sub(r'_[pcs][0-9]$', '', name)}.animation.json"
+        if not fa.exists():  # 深淵の主の _s2・_s3 は _s1 の動きを使う
+            fa = A / f"animations/entity/{re.sub(r'_s[23]$', '_s1', name)}.animation.json"
+        if name == 'ash_husk':  # 灰の下僕の動きを借りる
+            fa = A / 'animations/entity/ash_thrall.animation.json'
         self.anims = {k.split('.')[-1]: a for k, a in json.loads(fa.read_text(encoding='utf-8'))['animations'].items()}
 
     def pose(self, a, t):

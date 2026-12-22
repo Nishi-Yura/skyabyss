@@ -105,6 +105,9 @@ def hand(k, bone, cx, cz, h, out):
 
 
 def build(v=None, st=None):
+    if v is None:  # 12/23: the shape in use lives in abyss_forms.py; a / b / c below are the 12/04 roughs
+        import abyss_forms
+        return abyss_forms.build('tide_hands', PIV, st or STAGE or 1)
     v = v or PICK_V
     k = dict(v=v, st=st or STAGE or 1)
     out = pool(k)
